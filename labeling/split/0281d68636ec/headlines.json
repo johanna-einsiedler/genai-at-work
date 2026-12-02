@@ -3,92 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "C2",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "E19_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O11",
-   "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "C2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E1_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O1",
-   "measure": "Total number of distinct facts surfaced by a group",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "C3",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "E20_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O11",
-   "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "C3",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E2_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O1",
-   "measure": "Total number of distinct facts surfaced by a group",
-   "horizon": null
-  },
-  {
    "kind": "other",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "E12_1",
+   "headline": "E_O7_C1_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -97,9 +17,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
    "outcome": "O7",
-   "measure": "Groups achieving full participation",
+   "measure": "Group achieved full participation",
    "horizon": null
   },
   {
@@ -107,8 +32,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 2,
-   "headline": "E8_1",
+   "candidates": 1,
+   "headline": "E_O3_C1_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -117,9 +42,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O4",
-   "measure": "Gini coefficient of coverage across options",
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O3",
+   "measure": "Gini coefficient of covered facts across options",
    "horizon": null
   },
   {
@@ -128,7 +58,7 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 2,
-   "headline": "E18_1",
+   "headline": "E_O8_C1_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -137,9 +67,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O11",
-   "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
+   "plan": {
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 6,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O8",
+   "measure": "Eldoron (the optimal choice) was chosen by the group",
    "horizon": null
   },
   {
@@ -147,8 +82,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 3,
-   "headline": "E3_1",
+   "candidates": 4,
+   "headline": "E_O5_C1_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -158,13 +93,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 5,
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O1",
-   "measure": "Total number of distinct facts surfaced by a group",
+   "outcome": "O5",
+   "measure": "Minimum number of new facts shared by any group member",
    "horizon": null
   },
   {
@@ -173,7 +108,7 @@
    "arm": "T1",
    "vs_arm": "C2",
    "candidates": 1,
-   "headline": "E13_1",
+   "headline": "E_O7_C2_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -182,9 +117,39 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
    "outcome": "O7",
-   "measure": "Groups achieving full participation",
+   "measure": "Group achieved full participation",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "E_O8_C2_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 6,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O8",
+   "measure": "Eldoron (the optimal choice) was chosen by the group",
    "horizon": null
   },
   {
@@ -193,7 +158,7 @@
    "arm": "T1",
    "vs_arm": "C2",
    "candidates": 1,
-   "headline": "E4_1",
+   "headline": "E_O1_C2_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -202,9 +167,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
    "outcome": "O1",
-   "measure": "Total number of distinct facts surfaced by a group",
+   "measure": "Total number of distinct facts mentioned",
    "horizon": null
   },
   {
@@ -213,7 +183,32 @@
    "arm": "T1",
    "vs_arm": "C3",
    "candidates": 4,
-   "headline": "E14_1",
+   "headline": "E_O29_C3_1",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O29",
+   "measure": "Proportion of facilitator messages that directly addressed a group member",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C3",
+   "candidates": 2,
+   "headline": "E_O8_C3_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -222,9 +217,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O7",
-   "measure": "Groups achieving full participation",
+   "plan": {
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 6,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O8",
+   "measure": "Eldoron (the optimal choice) was chosen by the group",
    "horizon": null
   },
   {
@@ -232,19 +232,26 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C3",
-   "candidates": 1,
-   "headline": "E5_1",
-   "rule": "order",
+   "candidates": 2,
+   "headline": "E_O27_C3_1",
+   "rule": "composite",
    "tier": {
-    "composite": false,
+    "composite": true,
     "full_sample": true,
     "itt": true
    },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O1",
-   "measure": "Total number of distinct facts surfaced by a group",
+   "composite": "O27",
+   "excluded": [
+    "E_O1_C3_1"
+   ],
+   "plan": {
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O27",
+   "measure": "Number of messages sent by the facilitator",
    "horizon": null
   },
   {
@@ -253,7 +260,7 @@
    "arm": "T1",
    "vs_arm": "C3",
    "candidates": 3,
-   "headline": "E60_1",
+   "headline": "E_O22_C3_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -262,27 +269,32 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O25",
-   "measure": "Rating of facilitator encouraging information sharing",
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 3,
+    "in_record": 3,
+    "in_tier": 3
+   },
+   "outcome": "O22",
+   "measure": "Facilitator encouraged the group to share information",
    "horizon": null
   }
  ],
  "headlines": [
-  "E19_1",
-  "E1_1",
-  "E20_1",
-  "E2_1",
-  "E12_1",
-  "E8_1",
-  "E18_1",
-  "E3_1",
-  "E13_1",
-  "E4_1",
-  "E14_1",
-  "E5_1",
-  "E60_1"
+  "E_O7_C1_1",
+  "E_O3_C1_1",
+  "E_O8_C1_1",
+  "E_O5_C1_1",
+  "E_O7_C2_1",
+  "E_O8_C2_1",
+  "E_O1_C2_1",
+  "E_O29_C3_1",
+  "E_O8_C3_1",
+  "E_O27_C3_1",
+  "E_O22_C3_1"
  ],
- "excluded": [],
+ "excluded": [
+  "E_O1_C3_1"
+ ],
  "ai_alone_units": []
 }

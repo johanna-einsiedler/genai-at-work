@@ -26,7 +26,7 @@ SAME_STUDY = {
 }
 
 # One trial, two reports with different outcomes (the list of 24 Nov 2026): both reports stay in the analysis with their own
-# estimates, but the dashboard counts the trial once, under the report named here (derive.js gives the member the primary's
+# estimates, but the dashboard counts the trial once, under the report named here (js/derive.js gives the member the primary's
 # study label and keeps its own as the report).
 SAME_TRIAL = {
     "9b7be4a75ae7": "1637600cacb0",   # Levels et al. (2025), medRxiv: the Rounding et al. trial (249 physicians, groups 40/41, 30/30,

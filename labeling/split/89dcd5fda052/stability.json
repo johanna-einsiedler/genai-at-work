@@ -1,18 +1,18 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 2,
-  "tasks_run": 2,
-  "tasks_matched": 2,
-  "arms_primary": 18,
-  "arms_matched": 18,
-  "outcomes_primary": 12,
-  "outcomes_matched": 12,
-  "estimands_both": 95,
+  "tasks_primary": 4,
+  "tasks_run": 4,
+  "tasks_matched": 4,
+  "arms_primary": 16,
+  "arms_matched": 16,
+  "outcomes_primary": 10,
+  "outcomes_matched": 10,
+  "estimands_both": 32,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 91,
-  "estimates_stable": 91,
+  "estimates_primary": 36,
+  "estimates_stable": 36,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
@@ -23,27 +23,30 @@
     14
    ],
    "tasks": [
-    6,
-    8
+    13,
+    16
    ],
    "arms": [
-    124,
-    144
+    126,
+    152
    ]
   },
   "share_unstable_estimates": 0.0,
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 139,
+   "agree": 148,
    "settled": 26,
-   "wording": 1
+   "wording": 5,
+   "unsettled": 3
   }
  },
  "alignment": {
   "tid_map": {
    "T1": "T1",
-   "T2": "T2"
+   "T2": "T2",
+   "T3": "T3",
+   "T4": "T4"
   },
   "aid_map": {
    "C": "C",
@@ -54,676 +57,279 @@
    "C6": "C6",
    "C7": "C7",
    "C8": "C8",
-   "C9": "C9",
-   "C10": "C10",
-   "C11": "C11",
    "T1": "T1",
    "T2": "T2",
    "T3": "T3",
    "T4": "T4",
    "T5": "T5",
    "T6": "T6",
-   "T7": "T7"
+   "T7": "T7",
+   "T8": "T8"
   },
   "oid_map": {
-   "O_Rate": "O_Rate",
+   "O_Rate_AI": "O_Rate_AI",
    "O_Time": "O_Time",
    "O_Effort": "O_Effort",
-   "O_Eff_MD": "O_Eff_MD",
-   "O_Eff_Hur": "O_Eff_Hur",
-   "O_Eff_Suc": "O_Eff_Suc",
-   "O_Eff_HW": "O_Eff_HW",
-   "O_Eff_Ins": "O_Eff_Ins",
-   "O_S3_SpeedupBelief": "O_S3_SpeedupBelief",
-   "O_S3_EffortBelief": "O_S3_EffortBelief",
-   "O_S3_Diff": "O_S3_Diff",
-   "O_S3_Conf": "O_S3_Conf"
+   "O_ND_Mental": "O_ND_Mental",
+   "O_ND_Hurried": "O_ND_Hurried",
+   "O_ND_Success": "O_ND_Success",
+   "O_ND_Hard": "O_ND_Hard",
+   "O_ND_Insecure": "O_ND_Insecure",
+   "O_Belief_Faster": "O_Belief_Faster",
+   "O_Belief_Effort": "O_Belief_Effort"
   },
   "estimands": {
-   "E8": "E8",
-   "E84": "E84",
-   "E54": "E54",
-   "E56": "E56",
-   "E53": "E53",
-   "E57": "E57",
-   "E85": "E85",
-   "E90": "E90",
-   "E82": "E82",
-   "E34": "E34",
-   "E35": "E35",
-   "E36": "E36",
-   "E37": "E37",
-   "E38": "E38",
-   "E39": "E39",
-   "E40": "E40",
-   "E65": "E65",
-   "E66": "E66",
-   "E67": "E67",
-   "E78": "E78",
-   "E9": "E9",
    "E10": "E10",
-   "E44": "E44",
-   "E45": "E45",
-   "E74": "E74",
-   "E77": "E77",
-   "E49": "E49",
-   "E48": "E48",
-   "E16": "E16",
-   "E17": "E17",
-   "E18": "E18",
-   "E19": "E19",
-   "E20": "E20",
-   "E21": "E21",
-   "E22": "E22",
-   "E51": "E51",
-   "E79": "E79",
-   "E52": "E52",
-   "E76": "E76",
-   "E64": "E64",
-   "E93": "E93",
-   "E63": "E63",
-   "E13": "E13",
-   "E75": "E75",
-   "E60": "E60",
-   "E14": "E14",
-   "E91": "E91",
-   "E47": "E47",
-   "E46": "E46",
-   "E70": "E70",
    "E11": "E11",
-   "E94": "E94",
-   "E7": "E7",
-   "E61": "E61",
    "E1": "E1",
    "E2": "E2",
    "E3": "E3",
    "E4": "E4",
    "E5": "E5",
    "E6": "E6",
-   "E71": "E71",
-   "E72": "E72",
-   "E73": "E73",
-   "E88": "E88",
-   "E62": "E62",
-   "E83": "E83",
+   "E7": "E7",
+   "E8": "E8",
+   "E9": "E9",
+   "E17": "E17",
+   "E18": "E18",
+   "E27": "E27",
+   "E29": "E29",
    "E30": "E30",
+   "E23": "E23",
+   "E12": "E12",
+   "E14": "E14",
+   "E24": "E24",
+   "E13": "E13",
    "E31": "E31",
    "E32": "E32",
-   "E33": "E33",
-   "E95": "E95",
-   "E23": "E23",
-   "E24": "E24",
+   "E21": "E21",
+   "E15": "E15",
+   "E22": "E22",
+   "E16": "E16",
+   "E19": "E19",
    "E25": "E25",
    "E26": "E26",
-   "E27": "E27",
-   "E28": "E28",
-   "E29": "E29",
-   "E41": "E41",
-   "E42": "E42",
-   "E43": "E43",
-   "E55": "E55",
-   "E87": "E87",
-   "E59": "E59",
-   "E58": "E58",
-   "E80": "E80",
-   "E69": "E69",
-   "E81": "E81",
-   "E68": "E68",
-   "E89": "E89",
-   "E15": "E15",
-   "E86": "E86",
-   "E50": "E50",
-   "E12": "E12",
-   "E92": "E92"
+   "E20": "E20",
+   "E28": "E28"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
  },
  "estimates": {
-  "est_1": {
+  "E1_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_1",
+   "run_estimate": "E1_1",
    "other_estimand": false
   },
-  "est_2": {
+  "E1_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_2",
+   "run_estimate": "E1_2",
    "other_estimand": false
   },
-  "est_3": {
+  "E2_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_3",
+   "run_estimate": "E2_1",
    "other_estimand": false
   },
-  "est_4": {
+  "E2_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_4",
+   "run_estimate": "E2_2",
    "other_estimand": false
   },
-  "est_5": {
+  "E3_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_5",
+   "run_estimate": "E3_1",
    "other_estimand": false
   },
-  "est_6": {
+  "E4_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_6",
+   "run_estimate": "E4_1",
    "other_estimand": false
   },
-  "est_7": {
+  "E5_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_7",
+   "run_estimate": "E5_1",
    "other_estimand": false
   },
-  "est_8": {
+  "E6_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_8",
+   "run_estimate": "E6_1",
    "other_estimand": false
   },
-  "est_9": {
+  "E7_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_9",
+   "run_estimate": "E7_1",
    "other_estimand": false
   },
-  "est_10": {
+  "E8_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_10",
+   "run_estimate": "E8_1",
    "other_estimand": false
   },
-  "est_11": {
+  "E9_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_11",
+   "run_estimate": "E9_1",
    "other_estimand": false
   },
-  "est_12": {
+  "E10_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_12",
+   "run_estimate": "E10_1",
    "other_estimand": false
   },
-  "est_13": {
+  "E11_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_13",
+   "run_estimate": "E11_1",
    "other_estimand": false
   },
-  "est_14": {
+  "E12_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_14",
+   "run_estimate": "E12_1",
    "other_estimand": false
   },
-  "est_15": {
+  "E12_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_15",
+   "run_estimate": "E12_2",
    "other_estimand": false
   },
-  "est_16": {
+  "E13_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_16",
+   "run_estimate": "E13_1",
    "other_estimand": false
   },
-  "est_17": {
+  "E13_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_17",
+   "run_estimate": "E13_2",
    "other_estimand": false
   },
-  "est_18": {
+  "E14_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_18",
+   "run_estimate": "E14_1",
    "other_estimand": false
   },
-  "est_19": {
+  "E15_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_19",
+   "run_estimate": "E15_1",
    "other_estimand": false
   },
-  "est_20": {
+  "E16_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_20",
+   "run_estimate": "E16_1",
    "other_estimand": false
   },
-  "est_21": {
+  "E17_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_21",
+   "run_estimate": "E17_1",
    "other_estimand": false
   },
-  "est_22": {
+  "E18_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_22",
+   "run_estimate": "E18_1",
    "other_estimand": false
   },
-  "est_23": {
+  "E19_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_23",
+   "run_estimate": "E19_1",
    "other_estimand": false
   },
-  "est_24": {
+  "E20_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_24",
+   "run_estimate": "E20_1",
    "other_estimand": false
   },
-  "est_25": {
+  "E21_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_25",
+   "run_estimate": "E21_1",
    "other_estimand": false
   },
-  "est_26": {
+  "E22_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_26",
+   "run_estimate": "E22_1",
    "other_estimand": false
   },
-  "est_27": {
+  "E23_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_27",
+   "run_estimate": "E23_1",
    "other_estimand": false
   },
-  "est_28": {
+  "E24_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_28",
+   "run_estimate": "E24_1",
    "other_estimand": false
   },
-  "est_29": {
+  "E25_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_29",
+   "run_estimate": "E25_1",
    "other_estimand": false
   },
-  "est_30": {
+  "E26_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_30",
+   "run_estimate": "E26_1",
    "other_estimand": false
   },
-  "est_31": {
+  "E27_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_31",
+   "run_estimate": "E27_1",
    "other_estimand": false
   },
-  "est_32": {
+  "E28_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_32",
+   "run_estimate": "E28_1",
    "other_estimand": false
   },
-  "est_33": {
+  "E29_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_33",
+   "run_estimate": "E29_1",
    "other_estimand": false
   },
-  "est_34": {
+  "E30_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_34",
+   "run_estimate": "E30_1",
    "other_estimand": false
   },
-  "est_35": {
+  "E31_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_35",
+   "run_estimate": "E31_1",
    "other_estimand": false
   },
-  "est_36": {
+  "E32_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_36",
-   "other_estimand": false
-  },
-  "est_37": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_37",
-   "other_estimand": false
-  },
-  "est_38": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_38",
-   "other_estimand": false
-  },
-  "est_39": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_39",
-   "other_estimand": false
-  },
-  "E18": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E18",
-   "other_estimand": false
-  },
-  "E19": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E19",
-   "other_estimand": false
-  },
-  "E20": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E20",
-   "other_estimand": false
-  },
-  "E21": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E21",
-   "other_estimand": false
-  },
-  "E22": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E22",
-   "other_estimand": false
-  },
-  "E25": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E25",
-   "other_estimand": false
-  },
-  "E26": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E26",
-   "other_estimand": false
-  },
-  "E27": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E27",
-   "other_estimand": false
-  },
-  "E28": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E28",
-   "other_estimand": false
-  },
-  "E29": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E29",
-   "other_estimand": false
-  },
-  "E32": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E32",
-   "other_estimand": false
-  },
-  "E33": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E33",
-   "other_estimand": false
-  },
-  "E36": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E36",
-   "other_estimand": false
-  },
-  "E37": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E37",
-   "other_estimand": false
-  },
-  "E38": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E38",
-   "other_estimand": false
-  },
-  "E39": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E39",
-   "other_estimand": false
-  },
-  "E40": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E40",
-   "other_estimand": false
-  },
-  "E47": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E47",
-   "other_estimand": false
-  },
-  "E48": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E48",
-   "other_estimand": false
-  },
-  "E49": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E49",
-   "other_estimand": false
-  },
-  "E50": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E50",
-   "other_estimand": false
-  },
-  "E51": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E51",
-   "other_estimand": false
-  },
-  "E52": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E52",
-   "other_estimand": false
-  },
-  "E53": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E53",
-   "other_estimand": false
-  },
-  "E54": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E54",
-   "other_estimand": false
-  },
-  "E55": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E55",
-   "other_estimand": false
-  },
-  "E56": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E56",
-   "other_estimand": false
-  },
-  "E57": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E57",
-   "other_estimand": false
-  },
-  "E58": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E58",
-   "other_estimand": false
-  },
-  "E59": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E59",
-   "other_estimand": false
-  },
-  "E60": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E60",
-   "other_estimand": false
-  },
-  "E61": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E61",
-   "other_estimand": false
-  },
-  "E62": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E62",
-   "other_estimand": false
-  },
-  "E63": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E63",
-   "other_estimand": false
-  },
-  "E64": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E64",
-   "other_estimand": false
-  },
-  "E65": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E65",
-   "other_estimand": false
-  },
-  "E66": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E66",
-   "other_estimand": false
-  },
-  "E67": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E67",
-   "other_estimand": false
-  },
-  "E68": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E68",
-   "other_estimand": false
-  },
-  "E69": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E69",
-   "other_estimand": false
-  },
-  "est_1.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_1.2",
-   "other_estimand": false
-  },
-  "est_2.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_2.2",
-   "other_estimand": false
-  },
-  "est_3.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_3.2",
-   "other_estimand": false
-  },
-  "est_4.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_4.2",
-   "other_estimand": false
-  },
-  "est_5.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_5.2",
-   "other_estimand": false
-  },
-  "est_6.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_6.2",
-   "other_estimand": false
-  },
-  "est_7.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_7.2",
-   "other_estimand": false
-  },
-  "est_8.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_8.2",
-   "other_estimand": false
-  },
-  "est_9.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_9.2",
-   "other_estimand": false
-  },
-  "est_10.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_10.2",
-   "other_estimand": false
-  },
-  "est_11.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_11.2",
-   "other_estimand": false
-  },
-  "est_12.2": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_12.2",
+   "run_estimate": "E32_1",
    "other_estimand": false
   }
  },
@@ -797,16 +403,16 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "other",
-     "other"
+     null,
+     null
     ],
     "soc_major_group": [
      "not_applicable",
      "not_applicable"
     ],
     "task_structure": [
-     "closed",
-     "other"
+     null,
+     null
     ],
     "task_embodiment": [
      "remote",
@@ -815,16 +421,52 @@
    },
    "T2": {
     "task_label": [
-     "other",
-     "other"
+     null,
+     null
     ],
     "soc_major_group": [
      "not_applicable",
      "not_applicable"
     ],
     "task_structure": [
-     "closed",
-     "other"
+     "open_ended",
+     null
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T3": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "task_structure": [
+     "open_ended",
+     null
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T4": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "task_structure": [
+     "open_ended",
+     null
     ],
     "task_embodiment": [
      "remote",
@@ -901,7 +543,75 @@
      null
     ]
    },
-   "T1/C3": {
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4o",
+     null
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "other"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T2": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/C": {
     "control_type": [
      "other",
      "other"
@@ -935,7 +645,7 @@
      null
     ]
    },
-   "T1/T1": {
+   "T2/T3": {
     "control_type": [
      null,
      null
@@ -969,10 +679,10 @@
      "experimental_access"
     ]
    },
-   "T1/C4": {
+   "T2/C3": {
     "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
+     "other",
+     "other"
     ],
     "sample_population_type": [
      "crowdworkers_online_panel",
@@ -1003,7 +713,7 @@
      null
     ]
    },
-   "T1/T2": {
+   "T2/T4": {
     "control_type": [
      null,
      null
@@ -1034,13 +744,13 @@
     ],
     "ai_measure": [
      "observed_usage",
-     "experimental_access"
+     "observed_usage"
     ]
    },
-   "T1/T3": {
+   "T3/C2": {
     "control_type": [
-     null,
-     null
+     "other",
+     "other"
     ],
     "sample_population_type": [
      "crowdworkers_online_panel",
@@ -1071,7 +781,41 @@
      null
     ]
    },
-   "T1/C5": {
+   "T3/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4o",
+     null
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "other"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T3/C4": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -1105,7 +849,7 @@
      null
     ]
    },
-   "T1/T4": {
+   "T3/T5": {
     "control_type": [
      null,
      null
@@ -1139,7 +883,7 @@
      "experimental_access"
     ]
    },
-   "T2/C6": {
+   "T4/C5": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -1173,75 +917,7 @@
      null
     ]
    },
-   "T2/C7": {
-    "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T2/C8": {
-    "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T2/T5": {
+   "T4/T6": {
     "control_type": [
      null,
      null
@@ -1260,7 +936,7 @@
     ],
     "ai_model": [
      "GPT-4o",
-     "GPT-4o"
+     null
     ],
     "ai_role": [
      "open_ended_assistance",
@@ -1275,10 +951,10 @@
      "experimental_access"
     ]
    },
-   "T2/C9": {
+   "T4/T7": {
     "control_type": [
-     "other_ai",
-     "other_ai"
+     null,
+     null
     ],
     "sample_population_type": [
      "crowdworkers_online_panel",
@@ -1294,7 +970,7 @@
     ],
     "ai_model": [
      "GPT-4o",
-     "GPT-4o"
+     null
     ],
     "ai_role": [
      "open_ended_assistance",
@@ -1309,7 +985,7 @@
      "experimental_access"
     ]
    },
-   "T2/C10": {
+   "T4/C6": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -1343,41 +1019,7 @@
      null
     ]
    },
-   "T2/T6": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4o",
-     "GPT-4o"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/C11": {
+   "T4/C7": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -1411,7 +1053,7 @@
      null
     ]
    },
-   "T2/T7": {
+   "T4/T8": {
     "control_type": [
      null,
      null
@@ -1430,7 +1072,7 @@
     ],
     "ai_model": [
      "GPT-4o",
-     "GPT-4o"
+     null
     ],
     "ai_role": [
      "open_ended_assistance",
@@ -1441,8 +1083,42 @@
      false
     ],
     "ai_measure": [
-     "observed_usage",
+     "experimental_access",
      "experimental_access"
+    ]
+   },
+   "T4/C8": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
     ]
    }
   }
@@ -1452,8 +1128,9 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 139,
+  "agree": 148,
   "settled": 26,
-  "wording": 1
+  "wording": 5,
+  "unsettled": 3
  }
 }

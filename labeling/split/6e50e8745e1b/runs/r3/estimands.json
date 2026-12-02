@@ -1,164 +1,142 @@
 {
  "tasks": [
   {
-   "quote": "We access individual-level, real-time activity data from the GitHub Archive for GitHub users in Italy",
-   "page": 8,
+   "quote": "We access individual-level, real-time activity data from the GitHub Archive for GitHub users in Italy (treatment) and Austria, France, and Spain (control) in the week prior to and that immediately after the ChatGPT ban in Italy",
+   "page": 7,
    "task_id": "T1",
-   "name": "GitHub User-Level Analysis",
-   "description": "Analysis of ChatGPT ban effect on user output. Excludes placebo tests in prior weeks.",
-   "sample": "GitHub users in Italy, Austria, France, and Spain",
-   "check": "page"
+   "name": "GitHub user-level output",
+   "description": "Output on GitHub by software developers, measured at the user-day level.",
+   "sample": "GitHub users in Italy and control countries",
+   "check": "other_page"
   },
   {
-   "quote": "For a subset of users working on multiple repositories, we construct a new panel dataset at the user–repository–day level",
-   "page": 13,
+   "quote": "For a subset of users working on multiple repositories, we construct a new panel dataset at the user–repository–day level (Section D in the appendix).",
+   "page": 12,
    "task_id": "T2",
-   "name": "GitHub Repository-User-Level Analysis",
-   "description": "Analysis of the ChatGPT ban effect on user output within specific repositories.",
+   "name": "GitHub repository-user-level output",
+   "description": "Output on GitHub measured at the repository-user-day level.",
    "sample": "GitHub users working on multiple repositories",
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "We collect daily data on the number of Google searches on the topic of “Virtual Private Networks” from Google Trends",
-   "page": 24,
+   "quote": "we find additional support for the negative effect of the ban on experienced users when conditioning on programming language and restrict our attention to highly complex official package repositories (Table D.3).",
+   "page": 12,
    "task_id": "T3",
-   "name": "Country-level VPN and TOR usage",
-   "description": "Analysis of the effect of the ChatGPT ban on VPN queries and TOR usage.",
-   "sample": "Internet users in 25 European Union countries",
+   "name": "PyPI Repository contributors' output",
+   "description": "Output on official Python package repositories.",
+   "sample": "Contributors to PyPI repositories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We collect daily data on the number of Google searches on the topic of “Virtual Private Networks” from Google Trends and on the number of users of TOR",
+   "page": 23,
+   "task_id": "T4",
+   "name": "Adaptation to ChatGPT Ban",
+   "description": "Usage of circumvention tools to bypass the ban.",
+   "sample": "Internet users in Italy",
    "check": "elsewhere"
   }
  ],
  "arms": [
   {
-   "quote": "Italy’s sudden announcement of a ChatGPT ban as a natural experiment to examine the ban’s short-run effects",
-   "page": 4,
+   "quote": "On April 1, 2023, the Italian data protection authority (Garante per la protezione dei dati personali) blocked use of the ChatGPT chatbot, citing privacy concerns",
+   "page": 5,
    "arm_id": "C",
    "task_ids": [
     "T1",
-    "T2"
+    "T2",
+    "T3",
+    "T4"
    ],
    "label": "ChatGPT ban",
    "is_reference": true,
    "control_type": "no_ai_after",
-   "treatment": "No access to ChatGPT due to ban",
-   "sample": "GitHub users in Italy post-ban",
+   "treatment": "Blocked use of the ChatGPT chatbot.",
+   "sample": "GitHub and internet users in Italy after April 1, 2023.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "GitHub users in Italy (treatment) and Austria, France, and Spain (control) in the week prior to and that immediately after the ChatGPT ban",
-   "page": 8,
+   "quote": "The public release of OpenAI’s ChatGPT provided near universal 1 access to generative artificial intelligence (AI) tools at no or very low cost",
+   "page": 2,
    "arm_id": "T1",
    "task_ids": [
     "T1",
-    "T2"
+    "T2",
+    "T3",
+    "T4"
    ],
-   "label": "ChatGPT access",
+   "label": "Access to ChatGPT",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to ChatGPT",
-   "sample": "GitHub users in Austria, France, Spain, and Italy pre-ban",
-   "n": 36358,
-   "n_quote": "Overall (N = 36,358)",
-   "n_page": 28,
-   "check": "page",
-   "n_check": "table_cells"
-  },
-  {
-   "quote": "To estimate the average treatment effect of the ChatGPT ban on users from Italy",
-   "page": 24,
-   "arm_id": "C2",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "ChatGPT ban (Country)",
-   "is_reference": true,
-   "control_type": "no_ai_after",
-   "treatment": "Subject to ChatGPT ban",
-   "sample": "Internet users in Italy post-ban",
+   "treatment": "Access to generative artificial intelligence (AI) tools.",
+   "sample": "GitHub and internet users with access to ChatGPT.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "elsewhere"
-  },
-  {
-   "quote": "for all 25 countries in the European Union",
-   "page": 24,
-   "arm_id": "T2",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "ChatGPT access (Country)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Access to ChatGPT",
-   "sample": "Internet users in 24 EU control countries",
-   "n": 25,
-   "n_quote": "all 25 countries in the European Union",
-   "n_page": 24,
-   "check": "elsewhere",
-   "n_check": "elsewhere"
+   "model_quote": "The public release of OpenAI’s ChatGPT provided near universal access to generative artificial intelligence (AI) tools at no or very low cost.",
+   "check": "snapped"
   }
  ],
  "outcomes": [
   {
-   "quote": "aggregate Output limited to 'productive' actions",
-   "page": 8,
-   "outcome_id": "o_out",
+   "quote": "aggregate Output limited to “productive” actions",
+   "page": 7,
+   "outcome_id": "O1",
    "measure": "Output",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for productive actions",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded for the user on a given day",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "aggregate Output as defined by Shen (2023)",
-   "page": 8,
-   "outcome_id": "o_out_sh",
+   "page": 7,
+   "outcome_id": "O2",
    "measure": "Output (Shen, 2023)",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for output actions",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "aggregate Output as defined by Holub and Thies (2023)",
-   "page": 8,
-   "outcome_id": "o_out_ht",
+   "page": 7,
+   "outcome_id": "O3",
    "measure": "Output (Holub & Thies, 2023)",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for output actions",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "resolving issues and debugging",
-   "page": 4,
-   "outcome_id": "o_iss",
+   "quote": "Issues closed # Issues closed [ IssuesEvent$.action == ’closed’ ]",
+   "page": 25,
+   "outcome_id": "O4",
    "measure": "Issue closed",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for issue closed",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -168,431 +146,109 @@
    "check": "page"
   },
   {
-   "quote": "PR merge ratio quantifying how many of a user’s suggested code edits were accepted",
-   "page": 9,
-   "outcome_id": "o_prm_r",
+   "quote": "Pull request (PR) merge ratio quantifying how many of a user’s suggested code edits were accepted by the repository (project) owners.",
+   "page": 7,
+   "outcome_id": "O5",
    "measure": "PR merge ratio",
    "unit": "ratio",
    "direction": "up",
-   "how_measured": "merged PRs divided by closed PRs",
+   "how_measured": "Closed pull requests that were merged divided by Pull Requests closed",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "other_page"
   },
   {
-   "quote": "The second group gauges task choice and complexity and comprises PR opened",
-   "page": 9,
-   "outcome_id": "o_pro",
+   "quote": "comprises PR opened, Avg. lines added per opened PR",
+   "page": 7,
+   "outcome_id": "O6",
    "measure": "PR opened",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for PR opened",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "not_found"
+   "check": "elsewhere"
   },
   {
-   "quote": "Avg. lines added per opened PR",
-   "page": 9,
-   "outcome_id": "o_ala_o",
+   "quote": "Average # lines added per opened pull request",
+   "page": 26,
+   "outcome_id": "O7",
    "measure": "Avg. lines added per opened PR",
-   "unit": "log count",
+   "unit": "log lines",
    "direction": "neutral",
-   "how_measured": "average lines added per opened PR",
-   "finding_type": "other",
+   "how_measured": "log plus one transformation is applied to Avg. lines added per PR",
+   "finding_type": "productivity_time",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "task complexity",
-   "measure_kind_proposed": "lines of code",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "lines_of_code",
    "check": "page"
   },
   {
-   "quote": "Avg. lines added per merged PR",
-   "page": 9,
-   "outcome_id": "o_ala_m",
+   "quote": "Average # lines added per merged pull request",
+   "page": 26,
+   "outcome_id": "O8",
    "measure": "Avg. lines added per merged PR",
-   "unit": "log count",
+   "unit": "log lines",
    "direction": "neutral",
-   "how_measured": "average lines added per merged PR",
-   "finding_type": "other",
+   "how_measured": "log plus one transformation is applied to Avg. lines added per PR",
+   "finding_type": "productivity_time",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "task complexity",
-   "measure_kind_proposed": "lines of code",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "lines_of_code",
    "check": "page"
   },
   {
-   "quote": "Easy issue closed",
-   "page": 10,
-   "outcome_id": "o_esi",
+   "quote": "Easy issue closed # Easy issues closed [ IssuesEvent$.action == ’closed’ ]",
+   "page": 26,
+   "outcome_id": "O9",
    "measure": "Easy issue closed",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for easy issue closed",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
-   "quote": "Interactive activity",
-   "page": 10,
-   "outcome_id": "o_int",
+   "quote": "# Comments on issues [ IssueCommentEvent]+ # Comments on pull requests",
+   "page": 26,
+   "outcome_id": "O10",
    "measure": "Interactive Activity",
-   "unit": "indicator",
+   "unit": "binary indicator",
    "direction": "up",
-   "how_measured": "indicator for interactive activity",
+   "how_measured": "binary indicator that equals 1 if one of the actions in a category is recorded",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
-   "quote": "alternative measures for output quantity (Any Event and Commit)",
-   "page": 11,
-   "outcome_id": "o_any",
-   "measure": "Any Event",
-   "unit": "indicator",
-   "direction": "up",
-   "how_measured": "indicator for any event",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "alternative measures for output quantity (Any Event and Commit)",
-   "page": 11,
-   "outcome_id": "o_com",
-   "measure": "Commit",
-   "unit": "indicator",
-   "direction": "up",
-   "how_measured": "indicator for commit",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "output quality (PR merged and PR merge ratio (Holub and Thies, 2023))",
-   "page": 11,
-   "outcome_id": "o_prm",
-   "measure": "PR merged",
-   "unit": "indicator",
-   "direction": "up",
-   "how_measured": "indicator for PR merged",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page",
-   "finding_type_model": "productivity_quality"
-  },
-  {
-   "quote": "output quality (PR merged and PR merge ratio (Holub and Thies, 2023))",
-   "page": 11,
-   "outcome_id": "o_prm_r_ht",
-   "measure": "PR merge ratio (Holub & Thies, 2023)",
-   "unit": "ratio",
-   "direction": "up",
-   "how_measured": "merged PRs / opened PRs",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "task complexity (Avg. files edited per merged PR)",
-   "page": 11,
-   "outcome_id": "o_afe_m",
-   "measure": "Avg. files edited per merged PR",
-   "unit": "log count",
+   "quote": "daily data on the number of Google searches on the topic of “Virtual Private Networks” from Google Trends",
+   "page": 23,
+   "outcome_id": "O_vpn",
+   "measure": "VPN searches",
+   "unit": "share of web searches",
    "direction": "neutral",
-   "how_measured": "average files edited per merged PR",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "task complexity",
-   "measure_kind_proposed": "file count",
-   "check": "other_page"
-  },
-  {
-   "quote": "qualitatively stable at the intensive margin when we use continuous outcome variables",
-   "page": 11,
-   "outcome_id": "o_out_i",
-   "measure": "Outputs (Intensive)",
-   "unit": "log count",
-   "direction": "up",
-   "how_measured": "continuous count of outputs",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "qualitatively stable at the intensive margin when we use continuous outcome variables",
-   "page": 11,
-   "outcome_id": "o_out_sh_i",
-   "measure": "Outputs (Shen, 2023) (Intensive)",
-   "unit": "log count",
-   "direction": "up",
-   "how_measured": "continuous count of outputs",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "qualitatively stable at the intensive margin when we use continuous outcome variables",
-   "page": 11,
-   "outcome_id": "o_out_ht_i",
-   "measure": "Outputs (Holub & Thies, 2023) (Intensive)",
-   "unit": "log count",
-   "direction": "up",
-   "how_measured": "continuous count of outputs",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "qualitatively stable at the intensive margin when we use continuous outcome variables",
-   "page": 11,
-   "outcome_id": "o_prm_i",
-   "measure": "PRs merged (Intensive)",
-   "unit": "log count",
-   "direction": "up",
-   "how_measured": "continuous count of merged PRs",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page",
-   "finding_type_model": "productivity_quality"
-  },
-  {
-   "quote": "qualitatively stable at the intensive margin when we use continuous outcome variables",
-   "page": 11,
-   "outcome_id": "o_pro_i",
-   "measure": "PRs opened (Intensive)",
-   "unit": "log count",
-   "direction": "up",
-   "how_measured": "continuous count of opened PRs",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "ensure that the ban did not affect developers’ working hours",
-   "page": 8,
-   "outcome_id": "o_wh_a",
-   "measure": "“Work” hours (Any Activity)",
-   "unit": "hours",
-   "direction": "neutral",
-   "how_measured": "time between first and last activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "time allocation",
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "First activity",
-   "page": 39,
-   "outcome_id": "o_fa_a",
-   "measure": "First activity (Any Activity)",
-   "unit": "hour",
-   "direction": "neutral",
-   "how_measured": "clock hour of first activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Last activity",
-   "page": 39,
-   "outcome_id": "o_la_a",
-   "measure": "Last activity (Any Activity)",
-   "unit": "hour",
-   "direction": "neutral",
-   "how_measured": "clock hour of last activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Unusual activity (10th %tile)",
-   "page": 39,
-   "outcome_id": "o_ua10_a",
-   "measure": "Unusual activity (10th %tile) (Any Activity)",
-   "unit": "indicator",
-   "direction": "down",
-   "how_measured": "activity outside typical hours",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Unusual activity (25th %tile)",
-   "page": 39,
-   "outcome_id": "o_ua25_a",
-   "measure": "Unusual activity (25th %tile) (Any Activity)",
-   "unit": "indicator",
-   "direction": "down",
-   "how_measured": "activity outside typical hours",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Productive Activities",
-   "page": 39,
-   "outcome_id": "o_wh_p",
-   "measure": "“Work” hours (Productive Activities)",
-   "unit": "hours",
-   "direction": "neutral",
-   "how_measured": "time between first and last productive activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "time allocation",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "First activity",
-   "page": 39,
-   "outcome_id": "o_fa_p",
-   "measure": "First activity (Productive Activities)",
-   "unit": "hour",
-   "direction": "neutral",
-   "how_measured": "clock hour of first productive activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Last activity",
-   "page": 39,
-   "outcome_id": "o_la_p",
-   "measure": "Last activity (Productive Activities)",
-   "unit": "hour",
-   "direction": "neutral",
-   "how_measured": "clock hour of last productive activity",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Unusual activity (10th %tile)",
-   "page": 39,
-   "outcome_id": "o_ua10_p",
-   "measure": "Unusual activity (10th %tile) (Productive Activities)",
-   "unit": "indicator",
-   "direction": "down",
-   "how_measured": "productive activity outside typical hours",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Unusual activity (25th %tile)",
-   "page": 39,
-   "outcome_id": "o_ua25_p",
-   "measure": "Unusual activity (25th %tile) (Productive Activities)",
-   "unit": "indicator",
-   "direction": "down",
-   "how_measured": "productive activity outside typical hours",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "schedule",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "number of Google queries on the topic of VPNs",
-   "page": 24,
-   "outcome_id": "o_vpn",
-   "measure": "Google searches for VPN services",
-   "unit": "percentage points",
-   "direction": "neutral",
-   "how_measured": "Google Trends query share",
+   "how_measured": "aggregated from Google Trends",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -602,32 +258,243 @@
    "check": "elsewhere"
   },
   {
-   "quote": "average treatment effect on the number of Italian TOR bridge users",
-   "page": 24,
-   "outcome_id": "o_tor",
-   "measure": "TOR bridge relay users",
+   "quote": "dard” TOR relays and of TOR bridge relays to examine whether there were changes in the use of, in particular, TOR bridge relays",
+   "page": 45,
+   "outcome_id": "O_tor",
+   "measure": "TOR bridge users",
    "unit": "log count",
    "direction": "neutral",
-   "how_measured": "TOR Metrics user count",
+   "how_measured": "aggregated from TOR Metrics",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "model_quote": "number of users of TOR bridge relays to examine whether there were changes in the use of, in particular, TOR bridge relays",
+   "check": "snapped"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e1",
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O1_full",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Overall",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O2_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output (Shen, 2023), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O3_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output (Holub & Thies, 2023), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O4_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Issue closed, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O5_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on PR merge ratio, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O6_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on PR opened, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O7_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Avg. lines added per opened PR, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O8_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Avg. lines added per merged PR, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O9_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Easy issue closed, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O10_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table C.2",
+    "Table C.3",
+    "Table C.8"
+   ],
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Interactive Activity, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O1_less",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Less experienced",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -636,40 +503,19 @@
     "Table C.2",
     "Table C.3",
     "Table C.8",
-    "Figure C.6"
+    "Figure 1"
    ],
-   "statement": "T1_AI vs C1 on Output, for Overall",
-   "check": "page"
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output, for Less experienced",
+   "check": "other_page"
   },
   {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e2",
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O1_exp",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
+   "outcome_id": "O1",
    "subgroup": "Experienced",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -678,19 +524,20 @@
     "Table 1",
     "Table C.2",
     "Table C.3",
-    "Table C.8"
+    "Table C.8",
+    "Figure C.4"
    ],
-   "statement": "T1_AI vs C1 on Output, for Experienced",
-   "check": "page"
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output, for Experienced",
+   "check": "other_page"
   },
   {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e4",
+   "quote": "Table 1 presents our baseline DID model estimates for the coefficient of interest bβ.",
+   "page": 10,
+   "estimand_id": "E_T1_O1_pkg",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_out",
+   "outcome_id": "O1",
    "subgroup": "Pkg. contributor",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -699,3338 +546,128 @@
     "Table 1",
     "Table C.2",
     "Table C.3",
-    "Table C.8"
+    "Table C.8",
+    "Figure C.5"
    ],
-   "statement": "T1_AI vs C1 on Output, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e7",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e8",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e15",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e26",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e29",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e30",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e31",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e32",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e34",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e35",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Overall",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Less experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Experienced",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 presents our baseline DID model estimates",
-   "page": 11,
-   "estimand_id": "e40",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table C.2",
-    "Table C.3",
-    "Table C.8"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Pkg. contributor",
-   "check": "page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e41",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_any",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Any Event, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e42",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_any",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Any Event, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e43",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_any",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Any Event, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e44",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_any",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Any Event, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e45",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_com",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Commit, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e46",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_com",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Commit, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e47",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_com",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Commit, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e48",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_com",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Commit, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e49",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merged, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e50",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merged, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e51",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merged, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e52",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merged, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e53",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r_ht",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio (Holub & Thies, 2023), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e54",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r_ht",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio (Holub & Thies, 2023), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e55",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r_ht",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio (Holub & Thies, 2023), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e56",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r_ht",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio (Holub & Thies, 2023), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e57",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_afe_m",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Avg. files edited per merged PR, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e58",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_afe_m",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Avg. files edited per merged PR, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e59",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_afe_m",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Avg. files edited per merged PR, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e60",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_afe_m",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Avg. files edited per merged PR, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e61",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_i",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Intensive), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e62",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_i",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Intensive), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e63",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_i",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Intensive), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e64",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_i",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Intensive), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e65",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh_i",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Shen, 2023) (Intensive), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e66",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh_i",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Shen, 2023) (Intensive), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e67",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh_i",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Shen, 2023) (Intensive), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e68",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh_i",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Shen, 2023) (Intensive), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e69",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht_i",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Holub & Thies, 2023) (Intensive), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e70",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht_i",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Holub & Thies, 2023) (Intensive), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e71",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht_i",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Holub & Thies, 2023) (Intensive), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e72",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht_i",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on Outputs (Holub & Thies, 2023) (Intensive), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e73",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_i",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs merged (Intensive), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e74",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_i",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs merged (Intensive), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_i",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs merged (Intensive), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e76",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_i",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs merged (Intensive), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e77",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro_i",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs opened (Intensive), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e78",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro_i",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs opened (Intensive), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e79",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro_i",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs opened (Intensive), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "we consider a number of additional outcomes",
-   "page": 11,
-   "estimand_id": "e80",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro_i",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.4"
-   ],
-   "statement": "T1_AI vs C1 on PRs opened (Intensive), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e81",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_a",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Any Activity), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e82",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_a",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Any Activity), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e83",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_a",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Any Activity), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e84",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_a",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Any Activity), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e85",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_a",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Any Activity), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e86",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_a",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Any Activity), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e87",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_a",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Any Activity), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e88",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_a",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Any Activity), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e89",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_a",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Any Activity), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e90",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_a",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Any Activity), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e91",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_a",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Any Activity), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e92",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_a",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Any Activity), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e93",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_a",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Any Activity), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e94",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_a",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Any Activity), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e95",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_a",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Any Activity), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e96",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_a",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Any Activity), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e97",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_a",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Any Activity), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e98",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_a",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Any Activity), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e99",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_a",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Any Activity), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e100",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_a",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Any Activity), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e101",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_p",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Productive Activities), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e102",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_p",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Productive Activities), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e103",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_p",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Productive Activities), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e104",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_wh_p",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on “Work” hours (Productive Activities), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e105",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_p",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Productive Activities), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e106",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_p",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Productive Activities), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e107",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_p",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Productive Activities), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e108",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fa_p",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on First activity (Productive Activities), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e109",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_p",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Productive Activities), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e110",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_p",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Productive Activities), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e111",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_p",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Productive Activities), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e112",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_la_p",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Last activity (Productive Activities), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e113",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_p",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Productive Activities), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e114",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_p",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Productive Activities), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e115",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_p",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Productive Activities), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e116",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua10_p",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (10th %tile) (Productive Activities), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e117",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_p",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Productive Activities), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e118",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_p",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Productive Activities), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e119",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_p",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Productive Activities), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "Table C.7: Effect of ChatGPT Ban on Working Activity",
-   "page": 40,
-   "estimand_id": "e120",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ua25_p",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C.7"
-   ],
-   "statement": "T1_AI vs C1 on Unusual activity (25th %tile) (Productive Activities), for Pkg. contributor",
+   "statement": "In Task_1, Access to ChatGPT versus ChatGPT ban on Output, for Pkg. contributor",
    "check": "other_page"
   },
   {
-   "quote": "The results in Table D.2 largely confirm the patterns",
+   "quote": "The results in Table D.2 largely confirm the patterns from our baseline, user-level, analysis.",
    "page": 12,
-   "estimand_id": "e121",
+   "estimand_id": "E_T2_O1_full",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Overall",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table D.2"
    ],
-   "statement": "T1_AI vs C1 on Output, for Overall",
+   "statement": "In Task_2, Access to ChatGPT versus ChatGPT ban on Output, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "The results in Table D.2 largely confirm the patterns",
+   "quote": "we find additional support for the negative effect of the ban on experienced users when conditioning on programming language and restrict our attention to highly complex official package repositories (Table D.3).",
    "page": 12,
-   "estimand_id": "e122",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e123",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e124",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e125",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e126",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e127",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e128",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e129",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e130",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e131",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e132",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e133",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e134",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e135",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e136",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e137",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e138",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e139",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e140",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e141",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e142",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e143",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e144",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pro",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on PR opened, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e145",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e146",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e147",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e148",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_o",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per opened PR, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e149",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e150",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e151",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e152",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ala_m",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Avg. lines added per merged PR, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e153",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e154",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e155",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e156",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_esi",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Easy issue closed, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e157",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e158",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e159",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "The results in Table D.2 largely confirm the patterns",
-   "page": 12,
-   "estimand_id": "e160",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_int",
-   "subgroup": "Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.2"
-   ],
-   "statement": "T1_AI vs C1 on Interactive Activity, for Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e161",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "PyPI Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output, for PyPI Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e162",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "PyPI Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output, for PyPI Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e163",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "PyPI Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output, for PyPI Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e164",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out",
-   "subgroup": "PyPI Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output, for PyPI Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e165",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "PyPI Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for PyPI Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e166",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "PyPI Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for PyPI Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e167",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "PyPI Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for PyPI Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e168",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_sh",
-   "subgroup": "PyPI Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Shen, 2023), for PyPI Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e169",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "PyPI Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for PyPI Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e170",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "PyPI Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for PyPI Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e171",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "PyPI Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for PyPI Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e172",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_out_ht",
-   "subgroup": "PyPI Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Output (Holub & Thies, 2023), for PyPI Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e173",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "PyPI Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for PyPI Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e174",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "PyPI Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for PyPI Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e175",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "PyPI Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for PyPI Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e176",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_iss",
-   "subgroup": "PyPI Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on Issue closed, for PyPI Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e177",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "PyPI Overall",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for PyPI Overall",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e178",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "PyPI Less experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for PyPI Less experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e179",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "PyPI Experienced",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for PyPI Experienced",
-   "check": "other_page"
-  },
-  {
-   "quote": "restrict our attention to highly complex official package repositories",
-   "page": 12,
-   "estimand_id": "e180",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_prm_r",
-   "subgroup": "PyPI Pkg. contributor",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.3"
-   ],
-   "statement": "T1_AI vs C1 on PR merge ratio, for PyPI Pkg. contributor",
-   "check": "other_page"
-  },
-  {
-   "quote": "The top panel in Figure E.2 presents the effect",
-   "page": 24,
-   "estimand_id": "e181",
+   "estimand_id": "E_T3_O1_exp",
    "task_id": "T3",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "o_vpn",
-   "subgroup": "Overall",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.3"
+   ],
+   "statement": "In Task_3, Access to ChatGPT versus ChatGPT ban on Output, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "To estimate the average treatment effect of the ChatGPT ban on users from Italy, we apply the generalized synthetic control method proposed by Xu (2017).",
+   "page": 23,
+   "estimand_id": "E_T4_vpn",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_vpn",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure E.2"
    ],
-   "statement": "T3_AI vs C3 on Google searches for VPN services, for Overall",
+   "statement": "In Task_4, Access to ChatGPT versus ChatGPT ban on VPN searches, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The estimated effect on April 3 is sizeable",
+   "quote": "To investigate whether the ban actually led to behavioral changes among Italian users, we look at an alternative outcome: the log number of TOR users.",
    "page": 24,
-   "estimand_id": "e182",
-   "task_id": "T3",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "o_vpn",
-   "subgroup": "Overall",
-   "horizon": "April 3",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "T3_AI vs C3 on Google searches for VPN services, for Overall, at April 3",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "average treatment effect on the number of Italian TOR bridge users is positive",
-   "page": 24,
-   "estimand_id": "e183",
-   "task_id": "T3",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "o_tor",
-   "subgroup": "Overall",
+   "estimand_id": "E_T4_tor",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_tor",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure E.2"
    ],
-   "statement": "T3_AI vs C3 on TOR bridge relay users, for Overall",
+   "statement": "In Task_4, Access to ChatGPT versus ChatGPT ban on TOR bridge users, for full sample",
    "check": "elsewhere"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "The “Less experienced” sample includes all Github user accounts created after or in 2017 (median)",
+   "page": 19,
+   "label": "Less experienced",
+   "task_ids": [
+    "Task_1",
+    "Task_2",
+    "Task_3"
+   ],
+   "definition": "GitHub user accounts created after or in 2017",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "the “Experienced” sample comprises all GitHub user accounts created before 2017.",
+   "page": 19,
+   "label": "Experienced",
+   "task_ids": [
+    "Task_1",
+    "Task_2",
+    "Task_3"
+   ],
+   "definition": "GitHub user accounts created before 2017",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "The “Pkg. contributor” sample comprises all GitHub user accounts that are the owner and/or contributor to a (analytical) programming package repository.",
+   "page": 19,
+   "label": "Pkg. contributor",
+   "task_ids": [
+    "Task_1",
+    "Task_2",
+    "Task_3"
+   ],
+   "definition": "owner and/or contributor to a (analytical) programming package repository",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  }
+ ],
+ "horizons": []
 }

@@ -2,34 +2,33 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "We observe a panel of 2,094 providers, from which a subset adopted the tool at different points between April 2023 and July 2024, and link detailed adoption and usage data to operational outcomes",
-   "page": 3,
+   "quote": "identify the causal impact of ambient AI documentation on provider efficiency and productivity",
+   "page": 15,
    "_check": "page"
   },
   "research_design": {
    "value": "observational",
-   "quote": "Adoption of the tool was voluntary during the study period. While voluntary adoption introduces potential selection bias... we address these concerns in detail in §5.2",
+   "quote": "Adoption of the tool was voluntary during the study period.",
    "page": 12,
    "proposed": null,
-   "_check": "fragments"
+   "_check": "page"
   },
   "identification_strategy": {
    "value": "difference_in_differences",
-   "quote": "the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator estimator. This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window",
+   "quote": "employ the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator",
    "page": 15,
    "proposed": null,
-   "model_quote": "we employ the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator. This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window.",
    "_check": "page"
   },
   "experimental_design": {
-   "value": "within_person",
-   "quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+   "value": "across_person",
+   "quote": "we compare early adopters against two control groups: providers who had not yet adopted the tool ... and providers who never adopted the tool",
    "page": 12,
-   "_check": "page"
+   "_check": "fragments"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "The primary data source is the system’s EHR, which records provider activities at the provider-month level.",
+   "quote": "records provider activities at the provider-month level",
    "page": 12,
    "proposed": null,
    "_check": "page"
@@ -38,21 +37,21 @@
    "value": [
     "private_admin_data"
    ],
-   "quote": "Our dataset integrates multiple tables — covering AI tool usage, EHR interactions, financial outcomes, and provider characteristics — sourced from different operational systems within the healthcare system.",
-   "page": 13,
+   "quote": "The primary data source is the system’s EHR, which records provider activities at the provider-month level.",
+   "page": 12,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": 2023,
-   "quote": "The study period spans April 2023 to July 2024, yielding 15 months of longitudinal observation",
+   "quote": "The study period spans April 2023 to July 2024",
    "page": 12,
    "_check": "page"
   },
   "period_start_month": 4,
   "period_end_year": {
    "value": 2024,
-   "quote": "The study period spans April 2023 to July 2024, yielding 15 months of longitudinal observation",
+   "quote": "The study period spans April 2023 to July 2024",
    "page": 12,
    "_check": "page"
   },
@@ -68,6 +67,16 @@
    "quote": "",
    "page": 1
   },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
   "incentivized": {
    "value": "not_stated",
    "quote": "",
@@ -75,8 +84,8 @@
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "will the benefits be immediate and operationally meaningful, or will they be delayed and heterogeneous if at all?",
-   "page": 2,
+   "quote": "identify the causal impact of ambient AI documentation on provider efficiency and productivity",
+   "page": 15,
    "proposed": null,
    "_check": "page"
   },
@@ -90,106 +99,105 @@
    "value": [
     "supply"
    ],
-   "quote": "will the benefits be immediate and operationally meaningful, or will they be delayed and heterogeneous if at all?",
-   "page": 2,
+   "quote": "identify the causal impact of ambient AI documentation on provider efficiency and productivity",
+   "page": 15,
    "_check": "page"
   },
-  "study_notes": "Staggered adoption of an ambient AI clinical documentation tool among healthcare providers over a 15-month period.",
+  "study_notes": "Data for August 2023 is excluded due to missing EHR activity records.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Research design and identification strategy clearly stated by the authors."
+    "notes": "The study unambiguously uses EHR data in an observational staggered DiD design assessing provider outcomes."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Outpatient clinical documentation",
+   "task_name": "clinical documentation in outpatient settings",
    "task_label": {
-    "value": "writing",
-    "quote": "The system processes the dialogue and, at the end of the encounter, generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan.",
-    "page": 6,
+    "value": "writing_editing",
+    "quote": "automatically generates a structured draft clinical note, which the provider then reviews and signs",
+    "page": 12,
     "proposed": null,
-    "_check": "not_found"
+    "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%), with the remaining 7.8% representing residents and fellows.",
+    "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
     "page": 12,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "The clinician then reviews the draft, makes edits as needed, and submits the note into the EHR.",
-    "page": 7,
+    "quote": "automatically generates a structured draft clinical note, which the provider then reviews and signs",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "co_present",
-    "quote": "The provider activates the tool at the start of the encounter, after which it listens passively in the background. By design, neither the clinician nor the patient is required to alter their normal interaction.",
-    "page": 6,
+    "quote": "listens passively to patient-provider encounters and automatically generates a structured draft clinical note",
+    "page": 12,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires a medical degree and specialized training to interpret patient encounters and complete clinical documentation correctly.",
-    "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
-    "page": 12,
-    "_check": "page"
+    "value": "Requires medical and clinical expertise to conduct patient consultations and finalize notes.",
+    "quote": "generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan.",
+    "page": 7,
+    "_check": "near_page"
    },
    "goal_path_specification": {
-    "value": "The objective is to produce a structured medical note from a clinical dialogue covering standard domains like history, assessment, and plan.",
-    "quote": "generated draft note. note organized in a clinically familiar structure, covering history, assessment, and plan",
+    "value": "Providers must capture the patient encounter into a standardized structured document encompassing diagnosis and a treatment plan.",
+    "quote": "generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan.",
     "page": 7,
-    "model_quote": "generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan.",
-    "_check": "page"
+    "_check": "near_page"
    },
    "interdependence": {
-    "value": "Each patient encounter generates an independent clinical note, though errors could affect subsequent patient care or billing outcomes.",
-    "quote": "because billing charges and RVUs are directly tied to the level of documented medical decision-making",
-    "page": 11,
+    "value": "The clinician completes the encounter and subsequently reviews and edits the note directly within the system.",
+    "quote": "The clinician then reviews the draft, makes edits as needed, and submits the note into the EHR.",
+    "page": 7,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Requires interaction with the patient during the encounter and interaction with the Electronic Health Record (EHR) system for documentation.",
-    "quote": "listens passively to patient-provider encounters and automatically generates a structured draft clinical note, which the provider then reviews and signs directly within the EHR.",
-    "page": 12,
+    "value": "Requires direct conversation with the patient and access to the EHR system.",
+    "quote": "naturalistic clinician-patient conversation into a structured clinical note",
+    "page": 6,
     "_check": "page"
    },
-   "task_notes": "Clinicians complete medical notes documenting outpatient clinical encounters.",
+   "task_notes": "Providers conduct patient visits and subsequently evaluate and record the clinical documentation. For the treated group, AI automates the drafting.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control (Never-treated / Not-yet-treated)",
+     "arm_label": "Never-treated providers",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "a control group of 1,692 providers who never adopted the tool during the study window. Our primary dependent variable is the log-transformed monthly documentation time",
+      "quote": "control group of 1,692 providers who never adopted the tool during the study window",
       "page": 15,
       "proposed": null
      },
      "sample_population": {
       "value": "providers who never adopted the tool during the study window",
-      "quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
+      "quote": "providers who never adopted the tool during the study window",
       "page": 15,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
-      "page": 15,
+      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%), with the remaining 7.8% representing residents and fellows.",
+      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
       "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Our study was conducted at a large East Coast healthcare system comprising a diverse network of outpatient clinical environments",
+      "quote": "Our study was conducted at a large East Coast healthcare system",
       "page": 12,
       "_check": "page"
      },
@@ -197,81 +205,87 @@
       "value": [
        "United States"
       ],
-      "quote": "Our study was conducted at a large East Coast healthcare system comprising a diverse network of outpatient clinical environments",
+      "quote": "Our study was conducted at a large East Coast healthcare system",
       "page": 12,
       "_check": "page"
      },
      "n_arm": {
       "value": 1692,
-      "quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
+      "quote": "control group of 1,692 providers who never adopted the tool during the study window",
       "page": 15
      },
      "arm_description": {
-      "value": "Providers who did not adopt the ambient AI documentation tool and continued to manually document clinical notes.",
-      "quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
+      "value": "Did not adopt the AI documentation tool during the study period.",
+      "quote": "providers who never adopted the tool during the study window",
       "page": 15
      },
-     "arm_notes": "Control group consists of providers who did not adopt the AI tool.",
+     "arm_notes": null,
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 15
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "",
+      "quote": "providers who never adopted the tool during the study window",
       "page": 15,
-      "proposed": null
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "is_agentic": {
       "value": null,
       "quote": "",
-      "page": 15
+      "page": 1
      },
      "ai_measure": {
       "value": null,
       "quote": "",
-      "page": 15
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as a no AI reference arm."
+       "notes": "Firmly described as a never-treated concurrent control group within the same organization."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Post-Adoption (AI Tool)",
+     "arm_label": "AI Adopters",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 13,
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
       "value": "providers who adopted the AI tool during the observation window",
-      "quote": "402 providers who adopted the tool at different time points during the observation window.",
-      "page": 13,
+      "quote": "402 adopted the AI tool during the observation window",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "402 providers who adopted the tool at different time points during the observation window.",
-      "page": 13,
+      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%), with the remaining 7.8% representing residents and fellows.",
+      "quote": "The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%)",
       "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Our study was conducted at a large East Coast healthcare system comprising a diverse network of outpatient clinical environments",
+      "quote": "Our study was conducted at a large East Coast healthcare system",
       "page": 12,
       "_check": "page"
      },
@@ -279,37 +293,43 @@
       "value": [
        "United States"
       ],
-      "quote": "Our study was conducted at a large East Coast healthcare system comprising a diverse network of outpatient clinical environments",
+      "quote": "Our study was conducted at a large East Coast healthcare system",
       "page": 12,
       "_check": "page"
      },
      "n_arm": {
       "value": 402,
-      "quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+      "quote": "402 adopted the AI tool during the observation window",
       "page": 12
      },
      "arm_description": {
-      "value": "Providers who adopted the ambient documentation tool that automatically generates structured draft clinical notes from the encounter.",
-      "quote": "402 providers who adopted the tool at different time points during the observation window.",
-      "page": 13
+      "value": "Adopted the ambient AI documentation tool with varying levels of utilization intensity.",
+      "quote": "402 adopted the AI tool during the observation window",
+      "page": 12
      },
-     "arm_notes": "Treatment group consists of AI adopters.",
+     "arm_notes": null,
      "ai_model": {
       "value": "ambient documentation tool",
-      "quote": "The focal technology is the ambient documentation tool described in Section 2. Briefly, the tool operates via a mobile application that listens passively",
+      "quote": "The focal technology is the ambient documentation tool",
       "page": 12,
       "_check": "page"
      },
      "ai_role": {
       "value": "human_review",
-      "quote": "automatically generates a structured draft clinical note, which the provider then reviews and signs directly within the EHR.",
+      "quote": "automatically generates a structured draft clinical note, which the provider then reviews and signs",
       "page": 12,
       "proposed": null,
       "_check": "page"
      },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Adoption of the tool was voluntary during the study period.",
+      "page": 12,
+      "_check": "page"
+     },
      "is_agentic": {
       "value": false,
-      "quote": "listens passively to patient-provider encounters and automatically generates a structured draft clinical note, which the provider then reviews",
+      "quote": "listens passively to patient-provider encounters and automatically generates a structured draft clinical note",
       "page": 12,
       "_check": "page"
      },
@@ -322,7 +342,7 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described treatment arm."
+       "notes": "Treatment usage and technology role are explicitly described."
       }
      }
     }
@@ -330,11 +350,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task and complexity well described in the text."
+     "notes": "The primary clinical documentation tasks are standard."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear descriptions for the rubric."
+     "notes": "Routine healthcare workflows mapping straightforwardly onto the complexity codes."
     }
    }
   }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI Enhances Team Performance and Reduces Need for Traditional Teams (1942be59817d)
 
-Four passes run 2026-11-17 06:37 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 47,736 input and 12,781 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:46 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 51,585 input and 15,470 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,87 +8,77 @@ Four passes run 2026-11-17 06:37 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Content generation and strategy development | Two professional tasks pooled together: generating articles on career development and developing a digital transformation strategy. | Working professionals spanning various industries and college students. | p. 9 ✓ “The experiment encompassed two tasks: a content generating tasks that required participants to create a series of in-depth articles on college students’ job hunting and career development, and a strategy development task” |
+| T1 | Experiment I tasks | pooled over a content generation task and a strategy development task for teams | 435 working professionals spanning various industries... in addition to college students | p. 11 ✓ “observational samples from 122 teams, each completing two tasks” |
+| T2 | Pooled experiments | pooled over T1 and a replication of the same work with individual participants | 139 individuals from Experiment II and 122 teams from Experiment I | p. 11 ✓ “we employed OLS regression on a dataset that included 139 individuals from Experiment II and 122 teams from Experiment I” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Human-Only Team | Teams working without AI assistance | Teams of working professionals and college students | 42 | p. 34 ✓ “Human-Only Team (N=42)” | p. 9 ✓ “the human-only team condition, where teams operated without AI assistance” |
-| C2 | T1 | yes | other_ai | Single-AI Team (Reference) | Team provided with a single ChatGPT 4.0 touchpoint | Teams of working professionals and college students | 41 | p. 34 ✓ “Single-AI Team (N=41)” | p. 9 ✓ “the single-AI team condition, where the team was provided with only a single ChatGPT4.0 touchpoint” |
-| C3 | T1 | yes | other_ai | AI Team (Single & Multiple) Reference | Teams provided with either a single or multiple ChatGPT 4.0 touchpoints | Teams of working professionals and college students | 80 | p. 53 ✓ “Table 17 ... N 80” | p. 37 ✓ “Generative AI Integration and Team Performance (Experiment I, including AI team and human-only team conditions)” |
-| T1 | T1 |  |  | Single-AI Team | Team provided with a single ChatGPT 4.0 touchpoint | Teams of working professionals and college students | 41 | p. 34 ✓ “Single-AI Team (N=41)” | p. 9 ✓ “the single-AI team condition, where the team was provided with only a single ChatGPT4.0 touchpoint” |
-| T2 | T1 |  |  | Multiple-AI Team | Team provided with as many ChatGPT 4.0 touchpoints as team members | Teams of working professionals and college students | 39 | p. 34 ✓ “Multiple-AI Team (N=39)” | p. 9 ✓ “the multiple-AI team condition, where the team was provided with as many ChatGPT4.0 touchpoints as there were team members” |
-| T3 | T1 |  |  | AI Team (Single & Multiple) | Teams provided with either a single or multiple ChatGPT 4.0 touchpoints | Teams of working professionals and college students | 80 | p. 53 ✓ “Table 17 ... N 80” | p. 6 ✓ “AI-assisted teams consistently outperformed human-only teams across all performance dimensions.” |
-| T4 | T1 |  |  | Individual-AI Pair | Individuals working alone with a single ChatGPT 4.0 touchpoint | Working professionals and college students | 139 | p. 36 ✓ “Individual-AI Pair (N=139)” | p. 11 ✓ “In this phase, individuals paired with AI undertook the same tasks as those performed by teams” |
+| C | T1, T2 | yes | no_ai_concurrent | human-only team condition | teams operated without AI assistance | working professionals spanning various industries... in addition to college students | 142 | p. 26 ✓ “the human-only team condition (142 participants)” | p. 9 ✓ “the human-only team condition, where teams operated without AI assistance” |
+| C2 | T1 | yes | other_ai | single-AI team condition | the team was provided with only a single ChatGPT4.0 touchpoint | working professionals spanning various industries... in addition to college students | 150 | p. 26 ✓ “the single-AI team condition (150 participants, with only a single ChatGPT 4.0 touchpoint).” | p. 9 ✓ “the single-AI team condition, where the team was provided with only a single ChatGPT4.0 touchpoint” |
+| T1 | T1 |  |  | multiple-AI team condition | the team was provided with as many ChatGPT4.0 touchpoints as there were team members | working professionals spanning various industries... in addition to college students | 143 | p. 26 ✓ “the multiple-AI team condition (143 participants, with as many ChatGPT 4.0 touchpoints as team members)” | p. 9 ✓ “the multiple-AI team condition, where the team was provided with as many ChatGPT4.0 touchpoints as there were team members” |
+| C3 | T1, T2 | yes | other_ai | AI team (Single & Multiple) | teams equipped with AI assistance, either as a single AI or multiple AIs | working professionals spanning various industries... in addition to college students |  |  | p. 12 ✓ “teams equipped with AI assistance, either as a single AI or multiple AIs” |
+| T2 | T2 |  |  | Individual-AI pair | individuals paired with AI undertook the same tasks as those performed by teams | a diverse cohort of 139 participants | 139 | p. 11 ✓ “We enlisted a diverse cohort of 139 participants to our behavior lab.” | p. 11 ✓ “In this phase, individuals paired with AI undertook the same tasks as those performed by teams” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| overall | Overall quality | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by independent judges | p. 10 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one” |
-| novelty | Novelty | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by independent judges | p. 10 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one” |
-| usefulness | Usefulness | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by independent judges | p. 10 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one” |
-| time | Task Completion Time | time | down | performance | duration | productivity_time | worker | measured time to complete task | p. 17 ✓ “we also examined task efficiency across different conditions, with task completion time serving as the dependent variable.” |
-| coordination | Team Coordination | scale | up | subjective |  | secondary_outcome | worker | self-reported in post-experiment questionnaire | p. 10 ✓ “participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination” |
-| potency | Team Potency | scale | up | subjective |  | secondary_outcome | worker | self-reported in post-experiment questionnaire | p. 10 ✓ “participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency” |
-| elaboration | Team Information Elaboration | scale | up | subjective |  | secondary_outcome | worker | self-reported in post-experiment questionnaire | p. 10 ✓ “capture their perceptions towards team processes, including team coordination, potency, information elaboration” |
-| satisfaction | Team Satisfaction | scale | up | subjective |  | secondary_outcome | worker | self-reported in post-experiment questionnaire | p. 10 ✓ “capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction” |
+| O1 | overall quality | scale from 1 to 10 | up | performance | rating | productivity_quality | output | Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten | p. 10 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten” |
+| O2 | novelty | scale from 1 to 10 | up | performance | rating | productivity_quality | output | Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness | p. 12 ✓ “Models 3 and 5 reveal that AI positively influences both the novelty (β = 0.344, p < .05) and usefulness” |
+| O3 | usefulness | scale from 1 to 10 | up | performance | rating | productivity_quality | output | Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness | p. 11 ✓ “The reliability of the evaluations was confirmed with Cronbach’s alpha values of 0.770, 0.766, and 0.759 for overall quality, novelty, and usefulness, respectively.” |
+| O4 | task completion time |  | down | performance | duration | productivity_time | worker | task completion time serving as the dependent variable | p. 17 ✓ “we also examined task efficiency across different conditions, with task completion time serving as the dependent variable.” |
+| O5 | Team Coordination | scale | up | subjective |  | secondary_outcome | worker | participants filled out a post-experiment questionnaire to capture their perceptions towards team processes | p. 10 ✓ “participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction” |
+| O6 | Team Potency | scale | up | subjective |  | secondary_outcome | worker | post-experiment questionnaire | p. 20 ✓ “Specifically, AI teams significantly enhanced team potency (β = 0.313, p < .05) and team satisfaction” |
+| O7 | Team Information Elaboration | scale | up | subjective |  | secondary_outcome | worker | post-experiment questionnaire | p. 20 ✓ “while their effects on team coordination (β = 0.010, p > .10) and team information elaboration (β = 0.105, p > .10) were not significant.” |
+| O8 | Team Satisfaction | scale | up | subjective |  | secondary_outcome | worker | post-experiment questionnaire | p. 20 ✓ “These findings underscore that generative AI integration significantly boosts team morale by enhancing members’ shared perceptions of confidence and satisfaction” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T3 vs C | overall | Full sample |  | ai_vs_no_ai |  | Table 1, Figure 2, Figure 3, Table 6, Figure 7, Figure 8 | In task1, T3_ai_team versus C1_human on overall, for Full sample | p. 37 ✓ “Table 1 Generative AI Integration and Team Performance (Experiment I, including AI team and human-only team conditions)” |
-| E2 | T1 | T3 vs C | novelty | Full sample |  | ai_vs_no_ai |  | Table 1, Figure 2, Figure 3, Table 6, Figure 7, Figure 8 | In task1, T3_ai_team versus C1_human on novelty, for Full sample | p. 37 ✓ “Table 1 Generative AI Integration and Team Performance (Experiment I, including AI team and human-only team conditions)” |
-| E3 | T1 | T3 vs C | usefulness | Full sample |  | ai_vs_no_ai |  | Table 1, Figure 2, Figure 3, Table 6, Figure 7, Figure 8 | In task1, T3_ai_team versus C1_human on usefulness, for Full sample | p. 37 ✓ “Table 1 Generative AI Integration and Team Performance (Experiment I, including AI team and human-only team conditions)” |
-| E4 | T1 | T3 vs C | overall | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T3_ai_team versus C1_human on overall, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E5 | T1 | T3 vs C | novelty | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T3_ai_team versus C1_human on novelty, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E6 | T1 | T3 vs C | usefulness | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T3_ai_team versus C1_human on usefulness, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E7 | T1 | T1 vs C | overall | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T1_single versus C1_human on overall, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E8 | T1 | T1 vs C | novelty | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T1_single versus C1_human on novelty, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E9 | T1 | T1 vs C | usefulness | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T1_single versus C1_human on usefulness, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E10 | T1 | T2 vs C | overall | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T2_multiple versus C1_human on overall, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E11 | T1 | T2 vs C | novelty | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T2_multiple versus C1_human on novelty, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E12 | T1 | T2 vs C | usefulness | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In task1, T2_multiple versus C1_human on usefulness, for Full sample | p. 38 ✓ “Table 2 Generative AI Integration and Team Performance (Experiment I, including single-AI team, multiple-AI team and human-only team conditions)” |
-| E13 | T1 | T2 vs C2 | overall | Full sample |  | dose |  | Table 3, Table 4, Figure 2, Figure 4, Figure 5 | In task1, T2_multiple versus C2_single on overall, for Full sample | p. 39 ✓ “Table 3 Generative AI Integration and Team Performance (Experiment I, only AI team)” |
-| E14 | T1 | T2 vs C2 | novelty | Full sample |  | dose |  | Table 3, Table 4, Figure 2, Figure 4, Figure 5 | In task1, T2_multiple versus C2_single on novelty, for Full sample | p. 39 ✓ “Table 3 Generative AI Integration and Team Performance (Experiment I, only AI team)” |
-| E15 | T1 | T2 vs C2 | usefulness | Full sample |  | dose |  | Table 3, Table 4, Figure 2, Figure 4, Figure 5 | In task1, T2_multiple versus C2_single on usefulness, for Full sample | p. 39 ✓ “Table 3 Generative AI Integration and Team Performance (Experiment I, only AI team)” |
-| E16 | T1 | T2 vs C2 | overall | Team IQ interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on overall, for Team IQ interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E17 | T1 | T2 vs C2 | novelty | Team IQ interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on novelty, for Team IQ interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E18 | T1 | T2 vs C2 | usefulness | Team IQ interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on usefulness, for Team IQ interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E19 | T1 | T2 vs C2 | overall | Team size interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on overall, for Team size interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E20 | T1 | T2 vs C2 | novelty | Team size interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on novelty, for Team size interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E21 | T1 | T2 vs C2 | usefulness | Team size interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on usefulness, for Team size interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E22 | T1 | T2 vs C2 | overall | Team familiarity interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on overall, for Team familiarity interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E23 | T1 | T2 vs C2 | novelty | Team familiarity interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on novelty, for Team familiarity interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E24 | T1 | T2 vs C2 | usefulness | Team familiarity interaction |  | interaction |  | Table 5, Figure 6 | In task1, T2_multiple versus C2_single on usefulness, for Team familiarity interaction | p. 41 ✓ “Table 5 Heterogeneity effects (Experiment I, only AI team)” |
-| E25 | T1 | T4 vs C | overall | Full sample |  | ai_vs_no_ai |  | Table 6, Figure 7, Figure 8, Figure 1 | In task1, T4_individual versus C1_human on overall, for Full sample | p. 42 ✓ “Table 6 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ)” |
-| E26 | T1 | T4 vs C | novelty | Full sample |  | ai_vs_no_ai |  | Table 6, Figure 7, Figure 8, Figure 1 | In task1, T4_individual versus C1_human on novelty, for Full sample | p. 42 ✓ “Table 6 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ)” |
-| E27 | T1 | T4 vs C | usefulness | Full sample |  | ai_vs_no_ai |  | Table 6, Figure 7, Figure 8, Figure 1 | In task1, T4_individual versus C1_human on usefulness, for Full sample | p. 42 ✓ “Table 6 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ)” |
-| E28 | T1 | T4 vs C | overall | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T4_individual versus C1_human on overall, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E29 | T1 | T4 vs C | novelty | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T4_individual versus C1_human on novelty, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E30 | T1 | T4 vs C | usefulness | Full sample (controlled for time) |  | ai_vs_no_ai |  | Table 9, Table 10, Figure 8 | In task1, T4_individual versus C1_human on usefulness, for Full sample (controlled for time) | p. 45 ✓ “Table 9 Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, control task completion time)” |
-| E31 | T1 | T4 vs C3 | overall | Full sample |  | ai_vs_ai |  | Figure 2 | In task1, T4_individual versus C3_ai_team on overall, for Full sample | p. 55 ✓ “Figure 2 Relative Distribution of Individual-AI Pair and AI Team (Single & Multiple) Conditions” |
-| E32 | T1 | T4 vs C3 | novelty | Full sample |  | ai_vs_ai |  | Figure 2 | In task1, T4_individual versus C3_ai_team on novelty, for Full sample | p. 55 ✓ “Figure 2 Relative Distribution of Individual-AI Pair and AI Team (Single & Multiple) Conditions” |
-| E33 | T1 | T4 vs C3 | usefulness | Full sample |  | ai_vs_ai |  | Figure 2 | In task1, T4_individual versus C3_ai_team on usefulness, for Full sample | p. 55 ✓ “Figure 2 Relative Distribution of Individual-AI Pair and AI Team (Single & Multiple) Conditions” |
-| E34 | T1 | T3 vs C | time | Full sample |  | ai_vs_no_ai |  | Table 7, Table 8 | In task1, T3_ai_team versus C1_human on time, for Full sample | p. 43 ✓ “Table 7 Task Completion Time for Different Conditions” |
-| E35 | T1 | T2 vs C2 | time | Full sample |  | dose |  | Table 7 | In task1, T2_multiple versus C2_single on time, for Full sample | p. 43 ✓ “Table 7 Task Completion Time for Different Conditions” |
-| E36 | T1 | T4 vs C | time | Full sample |  | ai_vs_no_ai |  | Table 7 | In task1, T4_individual versus C1_human on time, for Full sample | p. 43 ✓ “Table 7 Task Completion Time for Different Conditions” |
-| E37 | T1 | T4 vs C | overall | CEM sample |  | ai_vs_no_ai |  | Table 11 | In task1, T4_individual versus C1_human on overall, for CEM sample | p. 47 ✓ “Table 11 Human-Only Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E38 | T1 | T4 vs C | novelty | CEM sample |  | ai_vs_no_ai |  | Table 11 | In task1, T4_individual versus C1_human on novelty, for CEM sample | p. 47 ✓ “Table 11 Human-Only Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E39 | T1 | T4 vs C | usefulness | CEM sample |  | ai_vs_no_ai |  | Table 11 | In task1, T4_individual versus C1_human on usefulness, for CEM sample | p. 47 ✓ “Table 11 Human-Only Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E40 | T1 | T4 vs C3 | overall | CEM sample |  | ai_vs_ai |  | Table 12 | In task1, T4_individual versus C3_ai_team on overall, for CEM sample | p. 48 ✓ “Table 12 AI Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E41 | T1 | T4 vs C3 | novelty | CEM sample |  | ai_vs_ai |  | Table 12 | In task1, T4_individual versus C3_ai_team on novelty, for CEM sample | p. 48 ✓ “Table 12 AI Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E42 | T1 | T4 vs C3 | usefulness | CEM sample |  | ai_vs_ai |  | Table 12 | In task1, T4_individual versus C3_ai_team on usefulness, for CEM sample | p. 48 ✓ “Table 12 AI Team Performance VS Individual-AI Pair Performance (Experiment Ⅱ, CEM Sample)” |
-| E43 | T1 | T3 vs C | coordination | Full sample |  | ai_vs_no_ai |  | Table 16 | In task1, T3_ai_team versus C1_human on coordination, for Full sample | p. 52 ✓ “Table 16 Generative AI Integration and Team Process (Experiment I, including human-only team condition)” |
-| E44 | T1 | T3 vs C | potency | Full sample |  | ai_vs_no_ai |  | Table 16 | In task1, T3_ai_team versus C1_human on potency, for Full sample | p. 52 ✓ “Table 16 Generative AI Integration and Team Process (Experiment I, including human-only team condition)” |
-| E45 | T1 | T3 vs C | elaboration | Full sample |  | ai_vs_no_ai |  | Table 16 | In task1, T3_ai_team versus C1_human on elaboration, for Full sample | p. 52 ✓ “Table 16 Generative AI Integration and Team Process (Experiment I, including human-only team condition)” |
-| E46 | T1 | T3 vs C | satisfaction | Full sample |  | ai_vs_no_ai |  | Table 16 | In task1, T3_ai_team versus C1_human on satisfaction, for Full sample | p. 52 ✓ “Table 16 Generative AI Integration and Team Process (Experiment I, including human-only team condition)” |
-| E47 | T1 | T2 vs C2 | coordination | Full sample |  | dose |  | Table 17 | In task1, T2_multiple versus C2_single on coordination, for Full sample | p. 53 ✓ “Table 17 Generative AI Integration and Team Process (Experiment I, only AI team)” |
-| E48 | T1 | T2 vs C2 | potency | Full sample |  | dose |  | Table 17 | In task1, T2_multiple versus C2_single on potency, for Full sample | p. 53 ✓ “Table 17 Generative AI Integration and Team Process (Experiment I, only AI team)” |
-| E49 | T1 | T2 vs C2 | elaboration | Full sample |  | dose |  | Table 17 | In task1, T2_multiple versus C2_single on elaboration, for Full sample | p. 53 ✓ “Table 17 Generative AI Integration and Team Process (Experiment I, only AI team)” |
-| E50 | T1 | T2 vs C2 | satisfaction | Full sample |  | dose |  | Table 17 | In task1, T2_multiple versus C2_single on satisfaction, for Full sample | p. 53 ✓ “Table 17 Generative AI Integration and Team Process (Experiment I, only AI team)” |
+| E_O1_1 | T1 | C3 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 1, Figure 3 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on overall quality. | p. 12 ✓ “Model 2 indicates a significant enhancement in overall quality when AI is utilized” |
+| E_O1_2 | T2 | C3 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10 | In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on overall quality. | p. 16 ✓ “The effects between AI teams (single & multiple) are similar to those in Figure 2.” |
+| E_O1_3 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, single-AI team condition versus human-only team condition on overall quality. | p. 12 ✓ “Specifically, single-AI team and multiple-AI team conditions demonstrated superior performance in overall quality” |
+| E_O1_4 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, multiple-AI team condition versus human-only team condition on overall quality. | p. 6 ✓ “AI-assisted teams consistently outperformed human-only teams across all performance dimensions.” |
+| E_O1_5 | T1 | T1 vs C2 | O1 | full sample |  | dose |  | Table 3, Figure 4, Table 4, Figure 5 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality. | p. 13 ✓ “our analysis reveals that the presence of multiple AIs did not substantially change the overall quality of outcomes (β = -0.020, p > .10)” |
+| E_O1_6 | T1 | T1 vs C2 | O1 | high Team IQ vs low Team IQ |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team IQ vs low Team IQ. | p. 15 ✓ “the interaction between multiple AI units and team IQ had a notable positive impact on Overall (β = 0.279, p < .10)” |
+| E_O1_7 | T1 | T1 vs C2 | O1 | high Team size vs low Team size |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team size vs low Team size. | p. 15 ✓ “enhancing Overall (β = 0.288, p < .05), Novelty (β = 0.235, p < .10), and Usefulness (β = 0.252, p < .10)” |
+| E_O1_8 | T1 | T1 vs C2 | O1 | high Team familiarity vs low Team familiarity |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team familiarity vs low Team familiarity. | p. 15 ✗ “Furthermore, the interaction with team familiarity also yielded positive effects on Overall (β = 0.248, p < .10)” |
+| E_O1_9 | T2 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10, Table 11, Figure 7, Figure 1 | In Pooled experiments, Individual-AI pair versus human-only team condition on overall quality. | p. 16 ✓ “individual-AI pairs showed a notable underperformance across all metrics, with negative impacts on Overall (β = -0.378, p < .05)” |
+| E_O1_10 | T2 | T2 vs C3 | O1 | full sample |  | ai_vs_ai |  | Table 12, Figure 2 | In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on overall quality. | p. 17 ✓ “individual-AI pairs exhibited a significantly greater likelihood of exceptionally low performance when compared to AI teams” |
+| E_O2_1 | T1 | C3 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 1, Figure 3 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on novelty. | p. 12 ✓ “explaining additional 3.7% variance in performance.” |
+| E_O2_2 | T2 | C3 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10 | In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on novelty. | p. 18 ✓ “While AI teams (single- and multiple-AI conditions) still shows significant positive impacts on Overall (β = 0.422, p < .01), Novelty (β = 0.372, p > .05)” |
+| E_O2_3 | T1 | C2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, single-AI team condition versus human-only team condition on novelty. | p. 12 ✓ “teams equipped with AI assistance, either as a single AI or multiple AIs, consistently outperformed teams without AI assistance.” |
+| E_O2_4 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, multiple-AI team condition versus human-only team condition on novelty. | p. 27 ✓ “In the chart, blue represents the Overall dimension, red represents the Novelty dimension, and green represents the Usefulness dimension.” |
+| E_O2_5 | T1 | T1 vs C2 | O2 | full sample |  | dose |  | Table 3, Figure 4, Table 4, Figure 5 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty. | p. 13 ✓ “while there was a slight increase in novelty (β = 0.052, p > .10) and a more noticeable improvement in usefulness” |
+| E_O2_6 | T1 | T1 vs C2 | O2 | high Team IQ vs low Team IQ |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team IQ vs low Team IQ. | p. 31 ✓ “For team IQ and team familiarity, the interaction is significant at p < .10” |
+| E_O2_7 | T1 | T1 vs C2 | O2 | high Team size vs low Team size |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team size vs low Team size. | p. 15 ✓ “indicating that larger teams could more effectively utilize additional AI touchpoints to boost these performance metrics.” |
+| E_O2_8 | T1 | T1 vs C2 | O2 | high Team familiarity vs low Team familiarity |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team familiarity vs low Team familiarity. | p. 16 ✓ “Novelty (β = 0.275, p < .10), and Usefulness (β = 0.278, p < .05), underscoring the advantage that well-acquainted teams have” |
+| E_O2_9 | T2 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10, Table 11, Figure 7, Figure 1 | In Pooled experiments, Individual-AI pair versus human-only team condition on novelty. | p. 16 ✓ “Novelty (β = -0.410, p < .01), and Usefulness (β = -0.438, p < .01).” |
+| E_O2_10 | T2 | T2 vs C3 | O2 | full sample |  | ai_vs_ai |  | Table 12, Figure 2 | In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on novelty. | p. 18 ✓ “individual-AI pairs show no significant impacts on Overall (β = -0.153, p > .10), Novelty (β = -0.173, p > .10)” |
+| E_O3_1 | T1 | C3 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 1, Figure 3 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on usefulness. | p. 12 ✗ “and usefulness (β = 0.250, p < .10), explaining an additional 2.5% and 1.4% variance in outcomes, respectively.” |
+| E_O3_2 | T2 | C3 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10 | In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on usefulness. | p. 18 ✓ “and Usefulness (β = 0.251, p < .10).” |
+| E_O3_3 | T1 | C2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, single-AI team condition versus human-only team condition on usefulness. | p. 12 ✓ “Similarly, in terms of novelty and usefulness, AI-assisted teams exhibited higher mean scores, indicating that the integration of AI” |
+| E_O3_4 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Experiment I tasks, multiple-AI team condition versus human-only team condition on usefulness. | p. 28 ✓ “The red vertical line at zero value serves as a reference line. The horizontal lines represent 95% confidence intervals.” |
+| E_O3_5 | T1 | T1 vs C2 | O3 | full sample |  | dose |  | Table 3, Figure 4, Table 4, Figure 5 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness. | p. 13 ✓ “and a more noticeable improvement in usefulness (β = 0.092, p > .10), these effects did not achieve statistical significance” |
+| E_O3_6 | T1 | T1 vs C2 | O3 | high Team IQ vs low Team IQ |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team IQ vs low Team IQ. | p. 15 ✓ “and Usefulness (β = 0.243, p < .10), suggesting that teams with superior cognitive resources are better equipped” |
+| E_O3_7 | T1 | T1 vs C2 | O3 | high Team size vs low Team size |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team size vs low Team size. | p. 15 ✓ “and Usefulness (β = 0.252, p < .10), indicating that larger teams could more effectively utilize additional AI touchpoints” |
+| E_O3_8 | T1 | T1 vs C2 | O3 | high Team familiarity vs low Team familiarity |  | interaction |  | Table 5, Figure 6 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team familiarity vs low Team familiarity. | p. 16 ✓ “and Usefulness (β = 0.278, p < .05), underscoring the advantage that well-acquainted teams have in integrating and leveraging multiple AI units.” |
+| E_O3_9 | T2 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 6, Figure 8, Table 9, Table 10, Table 11, Figure 7, Figure 1 | In Pooled experiments, Individual-AI pair versus human-only team condition on usefulness. | p. 16 ✓ “This suggests that individual-AI pairs are less effective than both human-only and AI-enhanced team settings.” |
+| E_O3_10 | T2 | T2 vs C3 | O3 | full sample |  | ai_vs_ai |  | Table 12, Figure 2 | In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on usefulness. | p. 18 ✓ “and Usefulness (β = -0.188, p > .10).” |
+| E_O4_1 | T1 | C3 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on task completion time. | p. 17 ✓ “The results indicate no significant difference in task completion time between AI teams and human-only teams (β = 0.037, p > .10).” |
+| E_O4_2 | T1 | T1 vs C2 | O4 | full sample |  | dose |  | Table 7 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on task completion time. | p. 17 ✓ “The results suggest that multiple-AI teams take more time to complete tasks, indicating relatively lower efficiency compared to single-AI teams” |
+| E_O4_3 | T2 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 7 | In Pooled experiments, Individual-AI pair versus human-only team condition on task completion time. | p. 18 ✓ “the individual-AI pair condition demonstrated significantly higher efficiency, completing tasks in less time (Model 3, β = -0.659, p < .01).” |
+| E_O5_1 | T1 | C3 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 16 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Coordination. | p. 20 ✓ “while their effects on team coordination (β = 0.010, p > .10)” |
+| E_O5_2 | T1 | T1 vs C2 | O5 | full sample |  | dose |  | Table 17 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Coordination. | p. 20 ✓ “According to the results in Table 17 in Appendix B, no significant differences were found in team dynamics.” |
+| E_O6_1 | T1 | C3 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 16 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Potency. | p. 20 ✓ “Specifically, AI teams significantly enhanced team potency (β = 0.313, p < .05)” |
+| E_O6_2 | T1 | T1 vs C2 | O6 | full sample |  | dose |  | Table 17 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Potency. | p. 20 ✓ “This suggests that the benefits of generative AI in team dynamics may not additively increase with the number of AIs involved” |
+| E_O7_1 | T1 | C3 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 16 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Information Elaboration. | p. 20 ✓ “and team information elaboration (β = 0.105, p > .10) were not significant.” |
+| E_O7_2 | T1 | T1 vs C2 | O7 | full sample |  | dose |  | Table 17 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Information Elaboration. | p. 20 ✓ “However, the additional integration of multiple AIs, as compared to a single AI, does not yield significant differences in the evaluated team processes.” |
+| E_O8_1 | T1 | C3 vs C | O8 | full sample |  | ai_vs_no_ai |  | Table 16 | In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Satisfaction. | p. 20 ✓ “and team satisfaction (β = 0.266, p < .10),” |
+| E_O8_2 | T1 | T1 vs C2 | O8 | full sample |  | dose |  | Table 17 | In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Satisfaction. | p. 20 ✓ “We further examined the differences between single and multiple AI teams.” |
 
 ## b. The exhibits as printed
 
@@ -776,7 +766,7 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 - p. 13 ✓ “The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness).” — Bayesian estimates comparing single and multiple AIs
 - p. 13 ✓ “For the Overall dimension, the inverse Bayes Factor of the difference between the two models was 1355.” — inverse Bayes Factor for the overall dimension
 - p. 13 ✓ “This indicates that in our sample, it is 1355 times more likely that the “multiple-AI” variable did not contribute significantly to improvements in the overall dimension.” — interpretation of the Bayes Factor for multiple-AI variable
-- p. 14 ✓ “and usefulness dimensions, the inverse Bayes Factors of the differences between the models were 1277 and 1261, respectively” — inverse Bayes Factors for novelty and usefulness
+- p. 14 ✓ “Similarly, for the novelty and usefulness dimensions, the inverse Bayes Factors of the differences between the models were 1277 and 1261, respectively.” — inverse Bayes Factors for novelty and usefulness
 - p. 15 ✓ “Specifically, as detailed in Table 5 in Appendix B, the interaction between multiple AI units and team IQ had a notable positive impact on Overall (β = 0.279, p < .10) and Usefulness (β = 0.243, p < .10), suggesting that teams with superior cognitive resources are better equipped to harness the capabilities of multiple AIs.” — interaction effects of multiple AI units and team IQ
 - p. 15 ✓ “Likewise, the interaction with team size was significant, enhancing Overall (β = 0.288, p < .05), Novelty (β = 0.235, p < .10), and Usefulness (β = 0.252, p < .10), indicating that larger teams could more effectively utilize additional AI touchpoints to boost these performance metrics.” — interaction effects of multiple AI units and team size
 - p. 16 ✓ “positive effects on Overall (β = 0.248, p < .10), Novelty (β = 0.275, p < .10), and Usefulness (β = 0.278, p < .05), underscoring the advantage that well-acquainted teams have in integrating and leveraging multiple AI units” — interaction effects of multiple AI units and team familiarity
@@ -793,473 +783,399 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In task1, T3_ai_team versus C1_human on overall, for Full sample
+### E_O1_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Table 1, col (2) Overall, row AI Team (Single & Multiple) | OLS regression controlling for task and standardized team characteristics |  |  |  |  |  |  | 244 | 0.417*** | 0.417 | regression_coefficient |  | 0.148 |  |  | *** |  |  | p. 37 ✗ “0.417***” | p. 12 ✓ “Specifically, as shown in Table 1 in Appendix B, Model 2 indicates a significant enhancement in overall quality when AI is utilized (β = 0.417, p < .01)” |
-| E1_robustness | robustness | Table 6, col (2) Overall, row AI team (Single & Multiple) | OLS regression using the combined Experiment I and II samples |  |  |  |  |  |  | 522 | 0.463*** | 0.463 | regression_coefficient |  | 0.144 |  |  | *** |  |  | p. 42 ✗ “0.463***” |  |
+| est_O1_1_main | main | Table 1, col (2) Overall, row AI Team (Single & Multiple) | OLS regression with task fixed effects |  | 5.591 |  |  |  |  | 244 | 0.417*** | 0.417 | regression_coefficient | points | 0.148 |  |  | *** |  |  | p. 37 ✓ “0.417***” | p. 12 ✓ “Model 2 indicates a significant enhancement in overall quality when AI is utilized (β = 0.417, p < .01)” |
 
-*Why E1_main is the main estimate:* This is the primary regression table evaluating the overall effect of AI teams compared to human-only teams, explicitly quoted in the text.
+*Why est_O1_1_main is the main estimate:* Quoted in text as the main evidence for AI enhancing overall quality.
 
-### E2 — In task1, T3_ai_team versus C1_human on novelty, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | Table 1, col (4) Novelty, row AI Team (Single & Multiple) | OLS regression controlling for task and standardized team characteristics |  |  |  |  |  |  | 244 | 0.344** | 0.344 | regression_coefficient |  | 0.15 |  |  | ** |  |  | p. 37 ✗ “0.344**” | p. 12 ✓ “Models 3 and 5 reveal that AI positively influences both the novelty (β = 0.344, p < .05)” |
-| E2_robustness | robustness | Table 6, col (4) Novelty, row AI team (Single & Multiple) | OLS regression using the combined Experiment I and II samples |  |  |  |  |  |  | 522 | 0.411*** | 0.411 | regression_coefficient |  | 0.145 |  |  | *** |  |  | p. 42 ✗ “0.411***” |  |
-
-*Why E2_main is the main estimate:* This is the primary regression for novelty comparing AI teams to human-only teams, explicitly quoted in the text.
-
-### E3 — In task1, T3_ai_team versus C1_human on usefulness, for Full sample
+### E_O1_2 — In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) | OLS regression controlling for task and standardized team characteristics |  |  |  |  |  |  | 244 | 0.250* | 0.25 | regression_coefficient |  | 0.15 |  |  | * |  |  | p. 37 ✗ “0.250*” | p. 12 ✓ “and usefulness (β = 0.250, p < .10)” |
-| E3_robustness | robustness | Table 6, col (6) Usefulness, row AI team (Single & Multiple) | OLS regression using the combined Experiment I and II samples |  |  |  |  |  |  | 522 | 0.295** | 0.295 | regression_coefficient |  | 0.145 |  |  | ** |  |  | p. 42 ✗ “0.295**” |  |
+| est_O1_2_main | main | Table 6, col (2) Overall, row AI team (Single & Multiple) | OLS regression with task fixed effects |  | 5.591 |  |  |  |  | 522 | 0.463*** | 0.463 | regression_coefficient | points | 0.144 |  |  | *** |  |  | p. 42 ✓ “0.463***” |  |
 
-*Why E3_main is the main estimate:* Primary regression for usefulness comparing AI teams to human-only teams, quoted in the text.
+*Why est_O1_2_main is the main estimate:* Primary estimate of the pooled AI team effect in Experiment II.
 
-### E4 — In task1, T3_ai_team versus C1_human on overall, for Full sample (controlled for time)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | Table 9, col (2) Overall, row AI team (Single & Multiple) | OLS regression controlling for task completion time and covariates |  |  |  |  |  |  | 513 | 0.422*** | 0.422 | regression_coefficient |  | 0.144 |  |  | *** |  |  | p. 45 ✗ “0.422***” | p. 18 ✓ “While AI teams (single- and multiple-AI conditions) still shows significant positive impacts on Overall (β = 0.422, p < .01)” |
-| E4_robustness | robustness | Table 10, col Overall Mean, row AI team (Single & Multiple) | Bayesian linear regression controlling for task completion time (Model 2) |  |  |  |  |  |  | 513 | 0.387 | 0.387 | regression_coefficient |  | 0.162 | [0.067, 0.701] |  |  |  |  | p. 46 ✗ “0.387” |  |
-
-*Why E4_main is the main estimate:* Primary regression controlling for task completion time, quoted in the main text.
-
-### E5 — In task1, T3_ai_team versus C1_human on novelty, for Full sample (controlled for time)
+### E_O1_3 — In Experiment I tasks, single-AI team condition versus human-only team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Table 9, col (4) Novelty, row AI team (Single & Multiple) | OLS regression controlling for task completion time and covariates |  |  |  |  |  |  | 513 | 0.372** | 0.372 | regression_coefficient |  | 0.147 |  |  | ** |  |  | p. 45 ✗ “0.372**” | p. 18 ✓ “Novelty (β = 0.372, p > .05)” |
-| E5_robustness | robustness | Table 10, col Novelty Mean, row AI team (Single & Multiple) | Bayesian linear regression controlling for task completion time (Model 2) |  |  |  |  |  |  | 513 | 0.347 | 0.347 | regression_coefficient |  | 0.158 | [0.041, 0.673] |  |  |  |  | p. 46 ✗ “0.347” |  |
+| est_O1_3_main | main | Table 2, col (2) Overall, row Single-AI team | OLS regression with task fixed effects |  | 5.591 |  |  |  |  | 244 | 0.410** | 0.41 | regression_coefficient | points | 0.161 |  |  | ** |  |  | p. 38 ✓ “0.410**” |  |
 
-*Why E5_main is the main estimate:* Primary regression controlling for task completion time, quoted in the main text.
+*Why est_O1_3_main is the main estimate:* Primary estimate for single-AI vs human-only team.
 
-### E6 — In task1, T3_ai_team versus C1_human on usefulness, for Full sample (controlled for time)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Table 9, col (6) Usefulness, row AI team (Single & Multiple) | OLS regression controlling for task completion time and covariates |  |  |  |  |  |  | 513 | 0.251* | 0.251 | regression_coefficient |  | 0.145 |  |  | * |  |  | p. 45 ✗ “0.251*” | p. 18 ✓ “and Usefulness (β = 0.251, p < .10)” |
-| E6_robustness | robustness | Table 10, col Usefulness Mean, row AI team (Single & Multiple) | Bayesian linear regression controlling for task completion time (Model 2) |  |  |  |  |  |  | 513 | 0.226 | 0.226 | regression_coefficient |  | 0.169 | [-0.096, 0.537] |  |  |  |  | p. 46 ✗ “0.226” |  |
-
-*Why E6_main is the main estimate:* Primary regression controlling for task completion time, quoted in the main text.
-
-### E7 — In task1, T1_single versus C1_human on overall, for Full sample
+### E_O1_4 — In Experiment I tasks, multiple-AI team condition versus human-only team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Table 2, col (2) Overall, row Single-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.410** | 0.41 | regression_coefficient |  | 0.161 |  |  | ** |  |  | p. 38 ✗ “0.410**” |  |
-| E7_supporting | supporting | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Total Overall | Raw unadjusted means for the task outcomes per arm | 84 | 5.591 | 1.139 | 82 | 5.994 | 0.778 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.994 (0.778)” | p. 12 ✓ “Specifically, single-AI team and multiple-AI team conditions demonstrated superior performance in overall quality, with mean scores of 5.994 and 5.968, respectively, compared to 5.591 for the human-only team condition.” |
+| est_O1_4_main | main | Table 2, col (2) Overall, row Multiple-AI team | OLS regression with task fixed effects |  | 5.591 |  |  |  |  | 244 | 0.425** | 0.425 | regression_coefficient | points | 0.168 |  |  | ** |  |  | p. 38 ✓ “0.425**” |  |
 
-*Why E7_main is the main estimate:* Primary specification comparing the Single-AI team distinctively to the human-only team, quoted in the main text.
+*Why est_O1_4_main is the main estimate:* Primary estimate for multiple-AI vs human-only team.
 
-### E8 — In task1, T1_single versus C1_human on novelty, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | Table 2, col (4) Novelty, row Single-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.308* | 0.308 | regression_coefficient |  | 0.159 |  |  | * |  |  | p. 38 ✗ “0.308*” |  |
-| E8_supporting | supporting | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Novelty | Raw unadjusted means for the task outcomes per arm | 84 | 5.456 | 1.146 | 82 | 5.77 | 0.729 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.770 (0.729)” |  |
-
-*Why E8_main is the main estimate:* Primary regression breaking out the effect of a Single-AI team on novelty.
-
-### E9 — In task1, T1_single versus C1_human on usefulness, for Full sample
+### E_O1_5 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Table 2, col (6) Usefulness, row Single-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.198 | 0.198 | regression_coefficient |  | 0.162 |  |  |  |  |  | p. 38 ✗ “0.198” |  |
-| E9_supporting | supporting | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Usefulness | Raw unadjusted means for the task outcomes per arm | 84 | 5.661 | 1.126 | 82 | 5.856 | 0.771 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.856 (0.771)” |  |
+| est_O1_5_main | main | Table 3, col (2) Overall, row Multiple-AI team | OLS regression with task fixed effects |  | 5.994 |  |  |  |  | 160 | -0.020 | -0.02 | regression_coefficient | points | 0.138 |  |  |  |  |  | p. 39 ✓ “-0.020” | p. 13 ✓ “presence of multiple AIs did not substantially change the overall quality of outcomes (β = -0.020, p > .10)” |
 
-*Why E9_main is the main estimate:* Primary regression breaking out the effect of a Single-AI team on usefulness.
+*Why est_O1_5_main is the main estimate:* Reported in text as main finding for multiple vs single AI.
 
-### E10 — In task1, T2_multiple versus C1_human on overall, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | Table 2, col (2) Overall, row Multiple-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.425** | 0.425 | regression_coefficient |  | 0.168 |  |  | ** |  |  | p. 38 ✗ “0.425**” |  |
-| E10_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Total Overall | Raw unadjusted means for the task outcomes per arm | 84 | 5.591 | 1.139 | 78 | 5.968 | 0.91 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.968 (0.910)” |  |
-
-*Why E10_main is the main estimate:* Primary regression breaking out the effect of a Multiple-AI team vs the human-only team.
-
-### E11 — In task1, T2_multiple versus C1_human on novelty, for Full sample
+### E_O1_6 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team IQ vs low Team IQ.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | Table 2, col (4) Novelty, row Multiple-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.385** | 0.385 | regression_coefficient |  | 0.172 |  |  | ** |  |  | p. 38 ✗ “0.385**” |  |
-| E11_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Novelty | Raw unadjusted means for the task outcomes per arm | 84 | 5.456 | 1.146 | 78 | 5.801 | 0.913 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.801 (0.913)” |  |
+| est_O1_6_main | main | Table 5, col (1) Overall, row Multiple-AI team*Team IQ | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.279* | 0.279 | regression_coefficient | points | 0.155 |  |  | * |  |  | p. 41 ✓ “0.279*” | p. 15 ✓ “the interaction between multiple AI units and team IQ had a notable positive impact on Overall (β = 0.279, p < .10)” |
 
-*Why E11_main is the main estimate:* Primary regression breaking out the effect of a Multiple-AI team vs the human-only team.
+*Why est_O1_6_main is the main estimate:* Quoted in text as the main interaction term for team IQ.
 
-### E12 — In task1, T2_multiple versus C1_human on usefulness, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | Table 2, col (6) Usefulness, row Multiple-AI team | OLS regression separating Single-AI and Multiple-AI effects |  |  |  |  |  |  | 244 | 0.311* | 0.311 | regression_coefficient |  | 0.172 |  |  | * |  |  | p. 38 ✗ “0.311*” |  |
-| E12_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Usefulness | Raw unadjusted means for the task outcomes per arm | 84 | 5.661 | 1.126 | 78 | 5.919 | 0.91 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.919 (0.910)” |  |
-
-*Why E12_main is the main estimate:* Primary regression breaking out the effect of a Multiple-AI team vs the human-only team.
-
-### E13 — In task1, T2_multiple versus C2_single on overall, for Full sample
+### E_O1_7 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team size vs low Team size.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | Table 3, col (2) Overall, row Multiple-AI team | OLS regression constrained to the AI-team subsample |  |  |  |  |  |  | 160 | -0.020 | -0.02 | regression_coefficient |  | 0.138 |  |  |  |  |  | p. 39 ✗ “-0.020” | p. 13 ✓ “our analysis reveals that the presence of multiple AIs did not substantially change the overall quality of outcomes (β = -0.020, p > .10)” |
-| E13_robustness | robustness | Table 4, col Overall Mean, row Multiple-AI | Bayesian linear regression on the AI-team subsample |  |  |  |  |  |  | 160 | -0.024 | -0.024 | regression_coefficient |  | 0.128 | [-0.273, 0.2] |  |  |  |  | p. 40 ✗ “-0.024” | p. 13 ✓ “The results in Table 4 in Appendix B showed that there is no significant difference in task performance between teams with a single AI and those with multiple AIs (Mean = -0.072, CI = [-0.303, 0.169] for Overall; Mean = 0.025, CI = [-0.220, 0.262] for Novelty; Mean = 0.076, CI = [-0.184, 0.323] for Usefulness).” |
-| E13_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Total Overall | Raw unadjusted means for the task outcomes per arm | 82 | 5.994 | 0.778 | 78 | 5.968 | 0.91 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.968 (0.910)” |  |
+| est_O1_7_main | main | Table 5, col (4) Overall, row Multiple-AI team*Team size | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.288** | 0.288 | regression_coefficient | points | 0.138 |  |  | ** |  |  | p. 41 ✓ “0.288**” | p. 15 ✓ “interaction with team size was significant, enhancing Overall (β = 0.288, p < .05)” |
 
-*Why E13_main is the main estimate:* The primary regression evaluating the marginal effect of multiple AI versus single AI, highlighted in the text.
+*Why est_O1_7_main is the main estimate:* Quoted in text as the main interaction term for team size.
 
-### E14 — In task1, T2_multiple versus C2_single on novelty, for Full sample
+### E_O1_8 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team familiarity vs low Team familiarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Table 3, col (4) Novelty, row Multiple-AI team | OLS regression constrained to the AI-team subsample |  |  |  |  |  |  | 160 | 0.052 | 0.052 | regression_coefficient |  | 0.139 |  |  |  |  |  | p. 39 ✗ “0.052” | p. 13 ✓ “while there was a slight increase in novelty (β = 0.052, p > .10)” |
-| E14_robustness | robustness | Table 4, col Novelty Mean, row Multiple-AI | Bayesian linear regression on the AI-team subsample |  |  |  |  |  |  | 160 | 0.094 | 0.094 | regression_coefficient |  | 0.141 | [-0.17, 0.367] |  |  |  |  | p. 40 ✗ “0.094” |  |
-| E14_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Novelty | Raw unadjusted means for the task outcomes per arm | 82 | 5.77 | 0.729 | 78 | 5.801 | 0.913 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.801 (0.913)” |  |
+| est_O1_8_main | main | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.248* | 0.248 | regression_coefficient | points | 0.145 |  |  | * |  |  | p. 41 ✓ “0.248*” | p. 16 ✓ “positive effects on Overall (β = 0.248, p < .10)” |
 
-*Why E14_main is the main estimate:* The primary regression evaluating the marginal effect of multiple AI versus single AI.
+*Why est_O1_8_main is the main estimate:* Quoted in text as the main interaction term for team familiarity.
 
-### E15 — In task1, T2_multiple versus C2_single on usefulness, for Full sample
+### E_O1_9 — In Pooled experiments, Individual-AI pair versus human-only team condition on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | Table 3, col (6) Usefulness, row Multiple-AI team | OLS regression constrained to the AI-team subsample |  |  |  |  |  |  | 160 | 0.092 | 0.092 | regression_coefficient |  | 0.144 |  |  |  |  |  | p. 39 ✗ “0.092” | p. 13 ✓ “and a more noticeable improvement in usefulness (β = 0.092, p > .10)” |
-| E15_robustness | robustness | Table 4, col Usefulness Mean, row Multiple-AI | Bayesian linear regression on the AI-team subsample |  |  |  |  |  |  | 160 | 0.065 | 0.065 | regression_coefficient |  | 0.115 | [-0.154, 0.296] |  |  |  |  | p. 40 ✗ “0.065” |  |
-| E15_supporting | supporting | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Usefulness | Raw unadjusted means for the task outcomes per arm | 82 | 5.856 | 0.771 | 78 | 5.919 | 0.91 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 34 ✓ “5.919 (0.910)” |  |
+| est_O1_9_main | main | Table 6, col (2) Overall, row Individual-AI pair | OLS regression with task fixed effects |  | 5.591 |  |  |  |  | 522 | -0.378** | -0.378 | regression_coefficient | points | 0.151 |  |  | ** |  |  | p. 42 ✓ “-0.378**” | p. 16 ✓ “individual-AI pairs showed a notable underperformance across all metrics, with negative impacts on Overall (β = -0.378, p < .05)” |
 
-*Why E15_main is the main estimate:* The primary regression evaluating the marginal effect of multiple AI versus single AI.
+*Why est_O1_9_main is the main estimate:* Quoted in text as the main estimate for individual underperformance.
 
-### E16 — In task1, T2_multiple versus C2_single on overall, for Team IQ interaction
+### E_O1_10 — In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on overall quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | Table 5, col (1) Overall, row Multiple-AI team*Team IQ | OLS regression with interaction term between Multiple-AI and Team IQ |  |  |  |  |  |  | 160 | 0.279* | 0.279 | interaction |  | 0.155 |  |  | * |  |  | p. 41 ✗ “0.279*” | p. 15 ✓ “the interaction between multiple AI units and team IQ had a notable positive impact on Overall (β = 0.279, p < .10)” |
+| est_O1_10_main | main | Table 12, col (2) Overall, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.706*** | -0.706 | regression_coefficient | points | 0.208 |  |  | *** |  |  | p. 48 ✓ “-0.706***” |  |
 
-*Why E16_main is the main estimate:* Only estimate of this interaction term in the main text tables.
+*Why est_O1_10_main is the main estimate:* Reported in text as main finding comparing individual pairs directly to AI teams.
 
-### E17 — In task1, T2_multiple versus C2_single on novelty, for Team IQ interaction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ | OLS regression with interaction term between Multiple-AI and Team IQ |  |  |  |  |  |  | 160 | 0.210 | 0.21 | interaction |  | 0.155 |  |  |  |  |  | p. 41 ✗ “0.210” |  |
-
-*Why E17_main is the main estimate:* Only estimate of this interaction term.
-
-### E18 — In task1, T2_multiple versus C2_single on usefulness, for Team IQ interaction
+### E_O2_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ | OLS regression with interaction term between Multiple-AI and Team IQ |  |  |  |  |  |  | 160 | 0.243* | 0.243 | interaction |  | 0.147 |  |  | * |  |  | p. 41 ✗ “0.243*” | p. 15 ✓ “and Usefulness (β = 0.243, p < .10)” |
+| est_O2_1_main | main | Table 1, col (4) Novelty, row AI Team (Single & Multiple) | OLS regression with task fixed effects |  | 5.456 |  |  |  |  | 244 | 0.344** | 0.344 | regression_coefficient | points | 0.15 |  |  | ** |  |  | p. 37 ✓ “0.344**” | p. 12 ✓ “AI positively influences both the novelty (β = 0.344, p < .05)” |
 
-*Why E18_main is the main estimate:* Only estimate of this interaction term.
+*Why est_O2_1_main is the main estimate:* Quoted in text as the main evidence for AI enhancing novelty.
 
-### E19 — In task1, T2_multiple versus C2_single on overall, for Team size interaction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Table 5, col (4) Overall, row Multiple-AI team*Team size | OLS regression with interaction term between Multiple-AI and Team size |  |  |  |  |  |  | 160 | 0.288** | 0.288 | interaction |  | 0.138 |  |  | ** |  |  | p. 41 ✗ “0.288**” | p. 15 ✓ “enhancing Overall (β = 0.288, p < .05)” |
-
-*Why E19_main is the main estimate:* Only estimate of this interaction term.
-
-### E20 — In task1, T2_multiple versus C2_single on novelty, for Team size interaction
+### E_O2_2 — In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Table 5, col (5) Novelty, row Multiple-AI team*Team size | OLS regression with interaction term between Multiple-AI and Team size |  |  |  |  |  |  | 160 | 0.235* | 0.235 | interaction |  | 0.139 |  |  | * |  |  | p. 41 ✗ “0.235*” | p. 15 ✓ “Novelty (β = 0.235, p < .10)” |
+| est_O2_2_main | main | Table 6, col (4) Novelty, row AI team (Single & Multiple) | OLS regression with task fixed effects |  | 5.456 |  |  |  |  | 522 | 0.411*** | 0.411 | regression_coefficient | points | 0.145 |  |  | *** |  |  | p. 42 ✓ “0.411***” |  |
 
-*Why E20_main is the main estimate:* Only estimate of this interaction term.
+*Why est_O2_2_main is the main estimate:* Primary estimate of the pooled AI team effect on novelty in Experiment II.
 
-### E21 — In task1, T2_multiple versus C2_single on usefulness, for Team size interaction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Table 5, col (6) Usefulness, row Multiple-AI team*Team size | OLS regression with interaction term between Multiple-AI and Team size |  |  |  |  |  |  | 160 | 0.252* | 0.252 | interaction |  | 0.142 |  |  | * |  |  | p. 41 ✗ “0.252*” | p. 15 ✓ “and Usefulness (β = 0.252, p < .10)” |
-
-*Why E21_main is the main estimate:* Only estimate of this interaction term.
-
-### E22 — In task1, T2_multiple versus C2_single on overall, for Team familiarity interaction
+### E_O2_3 — In Experiment I tasks, single-AI team condition versus human-only team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity | OLS regression with interaction term between Multiple-AI and Team familiarity |  |  |  |  |  |  | 160 | 0.248* | 0.248 | interaction |  | 0.145 |  |  | * |  |  | p. 41 ✗ “0.248*” | p. 16 ✓ “positive effects on Overall (β = 0.248, p < .10)” |
+| est_O2_3_main | main | Table 2, col (4) Novelty, row Single-AI team | OLS regression with task fixed effects |  | 5.456 |  |  |  |  | 244 | 0.308* | 0.308 | regression_coefficient | points | 0.159 |  |  | * |  |  | p. 38 ✓ “0.308*” |  |
 
-*Why E22_main is the main estimate:* Only estimate of this interaction term.
+*Why est_O2_3_main is the main estimate:* Primary estimate for single-AI vs human-only team on novelty.
 
-### E23 — In task1, T2_multiple versus C2_single on novelty, for Team familiarity interaction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity | OLS regression with interaction term between Multiple-AI and Team familiarity |  |  |  |  |  |  | 160 | 0.275* | 0.275 | interaction |  | 0.14 |  |  | * |  |  | p. 41 ✗ “0.275*” | p. 16 ✓ “Novelty (β = 0.275, p < .10)” |
-
-*Why E23_main is the main estimate:* Only estimate of this interaction term.
-
-### E24 — In task1, T2_multiple versus C2_single on usefulness, for Team familiarity interaction
+### E_O2_4 — In Experiment I tasks, multiple-AI team condition versus human-only team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity | OLS regression with interaction term between Multiple-AI and Team familiarity |  |  |  |  |  |  | 160 | 0.278** | 0.278 | interaction |  | 0.139 |  |  | ** |  |  | p. 41 ✗ “0.278**” | p. 16 ✓ “and Usefulness (β = 0.278, p < .05)” |
+| est_O2_4_main | main | Table 2, col (4) Novelty, row Multiple-AI team | OLS regression with task fixed effects |  | 5.456 |  |  |  |  | 244 | 0.385** | 0.385 | regression_coefficient | points | 0.172 |  |  | ** |  |  | p. 38 ✓ “0.385**” |  |
 
-*Why E24_main is the main estimate:* Only estimate of this interaction term.
+*Why est_O2_4_main is the main estimate:* Primary estimate for multiple-AI vs human-only team on novelty.
 
-### E25 — In task1, T4_individual versus C1_human on overall, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | Table 6, col (2) Overall, row Individual-AI pair | OLS regression using combined samples of individuals and teams |  |  |  |  |  |  | 522 | -0.378** | -0.378 | regression_coefficient |  | 0.151 |  |  | ** |  |  | p. 42 ✗ “-0.378**” | p. 16 ✓ “negative impacts on Overall (β = -0.378, p < .05)” |
-
-*Why E25_main is the main estimate:* Primary regression contrasting individual-AI pair against the human-only team baseline.
-
-### E26 — In task1, T4_individual versus C1_human on novelty, for Full sample
+### E_O2_5 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | Table 6, col (4) Novelty, row Individual-AI pair | OLS regression using combined samples of individuals and teams |  |  |  |  |  |  | 522 | -0.410*** | -0.41 | regression_coefficient |  | 0.153 |  |  | *** |  |  | p. 42 ✗ “-0.410***” | p. 16 ✓ “Novelty (β = -0.410, p < .01)” |
+| est_O2_5_main | main | Table 3, col (4) Novelty, row Multiple-AI team | OLS regression with task fixed effects |  | 5.77 |  |  |  |  | 160 | 0.052 | 0.052 | regression_coefficient | points | 0.139 |  |  |  |  |  | p. 39 ✓ “0.052” | p. 13 ✓ “slight increase in novelty (β = 0.052, p > .10)” |
 
-*Why E26_main is the main estimate:* Primary regression contrasting individual-AI pair against the human-only team baseline.
+*Why est_O2_5_main is the main estimate:* Reported in text as main finding for multiple vs single AI.
 
-### E27 — In task1, T4_individual versus C1_human on usefulness, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | Table 6, col (6) Usefulness, row Individual-AI pair | OLS regression using combined samples of individuals and teams |  |  |  |  |  |  | 522 | -0.438*** | -0.438 | regression_coefficient |  | 0.152 |  |  | *** |  |  | p. 42 ✗ “-0.438***” | p. 16 ✓ “and Usefulness (β = -0.438, p < .01)” |
-
-*Why E27_main is the main estimate:* Primary regression contrasting individual-AI pair against the human-only team baseline.
-
-### E28 — In task1, T4_individual versus C1_human on overall, for Full sample (controlled for time)
+### E_O2_6 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team IQ vs low Team IQ.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | Table 9, col (2) Overall, row Individual-AI pair | OLS regression controlling for task completion time |  |  |  |  |  |  | 513 | -0.153 | -0.153 | regression_coefficient |  | 0.163 |  |  |  |  |  | p. 45 ✗ “-0.153” | p. 18 ✓ “individual-AI pairs show no significant impacts on Overall (β = -0.153, p > .10)” |
-| E28_robustness | robustness | Table 10, col Overall Mean, row Individual | Bayesian linear regression controlling for task completion time (Model 2) |  |  |  |  |  |  | 513 | -0.196 | -0.196 | regression_coefficient |  | 0.171 | [-0.541, 0.133] |  |  |  |  | p. 46 ✗ “-0.196” | p. 18 ✓ “Similarly, this observed null effect was re-examined using Bayesian linear regression, which provide strong evidence supporting the null effect of individual-AI pairs (inverse Bayes factor is 263 for Overall, 714 for Novelty, 909 for Usefulness)” |
+| est_O2_6_main | main | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.210 | 0.21 | regression_coefficient | points | 0.155 |  |  |  |  |  | p. 41 ✓ “0.210” |  |
 
-*Why E28_main is the main estimate:* Primary specification testing the individual-AI performance while controlling for task time.
+*Why est_O2_6_main is the main estimate:* First column estimating this effect.
 
-### E29 — In task1, T4_individual versus C1_human on novelty, for Full sample (controlled for time)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | Table 9, col (4) Novelty, row Individual-AI pair | OLS regression controlling for task completion time |  |  |  |  |  |  | 513 | -0.173 | -0.173 | regression_coefficient |  | 0.164 |  |  |  |  |  | p. 45 ✗ “-0.173” | p. 18 ✓ “Novelty (β = -0.173, p > .10)” |
-| E29_robustness | robustness | Table 10, col Novelty Mean, row Individual | Bayesian linear regression controlling for task completion time (Model 2) |  |  |  |  |  |  | 513 | -0.175 | -0.175 | regression_coefficient |  | 0.163 | [-0.49, 0.142] |  |  |  |  | p. 46 ✗ “-0.175” |  |
-
-*Why E29_main is the main estimate:* Primary specification testing the individual-AI performance while controlling for task time.
-
-### E30 — In task1, T4_individual versus C1_human on usefulness, for Full sample (controlled for time)
+### E_O2_7 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team size vs low Team size.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Table 9, col (6) Usefulness, row Individual-AI pair | OLS regression controlling for task completion time |  |  |  |  |  |  | 513 | -0.188 | -0.188 | regression_coefficient |  | 0.163 |  |  |  |  |  | p. 45 ✗ “-0.188” | p. 18 ✓ “and Usefulness (β = -0.188, p > .10)” |
+| est_O2_7_main | main | Table 5, col (5) Novelty, row Multiple-AI team*Team size | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.235* | 0.235 | regression_coefficient | points | 0.139 |  |  | * |  |  | p. 41 ✓ “0.235*” | p. 15 ✓ “Novelty (β = 0.235, p < .10)” |
 
-*Why E30_main is the main estimate:* Primary specification testing the individual-AI performance while controlling for task time.
+*Why est_O2_7_main is the main estimate:* Quoted in text as the main interaction term for team size.
 
-### E31 — In task1, T4_individual versus C3_ai_team on overall, for Full sample
-
-*No estimate mapped.*
-
-### E32 — In task1, T4_individual versus C3_ai_team on novelty, for Full sample
-
-*No estimate mapped.*
-
-### E33 — In task1, T4_individual versus C3_ai_team on usefulness, for Full sample
-
-*No estimate mapped.*
-
-### E34 — In task1, T3_ai_team versus C1_human on time, for Full sample
+### E_O2_8 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team familiarity vs low Team familiarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_main | main | Table 7, col (1) Task Completion Time, row AI team | OLS regression for task completion time |  |  |  |  |  |  | 235 | 0.037 | 0.037 | regression_coefficient |  | 0.068 |  |  |  |  |  | p. 43 ✗ “0.037” | p. 17 ✓ “The results indicate no significant difference in task completion time between AI teams and human-only teams (β = 0.037, p > .10).” |
-| E34_robustness | robustness | Table 8, col Task Completion Time Mean, row AI Team (Single & Multiple) | Bayesian linear regression for task completion time |  |  |  |  |  |  | 235 | 0.057 | 0.057 | regression_coefficient |  | 0.064 | [-0.083, 0.164] |  |  |  |  | p. 44 ✗ “0.057” | p. 17 ✓ “This observed null effect was re-examined using Bayesian linear regression, which provided strong evidence supporting the null effect of AI teams (inverse Bayes factor = 1333)” |
+| est_O2_8_main | main | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.275* | 0.275 | regression_coefficient | points | 0.14 |  |  | * |  |  | p. 41 ✓ “0.275*” | p. 16 ✓ “Novelty (β = 0.275, p < .10)” |
 
-*Why E34_main is the main estimate:* Primary regression contrasting task completion time between AI teams and human-only teams.
+*Why est_O2_8_main is the main estimate:* Quoted in text as the main interaction term for team familiarity.
 
-### E35 — In task1, T2_multiple versus C2_single on time, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_main | main | Table 7, col (2) Task Completion Time, row Multiple-AI team | OLS regression for task completion time among AI teams |  |  |  |  |  |  | 156 | 0.128* | 0.128 | regression_coefficient |  | 0.068 |  |  | * |  |  | p. 43 ✗ “0.128*” | p. 17 ✓ “The results suggest that multiple-AI teams take more time to complete tasks, indicating relatively lower efficiency compared to single-AI teams (Model 2, β = 0.128, p < .10).” |
-
-*Why E35_main is the main estimate:* Primary regression contrasting task completion time between multiple-AI and single-AI teams.
-
-### E36 — In task1, T4_individual versus C1_human on time, for Full sample
+### E_O2_9 — In Pooled experiments, Individual-AI pair versus human-only team condition on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_main | main | Table 7, col (3) Task Completion Time, row Individual-AI pair | OLS regression for task completion time using combined sample |  |  |  |  |  |  | 513 | -0.659*** | -0.659 | regression_coefficient |  | 0.069 |  |  | *** |  |  | p. 43 ✗ “-0.659***” | p. 18 ✓ “individual-AI pair condition demonstrated significantly higher efficiency, completing tasks in less time (Model 3, β = -0.659, p < .01” |
+| est_O2_9_main | main | Table 6, col (4) Novelty, row Individual-AI pair | OLS regression with task fixed effects |  | 5.456 |  |  |  |  | 522 | -0.410*** | -0.41 | regression_coefficient | points | 0.153 |  |  | *** |  |  | p. 42 ✓ “-0.410***” | p. 16 ✓ “Novelty (β = -0.410, p < .01)” |
 
-*Why E36_main is the main estimate:* Primary regression demonstrating the efficiency gain for the individual-AI pairs.
+*Why est_O2_9_main is the main estimate:* Quoted in text as the main estimate for individual underperformance.
 
-### E37 — In task1, T4_individual versus C1_human on overall, for CEM sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E37_main | main | Table 11, col (2) Overall, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 110 | -0.097 | -0.097 | regression_coefficient |  | 0.238 |  |  |  |  |  | p. 47 ✗ “-0.097” |  |
-
-*Why E37_main is the main estimate:* Only table testing the difference via CEM matched sample.
-
-### E38 — In task1, T4_individual versus C1_human on novelty, for CEM sample
+### E_O2_10 — In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E38_main | main | Table 11, col (4) Novelty, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 110 | -0.126 | -0.126 | regression_coefficient |  | 0.252 |  |  |  |  |  | p. 47 ✗ “-0.126” |  |
+| est_O2_10_main | main | Table 12, col (4) Novelty, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.689*** | -0.689 | regression_coefficient | points | 0.211 |  |  | *** |  |  | p. 48 ✓ “-0.689***” |  |
 
-*Why E38_main is the main estimate:* Only table testing the difference via CEM matched sample.
+*Why est_O2_10_main is the main estimate:* Reported in text as main finding comparing individual pairs directly to AI teams.
 
-### E39 — In task1, T4_individual versus C1_human on usefulness, for CEM sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_main | main | Table 11, col (6) Usefulness, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 110 | -0.184 | -0.184 | regression_coefficient |  | 0.248 |  |  |  |  |  | p. 47 ✗ “-0.184” |  |
-
-*Why E39_main is the main estimate:* Only table testing the difference via CEM matched sample.
-
-### E40 — In task1, T4_individual versus C3_ai_team on overall, for CEM sample
+### E_O3_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_main | main | Table 12, col (2) Overall, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.706*** | -0.706 | regression_coefficient |  | 0.208 |  |  | *** |  |  | p. 48 ✗ “-0.706***” |  |
+| est_O3_1_main | main | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) | OLS regression with task fixed effects |  | 5.661 |  |  |  |  | 244 | 0.250* | 0.25 | regression_coefficient | points | 0.15 |  |  | * |  |  | p. 37 ✓ “0.250*” | p. 12 ✓ “usefulness (β = 0.250, p < .10)” |
 
-*Why E40_main is the main estimate:* Only table testing the difference via CEM matched sample.
+*Why est_O3_1_main is the main estimate:* Quoted in text as the main evidence for AI enhancing usefulness.
 
-### E41 — In task1, T4_individual versus C3_ai_team on novelty, for CEM sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_main | main | Table 12, col (4) Novelty, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.689*** | -0.689 | regression_coefficient |  | 0.211 |  |  | *** |  |  | p. 48 ✗ “-0.689***” |  |
-
-*Why E41_main is the main estimate:* Only table testing the difference via CEM matched sample.
-
-### E42 — In task1, T4_individual versus C3_ai_team on usefulness, for CEM sample
+### E_O3_2 — In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E42_main | main | Table 12, col (6) Usefulness, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.577*** | -0.577 | regression_coefficient |  | 0.218 |  |  | *** |  |  | p. 48 ✗ “-0.577***” |  |
+| est_O3_2_main | main | Table 6, col (6) Usefulness, row AI team (Single & Multiple) | OLS regression with task fixed effects |  | 5.661 |  |  |  |  | 522 | 0.295** | 0.295 | regression_coefficient | points | 0.145 |  |  | ** |  |  | p. 42 ✓ “0.295**” |  |
 
-*Why E42_main is the main estimate:* Only table testing the difference via CEM matched sample.
+*Why est_O3_2_main is the main estimate:* Primary estimate of the pooled AI team effect on usefulness in Experiment II.
 
-### E43 — In task1, T3_ai_team versus C1_human on coordination, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E43_main | main | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) | OLS regression for team process perception |  |  |  |  |  |  | 122 | 0.010 | 0.01 | regression_coefficient |  | 0.124 |  |  |  |  |  | p. 52 ✗ “0.010” | p. 20 ✓ “while their effects on team coordination (β = 0.010, p > .10)” |
-
-*Why E43_main is the main estimate:* Primary regression on team processes comparing AI teams to human teams.
-
-### E44 — In task1, T3_ai_team versus C1_human on potency, for Full sample
+### E_O3_3 — In Experiment I tasks, single-AI team condition versus human-only team condition on usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E44_main | main | Table 16, col (4) Team Potency, row AI team (Single & Multiple) | OLS regression for team process perception |  |  |  |  |  |  | 122 | 0.313** | 0.313 | regression_coefficient |  | 0.149 |  |  | ** |  |  | p. 52 ✗ “0.313**” | p. 20 ✓ “Specifically, AI teams significantly enhanced team potency (β = 0.313, p < .05)” |
+| est_O3_3_main | main | Table 2, col (6) Usefulness, row Single-AI team | OLS regression with task fixed effects |  | 5.661 |  |  |  |  | 244 | 0.198 | 0.198 | regression_coefficient | points | 0.162 |  |  |  |  |  | p. 38 ✓ “0.198” |  |
 
-*Why E44_main is the main estimate:* Primary regression on team processes comparing AI teams to human teams.
+*Why est_O3_3_main is the main estimate:* Primary estimate for single-AI vs human-only team on usefulness.
 
-### E45 — In task1, T3_ai_team versus C1_human on elaboration, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E45_main | main | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) | OLS regression for team process perception |  |  |  |  |  |  | 122 | 0.105 | 0.105 | regression_coefficient |  | 0.126 |  |  |  |  |  | p. 52 ✗ “0.105” | p. 20 ✓ “and team information elaboration (β = 0.105, p > .10) were not significant.” |
-
-*Why E45_main is the main estimate:* Primary regression on team processes comparing AI teams to human teams.
-
-### E46 — In task1, T3_ai_team versus C1_human on satisfaction, for Full sample
+### E_O3_4 — In Experiment I tasks, multiple-AI team condition versus human-only team condition on usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E46_main | main | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) | OLS regression for team process perception |  |  |  |  |  |  | 122 | 0.266* | 0.266 | regression_coefficient |  | 0.149 |  |  | * |  |  | p. 52 ✗ “0.266*” | p. 20 ✓ “and team satisfaction (β = 0.266, p < .10)” |
+| est_O3_4_main | main | Table 2, col (6) Usefulness, row Multiple-AI team | OLS regression with task fixed effects |  | 5.661 |  |  |  |  | 244 | 0.311* | 0.311 | regression_coefficient | points | 0.172 |  |  | * |  |  | p. 38 ✓ “0.311*” |  |
 
-*Why E46_main is the main estimate:* Primary regression on team processes comparing AI teams to human teams.
+*Why est_O3_4_main is the main estimate:* Primary estimate for multiple-AI vs human-only team on usefulness.
 
-### E47 — In task1, T2_multiple versus C2_single on coordination, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E47_main | main | Table 17, col (2) Team Coordination, row Multiple-AI team | OLS regression for team processes constrained to AI teams |  |  |  |  |  |  | 80 | -0.021 | -0.021 | regression_coefficient |  | 0.134 |  |  |  |  |  | p. 53 ✗ “-0.021” |  |
-
-*Why E47_main is the main estimate:* Only table evaluating process differences between the two AI structures.
-
-### E48 — In task1, T2_multiple versus C2_single on potency, for Full sample
+### E_O3_5 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E48_main | main | Table 17, col (4) Team Potency, row Multiple-AI team | OLS regression for team processes constrained to AI teams |  |  |  |  |  |  | 80 | -0.074 | -0.074 | regression_coefficient |  | 0.128 |  |  |  |  |  | p. 53 ✗ “-0.074” |  |
+| est_O3_5_main | main | Table 3, col (6) Usefulness, row Multiple-AI team | OLS regression with task fixed effects |  | 5.856 |  |  |  |  | 160 | 0.092 | 0.092 | regression_coefficient | points | 0.144 |  |  |  |  |  | p. 39 ✓ “0.092” | p. 13 ✓ “improvement in usefulness (β = 0.092, p > .10)” |
 
-*Why E48_main is the main estimate:* Only table evaluating process differences between the two AI structures.
+*Why est_O3_5_main is the main estimate:* Reported in text as main finding for multiple vs single AI.
 
-### E49 — In task1, T2_multiple versus C2_single on elaboration, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E49_main | main | Table 17, col (6) Team Information Elaboration, row Multiple-AI team | OLS regression for team processes constrained to AI teams |  |  |  |  |  |  | 80 | -0.003 | -0.003 | regression_coefficient |  | 0.125 |  |  |  |  |  | p. 53 ✗ “-0.003” |  |
-
-*Why E49_main is the main estimate:* Only table evaluating process differences between the two AI structures.
-
-### E50 — In task1, T2_multiple versus C2_single on satisfaction, for Full sample
+### E_O3_6 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team IQ vs low Team IQ.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E50_main | main | Table 17, col (8) Team Satisfaction, row Multiple-AI team | OLS regression for team processes constrained to AI teams |  |  |  |  |  |  | 80 | 0.031 | 0.031 | regression_coefficient |  | 0.141 |  |  |  |  |  | p. 53 ✗ “0.031” |  |
+| est_O3_6_main | main | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.243* | 0.243 | regression_coefficient | points | 0.147 |  |  | * |  |  | p. 41 ✓ “0.243*” | p. 15 ✓ “Usefulness (β = 0.243, p < .10)” |
 
-*Why E50_main is the main estimate:* Only table evaluating process differences between the two AI structures.
+*Why est_O3_6_main is the main estimate:* Quoted in text as the main interaction term for team IQ.
 
-### Estimands without a number
+### E_O3_7 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team size vs low Team size.
 
-- E31: The contrast between individual-AI pairs and AI teams is displayed as a relative distribution in Figure 2 of Appendix B, but no numeric estimate is printed in the tables or figure.
-- E32: The contrast between individual-AI pairs and AI teams is displayed as a relative distribution in Figure 2 of Appendix B, but no numeric estimate is printed in the tables or figure.
-- E33: The contrast between individual-AI pairs and AI teams is displayed as a relative distribution in Figure 2 of Appendix B, but no numeric estimate is printed in the tables or figure.
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O3_7_main | main | Table 5, col (6) Usefulness, row Multiple-AI team*Team size | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.252* | 0.252 | regression_coefficient | points | 0.142 |  |  | * |  |  | p. 41 ✓ “0.252*” | p. 15 ✓ “Usefulness (β = 0.252, p < .10)” |
+
+*Why est_O3_7_main is the main estimate:* Quoted in text as the main interaction term for team size.
+
+### E_O3_8 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team familiarity vs low Team familiarity.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O3_8_main | main | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity | OLS regression with task fixed effects and interactions |  |  |  |  |  |  | 160 | 0.278** | 0.278 | regression_coefficient | points | 0.139 |  |  | ** |  |  | p. 41 ✓ “0.278**” | p. 16 ✓ “Usefulness (β = 0.278, p < .05)” |
+
+*Why est_O3_8_main is the main estimate:* Quoted in text as the main interaction term for team familiarity.
+
+### E_O3_9 — In Pooled experiments, Individual-AI pair versus human-only team condition on usefulness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O3_9_main | main | Table 6, col (6) Usefulness, row Individual-AI pair | OLS regression with task fixed effects |  | 5.661 |  |  |  |  | 522 | -0.438*** | -0.438 | regression_coefficient | points | 0.152 |  |  | *** |  |  | p. 42 ✓ “-0.438***” | p. 16 ✓ “Usefulness (β = -0.438, p < .01)” |
+
+*Why est_O3_9_main is the main estimate:* Quoted in text as the main estimate for individual underperformance.
+
+### E_O3_10 — In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on usefulness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O3_10_main | main | Table 12, col (6) Usefulness, row Individual-AI pair | OLS regression on CEM matched sample |  |  |  |  |  |  | 154 | -0.577*** | -0.577 | regression_coefficient | points | 0.218 |  |  | *** |  |  | p. 48 ✓ “-0.577***” |  |
+
+*Why est_O3_10_main is the main estimate:* Reported in text as main finding comparing individual pairs directly to AI teams.
+
+### E_O4_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on task completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O4_1_main | main | Table 7, col (1) Task Completion Time, row AI team | OLS regression with task fixed effects |  |  |  |  |  |  | 235 | 0.037 | 0.037 | regression_coefficient | points | 0.068 |  |  |  |  |  | p. 43 ✓ “0.037” | p. 17 ✓ “no significant difference in task completion time between AI teams and human-only teams (β = 0.037, p > .10)” |
+
+*Why est_O4_1_main is the main estimate:* Quoted in text as the main evidence for efficiency comparison.
+
+### E_O4_2 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on task completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O4_2_main | main | Table 7, col (2) Task Completion Time, row Multiple-AI team | OLS regression with task fixed effects |  |  |  |  |  |  | 156 | 0.128* | 0.128 | regression_coefficient | points | 0.068 |  |  | * |  |  | p. 43 ✓ “0.128*” | p. 17 ✓ “multiple-AI teams take more time to complete tasks... (Model 2, β = 0.128, p < .10)” |
+
+*Why est_O4_2_main is the main estimate:* Quoted in text as the main evidence for efficiency comparison.
+
+### E_O4_3 — In Pooled experiments, Individual-AI pair versus human-only team condition on task completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O4_3_main | main | Table 7, col (3) Task Completion Time, row Individual-AI pair | OLS regression with task fixed effects |  |  |  |  |  |  | 513 | -0.659*** | -0.659 | regression_coefficient | points | 0.069 |  |  | *** |  |  | p. 43 ✓ “-0.659***” | p. 18 ✓ “individual-AI pair condition demonstrated significantly higher efficiency, completing tasks in less time (Model 3, β = -0.659, p < .01)” |
+
+*Why est_O4_3_main is the main estimate:* Quoted in text as the main evidence for efficiency comparison.
+
+### E_O5_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Coordination.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O5_1_main | main | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) | OLS regression with team controls |  |  |  |  |  |  | 122 | 0.010 | 0.01 | regression_coefficient | points | 0.124 |  |  |  |  |  | p. 52 ✓ “0.010” | p. 20 ✓ “team coordination (β = 0.010, p > .10)” |
+
+*Why est_O5_1_main is the main estimate:* Results text reports this as the main estimate for team process.
+
+### E_O5_2 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Coordination.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O5_2_1 | main | Table 17, col (2) Team Coordination, row Multiple-AI team | OLS regression controlling for team characteristics |  | 6.102 |  |  |  |  | 80 | -0.021 | -0.021 | regression_coefficient | points | 0.134 |  |  |  |  |  | p. 53 ✓ “Multiple-AI team \| \| -0.021” |  |
+
+*Why E_O5_2_1 is the main estimate:* The only specification reported that compares multiple-AI to single-AI teams for this outcome.
+
+### E_O6_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Potency.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O6_1_main | main | Table 16, col (4) Team Potency, row AI team (Single & Multiple) | OLS regression with team controls |  |  |  |  |  |  | 122 | 0.313** | 0.313 | regression_coefficient | points | 0.149 |  |  | ** |  |  | p. 52 ✓ “0.313**” | p. 20 ✓ “enhanced team potency (β = 0.313, p < .05)” |
+
+*Why est_O6_1_main is the main estimate:* Results text reports this as the main estimate for team process.
+
+### E_O6_2 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Potency.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O6_2_1 | main | Table 17, col (4) Team Potency, row Multiple-AI team | OLS regression controlling for team characteristics |  | 5.813 |  |  |  |  | 80 | -0.074 | -0.074 | regression_coefficient | points | 0.128 |  |  |  |  |  | p. 53 ✓ “Multiple-AI team \| \| -0.074” |  |
+
+*Why E_O6_2_1 is the main estimate:* The only specification reported that compares multiple-AI to single-AI teams for this outcome.
+
+### E_O7_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Information Elaboration.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O7_1_main | main | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) | OLS regression with team controls |  |  |  |  |  |  | 122 | 0.105 | 0.105 | regression_coefficient | points | 0.126 |  |  |  |  |  | p. 52 ✓ “0.105” | p. 20 ✓ “team information elaboration (β = 0.105, p > .10)” |
+
+*Why est_O7_1_main is the main estimate:* Results text reports this as the main estimate for team process.
+
+### E_O7_2 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Information Elaboration.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O7_2_1 | main | Table 17, col (6) Team Information Elaboration, row Multiple-AI team | OLS regression controlling for team characteristics |  | 6.016 |  |  |  |  | 80 | -0.003 | -0.003 | regression_coefficient | points | 0.125 |  |  |  |  |  | p. 53 ✓ “Multiple-AI team \| \| -0.003” |  |
+
+*Why E_O7_2_1 is the main estimate:* The only specification reported that compares multiple-AI to single-AI teams for this outcome.
+
+### E_O8_1 — In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Satisfaction.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_O8_1_main | main | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) | OLS regression with team controls |  |  |  |  |  |  | 122 | 0.266* | 0.266 | regression_coefficient | points | 0.149 |  |  | * |  |  | p. 52 ✓ “0.266*” | p. 20 ✓ “team satisfaction (β = 0.266, p < .10)” |
+
+*Why est_O8_1_main is the main estimate:* Results text reports this as the main estimate for team process.
+
+### E_O8_2 — In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Satisfaction.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O8_2_1 | main | Table 17, col (8) Team Satisfaction, row Multiple-AI team | OLS regression controlling for team characteristics |  | 5.908 |  |  |  |  | 80 | 0.031 | 0.031 | regression_coefficient | points | 0.141 |  |  |  |  |  | p. 53 ✓ “Multiple-AI team \| \| 0.031” |  |
+
+*Why E_O8_2_1 is the main estimate:* The only specification reported that compares multiple-AI to single-AI teams for this outcome.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 13, Column (1) Overall, Row Total prompt length: Association between total prompt length and overall quality
+- Table 13, Column (4) Overall, Row Total interaction round: Association between total interaction round and overall quality
+- Table 13, Column (7) Overall, Row Human input: Association between human input and overall quality
+- Table 14, Column (1) Overall, Row Average prompt length: Robustness check for prompt length
+- Table 15, Column (1) Overall, Row Gini of prompt length: Association between centralization of AI use and overall quality
+
+*Pass c was asked in 2 request(s) of 41, 4 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 4 ✓) |
 | research_design | "lab_rct" (p. 8 ✓) |
 | identification_strategy | "random_assignment" (p. 9 ✓) |
 | experimental_design | "across_person" (p. 9 ✓) |
 | unit_of_analysis | "team" (p. 11 ✓) |
-| data_source | ["experimental_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 8 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 574 (p. 11 ✓) |
+| sample_size | 435 (p. 2 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
+| preregistration_id | "https://osf.io/5su8c/?view_only=24f9efec395c4581b880e7773792d23d" (p. 4 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | "substitute_complement" (p. 2 ✓) |
-| focus_topic_secondary | ["productivity"] (p. 6 ✓) |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 5 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The paper pools two experiments utilizing the same tasks (team-based and individual-based setups). The total distinct humans analyzed is 435 in Experiment I and 139 in Experiment II (574 total)." |
+| study_notes | "Experiment I involved 435 participants. Experiment II involved 139 individual participants performing identical tasks. The sample size reflects the participants in the primary multi-arm team experiment." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Content generation and strategy development" |
-| task_label | "other" [proposed: content creation and strategy development] (p. 9 ✓) |
-| soc_major_group | "13" (p. 9 ✓) |
+| task_name | "Experiment I tasks" |
+| task_label | null (p. 9 ✓) |
+| soc_major_group | "13" (p. 8 ✗) |
 | task_structure | "open_ended" (p. 10 ✓) |
-| task_embodiment | "remote" (p. 10 ✓) |
-| task_notes | "Two professional tasks (content generation and strategy development) are pooled as repeated tasks in the analysis." |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "A bundle of two tasks: a content generation task and a strategy development task." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Human-Only Team" |
+| arm_label | "human-only team condition" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 42 (p. 34 ✓) |
-| arm_description | "Teams working without AI assistance" (p. 9 ✓) |
+| n_arm | 142 (p. 26 ✓) |
+| arm_description | "teams operated without AI assistance" (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 9 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1268,20 +1184,43 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Single-AI Team (Reference)" |
+| arm_label | "single-AI team condition" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 41 (p. 34 ✓) |
-| arm_description | "Team provided with a single ChatGPT 4.0 touchpoint" (p. 9 ✓) |
-| arm_notes | "Acts as an alternative AI reference arm when comparing multiple-AI to single-AI." |
+| n_arm | 150 (p. 26 ✓) |
+| arm_description | "the team was provided with only a single ChatGPT4.0 touchpoint" (p. 9 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT4.0" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
+| ai_use_required | "not_stated" (p. 9 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 9 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "multiple-AI team condition" |
+| is_baseline | false |
+| control_type | null (p. 9 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 143 (p. 26 ✓) |
+| arm_description | "the team was provided with as many ChatGPT4.0 touchpoints as there were team members" (p. 9 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT4.0" (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "not_stated" (p. 9 ✓) |
+| is_agentic | false (p. 10 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
 
 **Arm C3**
@@ -1289,288 +1228,272 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "AI Team (Single & Multiple) Reference" |
+| arm_label | "AI team (Single & Multiple)" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 37 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
+| control_type | "other_ai" (p. 12 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 80 (p. 53 ✓) |
-| arm_description | "Teams provided with either a single or multiple ChatGPT 4.0 touchpoints" (p. 37 ✓) |
-| arm_notes | "Pooled category of AI teams used as a reference to compare with individuals." |
-| ai_model | "ChatGPT4.0" (p. 12 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "teams equipped with AI assistance, either as a single AI or multiple AIs" (p. 12 ✓) |
+| arm_notes | "Pooled condition containing the single-AI and multiple-AI teams." |
+| ai_model | "ChatGPT4.0" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
+| ai_use_required | "not_stated" (p. 12 ✓) |
+| is_agentic | false (p. 10 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
-**Arm T1**
+### Task T2
 
 | field | value |
 |---|---|
-| arm_id | "T1" |
-| arm_label | "Single-AI Team" |
-| is_baseline | false |
-| control_type | null (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
+| task_id | "T2" |
+| task_name | "Pooled experiments" |
+| task_label | null (p. 11 ✓) |
+| soc_major_group | "13" (p. 8 ✗) |
+| task_structure | "open_ended" (p. 11 ✓) |
+| task_embodiment | "remote" (p. 11 ✓) |
+| task_notes | "A cross-experiment comparison merging outcomes from Experiment I (teams) and Experiment II (individuals)." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "human-only team condition" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 9 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 41 (p. 34 ✓) |
-| arm_description | "Team provided with a single ChatGPT 4.0 touchpoint" (p. 9 ✓) |
+| n_arm | 142 (p. 26 ✓) |
+| arm_description | "teams operated without AI assistance" (p. 9 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 9 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "AI team (Single & Multiple)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 12 ✓) |
+| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✗) |
+| sample_population_type | "general_population" (p. 8 ✗) |
+| sample_expertise | "mixed" (p. 8 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "teams equipped with AI assistance, either as a single AI or multiple AIs" (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT4.0" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_use_required | "not_stated" (p. 12 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Multiple-AI Team" |
-| is_baseline | false |
-| control_type | null (p. 9 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 39 (p. 34 ✓) |
-| arm_description | "Team provided with as many ChatGPT 4.0 touchpoints as team members" (p. 9 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT4.0" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
-
-**Arm T3**
-
-| field | value |
-|---|---|
-| arm_id | "T3" |
-| arm_label | "AI Team (Single & Multiple)" |
-| is_baseline | false |
-| control_type | null (p. 6 ✓) |
-| sample_population | "working professionals spanning various industries... in addition to college students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | 80 (p. 53 ✓) |
-| arm_description | "Teams provided with either a single or multiple ChatGPT 4.0 touchpoints" (p. 6 ✓) |
-| arm_notes | "Pooled category of AI teams." |
-| ai_model | "ChatGPT4.0" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "Individual-AI Pair" |
+| arm_label | "Individual-AI pair" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "cohort of 139 participants" (p. 11 ✓) |
+| sample_population | "a diverse cohort of 139 participants" (p. 11 ✓) |
 | sample_population_type | "general_population" (p. 11 ✓) |
 | sample_expertise | "mixed" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["online, unspecified"] (p. 11 ✓) |
-| n_arm | 139 (p. 36 ✓) |
-| arm_description | "Individuals working alone with a single ChatGPT 4.0 touchpoint" (p. 11 ✓) |
-| arm_notes | "Experiment II individual participant arm." |
+| n_arm | 139 (p. 11 ✓) |
+| arm_description | "individuals paired with AI undertook the same tasks as those performed by teams" (p. 11 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT4.0" (p. 11 ✓) |
 | ai_role | "open_ended_assistance" (p. 11 ✓) |
-| is_agentic | false (p. 11 ✓) |
+| ai_use_required | "not_stated" (p. 11 ✓) |
+| is_agentic | false (p. 10 ✓) |
 | ai_measure | "experimental_access" (p. 11 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 7 arm(s), 102 result row(s) (34 reference-arm rows, 81 marked main). Quotes found: 267/271.
+2 task(s), 7 arm(s), 73 result row(s) (32 reference-arm rows, 73 marked main). Quotes found: 206/226.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Overall quality | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) Overall, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Overall quality | Full sample |  | main | ✓ |  |  |  | 0.417*** | 0.148 | *** | Table 1, col (2) Overall, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Overall quality | Full sample |  | robustness |  |  |  |  | 0.463*** | 0.144 | *** | Table 6, col (2) Overall, row AI team (Single & Multiple) |
-| T1 | C |  | Novelty | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (4) Novelty, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Novelty | Full sample |  | main | ✓ |  |  |  | 0.344** | 0.15 | ** | Table 1, col (4) Novelty, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Novelty | Full sample |  | robustness |  |  |  |  | 0.411*** | 0.145 | *** | Table 6, col (4) Novelty, row AI team (Single & Multiple) |
-| T1 | C |  | Usefulness | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Usefulness | Full sample |  | main | ✓ |  |  |  | 0.250* | 0.15 | * | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) |
-| T1 | T3 | C | Usefulness | Full sample |  | robustness |  |  |  |  | 0.295** | 0.145 | ** | Table 6, col (6) Usefulness, row AI team (Single & Multiple) |
-| T1 | C |  | Overall quality | Full sample (controlled for time) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (2) Overall, row AI team (Single & Multiple) |
-| T1 | T3 | C | Overall quality | Full sample (controlled for time) |  | main | ✓ |  |  |  | 0.422*** | 0.144 | *** | Table 9, col (2) Overall, row AI team (Single & Multiple) |
-| T1 | T3 | C | Overall quality | Full sample (controlled for time) |  | robustness |  |  |  |  | 0.387 | 0.162 |  | Table 10, col Overall Mean, row AI team (Single & Multiple) |
-| T1 | C |  | Novelty | Full sample (controlled for time) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Novelty, row AI team (Single & Multiple) |
-| T1 | T3 | C | Novelty | Full sample (controlled for time) |  | main | ✓ |  |  |  | 0.372** | 0.147 | ** | Table 9, col (4) Novelty, row AI team (Single & Multiple) |
-| T1 | T3 | C | Novelty | Full sample (controlled for time) |  | robustness |  |  |  |  | 0.347 | 0.158 |  | Table 10, col Novelty Mean, row AI team (Single & Multiple) |
-| T1 | C |  | Usefulness | Full sample (controlled for time) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (6) Usefulness, row AI team (Single & Multiple) |
-| T1 | T3 | C | Usefulness | Full sample (controlled for time) |  | main | ✓ |  |  |  | 0.251* | 0.145 | * | Table 9, col (6) Usefulness, row AI team (Single & Multiple) |
-| T1 | T3 | C | Usefulness | Full sample (controlled for time) |  | robustness |  |  |  |  | 0.226 | 0.169 |  | Table 10, col Usefulness Mean, row AI team (Single & Multiple) |
-| T1 | T1 | C | Overall quality | Full sample |  | main | ✓ |  |  |  | 0.410** | 0.161 | ** | Table 2, col (2) Overall, row Single-AI team |
-| T1 | T1 | C | Overall quality | Full sample |  | supporting |  | 82 | 5.994 | 0.778 |  |  |  | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Total Overall |
-| T1 | T1 | C | Novelty | Full sample |  | main | ✓ |  |  |  | 0.308* | 0.159 | * | Table 2, col (4) Novelty, row Single-AI team |
-| T1 | T1 | C | Novelty | Full sample |  | supporting |  | 82 | 5.77 | 0.729 |  |  |  | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Novelty |
-| T1 | T1 | C | Usefulness | Full sample |  | main | ✓ |  |  |  | 0.198 | 0.162 |  | Table 2, col (6) Usefulness, row Single-AI team |
-| T1 | T1 | C | Usefulness | Full sample |  | supporting |  | 82 | 5.856 | 0.771 |  |  |  | Table 1, panel Task Outcomes, col Single-AI Team (N=82), row Usefulness |
-| T1 | T2 | C | Overall quality | Full sample |  | main | ✓ |  |  |  | 0.425** | 0.168 | ** | Table 2, col (2) Overall, row Multiple-AI team |
-| T1 | T2 | C | Overall quality | Full sample |  | supporting |  | 78 | 5.968 | 0.91 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Total Overall |
-| T1 | T2 | C | Novelty | Full sample |  | main | ✓ |  |  |  | 0.385** | 0.172 | ** | Table 2, col (4) Novelty, row Multiple-AI team |
-| T1 | T2 | C | Novelty | Full sample |  | supporting |  | 78 | 5.801 | 0.913 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Novelty |
-| T1 | T2 | C | Usefulness | Full sample |  | main | ✓ |  |  |  | 0.311* | 0.172 | * | Table 2, col (6) Usefulness, row Multiple-AI team |
-| T1 | T2 | C | Usefulness | Full sample |  | supporting |  | 78 | 5.919 | 0.91 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Usefulness |
-| T1 | C2 |  | Overall quality | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (2) Overall, row Multiple-AI team |
-| T1 | T2 | C2 | Overall quality | Full sample |  | main | ✓ |  |  |  | -0.020 | 0.138 |  | Table 3, col (2) Overall, row Multiple-AI team |
-| T1 | T2 | C2 | Overall quality | Full sample |  | robustness |  |  |  |  | -0.024 | 0.128 |  | Table 4, col Overall Mean, row Multiple-AI |
-| T1 | T2 | C2 | Overall quality | Full sample |  | supporting |  | 78 | 5.968 | 0.91 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Total Overall |
-| T1 | C2 |  | Novelty | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (4) Novelty, row Multiple-AI team |
-| T1 | T2 | C2 | Novelty | Full sample |  | main | ✓ |  |  |  | 0.052 | 0.139 |  | Table 3, col (4) Novelty, row Multiple-AI team |
-| T1 | T2 | C2 | Novelty | Full sample |  | robustness |  |  |  |  | 0.094 | 0.141 |  | Table 4, col Novelty Mean, row Multiple-AI |
-| T1 | T2 | C2 | Novelty | Full sample |  | supporting |  | 78 | 5.801 | 0.913 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Novelty |
-| T1 | C2 |  | Usefulness | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (6) Usefulness, row Multiple-AI team |
-| T1 | T2 | C2 | Usefulness | Full sample |  | main | ✓ |  |  |  | 0.092 | 0.144 |  | Table 3, col (6) Usefulness, row Multiple-AI team |
-| T1 | T2 | C2 | Usefulness | Full sample |  | robustness |  |  |  |  | 0.065 | 0.115 |  | Table 4, col Usefulness Mean, row Multiple-AI |
-| T1 | T2 | C2 | Usefulness | Full sample |  | supporting |  | 78 | 5.919 | 0.91 |  |  |  | Table 1, panel Task Outcomes, col Multiple-AI Team (N=78), row Usefulness |
-| T1 | C2 |  | Overall quality | Team IQ interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Overall, row Multiple-AI team*Team IQ |
-| T1 | T2 | C2 | Overall quality | Team IQ interaction |  | main | ✓ |  |  |  | 0.279* | 0.155 | * | Table 5, col (1) Overall, row Multiple-AI team*Team IQ |
-| T1 | C2 |  | Novelty | Team IQ interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ |
-| T1 | T2 | C2 | Novelty | Team IQ interaction |  | main | ✓ |  |  |  | 0.210 | 0.155 |  | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ |
-| T1 | C2 |  | Usefulness | Team IQ interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ |
-| T1 | T2 | C2 | Usefulness | Team IQ interaction |  | main | ✓ |  |  |  | 0.243* | 0.147 | * | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ |
-| T1 | C2 |  | Overall quality | Team size interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (4) Overall, row Multiple-AI team*Team size |
-| T1 | T2 | C2 | Overall quality | Team size interaction |  | main | ✓ |  |  |  | 0.288** | 0.138 | ** | Table 5, col (4) Overall, row Multiple-AI team*Team size |
-| T1 | C2 |  | Novelty | Team size interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (5) Novelty, row Multiple-AI team*Team size |
-| T1 | T2 | C2 | Novelty | Team size interaction |  | main | ✓ |  |  |  | 0.235* | 0.139 | * | Table 5, col (5) Novelty, row Multiple-AI team*Team size |
-| T1 | C2 |  | Usefulness | Team size interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (6) Usefulness, row Multiple-AI team*Team size |
-| T1 | T2 | C2 | Usefulness | Team size interaction |  | main | ✓ |  |  |  | 0.252* | 0.142 | * | Table 5, col (6) Usefulness, row Multiple-AI team*Team size |
-| T1 | C2 |  | Overall quality | Team familiarity interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity |
-| T1 | T2 | C2 | Overall quality | Team familiarity interaction |  | main | ✓ |  |  |  | 0.248* | 0.145 | * | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity |
-| T1 | C2 |  | Novelty | Team familiarity interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity |
-| T1 | T2 | C2 | Novelty | Team familiarity interaction |  | main | ✓ |  |  |  | 0.275* | 0.14 | * | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity |
-| T1 | C2 |  | Usefulness | Team familiarity interaction |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity |
-| T1 | T2 | C2 | Usefulness | Team familiarity interaction |  | main | ✓ |  |  |  | 0.278** | 0.139 | ** | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity |
-| T1 | T4 | C | Overall quality | Full sample |  | main | ✓ |  |  |  | -0.378** | 0.151 | ** | Table 6, col (2) Overall, row Individual-AI pair |
-| T1 | T4 | C | Novelty | Full sample |  | main | ✓ |  |  |  | -0.410*** | 0.153 | *** | Table 6, col (4) Novelty, row Individual-AI pair |
-| T1 | T4 | C | Usefulness | Full sample |  | main | ✓ |  |  |  | -0.438*** | 0.152 | *** | Table 6, col (6) Usefulness, row Individual-AI pair |
-| T1 | T4 | C | Overall quality | Full sample (controlled for time) |  | main | ✓ |  |  |  | -0.153 | 0.163 |  | Table 9, col (2) Overall, row Individual-AI pair |
-| T1 | T4 | C | Overall quality | Full sample (controlled for time) |  | robustness |  |  |  |  | -0.196 | 0.171 |  | Table 10, col Overall Mean, row Individual |
-| T1 | T4 | C | Novelty | Full sample (controlled for time) |  | main | ✓ |  |  |  | -0.173 | 0.164 |  | Table 9, col (4) Novelty, row Individual-AI pair |
-| T1 | T4 | C | Novelty | Full sample (controlled for time) |  | robustness |  |  |  |  | -0.175 | 0.163 |  | Table 10, col Novelty Mean, row Individual |
-| T1 | T4 | C | Usefulness | Full sample (controlled for time) |  | main | ✓ |  |  |  | -0.188 | 0.163 |  | Table 9, col (6) Usefulness, row Individual-AI pair |
-| T1 | C |  | Task Completion Time | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Task Completion Time, row AI team |
-| T1 | T3 | C | Task Completion Time | Full sample |  | main | ✓ |  |  |  | 0.037 | 0.068 |  | Table 7, col (1) Task Completion Time, row AI team |
-| T1 | T3 | C | Task Completion Time | Full sample |  | robustness |  |  |  |  | 0.057 | 0.064 |  | Table 8, col Task Completion Time Mean, row AI Team (Single & Multiple) |
-| T1 | C2 |  | Task Completion Time | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Task Completion Time, row Multiple-AI team |
-| T1 | T2 | C2 | Task Completion Time | Full sample |  | main | ✓ |  |  |  | 0.128* | 0.068 | * | Table 7, col (2) Task Completion Time, row Multiple-AI team |
-| T1 | T4 | C | Task Completion Time | Full sample |  | main | ✓ |  |  |  | -0.659*** | 0.069 | *** | Table 7, col (3) Task Completion Time, row Individual-AI pair |
-| T1 | C |  | Overall quality | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Overall, row Individual-AI pair |
-| T1 | T4 | C | Overall quality | CEM sample |  | main | ✓ |  |  |  | -0.097 | 0.238 |  | Table 11, col (2) Overall, row Individual-AI pair |
-| T1 | C |  | Novelty | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (4) Novelty, row Individual-AI pair |
-| T1 | T4 | C | Novelty | CEM sample |  | main | ✓ |  |  |  | -0.126 | 0.252 |  | Table 11, col (4) Novelty, row Individual-AI pair |
-| T1 | C |  | Usefulness | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (6) Usefulness, row Individual-AI pair |
-| T1 | T4 | C | Usefulness | CEM sample |  | main | ✓ |  |  |  | -0.184 | 0.248 |  | Table 11, col (6) Usefulness, row Individual-AI pair |
-| T1 | C3 |  | Overall quality | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2) Overall, row Individual-AI pair |
-| T1 | T4 | C3 | Overall quality | CEM sample |  | main | ✓ |  |  |  | -0.706*** | 0.208 | *** | Table 12, col (2) Overall, row Individual-AI pair |
-| T1 | C3 |  | Novelty | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (4) Novelty, row Individual-AI pair |
-| T1 | T4 | C3 | Novelty | CEM sample |  | main | ✓ |  |  |  | -0.689*** | 0.211 | *** | Table 12, col (4) Novelty, row Individual-AI pair |
-| T1 | C3 |  | Usefulness | CEM sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (6) Usefulness, row Individual-AI pair |
-| T1 | T4 | C3 | Usefulness | CEM sample |  | main | ✓ |  |  |  | -0.577*** | 0.218 | *** | Table 12, col (6) Usefulness, row Individual-AI pair |
-| T1 | C |  | Team Coordination | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) |
-| T1 | T3 | C | Team Coordination | Full sample |  | main | ✓ |  |  |  | 0.010 | 0.124 |  | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) |
-| T1 | C |  | Team Potency | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (4) Team Potency, row AI team (Single & Multiple) |
-| T1 | T3 | C | Team Potency | Full sample |  | main | ✓ |  |  |  | 0.313** | 0.149 | ** | Table 16, col (4) Team Potency, row AI team (Single & Multiple) |
-| T1 | C |  | Team Information Elaboration | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) |
-| T1 | T3 | C | Team Information Elaboration | Full sample |  | main | ✓ |  |  |  | 0.105 | 0.126 |  | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) |
-| T1 | C |  | Team Satisfaction | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) |
-| T1 | T3 | C | Team Satisfaction | Full sample |  | main | ✓ |  |  |  | 0.266* | 0.149 | * | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) |
-| T1 | C2 |  | Team Coordination | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (2) Team Coordination, row Multiple-AI team |
-| T1 | T2 | C2 | Team Coordination | Full sample |  | main | ✓ |  |  |  | -0.021 | 0.134 |  | Table 17, col (2) Team Coordination, row Multiple-AI team |
-| T1 | C2 |  | Team Potency | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (4) Team Potency, row Multiple-AI team |
-| T1 | T2 | C2 | Team Potency | Full sample |  | main | ✓ |  |  |  | -0.074 | 0.128 |  | Table 17, col (4) Team Potency, row Multiple-AI team |
-| T1 | C2 |  | Team Information Elaboration | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (6) Team Information Elaboration, row Multiple-AI team |
-| T1 | T2 | C2 | Team Information Elaboration | Full sample |  | main | ✓ |  |  |  | -0.003 | 0.125 |  | Table 17, col (6) Team Information Elaboration, row Multiple-AI team |
-| T1 | C2 |  | Team Satisfaction | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
-| T1 | T2 | C2 | Team Satisfaction | Full sample |  | main | ✓ |  |  |  | 0.031 | 0.141 |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
+| T1 | C |  | overall quality | full sample |  | reference | ✓ |  | 5.591 |  |  |  |  | Table 1, col (2) Overall, row AI Team (Single & Multiple) |
+| T1 | C3 | C | overall quality | full sample |  | main | ✓ |  |  |  | 0.417*** | 0.148 | *** | Table 1, col (2) Overall, row AI Team (Single & Multiple) |
+| T1 | C2 | C | overall quality | full sample |  | main | ✓ |  |  |  | 0.410** | 0.161 | ** | Table 2, col (2) Overall, row Single-AI team |
+| T1 | T1 | C | overall quality | full sample |  | main | ✓ |  |  |  | 0.425** | 0.168 | ** | Table 2, col (2) Overall, row Multiple-AI team |
+| T1 | C2 |  | overall quality | full sample |  | reference | ✓ |  | 5.994 |  |  |  |  | Table 3, col (2) Overall, row Multiple-AI team |
+| T1 | T1 | C2 | overall quality | full sample |  | main | ✓ |  |  |  | -0.020 | 0.138 |  | Table 3, col (2) Overall, row Multiple-AI team |
+| T1 | C2 |  | overall quality | high Team IQ vs low Team IQ |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Overall, row Multiple-AI team*Team IQ |
+| T1 | T1 | C2 | overall quality | high Team IQ vs low Team IQ |  | main | ✓ |  |  |  | 0.279* | 0.155 | * | Table 5, col (1) Overall, row Multiple-AI team*Team IQ |
+| T1 | C2 |  | overall quality | high Team size vs low Team size |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (4) Overall, row Multiple-AI team*Team size |
+| T1 | T1 | C2 | overall quality | high Team size vs low Team size |  | main | ✓ |  |  |  | 0.288** | 0.138 | ** | Table 5, col (4) Overall, row Multiple-AI team*Team size |
+| T1 | C2 |  | overall quality | high Team familiarity vs low Team familiarity |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity |
+| T1 | T1 | C2 | overall quality | high Team familiarity vs low Team familiarity |  | main | ✓ |  |  |  | 0.248* | 0.145 | * | Table 5, col (7) Overall, row Multiple-AI team*Team familiarity |
+| T1 | C |  | novelty | full sample |  | reference | ✓ |  | 5.456 |  |  |  |  | Table 1, col (4) Novelty, row AI Team (Single & Multiple) |
+| T1 | C3 | C | novelty | full sample |  | main | ✓ |  |  |  | 0.344** | 0.15 | ** | Table 1, col (4) Novelty, row AI Team (Single & Multiple) |
+| T1 | C2 | C | novelty | full sample |  | main | ✓ |  |  |  | 0.308* | 0.159 | * | Table 2, col (4) Novelty, row Single-AI team |
+| T1 | T1 | C | novelty | full sample |  | main | ✓ |  |  |  | 0.385** | 0.172 | ** | Table 2, col (4) Novelty, row Multiple-AI team |
+| T1 | C2 |  | novelty | full sample |  | reference | ✓ |  | 5.77 |  |  |  |  | Table 3, col (4) Novelty, row Multiple-AI team |
+| T1 | T1 | C2 | novelty | full sample |  | main | ✓ |  |  |  | 0.052 | 0.139 |  | Table 3, col (4) Novelty, row Multiple-AI team |
+| T1 | C2 |  | novelty | high Team IQ vs low Team IQ |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ |
+| T1 | T1 | C2 | novelty | high Team IQ vs low Team IQ |  | main | ✓ |  |  |  | 0.210 | 0.155 |  | Table 5, col (2) Novelty, row Multiple-AI team*Team IQ |
+| T1 | C2 |  | novelty | high Team size vs low Team size |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (5) Novelty, row Multiple-AI team*Team size |
+| T1 | T1 | C2 | novelty | high Team size vs low Team size |  | main | ✓ |  |  |  | 0.235* | 0.139 | * | Table 5, col (5) Novelty, row Multiple-AI team*Team size |
+| T1 | C2 |  | novelty | high Team familiarity vs low Team familiarity |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity |
+| T1 | T1 | C2 | novelty | high Team familiarity vs low Team familiarity |  | main | ✓ |  |  |  | 0.275* | 0.14 | * | Table 5, col (8) Novelty, row Multiple-AI team*Team familiarity |
+| T1 | C |  | usefulness | full sample |  | reference | ✓ |  | 5.661 |  |  |  |  | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) |
+| T1 | C3 | C | usefulness | full sample |  | main | ✓ |  |  |  | 0.250* | 0.15 | * | Table 1, col (6) Usefulness, row AI Team (Single & Multiple) |
+| T1 | C2 | C | usefulness | full sample |  | main | ✓ |  |  |  | 0.198 | 0.162 |  | Table 2, col (6) Usefulness, row Single-AI team |
+| T1 | T1 | C | usefulness | full sample |  | main | ✓ |  |  |  | 0.311* | 0.172 | * | Table 2, col (6) Usefulness, row Multiple-AI team |
+| T1 | C2 |  | usefulness | full sample |  | reference | ✓ |  | 5.856 |  |  |  |  | Table 3, col (6) Usefulness, row Multiple-AI team |
+| T1 | T1 | C2 | usefulness | full sample |  | main | ✓ |  |  |  | 0.092 | 0.144 |  | Table 3, col (6) Usefulness, row Multiple-AI team |
+| T1 | C2 |  | usefulness | high Team IQ vs low Team IQ |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ |
+| T1 | T1 | C2 | usefulness | high Team IQ vs low Team IQ |  | main | ✓ |  |  |  | 0.243* | 0.147 | * | Table 5, col (3) Usefulness, row Multiple-AI team*Team IQ |
+| T1 | C2 |  | usefulness | high Team size vs low Team size |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (6) Usefulness, row Multiple-AI team*Team size |
+| T1 | T1 | C2 | usefulness | high Team size vs low Team size |  | main | ✓ |  |  |  | 0.252* | 0.142 | * | Table 5, col (6) Usefulness, row Multiple-AI team*Team size |
+| T1 | C2 |  | usefulness | high Team familiarity vs low Team familiarity |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity |
+| T1 | T1 | C2 | usefulness | high Team familiarity vs low Team familiarity |  | main | ✓ |  |  |  | 0.278** | 0.139 | ** | Table 5, col (9) Usefulness, row Multiple-AI team*Team familiarity |
+| T1 | C |  | task completion time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Task Completion Time, row AI team |
+| T1 | C3 | C | task completion time | full sample |  | main | ✓ |  |  |  | 0.037 | 0.068 |  | Table 7, col (1) Task Completion Time, row AI team |
+| T1 | C2 |  | task completion time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Task Completion Time, row Multiple-AI team |
+| T1 | T1 | C2 | task completion time | full sample |  | main | ✓ |  |  |  | 0.128* | 0.068 | * | Table 7, col (2) Task Completion Time, row Multiple-AI team |
+| T1 | C |  | Team Coordination | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) |
+| T1 | C3 | C | Team Coordination | full sample |  | main | ✓ |  |  |  | 0.010 | 0.124 |  | Table 16, col (2) Team Coordination, row AI team (Single & Multiple) |
+| T1 | C |  | Team Potency | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (4) Team Potency, row AI team (Single & Multiple) |
+| T1 | C3 | C | Team Potency | full sample |  | main | ✓ |  |  |  | 0.313** | 0.149 | ** | Table 16, col (4) Team Potency, row AI team (Single & Multiple) |
+| T1 | C |  | Team Information Elaboration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) |
+| T1 | C3 | C | Team Information Elaboration | full sample |  | main | ✓ |  |  |  | 0.105 | 0.126 |  | Table 16, col (6) Team Information Elaboration, row AI team (Single & Multiple) |
+| T1 | C |  | Team Satisfaction | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) |
+| T1 | C3 | C | Team Satisfaction | full sample |  | main | ✓ |  |  |  | 0.266* | 0.149 | * | Table 16, col (8) Team Satisfaction, row AI team (Single & Multiple) |
+| T1 | C2 |  | Team Coordination | full sample |  | reference | ✓ |  | 6.102 |  |  |  |  | Table 17, col (2) Team Coordination, row Multiple-AI team |
+| T1 | T1 | C2 | Team Coordination | full sample |  | main | ✓ |  |  |  | -0.021 | 0.134 |  | Table 17, col (2) Team Coordination, row Multiple-AI team |
+| T1 | C2 |  | Team Potency | full sample |  | reference | ✓ |  | 5.813 |  |  |  |  | Table 17, col (4) Team Potency, row Multiple-AI team |
+| T1 | T1 | C2 | Team Potency | full sample |  | main | ✓ |  |  |  | -0.074 | 0.128 |  | Table 17, col (4) Team Potency, row Multiple-AI team |
+| T1 | C2 |  | Team Information Elaboration | full sample |  | reference | ✓ |  | 6.016 |  |  |  |  | Table 17, col (6) Team Information Elaboration, row Multiple-AI team |
+| T1 | T1 | C2 | Team Information Elaboration | full sample |  | main | ✓ |  |  |  | -0.003 | 0.125 |  | Table 17, col (6) Team Information Elaboration, row Multiple-AI team |
+| T1 | C2 |  | Team Satisfaction | full sample |  | reference | ✓ |  | 5.908 |  |  |  |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
+| T1 | T1 | C2 | Team Satisfaction | full sample |  | main | ✓ |  |  |  | 0.031 | 0.141 |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
+| T2 | C |  | overall quality | full sample |  | reference | ✓ |  | 5.591 |  |  |  |  | Table 6, col (2) Overall, row AI team (Single & Multiple) |
+| T2 | C3 | C | overall quality | full sample |  | main | ✓ |  |  |  | 0.463*** | 0.144 | *** | Table 6, col (2) Overall, row AI team (Single & Multiple) |
+| T2 | T2 | C | overall quality | full sample |  | main | ✓ |  |  |  | -0.378** | 0.151 | ** | Table 6, col (2) Overall, row Individual-AI pair |
+| T2 | C3 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2) Overall, row Individual-AI pair |
+| T2 | T2 | C3 | overall quality | full sample |  | main | ✓ |  |  |  | -0.706*** | 0.208 | *** | Table 12, col (2) Overall, row Individual-AI pair |
+| T2 | C |  | novelty | full sample |  | reference | ✓ |  | 5.456 |  |  |  |  | Table 6, col (4) Novelty, row AI team (Single & Multiple) |
+| T2 | C3 | C | novelty | full sample |  | main | ✓ |  |  |  | 0.411*** | 0.145 | *** | Table 6, col (4) Novelty, row AI team (Single & Multiple) |
+| T2 | T2 | C | novelty | full sample |  | main | ✓ |  |  |  | -0.410*** | 0.153 | *** | Table 6, col (4) Novelty, row Individual-AI pair |
+| T2 | C3 |  | novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (4) Novelty, row Individual-AI pair |
+| T2 | T2 | C3 | novelty | full sample |  | main | ✓ |  |  |  | -0.689*** | 0.211 | *** | Table 12, col (4) Novelty, row Individual-AI pair |
+| T2 | C |  | usefulness | full sample |  | reference | ✓ |  | 5.661 |  |  |  |  | Table 6, col (6) Usefulness, row AI team (Single & Multiple) |
+| T2 | C3 | C | usefulness | full sample |  | main | ✓ |  |  |  | 0.295** | 0.145 | ** | Table 6, col (6) Usefulness, row AI team (Single & Multiple) |
+| T2 | T2 | C | usefulness | full sample |  | main | ✓ |  |  |  | -0.438*** | 0.152 | *** | Table 6, col (6) Usefulness, row Individual-AI pair |
+| T2 | C3 |  | usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (6) Usefulness, row Individual-AI pair |
+| T2 | T2 | C3 | usefulness | full sample |  | main | ✓ |  |  |  | -0.577*** | 0.218 | *** | Table 12, col (6) Usefulness, row Individual-AI pair |
+| T2 | C |  | task completion time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Task Completion Time, row Individual-AI pair |
+| T2 | T2 | C | task completion time | full sample |  | main | ✓ |  |  |  | -0.659*** | 0.069 | *** | Table 7, col (3) Task Completion Time, row Individual-AI pair |
 
-### Checks: 11 failing, 413 warnings
+### Checks: 29 failing, 255 warnings
 
-- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 9): "The teams were randomly assigned into three conditions... to collaboratively completing assignments"
-- **fail** `tasks[0].results[32].effect` quote_not_found: quote not found in the PDF text (p. 40): "-0.024 | The results in Table 4 in Appendix B showed that there is no significant difference in task performance between"
-- **fail** `tasks[0].results[64].effect` quote_not_found: quote not found in the PDF text (p. 46): "-0.196 | Similarly, this observed null effect was re-examined using Bayesian linear regression, which provide strong evi"
-- **fail** `tasks[0].results[70].effect` quote_not_found: quote not found in the PDF text (p. 44): "0.057 | This observed null effect was re-examined using Bayesian linear regression, which provided strong evidence suppo"
-- **fail** `study.sample_size` number_not_in_quote: sample_size = 574 does not appear in its quote
-- **fail** `estimates[E4_robustness]` source_cell_mismatch: effect 0.387 is not printed in the cited cell “0.489” (Table 10, row “AI team (Single & Multiple)”, column “Overall Mean”)
-- **fail** `estimates[E5_robustness]` source_cell_mismatch: effect 0.347 is not printed in the cited cell “0.484” (Table 10, row “AI team (Single & Multiple)”, column “Novelty Mean”)
-- **fail** `estimates[E6_robustness]` source_cell_mismatch: effect 0.226 is not printed in the cited cell “0.357” (Table 10, row “AI team (Single & Multiple)”, column “Usefulness Mean”)
-- **fail** `estimates[E10_supporting]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 3): E10_supporting, E13_supporting
-- **fail** `estimates[E11_supporting]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 1, column 3): E11_supporting, E14_supporting
-- **fail** `estimates[E12_supporting]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 2, column 3): E12_supporting, E15_supporting
-- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 244 is not in the quote (counts are often stated elsewhere)
+- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[3].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[3].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].arms[3].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[1].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
+- **fail** `tasks[0].results[25].effect:se` number_not_in_quote: se = 0.15 does not appear in its quote
+- **fail** `tasks[0].results[31].effect:se` number_not_in_quote: se = 0.147 does not appear in its quote
+- **fail** `tasks[0].results[35].effect:se` number_not_in_quote: se = 0.139 does not appear in its quote
+- **fail** `tasks[0].results[47].effect:se` number_not_in_quote: se = 0.149 does not appear in its quote
+- **fail** `tasks[0].results[48].stats:mean` number_not_in_quote: mean = 6.102 does not appear in its quote
+- **fail** `tasks[0].results[50].stats:mean` number_not_in_quote: mean = 5.813 does not appear in its quote
+- **fail** `tasks[0].results[52].stats:mean` number_not_in_quote: mean = 6.016 does not appear in its quote
+- **fail** `tasks[0].results[54].stats:mean` number_not_in_quote: mean = 5.908 does not appear in its quote
+- **fail** `tasks[1].results[12].effect:se` number_not_in_quote: se = 0.152 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.144 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` n_not_in_quote: n_obs = 244 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.15 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.145 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 244 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.15 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.145 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` n_not_in_quote: n_obs = 513 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.144 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 513 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.162 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.067 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.701 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 513 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.147 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 513 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.158 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.673 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 513 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.145 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 513 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.169 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.096 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.537 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.161 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 82 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.159 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 82 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.162 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 82 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.168 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].stats:n` number_on_page_not_in_quote: n = 78 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.161 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.168 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.155 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.145 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.15 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.172 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.139 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.155 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.139 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.14 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` n_not_in_quote: n_obs = 244 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.172 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 78 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.172 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 78 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.128 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.273 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.2 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].stats:n` number_on_page_not_in_quote: n = 78 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.139 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.141 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.17 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.162 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 244 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.172 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.144 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 160 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 160 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.142 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` n_not_in_quote: n_obs = 160 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 235 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.068 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 156 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.068 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.124 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.149 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.126 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` n_not_in_quote: n_obs = 122 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 80 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.134 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 80 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.128 is on the cited page but not in the quote
+- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 80 is on the cited page but not in the quote
+- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.125 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 80 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.141 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 522 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.144 is on the cited page but not in the quote
 - …

@@ -20,7 +20,10 @@ ridge).
 |---|--:|--:|--:|--:|
 | comparisons | 5,149 | 4,963 | 5,514 | 5,383 |
 | pairs whose two orders agree | 0.95 | 0.89 | 0.91 | 0.91 |
-| median standard error | 0.36 | 0.36 | 0.34 | 0.35 |
+| median standard error | 0.37 | 0.37 | 0.34 | 0.35 |
+
+The standard errors are those of the centred positions, from the inverse of the full Hessian (30 Nov 2026; until then
+1/sqrt of its diagonal, about 1.4% smaller at the median, at most 2.4%). No position and no rank depends on them.
 
 - `ranking.csv`: per task the position and its standard error on each dimension and the mean of the four, ranked by the
   mean. `ranking.png` draws it; `distribution.png` the histogram per dimension.
@@ -48,10 +51,10 @@ against human judgments.
   were drawn, not whether a person would agree.
 - Stability: forward-order-only against reversed-order-only rankings, Spearman 0.99; over 60 bootstrap resamples of the pairs
   the rank moves by 3.7 ranks (SD) in the top 38 and 5.3 in the bottom 50, the median 90% interval spans 12 ranks.
-- Length: position against the card's word count, Spearman 0.01; the longer card of a pair wins 49.0% of decisive judgments
-  against 48.9% predicted by the positions. Against the number of verified passages (2 to 8): 0.23.
+- Length: position against the card's word count, Spearman 0.01; the longer card of a pair wins 49.3% of judgments (a tie as
+  half a win, as in the fit) against 49.5% predicted by the positions. Against the number of verified passages (2 to 8): 0.23.
 - Dimensions: Spearman 0.62 (K–G) to 0.87 (G–I) between dimensions, 0.88–0.93 of each with the mean. The floor, read as tasks
-  within one standard error of the lowest position: K 41, R 26, G 4, I 4 (I 35 within two) — sharper than the paragraph above.
+  within one standard error of the lowest position: K 42, R 27, G 4, I 4 (I 38 within two) — sharper than the paragraph above.
 - Within a paper tasks are never compared directly; within-paper variance is 30% of the total.
 - Labels: median rank programming 17, general work 38, analytical problem solving 61, writing & editing 105, thinking
   creatively 119.

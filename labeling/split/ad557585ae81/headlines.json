@@ -7,9 +7,59 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
+   "candidates": 4,
+   "headline": "est_t1_ai_time_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, none numeric → no numbers → results lead",
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 1
+   },
+   "outcome": "out_t1_time",
+   "measure": "Predicted completion time",
+   "horizon": null
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E2_1",
-   "rule": "claim",
+   "headline": "est_t1_ai_human_pref_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_t1_pref",
+   "measure": "Assistance preference",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C3",
+   "candidates": 2,
+   "headline": "est_t2_ai_diff_main",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": false,
@@ -19,22 +69,22 @@
    "excluded": [],
    "plan": {
     "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "O1",
+   "outcome": "out_t2_time",
    "measure": "Actual completion time",
    "horizon": null
   },
   {
    "kind": "secondary_outcome",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C3",
    "candidates": 1,
-   "headline": "est_E5_1",
-   "rule": "claim",
+   "headline": "est_t2_effort_main",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -44,18 +94,98 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 1,
+    "named": 2,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Subjective mental effort",
+   "outcome": "out_t2_effort",
+   "measure": "Subjective mental effort (NASA-TLX)",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T2",
+   "arm": "T3",
+   "vs_arm": "C4",
+   "candidates": 1,
+   "headline": "est_t2_copy_effort_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 2,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_t2_effort",
+   "measure": "Subjective mental effort (NASA-TLX)",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T3",
+   "arm": "T4",
+   "vs_arm": "C5",
+   "candidates": 3,
+   "headline": "est_t3_indep_actual_pred_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, none numeric → no numbers → results lead",
+    "named": 4,
+    "in_record": 3,
+    "in_tier": 1
+   },
+   "outcome": "out_t3_time",
+   "measure": "Completion time (predicted or actual)",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T3",
+   "arm": "T5",
+   "vs_arm": "C6",
+   "candidates": 1,
+   "headline": "est_t3_ai_actual_pred_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, none numeric → no numbers → results lead",
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_t3_time",
+   "measure": "Completion time (predicted or actual)",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E2_1",
-  "est_E5_1"
+  "est_t1_ai_time_main",
+  "est_t1_ai_human_pref_main",
+  "est_t2_ai_diff_main",
+  "est_t2_effort_main",
+  "est_t2_copy_effort_main",
+  "est_t3_indep_actual_pred_main",
+  "est_t3_ai_actual_pred_main"
  ],
  "excluded": [],
  "ai_alone_units": []

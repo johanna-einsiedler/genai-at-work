@@ -140,18 +140,21 @@ A["length"] = {"spearman_words_mean": round(stats.spearmanr([L[t]["words"] for t
                "spearman_passages_mean": round(stats.spearmanr([L[t]["passages"] for t in ids_], [mean[t] for t in ids_])[0], 2),
                "per_dim_words": {c: round(stats.spearmanr([L[t]["words"] for t in ids_], [th[c][t] for t in ids_])[0], 2) for c in codes},
                "words": {"min": min(x["words"] for x in L.values()), "median": float(np.median([x["words"] for x in L.values()])), "max": max(x["words"] for x in L.values())}}
-# within pairs: does the longer card win more often than the fitted strengths predict? (decisive judgments; share won by the longer card, vs the share predicted by theta)
-longer_wins = n = pred = 0
+# within pairs: does the longer card win more often than the fitted strengths predict? Every judgment, a "same" as half a win, which
+# is how the fit scores it; the share and the prediction are then like for like (until 30 Nov 2026 the share was over the decisive
+# judgments only and the prediction over the same, although the fitted probability includes the ties: 49.0% against 48.9%)
+longer_wins = n = pred = decisive = 0
 for k, (i, j) in enumerate(pairs):
     if i not in known or j not in known or L[i]["words"] == L[j]["words"]: continue
     lo, sh = (i, j) if L[i]["words"] > L[j]["words"] else (j, i)
     for c in codes:
         for key, (x, y) in ((f"p{k}", (i, j)), (f"p{k}r", (j, i))):
             v = res.get(key)
-            if not v or v[c] not in ("a", "b"): continue
-            w = x if v[c] == "a" else y; n += 1; longer_wins += w == lo
+            if not v or v[c] not in ("a", "b", "same"): continue
+            n += 1; decisive += v[c] != "same"
+            longer_wins += 0.5 if v[c] == "same" else ((x if v[c] == "a" else y) == lo)
             pred += 1 / (1 + np.exp(-(th[c][lo] - th[c][sh])))
-A["length"]["longer_card_wins"] = {"share": round(longer_wins / n, 3), "predicted_by_fit": round(pred / n, 3), "decisive_judgments": n}
+A["length"]["longer_card_wins"] = {"share": round(longer_wins / n, 3), "predicted_by_fit": round(pred / n, 3), "judgments": n, "decisive_judgments": decisive}
 # labels and entry types
 lab = {}; ent = {}
 for t in by:

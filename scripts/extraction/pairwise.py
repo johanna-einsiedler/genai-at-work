@@ -201,7 +201,10 @@ def judge(a):
 
 
 def bradley_terry(ids, comps, ridge=0.5):
-    """comps: (winner, loser, weight). Log-strengths by penalised maximum likelihood, SEs from the Hessian."""
+    """comps: (winner, loser, weight). Log-strengths by penalised maximum likelihood, centred on their mean; SEs from the
+    inverse of the full Hessian, for the centred strengths (C H⁻¹ C with C = I − 11'/n). Until 30 Nov 2026 the SE was
+    1/sqrt of the Hessian's diagonal, which treats every other task's position as known: 1.3% to 5.6% too small on the
+    full ranking (the code audit); no position depends on it."""
     import numpy as np
     from scipy import optimize
     idx = {t: k for k, t in enumerate(ids)}; n = len(ids)
@@ -218,8 +221,10 @@ def bradley_terry(ids, comps, ridge=0.5):
     res = optimize.minimize(nll, np.zeros(n), jac=grad, method="L-BFGS-B")
     th = res.x - res.x.mean()
     d = th[:, None] - th[None, :]; p = 1 / (1 + np.exp(-d))
-    Hd = ((W + W.T) * p * (1 - p)).sum(axis=1) + 2 * ridge
-    se = 1 / np.sqrt(Hd)
+    A = (W + W.T) * p * (1 - p)
+    H = np.diag(A.sum(axis=1) + 2 * ridge) - A
+    C = np.eye(n) - np.ones((n, n)) / n
+    se = np.sqrt(np.clip(np.diag(C @ np.linalg.inv(H) @ C), 0, None))
     return th, se
 
 

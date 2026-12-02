@@ -3,11 +3,11 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:01",
- "summary": "An observational study used a difference-in-differences design to analyze 897 software developers making pull requests on GitHub, comparing those in repositories that adopted AI coding agents against a reference group without AI. Compared to the reference group, developers using AI saw a non-significant increase in pull request size of +10.5 and a non-significant difference of +0.00 ratio in changes requested. When comparing developers before and after AI adoption, those with high exposure to the agents significantly increased their pull request description length by +107.4%. Low-exposure developers significantly increased their description length by +67.5%, resulting in a difference of +39.8 percentage points between the high and low exposure groups.",
+ "written_at": "2026-12-01T00:16:07",
+ "summary": "An observational study compared 897 developers writing and reviewing code, examining their work before and after they adopted AI coding agents as well as against developers who did not use AI. Compared to developers without AI, those using the agents saw a statistically significant change of 0.0 ratio in test files, and a non-significant difference of +0.0 commits per pull request. Compared to their own work before using AI, developers had a statistically significant increase in description lengths of +76.8%, growing from 304.0 to 537.5 characters. Developers with high exposure to the agents increased their description lengths more, by +107.4%, compared to a +67.5% increase for those with low exposure.",
  "sentences": [
   {
-   "text": "An observational study used a difference-in-differences design to analyze 897 software developers making pull requests on GitHub, comparing those in repositories that adopted AI coding agents against a reference group without AI.",
+   "text": "An observational study compared 897 developers writing and reviewing code, examining their work before and after they adopted AI coding agents as well as against developers who did not use AI.",
    "estimate_ids": [],
    "numbers": [
     {
@@ -19,20 +19,20 @@
    ]
   },
   {
-   "text": "Compared to the reference group, developers using AI saw a non-significant increase in pull request size of +10.5 and a non-significant difference of +0.00 ratio in changes requested.",
+   "text": "Compared to developers without AI, those using the agents saw a statistically significant change of 0.0 ratio in test files, and a non-significant difference of +0.0 commits per pull request.",
    "estimate_ids": [
-    "est_1_3_tbl2",
-    "est_10_3_tbl4"
+    "est_test_file_ratio_did_main",
+    "est_commits_pr_did_main"
    ],
    "numbers": [
     {
-     "number": "10.5",
+     "number": "0.0",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "0.00",
+     "number": "0.0",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -40,9 +40,36 @@
    ]
   },
   {
-   "text": "When comparing developers before and after AI adoption, those with high exposure to the agents significantly increased their pull request description length by +107.4%.",
+   "text": "Compared to their own work before using AI, developers had a statistically significant increase in description lengths of +76.8%, growing from 304.0 to 537.5 characters.",
    "estimate_ids": [
-    "est_4_5_text"
+    "est_pr_desc_ws_text_pct"
+   ],
+   "numbers": [
+    {
+     "number": "76.8%",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "304.0",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "537.5",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Developers with high exposure to the agents increased their description lengths more, by +107.4%, compared to a +67.5% increase for those with low exposure.",
+   "estimate_ids": [
+    "est_pr_desc_ws_high_main",
+    "est_pr_desc_ws_low_main"
    ],
    "numbers": [
     {
@@ -50,24 +77,9 @@
      "in_record": true,
      "in_cited": true,
      "ok": true
-    }
-   ]
-  },
-  {
-   "text": "Low-exposure developers significantly increased their description length by +67.5%, resulting in a difference of +39.8 percentage points between the high and low exposure groups.",
-   "estimate_ids": [
-    "est_4_4_text",
-    "est_4_6_text"
-   ],
-   "numbers": [
-    {
-     "number": "67.5%",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
     },
     {
-     "number": "39.8",
+     "number": "67.5%",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -78,10 +90,10 @@
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 2606,
-  "output_tokens": 311,
-  "thinking_tokens": 3300,
+  "input_tokens": 2288,
+  "output_tokens": 330,
+  "thinking_tokens": 4271,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.048544
+ "cost": 0.059788
 }

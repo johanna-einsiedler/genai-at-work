@@ -3,12 +3,37 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "adoption_usage",
+   "kind": "other",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 3,
+   "headline": "E41_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 7,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_ai_human_divergence",
+   "measure": "AI-human z-score divergence",
+   "horizon": null
+  },
+  {
+   "kind": "performance_dispersion",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "E74_main",
+   "headline": "E30_ST16",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -18,22 +43,60 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 3,
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "llm_calls",
-   "measure": "LLM calls",
+   "outcome": "O_alpha_diversity",
+   "measure": "Alpha diversity",
    "horizon": null
   },
   {
-   "kind": "other",
+   "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 4,
-   "headline": "E64_main",
+   "candidates": 33,
+   "headline": "E1_1",
+   "rule": "composite",
+   "tier": {
+    "composite": true,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": [
+    "O_creativity_score",
+    "O_originality"
+   ],
+   "excluded": [
+    "E10_1",
+    "E10_2",
+    "E12_1",
+    "E12_2",
+    "E14_1",
+    "E14_2",
+    "E16_1",
+    "E16_2",
+    "E36_ST22"
+   ],
+   "plan": {
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 11,
+    "in_tier": 7
+   },
+   "outcome": "O_creativity_score",
+   "measure": "Human-rated team creativity score",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E34_ST16",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -44,95 +107,11 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 10,
-    "in_record": 4,
-    "in_tier": 4
-   },
-   "outcome": "ai_human_divergence",
-   "measure": "AI-human divergence",
-   "horizon": null
-  },
-  {
-   "kind": "performance_dispersion",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E57_main",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
     "named": 2,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "alpha_diversity",
-   "measure": "Alpha diversity",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 18,
-   "headline": "E1_main",
-   "rule": "composite",
-   "tier": {
-    "composite": true,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": [
-    "human_creativity",
-    "originality"
-   ],
-   "excluded": [
-    "E37_main",
-    "E41_main",
-    "E45_main",
-    "E49_main",
-    "E68_main"
-   ],
-   "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 18,
-    "in_tier": 2
-   },
-   "outcome": "human_creativity",
-   "measure": "Human-rated team creativity score",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E61_main",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 2,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "proposal_count",
+   "outcome": "O_proposal_count",
    "measure": "Rated proposal count",
    "horizon": null
   },
@@ -141,9 +120,9 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "T2",
-   "candidates": 1,
-   "headline": "E5_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E5_1",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -152,38 +131,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 1,
-    "in_tier": 1
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 0,
+    "in_tier": 0
    },
-   "outcome": "human_creativity",
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
-   "horizon": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E75_main",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 3,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "llm_calls",
-   "measure": "LLM calls",
    "horizon": null
   },
   {
@@ -191,8 +145,99 @@
    "task": "T1",
    "arm": "T2",
    "vs_arm": "C",
-   "candidates": 4,
-   "headline": "E65_main",
+   "candidates": 3,
+   "headline": "E42_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 7,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_ai_human_divergence",
+   "measure": "AI-human z-score divergence",
+   "horizon": null
+  },
+  {
+   "kind": "performance_dispersion",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E31_ST16",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O_alpha_diversity",
+   "measure": "Alpha diversity",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 25,
+   "headline": "E2_1",
+   "rule": "composite",
+   "tier": {
+    "composite": true,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": [
+    "O_creativity_score",
+    "O_originality"
+   ],
+   "excluded": [
+    "E20_1",
+    "E20_2",
+    "E22_ST9",
+    "E22_ST7_MD",
+    "E22_ST7_g",
+    "E24_ST9",
+    "E24_ST7_MD",
+    "E24_ST7_g",
+    "E26_ST9",
+    "E26_ST7_MD",
+    "E26_ST7_g",
+    "E37_ST22"
+   ],
+   "plan": {
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 11,
+    "in_tier": 7
+   },
+   "outcome": "O_creativity_score",
+   "measure": "Human-rated team creativity score",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E35_ST16",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -203,95 +248,11 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 10,
-    "in_record": 4,
-    "in_tier": 4
-   },
-   "outcome": "ai_human_divergence",
-   "measure": "AI-human divergence",
-   "horizon": null
-  },
-  {
-   "kind": "performance_dispersion",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E58_main",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
     "named": 2,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "alpha_diversity",
-   "measure": "Alpha diversity",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 18,
-   "headline": "E2_main",
-   "rule": "composite",
-   "tier": {
-    "composite": true,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": [
-    "human_creativity",
-    "originality"
-   ],
-   "excluded": [
-    "E39_main",
-    "E43_main",
-    "E47_main",
-    "E51_main",
-    "E69_main"
-   ],
-   "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 18,
-    "in_tier": 2
-   },
-   "outcome": "human_creativity",
-   "measure": "Human-rated team creativity score",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E62_main",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 2,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "proposal_count",
+   "outcome": "O_proposal_count",
    "measure": "Rated proposal count",
    "horizon": null
   },
@@ -300,9 +261,9 @@
    "task": "T1",
    "arm": "T3",
    "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E66_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E43_1",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -311,13 +272,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 10,
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 7,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "ai_human_divergence",
-   "measure": "AI-human divergence",
+   "outcome": "O_ai_human_divergence",
+   "measure": "AI-human z-score divergence",
    "horizon": null
   },
   {
@@ -325,8 +286,8 @@
    "task": "T1",
    "arm": "T3",
    "vs_arm": "C",
-   "candidates": 9,
-   "headline": "E3_main",
+   "candidates": 22,
+   "headline": "E3_1",
    "rule": "composite",
    "tier": {
     "composite": true,
@@ -334,22 +295,26 @@
     "itt": true
    },
    "composite": [
-    "human_creativity",
-    "originality"
+    "O_creativity_score",
+    "O_originality"
    ],
    "excluded": [
-    "E38_main",
-    "E42_main",
-    "E46_main",
-    "E50_main"
+    "E11_1",
+    "E11_2",
+    "E13_1",
+    "E13_2",
+    "E15_1",
+    "E15_2",
+    "E17_1",
+    "E17_2"
    ],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 9,
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 5,
     "in_tier": 2
    },
-   "outcome": "human_creativity",
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
    "horizon": null
   },
@@ -358,9 +323,9 @@
    "task": "T1",
    "arm": "T3",
    "vs_arm": "T1",
-   "candidates": 1,
-   "headline": "E6_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E6_1",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -369,12 +334,12 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 1,
-    "in_tier": 1
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 0,
+    "in_tier": 0
    },
-   "outcome": "human_creativity",
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
    "horizon": null
   },
@@ -383,9 +348,9 @@
    "task": "T1",
    "arm": "T3",
    "vs_arm": "T4",
-   "candidates": 1,
-   "headline": "E8_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E8_1",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -394,12 +359,12 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 1,
-    "in_tier": 1
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 0,
+    "in_tier": 0
    },
-   "outcome": "human_creativity",
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
    "horizon": null
   },
@@ -408,9 +373,9 @@
    "task": "T1",
    "arm": "T4",
    "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E67_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E44_1",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -419,13 +384,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 10,
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 7,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "ai_human_divergence",
-   "measure": "AI-human divergence",
+   "outcome": "O_ai_human_divergence",
+   "measure": "AI-human z-score divergence",
    "horizon": null
   },
   {
@@ -433,8 +398,8 @@
    "task": "T1",
    "arm": "T4",
    "vs_arm": "C",
-   "candidates": 9,
-   "headline": "E4_main",
+   "candidates": 12,
+   "headline": "E4_1",
    "rule": "composite",
    "tier": {
     "composite": true,
@@ -442,33 +407,37 @@
     "itt": true
    },
    "composite": [
-    "human_creativity",
-    "originality"
+    "O_creativity_score",
+    "O_originality"
    ],
    "excluded": [
-    "E40_main",
-    "E44_main",
-    "E48_main",
-    "E52_main"
+    "E21_ST7_MD",
+    "E21_ST7_g",
+    "E23_ST7_MD",
+    "E23_ST7_g",
+    "E25_ST7_MD",
+    "E25_ST7_g",
+    "E27_ST7_MD",
+    "E27_ST7_g"
    ],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
-    "in_record": 9,
-    "in_tier": 2
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 7,
+    "in_tier": 3
    },
-   "outcome": "human_creativity",
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
    "horizon": null
   },
   {
-   "kind": "adoption_usage",
+   "kind": "other",
    "task": "T1",
    "arm": "T4",
    "vs_arm": "T1",
-   "candidates": 1,
-   "headline": "E63_main",
-   "rule": "claim",
+   "candidates": 2,
+   "headline": "E40_ST31",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -477,13 +446,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 3,
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 7,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "semantic_proximity",
-   "measure": "Semantic proximity to AI",
+   "outcome": "O_semantic_proximity",
+   "measure": "Semantic proximity to AI outputs",
    "horizon": null
   },
   {
@@ -491,8 +460,35 @@
    "task": "T1",
    "arm": "T4",
    "vs_arm": "T1",
-   "candidates": 1,
-   "headline": "E7_main",
+   "candidates": 3,
+   "headline": "E7_1",
+   "rule": "composite",
+   "tier": {
+    "composite": true,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": "O_creativity_score",
+   "excluded": [
+    "E39_ST22"
+   ],
+   "plan": {
+    "branch": "several claims, none numeric → several numbers → results lead",
+    "named": 35,
+    "in_record": 1,
+    "in_tier": 0
+   },
+   "outcome": "O_creativity_score",
+   "measure": "Human-rated team creativity score",
+   "horizon": null
+  },
+  {
+   "kind": "other",
+   "task": "T2",
+   "arm": "T5",
+   "vs_arm": "C2",
+   "candidates": 3,
+   "headline": "E61_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -502,56 +498,127 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 58,
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "human_creativity",
+   "outcome": "O_ai_human_divergence",
+   "measure": "AI-human z-score divergence",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T2",
+   "arm": "T5",
+   "vs_arm": "C2",
+   "candidates": 1,
+   "headline": "E60_1",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_creativity_score",
+   "measure": "Human-rated team creativity score",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T3",
+   "arm": "T6",
+   "vs_arm": "C3",
+   "candidates": 15,
+   "headline": "E62_1",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → intro/conclusion give one number",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_creativity_score",
    "measure": "Human-rated team creativity score",
    "horizon": null
   }
  ],
  "headlines": [
-  "E74_main",
-  "E64_main",
-  "E57_main",
-  "E1_main",
-  "E61_main",
-  "E5_main",
-  "E75_main",
-  "E65_main",
-  "E58_main",
-  "E2_main",
-  "E62_main",
-  "E66_main",
-  "E3_main",
-  "E6_main",
-  "E8_main",
-  "E67_main",
-  "E4_main",
-  "E63_main",
-  "E7_main"
+  "E41_1",
+  "E30_ST16",
+  "E1_1",
+  "E34_ST16",
+  "E5_1",
+  "E42_1",
+  "E31_ST16",
+  "E2_1",
+  "E35_ST16",
+  "E43_1",
+  "E3_1",
+  "E6_1",
+  "E8_1",
+  "E44_1",
+  "E4_1",
+  "E40_ST31",
+  "E7_1",
+  "E61_1",
+  "E60_1",
+  "E62_1"
  ],
  "excluded": [
-  "E37_main",
-  "E38_main",
-  "E39_main",
-  "E40_main",
-  "E41_main",
-  "E42_main",
-  "E43_main",
-  "E44_main",
-  "E45_main",
-  "E46_main",
-  "E47_main",
-  "E48_main",
-  "E49_main",
-  "E50_main",
-  "E51_main",
-  "E52_main",
-  "E68_main",
-  "E69_main"
+  "E10_1",
+  "E10_2",
+  "E11_1",
+  "E11_2",
+  "E12_1",
+  "E12_2",
+  "E13_1",
+  "E13_2",
+  "E14_1",
+  "E14_2",
+  "E15_1",
+  "E15_2",
+  "E16_1",
+  "E16_2",
+  "E17_1",
+  "E17_2",
+  "E20_1",
+  "E20_2",
+  "E21_ST7_MD",
+  "E21_ST7_g",
+  "E22_ST7_MD",
+  "E22_ST7_g",
+  "E22_ST9",
+  "E23_ST7_MD",
+  "E23_ST7_g",
+  "E24_ST7_MD",
+  "E24_ST7_g",
+  "E24_ST9",
+  "E25_ST7_MD",
+  "E25_ST7_g",
+  "E26_ST7_MD",
+  "E26_ST7_g",
+  "E26_ST9",
+  "E27_ST7_MD",
+  "E27_ST7_g",
+  "E36_ST22",
+  "E37_ST22",
+  "E39_ST22"
  ],
  "ai_alone_units": []
 }

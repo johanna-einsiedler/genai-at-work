@@ -1,29 +1,47 @@
 {
  "tasks": [
   {
-   "quote": "The effectiveness of employees' performance was measured by recording key quantitative indicators of their activities as sales managers of insurance services",
+   "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services, etc.",
    "page": 7,
    "task_id": "T1",
-   "name": "Insurance service management",
-   "description": "Managers handled client applications and requests, concluded insurance contracts, and attracted clients over a three-month period.",
-   "sample": "247 insurance service managers",
+   "name": "Insurance sales manager tasks",
+   "description": "Managers processed requests, concluded insurance contracts, attracted clients, and answered inquiries over a three-month period.",
+   "sample": "insurance service managers",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "quote": "The control group continued to work as usual.",
    "page": 5,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control group",
+   "label": "Control Group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Continued to work as usual without the chatbot.",
-   "sample": "123 insurance service managers",
+   "treatment": "The control group continued to work as usual.",
+   "sample": "insurance service managers",
    "n": 123,
+   "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The data from the past three working months were taken into account.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Experimental Group (Pre-program)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "The data from the past three working months were taken into account.",
+   "sample": "insurance service managers",
+   "n": 124,
    "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
    "n_page": 5,
    "check": "page",
@@ -36,29 +54,11 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Experimental group",
+   "label": "Experimental Group (Post-program)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Used the AI-based chatbot program \"Insured Bot\" to assist in their work for three months.",
-   "sample": "124 insurance service managers",
-   "n": 124,
-   "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
-   "n_page": 5,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "arm_id": "C2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Experimental group (pre-program)",
-   "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "Work prior to the implementation of the chatbot program (past three working months).",
-   "sample": "124 insurance service managers",
+   "treatment": "the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
+   "sample": "insurance service managers",
    "n": 124,
    "n_quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
    "n_page": 5,
@@ -68,13 +68,13 @@
  ],
  "outcomes": [
   {
-   "quote": "A total number of processed requests within a given time unit (k1) – received calls/online or offline meetings with clients",
+   "quote": "1. A total number of processed requests within a given time unit (k1) – received calls/online or offline meetings with clients from the cold and/or hot client base",
    "page": 7,
-   "outcome_id": "O_k1",
+   "outcome_id": "O1",
    "measure": "Total number of processed requests",
    "unit": "requests",
    "direction": "up",
-   "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+   "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -84,13 +84,13 @@
    "check": "page"
   },
   {
-   "quote": "A total number of successfully concluded insurance contracts within a given time unit (k2) – signed agreements between the company and the client",
+   "quote": "2. A total number of successfully concluded insurance contracts within a given time unit (k2) – signed agreements between the company and the client regarding the provision of any insurance services",
    "page": 7,
-   "outcome_id": "O_k2",
+   "outcome_id": "O2",
    "measure": "Total number of successfully concluded insurance contracts",
    "unit": "contracts",
    "direction": "up",
-   "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+   "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -100,13 +100,13 @@
    "check": "page"
   },
   {
-   "quote": "A total number of successfully attracted clients within a given time unit (k3) – individuals (both natural and legal) who entered into an insurance agreement again",
+   "quote": "3. A total number of successfully attracted clients within a given time unit (k3) – individuals (both natural and legal) who entered into an insurance agreement again",
    "page": 8,
-   "outcome_id": "O_k3",
+   "outcome_id": "O3",
    "measure": "Total number of successfully attracted clients",
    "unit": "clients",
    "direction": "up",
-   "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+   "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -116,13 +116,13 @@
    "check": "page"
   },
   {
-   "quote": "The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request",
+   "quote": "4. The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request",
    "page": 8,
-   "outcome_id": "O_k4",
+   "outcome_id": "O4",
    "measure": "Average duration of processing one insurance request",
    "unit": "seconds",
    "direction": "down",
-   "how_measured": "Calculated as total communication duration divided by total processed requests.",
+   "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -132,63 +132,63 @@
    "check": "page"
   },
   {
-   "quote": "The primary scale for comparing work productivity was the Individual Work Performance Questionnaire (IWPQ) methodology.",
+   "quote": "Questions #1–13 (task performance and contextual performance) (0 – Rarely; 1 – Sometimes; 2 – Regularly; 3 – Often; 4 – Always)",
    "page": 9,
-   "outcome_id": "O_tp",
-   "measure": "Task Performance (IWPQ)",
-   "unit": "score",
+   "outcome_id": "O5",
+   "measure": "Task Performance",
+   "unit": "0-4 scale",
    "direction": "up",
-   "how_measured": "Self-assessment on a 0-4 Likert scale.",
-   "finding_type": "secondary_outcome",
+   "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "self-assessed performance",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "The scale was developed in the Netherlands and includes three dimensions of job performance: task performance (5 questions), contextual performance (8 questions)",
+   "quote": "The primary scale for comparing work productivity was the Individual Work Performance Questionnaire (IWPQ) methodology.",
    "page": 9,
-   "outcome_id": "O_cp",
-   "measure": "Contextual Performance (IWPQ)",
-   "unit": "score",
+   "outcome_id": "O6",
+   "measure": "Contextual Performance",
+   "unit": "0-4 scale",
    "direction": "up",
-   "how_measured": "Self-assessment on a 0-4 Likert scale.",
-   "finding_type": "secondary_outcome",
+   "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "self-assessed performance",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Questions #14–18 (counterproductive work behavior) (0 – Never; 1 – Rarely; 2 – Sometimes; 3 – Regularly; 4 – Often).",
    "page": 9,
-   "outcome_id": "O_cwb",
-   "measure": "Counterproductive Work Behavior (IWPQ)",
-   "unit": "score",
+   "outcome_id": "O7",
+   "measure": "Counterproductive Work Behavior",
+   "unit": "0-4 scale",
    "direction": "down",
-   "how_measured": "Self-assessment on a 0-4 Likert scale.",
-   "finding_type": "secondary_outcome",
+   "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "self-assessed performance",
    "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_k1_between",
+   "quote": "This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+   "page": 15,
+   "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_k1",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -196,17 +196,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Total number of processed requests, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Total number of processed requests, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
    "page": 12,
-   "estimand_id": "E_k1_within",
+   "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_k1",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -214,17 +214,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of processed requests, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Total number of processed requests, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "k2 Between groups 197.93 69.381 6.156 110 0.001 0.892",
    "page": 12,
-   "estimand_id": "E_k2_between",
+   "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_k2",
+   "outcome_id": "O2",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -232,17 +232,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Total number of successfully concluded insurance contracts, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "Within the group 10.527 54 0.000 0.879",
    "page": 12,
-   "estimand_id": "E_k2_within",
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_k2",
+   "outcome_id": "O2",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -250,17 +250,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Total number of successfully concluded insurance contracts, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_k3_between",
+   "quote": "The highest effect, as measured by Cohen’s d, was observed in k3, which refers to the number of effectively engaged customers who recommended the services of the brands.",
+   "page": 15,
+   "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_k3",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -268,17 +268,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Total number of successfully attracted clients, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Total number of successfully attracted clients, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_k3_within",
+   "quote": "This number significantly increased due to the EG's interaction with the chatbot (p =0.000), while the values in the CG, conversely, decreased.",
+   "page": 15,
+   "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_k3",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -286,17 +286,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully attracted clients, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Total number of successfully attracted clients, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "k4 Between groups 234.12 500.45 −5.517 110 0.000 0.899",
    "page": 12,
-   "estimand_id": "E_k4_between",
+   "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_k4",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -304,17 +304,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Average duration of processing one insurance request, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Average duration of processing one insurance request, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_k4_within",
+   "quote": "The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).",
+   "page": 15,
+   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_k4",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -322,54 +322,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Average duration of processing one insurance request, for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Average duration of processing one insurance request, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "Task Performance (IWPQ) Between groups 3.6008 2.482 4.989 110 0.004 0.777",
    "page": 12,
-   "estimand_id": "E_tp_between",
+   "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_tp",
-   "subgroup": "full sample",
-   "horizon": "post-program implementation",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5",
-    "Table 6"
-   ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at post-program implementation.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_tp_within",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_tp",
-   "subgroup": "full sample",
-   "horizon": "post-program implementation",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Task Performance (IWPQ), for full sample, at post-program implementation.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_cp_between",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_cp",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -378,17 +341,17 @@
     "Table 5",
     "Table 6"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Task Performance, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_cp_within",
+   "quote": "The subscale \"Task Performance\" showed a significant internal improvement in the EG, reaching 3.6008 (out of a possible 4) ( p =0.002).",
+   "page": 16,
+   "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_cp",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -396,17 +359,17 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Contextual Performance (IWPQ), for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Task Performance, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
+   "quote": "Contextual Performance (IWPQ) Between groups 3.44175 2.500875 6.468 110 0.003 0.689",
    "page": 12,
-   "estimand_id": "E_cwb_between",
+   "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_cwb",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "ai_vs_no_ai",
@@ -415,17 +378,17 @@
     "Table 5",
     "Table 6"
    ],
-   "statement": "In Insurance service management, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus CG on Contextual Performance, at post-program implementation",
    "check": "page"
   },
   {
-   "quote": "Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.",
-   "page": 12,
-   "estimand_id": "E_cwb_within",
+   "quote": "A high score was also achieved in the subscale \"Contextual Productivity\" (EG: after (3.44175), p =0.003)",
+   "page": 16,
+   "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O_cwb",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": "post-program implementation",
    "contrast_type": "pre_vs_post",
@@ -433,7 +396,57 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Insurance service management, Experimental group versus Experimental group (pre-program) on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation.",
+   "statement": "In T1, EG versus EG_pre on Contextual Performance, at post-program implementation",
+   "check": "page"
+  },
+  {
+   "quote": "Counterproductive Work Behavior (IWPQ) Between groups 0.75 3.478 −7.255 110 0.003 0.808",
+   "page": 12,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Table 6"
+   ],
+   "statement": "In T1, EG versus CG on Counterproductive Work Behavior, at post-program implementation",
+   "check": "page"
+  },
+  {
+   "quote": "and a reduction in counterproductive behavior was noted among managers using the \"Insured Bot\" program (EG: (0.75), p =0.002).",
+   "page": 16,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "post-program implementation",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, EG versus EG_pre on Counterproductive Work Behavior, at post-program implementation",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": [
+  {
+   "quote": "The data from the past three working months, the period subjected to the intervention, were considered.",
+   "page": 5,
+   "label": "post-program implementation",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "three months after the implementation of the chatbot program",
    "check": "page"
   }
  ]

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 101,389 input and 84,768 output tokens, about $1.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 87,384 input and 53,684 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,56 +8,48 @@ Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | SOAR Brainstorming Task | Participants completed a 10-min brainstorming task to generate ideas to improve the university's SOAR program. They either brainstormed independently or used AI assistance, and anticipated either a human or an AI teammate for a subsequent group session. | Undergraduate students | p. 4 ✓ “Participants were asked to complete a 10-min context specific brainstorming task aimed at generating ideas to improve the university's Student Orientation, Advising, and Registration (SOAR) program.” |
+| T1 | Brainstorming Task | A 10-minute context-specific brainstorming task aimed at generating ideas to improve the university's SOAR program. | Undergraduate students | p. 4 ✓ “Participants were asked to complete a 10-min context specific brainstorming task aimed at generating ideas to improve the university's Student Orientation, Advising, and Registration (SOAR) program.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Independent | Brainstormed alone without AI assistance | Undergraduate students |  |  | p. 4 ✓ “In the independent ideation condition, participants brainstormed alone.” |
-| T1 | T1 |  |  | AI-assisted | Used Microsoft Co-pilot (Auto mode) to support idea generation | Undergraduate students |  |  | p. 4 ✓ “In the AI-assisted condition, participants used Microsoft Co-pilot (Auto mode), a university-licensed generative AI system, to support their idea generation.” |
-| C2 | T1 | yes | no_ai_concurrent | Anticipated Human Teammate | Anticipated collaborating with a human partner for a subsequent group session | Undergraduate students |  |  | p. 5 ✓ “Participants who anticipated a human teammate were paired randomly according to the sign-up schedule.” |
-| T2 | T1 |  |  | Anticipated AI Teammate | Anticipated collaborating with an AI teammate for a subsequent group session | Undergraduate students |  |  | p. 5 ✓ “Participants who arrived alone were assigned to the condition anticipating an AI teammate.” |
+| C | T1 | yes | no_ai_concurrent | Independent ideation | brainstormed alone | Undergraduate students |  |  | p. 4 ✓ “In the independent ideation condition, participants brainstormed alone.” |
+| T1 | T1 |  |  | AI-assisted ideation | used Microsoft Co-pilot to support idea generation | Undergraduate students |  |  | p. 4 ✓ “In the AI-assisted condition, participants used Microsoft Co-pilot (Auto mode), a university-licensed generative AI system, to support their idea generation.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| impression_management | Impression management | 1-7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported on a 7-point Likert scale, averaged across five items capturing pre-interaction impression management concerns. | p. 5 ✓ “Responses on these five items were averaged to present participants' impression management score during the individual idea generation phase” |
-| quantity | Quantity of ideas | count | up | performance | output_count | productivity_time | worker | The total number of unique ideas typed by participants in the Word document. | p. 5 ✓ “The total number of unique ideas typed by participants in the Word document was taken as quantity of ideas.” |
-| originality | Originality of ideas | 1-5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale, averaged across all generated ideas. | p. 5 ✓ “originality, representing the novelty and uniqueness of the idea” |
-| feasibility | Feasibility of ideas | 1-5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale, averaged across all generated ideas. | p. 5 ✓ “feasibility, referring to the ease of implementation of the idea” |
-| fun | Fun of ideas | 1-5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale, averaged across all generated ideas. | p. 5 ✓ “fun, representing the perceived enjoyability of the idea” |
-| flexibility | Flexibility of ideas | count | up | performance | other | output_diversity | worker | Count of distinct idea categories produced by each participant. | p. 5 ✓ “Idea flexibility was assessed by counting the number of distinct idea categories produced by each participant” |
+| out_quantity | Quantity of ideas | count | up | performance | output_count | productivity_time | output | The total number of unique ideas typed by participants in the Word document | p. 5 ✓ “The total number of unique ideas typed by participants in the Word document was taken as quantity of ideas.” |
+| out_originality | Originality of ideas | 1 to 5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale (1=poor to 5=excellent) | p. 5 ✓ “1). originality, representing the novelty and uniqueness of the idea;” |
+| out_feasibility | Feasibility of ideas | 1 to 5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale (1=poor to 5=excellent) | p. 5 ✓ “2). feasibility, referring to the ease of implementation of the idea;” |
+| out_fun | Fun of ideas | 1 to 5 scale | up | performance | rating | productivity_quality | output | Rated by trained coders on a 5-point scale (1=poor to 5=excellent) | p. 5 ✓ “3). fun, representing the perceived enjoyability of the idea.” |
+| out_flexibility | Flexibility of ideas | categories | up | performance | other | output_diversity | output | Counting the number of distinct idea categories produced by each participant | p. 5 ✓ “Idea flexibility was assessed by counting the number of distinct idea categories produced by each participant, reflecting the diversity of their idea pool.” |
+| out_impression | Impression management | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Averaged responses on five items adapted from Wayne and Ferris (1990), rated on a 7-point Likert scale | p. 5 ✓ “Responses on these five items were averaged to present participants' impression management score during the individual idea generation phase” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | impression_management | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Impression management, for full sample. | p. 6 ✓ “The main effect of ideation condition on participants’ impression management was not significant, F (1, 208) = .413, η2 = .002, p = .521, nor was the interaction between the two factors, F (1, 208) = .662, η2 = .003, p = .417.” |
-| E2 | T1 | T2 vs C2 | impression_management | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Impression management, for full sample. | p. 6 ✓ “In contrast, there was a significant main effect of anticipated teammate, F (1, 208) = 93.85, η2 = .311, p < .001” |
-| E3 | T1 | T1 vs C | impression_management | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Impression management, for Anticipated Human versus Anticipated AI teammate. | p. 6 ✓ “The main effect of ideation condition on participants’ impression management was not significant, F (1, 208) = .413, η2 = .002, p = .521, nor was the interaction between the two factors, F (1, 208) = .662, η2 = .003, p = .417.” |
-| E4 | T1 | T1 vs C | quantity | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Quantity of ideas, for full sample. | p. 6 ✓ “The main effect of ideation condition was significant, F (1, 208) = 4.14, η2 = .020, p = .043, indicating that participants who generated ideas independently produced significantly more ideas than those using AI assistance.” |
-| E5 | T1 | T2 vs C2 | quantity | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Quantity of ideas, for full sample. | p. 6 ✓ “However, the main effect of anticipated teammate was not significant F (1, 208) = .010, η2 = .000, p = .919, nor was the interaction between the two factors, F (1, 208) = 1.53, η2 = .007, p = .217.” |
-| E6 | T1 | T1 vs C | quantity | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Quantity of ideas, for Anticipated Human versus Anticipated AI teammate. | p. 6 ✓ “However, the main effect of anticipated teammate was not significant F (1, 208) = .010, η2 = .000, p = .919, nor was the interaction between the two factors, F (1, 208) = 1.53, η2 = .007, p = .217.” |
-| E7 | T1 | T1 vs C | originality | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for full sample. | p. 6 ✓ “The main effect of ideation condition on originality of ideas generated was significant, F (1, 208) = 16.78, η2 = .075, p < .001” |
-| E8 | T1 | T2 vs C2 | originality | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Originality of ideas, for full sample. | p. 6 ✓ “Additionally, the main effect of anticipated teammate F (1, 208) = 7.47, η2 = .035, p = .007 was significant.” |
-| E9 | T1 | T1 vs C | originality | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated Human versus Anticipated AI teammate. | p. 6 ✓ “Additionally, the interaction between ideation condition and the anticipated teammate was significant, F (1, 208) = 7.61, η2 = .035, p = .006.” |
-| E10 | T1 | T1 vs C | originality | Anticipated Human teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated Human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation” |
-| E11 | T1 | T1 vs C | originality | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated AI teammate. | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance” |
-| E12 | T1 | T1 vs C | feasibility | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for full sample. | p. 6 ✓ “The main effect of ideation condition on feasibility of ideas generated was not significant, F (1, 208) = 2.71, η2 = .013, p = .101.” |
-| E13 | T1 | T2 vs C2 | feasibility | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Feasibility of ideas, for full sample. | p. 6 ✓ “The main effect of anticipated teammate F (1, 208) = 1.67, η2 = .008, p = .197 was also not significant” |
-| E14 | T1 | T1 vs C | feasibility | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated Human versus Anticipated AI teammate. | p. 6 ✓ “However, there was a significant interaction effect between the ideation condition and anticipated teammate, F (1, 208) = 10.80, η2 = .049, p = .001.” |
-| E15 | T1 | T1 vs C | feasibility | Anticipated Human teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated Human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance” |
-| E16 | T1 | T1 vs C | feasibility | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated AI teammate. | p. 6 ✓ “In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility” |
-| E17 | T1 | T1 vs C | fun | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for full sample. | p. 6 ✓ “The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F (1, 208) = 4.23, η2 = .020, p = .041” |
-| E18 | T1 | T2 vs C2 | fun | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Fun of ideas, for full sample. | p. 6 ✓ “Additionally, the main effect of anticipated teammate F (1, 208) = 20.07, η2 = .088, p < .001 was significant” |
-| E19 | T1 | T1 vs C | fun | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated Human versus Anticipated AI teammate. | p. 6 ✓ “Moreover, a significant interaction emerged between ideation condition and anticipated teammate, F (1, 208) = 9.58, η2 = .044, p = .002.” |
-| E20 | T1 | T1 vs C | fun | Anticipated Human teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated Human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation” |
-| E21 | T1 | T1 vs C | fun | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated AI teammate. | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance” |
-| E22 | T1 | T1 vs C | flexibility | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, AI-assisted versus Independent on Flexibility of ideas, for full sample. | p. 7 ✓ “The main effect of ideation condition on the flexibility of ideas generated was significant” |
-| E23 | T1 | T2 vs C2 | flexibility | full sample |  | ai_vs_no_ai |  | Table 1 | In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Flexibility of ideas, for full sample. | p. 7 ✓ “However, the main effect of anticipated teammate F (1, 208) = .442, η2 = .002, p = .517, and the interaction between the two factors, F (1, 208) = .65, η2 = .003, p = .421, were not significant.” |
-| E24 | T1 | T1 vs C | flexibility | Anticipated Human versus Anticipated AI teammate |  | interaction |  |  | In SOAR Brainstorming Task, AI-assisted versus Independent on Flexibility of ideas, for Anticipated Human versus Anticipated AI teammate. | p. 7 ✓ “However, the main effect of anticipated teammate F (1, 208) = .442, η2 = .002, p = .517, and the interaction between the two factors, F (1, 208) = .65, η2 = .003, p = .421, were not significant.” |
+| est_imp_full | T1 | T1 vs C | out_impression | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Impression management. | p. 6 ✓ “The main effect of ideation condition on participants ' impression management was not significant, F (1, 208) = .413, η 2 = .002, p = .521” |
+| est_imp_int | T1 | T1 vs C | out_impression | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Impression management, for Anticipated human teammate vs Anticipated AI teammate. | p. 6 ✓ “nor was the interaction between the two factors, F (1, 208) = .662, η 2 = .003, p = .417.” |
+| est_qty_full | T1 | T1 vs C | out_quantity | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Quantity of ideas. | p. 6 ✓ “The main effect of ideation condition was significant, F (1, 208) = 4.14, η 2 = .020, p = .043” |
+| est_qty_int | T1 | T1 vs C | out_quantity | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Quantity of ideas, for Anticipated human teammate vs Anticipated AI teammate. | p. 6 ✓ “nor was the interaction between the two factors, F (1, 208) = 1.53, η 2 = .007, p = .217.” |
+| est_orig_full | T1 | T1 vs C | out_originality | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas. | p. 6 ✓ “The main effect of ideation condition on originality of ideas generated was significant, F (1, 208) = 16.78, η 2 = .075, p < .001” |
+| est_orig_human | T1 | T1 vs C | out_originality | Anticipated human teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation with substantially higher originality (M = 3.49, SD = .59) compared to independent ideation” |
+| est_orig_ai | T1 | T1 vs C | out_originality | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated AI teammate. | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance (M = 3.09, SD = .43) compared to those who worked independently” |
+| est_orig_int | T1 | T1 vs C | out_originality | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated human teammate vs Anticipated AI teammate. | p. 6 ✓ “Additionally, the interaction between ideation condition and the anticipated teammate was significant, F (1, 208) = 7.61, η 2 = .035, p = .006.” |
+| est_feas_full | T1 | T1 vs C | out_feasibility | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas. | p. 6 ✓ “The main effect of ideation condition on feasibility of ideas generated was not significant, F (1, 208) = 2.71, η 2 = .013, p = .101.” |
+| est_feas_human | T1 | T1 vs C | out_feasibility | Anticipated human teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance (M = 3.51, SD = .66) compared to those who worked independently” |
+| est_feas_ai | T1 | T1 vs C | out_feasibility | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated AI teammate. | p. 6 ✓ “In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility (M = 3.10, SD = .70) compared to independent ideation” |
+| est_feas_int | T1 | T1 vs C | out_feasibility | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated human teammate vs Anticipated AI teammate. | p. 6 ✓ “However, there was a significant interaction effect between the ideation condition and anticipated teammate, F (1, 208) = 10.80, η 2 = .049, p = .001.” |
+| est_fun_full | T1 | T1 vs C | out_fun | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas. | p. 6 ✓ “The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F (1, 208) = 4.23, η 2 = .020, p = .041” |
+| est_fun_human | T1 | T1 vs C | out_fun | Anticipated human teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated human teammate. | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation which led to substantially higher score (M = 3.68, SD = .69) compared to independent ideation” |
+| est_fun_ai | T1 | T1 vs C | out_fun | Anticipated AI teammate |  | ai_vs_no_ai |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated AI teammate. | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance (M = 3.01, SD = .59) compared to those who worked independently” |
+| est_fun_int | T1 | T1 vs C | out_fun | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated human teammate vs Anticipated AI teammate. | p. 6 ✓ “Moreover, a significant interaction emerged between ideation condition and anticipated teammate, F (1, 208) = 9.58, η 2 = .044, p = .002.” |
+| est_flex_full | T1 | T1 vs C | out_flexibility | Full sample |  | ai_vs_no_ai |  | Table 1 | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Flexibility of ideas. | p. 7 ✓ “The main effect of ideation condition on the flexibility of ideas generated was significant, F (1, 208) = 5.05, η 2 = .024, p = .026” |
+| est_flex_int | T1 | T1 vs C | out_flexibility | Anticipated human teammate vs Anticipated AI teammate |  | interaction |  |  | In Brainstorming Task, AI-assisted ideation versus Independent ideation on Flexibility of ideas, for Anticipated human teammate vs Anticipated AI teammate. | p. 7 ✓ “and the interaction between the two factors, F (1, 208) = .65, η 2 = .003, p = .421, were not significant.” |
 
 ## b. The exhibits as printed
 
@@ -143,197 +135,138 @@ Figure mapping the brainstorming process and incorporation of AI.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In SOAR Brainstorming Task, AI-assisted versus Independent on Impression management, for full sample.
+### est_imp_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Impression management.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_1 | main | Table 1, row Impression Management | ANOVA main effect |  | 4.39 | 1.26 |  | 4.3 | 1.37 |  | η2 = .002 | 0.002 | other |  |  |  | 0.521 |  | F (1, 208) = .413 |  | p. 9 ✓ “Impression Management \| 4.39 \| 1.26 \| 4.30 \| 1.37 \| 4.75*** \| 1.09 \| 3.61*** \| 1.29” | p. 6 ✓ “The main effect of ideation condition on participants ’ impression management was not significant, F (1, 208) = .413, η2 = .002, p = .521, nor was the interaction between the two factors, F (1, 208) = .662, η2 = .003, p = .417.” |
+| est_imp_full_1 | main | Table 1, col Independent Mean, row Impression Management | ANOVA main effect comparison |  | 4.39 | 1.26 |  | 4.3 | 1.37 |  |  |  |  |  |  |  | 0.521 |  | F (1, 208) = .413 |  | p. 9 ✓ “\| Impression Management \| 4.39 \| 1.26 \| 4.30 \| 1.37 \| 4.75*** \| 1.09 \| 3.61*** \| 1.29 \|” | p. 6 ✓ “The main effect of ideation condition on participants ’ impression management was not significant, F (1, 208) = .413, η2 = .002, p = .521...” |
 
-*Why est_E1_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_imp_full_1 is the main estimate:* Main result for the full sample.
 
-### E2 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Impression management, for full sample.
+### est_imp_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Impression management, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | Table 1, row Impression Management | ANOVA main effect |  | 4.75 | 1.09 |  | 3.61 | 1.29 |  | η2 = .311 | 0.311 | other |  |  |  |  | < .001 | F (1, 208) = 93.85 |  | p. 9 ✓ “Impression Management \| 4.39 \| 1.26 \| 4.30 \| 1.37 \| 4.75*** \| 1.09 \| 3.61*** \| 1.29” | p. 6 ✓ “In contrast, there was a significant main effect of anticipated teammate, F (1, 208) = 93.85, η2 = .311, p < .001, such that participants who anticipated collaborating with a human partner reported higher levels of impression management concerns than those anticipating an AI partner.” |
+*No estimate mapped.*
 
-*Why est_E2_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E3 — In SOAR Brainstorming Task, AI-assisted versus Independent on Impression management, for Anticipated Human versus Anticipated AI teammate.
+### est_qty_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Quantity of ideas.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .003 | 0.003 | other |  |  |  | 0.417 |  | F (1, 208) = .662 |  | p. 6 ✓ “The main effect of ideation condition on participants ’ impression management was not significant, F (1, 208) = .413, η2 = .002, p = .521, nor was the interaction between the two factors, F (1, 208) = .662, η2 = .003, p = .417.” |  |
+| est_qty_full_1 | main | Table 1, col Independent Mean, row Quantity | ANOVA main effect comparison |  | 13.24 | 5.8 |  | 11.69 | 7.0 |  |  |  |  |  |  |  | 0.043 |  | F (1, 208) = 4.14 |  | p. 9 ✓ “\| Quantity \| 13.24* \| 5.8 \| 11.69* \| 7.00 \| 12.50 \| 6.80 \| 12.39 \| 6.46 \|” | p. 6 ✓ “The main effect of ideation condition was significant, F (1, 208) = 4.14, η2 = .020, p = .043, indicating that participants who generated ideas independently produced significantly more ideas than those using AI assistance.” |
 
-*Why est_E3_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_qty_full_1 is the main estimate:* Main result for the full sample.
 
-### E4 — In SOAR Brainstorming Task, AI-assisted versus Independent on Quantity of ideas, for full sample.
+### est_qty_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Quantity of ideas, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4_1 | main | Table 1, row Quantity | ANOVA main effect |  | 13.24 | 5.8 |  | 11.69 | 7.0 |  | η2 = .020 | 0.02 | other |  |  |  | 0.043 |  | F (1, 208) = 4.14 |  | p. 9 ✓ “Quantity \| 13.24* \| 5.8 \| 11.69* \| 7.00 \| 12.50 \| 6.80 \| 12.39 \| 6.46” | p. 6 ✓ “The main effect of ideation condition was significant, F (1, 208) = 4.14, η2 = .020, p = .043, indicating that participants who generated ideas independently produced significantly more ideas than those using AI assistance.” |
+*No estimate mapped.*
 
-*Why est_E4_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E5 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Quantity of ideas, for full sample.
+### est_orig_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_1 | main | Table 1, row Quantity | ANOVA main effect |  | 12.5 | 6.8 |  | 12.39 | 6.46 |  | η2 = .000 | 0.0 | other |  |  |  | 0.919 |  | F (1, 208) = .010 |  | p. 9 ✓ “Quantity \| 13.24* \| 5.8 \| 11.69* \| 7.00 \| 12.50 \| 6.80 \| 12.39 \| 6.46” | p. 6 ✓ “However, the main effect of anticipated teammate was not significant F (1, 208) = .010, η2 = .000, p = .919, nor was the interaction between the two factors, F (1, 208) = 1.53, η2 = .007, p = .217.” |
+| est_orig_full_1 | main | Table 1, col Independent Mean, row Quality – Originality | ANOVA main effect comparison |  | 2.99 | 0.47 |  | 3.34 | 0.56 |  |  |  |  |  |  |  |  | < .001 | F (1, 208) = 16.78 |  | p. 9 ✓ “\| Quality – Originality \| 2.99*** \| .47 \| 3.34*** \| .56 \| 3.24** \| .59 \| 3.04** \| .45 \|” | p. 6 ✓ “The main effect of ideation condition on originality of ideas generated was significant, F (1, 208) = 16.78, η2 = .075, p < .001, indicating that participants who received AI assistance generated more original ideas than those who worked independently.” |
 
-*Why est_E5_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_orig_full_1 is the main estimate:* Main result for the full sample.
 
-### E6 — In SOAR Brainstorming Task, AI-assisted versus Independent on Quantity of ideas, for Anticipated Human versus Anticipated AI teammate.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .007 | 0.007 | other |  |  |  | 0.217 |  | F (1, 208) = 1.53 |  | p. 6 ✓ “However, the main effect of anticipated teammate was not significant F (1, 208) = .010, η2 = .000, p = .919, nor was the interaction between the two factors, F (1, 208) = 1.53, η2 = .007, p = .217.” |  |
-
-*Why est_E6_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E7 — In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for full sample.
+### est_orig_human — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated human teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_1 | main | Table 1, row Quality – Originality | ANOVA main effect |  | 2.99 | 0.47 |  | 3.34 | 0.56 |  | η2 = .075 | 0.075 | other |  |  |  |  | < .001 | F (1, 208) = 16.78 |  | p. 9 ✓ “Quality – Originality \| 2.99*** \| .47 \| 3.34*** \| .56 \| 3.24** \| .59 \| 3.04** \| .45” | p. 6 ✓ “The main effect of ideation condition on originality of ideas generated was significant, F (1, 208) = 16.78, η2 = .075, p < .001, indicating that participants who received AI assistance generated more original ideas than those who worked independently.” |
+| est_orig_human_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 2.99 | 0.47 |  | 3.49 | 0.59 |  |  |  |  |  |  | [0.32, 0.68] |  | < .001 | F (1, 135) = 29.94 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation with substantially higher originality (M = 3.49, SD = .59) compared to independent ideation (M = 2.99, SD = .47), F (1, 135) = 29.94, η2 = .182; p < .001, 95% CI [.32, .68].” |  |
 
-*Why est_E7_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_orig_human_1 is the main estimate:* Main simple effect analysis for human teammate subgroup.
 
-### E8 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Originality of ideas, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_1 | main | Table 1, row Quality – Originality | ANOVA main effect |  | 3.24 | 0.59 |  | 3.04 | 0.45 |  | η2 = .035 | 0.035 | other |  |  |  | 0.007 |  | F (1, 208) = 7.47 |  | p. 9 ✓ “Quality – Originality \| 2.99*** \| .47 \| 3.34*** \| .56 \| 3.24** \| .59 \| 3.04** \| .45” | p. 6 ✓ “Additionally, the main effect of anticipated teammate F (1, 208) = 7.47, η2 = .035, p = .007 was significant.” |
-
-*Why est_E8_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E9 — In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated Human versus Anticipated AI teammate.
+### est_orig_ai — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated AI teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .035 | 0.035 | other |  |  |  | 0.006 |  | F (1, 208) = 7.61 |  | p. 6 ✓ “Additionally, the interaction between ideation condition and the anticipated teammate was significant, F (1, 208) = 7.61, η2 = .035, p = .006.” |  |
+| est_orig_ai_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 2.99 | 0.48 |  | 3.09 | 0.43 |  |  |  |  |  |  |  | 0.36 |  | F (1, 73) = .87 |  | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance (M = 3.09, SD = .43) compared to those who worked independently (M = 2.99, SD = .48), F (1, 73) = .87, η2 = .012; p = .36.” |  |
 
-*Why est_E9_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_orig_ai_1 is the main estimate:* Main simple effect analysis for AI teammate subgroup.
 
-### E10 — In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated Human teammate.
+### est_orig_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Originality of ideas, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_1 | main | text | Simple effects comparison |  | 2.99 | 0.47 |  | 3.49 | 0.59 |  | η2 = .182 | 0.182 | other |  |  | [0.32, 0.68] |  | < .001 | F (1, 135) = 29.94 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in originality for AI-assisted ideation with substantially higher originality (M = 3.49, SD = .59) compared to independent ideation (M = 2.99, SD = .47), F (1, 135) = 29.94, η2 = .182; p < .001, 95% CI [.32, .68].” |  |
+*No estimate mapped.*
 
-*Why est_E10_1 is the main estimate:* Main text reports simple effects for the interaction.
-
-### E11 — In SOAR Brainstorming Task, AI-assisted versus Independent on Originality of ideas, for Anticipated AI teammate.
+### est_feas_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_1 | main | text | Simple effects comparison |  | 2.99 | 0.48 |  | 3.09 | 0.43 |  | η2 = .012 | 0.012 | other |  |  |  | 0.36 |  | F (1, 73) = .87 |  | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of originality for those who received the AI assistance (M = 3.09, SD = .43) compared to those who worked independently (M = 2.99, SD = .48), F (1, 73) = .87, η2 = .012; p = .36.” |  |
+| est_feas_full_1 | main | Table 1, col Independent Mean, row Quality – Feasibility | ANOVA main effect comparison |  | 3.43 | 0.56 |  | 3.37 | 0.7 |  |  |  |  |  |  |  | 0.101 |  | F (1, 208) = 2.71 |  | p. 9 ✓ “\| Quality – Feasibility \| 3.43 \| .56 \| 3.37 \| .70 \| 3.44 \| .63 \| 3.32 \| .64 \|” | p. 6 ✓ “The main effect of ideation condition on feasibility of ideas generated was not significant, F (1, 208) = 2.71, η2 = .013, p = .101.” |
 
-*Why est_E11_1 is the main estimate:* Main text reports simple effects for the interaction.
+*Why est_feas_full_1 is the main estimate:* Main result for the full sample.
 
-### E12 — In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_1 | main | Table 1, row Quality – Feasibility | ANOVA main effect |  | 3.43 | 0.56 |  | 3.37 | 0.7 |  | η2 = .013 | 0.013 | other |  |  |  | 0.101 |  | F (1, 208) = 2.71 |  | p. 9 ✓ “Quality – Feasibility \| 3.43 \| .56 \| 3.37 \| .70 \| 3.44 \| .63 \| 3.32 \| .64” | p. 6 ✓ “The main effect of ideation condition on feasibility of ideas generated was not significant, F (1, 208) = 2.71, η2 = .013, p = .101.” |
-
-*Why est_E12_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E13 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Feasibility of ideas, for full sample.
+### est_feas_human — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated human teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_1 | main | Table 1, row Quality – Feasibility | ANOVA main effect |  | 3.44 | 0.63 |  | 3.32 | 0.64 |  | η2 = .008 | 0.008 | other |  |  |  | 0.197 |  | F (1, 208) = 1.67 |  | p. 9 ✓ “Quality – Feasibility \| 3.43 \| .56 \| 3.37 \| .70 \| 3.44 \| .63 \| 3.32 \| .64” | p. 6 ✓ “The main effect of anticipated teammate F (1, 208) = 1.67, η2 = .008, p = .197 was also not significant, which also fail to provide support for the feasibility component of the quality prediction in Hypothesis 2 .” |
+| est_feas_human_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 3.37 | 0.59 |  | 3.51 | 0.66 |  |  |  |  |  |  |  | 0.176 |  | F (1, 135) = 1.85 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance (M = 3.51, SD = .66) compared to those who worked independently (M = 3.37, SD = .59), F (1, 135) = 1.85, η2 = .014; p = .176.” |  |
 
-*Why est_E13_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_feas_human_1 is the main estimate:* Main simple effect analysis for human teammate subgroup.
 
-### E14 — In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated Human versus Anticipated AI teammate.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .049 | 0.049 | other |  |  |  | 0.001 |  | F (1, 208) = 10.80 |  | p. 6 ✓ “However, there was a significant interaction effect between the ideation condition and anticipated teammate, F (1, 208) = 10.80, η2 = .049, p = .001.” |  |
-
-*Why est_E14_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E15 — In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated Human teammate.
+### est_feas_ai — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated AI teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_1 | main | text | Simple effects comparison |  | 3.37 | 0.59 |  | 3.51 | 0.66 |  | η2 = .014 | 0.014 | other |  |  |  | 0.176 |  | F (1, 135) = 1.85 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was no significant difference in levels of feasibility for those who received the AI assistance (M = 3.51, SD = .66) compared to those who worked independently (M = 3.37, SD = .59), F (1, 135) = 1.85, η2 = .014; p = .176.” |  |
+| est_feas_ai_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 3.54 | 0.49 |  | 3.1 | 0.7 |  |  |  |  |  |  |  | 0.002 |  | F (1, 73) = 9.94 |  | p. 6 ✓ “In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility (M = 3.10, SD = .70) compared to independent ideation (M = 3.54, SD = .49), F (1, 73) = 9.94, η2 = .120; p = .002, 95% CI [   .72,   .16].” |  |
 
-*Why est_E15_1 is the main estimate:* Main text reports simple effects for the interaction.
+*Why est_feas_ai_1 is the main estimate:* Main simple effect analysis for AI teammate subgroup.
 
-### E16 — In SOAR Brainstorming Task, AI-assisted versus Independent on Feasibility of ideas, for Anticipated AI teammate.
+### est_feas_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Feasibility of ideas, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16_1 | main | text | Simple effects comparison |  | 3.54 | 0.49 |  | 3.1 | 0.7 |  | η2 = .120 | 0.12 | other |  |  |  | 0.002 |  | F (1, 73) = 9.94 |  | p. 6 ✓ “In contrast, when participants anticipated an AI teammate, AI-assisted ideation resulted in significantly lower feasibility (M = 3.10, SD = .70) compared to independent ideation (M = 3.54, SD = .49), F (1, 73) = 9.94, η2 = .120; p = .002, 95% CI [   .72,   .16].” |  |
+*No estimate mapped.*
 
-*Why est_E16_1 is the main estimate:* Main text reports simple effects for the interaction.
-
-### E17 — In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for full sample.
+### est_fun_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_1 | main | Table 1, row Quality – Fun | ANOVA main effect |  | 3.18 | 0.56 |  | 3.44 | 0.73 |  | η2 = .020 | 0.02 | other |  |  |  | 0.041 |  | F (1, 208) = 4.23 |  | p. 9 ✓ “Quality – Fun \| 3.18* \| .56 \| 3.44* \| .73 \| 3.45*** \| .67 \| 3.06*** \| .56” | p. 6 ✓ “The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F (1, 208) = 4.23, η2 = .020, p = .041, indicating that participants who received AI assistance generated ideas that are more fun than those worked independently.” |
+| est_fun_full_1 | main | Table 1, col Independent Mean, row Quality – Fun | ANOVA main effect comparison |  | 3.18 | 0.56 |  | 3.44 | 0.73 |  |  |  |  |  |  |  | 0.041 |  | F (1, 208) = 4.23 |  | p. 9 ✓ “\| Quality – Fun \| 3.18* \| .56 \| 3.44* \| .73 \| 3.45*** \| .67 \| 3.06*** \| .56 \|” | p. 6 ✓ “The main effect of ideation condition on overall fun and enjoyableness of ideas generated was significant, F (1, 208) = 4.23, η2 = .020, p = .041, indicating that participants who received AI assistance generated ideas that are more fun than those worked independently.” |
 
-*Why est_E17_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_fun_full_1 is the main estimate:* Main result for the full sample.
 
-### E18 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Fun of ideas, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_1 | main | Table 1, row Quality – Fun | ANOVA main effect |  | 3.45 | 0.67 |  | 3.06 | 0.56 |  | η2 = .088 | 0.088 | other |  |  |  |  | < .001 | F (1, 208) = 20.07 |  | p. 9 ✓ “Quality – Fun \| 3.18* \| .56 \| 3.44* \| .73 \| 3.45*** \| .67 \| 3.06*** \| .56” | p. 6 ✓ “Additionally, the main effect of anticipated teammate F (1, 208) = 20.07, η2 = .088, p < .001 was significant, suggesting those who anticipating a human partner produced ideas that are more interesting and enjoyable compared to those anticipating an AI teammate.” |
-
-*Why est_E18_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E19 — In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated Human versus Anticipated AI teammate.
+### est_fun_human — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated human teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .044 | 0.044 | other |  |  |  | 0.002 |  | F (1, 208) = 9.58 |  | p. 6 ✓ “Moreover, a significant interaction emerged between ideation condition and anticipated teammate, F (1, 208) = 9.58, η2 = .044, p = .002.” |  |
+| est_fun_human_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 3.23 | 0.58 |  | 3.68 | 0.69 |  |  |  |  |  |  | [0.24, 0.67] |  | < .001 | F (1, 135) = 17.25 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation which led to substantially higher score (M = 3.68, SD = .69) compared to independent ideation (M = 3.23, SD = .58), F (1, 135) = 17.25, η2 = .113; p < .001, 95% CI [.24, .67].” |  |
 
-*Why est_E19_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_fun_human_1 is the main estimate:* Main simple effect analysis for human teammate subgroup.
 
-### E20 — In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated Human teammate.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_1 | main | text | Simple effects comparison |  | 3.23 | 0.58 |  | 3.68 | 0.69 |  | η2 = .113 | 0.113 | other |  |  | [0.24, 0.67] |  | < .001 | F (1, 135) = 17.25 |  | p. 6 ✓ “Bonferroni-adjusted simple effects comparisons showed that, when participants anticipated a human teammate, there was a significant difference in idea enjoyableness for AI-assisted ideation which led to substantially higher score (M = 3.68, SD = .69) compared to independent ideation (M = 3.23, SD = .58), F (1, 135) = 17.25, η2 = .113; p < .001, 95% CI [.24, .67].” |  |
-
-*Why est_E20_1 is the main estimate:* Main text reports simple effects for the interaction.
-
-### E21 — In SOAR Brainstorming Task, AI-assisted versus Independent on Fun of ideas, for Anticipated AI teammate.
+### est_fun_ai — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated AI teammate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_1 | main | text | Simple effects comparison |  | 3.1 | 0.52 |  | 3.01 | 0.59 |  | η2 = .007 | 0.007 | other |  |  |  | 0.48 |  | F (1, 73) = .50 |  | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance (M = 3.01, SD = .59) compared to those who worked independently (M = 3.10, SD = .52), F (1, 73) = .50, η2 = .007; p = .48.” |  |
+| est_fun_ai_1 | main | text | Bonferroni-adjusted simple effects comparison |  | 3.1 | 0.52 |  | 3.01 | 0.59 |  |  |  |  |  |  |  | 0.48 |  | F (1, 73) = .50 |  | p. 6 ✓ “However, when participants anticipated an AI teammate, there was no significant difference in levels of fun for those who received the AI assistance (M = 3.01, SD = .59) compared to those who worked independently (M = 3.10, SD = .52), F (1, 73) = .50, η2 = .007; p = .48.” |  |
 
-*Why est_E21_1 is the main estimate:* Main text reports simple effects for the interaction.
+*Why est_fun_ai_1 is the main estimate:* Main simple effect analysis for AI teammate subgroup.
 
-### E22 — In SOAR Brainstorming Task, AI-assisted versus Independent on Flexibility of ideas, for full sample.
+### est_fun_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Fun of ideas, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22_1 | main | Table 1, row Flexibility | ANOVA main effect |  | 6.66 | 1.95 |  | 6.06 | 2.22 |  | η2 = .024 | 0.024 | other |  |  |  | 0.026 |  | F (1, 208) = 5.05 |  | p. 9 ✓ “Flexibility \| 6.66* \| 1.95 \| 6.06* \| 2.22 \| 6.29 \| 2.17 \| 6.48 \| 2.00” | p. 7 ✓ “The main effect of ideation condition on the flexibility of ideas generated was significant, F (1, 208) = 5.05, η2 = .024, p = .026, indicating that participants who generated ideas independently produced greater variability in idea categories compared to those who received AI assistance.” |
+*No estimate mapped.*
 
-*Why est_E22_1 is the main estimate:* Main text reports the primary ANOVA results.
-
-### E23 — In SOAR Brainstorming Task, Anticipated AI Teammate versus Anticipated Human Teammate on Flexibility of ideas, for full sample.
+### est_flex_full — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Flexibility of ideas.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E23_1 | main | Table 1, row Flexibility | ANOVA main effect |  | 6.29 | 2.17 |  | 6.48 | 2.0 |  | η2 = .002 | 0.002 | other |  |  |  | 0.517 |  | F (1, 208) = .442 |  | p. 9 ✓ “Flexibility \| 6.66* \| 1.95 \| 6.06* \| 2.22 \| 6.29 \| 2.17 \| 6.48 \| 2.00” | p. 7 ✓ “However, the main effect of anticipated teammate F (1, 208) = .442, η2 = .002, p = .517, and the interaction between the two factors, F (1, 208) = .65, η2 = .003, p = .421, were not significant.” |
+| est_flex_full_1 | main | Table 1, col Independent Mean, row Flexibility | ANOVA main effect comparison |  | 6.66 | 1.95 |  | 6.06 | 2.22 |  |  |  |  |  |  |  | 0.026 |  | F (1, 208) = 5.05 |  | p. 9 ✓ “\| Flexibility \| 6.66* \| 1.95 \| 6.06* \| 2.22 \| 6.29 \| 2.17 \| 6.48 \| 2.00 \|” | p. 7 ✓ “The main effect of ideation condition on the flexibility of ideas generated was significant, F (1, 208) = 5.05, η2 = .024, p = .026, indicating that participants who generated ideas independently produced greater variability in idea categories compared to those who received AI assistance.” |
 
-*Why est_E23_1 is the main estimate:* Main text reports the primary ANOVA results.
+*Why est_flex_full_1 is the main estimate:* Main result for the full sample.
 
-### E24 — In SOAR Brainstorming Task, AI-assisted versus Independent on Flexibility of ideas, for Anticipated Human versus Anticipated AI teammate.
+### est_flex_int — In Brainstorming Task, AI-assisted ideation versus Independent ideation on Flexibility of ideas, for Anticipated human teammate vs Anticipated AI teammate.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24_1 | main | text | ANOVA interaction effect |  |  |  |  |  |  |  | η2 = .003 | 0.003 | other |  |  |  | 0.421 |  | F (1, 208) = .65 |  | p. 7 ✓ “However, the main effect of anticipated teammate F (1, 208) = .442, η2 = .002, p = .517, and the interaction between the two factors, F (1, 208) = .65, η2 = .003, p = .421, were not significant.” |  |
+*No estimate mapped.*
 
-*Why est_E24_1 is the main estimate:* Main text reports the primary ANOVA results.
+### Estimands without a number
+
+- est_imp_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+- est_qty_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+- est_orig_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+- est_feas_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+- est_fun_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+- est_flex_int: The paper reports an F-statistic for the interaction effect in the text but does not report the point estimate or effect size for the interaction contrast itself.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 1, Columns 'Human Mean', 'Human SD', 'AI Mean', 'AI SD': The main effect of the anticipated teammate manipulation (Human vs AI teammate) across outcomes.
 
 ## d. Study, task and arm variables
 
@@ -343,7 +276,7 @@ Figure mapping the brainstorming process and incorporation of AI.
 | research_design | "lab_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | null |
 | period_start_month | null |
@@ -351,42 +284,45 @@ Figure mapping the brainstorming process and incorporation of AI.
 | period_end_month | null |
 | sample_size | 212 (p. 4 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
+| preregistration_id | "https://osf.io/h6ztr/" (p. 9 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 4 ✓) |
-| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic | "other" [proposed: creativity] (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "A 2x2 between-subjects lab experiment assessing the effect of AI assistance and an anticipated AI vs. human teammate on individual brainstorming performance." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "SOAR Brainstorming Task" |
-| task_label | "ideation" (p. 4 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_name | "Brainstorming task" |
+| task_label | "thinking_creatively" (p. 4 ✓) |
+| soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Task involved individual idea generation (typing in Word) prior to an anticipated group phase." |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Independent" |
+| arm_label | "Independent ideation" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "undergraduate students" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
-| arm_description | "Brainstormed alone without AI assistance" (p. 4 ✓) |
-| arm_notes | "Pooled main effect for the independent ideation condition across teammate anticipation." |
+| arm_description | "brainstormed alone" (p. 4 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -395,135 +331,63 @@ Figure mapping the brainstorming process and incorporation of AI.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI-assisted" |
+| arm_label | "AI-assisted ideation" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
 | sample_population | "undergraduate students" (p. 4 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| countries | ["USA"] (p. 4 ✓) |
 | n_arm | null (p. 4 ✓) |
-| arm_description | "Used Microsoft Co-pilot (Auto mode) to support idea generation" (p. 4 ✓) |
-| arm_notes | "Pooled main effect for the AI-assisted ideation condition across teammate anticipation." |
-| ai_model | "Microsoft Co-pilot (Auto mode)" (p. 4 ✓) |
+| arm_description | "used Microsoft Co-pilot to support idea generation" (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Co-pilot" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Anticipated Human Teammate" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "undergraduate students" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Anticipated collaborating with a human partner for a subsequent group session" (p. 5 ✓) |
-| arm_notes | "Main effect for anticipating a human teammate." |
-| ai_model | null |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "Anticipated AI Teammate" |
-| is_baseline | false |
-| control_type | null (p. 5 ✓) |
-| sample_population | "undergraduate students" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Anticipated collaborating with an AI teammate for a subsequent group session" (p. 5 ✓) |
-| arm_notes | "Main effect for anticipating an AI teammate. Participants expected an AI partner next, influencing their motivation." |
-| ai_model | null |
-| ai_role | "other" [proposed: anticipated teammate] (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
-
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 48 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 132/132.
+1 task(s), 2 arm(s), 24 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 78/78.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Impression management | full sample |  | reference | ✓ |  | 4.39 | 1.26 |  |  |  | Table 1, row Impression Management |
-| T1 | T1 | C | Impression management | full sample |  | main | ✓ |  | 4.3 | 1.37 | η2 = .002 |  | 0.521 | Table 1, row Impression Management |
-| T1 | C2 |  | Impression management | full sample |  | reference | ✓ |  | 4.75 | 1.09 |  |  |  | Table 1, row Impression Management |
-| T1 | T2 | C2 | Impression management | full sample |  | main | ✓ |  | 3.61 | 1.29 | η2 = .311 |  | < .001 | Table 1, row Impression Management |
-| T1 | C |  | Impression management | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Impression management | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .003 |  | 0.417 | text |
-| T1 | C |  | Quantity of ideas | full sample |  | reference | ✓ |  | 13.24 | 5.8 |  |  |  | Table 1, row Quantity |
-| T1 | T1 | C | Quantity of ideas | full sample |  | main | ✓ |  | 11.69 | 7.0 | η2 = .020 |  | 0.043 | Table 1, row Quantity |
-| T1 | C2 |  | Quantity of ideas | full sample |  | reference | ✓ |  | 12.5 | 6.8 |  |  |  | Table 1, row Quantity |
-| T1 | T2 | C2 | Quantity of ideas | full sample |  | main | ✓ |  | 12.39 | 6.46 | η2 = .000 |  | 0.919 | Table 1, row Quantity |
-| T1 | C |  | Quantity of ideas | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Quantity of ideas | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .007 |  | 0.217 | text |
-| T1 | C |  | Originality of ideas | full sample |  | reference | ✓ |  | 2.99 | 0.47 |  |  |  | Table 1, row Quality – Originality |
-| T1 | T1 | C | Originality of ideas | full sample |  | main | ✓ |  | 3.34 | 0.56 | η2 = .075 |  | < .001 | Table 1, row Quality – Originality |
-| T1 | C2 |  | Originality of ideas | full sample |  | reference | ✓ |  | 3.24 | 0.59 |  |  |  | Table 1, row Quality – Originality |
-| T1 | T2 | C2 | Originality of ideas | full sample |  | main | ✓ |  | 3.04 | 0.45 | η2 = .035 |  | 0.007 | Table 1, row Quality – Originality |
-| T1 | C |  | Originality of ideas | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Originality of ideas | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .035 |  | 0.006 | text |
-| T1 | C |  | Originality of ideas | Anticipated Human teammate |  | reference | ✓ |  | 2.99 | 0.47 |  |  |  | text |
-| T1 | T1 | C | Originality of ideas | Anticipated Human teammate |  | main | ✓ |  | 3.49 | 0.59 | η2 = .182 |  | < .001 | text |
+| T1 | C |  | Impression management | Full sample |  | reference | ✓ |  | 4.39 | 1.26 |  |  |  | Table 1, col Independent Mean, row Impression Management |
+| T1 | T1 | C | Impression management | Full sample |  | main | ✓ |  | 4.3 | 1.37 |  |  | 0.521 | Table 1, col Independent Mean, row Impression Management |
+| T1 | C |  | Quantity of ideas | Full sample |  | reference | ✓ |  | 13.24 | 5.8 |  |  |  | Table 1, col Independent Mean, row Quantity |
+| T1 | T1 | C | Quantity of ideas | Full sample |  | main | ✓ |  | 11.69 | 7.0 |  |  | 0.043 | Table 1, col Independent Mean, row Quantity |
+| T1 | C |  | Originality of ideas | Full sample |  | reference | ✓ |  | 2.99 | 0.47 |  |  |  | Table 1, col Independent Mean, row Quality – Originality |
+| T1 | T1 | C | Originality of ideas | Full sample |  | main | ✓ |  | 3.34 | 0.56 |  |  | < .001 | Table 1, col Independent Mean, row Quality – Originality |
+| T1 | C |  | Feasibility of ideas | Full sample |  | reference | ✓ |  | 3.43 | 0.56 |  |  |  | Table 1, col Independent Mean, row Quality – Feasibility |
+| T1 | T1 | C | Feasibility of ideas | Full sample |  | main | ✓ |  | 3.37 | 0.7 |  |  | 0.101 | Table 1, col Independent Mean, row Quality – Feasibility |
+| T1 | C |  | Fun of ideas | Full sample |  | reference | ✓ |  | 3.18 | 0.56 |  |  |  | Table 1, col Independent Mean, row Quality – Fun |
+| T1 | T1 | C | Fun of ideas | Full sample |  | main | ✓ |  | 3.44 | 0.73 |  |  | 0.041 | Table 1, col Independent Mean, row Quality – Fun |
+| T1 | C |  | Flexibility of ideas | Full sample |  | reference | ✓ |  | 6.66 | 1.95 |  |  |  | Table 1, col Independent Mean, row Flexibility |
+| T1 | T1 | C | Flexibility of ideas | Full sample |  | main | ✓ |  | 6.06 | 2.22 |  |  | 0.026 | Table 1, col Independent Mean, row Flexibility |
+| T1 | C |  | Originality of ideas | Anticipated human teammate |  | reference | ✓ |  | 2.99 | 0.47 |  |  |  | text |
+| T1 | T1 | C | Originality of ideas | Anticipated human teammate |  | main | ✓ |  | 3.49 | 0.59 |  |  | < .001 | text |
 | T1 | C |  | Originality of ideas | Anticipated AI teammate |  | reference | ✓ |  | 2.99 | 0.48 |  |  |  | text |
-| T1 | T1 | C | Originality of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.09 | 0.43 | η2 = .012 |  | 0.36 | text |
-| T1 | C |  | Feasibility of ideas | full sample |  | reference | ✓ |  | 3.43 | 0.56 |  |  |  | Table 1, row Quality – Feasibility |
-| T1 | T1 | C | Feasibility of ideas | full sample |  | main | ✓ |  | 3.37 | 0.7 | η2 = .013 |  | 0.101 | Table 1, row Quality – Feasibility |
-| T1 | C2 |  | Feasibility of ideas | full sample |  | reference | ✓ |  | 3.44 | 0.63 |  |  |  | Table 1, row Quality – Feasibility |
-| T1 | T2 | C2 | Feasibility of ideas | full sample |  | main | ✓ |  | 3.32 | 0.64 | η2 = .008 |  | 0.197 | Table 1, row Quality – Feasibility |
-| T1 | C |  | Feasibility of ideas | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Feasibility of ideas | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .049 |  | 0.001 | text |
-| T1 | C |  | Feasibility of ideas | Anticipated Human teammate |  | reference | ✓ |  | 3.37 | 0.59 |  |  |  | text |
-| T1 | T1 | C | Feasibility of ideas | Anticipated Human teammate |  | main | ✓ |  | 3.51 | 0.66 | η2 = .014 |  | 0.176 | text |
+| T1 | T1 | C | Originality of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.09 | 0.43 |  |  | 0.36 | text |
+| T1 | C |  | Feasibility of ideas | Anticipated human teammate |  | reference | ✓ |  | 3.37 | 0.59 |  |  |  | text |
+| T1 | T1 | C | Feasibility of ideas | Anticipated human teammate |  | main | ✓ |  | 3.51 | 0.66 |  |  | 0.176 | text |
 | T1 | C |  | Feasibility of ideas | Anticipated AI teammate |  | reference | ✓ |  | 3.54 | 0.49 |  |  |  | text |
-| T1 | T1 | C | Feasibility of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.1 | 0.7 | η2 = .120 |  | 0.002 | text |
-| T1 | C |  | Fun of ideas | full sample |  | reference | ✓ |  | 3.18 | 0.56 |  |  |  | Table 1, row Quality – Fun |
-| T1 | T1 | C | Fun of ideas | full sample |  | main | ✓ |  | 3.44 | 0.73 | η2 = .020 |  | 0.041 | Table 1, row Quality – Fun |
-| T1 | C2 |  | Fun of ideas | full sample |  | reference | ✓ |  | 3.45 | 0.67 |  |  |  | Table 1, row Quality – Fun |
-| T1 | T2 | C2 | Fun of ideas | full sample |  | main | ✓ |  | 3.06 | 0.56 | η2 = .088 |  | < .001 | Table 1, row Quality – Fun |
-| T1 | C |  | Fun of ideas | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Fun of ideas | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .044 |  | 0.002 | text |
-| T1 | C |  | Fun of ideas | Anticipated Human teammate |  | reference | ✓ |  | 3.23 | 0.58 |  |  |  | text |
-| T1 | T1 | C | Fun of ideas | Anticipated Human teammate |  | main | ✓ |  | 3.68 | 0.69 | η2 = .113 |  | < .001 | text |
+| T1 | T1 | C | Feasibility of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.1 | 0.7 |  |  | 0.002 | text |
+| T1 | C |  | Fun of ideas | Anticipated human teammate |  | reference | ✓ |  | 3.23 | 0.58 |  |  |  | text |
+| T1 | T1 | C | Fun of ideas | Anticipated human teammate |  | main | ✓ |  | 3.68 | 0.69 |  |  | < .001 | text |
 | T1 | C |  | Fun of ideas | Anticipated AI teammate |  | reference | ✓ |  | 3.1 | 0.52 |  |  |  | text |
-| T1 | T1 | C | Fun of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.01 | 0.59 | η2 = .007 |  | 0.48 | text |
-| T1 | C |  | Flexibility of ideas | full sample |  | reference | ✓ |  | 6.66 | 1.95 |  |  |  | Table 1, row Flexibility |
-| T1 | T1 | C | Flexibility of ideas | full sample |  | main | ✓ |  | 6.06 | 2.22 | η2 = .024 |  | 0.026 | Table 1, row Flexibility |
-| T1 | C2 |  | Flexibility of ideas | full sample |  | reference | ✓ |  | 6.29 | 2.17 |  |  |  | Table 1, row Flexibility |
-| T1 | T2 | C2 | Flexibility of ideas | full sample |  | main | ✓ |  | 6.48 | 2.0 | η2 = .002 |  | 0.517 | Table 1, row Flexibility |
-| T1 | C |  | Flexibility of ideas | Anticipated Human versus Anticipated AI teammate |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Flexibility of ideas | Anticipated Human versus Anticipated AI teammate |  | main | ✓ |  |  |  | η2 = .003 |  | 0.421 | text |
+| T1 | T1 | C | Fun of ideas | Anticipated AI teammate |  | main | ✓ |  | 3.01 | 0.59 |  |  | 0.48 | text |
 
-### Checks: 2 failing, 29 warnings
+### Checks: 0 failing, 12 warnings
 
-- **fail** `tasks[0].results[19]` effect_outside_ci: effect_value lies outside its interval
-- **fail** `tasks[0].results[39]` effect_outside_ci: effect_value lies outside its interval
-- **warn** `estimates[est_E1_1]` number_not_in_source_row: p_value = 0.521 is not in the cited row “Impression Management” nor its SE row
-- **warn** `estimates[est_E4_1]` number_not_in_source_row: p_value = 0.043 is not in the cited row “Quantity” nor its SE row
-- **warn** `estimates[est_E5_1]` number_not_in_source_row: p_value = 0.919 is not in the cited row “Quantity” nor its SE row
-- **warn** `estimates[est_E8_1]` number_not_in_source_row: p_value = 0.007 is not in the cited row “Quality – Originality” nor its SE row
-- **warn** `estimates[est_E12_1]` number_not_in_source_row: p_value = 0.101 is not in the cited row “Quality – Feasibility” nor its SE row
-- **warn** `estimates[est_E13_1]` number_not_in_source_row: p_value = 0.197 is not in the cited row “Quality – Feasibility” nor its SE row
-- **warn** `estimates[est_E17_1]` number_not_in_source_row: p_value = 0.041 is not in the cited row “Quality – Fun” nor its SE row
-- **warn** `estimates[est_E22_1]` number_not_in_source_row: p_value = 0.026 is not in the cited row “Flexibility” nor its SE row
-- **warn** `estimates[est_E23_1]` number_not_in_source_row: p_value = 0.517 is not in the cited row “Flexibility” nor its SE row
-- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “Independent Mean” of Table 1 is never cited although the panel is in use
+- **warn** `estimates[est_imp_full_1]` number_not_in_source_row: p_value = 0.521 is not in the cited row “Impression Management” nor its SE row
+- **warn** `estimates[est_qty_full_1]` number_not_in_source_row: p_value = 0.043 is not in the cited row “Quantity” nor its SE row
+- **warn** `estimates[est_feas_full_1]` number_not_in_source_row: p_value = 0.101 is not in the cited row “Quality – Feasibility” nor its SE row
+- **warn** `estimates[est_fun_full_1]` number_not_in_source_row: p_value = 0.041 is not in the cited row “Quality – Fun” nor its SE row
+- **warn** `estimates[est_flex_full_1]` number_not_in_source_row: p_value = 0.026 is not in the cited row “Flexibility” nor its SE row
 - **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Independent SD” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “AI-Assisted Mean” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “AI-Assisted SD” of Table 1 is never cited although the panel is in use
@@ -531,49 +395,17 @@ Figure mapping the brainstorming process and incorporation of AI.
 - **warn** `exhibits[Table 1].panels[0].header[6]` exhibit_column_unreferenced: column “Human SD” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 1].panels[0].header[7]` exhibit_column_unreferenced: column “AI Mean” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 1].panels[0].header[8]` exhibit_column_unreferenced: column “AI SD” of Table 1 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on impression_management
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on originality
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on quantity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on fun
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on flexibility
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on feasibility
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on impression_management
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on originality
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on quantity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on fun
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on flexibility
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on feasibility
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 6 of 6
-- estimands: 18 in both runs, 6 only here, 0 only in r2
-- estimates: 0 stable, 18 with a differing field, 6 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 3/4, arms 30/32
-- design cells over 0 runs and the primary: 44 agree, 4 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 6 of 6
+- estimands: 18 in both runs, 0 only here, 0 only in r2
+- estimates: 12 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 4/4, arms 16/16
+- design cells over 0 runs and the primary: 31 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_E1_1: run r2 gives effect_value=None
-- `tasks[0].results[5]`: estimate est_E3_1: run r2 gives effect_value=None
-- `tasks[0].results[7]`: estimate est_E4_1: run r2 gives effect_value=None
-- `tasks[0].results[11]`: estimate est_E6_1: run r2 gives effect_value=None
-- `tasks[0].results[13]`: estimate est_E7_1: run r2 gives effect_value=None
-- `tasks[0].results[17]`: estimate est_E9_1: run r2 gives effect_value=None
-- `tasks[0].results[19]`: estimate est_E10_1: run r2 gives effect_value=None
-- `tasks[0].results[21]`: estimate est_E11_1: run r2 gives effect_value=None
-- `tasks[0].results[23]`: estimate est_E12_1: run r2 gives effect_value=None
-- `tasks[0].results[27]`: estimate est_E14_1: run r2 gives effect_value=None
-- `tasks[0].results[29]`: estimate est_E15_1: run r2 gives effect_value=None
-- `tasks[0].results[31]`: estimate est_E16_1: run r2 gives effect_value=None
-- `tasks[0].results[33]`: estimate est_E17_1: run r2 gives effect_value=None
-- `tasks[0].results[37]`: estimate est_E19_1: run r2 gives effect_value=None
-- `tasks[0].results[39]`: estimate est_E20_1: run r2 gives effect_value=None
-- `tasks[0].results[41]`: estimate est_E21_1: run r2 gives effect_value=None
-- `tasks[0].results[43]`: estimate est_E22_1: run r2 gives effect_value=None
-- `tasks[0].results[47]`: estimate est_E24_1: run r2 gives effect_value=None
 - `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
-- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
-- `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 13 (1)
-- `tasks[0].arms[3].ai_role`: 3 readings, no majority: other (1), open_ended_assistance (1), none (1)
-- `tasks[0].arms[3].is_agentic`: False by 2 of 3 readings; also None (1)
+- `tasks[0].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)

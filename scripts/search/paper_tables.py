@@ -102,7 +102,21 @@ SOURCES = [
     ("Searched by hand", [
         ("Scopus", "manual export", ["scopus"]),
         ("Web of Science", "manual export", ["wos"])]),
+    # the update path of the living review (scripts/search/snowball.py, pool_update.py; first run 24 Nov 2026): the works
+    # that cite an included report and the works it cites, kept where they match the search terms; no end date
+    ("Citation search", [
+        ("Citing and cited works of the included reports", "OpenAlex API", ["openalex_snowball_terms"])]),
 ]
+CITATION_KEYS = {"openalex_snowball_terms"}
+
+
+def _citation(variant="T1.primary"):
+    """(records, run date) of the latest citation search for a tier, or (0, None)."""
+    fs = [f for k in CITATION_KEYS for f in glob.glob(str(RESULTS / f"{k}_{variant}_*.json"))]
+    if not fs:
+        return 0, None
+    d = json.load(open(max(fs, key=os.path.getmtime)))
+    return len(d["records"]) + len(d.get("unverified", [])), d["run_at"][:10]
 
 
 def _num(x):
@@ -269,7 +283,8 @@ def sources_table_both(blocks, label="tab:sources", tiers=None, terms="tab:terms
                     d = json.load(open(f))
                     found += len(d["records"]) + len(d.get("unverified", []))
                     na += len(d.get("unverified", []))
-                    dates[t].append(d["run_at"][:10])
+                    if not set(keys) & CITATION_KEYS:              # the searches' dates; the citation search is dated in the caption's last sentence
+                        dates[t].append(d["run_at"][:10])
                 total[t] += found
                 cells.append(_num(found))
             no_ab += na
@@ -305,6 +320,11 @@ def sources_table_both(blocks, label="tab:sources", tiers=None, terms="tab:terms
         head = "Source & Access & Records & " + col("No\\\\ abstract") + " \\\\"
     caption += ("so the match is the source's own and is verified once the abstract is filled in. "
                 "\\emph{Full series}: every paper issued since 2022.")
+    cite = [_citation(f"{t}.primary") for t in tiers]
+    if any(n_ for n_, _ in cite):
+        when = _long_date(max(d_ for n_, d_ in cite if n_))
+        caption += (f" \\emph{{Citation search}}: the works that cite an included report and the works it cites, collected on {when} "
+                    "and kept where they match the search terms; it has no end date, so that it also brings in work that appeared after the window.")
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{3.2cm}"
             ">{\\raggedright\\arraybackslash}p{4.1cm}" + "r" * (len(tiers) + 1) + "@{}}\n"
             f"\\caption{{{caption}}}\\label{{{label}}}\\\\\n"
@@ -753,7 +773,10 @@ def prisma_figure(label="fig:t1_prisma"):
     audit_line = (r"\\ " + f"{len(audit)} at the exclusion audit's full reading (" + ", ".join(f"{v} {k}" for k, v in Counter(audit).most_common()) + ")") if audit else ""
     pending = "" if c["passed_on"] is not None else f"\\\\ (the exclusion audit of {n('below_audit')} papers is pending)"
     dup = (f" ({c['duplicates']} other version{'s' if c['duplicates'] != 1 else ''} of an included study)" if c["duplicates"] else "")
-    rows = [("id", r"Records identified from nine sources:\\ " + n("raw") + r" returned, " + n("unique") + r" once a record returned by several sources is merged",
+    snow, snow_at = _citation("T1.primary")
+    ident = (r"Records identified from nine sources and a citation search:\\ " + n("raw") + r" returned (" + f"{snow:,}" + r" of them citing or cited by an included report, " + _long_date(snow_at) + r"), "
+             if snow else r"Records identified from nine sources:\\ " + n("raw") + r" returned, ") + n("unique") + r" once a record returned by several sources is merged"
+    rows = [("id", ident,
              r"Records removed before screening:\\ " + f"{terms:,}" + r" not matching the search terms once the abstract was filled in\\ " + n("dropped_duplicates") + r" duplicates of another record\\ " + n("na") + r" without a retrievable abstract"),
             ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)" + _gate_note(c, line=True)),
             ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + n("missing")),

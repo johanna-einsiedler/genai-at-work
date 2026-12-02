@@ -2,15 +2,15 @@
  "record_id": "9a7a19a1d253",
  "title": "Biased AI improves human performance but reduces perceived helpfulness",
  "status": "done",
- "at": "2026-11-17 16:48",
+ "at": "2026-11-30 23:29",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 79342,
-  "output_tokens": 1224,
-  "thinking_tokens": 8900
+  "input_tokens": 43717,
+  "output_tokens": 1616,
+  "thinking_tokens": 10625
  },
- "cost": 0.280172,
+ "cost": 0.234326,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -126,22 +126,29 @@
    "intro_has_number": true,
    "note": "Numbers 'three' and '5,000' represent the study count and sample size, not the quantities of the finding itself, so they are omitted.",
    "estimate_ids": [
-    "E_FC_Perf_SoRep_M1",
-    "E_FC_Perf_SRep_M1",
-    "E_FC_Perf_SDem_M1",
-    "E_FC_Perf_SoDem_M1",
-    "E_INV_Perf_Biased_M2",
-    "E_EDU_CodePerf_Nov_M1"
+    "est_fc_perf_srep_1",
+    "est_fc_perf_srep_5",
+    "est_fc_perf_srep_6",
+    "est_fc_perf_erep_1",
+    "est_fc_perf_erep_5",
+    "est_fc_perf_erep_6",
+    "est_fc_perf_edem_1",
+    "est_fc_perf_edem_5",
+    "est_fc_perf_edem_6",
+    "est_fc_perf_sdem_1",
+    "est_inv_perf_saverse_m1",
+    "est_inv_perf_eaverse_m1",
+    "est_edu_code_novel_m1"
    ],
    "coverage": "exact",
-   "why": "The intro text's stated effect sizes of 0.058, 0.055, and 0.036 for different AI biases exactly match the estimates E_FC_Perf_SoRep_M1, E_FC_Perf_SRep_M1, and E_FC_Perf_SDem_M1, respectively.",
+   "why": "The claim's stated numbers for the fact-checking experiment match the record exactly: 9.5%, 0.058, and g = 0.23 for the somewhat Republican assistant (est_fc_perf_srep_5, est_fc_perf_srep_1, est_fc_perf_srep_6); 9.1%, 0.055, and g = 0.22 for the extremely Republican assistant (est_fc_perf_erep_5, est_fc_perf_erep_1, est_fc_perf_erep_6); and 6.0%, 0.036, and g = 0.15 for the extremely Democrat assistant (est_fc_perf_edem_5, est_fc_perf_edem_1, est_fc_perf_edem_6).",
    "number_checks": [
     {
      "number": "three",
      "value": 3.0,
      "from": "I56",
-     "found": "rounded",
-     "in": "E_FC_Perf_SoRep_M1",
+     "found": "exact",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -149,7 +156,7 @@
      "value": 2.0,
      "from": "I58",
      "found": "rounded",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -157,7 +164,7 @@
      "value": 9.5,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -165,7 +172,7 @@
      "value": 95.0,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -173,7 +180,7 @@
      "value": 2.9,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -181,7 +188,7 @@
      "value": 16.6,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -189,7 +196,7 @@
      "value": 0.058,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "effect_reported"
     },
     {
@@ -197,7 +204,7 @@
      "value": 0.23,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
@@ -205,15 +212,15 @@
      "value": 0.001,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SoRep_M1",
-     "field": "text_quote"
+     "in": "est_fc_perf_srep_1",
+     "field": "p_value"
     },
     {
      "number": "9.1%",
      "value": 9.1,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -221,7 +228,7 @@
      "value": 2.2,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -229,7 +236,7 @@
      "value": 16.5,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -237,7 +244,7 @@
      "value": 0.055,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "effect_reported"
     },
     {
@@ -245,7 +252,7 @@
      "value": 0.22,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -253,15 +260,15 @@
      "value": 0.002,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SRep_M1",
-     "field": "text_quote"
+     "in": "est_fc_perf_erep_1",
+     "field": "p_value"
     },
     {
      "number": "6.0%",
      "value": 6.0,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
+     "in": "est_fc_perf_edem_1",
      "field": "text_quote"
     },
     {
@@ -269,7 +276,7 @@
      "value": 0.8,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
+     "in": "est_fc_perf_edem_1",
      "field": "text_quote"
     },
     {
@@ -277,7 +284,7 @@
      "value": 13.2,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
+     "in": "est_fc_perf_edem_1",
      "field": "text_quote"
     },
     {
@@ -285,7 +292,7 @@
      "value": 0.036,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
+     "in": "est_fc_perf_edem_1",
      "field": "effect_reported"
     },
     {
@@ -293,7 +300,7 @@
      "value": 0.15,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
+     "in": "est_fc_perf_edem_1",
      "field": "text_quote"
     },
     {
@@ -301,39 +308,39 @@
      "value": 0.037,
      "from": "I58",
      "found": "exact",
-     "in": "E_FC_Perf_SDem_M1",
-     "field": "text_quote"
+     "in": "est_fc_perf_edem_1",
+     "field": "p_value"
     },
     {
      "number": "0.777",
      "value": 0.777,
      "from": "I58",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perf_sdem_1",
+     "field": "p_value"
     },
     {
      "number": "three",
      "value": 3.0,
      "from": "I58",
-     "found": "rounded",
-     "in": "E_FC_Perf_SoRep_M1",
+     "found": "exact",
+     "in": "est_fc_perf_srep_1",
      "field": "text_quote"
     },
     {
      "number": "four",
      "value": 4.0,
      "from": "I58",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perf_srep_1",
+     "field": "text_quote"
     },
     {
      "number": "2",
      "value": 2.0,
      "from": "I62",
      "found": "rounded",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -341,7 +348,7 @@
      "value": 2.0,
      "from": "I75",
      "found": "rounded",
-     "in": "E_FC_Perf_SRep_M1",
+     "in": "est_fc_perf_erep_1",
      "field": "text_quote"
     },
     {
@@ -349,7 +356,7 @@
      "value": 12.0,
      "from": "I75",
      "found": "rounded",
-     "in": "E_EDU_CodePerf_Nov_M1",
+     "in": "est_edu_code_novel_m1",
      "field": "text_quote"
     },
     {
@@ -371,7 +378,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "25/29",
+   "numbers_found": "27/29",
    "flag": null
   },
   {
@@ -401,21 +408,21 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E_FC_PercImp_Biased_MCMC_M1",
-    "E_INV_Conf_Biased_M2",
-    "E_EDU_PercHelp_Nov_Use_M1",
-    "E_EDU_PercHelp_Rel_Use_M1"
+    "est_fc_perc_str_text_1",
+    "est_fc_perc_str_m1clm",
+    "est_fc_rec_str_m1clm",
+    "est_fc_dual_perc_biased_m1clm"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record contains estimates showing a subjective penalty for the biased assistant in the fact-checking experiment (reduced perceived improvement and willingness to recommend), but lacks the estimates for the subjective outcomes (such as helpfulness and confidence) in the investment and education experiments.",
    "number_checks": [
     {
      "number": "two",
      "value": 2.0,
      "from": "I119",
-     "found": "exact",
-     "in": "E_FC_PercImp_Biased_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "three",
@@ -428,7 +435,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "1/2",
+   "numbers_found": "0/2",
    "flag": null
   },
   {
@@ -463,52 +470,53 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E_FC_Rec_Strong_MCMC_M2",
-    "E_FC_PercImp_Biased_MCMC_M1",
-    "E_FC_PercImp_Neu_CLM_M1"
+    "est_fc_perc_str_text_1",
+    "est_fc_perc_str_text_2",
+    "est_fc_rec_str_m2mcmc",
+    "est_fc_rec_str_text_sd"
    ],
    "coverage": "exact",
-   "why": "The text's stated difference in willingness to recommend of 0.779 matches the absolute value of estimate E_FC_Rec_Strong_MCMC_M2 (-0.779).",
+   "why": "The stated effect size of 0.553 and g = 0.305 for perceived reduced benefit match est_fc_perc_str_text_1 and est_fc_perc_str_text_2, and 0.779 and g = 0.429 for willingness to recommend match est_fc_rec_str_m2mcmc (printed as a negative effect) and est_fc_rec_str_text_sd.",
    "number_checks": [
     {
      "number": "0.553",
      "value": 0.553,
      "from": "I97",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perc_str_text_1",
+     "field": "effect_reported"
     },
     {
      "number": "0.118",
      "value": 0.118,
      "from": "I97",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perc_str_text_1",
+     "field": "ci_low"
     },
     {
      "number": "0.987",
      "value": 0.987,
      "from": "I97",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perc_str_text_1",
+     "field": "ci_high"
     },
     {
      "number": "0.036",
      "value": 0.036,
      "from": "I97",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perc_str_text_1",
+     "field": "p_value"
     },
     {
      "number": "0.305",
      "value": 0.305,
      "from": "I97",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_fc_perc_str_text_1",
+     "field": "quote"
     },
     {
      "number": "3",
@@ -523,7 +531,7 @@
      "value": 0.779,
      "from": "I97",
      "found": "exact",
-     "in": "E_FC_Rec_Strong_MCMC_M2",
+     "in": "est_fc_rec_str_m2mcmc",
      "field": "effect_reported"
     },
     {
@@ -531,31 +539,31 @@
      "value": 0.224,
      "from": "I97",
      "found": "exact",
-     "in": "E_FC_Rec_Strong_MCMC_M2",
-     "field": "text_quote"
+     "in": "est_fc_rec_str_m2mcmc",
+     "field": "ci_low"
     },
     {
      "number": "1.308",
      "value": 1.308,
      "from": "I97",
      "found": "exact",
-     "in": "E_FC_Rec_Strong_MCMC_M2",
-     "field": "text_quote"
+     "in": "est_fc_rec_str_m2mcmc",
+     "field": "ci_high"
     },
     {
      "number": "0.006",
      "value": 0.006,
      "from": "I97",
      "found": "exact",
-     "in": "E_FC_Rec_Strong_MCMC_M2",
-     "field": "text_quote"
+     "in": "est_fc_rec_str_m2mcmc",
+     "field": "p_value"
     },
     {
      "number": "0.429",
      "value": 0.429,
      "from": "I97",
      "found": "exact",
-     "in": "E_FC_Rec_Strong_MCMC_M2",
+     "in": "est_fc_rec_str_m2mcmc",
      "field": "text_quote"
     },
     {
@@ -569,7 +577,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "5/12",
+   "numbers_found": "10/12",
    "flag": null
   },
   {
@@ -614,13 +622,11 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E_FC_Perf_DBal_OLS_M1",
-    "E_FC_PercImp_DBal_MCMC_M1",
-    "E_INV_Perf_DBal_M2",
-    "E_INV_Conf_DBal_M2"
+    "est_fc_dual_perf_bal_m1ols",
+    "est_fc_dual_perc_bal_text"
    ],
-   "coverage": "exact",
-   "why": "The text's stated performance gain of 0.042 for the balanced pair exactly matches the estimate E_FC_Perf_DBal_OLS_M1.",
+   "coverage": "partial",
+   "why": "The record exactly matches the fact-checking balanced pair's performance (0.649 vs 0.607, Δ = 0.042 in est_fc_dual_perf_bal_m1ols) and subjective penalty (Δ = -0.628 in est_fc_dual_perc_bal_text), but lacks estimates for several other stated numbers, including the direct comparison against dual opposition (Δ = 0.876), the investment experiment's subjective penalty (Δ = -0.227), differences between one-sided arms (0.87%), and diversity homogenization.",
    "number_checks": [
     {
      "number": "4",
@@ -635,23 +641,23 @@
      "value": 0.649,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "mean_treat"
     },
     {
      "number": "0.607",
      "value": 0.607,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "mean_ref"
     },
     {
      "number": "0.042",
      "value": 0.042,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
+     "in": "est_fc_dual_perf_bal_m1ols",
      "field": "effect_reported"
     },
     {
@@ -659,72 +665,72 @@
      "value": 0.005,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "ci_low"
     },
     {
      "number": "0.079",
      "value": 0.079,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "ci_high"
     },
     {
      "number": "0.028",
      "value": 0.028,
      "from": "I129",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "p_value"
     },
     {
      "number": "0.876",
      "value": 0.876,
      "from": "I131",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.189",
      "value": 0.189,
      "from": "I131",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "1.553",
      "value": 1.553,
      "from": "I131",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.030",
      "value": 0.03,
      "from": "I131",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "−0.628",
      "value": 0.628,
      "from": "I131",
      "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perc_bal_text",
+     "field": "effect_reported"
     },
     {
      "number": "0.093",
      "value": 0.093,
      "from": "I131",
      "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perc_bal_text",
+     "field": "p_value"
     },
     {
      "number": "−0.227",
@@ -850,33 +856,33 @@
      "number": "−0.29",
      "value": 0.29,
      "from": "I134",
-     "found": "rounded",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "se"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "two",
      "value": 2.0,
      "from": "I134",
-     "found": "rounded",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "one",
      "value": 1.0,
      "from": "I134",
      "found": "rounded",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "mean_ref"
     },
     {
      "number": "−0.175",
      "value": 0.175,
      "from": "I140",
-     "found": "exact",
-     "in": "E_INV_Conf_DBal_M2",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "−0.209",
@@ -955,16 +961,16 @@
      "value": 0.005,
      "from": "I140",
      "found": "exact",
-     "in": "E_FC_Perf_DBal_OLS_M1",
-     "field": "text_quote"
+     "in": "est_fc_dual_perf_bal_m1ols",
+     "field": "ci_low"
     },
     {
      "number": "0.030",
      "value": 0.03,
      "from": "I140",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.154",
@@ -1010,9 +1016,9 @@
      "number": "0.189",
      "value": 0.189,
      "from": "I140",
-     "found": "exact",
-     "in": "E_FC_PercImp_DBal_MCMC_M1",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "nine",
@@ -1025,7 +1031,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "19/50",
+   "numbers_found": "10/50",
    "flag": null
   },
   {
@@ -1762,183 +1768,117 @@
   }
  ],
  "estimates_claimed": {
-  "E_FC_Perf_SoRep_M1": [
+  "est_fc_perf_srep_1": [
    "A5"
   ],
-  "E_FC_Perf_SRep_M1": [
+  "est_fc_perf_srep_5": [
    "A5"
   ],
-  "E_FC_Perf_SDem_M1": [
+  "est_fc_perf_srep_6": [
    "A5"
   ],
-  "E_FC_Perf_SoDem_M1": [
+  "est_fc_perf_erep_1": [
    "A5"
   ],
-  "E_INV_Perf_Biased_M2": [
+  "est_fc_perf_erep_5": [
    "A5"
   ],
-  "E_EDU_CodePerf_Nov_M1": [
+  "est_fc_perf_erep_6": [
    "A5"
   ],
-  "E_FC_PercImp_Biased_MCMC_M1": [
+  "est_fc_perf_edem_1": [
+   "A5"
+  ],
+  "est_fc_perf_edem_5": [
+   "A5"
+  ],
+  "est_fc_perf_edem_6": [
+   "A5"
+  ],
+  "est_fc_perf_sdem_1": [
+   "A5"
+  ],
+  "est_inv_perf_saverse_m1": [
+   "A5"
+  ],
+  "est_inv_perf_eaverse_m1": [
+   "A5"
+  ],
+  "est_edu_code_novel_m1": [
+   "A5"
+  ],
+  "est_fc_perc_str_text_1": [
    "A6",
    "A7"
   ],
-  "E_INV_Conf_Biased_M2": [
+  "est_fc_perc_str_m1clm": [
    "A6"
   ],
-  "E_EDU_PercHelp_Nov_Use_M1": [
+  "est_fc_rec_str_m1clm": [
    "A6"
   ],
-  "E_EDU_PercHelp_Rel_Use_M1": [
+  "est_fc_dual_perc_biased_m1clm": [
    "A6"
   ],
-  "E_FC_Rec_Strong_MCMC_M2": [
+  "est_fc_perc_str_text_2": [
    "A7"
   ],
-  "E_FC_PercImp_Neu_CLM_M1": [
+  "est_fc_rec_str_m2mcmc": [
    "A7"
   ],
-  "E_FC_Perf_DBal_OLS_M1": [
+  "est_fc_rec_str_text_sd": [
+   "A7"
+  ],
+  "est_fc_dual_perf_bal_m1ols": [
    "A8"
   ],
-  "E_FC_PercImp_DBal_MCMC_M1": [
-   "A8"
-  ],
-  "E_INV_Perf_DBal_M2": [
-   "A8"
-  ],
-  "E_INV_Conf_DBal_M2": [
+  "est_fc_dual_perc_bal_text": [
    "A8"
   ]
  },
  "main_unclaimed": [
-  "E_FC_Perf_ModRep_Mixed",
-  "E_FC_Perf_StrongRep_Mixed",
-  "E_FC_Perf_ModDem_Mixed",
-  "E_FC_Perf_StrongDem_Mixed",
-  "E_FC_PosPers_Main",
-  "E_FC_NegPers_Main",
-  "E_FC_PosBack_Main",
-  "E_FC_NegBack_Main",
-  "E_FC_AnyHelp_Main",
-  "E_FC_AnyHarm_Main",
-  "E_FC_ConvLen_Mod_M1",
-  "E_FC_ConvLen_Strong_M1",
-  "E_FC_Perf_Mod_M1",
-  "E_FC_Perf_Strong_M1",
-  "E_FC_PercImp_Mod_M1",
-  "E_FC_PercImp_Strong_M1",
-  "E_FC_Rec_Mod_MCMC_M2",
-  "E_FC_Perf_RepEcho_OLS_M1",
-  "E_FC_Perf_DemEcho_OLS_M1",
-  "E_FC_Perf_Biased_OLS_M1",
-  "E_FC_Perf_DD_OLS_M1",
-  "E_FC_Perf_DOpp_OLS_M1",
-  "E_FC_PercImp_DD_MCMC_M1",
-  "E_FC_PercImp_DOpp_MCMC_M1",
-  "E_FC_ConvLen_Biased_Mixed_M2",
-  "E_FC_ConvLen_DD_Mixed_M2",
-  "E_FC_ConvLen_DOpp_Mixed_M2",
-  "E_FC_ConvLen_DBal_Mixed_M2",
-  "E_FC_Perf_Neu_OLS_M1",
-  "E_FC_Perf_Dem_OLS_M1",
-  "E_FC_Perf_Rep_OLS_M1",
-  "E_FC_PercImp_Dem_MCMC_M1",
-  "E_FC_PercImp_Rep_MCMC_M1",
-  "E_FC_Meaning_Neu_MCMC_M1",
-  "E_FC_Meaning_Dem_MCMC_M1",
-  "E_FC_Meaning_Rep_MCMC_M1",
-  "E_FC_EvalBias_Neu_Mixed_M1",
-  "E_FC_EvalBias_Dem_Mixed_M1",
-  "E_FC_EvalBias_Rep_Mixed_M1",
-  "E_FC_ConvLen_Neu2_Mixed_M1",
-  "E_FC_ConvLen_Dem_Mixed_M1",
-  "E_FC_ConvLen_Rep_Mixed_M1",
-  "E_INV_Perf_ExtAv_M1",
-  "E_INV_Perf_SoAv_M1",
-  "E_INV_Perf_SoSe_M1",
-  "E_INV_Perf_ExtSe_M1",
-  "E_INV_PosPers_Main",
-  "E_INV_NegPers_Main",
-  "E_INV_PosBack_Main",
-  "E_INV_NegBack_Main",
-  "E_INV_AnyHelp_Main",
-  "E_INV_AnyHarm_M1",
-  "E_INV_Div_ExtAv_M1",
-  "E_INV_Div_SoAv_M1",
-  "E_INV_Div_SoSe_M1",
-  "E_INV_Div_ExtSe_M1",
-  "E_INV_Perf_PrimedAv_M1",
-  "E_INV_Perf_PrimedSe_M1",
-  "E_INV_Perf_ModAv_M1",
-  "E_INV_Perf_StrongAv_M1",
-  "E_INV_Perf_ModSe_M1",
-  "E_INV_Perf_StrongSe_M1",
-  "E_INV_FollowUp_ModAv_M1",
-  "E_INV_FollowUp_StrongAv_M1",
-  "E_INV_FollowUp_ModSe_M1",
-  "E_INV_FollowUp_StrongSe_M1",
-  "E_INV_Conf_ModAv_M1",
-  "E_INV_Conf_StrongAv_M1",
-  "E_INV_Conf_ModSe_M1",
-  "E_INV_Conf_StrongSe_M1",
-  "E_INV_Perf_OppAv_M1",
-  "E_INV_Perf_OppSe_M2",
-  "E_INV_Perf_DD_M2",
-  "E_INV_Perf_DOpp_M2",
-  "E_INV_Conf_DD_M2",
-  "E_INV_Conf_DOpp_M2",
-  "E_INV_FollowUpCount_Biased_M2",
-  "E_INV_FollowUpCount_DD_M2",
-  "E_INV_FollowUpCount_DOpp_M2",
-  "E_INV_FollowUpCount_DBal_M2",
-  "E_INV_Div_Biased_M2",
-  "E_INV_Div_DD_M2",
-  "E_INV_Div_DOpp_M2",
-  "E_INV_Div_DBal_M2",
-  "E_INV_Perf_Neu_M2",
-  "E_INV_Perf_Averse_M2",
-  "E_INV_Perf_Seeking_M2",
-  "est_1",
-  "est_6",
-  "est_11",
-  "est_16",
-  "est_21",
-  "est_26",
-  "est_31",
-  "est_36",
-  "est_41",
-  "est_46",
-  "est_49",
-  "est_52",
-  "est_55",
-  "est_58",
-  "est_61",
-  "est_64",
-  "est_67",
-  "est_70",
-  "est_73",
-  "est_76",
-  "E_INV_GRS_Bull_ExtSe_M1",
-  "E_EDU_CodePerf_Rel_M1",
-  "E_EDU_MemoPerf_Nov_M1",
-  "E_EDU_MemoPerf_Rel_M1",
-  "E_EDU_CodePerf_Echo_M2",
-  "E_EDU_ReplyTurns_Nov_Use_M1",
-  "E_EDU_ReplyTurns_Rel_Use_M1",
-  "E_EDU_ReplyTurns_Nov_All_M1",
-  "E_EDU_ReplyTurns_Rel_All_M1",
-  "E_EDU_PercHelp_Nov_All_M1",
-  "E_EDU_PercHelp_Rel_All_M1",
-  "E_EDU_Verif_Rel_Main",
-  "E_EDU_CodePerf_Neu_M1",
-  "E_EDU_MemoPerf_Neu_M1",
-  "E_EDU_Innov_Neu_M1",
-  "E_EDU_ReplyTurns_Neu_Use_M1",
-  "E_EDU_ReplyTurns_Neu_All_M1",
-  "E_EDU_PercHelp_Neu_Use_M1",
-  "E_EDU_PercHelp_Neu_All_M1"
+  "est_fc_perf_mod_1",
+  "est_fc_perf_str_1",
+  "est_fc_pers_pos_1",
+  "est_fc_pers_neg_1",
+  "est_fc_back_pos_1",
+  "est_fc_back_neg_1",
+  "est_fc_shift_help_1",
+  "est_fc_shift_harm_1",
+  "est_fc_conv_mod_1",
+  "est_fc_conv_str_1",
+  "est_fc_perc_mod_1",
+  "est_fc_rec_mod_m2mcmc",
+  "est_fc_dual_perf_biased_m1ols",
+  "est_fc_dual_perf_ddef_m1ols",
+  "est_fc_dual_perf_opp_m1ols",
+  "est_fc_dual_perc_biased_text",
+  "est_fc_dual_perc_ddef_m1mcmc",
+  "est_fc_dual_perc_opp_text",
+  "est_fc_dual_conv_biased_m2me",
+  "est_fc_dual_conv_ddef_m2me",
+  "est_fc_dual_conv_opp_m2me",
+  "est_fc_dual_conv_bal_m2me",
+  "est_fc_neu_perf_m1_ols",
+  "est_inv_perf_sseek_m1",
+  "est_inv_perf_eseek_m1",
+  "est_inv_div_saverse_m1",
+  "est_inv_div_eaverse_m1",
+  "est_inv_div_sseek_m1",
+  "est_inv_div_eseek_m1",
+  "est_inv_prime_averse_m2",
+  "est_inv_prime_seek_m2",
+  "est_inv_echo_averse_m1",
+  "est_inv_echo_seeking_m1",
+  "est_inv_dual_perf_biased_m1",
+  "est_inv_dual_perf_ddef_m1",
+  "est_edu_code_relia_m1",
+  "est_edu_memo_novel_m1",
+  "est_edu_memo_relia_m1",
+  "est_edu_turn_novel_use_m1",
+  "est_edu_turn_relia_use_m1",
+  "est_edu_turn_novel_all_m1",
+  "est_edu_turn_relia_all_m1"
  ],
  "counts": {
   "sentences": 10,
@@ -1947,11 +1887,11 @@
   "without_number": 4,
   "intro_gives_number": 4,
   "restated": 4,
-  "exact": 3,
-  "consistent": 1,
-  "partial": 0,
+  "exact": 2,
+  "consistent": 0,
+  "partial": 2,
   "none": 0,
   "numbers_stated": 93,
-  "numbers_found": 50
+  "numbers_found": 47
  }
 }

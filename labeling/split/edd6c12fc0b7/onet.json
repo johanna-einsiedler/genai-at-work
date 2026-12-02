@@ -1,41 +1,22 @@
 {
  "record_id": "edd6c12fc0b7",
  "model": "gemini-3.1-pro-preview",
- "at": "2026-11-17T17:12:08",
+ "at": "2026-11-30T23:45:08",
  "usage": {
-  "input_tokens": 10737,
-  "output_tokens": 637,
-  "thinking_tokens": 7030
+  "input_tokens": 21194,
+  "output_tokens": 1251,
+  "thinking_tokens": 14760
  },
- "cost": 0.113478,
+ "cost": 0.23452,
  "tasks": [
   {
    "task_id": "T1",
-   "name": "Forecasting the outcome of prediction markets",
+   "name": "Prompt Granularity Prediction",
    "gwas": [
     {
      "gwa_id": "4.A.2.a.4",
      "gwa_title": "Analyzing Data or Information",
-     "why": "The model breaks down and analyzes the facts from provided context search snapshots to forecast the probability of future real-world events occurring."
-    }
-   ],
-   "iwas": [
-    {
-     "iwa_id": "4.A.2.a.4.I11",
-     "iwa_title": "Analyze business or financial data.",
-     "gwa_id": "4.A.2.a.4",
-     "why": "The task involves analyzing data from prediction markets to forecast the probability of a market resolving to Yes."
-    }
-   ]
-  },
-  {
-   "task_id": "T2",
-   "name": "Forecasting with single vs ensemble context snapshots",
-   "gwas": [
-    {
-     "gwa_id": "4.A.2.a.4",
-     "gwa_title": "Analyzing Data or Information",
-     "why": "The task requires analyzing single or ensembled web search context snapshots to forecast the probability of future real-world events occurring."
+     "why": "The task requires analyzing structured summaries of web searches and parsing news to reason under uncertainty and forecast event outcomes."
     }
    ],
    "iwas": [
@@ -43,18 +24,43 @@
      "iwa_id": "4.A.2.a.4.I04",
      "iwa_title": "Analyze scientific or applied data using mathematical principles.",
      "gwa_id": "4.A.2.a.4",
-     "why": "Outputting a probability prediction of future events based on web search snapshots involves analyzing applied data using mathematical principles."
+     "why": "The AI analyzes structured summaries of web searches and applies reasoning under uncertainty to forecast probabilistic outcomes for events."
+    },
+    {
+     "iwa_id": "4.A.2.a.4.I11",
+     "iwa_title": "Analyze business or financial data.",
+     "gwa_id": "4.A.2.a.4",
+     "why": "The task requires analyzing data to predict options across prediction markets."
+    }
+   ]
+  },
+  {
+   "task_id": "T2",
+   "name": "Context Ensemble Prediction",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.a.4",
+     "gwa_title": "Analyzing Data or Information",
+     "why": "The task requires analyzing context snapshots to forecast prediction market outcomes and determine outcome probabilities."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.a.4.I02",
+     "iwa_title": "Analyze market or industry conditions.",
+     "gwa_id": "4.A.2.a.4",
+     "why": "The task involves analyzing context snapshots to forecast outcomes for prediction market questions."
     }
    ]
   },
   {
    "task_id": "T3",
-   "name": "Writing a short romance story",
+   "name": "Short Story Writing",
    "gwas": [
     {
      "gwa_id": "4.A.2.b.2",
      "gwa_title": "Thinking Creatively",
-     "why": "Writing a romance story from scratch or revising an AI draft inherently requires thinking creatively to develop new ideas and make artistic contributions."
+     "why": "Writing a romance story requires generating new ideas and making an artistic contribution."
     }
    ],
    "iwas": [
@@ -62,7 +68,7 @@
      "iwa_id": "4.A.2.b.2.I22",
      "iwa_title": "Develop news, entertainment, or artistic content.",
      "gwa_id": "4.A.2.b.2",
-     "why": "Participants produced a romance story, which involves developing entertainment or artistic content."
+     "why": "The participants developed entertainment or artistic content by writing a short romance story."
     }
    ]
   },
@@ -73,12 +79,12 @@
     {
      "gwa_id": "4.A.1.a.1",
      "gwa_title": "Getting Information",
-     "why": "Asking well-formulated questions on Stack Overflow is a method of obtaining necessary information from a community source."
+     "why": "Question askers are obtaining information by posting questions to get help with programming problems."
     },
     {
      "gwa_id": "4.A.4.b.6",
      "gwa_title": "Providing Consultation and Advice to Others",
-     "why": "Providing correct answers to others' queries involves giving expert guidance and advice on technical topics."
+     "why": "Answer contributors are providing expert advice and solutions to other users on technical programming topics."
     }
    ],
    "iwas": [
@@ -86,13 +92,13 @@
      "iwa_id": "4.A.4.b.6.I04",
      "iwa_title": "Advise others on the design or use of technologies.",
      "gwa_id": "4.A.4.b.6",
-     "why": "Participants act as answer contributors, providing correct answers to programming queries to advise others on technology use."
+     "why": "Answer contributors advise other users on the use of software technologies by providing solutions to programming problems."
     },
     {
      "iwa_id": "4.A.1.a.1.I04",
      "iwa_title": "Gather information from physical or electronic sources.",
      "gwa_id": "4.A.1.a.1",
-     "why": "Participants act as question askers, gathering information by posting queries on the electronic platform Stack Overflow."
+     "why": "Question askers gather information from an electronic source by posting inquiries on the Stack Overflow community forum."
     }
    ]
   }

@@ -46,7 +46,7 @@ from . import schema as S  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .checks import FOUND_ALL as FOUND, table_cells  # noqa: E402
 from .extract import titles  # noqa: E402
-from .llm import MODEL, Cache, cached_call, client as make_client, cost  # noqa: E402
+from .llm import MODEL, Cache, cached_call, client as make_client, cost, spent  # noqa: E402
 from .passages import table_text  # noqa: E402
 from .sections import ABSTRACT, HEADING, classify  # noqa: E402
 
@@ -60,6 +60,7 @@ SHORT_C = ("\n\nThe previous answer was too long to return. Answer again with th
            "quotes of at most 25 words, and the orphan numbers summarised as one entry per exhibit.")
 PARTS_ABOVE = 100   # estimands: a longer list is asked for in parts (the answer for more does not fit the model's output)
 PART = 40           # estimands per part; the whole list is shown each time, the part's estimands marked
+FIT_ESTIMATES = 60  # estimates one answer holds with room to spare (run_estimates)
 
 
 # ------------------------------------------------------------------ the text
@@ -182,6 +183,10 @@ def check_passage(obj, pages, rpages, qk="quote", pk="page", ck="check"):
             tp = table_cells(q, pg, pages)
             if tp is not None:
                 obj[pk], st = tp, "table_cells"
+    elif st == "empty" and any(ch.isdigit() for ch in q):          # a cell too short for the text check ("2.12 (0.881)"): its numbers on one page
+        tp = table_cells(q, pg, pages)
+        if tp is not None:
+            obj[pk], st = tp, "table_cells"
     obj[ck] = st
     return obj
 
@@ -248,8 +253,15 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
         "horizon": {"type": ["string", "null"]}, "contrast_type": {"type": "string"}, "contrast_type_proposed": {"type": ["string", "null"]},
         "exhibits": {"type": "array", "items": {"type": "string"}}, "statement": {"type": "string"}}),
         "required": ["estimand_id", "task_id", "arm_id", "vs_arm_id", "outcome_id", "subgroup", "horizon", "contrast_type",
-                     "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}}},
-    "required": ["tasks", "arms", "outcomes", "estimands"]}
+                     "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}},
+    "subgroups": {"type": "array", "items": {"type": "object", "properties": _q({
+        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"},
+        "ordered_by": {"type": ["string", "null"]}, "position": {"type": ["string", "null"]}}),
+        "required": ["label", "task_ids", "definition", "ordered_by", "position", "quote", "page"]}},
+    "horizons": {"type": "array", "items": {"type": "object", "properties": _q({
+        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"}}),
+        "required": ["label", "task_ids", "definition", "quote", "page"]}}},
+    "required": ["tasks", "arms", "outcomes", "estimands", "subgroups", "horizons"]}
 
 
 def estimands_prompt():
@@ -327,6 +339,20 @@ Units:
   <outcome>[, for <subgroup>][, at <horizon>]". `exhibits`: the ids of the tables and figures
   that hold its estimates (from the headers given; empty when the estimate is only in the
   text).
+- A **subgroup** and a **horizon** are units of their own, so that each has its sentence.
+  `subgroups` lists every subgroup an estimand names, once: `label` exactly as the estimands'
+  `subgroup` writes it, the tasks it is used in (`task_ids`), and `definition`, the variable
+  and the cut that make the group ("accounts with no organisation in their profile", "below
+  the median score on the pre-test"); for an interaction ("low skill vs high skill"), the two
+  groups it compares. Where the split is by a level of something ordered — skill, prior
+  performance, experience, tenure, education, seniority — `ordered_by` names it and `position`
+  says where the group stands: `low`, `middle` or `high` (the bottom quintile and "novices" are
+  low, "PGY3" and "above the median" are high); for an interaction, the position of the
+  first-named group, the one the coefficient is for. Both are null for a split that has no
+  order (gender, country, firm). "full sample" is not listed. `horizons` lists every horizon an estimand
+  names, once: `label` exactly as the estimands' `horizon`, the tasks, and `definition`, when
+  the measurement was taken relative to the start of the treatment. Both lists are empty when
+  the paper reports the full sample at one point of measurement only.
 
 Every unit carries `quote`: the verbatim sentence (10 to 40 words, from one page, no
 paraphrase, no ellipsis) that establishes it, and its `page`. What the sentence must say
@@ -334,8 +360,10 @@ depends on the unit: for a task, what the participants did (the work, not who th
 how many); for an arm, what this condition got or did without (the sentence that names its
 treatment, never a sentence shared with another arm, never the sentence that introduces the
 analysis); for an outcome, how it was measured; for an estimand, that this comparison is
-made or reported. Two units never carry the same sentence unless the paper has only one
-sentence about them.
+made or reported; for a subgroup, who is in the group (the sentence, table note or caption
+that defines it or says which results are for it); for a horizon, when the measurement was
+taken. Two units never carry the same sentence unless the paper has only one sentence about
+them.
 
 Codes, exactly as written. Where a code list allows `other`, use it only when no code fits,
 and put the paper's own term in the `_proposed` field beside it (`contrast_type_proposed` on
@@ -385,7 +413,7 @@ def derive_contrast(es):
 
 
 def verify_estimands(es, pages, rpages):
-    for key in ("tasks", "arms", "outcomes", "estimands"):
+    for key in ("tasks", "arms", "outcomes", "estimands", "subgroups", "horizons"):
         for o in es.get(key) or []:
             check_passage(o, pages, rpages)
             if key == "arms" and o.get("n_quote"):
@@ -440,12 +468,15 @@ ESTIMATES_SCHEMA = {"type": "object", "properties": {
         "effect_reported": _STR, "effect_value": _NUM, "effect_type": _STR, "effect_units": _STR,
         "se": _NUM, "ci_low": _NUM, "ci_high": _NUM, "p_value": _NUM, "p_reported": _STR, "statistic": _STR, "cluster_level": _STR,
         "estimand_type": {"type": "string"}, "effect_type_proposed": _STR, "cell_as_printed": _STR, "se_cell_as_printed": _STR,
-        "sign_as_printed": _STR,
+        "sign_as_printed": _STR, "effect_scale": _STR, "regressor": _STR,
+        "mean_ref_kind": _STR, "mean_ref_where": _STR, "mean_ref_quote": _STR, "mean_ref_page": _INT,
+        "placement_quote": _STR, "placement_page": _INT,
         "quote": {"type": "string"}, "page": {"type": "integer"}, "text_quote": _STR, "text_page": _INT},
         "required": ["estimate_id", "estimand_id", "role", "why_role", "source", "specification", "n_ref", "mean_ref", "sd_ref",
                      "n_treat", "mean_treat", "sd_treat", "n_obs", "effect_reported", "effect_value", "effect_type", "effect_units",
                      "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "estimand_type", "effect_type_proposed",
-                     "cell_as_printed", "se_cell_as_printed", "sign_as_printed", "quote", "page", "text_quote", "text_page"]}},
+                     "cell_as_printed", "se_cell_as_printed", "sign_as_printed", "effect_scale", "regressor", "mean_ref_kind", "mean_ref_where",
+                     "mean_ref_quote", "mean_ref_page", "placement_quote", "placement_page", "quote", "page", "text_quote", "text_page"]}},
     "unmatched_estimands": {"type": "array", "items": {"type": "object", "properties": {
         "estimand_id": {"type": "string"}, "reason": {"type": "string"}, "why": {"type": "string"}}, "required": ["estimand_id", "reason", "why"]}},
     "orphan_numbers": {"type": "array", "items": {"type": "object", "properties": {
@@ -461,7 +492,9 @@ You are given (1) the list of what one paper estimates — its tasks, arms, outc
 estimands, from pass a; (2) the paper's exhibits transcribed as printed — tables, figures and
 the sentences that state numbers, from pass b; and (3) the paper's text, for one purpose only:
 to decide which estimate the authors treat as the main one. Every number you return is copied
-from (2) exactly as printed; nothing is computed, converted, rounded or taken from (3).
+from (2) exactly as printed; nothing is computed, converted or rounded, and nothing is taken
+from (3) but the two things named below: a reference arm's mean that no exhibit prints, and
+the sentence that places a cell.
 
 For each estimand, list every estimate the paper reports of it: one estimate per
 specification — the raw difference and the regression with controls are two estimates; an
@@ -499,10 +532,26 @@ sentence and `text_quote` null.
   `panel`, `column` and `row` as printed (the column header, the row label), null where there
   is none; `page`.
 - The numbers, each as printed: `n_ref`, `mean_ref`, `sd_ref` for the reference arm and
-  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them — the
-  reference arm's mean is the control mean, the dependent-variable mean or the pre-period
-  mean printed for the same column or panel, never one taken from another specification, and
-  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm. When the
+  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them, and
+  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm.
+  The reference arm's mean matters most where the effect is a difference in the outcome's own
+  units (a mean difference, a regression coefficient, a difference-in-differences): without
+  it the effect cannot be read as a relative change, so look for it in this order and say
+  which you found in `mean_ref_kind`. (1) `outcome_mean`: the reference arm's mean of this
+  outcome in the sample and period of the estimate — the "control mean" row of the same
+  column or panel, the constant of a regression with no covariates, the control group's row
+  of the descriptive table, or the sentence that states it. (2) `baseline`: the same variable
+  measured before the treatment, for the reference arm or for everyone (a balance table, a
+  pre-period mean) — only when (1) is printed nowhere. (3) `pooled`: a mean of the dependent
+  variable over both arms together — only when neither (1) nor (2) is printed. Never a mean
+  from another specification, another sample or another outcome; null, with `mean_ref_kind`
+  null, when the paper prints none. `mean_ref_where`: "same" when the mean sits in the
+  estimate's own exhibit, column or panel; else the exhibit, row and column it was copied
+  from ("Table 1, row Minutes on task, column Control"), or "text" — and then `mean_ref_quote`
+  holds the row or sentence it was copied from, with `mean_ref_page` (both null for "same").
+  The mean is in the same units as `effect_value`: when the effect is in percentage points
+  and the mean is printed as a proportion (or the reverse), copy both as printed and say so
+  in `specification`. When the
   exhibit prints a column or row per arm (a mean, SD and n per condition), every estimate
   copied from it carries both arms' numbers, the reference arm's included: a control mean
   the table prints and the estimate leaves null is a transcription error, not a missing
@@ -515,7 +564,7 @@ sentence and `text_quote` null.
   printed (stars included) and `effect_value` as a number; `effect_type` (codes below; a raw
   difference of means is mean_difference; `other` only with the paper's own term in
   `effect_type_proposed`, null otherwise) and `effect_units` (minutes, SDs,
-  percent, log points, percentage points); `se`, `ci_low`, `ci_high`, `p_value`, and
+  percent, log points, percentage points), never null when there is an effect; `se`, `ci_low`, `ci_high`, `p_value`, and
   `p_reported` for what is printed when it is an inequality or stars ("<0.01", "***");
   `statistic` the test statistic as printed ("t = 3.2"); `cluster_level` what the standard
   errors are clustered on when the notes say. A value the exhibit does not print is null —
@@ -535,6 +584,35 @@ sentence and `text_quote` null.
   AI, effect_of_removal when the paper's coefficient is the effect of losing it (a ban, an
   outage, an indicator for the period without the tool); null when the comparison is not with
   a no-AI arm. The sign is never changed here.
+- `effect_scale`: what the effect is measured in, one code, never null when there is an
+  effect. `outcome_units`: the outcome's own units (minutes, a count, points of its scale; a
+  coefficient on a 0/1 outcome in a linear model is in units of the proportion).
+  `percentage_points`: a difference between two percentages or shares, printed in points.
+  `percent`: a relative change in percent of the reference level. `log_points`: a difference
+  in the log of the outcome — the dependent variable is ln(y), ln(1 + y) or the inverse
+  hyperbolic sine; say which in `specification`. `sd_units`: in standard deviations of the
+  outcome (a standardised outcome, Cohen's d, Hedges' g). `logit_or_probit`: the coefficient
+  of a logit, probit or other index model, not converted to a probability. `ratio`: a ratio
+  whose null is one, with its name in `effect_type_proposed` when the codes have none (odds
+  ratio, hazard ratio, incidence rate ratio, risk ratio, ratio of means) — copied as printed:
+  0.94 stays 0.94, never its distance from one, never with a changed sign. `other`: none of
+  these, with the paper's term in `effect_units`. The table's note, the dependent variable's
+  name and the text say which: a column headed "log(time)" is log_points whatever the row.
+- `regressor`: what the effect is the coefficient or the difference of. `assignment`: the
+  two arms compared, or an indicator for being assigned to or in the treatment arm (also
+  treated × post in a difference-in-differences). `use_intensity`: a count or continuous
+  measure of use or exposure (prompts sent, share of tasks done with the tool, hours of
+  access), so that the coefficient is per unit of it. `interaction`: a product of the
+  treatment with a characteristic. `other`. An estimate whose regressor is not `assignment`
+  is never `main` when its estimand also has one that is.
+- `placement_quote`: the words on the page that say what the cell is an estimate of, where
+  its row and column labels alone do not: the panel title, the column group heading, the
+  table's caption or its note ("Columns 1–3 restrict the sample to accounts without an
+  organisational affiliation"), or the sentence of the text that says which sample, subgroup,
+  period or arm the exhibit, panel or column is for; with `placement_page`. Give it for every
+  estimate of an estimand whose subgroup is not the full sample or whose horizon is not null,
+  verbatim, from one page; null when the row and column labels in `source` already name the
+  subgroup, the horizon and the arm.
 
 Then `unmatched_estimands`: estimands for which the exhibits hold no number, each with `why`
 and a `reason` code — figure_no_numbers (a figure that prints no number for it; a bar without
@@ -549,11 +627,39 @@ estimands is incomplete. Treatment-effect rows of a table are never left orphane
 Codes for `effect_type`: """ + T.help_text("effect_type", "result") + "\n\nCodes for `estimand_type`: " + T.help_text("estimand_type", "result") + "\n"
 
 
-def verify_estimates(em, pages, rpages):
+def row_quote(ex, e):
+    """The transcribed table row an estimate cites, in the form the model quotes a row ("label | cell | cell |"), with its
+    page; None when the source is not a row of a transcribed table. For an estimate whose quote is the row's label alone
+    (one paper of the trial of 30 Nov 2026 gave "Treat×Post" for 38 of its 41 estimates, so that no number stood in any
+    quote): the row is the passage the numbers were copied from, and pass b has looked up every cell of it on its page."""
+    src = e.get("source")
+    w = PC.resolve_source(ex, src, value=e.get("cell_as_printed") or e.get("effect_reported"))
+    if w.get("kind") != "tables" or w.get("row_i") is None or w.get("panel_i") is None:
+        return None
+    t = w["table"]
+    row = ((t.get("panels") or [])[w["panel_i"]].get("rows") or [])[w["row_i"]]
+    cells = [str(c) for c in row if c is not None]
+    if not any(ch.isdigit() for c in cells[1:] for ch in c):
+        return None
+    return " | ".join(cells) + " |", (src.get("page") if isinstance(src, dict) else None) or t.get("page")
+
+
+def verify_estimates(em, pages, rpages, ex=None):
     for e in em.get("estimates") or []:
+        q = e.get("quote") or ""
+        if ex and q and not any(ch.isdigit() for ch in q) and any(ch.isdigit() for ch in str(e.get("cell_as_printed") or "")):
+            rq = row_quote(ex, e)
+            if rq:
+                e["model_quote"], e["quote"], e["quote_from"] = q, rq[0], "row"
+                if rq[1]:
+                    e["page"] = rq[1]
         check_passage(e, pages, rpages)
         if e.get("text_quote"):
             check_passage(e, pages, rpages, "text_quote", "text_page", "text_check")
+        if e.get("placement_quote"):                                  # what places the cell under its subgroup, horizon or arm
+            check_passage(e, pages, rpages, "placement_quote", "placement_page", "placement_check")
+        if e.get("mean_ref_quote"):                                   # a reference mean copied from another exhibit or the text
+            check_passage(e, pages, rpages, "mean_ref_quote", "mean_ref_page", "mean_ref_check")
     return em
 
 
@@ -646,7 +752,8 @@ def design_hash():
 
 # ------------------------------------------------------------------ assembly
 
-ALIASES = {"effect_type": {"difference": "mean_difference", "mean difference": "mean_difference", "difference in means": "mean_difference",
+ALIASES = {"outcome_class": {"behavior": "behaviour", "behavioral": "behaviour", "behavioural": "behaviour", "labor market": "labour_market", "labour market": "labour_market"},
+           "effect_type": {"difference": "mean_difference", "mean difference": "mean_difference", "difference in means": "mean_difference",
                            "raw difference": "mean_difference", "coefficient": "regression_coefficient", "ols coefficient": "regression_coefficient",
                            "did": "difference_in_differences", "diff-in-diff": "difference_in_differences", "percent": "percent_change",
                            "percentage change": "percent_change", "odds ratio": "ratio", "risk ratio": "ratio", "cohen's d": "standardized_difference",
@@ -774,6 +881,10 @@ def derive_roles(em):
     return n
 
 
+# pass c's effect_scale, written as the record's effect units where the code names the scale outright
+SCALE_UNITS = {"log_points": "log points", "sd_units": "SDs", "logit_or_probit": "log odds", "percentage_points": "percentage points", "percent": "percent"}
+
+
 def assemble(es, em, de, ex=None):
     """The usual record from the passes: the study from d; each task of a with its fields from
     d and its arms (a's label, reference flag, control type, n and what it got over d's sample
@@ -829,7 +940,9 @@ def assemble(es, em, de, ex=None):
                     "statistic": None, "cluster_level": est.get("cluster_level"), "estimated": False, "source": _source(est.get("source")),
                     "outcome": e.get("outcome_id"), "estimate": est.get("estimate_id"), "estimand_id": e["estimand_id"], "confidence": {"results": {"level": "medium", "notes": f"{role}; mapped from {(est.get('source') or {}).get('exhibit')}"}}}
             key = (e.get("vs_arm_id"), e.get("outcome_id"), e.get("subgroup"), e.get("horizon"))
-            has_ref = any(est.get(k) is not None for k in ("n_ref", "mean_ref", "sd_ref"))
+            ref_kind, ref_where = est.get("mean_ref_kind"), est.get("mean_ref_where")
+            ref_mean = None if ref_kind == "pooled" else est.get("mean_ref")      # a mean over both arms is no reference arm's mean
+            has_ref = ref_mean is not None or any(est.get(k) is not None for k in ("n_ref", "sd_ref"))
             fq, fpg = figure_quote(ex or {}, est.get("source"), est)   # a figure's numbers as the quote of what was read off it
             exq, expg = (fq, fpg or est.get("page")) if fq else (est.get("quote"), est.get("page"))
             parts = [(exq, expg)] + group_quotes(ex or {}, est) + ([(est["text_quote"], est.get("text_page"))] if est.get("text_quote") else [])
@@ -837,14 +950,22 @@ def assemble(es, em, de, ex=None):
             if key not in ref_done and (role == "main" or has_ref):
                 ref_done.add(key)
                 q, pg = (est.get("quote"), est.get("page")) if has_ref else arm_quote.get(e.get("vs_arm_id"), (None, None))
+                ref_note = "reference arm" + ("" if has_ref else "; no reference statistics printed")
+                if ref_mean is not None and ref_where and ref_where != "same":      # the mean copied from another exhibit or the text
+                    ref_note += f"; mean from {ref_where}"
+                    if est.get("mean_ref_quote"):
+                        q, pg = est["mean_ref_quote"], est.get("mean_ref_page")
+                if ref_mean is not None and ref_kind == "baseline":
+                    ref_note += "; the mean is the outcome measured before the treatment"
                 ref = dict(base)
                 ref.update({"arm": e.get("vs_arm_id"), "vs_arm": None, "contrast_type": cell("result", "contrast_type", None),
-                            "estimand_type": None, "n": est.get("n_ref"), "n_obs": None, "mean": est.get("mean_ref"), "sd": est.get("sd_ref"),
+                            "estimand_type": None, "n": est.get("n_ref"), "n_obs": None, "mean": ref_mean, "sd": est.get("sd_ref"),
                             "effect_reported": None, "effect_value": None, "effect_type": cell("result", "effect_type", None), "effect_units": None,
                             "se": None, "ci_low": None, "ci_high": None, "p_value": None, "p_reported": None, "is_main": role == "main",
-                            "result_notes": "reference arm" + ("" if has_ref else "; no reference statistics printed"),
+                            "result_notes": ref_note,
                             "stats_quote": q, "stats_page": pg, "effect_quote": None, "effect_page": None, "estimate_id": est.get("estimate_id"), "role": "reference",
-                            "_quote_parts": est.get("_parts") if has_ref else []})
+                            "_quote_parts": ([(q, pg)] if ref_mean is not None and ref_where and ref_where != "same" and est.get("mean_ref_quote")
+                                             else est.get("_parts") if has_ref else [])})
                 t["results"].append(ref)
             p_value, p_reported = est.get("p_value"), est.get("p_reported")
             if p_reported and re.search(r"[<>≤≥*]", str(p_reported)):            # printed as an inequality or stars: no number
@@ -854,11 +975,30 @@ def assemble(es, em, de, ex=None):
                                                                            else "not_applicable" if ct in ("association", "vs_benchmark") else None)
             ev, lo, hi = est.get("effect_value"), est.get("ci_low"), est.get("ci_high")
             notes = f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else "")
+            if est.get("regressor") in ("use_intensity", "interaction", "other"):     # not the contrast of the two arms: no percent change downstream
+                notes += f" — regressor: {est['regressor'].replace('_', ' ')}"
+            # the effect's scale as its units, so that the release says in one place what a difference is measured in
+            units = SCALE_UNITS.get(est.get("effect_scale")) or est.get("effect_units") or (o.get("unit") if est.get("effect_scale") == "outcome_units" else None)
             reversed_sign = ref_type.get(e.get("vs_arm_id")) == "no_ai_after" and est.get("sign_as_printed") == "effect_of_removal"
+            se = est.get("se")
             if reversed_sign:                                   # the paper reports the effect of losing the AI: the row carries the effect of having it
-                ev = -ev if ev is not None else None
-                lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
-                notes += " — sign reversed: the paper reports the effect of removal"
+                is_ratio = est.get("effect_scale") == "ratio" or bool(re.search(r"\bratio\b|\brelative risk\b", f"{est.get('effect_type') or ''} {est.get('effect_type_proposed') or ''}", re.I))
+                is_pct = est.get("effect_type") == "percent_change" or est.get("effect_scale") == "percent"
+                if is_pct and isinstance(ev, (int, float)) and ev > -100:    # a percent change the other way round: −20% on removal is +25% with the AI
+                    turn = lambda v: -100 * v / (100 + v) if isinstance(v, (int, float)) and v > -100 else None
+                    se = se * 100 ** 2 / (100 + ev) ** 2 if isinstance(se, (int, float)) else se
+                    ev, lo, hi = turn(ev), turn(hi), turn(lo)
+                    notes += " — sign reversed: the paper reports the effect of removal (a percent change: turned round on the ratio)"
+                elif is_ratio and isinstance(ev, (int, float)) and ev > 0:   # a ratio is turned round by its reciprocal, not its negative (30 Nov 2026)
+                    printed = ev
+                    ev = 1 / printed
+                    lo, hi = (1 / hi if isinstance(hi, (int, float)) and hi > 0 else None), (1 / lo if isinstance(lo, (int, float)) and lo > 0 else None)
+                    se = se / printed ** 2 if isinstance(se, (int, float)) else se
+                    notes += " — sign reversed: the paper reports the effect of removal (a ratio: its reciprocal)"
+                else:
+                    ev = -ev if ev is not None else None
+                    lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
+                    notes += " — sign reversed: the paper reports the effect of removal"
             corrected = False
             if not reversed_sign and est.get("effect_type") == "percent_change" and ev is not None \
                     and isinstance(est.get("mean_treat"), (int, float)) and isinstance(est.get("mean_ref"), (int, float)) and est["mean_ref"] != 0:
@@ -874,10 +1014,11 @@ def assemble(es, em, de, ex=None):
             row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", ct, proposed=e.get("contrast_type_proposed")),
                         "estimand_type": etype, "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
                         "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": ev,
-                        "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": est.get("effect_units"),
-                        "se": est.get("se"), "ci_low": lo, "ci_high": hi, "p_value": p_value,
+                        "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": units,
+                        "se": se, "ci_low": lo, "ci_high": hi, "p_value": p_value,
                         "p_reported": p_reported, "is_main": role == "main", "estimated": estimated,
                         "_cell_as_printed": est.get("cell_as_printed"), "_se_cell_as_printed": est.get("se_cell_as_printed"),
+                        "_placement_quote": est.get("placement_quote"), "_placement_page": est.get("placement_page"),
                         "result_notes": notes,
                         "stats_quote": est.get("quote"), "stats_page": est.get("page"), "effect_quote": est.get("quote"), "effect_page": est.get("page"),
                         "estimate_id": est.get("estimate_id"), "role": role, "_quote_parts": est.get("_parts")})
@@ -1061,6 +1202,8 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     _, pages = load_text(rid)
     _, rpages = raw_pages(rid)
     derive_findings(es); derive_contrast(es); derive_roles(em)   # idempotent on files that were derived already
+    for o in es.get("outcomes") or []:                         # the class as the taxonomy spells it ("behavior": 78 rows of one paper failed on the spelling)
+        o["outcome_class"] = normalise_code("result", "outcome_class", o.get("outcome_class"))[0]
     canon_ids(es, em, de)
     rec = assemble(es, em, de, ex)
     quotes = C.verify_quotes(rec, pages, rpages)
@@ -1069,7 +1212,7 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     for path, v, c, _ in C.cells(rec):                       # mark the wrapped cells for the review
         if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:
             c["_check"] = qcheck[path]
-    issues = C.run_all(rec, quotes, pages)
+    issues = C.run_all(rec, quotes, pages, rpages)
     pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
     issues += pass_issues + cell_checks(ex, em)
     corrected = {r.get("estimate_id") for t in rec["tasks"] for r in t["results"] if "sign corrected:" in (r.get("result_notes") or "")}
@@ -1178,15 +1321,34 @@ def covered(em):
     return {e.get("estimand_id") for e in em.get("estimates") or []} | {u.get("estimand_id") for u in em.get("unmatched_estimands") or []}
 
 
-def run_estimates(cache, client, key, title, es, ex, text, model):
-    """Pass c. One request when the paper has at most PARTS_ABOVE estimands; above that, parts of PART estimands,
-    the whole list shown each time with the part's estimands marked and the orphan numbers asked in the first part
-    only. A request whose answer does not fit is asked again in two halves (the short form only for a handful of
-    estimands). Estimands no answer mentions are asked for once more (a completion); those still missing are written
-    as unmatched, "not answered", so that nothing is dropped silently. Returns the merged answer, with `parts`
-    listing the requests, and the cache keys used."""
+def yield_hint(rid):
+    """Estimates per estimand in the paper's record in use (labeling/split/<rid>/), None without one: how many estimates
+    an answer for this paper's estimands will hold, known before asking."""
+    d = T.EXTRACTION / "split" / rid
+    try:
+        n_es = len(json.loads((d / "estimands.json").read_text(encoding="utf-8")).get("estimands") or [])
+        n_em = len(json.loads((d / "estimates.json").read_text(encoding="utf-8")).get("estimates") or [])
+    except (OSError, json.JSONDecodeError):
+        return None
+    return max(0.5, n_em / n_es) if n_es else None
+
+
+def run_estimates(cache, client, key, title, es, ex, text, model, per_estimand=None):
+    """Pass c. One request when the answer is expected to fit, else parts, the whole list shown each time with the
+    part's estimands marked and the orphan numbers asked in the first part only. What fits: an estimate takes about 575
+    output tokens with the fields of 30 Nov 2026, thinking 12k to 17k, so FIT_ESTIMATES in one answer; the estimates
+    expected are the estimands times `per_estimand` (the yield of the paper's earlier run, 1.2 without one), and a
+    part holds as many estimands as give that number, PART at most. Without the yield: PARTS_ABOVE estimands and
+    parts of PART, as before. A request whose answer does not fit all the same is asked again in two halves (the
+    short form only for a handful of estimands). Estimands no answer mentions are asked for once more (a
+    completion); those still missing are written as unmatched, "not answered", so that nothing is dropped silently.
+    Returns the merged answer, with `parts` listing the requests, and the cache keys used."""
     ids = [e["estimand_id"] for e in es.get("estimands") or []]
     keys, parts = [], []
+    one_request, part = len(ids) <= PARTS_ABOVE, PART
+    if per_estimand:
+        one_request = len(ids) * per_estimand <= FIT_ESTIMATES
+        part = max(4, min(PART, int(FIT_ESTIMATES / per_estimand)))
 
     def ask(k, active, note, orphans):
         n_active = len(active) if active is not None else len(ids)
@@ -1206,13 +1368,13 @@ def run_estimates(cache, client, key, title, es, ex, text, model):
         parts.append({"key": k, "estimands": n_active, "short": bool((cache.get(k) or {}).get("short"))})
         return [(list(active) if active is not None else list(ids), ans)]
 
-    if len(ids) <= PARTS_ABOVE:
+    if one_request:
         answers = ask(key, None, None, True)
     else:
-        n = -(-len(ids) // PART)
+        n = -(-len(ids) // part)
         answers = []
         for i in range(n):
-            chunk = ids[i * PART:(i + 1) * PART]
+            chunk = ids[i * part:(i + 1) * part]
             answers += ask(f"{key}:part={i + 1}/{n}", chunk, part_note(len(ids), len(chunk), i == 0), i == 0)
     em = merge_estimates(answers, ids)
     missing = [i for i in ids if i not in covered(em)]
@@ -1229,7 +1391,22 @@ def run_estimates(cache, client, key, title, es, ex, text, model):
     return em, keys
 
 
-def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d")):
+def carry_exhibits(cache, rid, model, hashes):
+    """The exhibits pass's stored answer copied from the cache of an earlier prompt version (the first of `hashes` that
+    holds one) into this version's cache, marked `carried_from`. For versions whose exhibits prompt and schema are the
+    ones of today: the split hash covers passes b, a and c together, so a change to a or c alone would otherwise ask
+    for the transcription again (a third of a paper's cost, and a different transcription for no reason)."""
+    if cache.get("exhibits:1"):
+        return None
+    for h in hashes:
+        old = Cache(STORE / f"split_{h}_{model}" / f"{rid}.jsonl").get("exhibits:1")
+        if old:
+            cache.put("exhibits:1", {**old, "carried_from": h})
+            return h
+    return None
+
+
+def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"), exhibits_from=()):
     """One paper through the four passes. With run_tag, the passes in `rerun` are called again under a cache key
     suffixed ":run=<tag>" (an independent sample of the model's answer, same prompt), the other passes are
     loaded from the primary run's files, and everything is written to labeling/split/<rid>/runs/<tag>/."""
@@ -1243,6 +1420,10 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     sdir = STORE / f"split_{h}_{model}"
     sdir.mkdir(parents=True, exist_ok=True)
     cache = Cache(sdir / f"{rid}.jsonl")
+    if exhibits_from and not run_tag:
+        got = carry_exhibits(cache, rid, model, exhibits_from)
+        if got:
+            print(f"  b exhibits: the stored answer of prompt {got}", flush=True)
     sfx = f":run={run_tag}" if run_tag else ""
     primary = OUT / rid
     out = primary / "runs" / run_tag if run_tag else primary
@@ -1285,8 +1466,9 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     # c: the estimates
     em = load_primary("estimates") if "c" not in rerun else None
     if em is None:
-        em, keys["c"] = run_estimates(cache, client, "estimates:1" + (sfx if "c" in rerun else ""), title, es, ex, text, model)
-        verify_estimates(em, pages, rpages)
+        em, keys["c"] = run_estimates(cache, client, "estimates:1" + (sfx if "c" in rerun else ""), title, es, ex, text, model,
+                                      per_estimand=yield_hint(rid))
+        verify_estimates(em, pages, rpages, ex)
     parts = em.get("parts") or []
     how = (f"; {len(parts)} requests" if len(parts) > 1 else "") + ("; short form" if any(p.get("short") for p in parts) else "")
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
@@ -1301,6 +1483,8 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
     usage = {}
     for k in [x for v in keys.values() for x in (v if isinstance(v, list) else [v])]:
+        if (cache.get(k) or {}).get("carried_from"):                 # not asked for in this run: no cost here
+            continue
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
@@ -1315,8 +1499,14 @@ def main() -> int:
     ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the run's own earlier output, else from the primary run")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--rescore", action="store_true", help="no model call: rebuild record.json and review.md from the stored pass files under today's code (with --run, that run's)")
+    ap.add_argument("--out", help="the folder the records are written to and read from, one subfolder per paper (default labeling/split): a run under a new prompt next to the records in use")
+    ap.add_argument("--exhibits-from", default="", help="comma list of earlier prompt versions whose exhibits pass is today's: its stored answer is taken from their caches instead of asked for again")
+    ap.add_argument("--budget", type=float, help="stop before a paper once the calls stored under this prompt version come to this many dollars (answers and calls that gave none)")
     a = ap.parse_args()
     rerun = tuple(x.strip() for x in a.rerun.split(",") if x.strip() in ("b", "a", "c", "d"))
+    if a.out:
+        global OUT
+        OUT = Path(a.out).resolve()
     tt = titles()
     if a.rescore:
         for rid in a.rid:
@@ -1333,9 +1523,16 @@ def main() -> int:
     client = make_client()
     failed = []
     for rid in a.rid:
+        if a.budget is not None:
+            sp = spent(STORE / f"split_{split_hash()}_{a.model}", a.model)
+            if sp >= a.budget:
+                print(f"stopped before {rid}: ${sp:.2f} spent under this prompt version, the budget is ${a.budget:.2f}", flush=True)
+                failed.append(rid)
+                continue
         print(f"{rid} {tt.get(rid, '')[:80]}", flush=True)
         try:
-            run(rid, tt.get(rid, ""), client, a.model, run_tag=a.run, rerun=rerun)
+            run(rid, tt.get(rid, ""), client, a.model, run_tag=a.run, rerun=rerun,
+                exhibits_from=tuple(x.strip() for x in a.exhibits_from.split(",") if x.strip()))
         except Exception as e:
             print(f"  error: {str(e)[:300]}", flush=True)
             failed.append(rid)                                   # the next paper still runs

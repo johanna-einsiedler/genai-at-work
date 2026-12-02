@@ -15,7 +15,7 @@ arms = {a["arm_id"]: a for a in d["arms"]}
 by_est = {e["estimand_id"]: e for e in d["estimands"]}
 units = {u["id"]: u for u in d["units"]}
 decisions = {x["unit"]: x for x in d["decisions"]}
-chains = {c["claim_id"]: c for c in d["chains"]}
+chains = list(d["chains"])                                # a list: several chains may share a claim id in the files written before 30 Nov 2026
 atomic = {a["id"]: a for a in d["atomic_claims"]}
 FT = {"productivity_time": "time taken", "productivity_quality": "output quality", "performance_dispersion": "dispersion", "adoption_usage": "adoption or usage",
       "task_shift": "task shift", "output_diversity": "output diversity", "secondary_outcome": "secondary outcome", "skill_split": "skill split",
@@ -78,7 +78,8 @@ def decisions_table():
     for u in d["units"]:
         x = decisions[u["id"]]
         mains = "<br>".join(est_line(e) for e in (x["main"] or [])) or "<span class='mut'>none</span>"
-        ch = chains.get(x.get("chain") or "")
+        named = [c for c in chains if c["claim_id"] == (x.get("chain") or "")]
+        ch = next((c for c in named if c.get("verified")), named[0] if named else None)
         chip = ("<span class='chip ok'>number verified</span>" if ch and ch.get("verified") else "<span class='chip bad'>number not reproduced</span>" if ch else "")
         agg = "<br>".join(f"<span class='chip agg'>aggregate</span> {E(a)}" for a in x.get("aggregate") or [])
         rows.append(f"<tr><td><b>{E(u['id'])}</b><br><span class='mut'>{E(u['task'])} · {E(', '.join(a + ' vs ' + b for a, b in u['arm_pairs']))}</span></td>"
@@ -137,7 +138,7 @@ def claims_section():
         for a in subs:
             u = units.get(a.get("unit_id") or "")
             restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
-            chs = [chains[k] for k in chains if k == a["id"] or k.startswith(a["id"] + "/")]
+            chs = [c for c in chains if c["claim_id"] == a["id"] or c["claim_id"].startswith(a["id"] + "/")]
             cards.append(f"<div class='card'><div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(u['id'] + ' · ' + FT.get(u['category'], u['category']) + ' · task ' + u['task']) if u else 'no unit fits'}"
                          f" · {E(a['direction'])}{(' · ' + E(a['subgroup_or_horizon'])) if a.get('subgroup_or_horizon') else ''}</span> "
                          + (f"<span class='chip num'>number: {E(a['number'])}</span>" if a.get("number") else "<span class='chip'>no number</span>") + "</div>"
@@ -167,7 +168,7 @@ def discussion_claims_section():
         u = units.get(a.get("unit_id") or "")
         sent = concl.get(a["sentence_id"], {})
         restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
-        chs = [chains[k] for k in chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        chs = [c for c in chains if c["claim_id"] == a["id"] or c["claim_id"].startswith(a["id"] + "/")]
         cards.append(f"<div class='card'><div><span class='mut'>{E(a['sentence_id'])} p. {sent.get('page', '')}:</span> “{E(sent.get('text', ''))}”</div>"
                      f"<div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(u['id'] + ' · ' + FT.get(u['category'], u['category']) + ' · task ' + u['task']) if u else 'no unit'} · {E(a['direction'])}</span> "
                      + (f"<span class='chip num'>number: {E(a['number'])}</span>" if a.get("number") else "<span class='chip'>no number</span>") + "</div>"

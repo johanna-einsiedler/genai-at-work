@@ -1,6 +1,6 @@
 # Split extraction, a trial — News (c73ea9ccc547)
 
-Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 17,244 input and 9,903 output tokens, about $0.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:37 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 20,978 input and 9,854 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,33 +8,33 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Creative tasks | Creative tasks, including brainstorming and writing persuasively. | Consultants at Boston Consulting Group | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work” |
+| T1 | Creative tasks | Creative tasks, including brainstorming and writing persuasively. | Consultants at Boston Consulting Group | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average” |
 | T2 | Analytical tasks | Tasks requiring evidence-based reasoning such as interpreting data from spreadsheets. | Consultants at Boston Consulting Group | p. 1 ✓ “However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1, T2 | yes | no_ai_concurrent | No AI access | No AI access | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access” |
-| T1 | T1, T2 |  |  | GPT-4 AI access | GPT-4 AI access (i.e. ChatGPT) | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT)” |
-| T2 | T1, T2 |  |  | GPT-4 AI access after 30 minutes of training | GPT-4 AI access after 30 minutes of training | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.” |
+| C | T1, T2 | yes | no_ai_concurrent | No AI access | No AI access | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.” |
+| T1 | T1, T2 |  |  | GPT-4 AI access | GPT-4 AI access (i.e. ChatGPT) | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.” |
+| T2 | T1, T2 |  |  | GPT-4 AI access after training | GPT-4 AI access after 30 minutes of training | Consultants at Boston Consulting Group |  |  | p. 1 ✓ “A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Quality | Percentage better | up | performance | rating | productivity_quality | output | Rated by independent human evaluators | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |
-| O2 | Time taken | Percentage faster | down | performance | duration | productivity_time | worker | Measured by time to complete tasks | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |
-| O3 | Correctness | Percentage of time correct | up | performance | pass_rate | productivity_quality | output | Correct rate on analytical tasks | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |
+| O1 | Work quality | % better | up | performance | rating | productivity_quality | output | rated by independent human evaluators | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average” |
+| O2 | Time taken | % faster | down | performance | duration | productivity_time | worker | time taken to complete task | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |
+| O3 | Correctness | % of the time | up | performance | pass_rate | productivity_quality | output | percentage of time correct | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  |  | In Creative tasks, GPT-4 AI access versus No AI access on Quality, for full sample | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average” |
-| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  |  | In Creative tasks, GPT-4 AI access versus No AI access on Time taken, for full sample | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |
-| E3 | T2 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Analytical tasks, GPT-4 AI access versus No AI access on Correctness, for full sample | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot” |
-| E4 | T2 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Analytical tasks, GPT-4 AI access after 30 minutes of training versus No AI access on Correctness, for full sample | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  |  | In Creative tasks, GPT-4 AI access versus No AI access on Work quality. | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  |  | In Creative tasks, GPT-4 AI access versus No AI access on Time taken. | p. 1 ✓ “produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |
+| E3 | T2 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Analytical tasks, GPT-4 AI access versus No AI access on Correctness. | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot” |
+| E4 | T2 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Analytical tasks, GPT-4 AI access after training versus No AI access on Correctness. | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |
 
 ## b. The exhibits as printed
 
@@ -50,37 +50,37 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Creative tasks, GPT-4 AI access versus No AI access on Quality, for full sample
+### E1 — In Creative tasks, GPT-4 AI access versus No AI access on Work quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | text | Raw comparison |  |  |  |  |  |  |  | 40% | 40 | percent_change | percent |  |  |  |  |  |  | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |  |
+| E1_1 | main | text | Percentage change reported in text |  |  |  |  |  |  |  | 40% | 40 | percent_change | percent |  |  |  |  |  |  | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |  |
 
-*Why est_1 is the main estimate:* Reported in the text as the primary finding for this estimand.
+*Why E1_1 is the main estimate:* The only estimate reported in the text for this estimand.
 
-### E2 — In Creative tasks, GPT-4 AI access versus No AI access on Time taken, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2 | main | text | Raw comparison |  |  |  |  |  |  |  | 20% | -20 | percent_change | percent |  |  |  |  |  |  | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |  |
-
-*Why est_2 is the main estimate:* Reported in the text as the primary finding for this estimand.
-
-### E3 — In Analytical tasks, GPT-4 AI access versus No AI access on Correctness, for full sample
+### E2 — In Creative tasks, GPT-4 AI access versus No AI access on Time taken.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | text | Raw rates per arm |  | 84.5 |  |  | 70 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |  |
+| E2_1 | main | text | Percentage change reported in text |  |  |  |  |  |  |  | 20% | 20 | percent_change | percent |  |  |  |  |  |  | p. 1 ✓ “The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.” |  |
 
-*Why est_3 is the main estimate:* Reported in the text as the primary finding for this estimand.
+*Why E2_1 is the main estimate:* The only estimate reported in the text for this estimand.
 
-### E4 — In Analytical tasks, GPT-4 AI access after 30 minutes of training versus No AI access on Correctness, for full sample
+### E3 — In Analytical tasks, GPT-4 AI access versus No AI access on Correctness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | text | Raw rates per arm |  | 84.5 |  |  | 60 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |  |
+| E3_1 | main | text | Raw per-arm means |  | 84.5 |  |  | 70 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |  |
 
-*Why est_4 is the main estimate:* Reported in the text as the primary finding for this estimand.
+*Why E3_1 is the main estimate:* The only estimate reported in the text for this estimand.
+
+### E4 — In Analytical tasks, GPT-4 AI access after training versus No AI access on Correctness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_1 | main | text | Raw per-arm means |  | 84.5 |  |  | 60 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.” |  |
+
+*Why E4_1 is the main estimate:* The only estimate reported in the text for this estimand.
 
 ## d. Study, task and arm variables
 
@@ -98,11 +98,13 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | period_end_month | null |
 | sample_size | 758 (p. 1 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
 | focus_topic | "productivity" (p. 1 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "This is a brief news article summarizing a working paper (likely Dell'Acqua et al., 2023) about a field experiment at Boston Consulting Group." |
+| study_notes | null |
 
 ### Task T1
 
@@ -110,7 +112,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 |---|---|
 | task_id | "T1" |
 | task_name | "Creative tasks" |
-| task_label | "writing" (p. 1 ✓) |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "13" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -124,7 +126,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_label | "No AI access" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✓) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -134,6 +136,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -145,7 +148,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_label | "GPT-4 AI access" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✓) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -153,8 +156,9 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | n_arm | null (p. 1 ✓) |
 | arm_description | "GPT-4 AI access (i.e. ChatGPT)" (p. 1 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 via ChatGPT" (p. 1 ✓) |
+| ai_model | "GPT-4" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "not_stated" |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -163,10 +167,10 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "GPT-4 AI access after 30 minutes of training" |
+| arm_label | "GPT-4 AI access after training" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✓) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -176,6 +180,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "not_stated" |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -185,7 +190,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 |---|---|
 | task_id | "T2" |
 | task_name | "Analytical tasks" |
-| task_label | "data_analysis" (p. 1 ✓) |
+| task_label | "analytical_problem_solving" (p. 1 ✓) |
 | soc_major_group | "13" (p. 1 ✓) |
 | task_structure | "closed" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -199,7 +204,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_label | "No AI access" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✓) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
 | sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
@@ -209,6 +214,7 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -220,16 +226,17 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_label | "GPT-4 AI access" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✗) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✗) |
-| sample_expertise | "expert" (p. 1 ✗) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
 | n_arm | null (p. 1 ✓) |
 | arm_description | "GPT-4 AI access (i.e. ChatGPT)" (p. 1 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 via ChatGPT" (p. 1 ✓) |
+| ai_model | "GPT-4" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "not_stated" |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -238,12 +245,12 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "GPT-4 AI access after 30 minutes of training" |
+| arm_label | "GPT-4 AI access after training" |
 | is_baseline | false |
 | control_type | null (p. 1 ✓) |
-| sample_population | "consultants" (p. 1 ✗) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✗) |
-| sample_expertise | "expert" (p. 1 ✗) |
+| sample_population | "Consultants at Boston Consulting Group" (p. 1 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
 | n_arm | null (p. 1 ✓) |
@@ -251,34 +258,27 @@ Four passes run 2026-11-17 12:00 with gemini-3.1-pro-preview, prompt version 810
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "not_stated" |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 6 arm(s), 7 result row(s) (3 reference-arm rows, 7 marked main). Quotes found: 96/102.
+2 task(s), 6 arm(s), 7 result row(s) (3 reference-arm rows, 7 marked main). Quotes found: 102/102.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Quality | full sample |  | main | ✓ |  |  |  | 40% |  |  | text |
+| T1 | C |  | Work quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Work quality | full sample |  | main | ✓ |  |  |  | 40% |  |  | text |
 | T1 | C |  | Time taken | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Time taken | full sample |  | main | ✓ |  |  |  | 20% |  |  | text |
 | T2 | C |  | Correctness | full sample |  | reference | ✓ |  | 84.5 |  |  |  |  | text |
 | T2 | T1 | C | Correctness | full sample |  | main | ✓ |  | 70 |  |  |  |  | text |
 | T2 | T2 | C | Correctness | full sample |  | main | ✓ |  | 60 |  |  |  |  | text |
 
-### Checks: 8 failing, 2 warnings
+### Checks: 0 failing, 2 warnings
 
-- **fail** `tasks[1].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[1].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[1].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[1].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[1].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[1].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 1): "those"
-- **fail** `tasks[0].confidence.complexity` low_confidence: The summary provides very limited details to precisely score structural complexity dimensions.
-- **fail** `tasks[1].confidence.complexity` low_confidence: Limited description of the internal structure of the data interpretation tasks.
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1

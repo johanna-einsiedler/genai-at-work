@@ -1,9 +1,7 @@
 // load.js — the release, its tables, the sidecar and the derived model, for every page of the site.
 import { loadRelease } from "../lib/metalens-dash.js";
-import { buildModel, counts, labelFor, code } from "./derive.js";
+import { buildModel, labelFor, code } from "./derive.js";
 import { acronyms } from "./charts/shared.js";
-
-const FULL = /^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$/i;
 
 export async function loadAll() {
   const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
@@ -30,14 +28,20 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/complexity.json`, DATA), { cache: "no-cache" }); if (r.ok) complexity = await r.json(); } catch (e) { /* optional sidecar */ }
   let exclusions = null;                                           // scripts/dashboard/exclusions.py: papers the analysis leaves out, trials reported twice
   try { const r = await fetch(new URL(`${cfg.release}/exclusions.json`, DATA), { cache: "no-cache" }); if (r.ok) exclusions = await r.json(); } catch (e) { /* optional sidecar */ }
-  let refMeans = null;
-  try { const r = await fetch(new URL(`${cfg.release}/ref_means.json`, DATA), { cache: "no-cache" }); if (r.ok) refMeans = await r.json(); } catch (e) { /* optional sidecar */ }
+  // scripts/dashboard/estimates.py: every number derived from an estimate (role, percent change, direction, test); required
+  const er = await fetch(new URL(`${cfg.release}/estimates.json`, DATA), { cache: "no-cache" });
+  if (!er.ok) throw new Error(`${cfg.release}/estimates.json is missing: run python3 -m scripts.dashboard.estimates --release dashboard/data/${cfg.release}`);
+  const estimates = await er.json();
+  // a file of another release, or of other tables, would hand every row another row's numbers without a sign of it
+  const nRows = tables.results && tables.results.rows ? tables.results.rows.length : null;
+  if ((estimates.release && estimates.release !== cfg.release) || (estimates.results_rows != null && nRows != null && estimates.results_rows !== nRows))
+    throw new Error(`${cfg.release}/estimates.json does not belong to this release's tables: run python3 -m scripts.dashboard.estimates --release dashboard/data/${cfg.release}`);
   // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
   const dropped = { ...((exclusions && exclusions.dropped) || {}), ...((exclusions && exclusions.auto) || {}) };   // confirmed, and the automatic filter's
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
-  const model = buildModel(release, tables, studies, { refMeans });
+  const model = buildModel(release, tables, studies, { estimates });
   model.dropped = dropped;
   applyTaskTypes(model, tables, taskTypes);
   // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another
@@ -56,7 +60,7 @@ export async function loadAll() {
   }
   const tDesc = (descriptions && descriptions.tasks) || {}, oDesc = (descriptions && descriptions.outcomes) || {};
   for (const d of model.rows) {
-    d.subgroupRow = !FULL.test(d.subgroup.trim());
+    d.subgroupRow = !d.full;
     const tKey = `${String(d.title || "").trim().toLowerCase()}|${d.task || ""}`;
     const td = tDesc[tKey];
     if (td) { d.taskDesc = td.desc || ""; d.taskSample = td.sample || ""; }
@@ -88,7 +92,7 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty, taskTypes, complexity, exclusions };
+  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions };
 }
 
 export function statusLine(ctx) {
@@ -105,13 +109,19 @@ export const TASK_GROUPS = { bundle: "Bundle of tasks", general_work: "General w
 function applyTaskTypes(model, tables, tt) {
   if (!tt || !tt.tasks) return;
   const types = new Set(tt.task_types || ["single_task", "bundle", "general_work"]);
+  // the label an entry answers with. A pooled entry (the paper's results over all its tasks) is no task, except for the kinds
+  // of outcome the paper has no task-level estimate of (counts_for, scripts/dashboard/task_types.py): there it counts as a
+  // bundle of the paper's tasks. kind = the row's finding type; a row without one (an entry, an arm) follows the entry.
+  const labelOf = (x, kind) => x.task_label || (x.entry_type === "bundle" || x.entry_type === "general_work" ? x.entry_type
+    : x.entry_type === "pooled" && (x.counts_for || []).length && (kind == null || x.counts_for.includes(kind)) ? "bundle"
+    : types.has(x.entry_type) ? "other" : "not_a_task");
   for (const p of model.papers) {
     if (!p.rid) continue;
     for (const d of p.rows) {
       const t = tt.tasks[`${p.rid}|${d.task}`];
       if (!t || !t.entry_type) continue;
       d.entryType = t.entry_type; d.taskComponents = t.components || [];
-      d.taskLabel = t.task_label || (t.entry_type === "bundle" || t.entry_type === "general_work" ? t.entry_type : types.has(t.entry_type) ? "other" : "not_a_task");
+      d.taskLabel = labelOf(t, d.findingType || "other");
     }
   }
   // the release rows themselves answer the new label, so that every page reading task_label from a row (the study list, the study
@@ -122,7 +132,8 @@ function applyTaskTypes(model, tables, tt) {
     for (const r of t.rows) {
       const x = tt.tasks[`${ridOf.get(r.get("_title"))}|${r.get("task_id")}`];
       if (!x || !x.entry_type) continue;
-      const code = x.task_label || (x.entry_type === "bundle" || x.entry_type === "general_work" ? x.entry_type : types.has(x.entry_type) ? "other" : "not_a_task");
+      const kind = t.col("finding_type") ? (String(r.get("finding_type") || "").replace(/^other:\s*/, "").trim() || "other") : null;
+      const code = labelOf(x, kind);
       const g = r.get; r.get = (n) => (n === "task_label" ? code : n === "entry_type" ? x.entry_type : g(n));
     }
   }

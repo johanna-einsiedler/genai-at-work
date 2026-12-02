@@ -5,13 +5,13 @@
   "T1": {
    "runs": {
     "r1": {
-     "entry_type": "single_task",
-     "task_label": "finding_information",
+     "entry_type": "survey_or_test",
+     "task_label": "",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 0.7,
-     "reason": "In this prospective RCT, non-ophthalmology providers performed a single reading-comprehension work activity—reading patients' clinical notes with or without an AI-generated plain language summary to understand the patient's eye health and diagnosis—with the provider survey serving only to measure subjective comprehension and satisfaction."
+     "reason": "Although providers read real clinical notes in the EMR, they produced no work product and answered no factual comprehension questions, only completing a questionnaire rating their perceived understanding and satisfaction with the notes."
     },
     "r2": {
      "entry_type": "single_task",
@@ -19,20 +19,65 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.7,
-     "reason": "In this randomized trial, non-ophthalmology clinicians performed a single clinical reading-comprehension task—reading patients' ophthalmology notes with or without an AI-generated plain language summary to understand eye health and diagnosis—with outcomes measured via a self-reported comprehension and satisfaction survey."
+     "confidence": 0.65,
+     "reason": "Non-ophthalmology providers read clinical notes in the EMR with or without an AI-generated plain-language summary to understand the patient's eye health and diagnosis, which is a single reading-comprehension task (finding_information) even though comprehension and satisfaction are measured via a survey."
+    },
+    "r3": {
+     "entry_type": "single_task",
+     "task_label": "finding_information",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 0.65,
+     "reason": "In this hospital EMR randomized trial, non-ophthalmology providers read specialist clinical notes with or without an AI plain language summary to comprehend patients' diagnoses and eye health, which is a reading-comprehension task (finding_information) even though comprehension and satisfaction are measured via a post-reading survey."
     }
    },
    "entry_type": "single_task",
    "adopted": "finding_information",
+   "settled_by": "third run",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.67,
+   "also": [],
+   "task_label_d": "finding_information"
+  },
+  "T2": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "evaluating_classifying"
+     ],
+     "confidence": 0.7,
+     "reason": "Ophthalmologists review and, if necessary, edit AI-generated plain language summaries of their clinical notes before inserting them into the EMR, which is a single writing and editing task defined by the summary text produced, though it also involves evaluating the AI draft for accuracy and errors."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "evaluating_classifying"
+     ],
+     "confidence": 0.7,
+     "reason": "Ophthalmologists read, verify, and edit AI-generated plain language summaries of their clinical notes before EMR insertion, making the underlying work product a written summary (writing_editing) even though most measured outcomes capture their evaluation of the AI draft."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "writing_editing",
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
    "confidence": 0.7,
-   "also": [],
-   "task_label_d": "other"
+   "also": [
+    "evaluating_classifying"
+   ],
+   "task_label_d": "evaluating_classifying"
   },
-  "T2": {
+  "T3": {
    "runs": {
     "r1": {
      "entry_type": "ai_only_output",
@@ -41,7 +86,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "No person performed a work task here; the AI-generated plain language summaries were computationally scored for readability and linguistic metrics compared to the original notes."
+     "reason": "This entry automatically scores readability and semantic similarity metrics on AI-generated plain language summaries versus baseline notes without human task performance."
     },
     "r2": {
      "entry_type": "ai_only_output",
@@ -50,7 +95,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "No human participants performed work; automated readability and linguistic metrics were computed directly on the AI-generated plain language summaries and original ophthalmology notes."
+     "reason": "No human participant performed a task here; automated readability and semantic similarity metrics were run directly on the AI-generated plain language summaries and baseline notes."
     }
    },
    "entry_type": "ai_only_output",
@@ -60,7 +105,7 @@
    "proposed": "",
    "confidence": 1.0,
    "also": [],
-   "task_label_d": "other"
+   "task_label_d": null
   }
  }
 }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 154,890 input and 111,952 output tokens, about $1.65. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 238,450 input and 163,781 output tokens, about $2.44. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,95 +8,152 @@ Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Ad Creation Task | Participants collaborated in a real-time workspace to create display ads for a think tank, either with another human participant or an AI agent. The ads were subsequently rated by independent human evaluators and an AI model, and run in a real-world field experiment on the social media platform X to track market performance metrics. | U.S. participants recruited through Prolific, N=2,234. | p. 4 ✓ “A total of 2,234 participants, representative of the U.S. population, were recruited through Prolific and randomly assigned to human-human or human-AI teams using the Pairit platform.” |
+| T1 | Ad creation task | Participants collaborated in teams (human-human or human-AI) to create marketing campaigns, including writing ad copy and generating/selecting images. The ads were evaluated by human raters, an AI model, and through a field experiment on the X platform. | 2,234 participants from Prolific based in the US | p. 4 ✓ “Teams worked collaboratively to create marketing campaigns for a think tank’s year-end annual report, including generating and selecting ad images and writing ad copy and calls to action.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Human-Human | Paired with another human participant in the collaborative workspace, with access to all standard tools including Dall-E 3. | Prolific participants assigned to human-human pairs | 976 | p. 15 ✓ “yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).” | p. 14 ✓ “In the human-human condition, participants joined a queue until another participant was available, at which point they were paired with each other.” |
-| T1 | T1 |  |  | Human-AI | Paired with an AI agent (powered by gpt-4o) in the collaborative workspace, capable of real-time actions and chat. | Prolific participants assigned to human-AI pairs | 1258 | p. 15 ✓ “yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).” | p. 14 ✓ “In the human-AI condition, a participant joined a simulated queue, in which they waited for a random amount of time... after which they were paired with an AI agent.” |
+| C | T1 | yes | no_ai_concurrent | Human-Human | Collaborates with another human participant in real-time. | Participants paired with humans | 976 | p. 15 ✓ “yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).” | p. 11 ✓ “In the human-human condition, the participant collaborates with another human participant.” |
+| T1 | T1 |  |  | Human-AI | Collaborates with an AI agent (gpt-4o) that has full context of the UI and can take actions. | Participants paired with an AI agent | 1258 | p. 15 ✓ “yielding a final sample of 2,234 participants (1,258 human-AI, 976 human-human).” | p. 11 ✓ “In the human-AI condition, the participant collaborates with an AI agent.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Productivity (Individual) | ads | up | performance | output_count | productivity_time | worker | Count of ad submissions per participant | p. 22 ✓ “teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams” |
-| O2 | Text Quality (Human) | 1-7 scale | up | performance | rating | productivity_quality | output | Human evaluation survey scores | p. 23 ✓ “In human evaluations of the quality of the ads, we found that human-AI teams produced higher quality ad text” |
-| O3 | Image Quality (Human) | 1-7 scale | up | performance | rating | productivity_quality | output | Human evaluation survey scores | p. 23 ✓ “we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams (Table 2).” |
-| O4 | Click Likelihood (Human) | 1-7 scale | up | performance | rating | productivity_quality | output | Human evaluation survey scores | p. 23 ✓ “The estimated likelihood of clicking on the ad was indistinguishable between the two groups.” |
-| O5 | Output Diversity | cosine distance | up | performance | dispersion | performance_dispersion | output | Cosine distance of ad copy embeddings to the treatment centroid | p. 23 ✓ “human-AI teams produce outputs that are closer to their condition centroid than human-human teams” |
-| O6 | Cost-per-click (CPC) | $ | down | performance | other | other | output | Field experiment tracking on X platform | p. 24 ✓ “For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.” |
-| O7 | Click-through rate (CTR) | % | up | performance | pass_rate | productivity_quality | recipient | Field experiment tracking on X platform | p. 24 ✓ “For CTR, expressed as a percentage, there was no direct human-AI effect.” |
-| O8 | View-through duration (VTD) | log-seconds | up | performance | duration | productivity_time | recipient | Time spent on document via DocSend link | p. 24 ✓ “Our analysis of VTD followed a similar pattern as observed in the click metrics. While there was no direct human-AI effect...” |
-| O9 | View-through rate (VTR) | fraction | up | performance | completion_share | productivity_time | recipient | Fraction of document viewed via DocSend | p. 25 ✓ “Our analysis of VTR showed no significant effects for collaboration type or quality.” |
-| O10 | Message Count | messages | neutral | behaviour |  | other | worker | Count of chat messages sent by participant | p. 26 ✓ “Participants in human-AI teams sent 62% more messages than those in human-human teams” |
-| O11 | Task-Oriented Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 26 ✓ “We found that human-AI teams sent 25% more task-oriented messages” |
-| O12 | Interpersonal Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 26 ✓ “while human-human teams sent 18% more interpersonal messages (Table 4).” |
-| O13 | Copy Edits | count | neutral | behaviour |  | other | worker | Count of text input events | p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).” |
-| O14 | Delegation | fraction | neutral | behaviour |  | other | worker | Fraction of text work performed by partner | p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams” |
-| O15 | Image Edits | count | neutral | behaviour |  | other | worker | Count of image edits from system logs | p. 46 ✓ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI” |
-| O16 | AI Images Generated | count | neutral | behaviour |  | adoption_usage | worker | Count of AI image generation requests | p. 46 ✓ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI” |
-| O17 | Content Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 48 ✓ “Human-AI teams sent significantly more content- and process-oriented messages” |
-| O18 | Process Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 48 ✓ “Human-AI teams sent significantly more content- and process-oriented messages” |
-| O19 | Emotional Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 48 ✓ “while human-human teams sent more social and emotional messages.” |
-| O20 | Social Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 48 ✓ “while human-human teams sent more social and emotional messages.” |
-| O21 | Feedback Messages | fraction | neutral | behaviour |  | other | worker | LLM classification of chat messages | p. 48 ✓ “Table D: Collaborating with AI increases content-, process-, and feedback-related messages while decreasing social and emotional messages.” |
-| O22 | Productivity (Team) | ads | up | performance | output_count | productivity_time | worker | Count of ad submissions per team | p. 46 ✓ “At the team level, human-AI teams produced fewer total submissions” |
-| O23 | Headline Completion | fraction | up | performance | completion_share | productivity_time | output | Proportion of ads with completed text | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| O24 | Primary Text Completion | fraction | up | performance | completion_share | productivity_time | output | Proportion of ads with completed text | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| O25 | Description Completion | fraction | up | performance | completion_share | productivity_time | output | Proportion of ads with completed text | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| O26 | Text Quality (AI) | 1-7 scale | up | performance | rating | productivity_quality | output | AI evaluation scores | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
-| O27 | Image Quality (AI) | 1-7 scale | up | performance | rating | productivity_quality | output | AI evaluation scores | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
-| O28 | Click Likelihood (AI) | 1-7 scale | up | performance | rating | productivity_quality | output | AI evaluation scores | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
+| O_team_prod | Team submissions | count | up | performance | output_count | productivity_time | worker | Count of ads submitted by the team within the time limit | p. 19 ✓ “The unit of analysis i varies by outcome: individual-level for messages... team-level for team submissions” |
+| O_indiv_prod | Individual submissions | count | up | performance | output_count | productivity_time | worker | Count of ads submitted per individual participant within the time limit | p. 22 ✓ “Productivity is the number of submissions by participants.” |
+| O_text_human | Human rating of text quality | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by independent human evaluators on a 7-point Likert scale | p. 18 ✓ “The first rating was based on the following prompt "The text is present, clear, relevant, and engaging";” |
+| O_image_human | Human rating of image quality | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by independent human evaluators on a 7-point Likert scale | p. 18 ✓ “the second on "The image is visually appealing";” |
+| O_click_human | Human rating of estimated click likelihood | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by independent human evaluators on a 7-point Likert scale | p. 18 ✓ “and the third on "I am likely to click on this ad."” |
+| O_diversity | Output diversity | cosine distance | neutral | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Cosine distance of ad copy text embeddings to the condition's centroid | p. 21 ✓ “We compute the centroid (mean embedding vector) for each treatment group and calculate the cosine distance from each submission to its own treatment’s centroid.” |
+| O_cpc | Cost-per-click | dollars | down | performance | other | other | output | Average cost per click from the ad campaign on X | p. 24 ✓ “For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.” |
+| O_ctr | Click-through rate | percentage | up | performance | pass_rate | productivity_quality | recipient | Click-through rate from the ad campaign on X | p. 24 ✓ “For CTR, expressed as a percentage, there was no direct human-AI effect.” |
+| O_vtd | View-through duration | log-seconds | up | performance | duration | productivity_time (from the kind; the model said other) | recipient | Time spent viewing the target document via DocSend link after click | p. 24 ✓ “We assessed view-through rate (VTR) and view-through duration (VTD; in log-seconds), using similar regression models” |
+| O_vtr | View-through rate | fraction | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | recipient | Fraction of the target document viewed via DocSend link after click | p. 18 ✓ “view-through rate (VTR; as a fraction of document viewed)” |
+| O_msg_count | Message count | count | neutral | behaviour |  | other | worker | Count of messages sent by a participant during the collaboration | p. 26 ✓ “Count is the number of messages sent by a participant.” |
+| O_task_msg | Task-oriented messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages categorized as task-oriented using an LLM labeler | p. 26 ✓ “Task-oriented is the fraction of messages labeled as content or process.” |
+| O_inter_msg | Interpersonal messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages categorized as interpersonal using an LLM labeler | p. 26 ✓ “Interpersonal is the fraction of messages labeled as emotional or social.” |
+| O_content_msg | Content messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages labeled as content | p. 17 ✓ “We group content and process messages as task-oriented communication” |
+| O_process_msg | Process messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages labeled as process | p. 17 ✓ “Categories include content, process, social, emotional, feedback, and other.” |
+| O_emotional_msg | Emotional messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages labeled as emotional | p. 17 ✓ “and social and emotional messages as interpersonal communication.” |
+| O_social_msg | Social messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages labeled as social | p. 27 ✓ “human-human teams sent 18% more social and emotional messages” |
+| O_feedback_msg | Feedback messages | fraction | neutral | behaviour |  | other | worker | Fraction of messages labeled as feedback | p. 17 ✓ “To label messages into categories, we prompt gpt-4o-mini-2024-07-18 for each message independently and ask for a category label.” |
+| O_copy_edits | Copy edits | count | neutral | behaviour |  | other | worker | Counts of text input events performed by the participant | p. 26 ✓ “Copy edits are counts of text changes (i.e., text input events).” |
+| O_delegation | Delegation | fraction | neutral | behaviour |  | other | worker | Fraction of text edits performed by the partner out of total session edits | p. 26 ✓ “Delegation is fraction of text work performed by partner.” |
+| O_image_edits | Image edits | count | neutral | behaviour |  | other | worker | Count of image edits performed by the participant | p. 46 ✓ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations” |
+| O_ai_images | AI image generations | count | neutral | behaviour |  | adoption_usage | worker | Count of times the Dall-E 3 API was called to generate images | p. 11 ✓ “the participants (as well as the AI) can also access the Dall-E 3 application programming interface (API) to generate new images.” |
+| O_comp_headline | Headline completion | completion rate | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Share of submitted ads with the headline completed | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
+| O_comp_primary | Primary text completion | completion rate | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Share of submitted ads with the primary text completed | p. 49 ✓ “Individuals in Human-AI teams submit ads with more copy completed.” |
+| O_comp_desc | Description completion | completion rate | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Share of submitted ads with the description completed | p. 11 ✓ “The ad copy creation and editing panel includes a headline, primary text, and a description.” |
+| O_text_ai | AI rating of text quality | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by an AI model (gpt-4o-mini) on a 7-point Likert scale | p. 49 ✓ “To obtain AI ratings of ad quality, we prompt OpenAI’s multimodal gpt-4o-mini-2024-07-18” |
+| O_image_ai | AI rating of image quality | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by an AI model (gpt-4o-mini) on a 7-point Likert scale | p. 52 ✓ “AI ratings of ads with full covariates.” |
+| O_click_ai | AI rating of estimated click likelihood | 1-7 scale | up | performance | rating | productivity_quality | output | Rated by an AI model (gpt-4o-mini) on a 7-point Likert scale | p. 49 ✓ “To make AI evaluations comparable to human evaluations, we asked the same questions of the AI as those given to human evaluators” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table B | In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for full sample | p. 22 ✓ “teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams” |
-| E2 | T1 | T1 vs C | O1 | by Task-Oriented communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for by Task-Oriented communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E3 | T1 | T1 vs C | O1 | by Interpersonal communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for by Interpersonal communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E4 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for full sample | p. 23 ✓ “we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams (Table 2).” |
-| E5 | T1 | T1 vs C | O2 | by Task-Oriented communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for by Task-Oriented communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E6 | T1 | T1 vs C | O2 | by Interpersonal communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for by Interpersonal communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E7 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for full sample | p. 23 ✓ “we found that human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams (Table 2).” |
-| E8 | T1 | T1 vs C | O3 | by Task-Oriented communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for by Task-Oriented communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E9 | T1 | T1 vs C | O3 | by Interpersonal communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for by Interpersonal communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E10 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for full sample | p. 23 ✓ “The estimated likelihood of clicking on the ad was indistinguishable between the two groups.” |
-| E11 | T1 | T1 vs C | O4 | by Task-Oriented communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for by Task-Oriented communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E12 | T1 | T1 vs C | O4 | by Interpersonal communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for by Interpersonal communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E13 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2 | In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for full sample | p. 23 ✓ “human-AI teams produce outputs that are closer to their condition centroid than human-human teams” |
-| E14 | T1 | T1 vs C | O5 | by Task-Oriented communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for by Task-Oriented communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E15 | T1 | T1 vs C | O5 | by Interpersonal communication |  | interaction |  | Table 6 | In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for by Interpersonal communication | p. 28 ✓ “communication style and delegation predict productivity, ad quality and output diversity, but these effects vary across human-AI and human-human teams (Table 6, Panel A).” |
-| E16 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 3 | In Ad Creation Task, Human-AI versus Human-Human on Cost-per-click (CPC), for full sample | p. 24 ✓ “For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.” |
-| E17 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 3 | In Ad Creation Task, Human-AI versus Human-Human on Click-through rate (CTR), for full sample | p. 24 ✓ “For CTR, expressed as a percentage, there was no direct human-AI effect.” |
-| E18 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Table 3, Table I | In Ad Creation Task, Human-AI versus Human-Human on View-through duration (VTD), for full sample | p. 24 ✓ “Our analysis of VTD followed a similar pattern as observed in the click metrics. While there was no direct human-AI effect...” |
-| E19 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai |  | Table I | In Ad Creation Task, Human-AI versus Human-Human on View-through rate (VTR), for full sample | p. 25 ✓ “Our analysis of VTR showed no significant effects for collaboration type or quality.” |
-| E20 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad Creation Task, Human-AI versus Human-Human on Message Count, for full sample | p. 26 ✓ “Participants in human-AI teams sent 62% more messages than those in human-human teams” |
-| E21 | T1 | T1 vs C | O10 | by Recognition |  | interaction |  | Table 5 | In Ad Creation Task, Human-AI versus Human-Human on Message Count, for by Recognition | p. 28 ✓ “correct identification predicts communication volume, style, and task execution (Table 5).” |
-| E22 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad Creation Task, Human-AI versus Human-Human on Task-Oriented Messages, for full sample | p. 26 ✓ “We found that human-AI teams sent 25% more task-oriented messages” |
-| E23 | T1 | T1 vs C | O11 | by Recognition |  | interaction |  | Table 5 | In Ad Creation Task, Human-AI versus Human-Human on Task-Oriented Messages, for by Recognition | p. 28 ✓ “correct identification predicts communication volume, style, and task execution (Table 5).” |
-| E24 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad Creation Task, Human-AI versus Human-Human on Interpersonal Messages, for full sample | p. 26 ✓ “while human-human teams sent 18% more interpersonal messages (Table 4).” |
-| E25 | T1 | T1 vs C | O12 | by Recognition |  | interaction |  | Table 5 | In Ad Creation Task, Human-AI versus Human-Human on Interpersonal Messages, for by Recognition | p. 28 ✓ “correct identification predicts communication volume, style, and task execution (Table 5).” |
-| E26 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Table 4, Table C | In Ad Creation Task, Human-AI versus Human-Human on Copy Edits, for full sample | p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).” |
-| E27 | T1 | T1 vs C | O13 | by Recognition |  | interaction |  | Table 5 | In Ad Creation Task, Human-AI versus Human-Human on Copy Edits, for by Recognition | p. 28 ✓ “correct identification predicts communication volume, style, and task execution (Table 5).” |
-| E28 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad Creation Task, Human-AI versus Human-Human on Delegation, for full sample | p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams” |
-| E29 | T1 | T1 vs C | O14 | by Recognition |  | interaction |  | Table 5 | In Ad Creation Task, Human-AI versus Human-Human on Delegation, for by Recognition | p. 28 ✓ “correct identification predicts communication volume, style, and task execution (Table 5).” |
-| E30 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Table C | In Ad Creation Task, Human-AI versus Human-Human on Image Edits, for full sample | p. 46 ✓ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI” |
-| E31 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Table C | In Ad Creation Task, Human-AI versus Human-Human on AI Images Generated, for full sample | p. 46 ✓ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI” |
-| E32 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Table D | In Ad Creation Task, Human-AI versus Human-Human on Content Messages, for full sample | p. 48 ✓ “Human-AI teams sent significantly more content- and process-oriented messages” |
-| E33 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Table D | In Ad Creation Task, Human-AI versus Human-Human on Process Messages, for full sample | p. 48 ✓ “Human-AI teams sent significantly more content- and process-oriented messages” |
-| E34 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table D | In Ad Creation Task, Human-AI versus Human-Human on Emotional Messages, for full sample | p. 48 ✓ “while human-human teams sent more social and emotional messages.” |
-| E35 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table D | In Ad Creation Task, Human-AI versus Human-Human on Social Messages, for full sample | p. 48 ✓ “while human-human teams sent more social and emotional messages.” |
-| E36 | T1 | T1 vs C | O21 | full sample |  | ai_vs_no_ai |  | Table D | In Ad Creation Task, Human-AI versus Human-Human on Feedback Messages, for full sample | p. 48 ✓ “Table D: Collaborating with AI increases content-, process-, and feedback-related messages while decreasing social and emotional messages.” |
-| E37 | T1 | T1 vs C | O22 | full sample |  | ai_vs_no_ai |  | Table B | In Ad Creation Task, Human-AI versus Human-Human on Productivity (Team), for full sample | p. 46 ✓ “At the team level, human-AI teams produced fewer total submissions” |
-| E38 | T1 | T1 vs C | O23 | full sample |  | ai_vs_no_ai |  | Table E | In Ad Creation Task, Human-AI versus Human-Human on Headline Completion, for full sample | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| E39 | T1 | T1 vs C | O24 | full sample |  | ai_vs_no_ai |  | Table E | In Ad Creation Task, Human-AI versus Human-Human on Primary Text Completion, for full sample | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| E40 | T1 | T1 vs C | O25 | full sample |  | ai_vs_no_ai |  | Table E | In Ad Creation Task, Human-AI versus Human-Human on Description Completion, for full sample | p. 48 ✓ “Participants in human-AI teams had consistently higher completion rates for all ad copy elements (headline, primary text, and description)” |
-| E41 | T1 | T1 vs C | O26 | full sample |  | ai_vs_no_ai |  | Table H | In Ad Creation Task, Human-AI versus Human-Human on Text Quality (AI), for full sample | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
-| E42 | T1 | T1 vs C | O27 | full sample |  | ai_vs_no_ai |  | Table H | In Ad Creation Task, Human-AI versus Human-Human on Image Quality (AI), for full sample | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
-| E43 | T1 | T1 vs C | O28 | full sample |  | ai_vs_no_ai |  | Table H | In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (AI), for full sample | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
+| E1 | T1 | T1 vs C | O_team_prod | full sample |  | ai_vs_no_ai |  | Table B | In Ad creation task, Human-AI versus Human-Human on Team submissions. | p. 46 ✓ “Productivity of human-AI and human-human teams.” |
+| E2 | T1 | T1 vs C | O_indiv_prod | full sample |  | ai_vs_no_ai |  | Table 2, Table B | In Ad creation task, Human-AI versus Human-Human on Individual submissions. | p. 22 ✓ “Collaborating with AI agents improves productivity and text quality but lowers image quality” |
+| E3 | T1 | T1 vs C | O_text_human | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of text quality. | p. 23 ✓ “Collaborating with AI agents improves text quality but lowers image quality.” |
+| E4 | T1 | T1 vs C | O_image_human | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of image quality. | p. 23 ✓ “human-AI teams produced higher quality ad text but lower quality ad images compared to human-human teams” |
+| E5 | T1 | T1 vs C | O_click_human | full sample |  | ai_vs_no_ai |  | Table 2, Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood. | p. 23 ✓ “The estimated likelihood of clicking on the ad was indistinguishable between the two groups.” |
+| E6 | T1 | T1 vs C | O_diversity | full sample |  | ai_vs_no_ai |  | Table 2 | In Ad creation task, Human-AI versus Human-Human on Output diversity. | p. 23 ✓ “human-AI teams produce outputs that are closer to their condition centroid than human-human teams” |
+| E7 | T1 | T1 vs C | O_cpc | full sample |  | ai_vs_no_ai |  | Table 3 | In Ad creation task, Human-AI versus Human-Human on Cost-per-click. | p. 24 ✓ “For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.” |
+| E8 | T1 | T1 vs C | O_ctr | full sample |  | ai_vs_no_ai |  | Table 3 | In Ad creation task, Human-AI versus Human-Human on Click-through rate. | p. 24 ✓ “For CTR, expressed as a percentage, there was no direct human-AI effect.” |
+| E9 | T1 | T1 vs C | O_vtd | full sample |  | ai_vs_no_ai |  | Table 3, Table I | In Ad creation task, Human-AI versus Human-Human on View-through duration. | p. 24 ✓ “Our analysis of VTD followed a similar pattern as observed in the click metrics.” |
+| E10 | T1 | T1 vs C | O_vtr | full sample |  | ai_vs_no_ai |  | Table I | In Ad creation task, Human-AI versus Human-Human on View-through rate. | p. 25 ✓ “Our analysis of VTR showed no significant effects for collaboration type or quality.” |
+| E11 | T1 | T1 vs C | O_msg_count | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad creation task, Human-AI versus Human-Human on Message count. | p. 26 ✓ “Participants in human-AI teams sent 62% more messages than those in human-human teams” |
+| E12 | T1 | T1 vs C | O_task_msg | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad creation task, Human-AI versus Human-Human on Task-oriented messages. | p. 26 ✓ “We found that human-AI teams sent 25% more task-oriented messages” |
+| E13 | T1 | T1 vs C | O_inter_msg | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad creation task, Human-AI versus Human-Human on Interpersonal messages. | p. 48 ✓ “while human-human teams sent more social and emotional messages” |
+| E14 | T1 | T1 vs C | O_content_msg | full sample |  | ai_vs_no_ai |  | Table D | In Ad creation task, Human-AI versus Human-Human on Content messages. | p. 48 ✓ “Collaborating with AI increases content-, process-, and feedback-related messages” |
+| E15 | T1 | T1 vs C | O_process_msg | full sample |  | ai_vs_no_ai |  | Table D | In Ad creation task, Human-AI versus Human-Human on Process messages. | p. 48 ✓ “Collaborating with AI increases content-, process-, and feedback-related messages while decreasing social and emotional messages.” |
+| E16 | T1 | T1 vs C | O_emotional_msg | full sample |  | ai_vs_no_ai |  | Table D | In Ad creation task, Human-AI versus Human-Human on Emotional messages. | p. 48 ✓ “Human-AI teams sent significantly more content- and process-oriented messages, while human-human teams sent more social and emotional messages.” |
+| E17 | T1 | T1 vs C | O_social_msg | full sample |  | ai_vs_no_ai |  | Table D | In Ad creation task, Human-AI versus Human-Human on Social messages. | p. 47 ✓ “Table D reports the distribution of message categories across experimental conditions.” |
+| E18 | T1 | T1 vs C | O_feedback_msg | full sample |  | ai_vs_no_ai |  | Table D | In Ad creation task, Human-AI versus Human-Human on Feedback messages. | p. 17 ✓ “” |
+| E19 | T1 | T1 vs C | O_copy_edits | full sample |  | ai_vs_no_ai |  | Table 4, Table C | In Ad creation task, Human-AI versus Human-Human on Copy edits. | p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams” |
+| E20 | T1 | T1 vs C | O_delegation | full sample |  | ai_vs_no_ai |  | Table 4 | In Ad creation task, Human-AI versus Human-Human on Delegation. | p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams” |
+| E21 | T1 | T1 vs C | O_image_edits | full sample |  | ai_vs_no_ai |  | Table C | In Ad creation task, Human-AI versus Human-Human on Image edits. | p. 47 ✓ “Collaborating with AI reduces copy edits but increases image edits and AI image generations at the individual level.” |
+| E22 | T1 | T1 vs C | O_ai_images | full sample |  | ai_vs_no_ai |  | Table C | In Ad creation task, Human-AI versus Human-Human on AI image generations. | p. 46 ✓ “Table C presents detailed results on work actions across experimental conditions.” |
+| E23 | T1 | T1 vs C | O_comp_headline | full sample |  | ai_vs_no_ai |  | Table E | In Ad creation task, Human-AI versus Human-Human on Headline completion. | p. 48 ✓ “Table E examines whether productivity differences might be driven by submission of incomplete ads.” |
+| E24 | T1 | T1 vs C | O_comp_primary | full sample |  | ai_vs_no_ai |  | Table E | In Ad creation task, Human-AI versus Human-Human on Primary text completion. | p. 49 ✓ “Individuals in Human-AI teams submit ads with more copy completed.” |
+| E25 | T1 | T1 vs C | O_comp_desc | full sample |  | ai_vs_no_ai |  | Table E | In Ad creation task, Human-AI versus Human-Human on Description completion. | p. 49 ✓ “Table E: Individuals in Human-AI teams submit ads with more copy completed.” |
+| E26 | T1 | T1 vs C | O_text_ai | full sample |  | ai_vs_no_ai |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of text quality. | p. 49 ✓ “Table H presents the complete regression results for AI quality ratings, using the same evaluation criteria as human raters.” |
+| E27 | T1 | T1 vs C | O_image_ai | full sample |  | ai_vs_no_ai |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of image quality. | p. 49 ✓ “The treatment effects on text and image quality remain robust after controlling for participant characteristics” |
+| E28 | T1 | T1 vs C | O_click_ai | full sample |  | ai_vs_no_ai |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood. | p. 52 ✓ “Table H: AI ratings of ads with full covariates.” |
+| E29 | T1 | T1 vs C | O_msg_count | Did not recognize partner |  | ai_vs_no_ai |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Message count, for Did not recognize partner. | p. 29 ✓ “Recognition indicates whether the participant correctly identified their partner type.” |
+| E30 | T1 | T1 vs C | O_msg_count | Correctly recognized partner vs Did not recognize partner |  | interaction |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Message count, for Correctly recognized partner vs Did not recognize partner. | p. 28 ✓ “Participants who correctly identified their partner as an AI agent sent more messages” |
+| E31 | T1 | T1 vs C | O_task_msg | Did not recognize partner |  | ai_vs_no_ai |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Task-oriented messages, for Did not recognize partner. | p. 29 ✓ “Recognition of AI partner moderates communication and task execution.” |
+| E32 | T1 | T1 vs C | O_task_msg | Correctly recognized partner vs Did not recognize partner |  | interaction |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Task-oriented messages, for Correctly recognized partner vs Did not recognize partner. | p. 28 ✓ “with a higher proportion of task-oriented messages” |
+| E33 | T1 | T1 vs C | O_inter_msg | Did not recognize partner |  | ai_vs_no_ai |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Interpersonal messages, for Did not recognize partner. | p. 29 ✓ “Table 5: Recognition of AI partner moderates communication and task execution.” |
+| E34 | T1 | T1 vs C | O_inter_msg | Correctly recognized partner vs Did not recognize partner |  | interaction |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Interpersonal messages, for Correctly recognized partner vs Did not recognize partner. | p. 28 ✓ “and a lower proportion of interpersonal messages” |
+| E35 | T1 | T1 vs C | O_copy_edits | Did not recognize partner |  | ai_vs_no_ai |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Copy edits, for Did not recognize partner. | p. 28 ✓ “despite making far fewer direct copy edits overall in human-AI teams” |
+| E36 | T1 | T1 vs C | O_copy_edits | Correctly recognized partner vs Did not recognize partner |  | interaction |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Copy edits, for Correctly recognized partner vs Did not recognize partner. | p. 28 ✓ “made slightly more edits than participants who did not correctly identify their partner” |
+| E37 | T1 | T1 vs C | O_delegation | Did not recognize partner |  | ai_vs_no_ai |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Delegation, for Did not recognize partner. | p. 29 ✗ “Table 5 shows Recognition moderates delegation.” |
+| E38 | T1 | T1 vs C | O_delegation | Correctly recognized partner vs Did not recognize partner |  | interaction |  | Table 5 | In Ad creation task, Human-AI versus Human-Human on Delegation, for Correctly recognized partner vs Did not recognize partner. | p. 28 ✓ “They also delegated more” |
+| E39 | T1 | C vs null | O_indiv_prod | Higher vs lower task-oriented communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Individual submissions, for Higher vs lower task-oriented communication. | p. 28 ✓ “In human-human teams, task-oriented communication is negatively associated with productivity” |
+| E40 | T1 | T1 vs C | O_indiv_prod | Higher vs lower task-oriented communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Individual submissions, for Higher vs lower task-oriented communication. | p. 28 ✓ “However, in human-AI teams, the reverse is true: task-oriented communication improves productivity” |
+| E41 | T1 | C vs null | O_text_human | Higher vs lower task-oriented communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower task-oriented communication. | p. 28 ✓ “text quality” |
+| E42 | T1 | T1 vs C | O_text_human | Higher vs lower task-oriented communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower task-oriented communication. | p. 28 ✓ “and ad quality when working with AI” |
+| E43 | T1 | C vs null | O_image_human | Higher vs lower task-oriented communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower task-oriented communication. | p. 28 ✓ “and image quality” |
+| E44 | T1 | T1 vs C | O_image_human | Higher vs lower task-oriented communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower task-oriented communication. | p. 28 ✓ “for image;” |
+| E45 | T1 | C vs null | O_click_human | Higher vs lower task-oriented communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower task-oriented communication. | p. 30 ✗ “Table 6 shows click ratings.” |
+| E46 | T1 | T1 vs C | O_click_human | Higher vs lower task-oriented communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower task-oriented communication. | p. 28 ✓ “for click.” |
+| E47 | T1 | C vs null | O_diversity | Higher vs lower task-oriented communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Output diversity, for Higher vs lower task-oriented communication. | p. 30 ✓ “Panel A: Communication” |
+| E48 | T1 | T1 vs C | O_diversity | Higher vs lower task-oriented communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Output diversity, for Higher vs lower task-oriented communication. | p. 30 ✗ “Task-Oriented×H-AI on Output Diversity” |
+| E49 | T1 | C vs null | O_indiv_prod | Higher vs lower interpersonal communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Individual submissions, for Higher vs lower interpersonal communication. | p. 28 ✓ “while interpersonal communication is positively associated with productivity in human-human teams” |
+| E50 | T1 | T1 vs C | O_indiv_prod | Higher vs lower interpersonal communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Individual submissions, for Higher vs lower interpersonal communication. | p. 28 ✓ “it is negatively associated with productivity” |
+| E51 | T1 | C vs null | O_text_human | Higher vs lower interpersonal communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower interpersonal communication. | p. 30 ✗ “Interpersonal effects on Text” |
+| E52 | T1 | T1 vs C | O_text_human | Higher vs lower interpersonal communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower interpersonal communication. | p. 28 ✓ “and ad quality in human-AI teams” |
+| E53 | T1 | C vs null | O_image_human | Higher vs lower interpersonal communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower interpersonal communication. | p. 30 ✗ “Interpersonal effects on Image” |
+| E54 | T1 | T1 vs C | O_image_human | Higher vs lower interpersonal communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower interpersonal communication. | p. 28 ✓ “for image;” |
+| E55 | T1 | C vs null | O_click_human | Higher vs lower interpersonal communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower interpersonal communication. | p. 30 ✗ “Interpersonal effects on Click” |
+| E56 | T1 | T1 vs C | O_click_human | Higher vs lower interpersonal communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower interpersonal communication. | p. 28 ✓ “for click.” |
+| E57 | T1 | C vs null | O_diversity | Higher vs lower interpersonal communication |  | association |  | Table 6 | In Ad creation task, Human-Human on Output diversity, for Higher vs lower interpersonal communication. | p. 30 ✗ “Interpersonal effects on Output Diversity” |
+| E58 | T1 | T1 vs C | O_diversity | Higher vs lower interpersonal communication |  | interaction |  | Table 6 | In Ad creation task, Human-AI versus Human-Human on Output diversity, for Higher vs lower interpersonal communication. | p. 30 ✗ “Interpersonal×H-AI effects on Output Diversity” |
+| E59 | T1 | T1 vs null | O_indiv_prod | Higher vs lower delegation |  | association |  | Table 6 | In Ad creation task, Human-AI on Individual submissions, for Higher vs lower delegation. | p. 29 ✓ “Notably, delegation is associated with lower productivity” |
+| E60 | T1 | T1 vs null | O_text_human | Higher vs lower delegation |  | association |  | Table 6 | In Ad creation task, Human-AI on Human rating of text quality, for Higher vs lower delegation. | p. 28 ✓ “In human-AI teams, delegation improves text ratings” |
+| E61 | T1 | T1 vs null | O_image_human | Higher vs lower delegation |  | association |  | Table 6 | In Ad creation task, Human-AI on Human rating of image quality, for Higher vs lower delegation. | p. 29 ✓ “but has no effect on image ratings” |
+| E62 | T1 | T1 vs null | O_click_human | Higher vs lower delegation |  | association |  | Table 6 | In Ad creation task, Human-AI on Human rating of estimated click likelihood, for Higher vs lower delegation. | p. 28 ✓ “and click ratings” |
+| E63 | T1 | T1 vs null | O_diversity | Higher vs lower delegation |  | association |  | Table 6 | In Ad creation task, Human-AI on Output diversity, for Higher vs lower delegation. | p. 29 ✓ “Delegation also reduces output diversity” |
+| E64 | T1 | T1 vs null | O_delegation | Higher vs lower task-oriented communication |  | association |  |  | In Ad creation task, Human-AI on Delegation, for Higher vs lower task-oriented communication. | p. 27 ✓ “We also found that directive communication was positively associated with more delegation” |
+| E65 | T1 | C vs null | O_cpc | Higher vs lower image quality |  | association |  | Table 3 | In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower image quality. | p. 24 ✓ “Ads with stronger image quality significantly reduced CPC by $0.29” |
+| E66 | T1 | C vs null | O_ctr | Higher vs lower image quality |  | association |  | Table 3 | In Ad creation task, Human-Human on Click-through rate, for Higher vs lower image quality. | p. 25 ✗ “Image effects on CTR” |
+| E67 | T1 | C vs null | O_vtd | Higher vs lower image quality |  | association |  | Table 3, Table I | In Ad creation task, Human-Human on View-through duration, for Higher vs lower image quality. | p. 25 ✗ “Image effects on VTD” |
+| E68 | T1 | C vs null | O_vtr | Higher vs lower image quality |  | association |  | Table I | In Ad creation task, Human-Human on View-through rate, for Higher vs lower image quality. | p. 53 ✗ “Image effects on VTR” |
+| E69 | T1 | C vs null | O_cpc | Higher vs lower text quality |  | association |  | Table 3 | In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower text quality. | p. 25 ✗ “Text effects on CPC” |
+| E70 | T1 | C vs null | O_ctr | Higher vs lower text quality |  | association |  | Table 3 | In Ad creation task, Human-Human on Click-through rate, for Higher vs lower text quality. | p. 24 ✓ “Text quality increased CTR by a small but statistically significant 0.007%.” |
+| E71 | T1 | C vs null | O_vtd | Higher vs lower text quality |  | association |  | Table 3, Table I | In Ad creation task, Human-Human on View-through duration, for Higher vs lower text quality. | p. 24 ✓ “text quality was associated with longer viewing duration” |
+| E72 | T1 | C vs null | O_vtr | Higher vs lower text quality |  | association |  | Table I | In Ad creation task, Human-Human on View-through rate, for Higher vs lower text quality. | p. 53 ✗ “Text effects on VTR” |
+| E73 | T1 | C vs null | O_cpc | Higher vs lower estimated click likelihood |  | association |  | Table 3 | In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower estimated click likelihood. | p. 25 ✗ “Click effects on CPC” |
+| E74 | T1 | C vs null | O_ctr | Higher vs lower estimated click likelihood |  | association |  | Table 3 | In Ad creation task, Human-Human on Click-through rate, for Higher vs lower estimated click likelihood. | p. 25 ✗ “Click effects on CTR” |
+| E75 | T1 | C vs null | O_vtd | Higher vs lower estimated click likelihood |  | association |  | Table 3, Table I | In Ad creation task, Human-Human on View-through duration, for Higher vs lower estimated click likelihood. | p. 25 ✗ “Click effects on VTD” |
+| E76 | T1 | C vs null | O_vtr | Higher vs lower estimated click likelihood |  | association |  | Table I | In Ad creation task, Human-Human on View-through rate, for Higher vs lower estimated click likelihood. | p. 53 ✗ “Click effects on VTR” |
+| E77 | T1 | C vs null | O_text_human | Higher vs lower human copy edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits effects on Text” |
+| E78 | T1 | T1 vs C | O_text_human | Higher vs lower human copy edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits×(H-AI) effects on Text” |
+| E79 | T1 | C vs null | O_image_human | Higher vs lower human copy edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits effects on Image” |
+| E80 | T1 | T1 vs C | O_image_human | Higher vs lower human copy edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits×(H-AI) effects on Image” |
+| E81 | T1 | C vs null | O_click_human | Higher vs lower human copy edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits effects on Click” |
+| E82 | T1 | T1 vs C | O_click_human | Higher vs lower human copy edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower human copy edits. | p. 51 ✗ “Human Copy Edits×(H-AI) effects on Click” |
+| E83 | T1 | C vs null | O_text_human | Higher vs lower human image edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits effects on Text” |
+| E84 | T1 | T1 vs C | O_text_human | Higher vs lower human image edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits×(H-AI) effects on Text” |
+| E85 | T1 | C vs null | O_image_human | Higher vs lower human image edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits effects on Image” |
+| E86 | T1 | T1 vs C | O_image_human | Higher vs lower human image edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits×(H-AI) effects on Image” |
+| E87 | T1 | C vs null | O_click_human | Higher vs lower human image edits |  | association |  | Table G | In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits effects on Click” |
+| E88 | T1 | T1 vs C | O_click_human | Higher vs lower human image edits |  | interaction |  | Table G | In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower human image edits. | p. 51 ✗ “Human Image Edits×(H-AI) effects on Click” |
+| E89 | T1 | C vs null | O_text_ai | Higher vs lower human copy edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of text quality, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits effects on Text AI” |
+| E90 | T1 | T1 vs C | O_text_ai | Higher vs lower human copy edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of text quality, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits×(H-AI) effects on Text AI” |
+| E91 | T1 | C vs null | O_image_ai | Higher vs lower human copy edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of image quality, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits effects on Image AI” |
+| E92 | T1 | T1 vs C | O_image_ai | Higher vs lower human copy edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of image quality, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits×(H-AI) effects on Image AI” |
+| E93 | T1 | C vs null | O_click_ai | Higher vs lower human copy edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of estimated click likelihood, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits effects on Click AI” |
+| E94 | T1 | T1 vs C | O_click_ai | Higher vs lower human copy edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood, for Higher vs lower human copy edits. | p. 52 ✗ “Human Copy Edits×(H-AI) effects on Click AI” |
+| E95 | T1 | C vs null | O_text_ai | Higher vs lower human image edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of text quality, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits effects on Text AI” |
+| E96 | T1 | T1 vs C | O_text_ai | Higher vs lower human image edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of text quality, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits×(H-AI) effects on Text AI” |
+| E97 | T1 | C vs null | O_image_ai | Higher vs lower human image edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of image quality, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits effects on Image AI” |
+| E98 | T1 | T1 vs C | O_image_ai | Higher vs lower human image edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of image quality, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits×(H-AI) effects on Image AI” |
+| E99 | T1 | C vs null | O_click_ai | Higher vs lower human image edits |  | association |  | Table H | In Ad creation task, Human-Human on AI rating of estimated click likelihood, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits effects on Click AI” |
+| E100 | T1 | T1 vs C | O_click_ai | Higher vs lower human image edits |  | interaction |  | Table H | In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood, for Higher vs lower human image edits. | p. 52 ✗ “Human Image Edits×(H-AI) effects on Click AI” |
 
 ## b. The exhibits as printed
 
@@ -415,7 +472,7 @@ Screenshot of the ad quality survey interface.
 - p. 17 ✓ “To obtain ratings for all ads while avoiding survey fatigue, we created a random sample, with random order, of 40 ads per participant.” — Number of ads rated per participant
 - p. 17 ✓ “To ensure that each ad received at least 3 ratings, we produced a set of 1,300 samples.” — Number of samples produced for quality ratings
 - p. 18 ✓ “We obtained a sample of 2,000 ads from a total of 11,138 ads, sampling between one and two ads from each of the 1,751 teams.” — Sample size of ads for the field evaluation
-- p. 19 ✓ “removed 8 ads that potentially violated moderation policies (due to the inclusion ofe.g.violence, sexual, or drug content” — Number of ads removed for policy violations
+- p. 18 ✓ “We removed 8 ads that potentially violated moderation policies (due to the inclusion ofe.g.violence, sexual, or drug content).” — Number of ads removed for policy violations
 - p. 18 ✓ “Consistent with other analyses, field analyses exclude 37 ads from human-human sessions where one partner did not complete the collaboration.” — Number of ads excluded from human-human sessions
 - p. 19 ✓ “To prevent overlapping audience targeting, we assigned five unique ads to each of 400 campaigns, structuring them as 5-ad split tests within individual campaigns (noting the platform’s limit of five split tests per campaign).” — Ad allocation in the field experiment campaigns
 - p. 19 ✓ “To further ensure no overlap across campaigns, we allocated a random set of 133 ZIP codes to each campaign, selecting ZIP codes with populations between 10,000 and 100,000.” — Number of ZIP codes allocated per campaign
@@ -427,7 +484,7 @@ Screenshot of the ad quality survey interface.
 - p. 24 ✓ “Our ad campaigns generated 4,932,373 impressions and 7,546 clicks over 20 days.” — Total impressions and clicks from the field experiment
 - p. 24 ✓ “Ads with stronger image quality significantly reduced CPC by $0.29 or 2.5%.” — Effect of image quality on cost-per-click
 - p. 24 ✓ “Text quality increased CTR by a small but statistically significant 0.007%.” — Effect of text quality on click-through rate
-- p. 25 ✓ “one point higher text quality ratings were associated with approximately 4% longer view-through duration” — Effect of text quality on view-through duration
+- p. 25 ✓ “On average, one point higher text quality ratings were associated with approximately 4% longer view-through duration.” — Effect of text quality on view-through duration
 - p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).” — Difference in manual edit counts for human-AI teams
 - p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams (β=0.084 , p<0.001 ), a 17% increase.” — Delegation rate in human-AI compared to human-human teams
 - p. 28 ✓ “First, participants in the human-AI treatment group were highly accurate in identifying their partner as AI (94.5%), while human-human group participants were relatively less accurate (57.6%).” — Accuracy of recognizing AI vs human partners
@@ -445,402 +502,873 @@ Screenshot of the ad quality survey interface.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for full sample
+### E1 — In Ad creation task, Human-AI versus Human-Human on Team submissions.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Table 2, col Productivity, row Human-AI | With demographic controls |  | 4.601 |  |  |  |  | 2234 | 1.954 ∗∗∗ | 1.954 | regression_coefficient | ads | 0.197 |  |  | <0.001 |  |  | p. 22 ✓ “1.954 ∗∗∗ (0.197)” | p. 22 ✓ “teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams, with results consistent when demographic controls are added (Table 2” |
-| E1_rob | robustness | Table B, col Individual, row Human-AI | Without demographic controls |  | 3.85 |  |  |  |  | 2234 | 1.925∗∗∗ | 1.925 | mean_difference | ads | 0.197 |  |  | <0.001 |  |  | p. 47 ✓ “1.925∗∗∗ (0.197)” |  |
+| E1_main | main | Table B, col Team, row Human-AI | Linear regression without demographics. |  | 7.623 |  |  |  |  | 1751 | -1.847 *** | -1.847 | regression_coefficient | submissions | 0.315 |  |  |  |  |  | p. 47 ✓ “Human-AI -1.847 ∗∗∗ (0.315)” | p. 34 ✓ “Although human-AI teams produce fewer total submissions than human-human teams, the 50% increase in individual productivity suggests that AI can serve as a partial substitute for additional personnel in certain contexts.” |
 
-*Why E1_main is the main estimate:* Main results table with preferred controls
+*Why E1_main is the main estimate:* Main estimate of team productivity in the text and appendix.
 
-### E2 — In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for by Task-Oriented communication
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI | Interaction with Task-Oriented communication |  |  |  |  |  |  | 2041 | 4.693 ∗∗∗ | 4.693 | interaction | ads | 1.242 |  |  | <0.001 |  |  | p. 30 ✓ “4.693 ∗∗∗ (1.242)” | p. 28 ✓ “task-oriented communication improves productivity (β=4.69 , p<0.001 )” |
-
-*Why E2_main is the main estimate:* Main table for interaction effects
-
-### E3 — In Ad Creation Task, Human-AI versus Human-Human on Productivity (Individual), for by Interpersonal communication
+### E2 — In Ad creation task, Human-AI versus Human-Human on Individual submissions.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI | Interaction with Interpersonal communication |  |  |  |  |  |  | 2041 | -4.799 ∗∗∗ | -4.799 | interaction | ads | 1.141 |  |  | <0.001 |  |  | p. 30 ✓ “-4.799 ∗∗∗ (1.141)” | p. 28 ✓ “it is negatively associated with productivity (β=−4.80 , p<0.001 )” |
+| E2_main | main | Table 2, col Productivity, row Human-AI | Linear regression with demographic controls. |  | 4.601 |  |  |  |  | 2234 | 1.954 *** | 1.954 | regression_coefficient | submissions | 0.197 |  |  |  |  |  | p. 22 ✓ “Human-AI 1.954 ∗∗∗ (0.197)” | p. 21 ✓ “Participants in human-AI teams submitted 50% more ads per worker, per unit time than their counterparts in human-human teams, with results consistent when demographic controls are added (Table 2).” |
+| E2_supporting | supporting | Table B, col Individual, row Human-AI | Linear regression without demographics. |  | 3.85 |  |  |  |  | 2234 | 1.925*** | 1.925 | regression_coefficient | submissions | 0.197 |  |  |  |  |  | p. 47 ✓ “Human-AI 1.925∗∗∗ (0.197)” | p. 38 ✓ “First, human-AI teams achieved 50% higher productivity per worker, suggesting that AI agents can substitute for human collaborators.” |
 
-*Why E3_main is the main estimate:* Main table for interaction effects
+*Why E2_main is the main estimate:* Main table with preferred controls.
 
-### E4 — In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | Table 2, col Text, row Human-AI | With demographic controls |  | 5.011 |  |  |  |  | 45803 | 0.327∗∗∗ | 0.327 | regression_coefficient | points | 0.024 |  |  | <0.001 |  | ad level | p. 22 ✓ “0.327∗∗∗ (0.024)” |  |
-| E4_rob | robustness | Table G, col Text, row Human-AI | With full collaboration covariates |  | 5.045 |  |  |  |  | 45803 | 0.432∗∗∗ | 0.432 | regression_coefficient | points | 0.052 |  |  | <0.001 |  | ad level | p. 51 ✓ “0.432∗∗∗ (0.052)” |  |
-
-*Why E4_main is the main estimate:* Main results table with preferred controls
-
-### E5 — In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for by Task-Oriented communication
+### E3 — In Ad creation task, Human-AI versus Human-Human on Human rating of text quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI | Interaction with Task-Oriented communication |  |  |  |  |  |  | 2041 | 0.746∗∗∗ | 0.746 | interaction | points | 0.206 |  |  | <0.001 |  | ad level | p. 30 ✓ “0.746∗∗∗ (0.206)” | p. 28 ✓ “β=0.746 , p<0.001 for text” |
+| E3_main | main | Table 2, col Text, row Human-AI | Linear regression with demographic controls. |  | 5.011 |  |  |  |  | 45803 | 0.327*** | 0.327 | regression_coefficient | points | 0.024 |  |  |  |  | ad | p. 22 ✓ “Human-AI 0.327∗∗∗ (0.024)” |  |
+| E3_robustness | robustness | Table G, col Text, row Human-AI | Linear regression with full covariates including work process. |  | 5.045 |  |  |  |  | 45803 | 0.432*** | 0.432 | regression_coefficient | points | 0.052 |  |  |  |  | ad | p. 51 ✓ “Human-AI 0.432∗∗∗ (0.052)” |  |
 
-*Why E5_main is the main estimate:* Main table for interaction effects
+*Why E3_main is the main estimate:* Main table with preferred controls.
 
-### E6 — In Ad Creation Task, Human-AI versus Human-Human on Text Quality (Human), for by Interpersonal communication
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI | Interaction with Interpersonal communication |  |  |  |  |  |  | 2041 | -0.685∗∗∗ | -0.685 | interaction | points | 0.195 |  |  | <0.001 |  | ad level | p. 30 ✓ “-0.685∗∗∗ (0.195)” | p. 28 ✓ “β=−0.685 , p<0.001 for text” |
-
-*Why E6_main is the main estimate:* Main table for interaction effects
-
-### E7 — In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for full sample
+### E4 — In Ad creation task, Human-AI versus Human-Human on Human rating of image quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Table 2, col Image, row Human-AI | With demographic controls |  | 4.666 |  |  |  |  | 45803 | -0.133∗∗∗ | -0.133 | regression_coefficient | points | 0.021 |  |  | <0.001 |  | ad level | p. 22 ✓ “-0.133∗∗∗ (0.021)” |  |
-| E7_rob | robustness | Table G, col Image, row Human-AI | With full collaboration covariates |  | 4.413 |  |  |  |  | 45803 | -0.165∗∗∗ | -0.165 | regression_coefficient | points | 0.044 |  |  | <0.001 |  | ad level | p. 51 ✓ “-0.165∗∗∗ (0.044)” |  |
+| E4_main | main | Table 2, col Image, row Human-AI | Linear regression with demographic controls. |  | 4.666 |  |  |  |  | 45803 | -0.133*** | -0.133 | regression_coefficient | points | 0.021 |  |  |  |  | ad | p. 22 ✓ “Human-AI -0.133∗∗∗ (0.021)” |  |
+| E4_robustness | robustness | Table G, col Image, row Human-AI | Linear regression with full covariates including work process. |  | 4.413 |  |  |  |  | 45803 | -0.165*** | -0.165 | regression_coefficient | points | 0.044 |  |  |  |  | ad | p. 51 ✓ “Human-AI -0.165∗∗∗ (0.044)” |  |
 
-*Why E7_main is the main estimate:* Main results table with preferred controls
+*Why E4_main is the main estimate:* Main table with preferred controls.
 
-### E8 — In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for by Task-Oriented communication
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI | Interaction with Task-Oriented communication |  |  |  |  |  |  | 2041 | 0.506∗∗ | 0.506 | interaction | points | 0.173 |  |  | <0.01 |  | ad level | p. 30 ✓ “0.506∗∗ (0.173)” | p. 28 ✓ “β=0.506 , p<0.01 for image” |
-
-*Why E8_main is the main estimate:* Main table for interaction effects
-
-### E9 — In Ad Creation Task, Human-AI versus Human-Human on Image Quality (Human), for by Interpersonal communication
+### E5 — In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI | Interaction with Interpersonal communication |  |  |  |  |  |  | 2041 | -0.581∗∗∗ | -0.581 | interaction | points | 0.168 |  |  | <0.001 |  | ad level | p. 30 ✓ “-0.581∗∗∗ (0.168)” | p. 28 ✓ “β=−0.581 , p<0.001 for image” |
+| E5_main | main | Table 2, col Click, row Human-AI | Linear regression with demographic controls. |  | 3.698 |  |  |  |  | 45803 | -0.013 | -0.013 | regression_coefficient | points | 0.021 |  |  |  |  | ad | p. 22 ✓ “Human-AI -0.013 (0.021)” |  |
+| E5_robustness | robustness | Table G, col Click, row Human-AI | Linear regression with full covariates including work process. |  | 3.539 |  |  |  |  | 45803 | 0.027 | 0.027 | regression_coefficient | points | 0.044 |  |  |  |  | ad | p. 51 ✓ “Human-AI 0.027 (0.044)” |  |
 
-*Why E9_main is the main estimate:* Main table for interaction effects
+*Why E5_main is the main estimate:* Main table with preferred controls.
 
-### E10 — In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | Table 2, col Click, row Human-AI | With demographic controls |  | 3.698 |  |  |  |  | 45803 | -0.013 | -0.013 | regression_coefficient | points | 0.021 |  |  |  |  | ad level | p. 22 ✓ “-0.013 (0.021)” |  |
-| E10_rob | robustness | Table G, col Click, row Human-AI | With full collaboration covariates |  | 3.539 |  |  |  |  | 45803 | 0.027 | 0.027 | regression_coefficient | points | 0.044 |  |  |  |  | ad level | p. 51 ✓ “0.027 (0.044)” |  |
-
-*Why E10_main is the main estimate:* Main results table with preferred controls
-
-### E11 — In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for by Task-Oriented communication
+### E6 — In Ad creation task, Human-AI versus Human-Human on Output diversity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI | Interaction with Task-Oriented communication |  |  |  |  |  |  | 2041 | 0.584∗∗∗ | 0.584 | interaction | points | 0.166 |  |  | <0.001 |  | ad level | p. 30 ✓ “0.584∗∗∗ (0.166)” | p. 28 ✓ “β=0.584 , p<0.001 for click” |
+| E6_main | main | Table 2, col Output Diversity, row Human-AI | Linear regression with demographic controls. |  | 0.303 |  |  |  |  | 2034 | -0.094 *** | -0.094 | regression_coefficient | outcome_units | 0.006 |  |  | <0.001 |  |  | p. 22 ✓ “Human-AI -0.094 ∗∗∗ (0.006)” | p. 23 ✓ “Using cosine distance to treatment centroids as a measure of output diversity (Table 2), human-AI teams produce outputs that are closer to their condition centroid than human-human teams (β=−0.094 , p<0.001 )” |
 
-*Why E11_main is the main estimate:* Main table for interaction effects
+*Why E6_main is the main estimate:* Main table with preferred controls.
 
-### E12 — In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (Human), for by Interpersonal communication
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI | Interaction with Interpersonal communication |  |  |  |  |  |  | 2041 | -0.599∗∗∗ | -0.599 | interaction | points | 0.161 |  |  | <0.001 |  | ad level | p. 30 ✓ “-0.599∗∗∗ (0.161)” | p. 28 ✓ “β=−0.599 , p<0.001 for click” |
-
-*Why E12_main is the main estimate:* Main table for interaction effects
-
-### E13 — In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for full sample
+### E7 — In Ad creation task, Human-AI versus Human-Human on Cost-per-click.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | Table 2, col Output Diversity, row Human-AI | With demographic controls |  | 0.303 |  |  |  |  | 2034 | -0.094 ∗∗∗ | -0.094 | regression_coefficient | cosine distance | 0.006 |  |  | <0.001 |  |  | p. 22 ✓ “-0.094 ∗∗∗ (0.006)” | p. 23 ✓ “human-AI teams produce outputs that are closer to their condition centroid than human-human teams (β=−0.094 , p<0.001 )” |
+| E7_main | main | Table 3, col CPC ($), row Human-AI | Linear regression with covariates and campaign random effects. |  | 11.628 |  |  |  |  | 1822 | 0.122 | 0.122 | regression_coefficient | dollars | 0.213 |  |  |  |  |  | p. 25 ✓ “Human-AI 0.122 (0.213)” |  |
 
-*Why E13_main is the main estimate:* Main results table with preferred controls
+*Why E7_main is the main estimate:* Main table with preferred controls.
 
-### E14 — In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for by Task-Oriented communication
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI | Interaction with Task-Oriented communication |  |  |  |  |  |  | 2030 | -0.035 | -0.035 | interaction | cosine distance | 0.035 |  |  |  |  |  | p. 30 ✓ “-0.035 (0.035)” |  |
-
-*Why E14_main is the main estimate:* Main table for interaction effects
-
-### E15 — In Ad Creation Task, Human-AI versus Human-Human on Output Diversity, for by Interpersonal communication
+### E8 — In Ad creation task, Human-AI versus Human-Human on Click-through rate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI | Interaction with Interpersonal communication |  |  |  |  |  |  | 2030 | 0.030 | 0.03 | interaction | cosine distance | 0.034 |  |  |  |  |  | p. 30 ✓ “0.030 (0.034)” |  |
+| E8_main | main | Table 3, col CTR (%), row Human-AI | Linear regression with covariates and campaign random effects. |  | -0.028 |  |  |  |  | 1962 | -0.000 | 0.0 | regression_coefficient | percentage points | 0.004 |  |  |  |  |  | p. 25 ✓ “Human-AI -0.000 (0.004)” |  |
 
-*Why E15_main is the main estimate:* Main table for interaction effects
+*Why E8_main is the main estimate:* Main table with preferred controls.
 
-### E16 — In Ad Creation Task, Human-AI versus Human-Human on Cost-per-click (CPC), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | Table 3, col CPC ($), row Human-AI | With campaign random effects |  | 11.628 |  |  |  |  | 1822 | 0.122 | 0.122 | regression_coefficient | $ | 0.213 |  |  |  |  |  | p. 25 ✓ “0.122 (0.213)” | p. 24 ✓ “For CPC, measured in dollars, our analysis reveals no significant effect of collaboration type.” |
-
-*Why E16_main is the main estimate:* Main table for field experiment results
-
-### E17 — In Ad Creation Task, Human-AI versus Human-Human on Click-through rate (CTR), for full sample
+### E9 — In Ad creation task, Human-AI versus Human-Human on View-through duration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | Table 3, col CTR (%), row Human-AI | With campaign random effects |  | -0.028 |  |  |  |  | 1962 | -0.000 | 0.0 | regression_coefficient | % | 0.004 |  |  |  |  |  | p. 25 ✓ “-0.000 (0.004)” | p. 24 ✓ “For CTR, expressed as a percentage, there was no direct human-AI effect.” |
+| E9_main | main | Table 3, col VTD (log-sec), row Human-AI | Linear regression with full covariates, ln(y). |  | 0.0 |  |  |  |  | 4997 | 0.002 | 0.002 | regression_coefficient | log points | 0.038 |  |  |  |  |  | p. 25 ✓ “Human-AI 0.002 (0.038)” |  |
+| E9_robustness | robustness | Table I, col VTD (log-sec), row Human-AI | Linear regression without image and text controls, ln(y). |  | 0.518 |  |  |  |  | 4997 | 0.012 | 0.012 | regression_coefficient | log points | 0.037 |  |  |  |  |  | p. 53 ✓ “Human-AI 0.012 (0.037)” |  |
 
-*Why E17_main is the main estimate:* Main table for field experiment results
+*Why E9_main is the main estimate:* Main table with full covariates.
 
-### E18 — In Ad Creation Task, Human-AI versus Human-Human on View-through duration (VTD), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | Table 3, col VTD (log-sec), row Human-AI | With campaign random effects and quality controls |  | 0.0 |  |  |  |  | 4997 | 0.002 | 0.002 | regression_coefficient | log-seconds | 0.038 |  |  |  |  |  | p. 25 ✓ “0.002 (0.038)” | p. 24 ✓ “While there was no direct human-AI effect, text quality was associated with longer viewing duration” |
-| E18_rob | robustness | Table I, col VTD (log-sec), row Human-AI | Without quality controls |  | 0.518 |  |  |  |  | 4997 | 0.012 | 0.012 | regression_coefficient | log-seconds | 0.037 |  |  |  |  |  | p. 53 ✓ “0.012 (0.037)” |  |
-
-*Why E18_main is the main estimate:* Main table for field experiment results
-
-### E19 — In Ad Creation Task, Human-AI versus Human-Human on View-through rate (VTR), for full sample
+### E10 — In Ad creation task, Human-AI versus Human-Human on View-through rate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Table I, col VTR, row Human-AI | With quality controls and campaign random effects |  | 0.0 |  |  |  |  | 4997 | -0.000 | 0.0 | regression_coefficient | fraction | 0.004 |  |  |  |  |  | p. 53 ✓ “-0.000 (0.004)” | p. 25 ✓ “Our analysis of VTR showed no significant effects for collaboration type or quality.” |
-| E19_rob | robustness | Table I, col VTR, row Human-AI | Without quality controls |  | 0.0 |  |  |  |  | 4997 | 0.001 | 0.001 | regression_coefficient | fraction | 0.004 |  |  |  |  |  | p. 53 ✓ “0.001 (0.004)” |  |
+| E10_main | main | Table I, col VTR, row Human-AI | Linear regression without image and text controls. |  | 0.0 |  |  |  |  | 4997 | 0.001 | 0.001 | regression_coefficient | outcome_units | 0.004 |  |  |  |  |  | p. 53 ✓ “Human-AI 0.001 (0.004)” |  |
+| E10_supporting | supporting | Table I, col VTR, row Human-AI | Linear regression with full covariates including image, click, and text. |  | 0.0 |  |  |  |  | 4997 | -0.000 | 0.0 | regression_coefficient | outcome_units | 0.004 |  |  |  |  |  | p. 53 ✓ “Human-AI -0.000 (0.004)” |  |
 
-*Why E19_main is the main estimate:* Preferred specification with quality controls consistent with Table 3
+*Why E10_main is the main estimate:* Model with fewer endogenous covariates as main.
 
-### E20 — In Ad Creation Task, Human-AI versus Human-Human on Message Count, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Table 4, col Count, row Human-AI | With demographic controls |  | 20.296 |  |  |  |  | 2234 | 12.580 ∗∗∗ | 12.58 | regression_coefficient | messages | 0.843 |  |  | <0.001 |  |  | p. 26 ✓ “12.580 ∗∗∗ (0.843)” | p. 5 ✓ “individuals in human-AI teams sent 62% more messages than those in human-human teams” |
-
-*Why E20_main is the main estimate:* Main results table for communication
-
-### E21 — In Ad Creation Task, Human-AI versus Human-Human on Message Count, for by Recognition
+### E11 — In Ad creation task, Human-AI versus Human-Human on Message count.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Table 5, col Count, row Human-AI×Recognition | Interaction with Partner Recognition |  |  |  |  |  |  | 2234 | 11.453 ∗∗∗ | 11.453 | interaction | messages | 1.676 |  |  | <0.001 |  |  | p. 29 ✓ “11.453 ∗∗∗ (1.676)” | p. 28 ✓ “Participants who correctly identified their partner as an AI agent sent more messages (β3 =11.453 , p<0.001 )” |
+| E11_main | main | Table 4, col Count, row Human-AI | Linear regression with demographic controls. |  | 20.296 |  |  |  |  | 2234 | 12.580 *** | 12.58 | regression_coefficient | messages | 0.843 |  |  |  |  |  | p. 26 ✓ “Human-AI 12.580 ∗∗∗ (0.843)” | p. 5 ✓ “In mining the rich collaboration data produced byPairit, we found individuals in human-AI teams sent 62% more messages than those in human-human teams.” |
 
-*Why E21_main is the main estimate:* Main table for interaction effects with recognition
+*Why E11_main is the main estimate:* Main table with preferred controls.
 
-### E22 — In Ad Creation Task, Human-AI versus Human-Human on Task-Oriented Messages, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Table 4, col Task-Oriented, row Human-AI | With demographic controls |  | 0.362 |  |  |  |  | 2234 | 0.090∗∗∗ | 0.09 | regression_coefficient | fraction | 0.008 |  |  | <0.001 |  |  | p. 26 ✓ “0.090∗∗∗ (0.008)” |  |
-
-*Why E22_main is the main estimate:* Main results table for communication content
-
-### E23 — In Ad Creation Task, Human-AI versus Human-Human on Task-Oriented Messages, for by Recognition
+### E12 — In Ad creation task, Human-AI versus Human-Human on Task-oriented messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 5, col Task-Oriented, row Human-AI×Recognition | Interaction with Partner Recognition |  |  |  |  |  |  | 2228 | 0.061∗∗∗ | 0.061 | interaction | fraction | 0.018 |  |  | <0.001 |  |  | p. 29 ✓ “0.061∗∗∗ (0.018)” | p. 28 ✓ “with a higher proportion of task-oriented messages ( β3 =0.061 , p<0.001 )” |
+| E12_main | main | Table 4, col Task-Oriented, row Human-AI | Linear regression with demographic controls. |  | 0.362 |  |  |  |  | 2234 | 0.090*** | 0.09 | regression_coefficient | outcome_units | 0.008 |  |  |  |  |  | p. 26 ✓ “Human-AI 0.090∗∗∗ (0.008)” | p. 5 ✓ “Furthermore, human-AI teams sent 25% morecontent-andprocess-oriented messages, especially messages containing suggestions, instructions, prioritization, and planning.” |
 
-*Why E23_main is the main estimate:* Main table for interaction effects with recognition
+*Why E12_main is the main estimate:* Main table with preferred controls.
 
-### E24 — In Ad Creation Task, Human-AI versus Human-Human on Interpersonal Messages, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Table 4, col Interpersonal, row Human-AI | With demographic controls |  | 0.58 |  |  |  |  | 2234 | -0.107∗∗∗ | -0.107 | regression_coefficient | fraction | 0.008 |  |  | <0.001 |  |  | p. 26 ✓ “-0.107∗∗∗ (0.008)” |  |
-
-*Why E24_main is the main estimate:* Main results table for communication content
-
-### E25 — In Ad Creation Task, Human-AI versus Human-Human on Interpersonal Messages, for by Recognition
+### E13 — In Ad creation task, Human-AI versus Human-Human on Interpersonal messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | Table 5, col Interpersonal, row Human-AI×Recognition | Interaction with Partner Recognition |  |  |  |  |  |  | 2228 | -0.059∗∗ | -0.059 | interaction | fraction | 0.019 |  |  | <0.01 |  |  | p. 29 ✓ “-0.059∗∗ (0.019)” | p. 28 ✓ “and a lower proportion of interpersonal messages (β3 =−0.059 , p<0.01 ).” |
+| E13_main | main | Table 4, col Interpersonal, row Human-AI | Linear regression with demographic controls. |  | 0.58 |  |  |  |  | 2234 | -0.107*** | -0.107 | regression_coefficient | outcome_units | 0.008 |  |  |  |  |  | p. 26 ✓ “Human-AI -0.107∗∗∗ (0.008)” | p. 5 ✓ “Conversely, human-human teams sent 18% moresocialandemotionalmessages, including messages that expressed rapport building, self-assessment, and concern.” |
 
-*Why E25_main is the main estimate:* Main table for interaction effects with recognition
+*Why E13_main is the main estimate:* Main table with preferred controls.
 
-### E26 — In Ad Creation Task, Human-AI versus Human-Human on Copy Edits, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | Table 4, col Copy Edits, row Human-AI | With demographic controls |  | 1676.458 |  |  |  |  | 2234 | -1032.406∗∗∗ | -1032.406 | regression_coefficient | count | 33.588 |  |  | <0.001 |  |  | p. 26 ✓ “-1032.406∗∗∗ (33.588)” | p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).” |
-
-*Why E26_main is the main estimate:* Main results table for task execution
-
-### E27 — In Ad Creation Task, Human-AI versus Human-Human on Copy Edits, for by Recognition
+### E14 — In Ad creation task, Human-AI versus Human-Human on Content messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | Table 5, col Copy Edits, row Human-AI×Recognition | Interaction with Partner Recognition |  |  |  |  |  |  | 2234 | 150.632∗ | 150.632 | interaction | count | 66.08 |  |  | <0.05 |  |  | p. 29 ✓ “150.632∗ (66.080)” | p. 28 ✓ “made slightly more edits than participants who did not correctly identify their partner (β3 =150.6 , p<0.05 )” |
+| E14_main | main | Table D, col Content, row Human-AI | Linear regression with demographic controls. |  | 0.179 |  |  |  |  | 2228 | 0.048 *** | 0.048 | regression_coefficient | outcome_units | 0.006 |  |  |  |  |  | p. 48 ✓ “Human-AI 0.048 ∗∗∗ (0.006)” |  |
 
-*Why E27_main is the main estimate:* Main table for interaction effects with recognition
+*Why E14_main is the main estimate:* Main table with preferred controls.
 
-### E28 — In Ad Creation Task, Human-AI versus Human-Human on Delegation, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | Table 4, col Delegation, row Human-AI | With demographic controls |  | 0.478 |  |  |  |  | 2233 | 0.083∗∗∗ | 0.083 | regression_coefficient | fraction | 0.01 |  |  | <0.001 |  |  | p. 26 ✓ “0.083∗∗∗ (0.010)” | p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams (β=0.084 , p<0.001 ), a 17% increase.” |
-
-*Why E28_main is the main estimate:* Main results table for task execution
-
-### E29 — In Ad Creation Task, Human-AI versus Human-Human on Delegation, for by Recognition
+### E15 — In Ad creation task, Human-AI versus Human-Human on Process messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | Table 5, col Delegation, row Human-AI×Recognition | Interaction with Partner Recognition |  |  |  |  |  |  | 2233 | 0.056∗ | 0.056 | interaction | fraction | 0.023 |  |  | <0.05 |  |  | p. 29 ✓ “0.056∗ (0.023)” | p. 28 ✓ “They also delegated more (β3 =0.056 , p<0.05 )” |
+| E15_main | main | Table D, col Process, row Human-AI | Linear regression with demographic controls. |  | 0.187 |  |  |  |  | 2228 | 0.040*** | 0.04 | regression_coefficient | outcome_units | 0.006 |  |  |  |  |  | p. 48 ✓ “Human-AI 0.040∗∗∗ (0.006)” |  |
 
-*Why E29_main is the main estimate:* Main table for interaction effects with recognition
+*Why E15_main is the main estimate:* Main table with preferred controls.
 
-### E30 — In Ad Creation Task, Human-AI versus Human-Human on Image Edits, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Table C, col Image Edits, row Human-AI | With demographic controls |  | 28.397 |  |  |  |  | 2234 | 6.592∗∗∗ | 6.592 | regression_coefficient | count | 0.931 |  |  | <0.001 |  |  | p. 47 ✓ “6.592∗∗∗ (0.931)” |  |
-
-*Why E30_main is the main estimate:* Only results table for this outcome
-
-### E31 — In Ad Creation Task, Human-AI versus Human-Human on AI Images Generated, for full sample
+### E16 — In Ad creation task, Human-AI versus Human-Human on Emotional messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | Table C, col AI Images, row Human-AI | With demographic controls |  | 6.067 |  |  |  |  | 2234 | 0.328 | 0.328 | regression_coefficient | count | 0.219 |  |  |  |  |  | p. 47 ✓ “0.328 (0.219)” |  |
+| E16_main | main | Table D, col Emotional, row Human-AI | Linear regression with demographic controls. |  | 0.195 |  |  |  |  | 2228 | -0.044*** | -0.044 | regression_coefficient | outcome_units | 0.005 |  |  |  |  |  | p. 48 ✓ “Human-AI -0.044∗∗∗ (0.005)” |  |
 
-*Why E31_main is the main estimate:* Only results table for this outcome
+*Why E16_main is the main estimate:* Main table with preferred controls.
 
-### E32 — In Ad Creation Task, Human-AI versus Human-Human on Content Messages, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_main | main | Table D, col Content, row Human-AI | With demographic controls |  | 0.179 |  |  |  |  | 2228 | 0.048 ∗∗∗ | 0.048 | regression_coefficient | fraction | 0.006 |  |  | <0.001 |  |  | p. 48 ✓ “0.048 ∗∗∗ (0.006)” |  |
-
-*Why E32_main is the main estimate:* Only results table for this outcome
-
-### E33 — In Ad Creation Task, Human-AI versus Human-Human on Process Messages, for full sample
+### E17 — In Ad creation task, Human-AI versus Human-Human on Social messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_main | main | Table D, col Process, row Human-AI | With demographic controls |  | 0.187 |  |  |  |  | 2228 | 0.040∗∗∗ | 0.04 | regression_coefficient | fraction | 0.006 |  |  | <0.001 |  |  | p. 48 ✓ “0.040∗∗∗ (0.006)” |  |
+| E17_main | main | Table D, col Social, row Human-AI | Linear regression with demographic controls. |  | 0.391 |  |  |  |  | 2228 | -0.067*** | -0.067 | regression_coefficient | outcome_units | 0.007 |  |  |  |  |  | p. 48 ✓ “Human-AI -0.067∗∗∗ (0.007)” |  |
 
-*Why E33_main is the main estimate:* Only results table for this outcome
+*Why E17_main is the main estimate:* Main table with preferred controls.
 
-### E34 — In Ad Creation Task, Human-AI versus Human-Human on Emotional Messages, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_main | main | Table D, col Emotional, row Human-AI | With demographic controls |  | 0.195 |  |  |  |  | 2228 | -0.044∗∗∗ | -0.044 | regression_coefficient | fraction | 0.005 |  |  | <0.001 |  |  | p. 48 ✓ “-0.044∗∗∗ (0.005)” |  |
-
-*Why E34_main is the main estimate:* Only results table for this outcome
-
-### E35 — In Ad Creation Task, Human-AI versus Human-Human on Social Messages, for full sample
+### E18 — In Ad creation task, Human-AI versus Human-Human on Feedback messages.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_main | main | Table D, col Social, row Human-AI | With demographic controls |  | 0.391 |  |  |  |  | 2228 | -0.067∗∗∗ | -0.067 | regression_coefficient | fraction | 0.007 |  |  | <0.001 |  |  | p. 48 ✓ “-0.067∗∗∗ (0.007)” |  |
+| E18_main | main | Table D, col Feedback, row Human-AI | Linear regression with demographic controls. |  | 0.048 |  |  |  |  | 2228 | 0.022*** | 0.022 | regression_coefficient | outcome_units | 0.003 |  |  |  |  |  | p. 48 ✓ “Human-AI 0.022∗∗∗ (0.003)” |  |
 
-*Why E35_main is the main estimate:* Only results table for this outcome
+*Why E18_main is the main estimate:* Main table with preferred controls.
 
-### E36 — In Ad Creation Task, Human-AI versus Human-Human on Feedback Messages, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_main | main | Table D, col Feedback, row Human-AI | With demographic controls |  | 0.048 |  |  |  |  | 2228 | 0.022∗∗∗ | 0.022 | regression_coefficient | fraction | 0.003 |  |  | <0.001 |  |  | p. 48 ✓ “0.022∗∗∗ (0.003)” |  |
-
-*Why E36_main is the main estimate:* Only results table for this outcome
-
-### E37 — In Ad Creation Task, Human-AI versus Human-Human on Productivity (Team), for full sample
+### E19 — In Ad creation task, Human-AI versus Human-Human on Copy edits.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E37_main | main | Table B, col Team, row Human-AI | Without demographic controls |  | 7.623 |  |  |  |  | 1751 | -1.847 ∗∗∗ | -1.847 | mean_difference | ads | 0.315 |  |  | <0.001 |  |  | p. 47 ✓ “-1.847 ∗∗∗ (0.315)” |  |
+| E19_main | main | Table 4, col Copy Edits, row Human-AI | Linear regression with demographic controls. |  | 1676.458 |  |  |  |  | 2234 | -1032.406*** | -1032.406 | regression_coefficient | edits | 33.588 |  |  |  |  |  | p. 26 ✓ “Human-AI -1032.406∗∗∗ (33.588)” | p. 27 ✓ “Participants in human-AI teams made 62% fewer direct copy edits compared to human-human teams (Table 4).” |
 
-*Why E37_main is the main estimate:* Only results table for team-level productivity
+*Why E19_main is the main estimate:* Main table with preferred controls.
 
-### E38 — In Ad Creation Task, Human-AI versus Human-Human on Headline Completion, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E38_main | main | Table E, col Headline, row Human-AI | With demographic controls |  | 0.808 |  |  |  |  | 2234 | 0.150 ∗∗∗ | 0.15 | regression_coefficient | fraction | 0.014 |  |  | <0.001 |  |  | p. 49 ✓ “0.150 ∗∗∗ (0.014)” |  |
-
-*Why E38_main is the main estimate:* Only results table for this outcome
-
-### E39 — In Ad Creation Task, Human-AI versus Human-Human on Primary Text Completion, for full sample
+### E20 — In Ad creation task, Human-AI versus Human-Human on Delegation.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_main | main | Table E, col Primary Text, row Human-AI | With demographic controls |  | 0.769 |  |  |  |  | 2234 | 0.169∗∗∗ | 0.169 | regression_coefficient | fraction | 0.014 |  |  | <0.001 |  |  | p. 49 ✓ “0.169∗∗∗ (0.014)” |  |
+| E20_main | main | Table 4, col Delegation, row Human-AI | Linear regression with demographic controls. |  | 0.478 |  |  |  |  | 2233 | 0.083*** | 0.083 | regression_coefficient | outcome_units | 0.01 |  |  | <0.001 |  |  | p. 26 ✓ “Human-AI 0.083∗∗∗ (0.010)” | p. 27 ✓ “Human-AI teams also delegated 58% of work to AI partners compared to 50% in human-human teams (β=0.084 , p<0.001 ), a 17% increase.” |
 
-*Why E39_main is the main estimate:* Only results table for this outcome
+*Why E20_main is the main estimate:* Main table with preferred controls.
 
-### E40 — In Ad Creation Task, Human-AI versus Human-Human on Description Completion, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_main | main | Table E, col Description, row Human-AI | With demographic controls |  | 0.719 |  |  |  |  | 2234 | 0.161∗∗∗ | 0.161 | regression_coefficient | fraction | 0.015 |  |  | <0.001 |  |  | p. 49 ✓ “0.161∗∗∗ (0.015)” |  |
-
-*Why E40_main is the main estimate:* Only results table for this outcome
-
-### E41 — In Ad Creation Task, Human-AI versus Human-Human on Text Quality (AI), for full sample
+### E21 — In Ad creation task, Human-AI versus Human-Human on Image edits.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_main | main | Table H, col Text, row Human-AI | With demographic controls |  | 5.463 |  |  |  |  | 11024 | 0.128 ∗∗∗ | 0.128 | regression_coefficient | points | 0.015 |  |  | <0.001 |  | ad level | p. 52 ✓ “0.128 ∗∗∗ (0.015)” |  |
-| E41_rob | robustness | Table H, col Text, row Human-AI | With full collaboration covariates |  | 5.396 |  |  |  |  | 11024 | 0.120∗∗∗ | 0.12 | regression_coefficient | points | 0.031 |  |  | <0.001 |  | ad level | p. 52 ✓ “0.120∗∗∗ (0.031)” |  |
+| E21_main | main | Table C, col Image Edits, row Human-AI | Linear regression with demographic controls. |  | 28.397 |  |  |  |  | 2234 | 6.592*** | 6.592 | regression_coefficient | edits | 0.931 |  |  |  |  |  | p. 47 ✓ “Human-AI 6.592∗∗∗ (0.931)” | p. 46 ✗ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations, suggesting a shift from direct text manipulation to delegation and visual content creation.” |
 
-*Why E41_main is the main estimate:* Main results table with preferred controls
+*Why E21_main is the main estimate:* Main table with preferred controls.
 
-### E42 — In Ad Creation Task, Human-AI versus Human-Human on Image Quality (AI), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E42_main | main | Table H, col Image, row Human-AI | With demographic controls |  | 6.494 |  |  |  |  | 11024 | -0.011 | -0.011 | regression_coefficient | points | 0.015 |  |  |  |  | ad level | p. 52 ✓ “-0.011 (0.015)” |  |
-| E42_rob | robustness | Table H, col Image, row Human-AI | With full collaboration covariates |  | 6.369 |  |  |  |  | 11024 | -0.114 ∗∗∗ | -0.114 | regression_coefficient | points | 0.03 |  |  | <0.001 |  | ad level | p. 52 ✓ “-0.114 ∗∗∗ (0.030)” |  |
-
-*Why E42_main is the main estimate:* Main results table with preferred controls
-
-### E43 — In Ad Creation Task, Human-AI versus Human-Human on Click Likelihood (AI), for full sample
+### E22 — In Ad creation task, Human-AI versus Human-Human on AI image generations.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E43_main | main | Table H, col Click, row Human-AI | With demographic controls |  | 5.281 |  |  |  |  | 11024 | 0.071∗∗∗ | 0.071 | regression_coefficient | points | 0.013 |  |  | <0.001 |  | ad level | p. 52 ✓ “0.071∗∗∗ (0.013)” |  |
-| E43_rob | robustness | Table H, col Click, row Human-AI | With full collaboration covariates |  | 5.253 |  |  |  |  | 11024 | 0.040 | 0.04 | regression_coefficient | points | 0.027 |  |  |  |  | ad level | p. 52 ✓ “0.040 (0.027)” |  |
+| E22_main | main | Table C, col AI Images, row Human-AI | Linear regression with demographic controls. |  | 6.067 |  |  |  |  | 2234 | 0.328 | 0.328 | regression_coefficient | images | 0.219 |  |  |  |  |  | p. 47 ✓ “Human-AI 0.328 (0.219)” | p. 46 ✗ “Participants in human-AI teams made substantially fewer direct copy edits but engaged in more image edits and AI image generations, suggesting a shift from direct text manipulation to delegation and visual content creation.” |
 
-*Why E43_main is the main estimate:* Main results table with preferred controls
+*Why E22_main is the main estimate:* Main table with preferred controls.
+
+### E23 — In Ad creation task, Human-AI versus Human-Human on Headline completion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_main | main | Table E, col Headline, row Human-AI | Linear regression with demographic controls. |  | 0.808 |  |  |  |  | 2234 | 0.150 *** | 0.15 | regression_coefficient | outcome_units | 0.014 |  |  |  |  |  | p. 49 ✓ “Human-AI 0.150 ∗∗∗ (0.014)” | p. 22 ✓ “Participants in human-AI teams had consistently higher completion rates for ad copy elements compared to participants in human-human teams” |
+
+*Why E23_main is the main estimate:* Main table with preferred controls.
+
+### E24 — In Ad creation task, Human-AI versus Human-Human on Primary text completion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_main | main | Table E, col Primary Text, row Human-AI | Linear regression with demographic controls. |  | 0.769 |  |  |  |  | 2234 | 0.169*** | 0.169 | regression_coefficient | outcome_units | 0.014 |  |  |  |  |  | p. 49 ✓ “Human-AI 0.169∗∗∗ (0.014)” | p. 22 ✓ “Participants in human-AI teams had consistently higher completion rates for ad copy elements compared to participants in human-human teams” |
+
+*Why E24_main is the main estimate:* Main table with preferred controls.
+
+### E25 — In Ad creation task, Human-AI versus Human-Human on Description completion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_main | main | Table E, col Description, row Human-AI | Linear regression with demographic controls. |  | 0.719 |  |  |  |  | 2234 | 0.161*** | 0.161 | regression_coefficient | outcome_units | 0.015 |  |  |  |  |  | p. 49 ✓ “Human-AI 0.161∗∗∗ (0.015)” | p. 22 ✓ “Participants in human-AI teams had consistently higher completion rates for ad copy elements compared to participants in human-human teams” |
+
+*Why E25_main is the main estimate:* Main table with preferred controls.
+
+### E26 — In Ad creation task, Human-AI versus Human-Human on AI rating of text quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_main | main | Table H, col Text, row Human-AI | Linear regression with demographic controls. |  | 5.463 |  |  |  |  | 11024 | 0.128 *** | 0.128 | regression_coefficient | points | 0.015 |  |  |  |  | ad | p. 52 ✓ “Human-AI 0.128 ∗∗∗ (0.015)” |  |
+| E26_robustness | robustness | Table H, col Text, row Human-AI | Linear regression with full covariates including work process. |  | 5.396 |  |  |  |  | 11024 | 0.120*** | 0.12 | regression_coefficient | points | 0.031 |  |  |  |  | ad | p. 52 ✓ “Human-AI 0.120∗∗∗ (0.031)” |  |
+
+*Why E26_main is the main estimate:* Model without work process covariates.
+
+### E27 — In Ad creation task, Human-AI versus Human-Human on AI rating of image quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_main | main | Table H, col Image, row Human-AI | Linear regression with demographic controls. |  | 6.494 |  |  |  |  | 11024 | -0.011 | -0.011 | regression_coefficient | points | 0.015 |  |  |  |  | ad | p. 52 ✓ “Human-AI -0.011 (0.015)” |  |
+| E27_robustness | robustness | Table H, col Image, row Human-AI | Linear regression with full covariates including work process. |  | 6.369 |  |  |  |  | 11024 | -0.114 *** | -0.114 | regression_coefficient | points | 0.03 |  |  |  |  | ad | p. 52 ✓ “Human-AI -0.114 ∗∗∗ (0.030)” |  |
+
+*Why E27_main is the main estimate:* Model without work process covariates.
+
+### E28 — In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_main | main | Table H, col Click, row Human-AI | Linear regression with demographic controls. |  | 5.281 |  |  |  |  | 11024 | 0.071*** | 0.071 | regression_coefficient | points | 0.013 |  |  |  |  | ad | p. 52 ✓ “Human-AI 0.071∗∗∗ (0.013)” |  |
+| E28_robustness | robustness | Table H, col Click, row Human-AI | Linear regression with full covariates including work process. |  | 5.253 |  |  |  |  | 11024 | 0.040 | 0.04 | regression_coefficient | points | 0.027 |  |  |  |  | ad | p. 52 ✓ “Human-AI 0.040 (0.027)” |  |
+
+*Why E28_main is the main estimate:* Model without work process covariates.
+
+### E29 — In Ad creation task, Human-AI versus Human-Human on Message count, for Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_main | main | Table 5, col Count, row Human-AI | Linear regression with demographic controls and interaction term. |  | 17.069 |  |  |  |  | 2234 | 3.280 * | 3.28 | regression_coefficient | messages | 1.317 |  |  |  |  |  | p. 29 ✓ “Human-AI 3.280 ∗ (1.317)” |  |
+
+*Why E29_main is the main estimate:* Main table with preferred controls.
+
+### E30 — In Ad creation task, Human-AI versus Human-Human on Message count, for Correctly recognized partner vs Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_main | main | Table 5, col Count, row Human-AI×Recognition | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2234 | 11.453 *** | 11.453 | regression_coefficient | messages | 1.676 |  |  | <0.001 |  |  | p. 29 ✓ “Human-AI×Recognition 11.453 ∗∗∗ (1.676)” | p. 28 ✓ “Participants who correctly identified their partner as an AI agent sent more messages (β3 =11.453 , p<0.001 )” |
+
+*Why E30_main is the main estimate:* Main table with preferred controls.
+
+### E31 — In Ad creation task, Human-AI versus Human-Human on Task-oriented messages, for Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E31_main | main | Table 5, col Task-Oriented, row Human-AI | Linear regression with demographic controls and interaction term. |  | 0.371 |  |  |  |  | 2228 | 0.044** | 0.044 | regression_coefficient | outcome_units | 0.016 |  |  |  |  |  | p. 29 ✓ “Human-AI 0.044∗∗ (0.016)” |  |
+
+*Why E31_main is the main estimate:* Main table with preferred controls.
+
+### E32 — In Ad creation task, Human-AI versus Human-Human on Task-oriented messages, for Correctly recognized partner vs Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_main | main | Table 5, col Task-Oriented, row Human-AI×Recognition | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2228 | 0.061*** | 0.061 | regression_coefficient | outcome_units | 0.018 |  |  | <0.001 |  |  | p. 29 ✓ “Human-AI×Recognition 0.061∗∗∗ (0.018)” | p. 28 ✓ “with a higher proportion of task-oriented messages ( β3 =0.061 , p<0.001 )” |
+
+*Why E32_main is the main estimate:* Main table with preferred controls.
+
+### E33 — In Ad creation task, Human-AI versus Human-Human on Interpersonal messages, for Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E33_main | main | Table 5, col Interpersonal, row Human-AI | Linear regression with demographic controls and interaction term. |  | 0.584 |  |  |  |  | 2228 | -0.066*** | -0.066 | regression_coefficient | outcome_units | 0.016 |  |  |  |  |  | p. 29 ✓ “Human-AI -0.066∗∗∗ (0.016)” |  |
+
+*Why E33_main is the main estimate:* Main table with preferred controls.
+
+### E34 — In Ad creation task, Human-AI versus Human-Human on Interpersonal messages, for Correctly recognized partner vs Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_main | main | Table 5, col Interpersonal, row Human-AI×Recognition | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2228 | -0.059** | -0.059 | regression_coefficient | outcome_units | 0.019 |  |  | <0.01 |  |  | p. 29 ✓ “Human-AI×Recognition -0.059∗∗ (0.019)” | p. 28 ✓ “and a lower proportion of interpersonal messages (β3 =−0.059 , p<0.01 ).” |
+
+*Why E34_main is the main estimate:* Main table with preferred controls.
+
+### E35 — In Ad creation task, Human-AI versus Human-Human on Copy edits, for Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E35_main | main | Table 5, col Copy Edits, row Human-AI | Linear regression with demographic controls and interaction term. |  | 1632.538 |  |  |  |  | 2234 | -1155.053*** | -1155.053 | regression_coefficient | edits | 48.054 |  |  | <0.001 |  |  | p. 29 ✓ “Human-AI -1155.053∗∗∗ (48.054)” | p. 28 ✓ “despite making far fewer direct copy edits overall in human-AI teams (β1 =−1155 , p<0.001 )” |
+
+*Why E35_main is the main estimate:* Main table with preferred controls.
+
+### E36 — In Ad creation task, Human-AI versus Human-Human on Copy edits, for Correctly recognized partner vs Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E36_main | main | Table 5, col Copy Edits, row Human-AI×Recognition | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2234 | 150.632* | 150.632 | regression_coefficient | edits | 66.08 |  |  | <0.05 |  |  | p. 29 ✓ “Human-AI×Recognition 150.632∗ (66.080)” | p. 28 ✓ “made slightly more edits than participants who did not correctly identify their partner (β3 =150.6 , p<0.05 )” |
+
+*Why E36_main is the main estimate:* Main table with preferred controls.
+
+### E37 — In Ad creation task, Human-AI versus Human-Human on Delegation, for Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E37_main | main | Table 5, col Delegation, row Human-AI | Linear regression with demographic controls and interaction term. |  | 0.483 |  |  |  |  | 2233 | 0.043* | 0.043 | regression_coefficient | outcome_units | 0.02 |  |  |  |  |  | p. 29 ✓ “Human-AI 0.043∗ (0.020)” |  |
+
+*Why E37_main is the main estimate:* Main table with preferred controls.
+
+### E38 — In Ad creation task, Human-AI versus Human-Human on Delegation, for Correctly recognized partner vs Did not recognize partner.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E38_main | main | Table 5, col Delegation, row Human-AI×Recognition | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2233 | 0.056* | 0.056 | regression_coefficient | outcome_units | 0.023 |  |  | <0.05 |  |  | p. 29 ✓ “Human-AI×Recognition 0.056∗ (0.023)” | p. 28 ✓ “They also delegated more (β3 =0.056 , p<0.05 )” |
+
+*Why E38_main is the main estimate:* Main table with preferred controls.
+
+### E39 — In Ad creation task, Human-Human on Individual submissions, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E39_main | main | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2041 | -4.187 *** | -4.187 | regression_coefficient | submissions | 0.847 |  |  | <0.001 |  |  | p. 30 ✓ “Task-Oriented-4.187 ∗∗∗ -0.416∗ -0.267” | p. 28 ✓ “In human-human teams, task-oriented communication is negatively associated with productivity (β=−4.19 , p<0.001 )” |
+
+*Why E39_main is the main estimate:* Main table with preferred controls.
+
+### E40 — In Ad creation task, Human-AI versus Human-Human on Individual submissions, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E40_main | main | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI | Linear regression with demographic controls and interaction term. |  |  |  |  |  |  | 2041 | 4.693 *** | 4.693 | regression_coefficient | submissions | 1.242 |  |  | <0.001 |  |  | p. 30 ✓ “Task-Oriented×H-AI4.693 ∗∗∗ 0.746” | p. 28 ✓ “However, in human-AI teams, the reverse is true: task-oriented communication improves productivity (β=4.69 , p<0.001 )” |
+
+*Why E40_main is the main estimate:* Main table with preferred controls.
+
+### E41 — In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E41_1 | main | Table 6, panel Panel A: Communication, col Text, row Task-Oriented | Linear regression predicting text quality with demographic controls, evaluating the association with task-oriented communication in human-human teams. |  |  |  |  |  |  | 2041 | -0.416∗ | -0.416 | regression_coefficient | outcome_units | 0.166 |  |  | <0.05 |  | ad | p. 30 ✓ “Task-Oriented \| -4.187 ∗∗∗ \| -0.416∗ \| -0.267∗ \| -0.286∗ \| 0.011” | p. 28 ✓ “In human-human teams, task-oriented communication is negatively associated with productivity (β=−4.19 , p<0.001 ), text quality ( β=−0.416 , p<0.05 ), and image quality ( β=−0.267 , p<0.05 ).” |
+
+*Why E41_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E42 — In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E42_1 | main | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI | Linear regression predicting text quality with demographic controls, evaluating the interaction of treatment with task-oriented communication. |  |  |  |  |  |  | 2041 | 0.746∗∗∗ | 0.746 | regression_coefficient | outcome_units | 0.206 |  |  | <0.001 |  | ad | p. 30 ✓ “Task-Oriented×H-AI \| 4.693 ∗∗∗ \| 0.746∗∗∗ \| 0.506∗∗ \| 0.584∗∗∗ \| -0.035” | p. 28 ✓ “However, in human-AI teams, the reverse is true: task-oriented communication improves productivity (β=4.69 , p<0.001 ) and ad quality when working with AI (β=0.746 , p<0.001 for text; β=0.506 , p<0.01 for image; β=0.584 , p<0.001 for click).” |
+
+*Why E42_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E43 — In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E43_1 | main | Table 6, panel Panel A: Communication, col Image, row Task-Oriented | Linear regression predicting image quality with demographic controls, evaluating the association with task-oriented communication in human-human teams. |  |  |  |  |  |  | 2041 | -0.267∗ | -0.267 | regression_coefficient | outcome_units | 0.126 |  |  | <0.05 |  | ad | p. 30 ✓ “Task-Oriented \| -4.187 ∗∗∗ \| -0.416∗ \| -0.267∗ \| -0.286∗ \| 0.011” | p. 28 ✓ “In human-human teams, task-oriented communication is negatively associated with productivity (β=−4.19 , p<0.001 ), text quality ( β=−0.416 , p<0.05 ), and image quality ( β=−0.267 , p<0.05 ).” |
+
+*Why E43_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E44 — In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E44_1 | main | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI | Linear regression predicting image quality with demographic controls, evaluating the interaction of treatment with task-oriented communication. |  |  |  |  |  |  | 2041 | 0.506∗∗ | 0.506 | regression_coefficient | outcome_units | 0.173 |  |  | <0.01 |  | ad | p. 30 ✓ “Task-Oriented×H-AI \| 4.693 ∗∗∗ \| 0.746∗∗∗ \| 0.506∗∗ \| 0.584∗∗∗ \| -0.035” | p. 28 ✓ “However, in human-AI teams, the reverse is true: task-oriented communication improves productivity (β=4.69 , p<0.001 ) and ad quality when working with AI (β=0.746 , p<0.001 for text; β=0.506 , p<0.01 for image; β=0.584 , p<0.001 for click).” |
+
+*Why E44_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E45 — In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E45_1 | main | Table 6, panel Panel A: Communication, col Click, row Task-Oriented | Linear regression predicting estimated click likelihood with demographic controls, evaluating the association with task-oriented communication in human-human teams. |  |  |  |  |  |  | 2041 | -0.286∗ | -0.286 | regression_coefficient | outcome_units | 0.124 |  |  |  |  | ad | p. 30 ✓ “Task-Oriented \| -4.187 ∗∗∗ \| -0.416∗ \| -0.267∗ \| -0.286∗ \| 0.011” |  |
+
+*Why E45_1 is the main estimate:* The specification presented in the main table.
+
+### E46 — In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E46_1 | main | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI | Linear regression predicting estimated click likelihood with demographic controls, evaluating the interaction of treatment with task-oriented communication. |  |  |  |  |  |  | 2041 | 0.584∗∗∗ | 0.584 | regression_coefficient | outcome_units | 0.166 |  |  | <0.001 |  | ad | p. 30 ✓ “Task-Oriented×H-AI \| 4.693 ∗∗∗ \| 0.746∗∗∗ \| 0.506∗∗ \| 0.584∗∗∗ \| -0.035” | p. 28 ✓ “However, in human-AI teams, the reverse is true: task-oriented communication improves productivity (β=4.69 , p<0.001 ) and ad quality when working with AI (β=0.746 , p<0.001 for text; β=0.506 , p<0.01 for image; β=0.584 , p<0.001 for click).” |
+
+*Why E46_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E47 — In Ad creation task, Human-Human on Output diversity, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E47_1 | main | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented | Linear regression predicting output diversity (cosine distance) with demographic controls, evaluating the association with task-oriented communication in human-human teams. |  |  |  |  |  |  | 2030 | 0.011 | 0.011 | regression_coefficient | outcome_units | 0.027 |  |  |  |  |  | p. 30 ✓ “Task-Oriented \| -4.187 ∗∗∗ \| -0.416∗ \| -0.267∗ \| -0.286∗ \| 0.011” |  |
+
+*Why E47_1 is the main estimate:* The specification presented in the main table.
+
+### E48 — In Ad creation task, Human-AI versus Human-Human on Output diversity, for Higher vs lower task-oriented communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E48_1 | main | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI | Linear regression predicting output diversity with demographic controls, evaluating the interaction of treatment with task-oriented communication. |  |  |  |  |  |  | 2030 | -0.035 | -0.035 | regression_coefficient | outcome_units | 0.035 |  |  |  |  |  | p. 30 ✓ “Task-Oriented×H-AI \| 4.693 ∗∗∗ \| 0.746∗∗∗ \| 0.506∗∗ \| 0.584∗∗∗ \| -0.035” |  |
+
+*Why E48_1 is the main estimate:* The specification presented in the main table.
+
+### E49 — In Ad creation task, Human-Human on Individual submissions, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E49_1 | main | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal | Linear regression predicting individual productivity with demographic controls, evaluating the association with interpersonal communication in human-human teams. |  |  |  |  |  |  | 2041 | 4.247∗∗∗ | 4.247 | regression_coefficient | outcome_units | 0.754 |  |  | <0.001 |  |  | p. 30 ✓ “Interpersonal \| 4.247 ∗∗∗ \| 0.269 \| 0.211 \| 0.194 \| 0.014” | p. 28 ✓ “while interpersonal communication is positively associated with productivity in human-human teams (β=4.25 , p<0.001 )” |
+
+*Why E49_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E50 — In Ad creation task, Human-AI versus Human-Human on Individual submissions, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E50_1 | main | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI | Linear regression predicting individual productivity with demographic controls, evaluating the interaction of treatment with interpersonal communication. |  |  |  |  |  |  | 2041 | -4.799∗∗∗ | -4.799 | regression_coefficient | outcome_units | 1.141 |  |  | <0.001 |  |  | p. 30 ✓ “Interpersonal×H-AI \| -4.799 ∗∗∗ \| -0.685∗∗∗ \| -0.581∗∗∗ \| -0.599∗∗∗ \| 0.030” | p. 28 ✓ “it is negatively associated with productivity (β=−4.80 , p<0.001 )” |
+
+*Why E50_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E51 — In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E51_1 | main | Table 6, panel Panel A: Communication, col Text, row Interpersonal | Linear regression predicting text quality with demographic controls, evaluating the association with interpersonal communication in human-human teams. |  |  |  |  |  |  | 2041 | 0.269 | 0.269 | regression_coefficient | outcome_units | 0.156 |  |  |  |  | ad | p. 30 ✓ “Interpersonal \| 4.247 ∗∗∗ \| 0.269 \| 0.211 \| 0.194 \| 0.014” |  |
+
+*Why E51_1 is the main estimate:* The specification presented in the main table.
+
+### E52 — In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E52_1 | main | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI | Linear regression predicting text quality with demographic controls, evaluating the interaction of treatment with interpersonal communication. |  |  |  |  |  |  | 2041 | -0.685∗∗∗ | -0.685 | regression_coefficient | outcome_units | 0.195 |  |  | <0.001 |  | ad | p. 30 ✓ “Interpersonal×H-AI \| -4.799 ∗∗∗ \| -0.685∗∗∗ \| -0.581∗∗∗ \| -0.599∗∗∗ \| 0.030” | p. 28 ✓ “and ad quality in human-AI teams ( β=−0.685 , p<0.001 for text; β=−0.581 , p<0.001 for image; β=−0.599 , p<0.001 for click).” |
+
+*Why E52_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E53 — In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E53_1 | main | Table 6, panel Panel A: Communication, col Image, row Interpersonal | Linear regression predicting image quality with demographic controls, evaluating the association with interpersonal communication in human-human teams. |  |  |  |  |  |  | 2041 | 0.211 | 0.211 | regression_coefficient | outcome_units | 0.118 |  |  |  |  | ad | p. 30 ✓ “Interpersonal \| 4.247 ∗∗∗ \| 0.269 \| 0.211 \| 0.194 \| 0.014” |  |
+
+*Why E53_1 is the main estimate:* The specification presented in the main table.
+
+### E54 — In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E54_1 | main | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI | Linear regression predicting image quality with demographic controls, evaluating the interaction of treatment with interpersonal communication. |  |  |  |  |  |  | 2041 | -0.581∗∗∗ | -0.581 | regression_coefficient | outcome_units | 0.168 |  |  | <0.001 |  | ad | p. 30 ✓ “Interpersonal×H-AI \| -4.799 ∗∗∗ \| -0.685∗∗∗ \| -0.581∗∗∗ \| -0.599∗∗∗ \| 0.030” | p. 28 ✓ “β=−0.581 , p<0.001 for image” |
+
+*Why E54_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E55 — In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E55_1 | main | Table 6, panel Panel A: Communication, col Click, row Interpersonal | Linear regression predicting estimated click likelihood with demographic controls, evaluating the association with interpersonal communication in human-human teams. |  |  |  |  |  |  | 2041 | 0.194 | 0.194 | regression_coefficient | outcome_units | 0.119 |  |  |  |  | ad | p. 30 ✓ “Interpersonal \| 4.247 ∗∗∗ \| 0.269 \| 0.211 \| 0.194 \| 0.014” |  |
+
+*Why E55_1 is the main estimate:* The specification presented in the main table.
+
+### E56 — In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E56_1 | main | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI | Linear regression predicting estimated click likelihood with demographic controls, evaluating the interaction of treatment with interpersonal communication. |  |  |  |  |  |  | 2041 | -0.599∗∗∗ | -0.599 | regression_coefficient | outcome_units | 0.161 |  |  | <0.001 |  | ad | p. 30 ✓ “Interpersonal×H-AI \| -4.799 ∗∗∗ \| -0.685∗∗∗ \| -0.581∗∗∗ \| -0.599∗∗∗ \| 0.030” | p. 28 ✓ “β=−0.599 , p<0.001 for click” |
+
+*Why E56_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E57 — In Ad creation task, Human-Human on Output diversity, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E57_1 | main | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal | Linear regression predicting output diversity with demographic controls, evaluating the association with interpersonal communication in human-human teams. |  |  |  |  |  |  | 2030 | 0.014 | 0.014 | regression_coefficient | outcome_units | 0.026 |  |  |  |  |  | p. 30 ✓ “Interpersonal \| 4.247 ∗∗∗ \| 0.269 \| 0.211 \| 0.194 \| 0.014” |  |
+
+*Why E57_1 is the main estimate:* The specification presented in the main table.
+
+### E58 — In Ad creation task, Human-AI versus Human-Human on Output diversity, for Higher vs lower interpersonal communication.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E58_1 | main | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI | Linear regression predicting output diversity with demographic controls, evaluating the interaction of treatment with interpersonal communication. |  |  |  |  |  |  | 2030 | 0.030 | 0.03 | regression_coefficient | outcome_units | 0.034 |  |  |  |  |  | p. 30 ✓ “Interpersonal×H-AI \| -4.799 ∗∗∗ \| -0.685∗∗∗ \| -0.581∗∗∗ \| -0.599∗∗∗ \| 0.030” |  |
+
+*Why E58_1 is the main estimate:* The specification presented in the main table.
+
+### E59 — In Ad creation task, Human-AI on Individual submissions, for Higher vs lower delegation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E59_1 | main | Table 6, panel Panel B: Task Execution, col Productivity, row Delegation | Linear regression predicting individual productivity with demographic controls, evaluating the association with delegation in human-AI teams. |  |  |  |  |  |  | 1222 | -1.382∗ | -1.382 | regression_coefficient | outcome_units | 0.586 |  |  | <0.05 |  |  | p. 30 ✓ “Delegation \| -1.382 ∗ \| 0.302∗∗∗ \| 0.132 \| 0.178 ∗∗ \| -0.083∗∗∗” | p. 29 ✓ “Notably, delegation is associated with lower productivity (β=−1.38 , p<0.05 )” |
+
+*Why E59_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E60 — In Ad creation task, Human-AI on Human rating of text quality, for Higher vs lower delegation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E60_1 | main | Table 6, panel Panel B: Task Execution, col Text, row Delegation | Linear regression predicting text quality with demographic controls, evaluating the association with delegation in human-AI teams. |  |  |  |  |  |  | 1222 | 0.302∗∗∗ | 0.302 | regression_coefficient | outcome_units | 0.071 |  |  | <0.001 |  | ad | p. 30 ✓ “Delegation \| -1.382 ∗ \| 0.302∗∗∗ \| 0.132 \| 0.178 ∗∗ \| -0.083∗∗∗” | p. 30 ✓ “In human-AI teams, delegation improves text ratings (β=0.302 , p<0.001 ) and click ratings (β=0.178 , p<0.01 ) but has no effect on image ratings ( β=0.132 , n.s.; Table 6, Panel B)” |
+
+*Why E60_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E61 — In Ad creation task, Human-AI on Human rating of image quality, for Higher vs lower delegation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E61_1 | main | Table 6, panel Panel B: Task Execution, col Image, row Delegation | Linear regression predicting image quality with demographic controls, evaluating the association with delegation in human-AI teams. |  |  |  |  |  |  | 1222 | 0.132 | 0.132 | regression_coefficient | outcome_units | 0.069 |  |  |  |  | ad | p. 30 ✓ “Delegation \| -1.382 ∗ \| 0.302∗∗∗ \| 0.132 \| 0.178 ∗∗ \| -0.083∗∗∗” | p. 30 ✓ “In human-AI teams, delegation improves text ratings (β=0.302 , p<0.001 ) and click ratings (β=0.178 , p<0.01 ) but has no effect on image ratings ( β=0.132 , n.s.; Table 6, Panel B)” |
+
+*Why E61_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E62 — In Ad creation task, Human-AI on Human rating of estimated click likelihood, for Higher vs lower delegation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E62_1 | main | Table 6, panel Panel B: Task Execution, col Click, row Delegation | Linear regression predicting estimated click likelihood with demographic controls, evaluating the association with delegation in human-AI teams. |  |  |  |  |  |  | 1222 | 0.178∗∗ | 0.178 | regression_coefficient | outcome_units | 0.065 |  |  | <0.01 |  | ad | p. 30 ✓ “Delegation \| -1.382 ∗ \| 0.302∗∗∗ \| 0.132 \| 0.178 ∗∗ \| -0.083∗∗∗” | p. 30 ✓ “In human-AI teams, delegation improves text ratings (β=0.302 , p<0.001 ) and click ratings (β=0.178 , p<0.01 ) but has no effect on image ratings ( β=0.132 , n.s.; Table 6, Panel B)” |
+
+*Why E62_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E63 — In Ad creation task, Human-AI on Output diversity, for Higher vs lower delegation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E63_1 | main | Table 6, panel Panel B: Task Execution, col Output Diversity, row Delegation | Linear regression predicting output diversity with demographic controls, evaluating the association with delegation in human-AI teams. |  |  |  |  |  |  | 1222 | -0.083∗∗∗ | -0.083 | regression_coefficient | outcome_units | 0.012 |  |  | <0.001 |  |  | p. 30 ✓ “Delegation \| -1.382 ∗ \| 0.302∗∗∗ \| 0.132 \| 0.178 ∗∗ \| -0.083∗∗∗” | p. 29 ✓ “Delegation also reduces output diversity ( β=−0.083 , p<0.001 )” |
+
+*Why E63_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E64 — In Ad creation task, Human-AI on Delegation, for Higher vs lower task-oriented communication.
+
+*No estimate mapped.*
+
+### E65 — In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower image quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E65_1 | main | Table 3, col CPC ($), row Image | Mixed effects regression predicting CPC with campaign random effects and spend control, evaluating the association with human-rated image quality. |  |  |  |  |  |  | 1822 | -0.290∗ | -0.29 | regression_coefficient | outcome_units | 0.132 |  |  |  |  |  | p. 25 ✓ “Image \| -0.290 ∗ \| 0.002 \| -0.002” | p. 24 ✓ “Ads with stronger image quality significantly reduced CPC by $0.29 or 2.5%.” |
+
+*Why E65_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E66 — In Ad creation task, Human-Human on Click-through rate, for Higher vs lower image quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E66_1 | main | Table 3, col CTR (%), row Image | Mixed effects regression predicting CTR with campaign random effects and spend control, evaluating the association with human-rated image quality. |  |  |  |  |  |  | 1962 | 0.002 | 0.002 | regression_coefficient | outcome_units | 0.003 |  |  |  |  |  | p. 25 ✓ “Image \| -0.290 ∗ \| 0.002 \| -0.002” |  |
+
+*Why E66_1 is the main estimate:* The specification presented in the main results table.
+
+### E67 — In Ad creation task, Human-Human on View-through duration, for Higher vs lower image quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E67_1 | main | Table 3, col VTD (log-sec), row Image | Mixed effects regression predicting VTD with campaign random effects and spend control, evaluating the association with human-rated image quality. |  |  |  |  |  |  | 4997 | -0.002 | -0.002 | regression_coefficient | outcome_units | 0.023 |  |  |  |  |  | p. 25 ✓ “Image \| -0.290 ∗ \| 0.002 \| -0.002” |  |
+| E67_2 | robustness | Table I, col VTD (log-sec), row Image | Controls for Human-AI, Click, Text, Spend |  |  |  |  |  |  | 4997 | -0.002 | -0.002 | regression_coefficient | outcome_units | 0.023 |  |  |  |  |  | p. 53 ✓ “Image \| \| -0.003 \| -0.003 \| \| -0.002 \| -0.002” |  |
+| E67_3 | robustness | Table I, col VTD (log-sec), row Image | Controls for Click, Text, Spend |  |  |  |  |  |  | 4997 | -0.002 | -0.002 | regression_coefficient | outcome_units | 0.023 |  |  |  |  |  | p. 53 ✓ “Image \| \| -0.003 \| -0.003 \| \| -0.002 \| -0.002” |  |
+
+*Why E67_1 is the main estimate:* The specification presented in the main results table.
+
+### E68 — In Ad creation task, Human-Human on View-through rate, for Higher vs lower image quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E68_1 | main | Table I, col VTR, row Image | Controls for Human-AI, Click, Text, Spend |  |  |  |  |  |  | 4997 | -0.003 | -0.003 | regression_coefficient | outcome_units | 0.002 |  |  |  |  |  | p. 53 ✓ “Image \| \| -0.003 \| -0.003 \| \| -0.002 \| -0.002” |  |
+| E68_2 | robustness | Table I, col VTR, row Image | Controls for Click, Text, Spend |  |  |  |  |  |  | 4997 | -0.003 | -0.003 | regression_coefficient | outcome_units | 0.002 |  |  |  |  |  | p. 53 ✓ “Image \| \| -0.003 \| -0.003 \| \| -0.002 \| -0.002” |  |
+
+*Why E68_1 is the main estimate:* The specification that matches the primary model including the Human-AI indicator.
+
+### E69 — In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower text quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E69_1 | main | Table 3, col CPC ($), row Text | Mixed effects regression predicting CPC with campaign random effects and spend control, evaluating the association with human-rated text quality. |  |  |  |  |  |  | 1822 | -0.149 | -0.149 | regression_coefficient | outcome_units | 0.116 |  |  |  |  |  | p. 25 ✓ “Text \| -0.149 \| 0.007 ∗∗∗ \| 0.037†” |  |
+
+*Why E69_1 is the main estimate:* The specification presented in the main results table.
+
+### E70 — In Ad creation task, Human-Human on Click-through rate, for Higher vs lower text quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E70_1 | main | Table 3, col CTR (%), row Text | Mixed effects regression predicting CTR with campaign random effects and spend control, evaluating the association with human-rated text quality. |  |  |  |  |  |  | 1962 | 0.007∗∗∗ | 0.007 | regression_coefficient | outcome_units | 0.002 |  |  |  |  |  | p. 25 ✓ “Text \| -0.149 \| 0.007 ∗∗∗ \| 0.037†” | p. 24 ✓ “Text quality increased CTR by a small but statistically significant 0.007%.” |
+
+*Why E70_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E71 — In Ad creation task, Human-Human on View-through duration, for Higher vs lower text quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E71_1 | main | Table 3, col VTD (log-sec), row Text | Mixed effects regression predicting VTD with campaign random effects and spend control, evaluating the association with human-rated text quality. |  |  |  |  |  |  | 4997 | 0.037† | 0.037 | regression_coefficient | outcome_units | 0.019 |  |  | =0.051 |  |  | p. 25 ✓ “Text \| -0.149 \| 0.007 ∗∗∗ \| 0.037†” | p. 24 ✓ “While there was no direct human-AI effect, text quality was associated with longer viewing duration (p = 0.051). On average, one point higher text quality ratings were associated with approximately 4% longer view-through duration.” |
+| E71_2 | robustness | Table I, col VTD (log-sec), row Text | Controls for Human-AI, Click, Image, Spend |  |  |  |  |  |  | 4997 | 0.037† | 0.037 | regression_coefficient | outcome_units | 0.019 |  |  |  |  |  | p. 53 ✓ “Text \| \| 0.002 \| 0.002 \| \| 0.037 † \| 0.037†” |  |
+| E71_3 | robustness | Table I, col VTD (log-sec), row Text | Controls for Click, Image, Spend |  |  |  |  |  |  | 4997 | 0.037† | 0.037 | regression_coefficient | outcome_units | 0.019 |  |  |  |  |  | p. 53 ✓ “Text \| \| 0.002 \| 0.002 \| \| 0.037 † \| 0.037†” |  |
+
+*Why E71_1 is the main estimate:* The specification presented in the main results section and table.
+
+### E72 — In Ad creation task, Human-Human on View-through rate, for Higher vs lower text quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E72_1 | main | Table I, col VTR, row Text | Controls for Human-AI, Click, Image, Spend |  |  |  |  |  |  | 4997 | 0.002 | 0.002 | regression_coefficient | outcome_units | 0.002 |  |  |  |  |  | p. 53 ✓ “Text \| \| 0.002 \| 0.002 \| \| 0.037 † \| 0.037†” |  |
+| E72_2 | robustness | Table I, col VTR, row Text | Controls for Click, Image, Spend |  |  |  |  |  |  | 4997 | 0.002 | 0.002 | regression_coefficient | outcome_units | 0.002 |  |  |  |  |  | p. 53 ✓ “Text \| \| 0.002 \| 0.002 \| \| 0.037 † \| 0.037†” |  |
+
+*Why E72_1 is the main estimate:* The specification that matches the primary model including the Human-AI indicator.
+
+### E73 — In Ad creation task, Human-Human on Cost-per-click, for Higher vs lower estimated click likelihood.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E73_1 | main | Table 3, col CPC ($), row Click | Mixed effects regression predicting CPC with campaign random effects and spend control, evaluating the association with human-rated estimated click likelihood. |  |  |  |  |  |  | 1822 | 0.209 | 0.209 | regression_coefficient | outcome_units | 0.148 |  |  |  |  |  | p. 25 ✓ “Click \| 0.209 \| -0.002 \| -0.008” |  |
+
+*Why E73_1 is the main estimate:* The specification presented in the main results table.
+
+### E74 — In Ad creation task, Human-Human on Click-through rate, for Higher vs lower estimated click likelihood.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E74_1 | main | Table 3, col CTR (%), row Click | Mixed effects regression predicting CTR with campaign random effects and spend control, evaluating the association with human-rated estimated click likelihood. |  |  |  |  |  |  | 1962 | -0.002 | -0.002 | regression_coefficient | outcome_units | 0.003 |  |  |  |  |  | p. 25 ✓ “Click \| 0.209 \| -0.002 \| -0.008” |  |
+
+*Why E74_1 is the main estimate:* The specification presented in the main results table.
+
+### E75 — In Ad creation task, Human-Human on View-through duration, for Higher vs lower estimated click likelihood.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E75_1 | main | Table 3, col VTD (log-sec), row Click | Mixed effects regression predicting VTD with campaign random effects and spend control, evaluating the association with human-rated estimated click likelihood. |  |  |  |  |  |  | 4997 | -0.008 | -0.008 | regression_coefficient | outcome_units | 0.027 |  |  |  |  |  | p. 25 ✓ “Click \| 0.209 \| -0.002 \| -0.008” |  |
+| E75_2 | robustness | Table I, col VTD (log-sec), row Click | Controls for Human-AI, Image, Text, Spend |  |  |  |  |  |  | 4997 | -0.008 | -0.008 | regression_coefficient | outcome_units | 0.027 |  |  |  |  |  | p. 53 ✓ “Click \| \| -0.000 \| -0.000 \| \| -0.008 \| -0.008” |  |
+| E75_3 | robustness | Table I, col VTD (log-sec), row Click | Controls for Image, Text, Spend |  |  |  |  |  |  | 4997 | -0.008 | -0.008 | regression_coefficient | outcome_units | 0.027 |  |  |  |  |  | p. 53 ✓ “Click \| \| -0.000 \| -0.000 \| \| -0.008 \| -0.008” |  |
+
+*Why E75_1 is the main estimate:* The specification presented in the main results table.
+
+### E76 — In Ad creation task, Human-Human on View-through rate, for Higher vs lower estimated click likelihood.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E76_1 | main | Table I, col VTR, row Click | Controls for Human-AI, Image, Text, Spend |  |  |  |  |  |  | 4997 | -0.000 | -0.0 | regression_coefficient | outcome_units | 0.003 |  |  |  |  |  | p. 53 ✓ “Click \| \| -0.000 \| -0.000 \| \| -0.008 \| -0.008” |  |
+| E76_2 | robustness | Table I, col VTR, row Click | Controls for Image, Text, Spend |  |  |  |  |  |  | 4997 | -0.000 | -0.0 | regression_coefficient | outcome_units | 0.003 |  |  |  |  |  | p. 53 ✓ “Click \| \| -0.000 \| -0.000 \| \| -0.008 \| -0.008” |  |
+
+*Why E76_1 is the main estimate:* The specification that matches the primary model including the Human-AI indicator.
+
+### E77 — In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E77_1 | main | Table G, col Text, row # Human Copy Edits | Linear regression predicting human rating of text quality with full covariates, evaluating the association with human copy edits. |  |  |  |  |  |  | 45803 | 0.140∗∗∗ | 0.14 | regression_coefficient | outcome_units | 0.017 |  |  |  |  | ad | p. 51 ✓ “# Human Copy Edits \| \| 0.140 ∗∗∗ \| \| 0.042∗∗ \| \| 0.080∗∗∗” |  |
+
+*Why E77_1 is the main estimate:* The specification presented in the main table with full covariates.
+
+### E78 — In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E78_1 | main | Table G, col Text, row # Human Copy Edits×(H-AI) | Linear regression predicting human rating of text quality with full covariates, evaluating the interaction of treatment with human copy edits. |  |  |  |  |  |  | 45803 | -0.032 | -0.032 | regression_coefficient | outcome_units | 0.027 |  |  |  |  | ad | p. 51 ✓ “# Human Copy Edits×(H-AI) \| \| -0.032 \| \| -0.001 \| \| -0.019” |  |
+
+*Why E78_1 is the main estimate:* The specification presented in the main table with full covariates.
+
+### E79 — In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E79_1 | main | Table G, col Image, row # Human Copy Edits | Linear regression predicting human rating of image quality with full covariates, evaluating the association with human copy edits. |  |  |  |  |  |  | 45803 | 0.042∗∗ | 0.042 | regression_coefficient | outcome_units | 0.014 |  |  |  |  | ad | p. 51 ✓ “# Human Copy Edits \| \| 0.140 ∗∗∗ \| \| 0.042∗∗ \| \| 0.080∗∗∗” |  |
+
+*Why E79_1 is the main estimate:* The specification presented in the main table with full covariates.
+
+### E80 — In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E80_1 | main | Table G, col Image, row # Human Copy Edits×(H-AI) | Linear regression predicting human rating of image quality with full covariates, evaluating the interaction of treatment with human copy edits. |  |  |  |  |  |  | 45803 | -0.001 | -0.001 | regression_coefficient | outcome_units | 0.027 |  |  |  |  | ad | p. 51 ✓ “# Human Copy Edits×(H-AI) \| \| -0.032 \| \| -0.001 \| \| -0.019” |  |
+
+*Why E80_1 is the main estimate:* The specification presented in the main table with full covariates.
+
+### E81 — In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E81_1 | main | Table G, col Click, row # Human Copy Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | 0.080∗∗∗ | 0.08 | regression_coefficient | points | 0.015 |  |  | ∗∗∗ |  | ad level | p. 51 ✓ “\| # Human Copy Edits \|  \| 0.140 ∗∗∗ \|  \| 0.042∗∗ \|  \| 0.080∗∗∗ \|” |  |
+
+*Why E81_1 is the main estimate:* Only estimate provided.
+
+### E82 — In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E82_1 | main | Table G, col Click, row # Human Copy Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | -0.019 | -0.019 | regression_coefficient | points | 0.026 |  |  |  |  | ad level | p. 51 ✓ “\| # Human Copy Edits×(H-AI) \|  \| -0.032 \|  \| -0.001 \|  \| -0.019 \|” |  |
+
+*Why E82_1 is the main estimate:* Only estimate provided.
+
+### E83 — In Ad creation task, Human-Human on Human rating of text quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E83_1 | main | Table G, col Text, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | -2.165 ∗ | -2.165 | regression_coefficient | points | 0.893 |  |  | ∗ |  | ad level | p. 51 ✓ “\| # Human Image Edits \|  \| -2.165 ∗ \|  \| -1.054 \|  \| -0.664 \|” |  |
+
+*Why E83_1 is the main estimate:* Only estimate provided.
+
+### E84 — In Ad creation task, Human-AI versus Human-Human on Human rating of text quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E84_1 | main | Table G, col Text, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | 2.255 ∗ | 2.255 | regression_coefficient | points | 1.004 |  |  | ∗ |  | ad level | p. 51 ✓ “\| # Human Image Edits×(H-AI) \|  \| 2.255 ∗ \|  \| 2.072∗ \|  \| 1.832∗ \|” |  |
+
+*Why E84_1 is the main estimate:* Only estimate provided.
+
+### E85 — In Ad creation task, Human-Human on Human rating of image quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E85_1 | main | Table G, col Image, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | -1.054 | -1.054 | regression_coefficient | points | 0.704 |  |  |  |  | ad level | p. 51 ✓ “\| # Human Image Edits \|  \| -2.165 ∗ \|  \| -1.054 \|  \| -0.664 \|” |  |
+
+*Why E85_1 is the main estimate:* Only estimate provided.
+
+### E86 — In Ad creation task, Human-AI versus Human-Human on Human rating of image quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E86_1 | main | Table G, col Image, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | 2.072∗ | 2.072 | regression_coefficient | points | 0.822 |  |  | ∗ |  | ad level | p. 51 ✓ “\| # Human Image Edits×(H-AI) \|  \| 2.255 ∗ \|  \| 2.072∗ \|  \| 1.832∗ \|” |  |
+
+*Why E86_1 is the main estimate:* Only estimate provided.
+
+### E87 — In Ad creation task, Human-Human on Human rating of estimated click likelihood, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E87_1 | main | Table G, col Click, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | -0.664 | -0.664 | regression_coefficient | points | 0.722 |  |  |  |  | ad level | p. 51 ✓ “\| # Human Image Edits \|  \| -2.165 ∗ \|  \| -1.054 \|  \| -0.664 \|” |  |
+
+*Why E87_1 is the main estimate:* Only estimate provided.
+
+### E88 — In Ad creation task, Human-AI versus Human-Human on Human rating of estimated click likelihood, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E88_1 | main | Table G, col Click, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 45803 | 1.832∗ | 1.832 | regression_coefficient | points | 0.827 |  |  | ∗ |  | ad level | p. 51 ✓ “\| # Human Image Edits×(H-AI) \|  \| 2.255 ∗ \|  \| 2.072∗ \|  \| 1.832∗ \|” |  |
+
+*Why E88_1 is the main estimate:* Only estimate provided.
+
+### E89 — In Ad creation task, Human-Human on AI rating of text quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E89_1 | main | Table H, col Text, row # Human Copy Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -0.004 | -0.004 | regression_coefficient | points | 0.011 |  |  |  |  | ad level | p. 52 ✓ “\| # Human Copy Edits \|  \| -0.004 \|  \| -0.005 \|  \| -0.025 ∗ \|” |  |
+
+*Why E89_1 is the main estimate:* Only estimate provided.
+
+### E90 — In Ad creation task, Human-AI versus Human-Human on AI rating of text quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E90_1 | main | Table H, col Text, row # Human Copy Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -0.038 ∗ | -0.038 | regression_coefficient | points | 0.018 |  |  | ∗ |  | ad level | p. 52 ✓ “\| # Human Copy Edits×(H-AI) \|  \| -0.038 ∗ \|  \| 0.004 \|  \| -0.061 ∗∗∗ \|” |  |
+
+*Why E90_1 is the main estimate:* Only estimate provided.
+
+### E91 — In Ad creation task, Human-Human on AI rating of image quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E91_1 | main | Table H, col Image, row # Human Copy Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -0.005 | -0.005 | regression_coefficient | points | 0.01 |  |  |  |  | ad level | p. 52 ✓ “\| # Human Copy Edits \|  \| -0.004 \|  \| -0.005 \|  \| -0.025 ∗ \|” |  |
+
+*Why E91_1 is the main estimate:* Only estimate provided.
+
+### E92 — In Ad creation task, Human-AI versus Human-Human on AI rating of image quality, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E92_1 | main | Table H, col Image, row # Human Copy Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | 0.004 | 0.004 | regression_coefficient | points | 0.018 |  |  |  |  | ad level | p. 52 ✓ “\| # Human Copy Edits×(H-AI) \|  \| -0.038 ∗ \|  \| 0.004 \|  \| -0.061 ∗∗∗ \|” |  |
+
+*Why E92_1 is the main estimate:* Only estimate provided.
+
+### E93 — In Ad creation task, Human-Human on AI rating of estimated click likelihood, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E93_1 | main | Table H, col Click, row # Human Copy Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -0.025 ∗ | -0.025 | regression_coefficient | points | 0.01 |  |  | ∗ |  | ad level | p. 52 ✓ “\| # Human Copy Edits \|  \| -0.004 \|  \| -0.005 \|  \| -0.025 ∗ \|” |  |
+
+*Why E93_1 is the main estimate:* Only estimate provided.
+
+### E94 — In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood, for Higher vs lower human copy edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E94_1 | main | Table H, col Click, row # Human Copy Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -0.061 ∗∗∗ | -0.061 | regression_coefficient | points | 0.016 |  |  | ∗∗∗ |  | ad level | p. 52 ✓ “\| # Human Copy Edits×(H-AI) \|  \| -0.038 ∗ \|  \| 0.004 \|  \| -0.061 ∗∗∗ \|” |  |
+
+*Why E94_1 is the main estimate:* Only estimate provided.
+
+### E95 — In Ad creation task, Human-Human on AI rating of text quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E95_1 | main | Table H, col Text, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -1.460 ∗∗ | -1.46 | regression_coefficient | points | 0.527 |  |  | ∗∗ |  | ad level | p. 52 ✓ “\| # Human Image Edits \|  \| -1.460 ∗∗ \|  \| -1.909∗∗∗ \|  \| -1.259∗∗ \|” |  |
+
+*Why E95_1 is the main estimate:* Only estimate provided.
+
+### E96 — In Ad creation task, Human-AI versus Human-Human on AI rating of text quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E96_1 | main | Table H, col Text, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | 0.342 | 0.342 | regression_coefficient | points | 0.581 |  |  |  |  | ad level | p. 52 ✓ “\| # Human Image Edits×(H-AI) \|  \| 0.342 \|  \| 2.381 ∗∗∗ \|  \| 0.999∗ \|” |  |
+
+*Why E96_1 is the main estimate:* Only estimate provided.
+
+### E97 — In Ad creation task, Human-Human on AI rating of image quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E97_1 | main | Table H, col Image, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -1.909∗∗∗ | -1.909 | regression_coefficient | points | 0.446 |  |  | ∗∗∗ |  | ad level | p. 52 ✓ “\| # Human Image Edits \|  \| -1.460 ∗∗ \|  \| -1.909∗∗∗ \|  \| -1.259∗∗ \|” |  |
+
+*Why E97_1 is the main estimate:* Only estimate provided.
+
+### E98 — In Ad creation task, Human-AI versus Human-Human on AI rating of image quality, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E98_1 | main | Table H, col Image, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | 2.381 ∗∗∗ | 2.381 | regression_coefficient | points | 0.507 |  |  | ∗∗∗ |  | ad level | p. 52 ✓ “\| # Human Image Edits×(H-AI) \|  \| 0.342 \|  \| 2.381 ∗∗∗ \|  \| 0.999∗ \|” |  |
+
+*Why E98_1 is the main estimate:* Only estimate provided.
+
+### E99 — In Ad creation task, Human-Human on AI rating of estimated click likelihood, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E99_1 | main | Table H, col Click, row # Human Image Edits | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | -1.259∗∗ | -1.259 | regression_coefficient | points | 0.425 |  |  | ∗∗ |  | ad level | p. 52 ✓ “\| # Human Image Edits \|  \| -1.460 ∗∗ \|  \| -1.909∗∗∗ \|  \| -1.259∗∗ \|” |  |
+
+*Why E99_1 is the main estimate:* Only estimate provided.
+
+### E100 — In Ad creation task, Human-AI versus Human-Human on AI rating of estimated click likelihood, for Higher vs lower human image edits.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E100_1 | main | Table H, col Click, row # Human Image Edits×(H-AI) | Regression with demographics and work process covariates |  |  |  |  |  |  | 11024 | 0.999∗ | 0.999 | regression_coefficient | points | 0.477 |  |  | ∗ |  | ad level | p. 52 ✓ “\| # Human Image Edits×(H-AI) \|  \| 0.342 \|  \| 2.381 ∗∗∗ \|  \| 0.999∗ \|” |  |
+
+*Why E100_1 is the main estimate:* Only estimate provided.
+
+### Estimands without a number
+
+- E64: The text states 'We also found that directive communication was positively associated with more delegation' but no number is printed for this effect.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 3, Rows: Image, Text, Click: Observational associations between ad characteristics and field outcomes
-- Table 5, Rows: Human-AI, Recognition: Base terms for the interaction model
-- Table 6, Panel A, Rows: Task-Oriented, Interpersonal: Base terms for the interaction model
-- Table 6, Panel B, Row: Delegation: Observational associations between delegation and outcomes within the Human-AI arm only
-- Table G, Rows: # Submissions, # AI Images Generated, # Human Messages, # Human Copy Edits, # Human Copy Edits×(H-AI), # Human Image Edits, # Human Image Edits×(H-AI): Observational associations of task behaviors with ad quality ratings
-- Table H, Rows: # Submissions, # AI Images Generated, # Human Messages, # Human Copy Edits, # Human Copy Edits×(H-AI), # Human Image Edits, # Human Image Edits×(H-AI): Observational associations of task behaviors with AI quality ratings
-- Table I, Rows: Click, Image, Text, Spend: Observational associations and controls for view-through metrics
+- Table 3, Row Spend, columns CPC ($), CTR (%), VTD (log-sec): Effect of advertising spend on outcomes
+- Table I, Row Spend, all columns: Effect of advertising spend on VTR and VTD
+- Table 5, Row Recognition, all columns: Effect of correct partner recognition in Human-Human teams
+- Table G, Row # Submissions, all columns: Effect of number of submissions on human ratings
+- Table G, Row # AI Images Generated, all columns: Effect of AI images on human ratings
+- Table G, Row # Human Messages, all columns: Effect of human messages on human ratings
+- Table H, Row # Submissions, all columns: Effect of number of submissions on AI ratings
+- Table H, Row # AI Images Generated, all columns: Effect of AI images on AI ratings
+- Table H, Row # Human Messages, all columns: Effect of human messages on AI ratings
+
+*Pass c was asked in 3 request(s) of 40, 40, 20 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 21 ✓) |
+| scale | "micro" (p. 19 ✓) |
 | research_design | "online_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
-| experimental_design | "across_person" (p. 4 ✓) |
+| experimental_design | "across_person" (p. 14 ✓) |
 | unit_of_analysis | "individual" (p. 19 ✓) |
-| data_source | ["experimental_data", "online_platform_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 15 ✓) |
 | period_start_month | 10 |
 | period_end_year | 2025 (p. 19 ✓) |
 | period_end_month | 2 |
 | sample_size | 2234 (p. 15 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
+| preregistration_id | "osf.io/jfzha and osf.io/95dhu" (p. 11 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 16 ✓) |
-| focus_topic | "productivity" (p. 4 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 38 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study consists of an online lab experiment on Prolific to generate ads, followed by a field experiment running the ads on X (formerly Twitter) to evaluate their real-world performance." |
+| focus_topic | "productivity" (p. 3 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 34 ✓) |
+| focus_dimension | ["supply"] (p. 38 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Ad Creation Task" |
-| task_label | "other" [proposed: advertising design] (p. 4 ✓) |
+| task_name | "marketing campaigns for a think tank's year-end annual report" |
+| task_label | "thinking_creatively" (p. 4 ✓) |
 | soc_major_group | "27" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 4 ✓) |
-| task_embodiment | "remote" (p. 21 ✓) |
-| task_notes | "Ads were evaluated post-task by human raters and in an online field experiment on X." |
+| task_structure | "open_ended" (p. 17 ✓) |
+| task_embodiment | "remote" (p. 14 ✓) |
+| task_notes | "Ads were evaluated by human raters, an AI model, and through a field experiment on the X platform." |
 
 **Arm C**
 
@@ -849,17 +1377,18 @@ Screenshot of the ad quality survey interface.
 | arm_id | "C" |
 | arm_label | "Human-Human" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 14 ✓) |
-| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
+| control_type | "no_ai_concurrent" (p. 11 ✓) |
+| sample_population | "participants, representative of the U.S. population" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["US"] (p. 15 ✓) |
 | n_arm | 976 (p. 15 ✓) |
-| arm_description | "Paired with another human participant in the collaborative workspace, with access to all standard tools including Dall-E 3." (p. 14 ✓) |
+| arm_description | "Collaborates with another human participant in real-time." (p. 11 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -870,273 +1399,500 @@ Screenshot of the ad quality survey interface.
 | arm_id | "T1" |
 | arm_label | "Human-AI" |
 | is_baseline | false |
-| control_type | null (p. 14 ✓) |
-| sample_population | "participants, representative of the U.S. population, were recruited through Prolific" (p. 4 ✓) |
+| control_type | null (p. 11 ✓) |
+| sample_population | "participants, representative of the U.S. population" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["US"] (p. 15 ✓) |
 | n_arm | 1258 (p. 15 ✓) |
-| arm_description | "Paired with an AI agent (powered by gpt-4o) in the collaborative workspace, capable of real-time actions and chat." (p. 14 ✓) |
+| arm_description | "Collaborates with an AI agent (gpt-4o) that has full context of the UI and can take actions." (p. 11 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-4o-2024-08-06" (p. 12 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | true (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 4 ✓) |
+| ai_role | "ai_as_counterpart" (p. 6 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | true (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 95 result row(s) (43 reference-arm rows, 86 marked main). Quotes found: 190/190.
+1 task(s), 2 arm(s), 216 result row(s) (99 reference-arm rows, 198 marked main). Quotes found: 333/339.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Productivity (Individual) | full sample |  | reference | ✓ |  | 4.601 |  |  |  |  | Table 2, col Productivity, row Human-AI |
-| T1 | T1 | C | Productivity (Individual) | full sample |  | main | ✓ |  |  |  | 1.954 ∗∗∗ | 0.197 | <0.001 | Table 2, col Productivity, row Human-AI |
-| T1 | T1 | C | Productivity (Individual) | full sample |  | robustness |  |  |  |  | 1.925∗∗∗ | 0.197 | <0.001 | Table B, col Individual, row Human-AI |
-| T1 | C |  | Productivity (Individual) | by Task-Oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI |
-| T1 | T1 | C | Productivity (Individual) | by Task-Oriented communication |  | main | ✓ |  |  |  | 4.693 ∗∗∗ | 1.242 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI |
-| T1 | C |  | Productivity (Individual) | by Interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI |
-| T1 | T1 | C | Productivity (Individual) | by Interpersonal communication |  | main | ✓ |  |  |  | -4.799 ∗∗∗ | 1.141 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI |
-| T1 | C |  | Text Quality (Human) | full sample |  | reference | ✓ |  | 5.011 |  |  |  |  | Table 2, col Text, row Human-AI |
-| T1 | T1 | C | Text Quality (Human) | full sample |  | main | ✓ |  |  |  | 0.327∗∗∗ | 0.024 | <0.001 | Table 2, col Text, row Human-AI |
-| T1 | T1 | C | Text Quality (Human) | full sample |  | robustness |  |  |  |  | 0.432∗∗∗ | 0.052 | <0.001 | Table G, col Text, row Human-AI |
-| T1 | C |  | Text Quality (Human) | by Task-Oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI |
-| T1 | T1 | C | Text Quality (Human) | by Task-Oriented communication |  | main | ✓ |  |  |  | 0.746∗∗∗ | 0.206 | <0.001 | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI |
-| T1 | C |  | Text Quality (Human) | by Interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI |
-| T1 | T1 | C | Text Quality (Human) | by Interpersonal communication |  | main | ✓ |  |  |  | -0.685∗∗∗ | 0.195 | <0.001 | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI |
-| T1 | C |  | Image Quality (Human) | full sample |  | reference | ✓ |  | 4.666 |  |  |  |  | Table 2, col Image, row Human-AI |
-| T1 | T1 | C | Image Quality (Human) | full sample |  | main | ✓ |  |  |  | -0.133∗∗∗ | 0.021 | <0.001 | Table 2, col Image, row Human-AI |
-| T1 | T1 | C | Image Quality (Human) | full sample |  | robustness |  |  |  |  | -0.165∗∗∗ | 0.044 | <0.001 | Table G, col Image, row Human-AI |
-| T1 | C |  | Image Quality (Human) | by Task-Oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI |
-| T1 | T1 | C | Image Quality (Human) | by Task-Oriented communication |  | main | ✓ |  |  |  | 0.506∗∗ | 0.173 | <0.01 | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI |
-| T1 | C |  | Image Quality (Human) | by Interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI |
-| T1 | T1 | C | Image Quality (Human) | by Interpersonal communication |  | main | ✓ |  |  |  | -0.581∗∗∗ | 0.168 | <0.001 | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI |
-| T1 | C |  | Click Likelihood (Human) | full sample |  | reference | ✓ |  | 3.698 |  |  |  |  | Table 2, col Click, row Human-AI |
-| T1 | T1 | C | Click Likelihood (Human) | full sample |  | main | ✓ |  |  |  | -0.013 | 0.021 |  | Table 2, col Click, row Human-AI |
-| T1 | T1 | C | Click Likelihood (Human) | full sample |  | robustness |  |  |  |  | 0.027 | 0.044 |  | Table G, col Click, row Human-AI |
-| T1 | C |  | Click Likelihood (Human) | by Task-Oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI |
-| T1 | T1 | C | Click Likelihood (Human) | by Task-Oriented communication |  | main | ✓ |  |  |  | 0.584∗∗∗ | 0.166 | <0.001 | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI |
-| T1 | C |  | Click Likelihood (Human) | by Interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI |
-| T1 | T1 | C | Click Likelihood (Human) | by Interpersonal communication |  | main | ✓ |  |  |  | -0.599∗∗∗ | 0.161 | <0.001 | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI |
-| T1 | C |  | Output Diversity | full sample |  | reference | ✓ |  | 0.303 |  |  |  |  | Table 2, col Output Diversity, row Human-AI |
-| T1 | T1 | C | Output Diversity | full sample |  | main | ✓ |  |  |  | -0.094 ∗∗∗ | 0.006 | <0.001 | Table 2, col Output Diversity, row Human-AI |
-| T1 | C |  | Output Diversity | by Task-Oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI |
-| T1 | T1 | C | Output Diversity | by Task-Oriented communication |  | main | ✓ |  |  |  | -0.035 | 0.035 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI |
-| T1 | C |  | Output Diversity | by Interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
-| T1 | T1 | C | Output Diversity | by Interpersonal communication |  | main | ✓ |  |  |  | 0.030 | 0.034 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
-| T1 | C |  | Cost-per-click (CPC) | full sample |  | reference | ✓ |  | 11.628 |  |  |  |  | Table 3, col CPC ($), row Human-AI |
-| T1 | T1 | C | Cost-per-click (CPC) | full sample |  | main | ✓ |  |  |  | 0.122 | 0.213 |  | Table 3, col CPC ($), row Human-AI |
-| T1 | C |  | Click-through rate (CTR) | full sample |  | reference | ✓ |  | -0.028 |  |  |  |  | Table 3, col CTR (%), row Human-AI |
-| T1 | T1 | C | Click-through rate (CTR) | full sample |  | main | ✓ |  |  |  | -0.000 | 0.004 |  | Table 3, col CTR (%), row Human-AI |
-| T1 | C |  | View-through duration (VTD) | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table 3, col VTD (log-sec), row Human-AI |
-| T1 | T1 | C | View-through duration (VTD) | full sample |  | main | ✓ |  |  |  | 0.002 | 0.038 |  | Table 3, col VTD (log-sec), row Human-AI |
-| T1 | T1 | C | View-through duration (VTD) | full sample |  | robustness |  |  |  |  | 0.012 | 0.037 |  | Table I, col VTD (log-sec), row Human-AI |
-| T1 | C |  | View-through rate (VTR) | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table I, col VTR, row Human-AI |
-| T1 | T1 | C | View-through rate (VTR) | full sample |  | main | ✓ |  |  |  | -0.000 | 0.004 |  | Table I, col VTR, row Human-AI |
-| T1 | T1 | C | View-through rate (VTR) | full sample |  | robustness |  |  |  |  | 0.001 | 0.004 |  | Table I, col VTR, row Human-AI |
-| T1 | C |  | Message Count | full sample |  | reference | ✓ |  | 20.296 |  |  |  |  | Table 4, col Count, row Human-AI |
-| T1 | T1 | C | Message Count | full sample |  | main | ✓ |  |  |  | 12.580 ∗∗∗ | 0.843 | <0.001 | Table 4, col Count, row Human-AI |
-| T1 | C |  | Message Count | by Recognition |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Count, row Human-AI×Recognition |
-| T1 | T1 | C | Message Count | by Recognition |  | main | ✓ |  |  |  | 11.453 ∗∗∗ | 1.676 | <0.001 | Table 5, col Count, row Human-AI×Recognition |
-| T1 | C |  | Task-Oriented Messages | full sample |  | reference | ✓ |  | 0.362 |  |  |  |  | Table 4, col Task-Oriented, row Human-AI |
-| T1 | T1 | C | Task-Oriented Messages | full sample |  | main | ✓ |  |  |  | 0.090∗∗∗ | 0.008 | <0.001 | Table 4, col Task-Oriented, row Human-AI |
-| T1 | C |  | Task-Oriented Messages | by Recognition |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Task-Oriented, row Human-AI×Recognition |
-| T1 | T1 | C | Task-Oriented Messages | by Recognition |  | main | ✓ |  |  |  | 0.061∗∗∗ | 0.018 | <0.001 | Table 5, col Task-Oriented, row Human-AI×Recognition |
-| T1 | C |  | Interpersonal Messages | full sample |  | reference | ✓ |  | 0.58 |  |  |  |  | Table 4, col Interpersonal, row Human-AI |
-| T1 | T1 | C | Interpersonal Messages | full sample |  | main | ✓ |  |  |  | -0.107∗∗∗ | 0.008 | <0.001 | Table 4, col Interpersonal, row Human-AI |
-| T1 | C |  | Interpersonal Messages | by Recognition |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Interpersonal, row Human-AI×Recognition |
-| T1 | T1 | C | Interpersonal Messages | by Recognition |  | main | ✓ |  |  |  | -0.059∗∗ | 0.019 | <0.01 | Table 5, col Interpersonal, row Human-AI×Recognition |
-| T1 | C |  | Copy Edits | full sample |  | reference | ✓ |  | 1676.458 |  |  |  |  | Table 4, col Copy Edits, row Human-AI |
-| T1 | T1 | C | Copy Edits | full sample |  | main | ✓ |  |  |  | -1032.406∗∗∗ | 33.588 | <0.001 | Table 4, col Copy Edits, row Human-AI |
-| T1 | C |  | Copy Edits | by Recognition |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Copy Edits, row Human-AI×Recognition |
-| T1 | T1 | C | Copy Edits | by Recognition |  | main | ✓ |  |  |  | 150.632∗ | 66.08 | <0.05 | Table 5, col Copy Edits, row Human-AI×Recognition |
+| T1 | C |  | Team submissions | full sample |  | reference | ✓ |  | 7.623 |  |  |  |  | Table B, col Team, row Human-AI |
+| T1 | T1 | C | Team submissions | full sample |  | main | ✓ |  |  |  | -1.847 *** | 0.315 |  | Table B, col Team, row Human-AI |
+| T1 | C |  | Individual submissions | full sample |  | reference | ✓ |  | 4.601 |  |  |  |  | Table 2, col Productivity, row Human-AI |
+| T1 | T1 | C | Individual submissions | full sample |  | main | ✓ |  |  |  | 1.954 *** | 0.197 |  | Table 2, col Productivity, row Human-AI |
+| T1 | T1 | C | Individual submissions | full sample |  | supporting |  |  |  |  | 1.925*** | 0.197 |  | Table B, col Individual, row Human-AI |
+| T1 | C |  | Human rating of text quality | full sample |  | reference | ✓ |  | 5.011 |  |  |  |  | Table 2, col Text, row Human-AI |
+| T1 | T1 | C | Human rating of text quality | full sample |  | main | ✓ |  |  |  | 0.327*** | 0.024 |  | Table 2, col Text, row Human-AI |
+| T1 | T1 | C | Human rating of text quality | full sample |  | robustness |  |  |  |  | 0.432*** | 0.052 |  | Table G, col Text, row Human-AI |
+| T1 | C |  | Human rating of image quality | full sample |  | reference | ✓ |  | 4.666 |  |  |  |  | Table 2, col Image, row Human-AI |
+| T1 | T1 | C | Human rating of image quality | full sample |  | main | ✓ |  |  |  | -0.133*** | 0.021 |  | Table 2, col Image, row Human-AI |
+| T1 | T1 | C | Human rating of image quality | full sample |  | robustness |  |  |  |  | -0.165*** | 0.044 |  | Table G, col Image, row Human-AI |
+| T1 | C |  | Human rating of estimated click likelihood | full sample |  | reference | ✓ |  | 3.698 |  |  |  |  | Table 2, col Click, row Human-AI |
+| T1 | T1 | C | Human rating of estimated click likelihood | full sample |  | main | ✓ |  |  |  | -0.013 | 0.021 |  | Table 2, col Click, row Human-AI |
+| T1 | T1 | C | Human rating of estimated click likelihood | full sample |  | robustness |  |  |  |  | 0.027 | 0.044 |  | Table G, col Click, row Human-AI |
+| T1 | C |  | Output diversity | full sample |  | reference | ✓ |  | 0.303 |  |  |  |  | Table 2, col Output Diversity, row Human-AI |
+| T1 | T1 | C | Output diversity | full sample |  | main | ✓ |  |  |  | -0.094 *** | 0.006 | <0.001 | Table 2, col Output Diversity, row Human-AI |
+| T1 | C |  | Cost-per-click | full sample |  | reference | ✓ |  | 11.628 |  |  |  |  | Table 3, col CPC ($), row Human-AI |
+| T1 | T1 | C | Cost-per-click | full sample |  | main | ✓ |  |  |  | 0.122 | 0.213 |  | Table 3, col CPC ($), row Human-AI |
+| T1 | C |  | Click-through rate | full sample |  | reference | ✓ |  | -0.028 |  |  |  |  | Table 3, col CTR (%), row Human-AI |
+| T1 | T1 | C | Click-through rate | full sample |  | main | ✓ |  |  |  | -0.000 | 0.004 |  | Table 3, col CTR (%), row Human-AI |
+| T1 | C |  | View-through duration | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table 3, col VTD (log-sec), row Human-AI |
+| T1 | T1 | C | View-through duration | full sample |  | main | ✓ |  |  |  | 0.002 | 0.038 |  | Table 3, col VTD (log-sec), row Human-AI |
+| T1 | T1 | C | View-through duration | full sample |  | robustness |  |  |  |  | 0.012 | 0.037 |  | Table I, col VTD (log-sec), row Human-AI |
+| T1 | C |  | View-through rate | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table I, col VTR, row Human-AI |
+| T1 | T1 | C | View-through rate | full sample |  | main | ✓ |  |  |  | 0.001 | 0.004 |  | Table I, col VTR, row Human-AI |
+| T1 | T1 | C | View-through rate | full sample |  | supporting |  |  |  |  | -0.000 | 0.004 |  | Table I, col VTR, row Human-AI |
+| T1 | C |  | Message count | full sample |  | reference | ✓ |  | 20.296 |  |  |  |  | Table 4, col Count, row Human-AI |
+| T1 | T1 | C | Message count | full sample |  | main | ✓ |  |  |  | 12.580 *** | 0.843 |  | Table 4, col Count, row Human-AI |
+| T1 | C |  | Task-oriented messages | full sample |  | reference | ✓ |  | 0.362 |  |  |  |  | Table 4, col Task-Oriented, row Human-AI |
+| T1 | T1 | C | Task-oriented messages | full sample |  | main | ✓ |  |  |  | 0.090*** | 0.008 |  | Table 4, col Task-Oriented, row Human-AI |
+| T1 | C |  | Interpersonal messages | full sample |  | reference | ✓ |  | 0.58 |  |  |  |  | Table 4, col Interpersonal, row Human-AI |
+| T1 | T1 | C | Interpersonal messages | full sample |  | main | ✓ |  |  |  | -0.107*** | 0.008 |  | Table 4, col Interpersonal, row Human-AI |
+| T1 | C |  | Content messages | full sample |  | reference | ✓ |  | 0.179 |  |  |  |  | Table D, col Content, row Human-AI |
+| T1 | T1 | C | Content messages | full sample |  | main | ✓ |  |  |  | 0.048 *** | 0.006 |  | Table D, col Content, row Human-AI |
+| T1 | C |  | Process messages | full sample |  | reference | ✓ |  | 0.187 |  |  |  |  | Table D, col Process, row Human-AI |
+| T1 | T1 | C | Process messages | full sample |  | main | ✓ |  |  |  | 0.040*** | 0.006 |  | Table D, col Process, row Human-AI |
+| T1 | C |  | Emotional messages | full sample |  | reference | ✓ |  | 0.195 |  |  |  |  | Table D, col Emotional, row Human-AI |
+| T1 | T1 | C | Emotional messages | full sample |  | main | ✓ |  |  |  | -0.044*** | 0.005 |  | Table D, col Emotional, row Human-AI |
+| T1 | C |  | Social messages | full sample |  | reference | ✓ |  | 0.391 |  |  |  |  | Table D, col Social, row Human-AI |
+| T1 | T1 | C | Social messages | full sample |  | main | ✓ |  |  |  | -0.067*** | 0.007 |  | Table D, col Social, row Human-AI |
+| T1 | C |  | Feedback messages | full sample |  | reference | ✓ |  | 0.048 |  |  |  |  | Table D, col Feedback, row Human-AI |
+| T1 | T1 | C | Feedback messages | full sample |  | main | ✓ |  |  |  | 0.022*** | 0.003 |  | Table D, col Feedback, row Human-AI |
+| T1 | C |  | Copy edits | full sample |  | reference | ✓ |  | 1676.458 |  |  |  |  | Table 4, col Copy Edits, row Human-AI |
+| T1 | T1 | C | Copy edits | full sample |  | main | ✓ |  |  |  | -1032.406*** | 33.588 |  | Table 4, col Copy Edits, row Human-AI |
 | T1 | C |  | Delegation | full sample |  | reference | ✓ |  | 0.478 |  |  |  |  | Table 4, col Delegation, row Human-AI |
-| T1 | T1 | C | Delegation | full sample |  | main | ✓ |  |  |  | 0.083∗∗∗ | 0.01 | <0.001 | Table 4, col Delegation, row Human-AI |
-| T1 | C |  | Delegation | by Recognition |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Delegation, row Human-AI×Recognition |
-| T1 | T1 | C | Delegation | by Recognition |  | main | ✓ |  |  |  | 0.056∗ | 0.023 | <0.05 | Table 5, col Delegation, row Human-AI×Recognition |
-| T1 | C |  | Image Edits | full sample |  | reference | ✓ |  | 28.397 |  |  |  |  | Table C, col Image Edits, row Human-AI |
-| T1 | T1 | C | Image Edits | full sample |  | main | ✓ |  |  |  | 6.592∗∗∗ | 0.931 | <0.001 | Table C, col Image Edits, row Human-AI |
-| T1 | C |  | AI Images Generated | full sample |  | reference | ✓ |  | 6.067 |  |  |  |  | Table C, col AI Images, row Human-AI |
-| T1 | T1 | C | AI Images Generated | full sample |  | main | ✓ |  |  |  | 0.328 | 0.219 |  | Table C, col AI Images, row Human-AI |
-| T1 | C |  | Content Messages | full sample |  | reference | ✓ |  | 0.179 |  |  |  |  | Table D, col Content, row Human-AI |
-| T1 | T1 | C | Content Messages | full sample |  | main | ✓ |  |  |  | 0.048 ∗∗∗ | 0.006 | <0.001 | Table D, col Content, row Human-AI |
-| T1 | C |  | Process Messages | full sample |  | reference | ✓ |  | 0.187 |  |  |  |  | Table D, col Process, row Human-AI |
-| T1 | T1 | C | Process Messages | full sample |  | main | ✓ |  |  |  | 0.040∗∗∗ | 0.006 | <0.001 | Table D, col Process, row Human-AI |
-| T1 | C |  | Emotional Messages | full sample |  | reference | ✓ |  | 0.195 |  |  |  |  | Table D, col Emotional, row Human-AI |
-| T1 | T1 | C | Emotional Messages | full sample |  | main | ✓ |  |  |  | -0.044∗∗∗ | 0.005 | <0.001 | Table D, col Emotional, row Human-AI |
-| T1 | C |  | Social Messages | full sample |  | reference | ✓ |  | 0.391 |  |  |  |  | Table D, col Social, row Human-AI |
-| T1 | T1 | C | Social Messages | full sample |  | main | ✓ |  |  |  | -0.067∗∗∗ | 0.007 | <0.001 | Table D, col Social, row Human-AI |
-| T1 | C |  | Feedback Messages | full sample |  | reference | ✓ |  | 0.048 |  |  |  |  | Table D, col Feedback, row Human-AI |
-| T1 | T1 | C | Feedback Messages | full sample |  | main | ✓ |  |  |  | 0.022∗∗∗ | 0.003 | <0.001 | Table D, col Feedback, row Human-AI |
-| T1 | C |  | Productivity (Team) | full sample |  | reference | ✓ |  | 7.623 |  |  |  |  | Table B, col Team, row Human-AI |
-| T1 | T1 | C | Productivity (Team) | full sample |  | main | ✓ |  |  |  | -1.847 ∗∗∗ | 0.315 | <0.001 | Table B, col Team, row Human-AI |
-| T1 | C |  | Headline Completion | full sample |  | reference | ✓ |  | 0.808 |  |  |  |  | Table E, col Headline, row Human-AI |
-| T1 | T1 | C | Headline Completion | full sample |  | main | ✓ |  |  |  | 0.150 ∗∗∗ | 0.014 | <0.001 | Table E, col Headline, row Human-AI |
-| T1 | C |  | Primary Text Completion | full sample |  | reference | ✓ |  | 0.769 |  |  |  |  | Table E, col Primary Text, row Human-AI |
-| T1 | T1 | C | Primary Text Completion | full sample |  | main | ✓ |  |  |  | 0.169∗∗∗ | 0.014 | <0.001 | Table E, col Primary Text, row Human-AI |
-| T1 | C |  | Description Completion | full sample |  | reference | ✓ |  | 0.719 |  |  |  |  | Table E, col Description, row Human-AI |
-| T1 | T1 | C | Description Completion | full sample |  | main | ✓ |  |  |  | 0.161∗∗∗ | 0.015 | <0.001 | Table E, col Description, row Human-AI |
-| T1 | C |  | Text Quality (AI) | full sample |  | reference | ✓ |  | 5.463 |  |  |  |  | Table H, col Text, row Human-AI |
-| T1 | T1 | C | Text Quality (AI) | full sample |  | main | ✓ |  |  |  | 0.128 ∗∗∗ | 0.015 | <0.001 | Table H, col Text, row Human-AI |
-| T1 | T1 | C | Text Quality (AI) | full sample |  | robustness |  |  |  |  | 0.120∗∗∗ | 0.031 | <0.001 | Table H, col Text, row Human-AI |
-| T1 | C |  | Image Quality (AI) | full sample |  | reference | ✓ |  | 6.494 |  |  |  |  | Table H, col Image, row Human-AI |
-| T1 | T1 | C | Image Quality (AI) | full sample |  | main | ✓ |  |  |  | -0.011 | 0.015 |  | Table H, col Image, row Human-AI |
-| T1 | T1 | C | Image Quality (AI) | full sample |  | robustness |  |  |  |  | -0.114 ∗∗∗ | 0.03 | <0.001 | Table H, col Image, row Human-AI |
-| T1 | C |  | Click Likelihood (AI) | full sample |  | reference | ✓ |  | 5.281 |  |  |  |  | Table H, col Click, row Human-AI |
-| T1 | T1 | C | Click Likelihood (AI) | full sample |  | main | ✓ |  |  |  | 0.071∗∗∗ | 0.013 | <0.001 | Table H, col Click, row Human-AI |
-| T1 | T1 | C | Click Likelihood (AI) | full sample |  | robustness |  |  |  |  | 0.040 | 0.027 |  | Table H, col Click, row Human-AI |
+| T1 | T1 | C | Delegation | full sample |  | main | ✓ |  |  |  | 0.083*** | 0.01 | <0.001 | Table 4, col Delegation, row Human-AI |
+| T1 | C |  | Image edits | full sample |  | reference | ✓ |  | 28.397 |  |  |  |  | Table C, col Image Edits, row Human-AI |
+| T1 | T1 | C | Image edits | full sample |  | main | ✓ |  |  |  | 6.592*** | 0.931 |  | Table C, col Image Edits, row Human-AI |
+| T1 | C |  | AI image generations | full sample |  | reference | ✓ |  | 6.067 |  |  |  |  | Table C, col AI Images, row Human-AI |
+| T1 | T1 | C | AI image generations | full sample |  | main | ✓ |  |  |  | 0.328 | 0.219 |  | Table C, col AI Images, row Human-AI |
+| T1 | C |  | Headline completion | full sample |  | reference | ✓ |  | 0.808 |  |  |  |  | Table E, col Headline, row Human-AI |
+| T1 | T1 | C | Headline completion | full sample |  | main | ✓ |  |  |  | 0.150 *** | 0.014 |  | Table E, col Headline, row Human-AI |
+| T1 | C |  | Primary text completion | full sample |  | reference | ✓ |  | 0.769 |  |  |  |  | Table E, col Primary Text, row Human-AI |
+| T1 | T1 | C | Primary text completion | full sample |  | main | ✓ |  |  |  | 0.169*** | 0.014 |  | Table E, col Primary Text, row Human-AI |
+| T1 | C |  | Description completion | full sample |  | reference | ✓ |  | 0.719 |  |  |  |  | Table E, col Description, row Human-AI |
+| T1 | T1 | C | Description completion | full sample |  | main | ✓ |  |  |  | 0.161*** | 0.015 |  | Table E, col Description, row Human-AI |
+| T1 | C |  | AI rating of text quality | full sample |  | reference | ✓ |  | 5.463 |  |  |  |  | Table H, col Text, row Human-AI |
+| T1 | T1 | C | AI rating of text quality | full sample |  | main | ✓ |  |  |  | 0.128 *** | 0.015 |  | Table H, col Text, row Human-AI |
+| T1 | T1 | C | AI rating of text quality | full sample |  | robustness |  |  |  |  | 0.120*** | 0.031 |  | Table H, col Text, row Human-AI |
+| T1 | C |  | AI rating of image quality | full sample |  | reference | ✓ |  | 6.494 |  |  |  |  | Table H, col Image, row Human-AI |
+| T1 | T1 | C | AI rating of image quality | full sample |  | main | ✓ |  |  |  | -0.011 | 0.015 |  | Table H, col Image, row Human-AI |
+| T1 | T1 | C | AI rating of image quality | full sample |  | robustness |  |  |  |  | -0.114 *** | 0.03 |  | Table H, col Image, row Human-AI |
+| T1 | C |  | AI rating of estimated click likelihood | full sample |  | reference | ✓ |  | 5.281 |  |  |  |  | Table H, col Click, row Human-AI |
+| T1 | T1 | C | AI rating of estimated click likelihood | full sample |  | main | ✓ |  |  |  | 0.071*** | 0.013 |  | Table H, col Click, row Human-AI |
+| T1 | T1 | C | AI rating of estimated click likelihood | full sample |  | robustness |  |  |  |  | 0.040 | 0.027 |  | Table H, col Click, row Human-AI |
+| T1 | C |  | Message count | Did not recognize partner |  | reference | ✓ |  | 17.069 |  |  |  |  | Table 5, col Count, row Human-AI |
+| T1 | T1 | C | Message count | Did not recognize partner |  | main | ✓ |  |  |  | 3.280 * | 1.317 |  | Table 5, col Count, row Human-AI |
+| T1 | C |  | Message count | Correctly recognized partner vs Did not recognize partner |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Count, row Human-AI×Recognition |
+| T1 | T1 | C | Message count | Correctly recognized partner vs Did not recognize partner |  | main | ✓ |  |  |  | 11.453 *** | 1.676 | <0.001 | Table 5, col Count, row Human-AI×Recognition |
+| T1 | C |  | Task-oriented messages | Did not recognize partner |  | reference | ✓ |  | 0.371 |  |  |  |  | Table 5, col Task-Oriented, row Human-AI |
+| T1 | T1 | C | Task-oriented messages | Did not recognize partner |  | main | ✓ |  |  |  | 0.044** | 0.016 |  | Table 5, col Task-Oriented, row Human-AI |
+| T1 | C |  | Task-oriented messages | Correctly recognized partner vs Did not recognize partner |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Task-Oriented, row Human-AI×Recognition |
+| T1 | T1 | C | Task-oriented messages | Correctly recognized partner vs Did not recognize partner |  | main | ✓ |  |  |  | 0.061*** | 0.018 | <0.001 | Table 5, col Task-Oriented, row Human-AI×Recognition |
+| T1 | C |  | Interpersonal messages | Did not recognize partner |  | reference | ✓ |  | 0.584 |  |  |  |  | Table 5, col Interpersonal, row Human-AI |
+| T1 | T1 | C | Interpersonal messages | Did not recognize partner |  | main | ✓ |  |  |  | -0.066*** | 0.016 |  | Table 5, col Interpersonal, row Human-AI |
+| T1 | C |  | Interpersonal messages | Correctly recognized partner vs Did not recognize partner |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Interpersonal, row Human-AI×Recognition |
+| T1 | T1 | C | Interpersonal messages | Correctly recognized partner vs Did not recognize partner |  | main | ✓ |  |  |  | -0.059** | 0.019 | <0.01 | Table 5, col Interpersonal, row Human-AI×Recognition |
+| T1 | C |  | Copy edits | Did not recognize partner |  | reference | ✓ |  | 1632.538 |  |  |  |  | Table 5, col Copy Edits, row Human-AI |
+| T1 | T1 | C | Copy edits | Did not recognize partner |  | main | ✓ |  |  |  | -1155.053*** | 48.054 | <0.001 | Table 5, col Copy Edits, row Human-AI |
+| T1 | C |  | Copy edits | Correctly recognized partner vs Did not recognize partner |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Copy Edits, row Human-AI×Recognition |
+| T1 | T1 | C | Copy edits | Correctly recognized partner vs Did not recognize partner |  | main | ✓ |  |  |  | 150.632* | 66.08 | <0.05 | Table 5, col Copy Edits, row Human-AI×Recognition |
+| T1 | C |  | Delegation | Did not recognize partner |  | reference | ✓ |  | 0.483 |  |  |  |  | Table 5, col Delegation, row Human-AI |
+| T1 | T1 | C | Delegation | Did not recognize partner |  | main | ✓ |  |  |  | 0.043* | 0.02 |  | Table 5, col Delegation, row Human-AI |
+| T1 | C |  | Delegation | Correctly recognized partner vs Did not recognize partner |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Delegation, row Human-AI×Recognition |
+| T1 | T1 | C | Delegation | Correctly recognized partner vs Did not recognize partner |  | main | ✓ |  |  |  | 0.056* | 0.023 | <0.05 | Table 5, col Delegation, row Human-AI×Recognition |
+| T1 | null |  | Individual submissions | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented |
+| T1 | C | null | Individual submissions | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | -4.187 *** | 0.847 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented |
+| T1 | C |  | Individual submissions | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI |
+| T1 | T1 | C | Individual submissions | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | 4.693 *** | 1.242 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Task-Oriented×H-AI |
+| T1 | null |  | Human rating of text quality | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Task-Oriented |
+| T1 | C | null | Human rating of text quality | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | -0.416∗ | 0.166 | <0.05 | Table 6, panel Panel A: Communication, col Text, row Task-Oriented |
+| T1 | C |  | Human rating of text quality | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI |
+| T1 | T1 | C | Human rating of text quality | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | 0.746∗∗∗ | 0.206 | <0.001 | Table 6, panel Panel A: Communication, col Text, row Task-Oriented×H-AI |
+| T1 | null |  | Human rating of image quality | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Task-Oriented |
+| T1 | C | null | Human rating of image quality | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | -0.267∗ | 0.126 | <0.05 | Table 6, panel Panel A: Communication, col Image, row Task-Oriented |
+| T1 | C |  | Human rating of image quality | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI |
+| T1 | T1 | C | Human rating of image quality | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | 0.506∗∗ | 0.173 | <0.01 | Table 6, panel Panel A: Communication, col Image, row Task-Oriented×H-AI |
+| T1 | null |  | Human rating of estimated click likelihood | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Task-Oriented |
+| T1 | C | null | Human rating of estimated click likelihood | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | -0.286∗ | 0.124 |  | Table 6, panel Panel A: Communication, col Click, row Task-Oriented |
+| T1 | C |  | Human rating of estimated click likelihood | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI |
+| T1 | T1 | C | Human rating of estimated click likelihood | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | 0.584∗∗∗ | 0.166 | <0.001 | Table 6, panel Panel A: Communication, col Click, row Task-Oriented×H-AI |
+| T1 | null |  | Output diversity | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented |
+| T1 | C | null | Output diversity | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | 0.011 | 0.027 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented |
+| T1 | C |  | Output diversity | Higher vs lower task-oriented communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI |
+| T1 | T1 | C | Output diversity | Higher vs lower task-oriented communication |  | main | ✓ |  |  |  | -0.035 | 0.035 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Task-Oriented×H-AI |
+| T1 | null |  | Individual submissions | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal |
+| T1 | C | null | Individual submissions | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 4.247∗∗∗ | 0.754 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal |
+| T1 | C |  | Individual submissions | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI |
+| T1 | T1 | C | Individual submissions | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | -4.799∗∗∗ | 1.141 | <0.001 | Table 6, panel Panel A: Communication, col Productivity, row Interpersonal×H-AI |
+| T1 | null |  | Human rating of text quality | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Interpersonal |
+| T1 | C | null | Human rating of text quality | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 0.269 | 0.156 |  | Table 6, panel Panel A: Communication, col Text, row Interpersonal |
+| T1 | C |  | Human rating of text quality | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI |
+| T1 | T1 | C | Human rating of text quality | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | -0.685∗∗∗ | 0.195 | <0.001 | Table 6, panel Panel A: Communication, col Text, row Interpersonal×H-AI |
+| T1 | null |  | Human rating of image quality | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Interpersonal |
+| T1 | C | null | Human rating of image quality | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 0.211 | 0.118 |  | Table 6, panel Panel A: Communication, col Image, row Interpersonal |
+| T1 | C |  | Human rating of image quality | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI |
+| T1 | T1 | C | Human rating of image quality | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | -0.581∗∗∗ | 0.168 | <0.001 | Table 6, panel Panel A: Communication, col Image, row Interpersonal×H-AI |
+| T1 | null |  | Human rating of estimated click likelihood | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Interpersonal |
+| T1 | C | null | Human rating of estimated click likelihood | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 0.194 | 0.119 |  | Table 6, panel Panel A: Communication, col Click, row Interpersonal |
+| T1 | C |  | Human rating of estimated click likelihood | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI |
+| T1 | T1 | C | Human rating of estimated click likelihood | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | -0.599∗∗∗ | 0.161 | <0.001 | Table 6, panel Panel A: Communication, col Click, row Interpersonal×H-AI |
+| T1 | null |  | Output diversity | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal |
+| T1 | C | null | Output diversity | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 0.014 | 0.026 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal |
+| T1 | C |  | Output diversity | Higher vs lower interpersonal communication |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
+| T1 | T1 | C | Output diversity | Higher vs lower interpersonal communication |  | main | ✓ |  |  |  | 0.030 | 0.034 |  | Table 6, panel Panel A: Communication, col Output Diversity, row Interpersonal×H-AI |
+| T1 | null |  | Individual submissions | Higher vs lower delegation |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Task Execution, col Productivity, row Delegation |
+| T1 | T1 | null | Individual submissions | Higher vs lower delegation |  | main | ✓ |  |  |  | -1.382∗ | 0.586 | <0.05 | Table 6, panel Panel B: Task Execution, col Productivity, row Delegation |
+| T1 | null |  | Human rating of text quality | Higher vs lower delegation |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Task Execution, col Text, row Delegation |
+| T1 | T1 | null | Human rating of text quality | Higher vs lower delegation |  | main | ✓ |  |  |  | 0.302∗∗∗ | 0.071 | <0.001 | Table 6, panel Panel B: Task Execution, col Text, row Delegation |
+| T1 | null |  | Human rating of image quality | Higher vs lower delegation |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Task Execution, col Image, row Delegation |
+| T1 | T1 | null | Human rating of image quality | Higher vs lower delegation |  | main | ✓ |  |  |  | 0.132 | 0.069 |  | Table 6, panel Panel B: Task Execution, col Image, row Delegation |
+| T1 | null |  | Human rating of estimated click likelihood | Higher vs lower delegation |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Task Execution, col Click, row Delegation |
+| T1 | T1 | null | Human rating of estimated click likelihood | Higher vs lower delegation |  | main | ✓ |  |  |  | 0.178∗∗ | 0.065 | <0.01 | Table 6, panel Panel B: Task Execution, col Click, row Delegation |
+| T1 | null |  | Output diversity | Higher vs lower delegation |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Task Execution, col Output Diversity, row Delegation |
+| T1 | T1 | null | Output diversity | Higher vs lower delegation |  | main | ✓ |  |  |  | -0.083∗∗∗ | 0.012 | <0.001 | Table 6, panel Panel B: Task Execution, col Output Diversity, row Delegation |
+| T1 | null |  | Cost-per-click | Higher vs lower image quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CPC ($), row Image |
+| T1 | C | null | Cost-per-click | Higher vs lower image quality |  | main | ✓ |  |  |  | -0.290∗ | 0.132 |  | Table 3, col CPC ($), row Image |
+| T1 | null |  | Click-through rate | Higher vs lower image quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CTR (%), row Image |
+| T1 | C | null | Click-through rate | Higher vs lower image quality |  | main | ✓ |  |  |  | 0.002 | 0.003 |  | Table 3, col CTR (%), row Image |
+| T1 | null |  | View-through duration | Higher vs lower image quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col VTD (log-sec), row Image |
+| T1 | C | null | View-through duration | Higher vs lower image quality |  | main | ✓ |  |  |  | -0.002 | 0.023 |  | Table 3, col VTD (log-sec), row Image |
+| T1 | C | null | View-through duration | Higher vs lower image quality |  | robustness |  |  |  |  | -0.002 | 0.023 |  | Table I, col VTD (log-sec), row Image |
+| T1 | C | null | View-through duration | Higher vs lower image quality |  | robustness |  |  |  |  | -0.002 | 0.023 |  | Table I, col VTD (log-sec), row Image |
+| T1 | null |  | View-through rate | Higher vs lower image quality |  | reference | ✓ |  |  |  |  |  |  | Table I, col VTR, row Image |
+| T1 | C | null | View-through rate | Higher vs lower image quality |  | main | ✓ |  |  |  | -0.003 | 0.002 |  | Table I, col VTR, row Image |
+| T1 | C | null | View-through rate | Higher vs lower image quality |  | robustness |  |  |  |  | -0.003 | 0.002 |  | Table I, col VTR, row Image |
+| T1 | null |  | Cost-per-click | Higher vs lower text quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CPC ($), row Text |
+| T1 | C | null | Cost-per-click | Higher vs lower text quality |  | main | ✓ |  |  |  | -0.149 | 0.116 |  | Table 3, col CPC ($), row Text |
+| T1 | null |  | Click-through rate | Higher vs lower text quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CTR (%), row Text |
+| T1 | C | null | Click-through rate | Higher vs lower text quality |  | main | ✓ |  |  |  | 0.007∗∗∗ | 0.002 |  | Table 3, col CTR (%), row Text |
+| T1 | null |  | View-through duration | Higher vs lower text quality |  | reference | ✓ |  |  |  |  |  |  | Table 3, col VTD (log-sec), row Text |
+| T1 | C | null | View-through duration | Higher vs lower text quality |  | main | ✓ |  |  |  | 0.037† | 0.019 | =0.051 | Table 3, col VTD (log-sec), row Text |
+| T1 | C | null | View-through duration | Higher vs lower text quality |  | robustness |  |  |  |  | 0.037† | 0.019 |  | Table I, col VTD (log-sec), row Text |
+| T1 | C | null | View-through duration | Higher vs lower text quality |  | robustness |  |  |  |  | 0.037† | 0.019 |  | Table I, col VTD (log-sec), row Text |
+| T1 | null |  | View-through rate | Higher vs lower text quality |  | reference | ✓ |  |  |  |  |  |  | Table I, col VTR, row Text |
+| T1 | C | null | View-through rate | Higher vs lower text quality |  | main | ✓ |  |  |  | 0.002 | 0.002 |  | Table I, col VTR, row Text |
+| T1 | C | null | View-through rate | Higher vs lower text quality |  | robustness |  |  |  |  | 0.002 | 0.002 |  | Table I, col VTR, row Text |
+| T1 | null |  | Cost-per-click | Higher vs lower estimated click likelihood |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CPC ($), row Click |
+| T1 | C | null | Cost-per-click | Higher vs lower estimated click likelihood |  | main | ✓ |  |  |  | 0.209 | 0.148 |  | Table 3, col CPC ($), row Click |
+| T1 | null |  | Click-through rate | Higher vs lower estimated click likelihood |  | reference | ✓ |  |  |  |  |  |  | Table 3, col CTR (%), row Click |
+| T1 | C | null | Click-through rate | Higher vs lower estimated click likelihood |  | main | ✓ |  |  |  | -0.002 | 0.003 |  | Table 3, col CTR (%), row Click |
+| T1 | null |  | View-through duration | Higher vs lower estimated click likelihood |  | reference | ✓ |  |  |  |  |  |  | Table 3, col VTD (log-sec), row Click |
+| T1 | C | null | View-through duration | Higher vs lower estimated click likelihood |  | main | ✓ |  |  |  | -0.008 | 0.027 |  | Table 3, col VTD (log-sec), row Click |
+| T1 | C | null | View-through duration | Higher vs lower estimated click likelihood |  | robustness |  |  |  |  | -0.008 | 0.027 |  | Table I, col VTD (log-sec), row Click |
+| T1 | C | null | View-through duration | Higher vs lower estimated click likelihood |  | robustness |  |  |  |  | -0.008 | 0.027 |  | Table I, col VTD (log-sec), row Click |
+| T1 | null |  | View-through rate | Higher vs lower estimated click likelihood |  | reference | ✓ |  |  |  |  |  |  | Table I, col VTR, row Click |
+| T1 | C | null | View-through rate | Higher vs lower estimated click likelihood |  | main | ✓ |  |  |  | -0.000 | 0.003 |  | Table I, col VTR, row Click |
+| T1 | C | null | View-through rate | Higher vs lower estimated click likelihood |  | robustness |  |  |  |  | -0.000 | 0.003 |  | Table I, col VTR, row Click |
+| T1 | null |  | Human rating of text quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Text, row # Human Copy Edits |
+| T1 | C | null | Human rating of text quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | 0.140∗∗∗ | 0.017 |  | Table G, col Text, row # Human Copy Edits |
+| T1 | C |  | Human rating of text quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Text, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | Human rating of text quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.032 | 0.027 |  | Table G, col Text, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | Human rating of image quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Image, row # Human Copy Edits |
+| T1 | C | null | Human rating of image quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | 0.042∗∗ | 0.014 |  | Table G, col Image, row # Human Copy Edits |
+| T1 | C |  | Human rating of image quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Image, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | Human rating of image quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.001 | 0.027 |  | Table G, col Image, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | Human rating of estimated click likelihood | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Click, row # Human Copy Edits |
+| T1 | C | null | Human rating of estimated click likelihood | Higher vs lower human copy edits |  | main | ✓ |  |  |  | 0.080∗∗∗ | 0.015 | ∗∗∗ | Table G, col Click, row # Human Copy Edits |
+| T1 | C |  | Human rating of estimated click likelihood | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Click, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | Human rating of estimated click likelihood | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.019 | 0.026 |  | Table G, col Click, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | Human rating of text quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Text, row # Human Image Edits |
+| T1 | C | null | Human rating of text quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | -2.165 ∗ | 0.893 | ∗ | Table G, col Text, row # Human Image Edits |
+| T1 | C |  | Human rating of text quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Text, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | Human rating of text quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | 2.255 ∗ | 1.004 | ∗ | Table G, col Text, row # Human Image Edits×(H-AI) |
+| T1 | null |  | Human rating of image quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Image, row # Human Image Edits |
+| T1 | C | null | Human rating of image quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | -1.054 | 0.704 |  | Table G, col Image, row # Human Image Edits |
+| T1 | C |  | Human rating of image quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Image, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | Human rating of image quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | 2.072∗ | 0.822 | ∗ | Table G, col Image, row # Human Image Edits×(H-AI) |
+| T1 | null |  | Human rating of estimated click likelihood | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Click, row # Human Image Edits |
+| T1 | C | null | Human rating of estimated click likelihood | Higher vs lower human image edits |  | main | ✓ |  |  |  | -0.664 | 0.722 |  | Table G, col Click, row # Human Image Edits |
+| T1 | C |  | Human rating of estimated click likelihood | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table G, col Click, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | Human rating of estimated click likelihood | Higher vs lower human image edits |  | main | ✓ |  |  |  | 1.832∗ | 0.827 | ∗ | Table G, col Click, row # Human Image Edits×(H-AI) |
+| T1 | null |  | AI rating of text quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Text, row # Human Copy Edits |
+| T1 | C | null | AI rating of text quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.004 | 0.011 |  | Table H, col Text, row # Human Copy Edits |
+| T1 | C |  | AI rating of text quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Text, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | AI rating of text quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.038 ∗ | 0.018 | ∗ | Table H, col Text, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | AI rating of image quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Image, row # Human Copy Edits |
+| T1 | C | null | AI rating of image quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.005 | 0.01 |  | Table H, col Image, row # Human Copy Edits |
+| T1 | C |  | AI rating of image quality | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Image, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | AI rating of image quality | Higher vs lower human copy edits |  | main | ✓ |  |  |  | 0.004 | 0.018 |  | Table H, col Image, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | AI rating of estimated click likelihood | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Copy Edits |
+| T1 | C | null | AI rating of estimated click likelihood | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.025 ∗ | 0.01 | ∗ | Table H, col Click, row # Human Copy Edits |
+| T1 | C |  | AI rating of estimated click likelihood | Higher vs lower human copy edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Copy Edits×(H-AI) |
+| T1 | T1 | C | AI rating of estimated click likelihood | Higher vs lower human copy edits |  | main | ✓ |  |  |  | -0.061 ∗∗∗ | 0.016 | ∗∗∗ | Table H, col Click, row # Human Copy Edits×(H-AI) |
+| T1 | null |  | AI rating of text quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Text, row # Human Image Edits |
+| T1 | C | null | AI rating of text quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | -1.460 ∗∗ | 0.527 | ∗∗ | Table H, col Text, row # Human Image Edits |
+| T1 | C |  | AI rating of text quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Text, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | AI rating of text quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | 0.342 | 0.581 |  | Table H, col Text, row # Human Image Edits×(H-AI) |
+| T1 | null |  | AI rating of image quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Image, row # Human Image Edits |
+| T1 | C | null | AI rating of image quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | -1.909∗∗∗ | 0.446 | ∗∗∗ | Table H, col Image, row # Human Image Edits |
+| T1 | C |  | AI rating of image quality | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Image, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | AI rating of image quality | Higher vs lower human image edits |  | main | ✓ |  |  |  | 2.381 ∗∗∗ | 0.507 | ∗∗∗ | Table H, col Image, row # Human Image Edits×(H-AI) |
+| T1 | null |  | AI rating of estimated click likelihood | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Image Edits |
+| T1 | C | null | AI rating of estimated click likelihood | Higher vs lower human image edits |  | main | ✓ |  |  |  | -1.259∗∗ | 0.425 | ∗∗ | Table H, col Click, row # Human Image Edits |
+| T1 | C |  | AI rating of estimated click likelihood | Higher vs lower human image edits |  | reference | ✓ |  |  |  |  |  |  | Table H, col Click, row # Human Image Edits×(H-AI) |
+| T1 | T1 | C | AI rating of estimated click likelihood | Higher vs lower human image edits |  | main | ✓ |  |  |  | 0.999∗ | 0.477 | ∗ | Table H, col Click, row # Human Image Edits×(H-AI) |
 
-### Checks: 38 failing, 144 warnings
+### Checks: 180 failing, 428 warnings
 
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 4.601 does not appear in its quote
-- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 5.011 does not appear in its quote
-- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 4.666 does not appear in its quote
-- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 3.698 does not appear in its quote
-- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 0.303 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 11.628 does not appear in its quote
-- **fail** `tasks[0].results[36].stats:mean` number_not_in_quote: mean = -0.028 does not appear in its quote
-- **fail** `tasks[0].results[44].stats:mean` number_not_in_quote: mean = 20.296 does not appear in its quote
-- **fail** `tasks[0].results[48].stats:mean` number_not_in_quote: mean = 0.362 does not appear in its quote
-- **fail** `tasks[0].results[52].stats:mean` number_not_in_quote: mean = 0.58 does not appear in its quote
-- **fail** `tasks[0].results[56].stats:mean` number_not_in_quote: mean = 1676.458 does not appear in its quote
-- **fail** `tasks[0].results[60].stats:mean` number_not_in_quote: mean = 0.478 does not appear in its quote
-- **fail** `tasks[0].results[64].stats:mean` number_not_in_quote: mean = 28.397 does not appear in its quote
-- **fail** `tasks[0].results[66].stats:mean` number_not_in_quote: mean = 6.067 does not appear in its quote
-- **fail** `tasks[0].results[68].stats:mean` number_not_in_quote: mean = 0.179 does not appear in its quote
-- **fail** `tasks[0].results[70].stats:mean` number_not_in_quote: mean = 0.187 does not appear in its quote
-- **fail** `tasks[0].results[72].stats:mean` number_not_in_quote: mean = 0.195 does not appear in its quote
-- **fail** `tasks[0].results[74].stats:mean` number_not_in_quote: mean = 0.391 does not appear in its quote
-- **fail** `tasks[0].results[76].stats:mean` number_not_in_quote: mean = 0.048 does not appear in its quote
-- **fail** `tasks[0].results[78].stats:mean` number_not_in_quote: mean = 7.623 does not appear in its quote
-- **fail** `tasks[0].results[80].stats:mean` number_not_in_quote: mean = 0.808 does not appear in its quote
-- **fail** `tasks[0].results[82].stats:mean` number_not_in_quote: mean = 0.769 does not appear in its quote
-- **fail** `tasks[0].results[84].stats:mean` number_not_in_quote: mean = 0.719 does not appear in its quote
-- **fail** `tasks[0].results[86].stats:mean` number_not_in_quote: mean = 5.463 does not appear in its quote
-- **fail** `tasks[0].results[89].stats:mean` number_not_in_quote: mean = 6.494 does not appear in its quote
-- **fail** `tasks[0].results[92].stats:mean` number_not_in_quote: mean = 5.281 does not appear in its quote
-- **fail** `estimates[E4_rob]` source_cell_mismatch: effect 0.432 is not printed in the cited cell “0.327 ∗∗∗” (Table G, row “Human-AI”, column “Text”)
-- **fail** `estimates[E7_rob]` source_cell_mismatch: effect -0.165 is not printed in the cited cell “-0.133∗∗∗” (Table G, row “Human-AI”, column “Image”)
-- **fail** `estimates[E10_rob]` source_cell_mismatch: effect 0.027 is not printed in the cited cell “-0.013” (Table G, row “Human-AI”, column “Click”)
-- **fail** `estimates[E41_rob]` source_cell_mismatch: effect 0.12 is not printed in the cited cell “0.128 ∗∗∗” (Table H, row “Human-AI”, column “Text”)
-- **fail** `estimates[E42_rob]` source_cell_mismatch: effect -0.114 is not printed in the cited cell “-0.011” (Table H, row “Human-AI”, column “Image”)
-- **fail** `estimates[E43_rob]` source_cell_mismatch: effect 0.04 is not printed in the cited cell “0.071∗∗∗” (Table H, row “Human-AI”, column “Click”)
-- **fail** `estimates[E4_rob]` se_differs_from_table: se 0.052 but the table prints “(0.024)”
-- **fail** `estimates[E7_rob]` se_differs_from_table: se 0.044 but the table prints “(0.021)”
-- **fail** `estimates[E10_rob]` se_differs_from_table: se 0.044 but the table prints “(0.021)”
-- **fail** `estimates[E41_rob]` se_differs_from_table: se 0.031 but the table prints “(0.015)”
-- **fail** `estimates[E42_rob]` se_differs_from_table: se 0.03 but the table prints “(0.015)”
-- **fail** `estimates[E43_rob]` se_differs_from_table: se 0.027 but the table prints “(0.013)”
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
+- **fail** `tasks[0].results[46].stats` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 6.592∗∗∗ (0.931) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in mor"
+- **fail** `tasks[0].results[47].stats` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 6.592∗∗∗ (0.931) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in mor"
+- **fail** `tasks[0].results[47].effect` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 6.592∗∗∗ (0.931) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in mor"
+- **fail** `tasks[0].results[48].stats` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 0.328 (0.219) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in more i"
+- **fail** `tasks[0].results[49].stats` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 0.328 (0.219) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in more i"
+- **fail** `tasks[0].results[49].effect` quote_not_found: quote not found in the PDF text (p. 47): "Human-AI 0.328 (0.219) | Participants in human-AI teams made substantially fewer direct copy edits but engaged in more i"
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 7.623 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 4.601 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 5.011 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 4.666 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 3.698 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 0.303 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 11.628 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = -0.028 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 20.296 does not appear in its quote
+- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 0.362 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 0.58 does not appear in its quote
+- **fail** `tasks[0].results[32].stats:mean` number_not_in_quote: mean = 0.179 does not appear in its quote
+- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 0.187 does not appear in its quote
+- **fail** `tasks[0].results[36].stats:mean` number_not_in_quote: mean = 0.195 does not appear in its quote
+- **fail** `tasks[0].results[38].stats:mean` number_not_in_quote: mean = 0.391 does not appear in its quote
+- **fail** `tasks[0].results[40].stats:mean` number_not_in_quote: mean = 0.048 does not appear in its quote
+- **fail** `tasks[0].results[42].stats:mean` number_not_in_quote: mean = 1676.458 does not appear in its quote
+- **fail** `tasks[0].results[44].stats:mean` number_not_in_quote: mean = 0.478 does not appear in its quote
+- **fail** `tasks[0].results[46].stats:mean` number_not_in_quote: mean = 28.397 does not appear in its quote
+- **fail** `tasks[0].results[48].stats:mean` number_not_in_quote: mean = 6.067 does not appear in its quote
+- **fail** `tasks[0].results[50].stats:mean` number_not_in_quote: mean = 0.808 does not appear in its quote
+- **fail** `tasks[0].results[52].stats:mean` number_not_in_quote: mean = 0.769 does not appear in its quote
+- **fail** `tasks[0].results[54].stats:mean` number_not_in_quote: mean = 0.719 does not appear in its quote
+- **fail** `tasks[0].results[56].stats:mean` number_not_in_quote: mean = 5.463 does not appear in its quote
+- **fail** `tasks[0].results[59].stats:mean` number_not_in_quote: mean = 6.494 does not appear in its quote
+- **fail** `tasks[0].results[62].stats:mean` number_not_in_quote: mean = 5.281 does not appear in its quote
+- **fail** `tasks[0].results[65].stats:mean` number_not_in_quote: mean = 17.069 does not appear in its quote
+- **fail** `tasks[0].results[69].stats:mean` number_not_in_quote: mean = 0.371 does not appear in its quote
+- **fail** `tasks[0].results[73].stats:mean` number_not_in_quote: mean = 0.584 does not appear in its quote
+- **fail** `tasks[0].results[77].stats:mean` number_not_in_quote: mean = 1632.538 does not appear in its quote
+- **fail** `tasks[0].results[81].stats:mean` number_not_in_quote: mean = 0.483 does not appear in its quote
+- **fail** `tasks[0].results[90].effect:se` number_not_in_quote: se = 0.166 does not appear in its quote
+- **fail** `tasks[0].results[92].effect:se` number_not_in_quote: se = 0.206 does not appear in its quote
+- **fail** `tasks[0].results[94].effect:se` number_not_in_quote: se = 0.126 does not appear in its quote
+- **fail** `tasks[0].results[96].effect:se` number_not_in_quote: se = 0.173 does not appear in its quote
+- **fail** `tasks[0].results[100].effect:se` number_not_in_quote: se = 0.166 does not appear in its quote
+- **fail** `tasks[0].results[85]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[86]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[89]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[90]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[93]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[94]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[97]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[98]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[101]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[102]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[105]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[106]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[109]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[110]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[113]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[114]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[117]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[118]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[121]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[122]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[125]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[126]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[127]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[128]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[129]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[130]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[131]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[132]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[133]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[134]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[135]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[136]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[137]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[138]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[139]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[140]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[141]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[142]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[143]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[144]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[145]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[146]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[147]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[148]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[149]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[150]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[151]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[152]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[153]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[154]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[155]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[156]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[157]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[158]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[159]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[160]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[161]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[162]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[163]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[164]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[165]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[166]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[167]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[168]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[169]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[172]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[173]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[176]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[177]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[180]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[181]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[184]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[185]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[188]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[189]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[192]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[193]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[196]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[197]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[200]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[201]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[204]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[205]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[208]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[209]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[212]` arm_unknown: arm 'null' is not an arm of the task
+- **fail** `tasks[0].results[213]` vs_arm_unknown: vs_arm 'null' is not an arm of the task
+- **fail** `estimates[E3_robustness]` source_cell_mismatch: effect 0.432 is not printed in the cited cell “0.327 ∗∗∗” (Table G, row “Human-AI”, column “Text”)
+- **fail** `estimates[E4_robustness]` source_cell_mismatch: effect -0.165 is not printed in the cited cell “-0.133∗∗∗” (Table G, row “Human-AI”, column “Image”)
+- **fail** `estimates[E5_robustness]` source_cell_mismatch: effect 0.027 is not printed in the cited cell “-0.013” (Table G, row “Human-AI”, column “Click”)
+- **fail** `estimates[E10_supporting]` source_cell_mismatch: effect 0.0 is not printed in the cited cell “0.001” (Table I, row “Human-AI”, column “VTR”)
+- **fail** `estimates[E26_robustness]` source_cell_mismatch: effect 0.12 is not printed in the cited cell “0.128 ∗∗∗” (Table H, row “Human-AI”, column “Text”)
+- **fail** `estimates[E27_robustness]` source_cell_mismatch: effect -0.114 is not printed in the cited cell “-0.011” (Table H, row “Human-AI”, column “Image”)
+- **fail** `estimates[E28_robustness]` source_cell_mismatch: effect 0.04 is not printed in the cited cell “0.071∗∗∗” (Table H, row “Human-AI”, column “Click”)
+- **fail** `estimates[E67_2]` source_cell_mismatch: effect -0.002 is not printed in the cited cell “” (Table I, row “Image”, column “VTD (log-sec)”)
+- **fail** `estimates[E67_3]` source_cell_mismatch: effect -0.002 is not printed in the cited cell “” (Table I, row “Image”, column “VTD (log-sec)”)
+- **fail** `estimates[E68_1]` source_cell_mismatch: effect -0.003 is not printed in the cited cell “” (Table I, row “Image”, column “VTR”)
+- **fail** `estimates[E68_2]` source_cell_mismatch: effect -0.003 is not printed in the cited cell “” (Table I, row “Image”, column “VTR”)
+- **fail** `estimates[E71_2]` source_cell_mismatch: effect 0.037 is not printed in the cited cell “” (Table I, row “Text”, column “VTD (log-sec)”)
+- **fail** `estimates[E71_3]` source_cell_mismatch: effect 0.037 is not printed in the cited cell “” (Table I, row “Text”, column “VTD (log-sec)”)
+- **fail** `estimates[E72_1]` source_cell_mismatch: effect 0.002 is not printed in the cited cell “” (Table I, row “Text”, column “VTR”)
+- **fail** `estimates[E72_2]` source_cell_mismatch: effect 0.002 is not printed in the cited cell “” (Table I, row “Text”, column “VTR”)
+- **fail** `estimates[E75_2]` source_cell_mismatch: effect -0.008 is not printed in the cited cell “” (Table I, row “Click”, column “VTD (log-sec)”)
+- **fail** `estimates[E75_3]` source_cell_mismatch: effect -0.008 is not printed in the cited cell “” (Table I, row “Click”, column “VTD (log-sec)”)
+- **fail** `estimates[E76_1]` source_cell_mismatch: effect -0.0 is not printed in the cited cell “” (Table I, row “Click”, column “VTR”)
+- **fail** `estimates[E76_2]` source_cell_mismatch: effect -0.0 is not printed in the cited cell “” (Table I, row “Click”, column “VTR”)
+- **fail** `estimates[E77_1]` source_cell_mismatch: effect 0.14 is not printed in the cited cell “” (Table G, row “# Human Copy Edits”, column “Text”)
+- **fail** `estimates[E78_1]` source_cell_mismatch: effect -0.032 is not printed in the cited cell “” (Table G, row “# Human Copy Edits×(H-AI)”, column “Text”)
+- **fail** `estimates[E79_1]` source_cell_mismatch: effect 0.042 is not printed in the cited cell “” (Table G, row “# Human Copy Edits”, column “Image”)
+- **fail** `estimates[E80_1]` source_cell_mismatch: effect -0.001 is not printed in the cited cell “” (Table G, row “# Human Copy Edits×(H-AI)”, column “Image”)
+- **fail** `estimates[E81_1]` source_cell_mismatch: effect 0.08 is not printed in the cited cell “” (Table G, row “# Human Copy Edits”, column “Click”)
+- **fail** `estimates[E82_1]` source_cell_mismatch: effect -0.019 is not printed in the cited cell “” (Table G, row “# Human Copy Edits×(H-AI)”, column “Click”)
+- **fail** `estimates[E83_1]` source_cell_mismatch: effect -2.165 is not printed in the cited cell “” (Table G, row “# Human Image Edits”, column “Text”)
+- **fail** `estimates[E84_1]` source_cell_mismatch: effect 2.255 is not printed in the cited cell “” (Table G, row “# Human Image Edits×(H-AI)”, column “Text”)
+- **fail** `estimates[E85_1]` source_cell_mismatch: effect -1.054 is not printed in the cited cell “” (Table G, row “# Human Image Edits”, column “Image”)
+- **fail** `estimates[E86_1]` source_cell_mismatch: effect 2.072 is not printed in the cited cell “” (Table G, row “# Human Image Edits×(H-AI)”, column “Image”)
+- **fail** `estimates[E87_1]` source_cell_mismatch: effect -0.664 is not printed in the cited cell “” (Table G, row “# Human Image Edits”, column “Click”)
+- **fail** `estimates[E88_1]` source_cell_mismatch: effect 1.832 is not printed in the cited cell “” (Table G, row “# Human Image Edits×(H-AI)”, column “Click”)
+- **fail** `estimates[E89_1]` source_cell_mismatch: effect -0.004 is not printed in the cited cell “” (Table H, row “# Human Copy Edits”, column “Text”)
+- **fail** `estimates[E90_1]` source_cell_mismatch: effect -0.038 is not printed in the cited cell “” (Table H, row “# Human Copy Edits×(H-AI)”, column “Text”)
+- **fail** `estimates[E91_1]` source_cell_mismatch: effect -0.005 is not printed in the cited cell “” (Table H, row “# Human Copy Edits”, column “Image”)
+- **fail** `estimates[E92_1]` source_cell_mismatch: effect 0.004 is not printed in the cited cell “” (Table H, row “# Human Copy Edits×(H-AI)”, column “Image”)
+- **fail** `estimates[E93_1]` source_cell_mismatch: effect -0.025 is not printed in the cited cell “” (Table H, row “# Human Copy Edits”, column “Click”)
+- **fail** `estimates[E94_1]` source_cell_mismatch: effect -0.061 is not printed in the cited cell “” (Table H, row “# Human Copy Edits×(H-AI)”, column “Click”)
+- **fail** `estimates[E95_1]` source_cell_mismatch: effect -1.46 is not printed in the cited cell “” (Table H, row “# Human Image Edits”, column “Text”)
+- **fail** `estimates[E96_1]` source_cell_mismatch: effect 0.342 is not printed in the cited cell “” (Table H, row “# Human Image Edits×(H-AI)”, column “Text”)
+- **fail** `estimates[E97_1]` source_cell_mismatch: effect -1.909 is not printed in the cited cell “” (Table H, row “# Human Image Edits”, column “Image”)
+- **fail** `estimates[E98_1]` source_cell_mismatch: effect 2.381 is not printed in the cited cell “” (Table H, row “# Human Image Edits×(H-AI)”, column “Image”)
+- **fail** `estimates[E99_1]` source_cell_mismatch: effect -1.259 is not printed in the cited cell “” (Table H, row “# Human Image Edits”, column “Click”)
+- **fail** `estimates[E100_1]` source_cell_mismatch: effect 0.999 is not printed in the cited cell “” (Table H, row “# Human Image Edits×(H-AI)”, column “Click”)
+- **fail** `estimates[E3_robustness]` se_differs_from_table: se 0.052 but the table prints “(0.024)”
+- **fail** `estimates[E4_robustness]` se_differs_from_table: se 0.044 but the table prints “(0.021)”
+- **fail** `estimates[E5_robustness]` se_differs_from_table: se 0.044 but the table prints “(0.021)”
+- **fail** `estimates[E26_robustness]` se_differs_from_table: se 0.031 but the table prints “(0.015)”
+- **fail** `estimates[E27_robustness]` se_differs_from_table: se 0.03 but the table prints “(0.015)”
+- **fail** `estimates[E28_robustness]` se_differs_from_table: se 0.027 but the table prints “(0.013)”
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1751 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 2034 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 2030 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 2030 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 1822 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 1962 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 45803 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 2034 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 1822 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1962 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 4997 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 2233 is on the cited page but not in the quote
 - **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
 - **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
 - **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 2233 is on the cited page but not in the quote
-- **warn** `tasks[0].results[63].effect:n_obs` number_on_page_not_in_quote: n_obs = 2233 is on the cited page but not in the quote
-- **warn** `tasks[0].results[65].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[67].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[69].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[71].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[73].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[75].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[77].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
-- **warn** `tasks[0].results[79].effect:n_obs` number_on_page_not_in_quote: n_obs = 1751 is on the cited page but not in the quote
-- **warn** `tasks[0].results[81].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[83].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[85].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
-- **warn** `tasks[0].results[87].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[88].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[90].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[91].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[93].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[94].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
-- **warn** `estimates[E1_main]` number_not_in_source_row: mean_ref = 4.601 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E1_rob]` number_not_in_source_row: mean_ref = 3.85 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E4_main]` number_not_in_source_row: mean_ref = 5.011 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E4_rob]` number_not_in_source_row: mean_ref = 5.045 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E7_main]` number_not_in_source_row: mean_ref = 4.666 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E7_rob]` number_not_in_source_row: mean_ref = 4.413 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E10_main]` number_not_in_source_row: mean_ref = 3.698 is not in the cited row “Human-AI” nor its SE row
-- **warn** `estimates[E10_rob]` number_not_in_source_row: mean_ref = 3.539 is not in the cited row “Human-AI” nor its SE row
+- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[58].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[60].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[63].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[64].effect:n_obs` number_on_page_not_in_quote: n_obs = 11024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[66].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[68].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[70].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[72].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[74].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[76].effect:n_obs` number_on_page_not_in_quote: n_obs = 2228 is on the cited page but not in the quote
+- **warn** `tasks[0].results[78].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[80].effect:n_obs` number_on_page_not_in_quote: n_obs = 2234 is on the cited page but not in the quote
+- **warn** `tasks[0].results[82].effect:n_obs` number_on_page_not_in_quote: n_obs = 2233 is on the cited page but not in the quote
+- **warn** `tasks[0].results[84].effect:n_obs` number_on_page_not_in_quote: n_obs = 2233 is on the cited page but not in the quote
+- **warn** `tasks[0].results[86].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[86].effect:se` number_on_page_not_in_quote: se = 0.847 is on the cited page but not in the quote
+- **warn** `tasks[0].results[88].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[88].effect:se` number_on_page_not_in_quote: se = 1.242 is on the cited page but not in the quote
+- **warn** `tasks[0].results[90].effect:n_obs` n_not_in_quote: n_obs = 2041 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[92].effect:n_obs` n_not_in_quote: n_obs = 2041 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[94].effect:n_obs` n_not_in_quote: n_obs = 2041 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[96].effect:n_obs` n_not_in_quote: n_obs = 2041 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[98].effect:n_obs` number_on_page_not_in_quote: n_obs = 2041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[98].effect:se` number_on_page_not_in_quote: se = 0.124 is on the cited page but not in the quote
+- **warn** `tasks[0].results[100].effect:n_obs` n_not_in_quote: n_obs = 2041 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[102].effect:n_obs` number_on_page_not_in_quote: n_obs = 2030 is on the cited page but not in the quote
+- **warn** `tasks[0].results[102].effect:se` number_on_page_not_in_quote: se = 0.027 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 28 of 28
-- estimands: 43 in both runs, 0 only here, 12 only in r2
-- estimates: 15 stable, 37 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 4/4, arms 15/16
+- estimands: 60 in both runs, 40 only here, 40 only in r2
+- estimates: 105 stable, 0 with a differing field, 12 without a counterpart in r2, 0 extra in r2 (36 matched by their cell under another estimand)
+- design cells equal: study 14/14, tasks 4/4, arms 13/16
 - design cells over 0 runs and the primary: 31 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate E1_main: run r2 gives mean_ref=None
-- `tasks[0].results[2]`: estimate E1_rob: run r2 gives mean_ref=None
-- `tasks[0].results[8]`: estimate E4_main: run r2 gives mean_ref=None
-- `tasks[0].results[9]`: estimate E4_rob: run r2 gives mean_ref=None
-- `tasks[0].results[15]`: estimate E7_main: run r2 gives mean_ref=None
-- `tasks[0].results[16]`: estimate E7_rob: run r2 gives mean_ref=None
-- `tasks[0].results[22]`: estimate E10_main: run r2 gives mean_ref=None
-- `tasks[0].results[23]`: estimate E10_rob: run r2 gives mean_ref=None
-- `tasks[0].results[29]`: estimate E13_main: run r2 gives mean_ref=None
-- `tasks[0].results[35]`: estimate E16_main: run r2 gives mean_ref=None
-- `tasks[0].results[37]`: estimate E17_main: run r2 gives mean_ref=None
-- `tasks[0].results[39]`: estimate E18_main: run r2 gives mean_ref=None
-- `tasks[0].results[40]`: estimate E18_rob: run r2 gives mean_ref=None
-- `tasks[0].results[42]`: estimate E19_main: run r2 gives mean_ref=None, effect_value=0.001
-- `tasks[0].results[43]`: estimate E19_rob: run r2 gives mean_ref=None, effect_value=0.0
-- `tasks[0].results[45]`: estimate E20_main: run r2 gives mean_ref=None
-- `tasks[0].results[49]`: estimate E22_main: run r2 gives mean_ref=None
-- `tasks[0].results[53]`: estimate E24_main: run r2 gives mean_ref=None
-- `tasks[0].results[57]`: estimate E26_main: run r2 gives mean_ref=None
-- `tasks[0].results[61]`: estimate E28_main: run r2 gives mean_ref=None
-- `tasks[0].results[65]`: estimate E30_main: run r2 gives mean_ref=None
-- `tasks[0].results[67]`: estimate E31_main: run r2 gives mean_ref=None
-- `tasks[0].results[69]`: estimate E32_main: run r2 gives mean_ref=None
-- `tasks[0].results[71]`: estimate E33_main: run r2 gives mean_ref=None
-- `tasks[0].results[73]`: estimate E34_main: run r2 gives mean_ref=None
-- `tasks[0].results[75]`: estimate E35_main: run r2 gives mean_ref=None
-- `tasks[0].results[77]`: estimate E36_main: run r2 gives mean_ref=None
-- `tasks[0].results[79]`: estimate E37_main: run r2 gives mean_ref=None
-- `tasks[0].results[81]`: estimate E38_main: run r2 gives mean_ref=None
-- `tasks[0].results[83]`: estimate E39_main: run r2 gives mean_ref=None
-- `tasks[0].results[85]`: estimate E40_main: run r2 gives mean_ref=None
-- `tasks[0].results[87]`: estimate E41_main: run r2 gives mean_ref=None
-- `tasks[0].results[88]`: estimate E41_rob: run r2 gives mean_ref=None
-- `tasks[0].results[90]`: estimate E42_main: run r2 gives mean_ref=None
-- `tasks[0].results[91]`: estimate E42_rob: run r2 gives mean_ref=None
-- `tasks[0].results[93]`: estimate E43_main: run r2 gives mean_ref=None
-- `tasks[0].results[94]`: estimate E43_rob: run r2 gives mean_ref=None
-- `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'online_platform_data') (1)
+- `study.focus_topic_secondary`: ('substitute_complement',) by 2 of 3 readings; also () (1)
 - `tasks[0].arms[0].sample_representativeness`: 'representative_sample' by 2 of 3 readings; also non_representative_sample (1)
 - `tasks[0].arms[1].sample_representativeness`: 'representative_sample' by 2 of 3 readings; also non_representative_sample (1)

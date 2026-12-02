@@ -2,14 +2,14 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "AI assistance increases worker productivity, resulting in a 15% increase in the number of chats that an agent successfully resolves per hour.",
-   "page": 2,
+   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
+   "page": 1,
    "_check": "page"
   },
   "research_design": {
-   "value": "observational",
-   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-   "page": 1,
+   "value": "natural_experiment",
+   "quote": "These constraints in licensing and training capacity resulted in a staggered adoption process, which serves as the foundation for our analysis.",
+   "page": 5,
    "proposed": null,
    "_check": "page"
   },
@@ -22,14 +22,14 @@
   },
   "experimental_design": {
    "value": "within_person",
-   "quote": "observations before AI access for agents who eventually adopted it (“treated, pre”), and observations after AI access (“treated, post”).",
+   "quote": "In our preferred specifications, we also include agent fixed effects αi to control for time-invariant differences in productivity across agents",
    "page": 6,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "Our outcome variables, yit, is performance measures for agent i in year-month t",
-   "page": 6,
+   "quote": "The regression is conducted at the agent-month level, where:",
+   "page": 14,
    "proposed": null,
    "_check": "page"
   },
@@ -37,8 +37,8 @@
    "value": [
     "private_admin_data"
    ],
-   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm that provides business process software.",
-   "page": 1,
+   "quote": "Our dataset includes approximately 3 million customer interactions from 5,172 agents.",
+   "page": 6,
    "proposed": null,
    "_check": "page"
   },
@@ -58,8 +58,8 @@
   "period_end_month": null,
   "sample_size": {
    "value": 5172,
-   "quote": "using data from 5,172 customer support agents",
-   "page": 1,
+   "quote": "Our dataset includes approximately 3 million customer interactions from 5,172 agents.",
+   "page": 6,
    "_check": "page"
   },
   "preregistered": {
@@ -67,9 +67,19 @@
    "quote": "",
    "page": 1
   },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
   "incentivized": {
    "value": "yes",
-   "quote": "Compensation typically includes a base hourly wage, with additional performance-based incentives tied to metrics like chat resolution rate",
+   "quote": "Compensation typically includes a base hourly wage, with additional performance-based incentives tied to metrics like chat resolution rate and the number of chats handled per hour.",
    "page": 5,
    "_check": "page"
   },
@@ -84,8 +94,8 @@
    "value": [
     "inequality"
    ],
-   "quote": "We find that less-skilled and less-experienced workers improve significantly across all productivity measures we consider",
-   "page": 2,
+   "quote": "We find that these gains accrue disproportionately to less-experienced and lower-skill customer support workers.",
+   "page": 1,
    "proposed": null,
    "_check": "page"
   },
@@ -97,18 +107,18 @@
    "page": 1,
    "_check": "page"
   },
-  "study_notes": "Staggered rollout across teams with AI implementation constraints.",
+  "study_notes": "This appears to be an anonymized or pre-print version of the Brynjolfsson, Li, and Raymond (2023) NBER paper 'Generative AI at Work'.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Clear descriptions of data source, setting, rollout timeline, and empirical specifications."
+    "notes": "Clear description of setting, data, and DiD methodology based on a natural firm rollout."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Customer support chat",
+   "task_name": "Customer Support Chat Handling",
    "task_label": {
     "value": "customer_interaction",
     "quote": "assisting U.S.-based small business owners with technical support inquiries.",
@@ -118,42 +128,43 @@
    },
    "soc_major_group": {
     "value": "43",
-    "quote": "assisting U.S.-based small business owners with technical support inquiries.",
-    "page": 5,
+    "quote": "customer support agents",
+    "page": 1,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "The role demands a combination of in-depth product knowledge, problem-solving abilities, and the capacity to handle interactions with frustrated customers.",
+    "quote": "A highly productive agent is expected to efficiently manage customer interactions while maintaining a high resolution rate and strong customer satisfaction scores.",
     "page": 5,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "Regardless of their location, agents are structured into teams led by managers",
-    "page": 5,
+    "quote": "Most of the agents in our dataset are based in the Philippines, with a smaller segment working in the Unit ed",
+    "page": 4,
+    "model_quote": "Most of the agents in our dataset are based in the Philippines, with a smaller segment working in the United States and other countries.",
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Agents required in-depth product knowledge and problem-solving abilities.",
+    "value": "The role demands a combination of in-depth product knowledge, problem-solving abilities, and the capacity to handle interactions with frustrated customers.",
     "quote": "The role demands a combination of in-depth product knowledge, problem-solving abilities, and the capacity to handle interactions with frustrated customers.",
     "page": 5,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Agents had to diagnose technical issues and handle customer frustrations.",
-    "quote": "When confronted with an issue such as “I can’t login,” an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
+    "value": "Agents must identify the underlying problem leading to the customer's issue and then formulate a solution that resolves it while managing emotional responses.",
+    "quote": "agents must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
     "page": 4,
-    "_check": "page"
+    "_check": "near_page"
    },
    "interdependence": {
-    "value": "Interactions required adapting to customer responses and emotions during the conversation.",
-    "quote": "At the same time, they must be attuned to a customer’s emotional response, making sure to use language that increases the likelihood that a customer will respond positively",
-    "page": 4,
+    "value": "Chats are extended interactions where diagnosing the issue takes up a large portion of the 40-minute average session.",
+    "quote": "Support sessions were relatively lengthy, averaging about 40 minutes, as a significant portion of the conversation was dedicated to diagnosing the core technical issue.",
+    "page": 5,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Agents utilized technical documentation and internal resources.",
+    "value": "Agents use internal documentation and technical resources to troubleshoot the software.",
     "quote": "The system suggests relevant internal resources to help agents resolve customer inquiries efficiently.",
     "page": 5,
     "_check": "page"
@@ -166,32 +177,32 @@
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_prior",
-      "quote": "those who never received access to the AI tool during the study period (“never treated”), observations before AI access for agents who eventually adopted it (“treated, pre”)",
+      "quote": "observations before AI access for agents who eventually adopted it (\"treated, pre\")",
       "page": 6,
       "proposed": null
      },
      "sample_population": {
-      "value": "agents working for a Fortune 500 software firm",
-      "quote": "agents working for a Fortune 500 software firm that provides business process software.",
+      "value": "Customer support agents",
+      "quote": "agents working for a Fortune 500 software firm that provides business process software",
       "page": 1,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "agents working for a Fortune 500 software firm that provides business process software.",
+      "quote": "agents working for a Fortune 500 software firm that provides business process software",
       "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "agents working for a Fortune 500 software firm",
-      "page": 1,
+      "quote": "The role demands a combination of in-depth product knowledge, problem-solving abilities, and the capacity to handle interactions with frustrated customers.",
+      "page": 5,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "agents working for a Fortune 500 software firm",
+      "quote": "data from 5,000 agents working for a Fortune 500 software firm",
       "page": 1,
       "_check": "page"
      },
@@ -206,13 +217,13 @@
       "_check": "page"
      },
      "n_arm": {
-      "value": 5172,
-      "quote": "Our dataset includes approximately 3 million customer interactions from 5,172 agents.",
-      "page": 6
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "Agents working without access to the generative AI tool.",
-      "quote": "those who never received access to the AI tool during the study period (“never treated”), observations before AI access for agents who eventually adopted it (“treated, pre”)",
+      "value": "Agents resolve customer issues without access to the generative AI tool.",
+      "quote": "observations before AI access for agents who eventually adopted it (\"treated, pre\")",
       "page": 6
      },
      "arm_notes": null,
@@ -227,6 +238,11 @@
       "page": 1,
       "proposed": null
      },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
      "is_agentic": {
       "value": null,
       "quote": "",
@@ -240,13 +256,13 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the reference group."
+       "notes": "Clear control arm details provided for the pre-adoption period."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "AI assistance",
+     "arm_label": "With AI assistance",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -255,27 +271,27 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "agents working for a Fortune 500 software firm",
-      "quote": "agents working for a Fortune 500 software firm that provides business process software.",
-      "page": 1,
+      "value": "Treated customer support agents",
+      "quote": "1.2 million chats were handled by 1,636 agents during the post-AI adoption period.",
+      "page": 6,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "agents working for a Fortune 500 software firm that provides business process software.",
+      "quote": "agents working for a Fortune 500 software firm that provides business process software",
       "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "agents working for a Fortune 500 software firm",
-      "page": 1,
+      "quote": "The role demands a combination of in-depth product knowledge, problem-solving abilities, and the capacity to handle interactions with frustrated customers.",
+      "page": 5,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "agents working for a Fortune 500 software firm",
+      "quote": "data from 5,000 agents working for a Fortune 500 software firm",
       "page": 1,
       "_check": "page"
      },
@@ -291,26 +307,32 @@
      },
      "n_arm": {
       "value": 1636,
-      "quote": "1.2 million chats were handled by 1,636 agents during the post-AI adoption period.",
+      "quote": "Of these, 1.2 million chats were handled by 1,636 agents during the post-AI adoption period.",
       "page": 6
      },
      "arm_description": {
-      "value": "Access to a generative AI conversational assistant providing real-time response suggestions and technical documentation links.",
-      "quote": "The AI provides agents with suggested replies based on the context of the conversation. Technical documentation links – The system suggests relevant internal resources",
+      "value": "Access to an AI system that monitors chats and provides real-time response suggestions and links to technical documentation.",
+      "quote": "The AI provides agents with suggested replies based on the context of the conversation.",
       "page": 5
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "Generative Pre-trained Transformer (GPT)",
-      "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+      "value": "GPT",
+      "quote": "built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
       "page": 1,
       "_check": "page"
      },
      "ai_role": {
-      "value": "other",
-      "quote": "The AI provides agents with suggested replies based on the context of the conversation.",
+      "value": "human_review",
+      "quote": "The AI provides agents with suggested replies based on the context of the conversation... All AI-generated suggestions are visible only to the agent, who retains full control over whether to use, modify, or disregard them.",
       "page": 5,
-      "proposed": "real-time suggestions",
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "All AI-generated suggestions are visible only to the agent, who retains full control over whether to use, modify, or disregard them.",
+      "page": 5,
       "_check": "page"
      },
      "is_agentic": {
@@ -321,14 +343,14 @@
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "We study the adoption of a generative AI tool that provides conversational guidance to customer support agents.",
-      "page": 1,
+      "quote": "These constraints in licensing and training capacity resulted in a staggered adoption process",
+      "page": 5,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the treatment condition."
+       "notes": "Clear descriptions of the AI intervention, tool function, and sample counts."
       }
      }
     }
@@ -336,11 +358,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear descriptions of the task."
+     "notes": "Clear mapping of customer support tasks"
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear descriptions of the required skills, resources, and steps to complete the support interaction."
+     "notes": "Information about agent training and task structure is unambiguous."
     }
    }
   }

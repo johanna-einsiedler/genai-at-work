@@ -1,28 +1,28 @@
 {
  "record_id": "4c7d93af3d88",
  "title": "Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment",
- "at": "2026-11-01 20:04",
+ "at": "2026-12-01 00:01",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 86604,
-  "output_tokens": 5760,
-  "thinking_tokens": 10572
+  "input_tokens": 80065,
+  "output_tokens": 5998,
+  "thinking_tokens": 18009
  },
- "cost": 0.369192,
+ "cost": 0.448214,
  "tasks": [
   {
-   "quote": "The task involves solving a realistic hypothetical business scenario: participants receive an email from their boss, and to answer it they must analyze several sources of information. They must write a reply to the email that diagnoses the problem and proposes a solution.",
+   "quote": "The task involves solving a realistic hypothetical business scenario: participants receive an email from their boss, and to answer it they must analyze several sources of information.",
    "page": 3,
    "task_id": "T1",
-   "name": "Business problem-solving task and follow-up",
-   "description": "Participants analyze a hypothetical business scenario, draft an email reply diagnosing the problem and proposing a solution, and then complete an unassisted follow-up module with recall and diagnostic questions.",
-   "sample": "1,174 individuals aged 25 to 45 from Argentina",
+   "name": "Business problem-solving task",
+   "description": "Participants receive an email from their boss, analyze sources of information (text, figure, table), and write a reply diagnosing the problem and proposing a solution. Immediately after submitting the task, participants completed an incentivized follow-up module without access to the assistant, including an open-ended question to articulate the root cause and recall questions about the task content.",
+   "sample": "1,174 adults aged 25–45 from Argentina (low and high education)",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "while those in the control group completed the same task without access to the assistant.",
+   "quote": "The main difference is that those in the treatment group had accesstoanAIassistanttocompletethetask,whilethoseinthecontrolgroupcompleted 6We preregistered the design of the experiment",
    "page": 8,
    "arm_id": "C",
    "task_ids": [
@@ -31,891 +31,603 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Completed the same task without access to the assistant.",
-   "sample": "Adults aged 25-45 from Argentina",
+   "treatment": "Completed the task without access to the AI assistant.",
+   "sample": "Low- and high-education adults in Argentina",
    "n": 612,
-   "n_quote": "Observations; 612; 562",
-   "n_page": 38,
-   "check": "not_found",
-   "n_check": "other_page"
+   "n_quote": null,
+   "n_page": null,
+   "model_quote": "The main difference is that those in the treatment group had access to an AI assistant to complete the task, while those in the control group completed the same task without access to the assistant.",
+   "check": "snapped"
   },
   {
-   "quote": "those in the treatment group had access to an AI assistant to complete the task",
-   "page": 8,
+   "quote": "Treated participants interacted with an OpenAI’s GPT-4.1-based AI assistant through a chat window embedded into the experimental platform, and all exchanges were recorded for subsequent analysis.",
+   "page": 9,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Treatment (AI Assistant)",
+   "label": "Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to an AI assistant based on OpenAI's GPT-4.1 model embedded in the experiment interface.",
-   "sample": "Adults aged 25-45 from Argentina",
+   "treatment": "Access to a GPT-4.1-based AI assistant while completing the task.",
+   "sample": "Low- and high-education adults in Argentina",
    "n": 562,
-   "n_quote": "Observations; 612; 562",
-   "n_page": 38,
-   "check": "page",
-   "n_check": "other_page"
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
    "quote": "The main performance measure is an overall score, calculated as a weighted average of the two components (two thirds content, one third writing).",
    "page": 10,
-   "outcome_id": "out_1",
+   "outcome_id": "Out_Overall",
    "measure": "Overall task score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "Weighted average of content and writing scores, graded by AI on a 0-10 scale and standardized relative to the low-education control group.",
+   "how_measured": "Graded using an AI-assisted scoring procedure (GPT-5-mini) based on content and writing, averaged across 10 iterations, and standardized.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "For writing, we preregistered a 10-point scale divided into spelling and grammar (2 points), clarity (3 points), organization (4 points), and tone (1 point).",
    "page": 10,
-   "outcome_id": "out_2",
+   "outcome_id": "Out_Writing",
    "measure": "Writing score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "10-point scale divided into spelling and grammar, clarity, organization, and tone.",
+   "how_measured": "Graded based on spelling, grammar, clarity, organization, and tone using an AI-assisted rubric, standardized.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "For content, our preregistration indicates that participants receive up to 6 points for diagnosing the problem (up to 2 points for each of the questions posed in the email), and 4 points for proposing a solution",
+   "quote": "participants receive up to 6 points for diagnosing the problem (up to 2 points for each of the questions posed in the email), and 4 points for proposing a solution",
    "page": 10,
-   "outcome_id": "out_3",
+   "outcome_id": "Out_Content",
    "measure": "Content score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "Up to 6 points for diagnosing the problem and 4 points for proposing a solution.",
+   "how_measured": "Graded based on accurate problem diagnosis and the proposed solution using an AI-assisted rubric, standardized.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "construct an indicator variable for whether the participant correctly identified the root cause of the problem.",
+   "quote": "In addition to the overall score, our main outcome variable, we also analyze each dimension (content and writing) separately, and construct an indicator variable for whether the participant correctly identified the root cause of the problem.",
    "page": 10,
-   "outcome_id": "out_4",
+   "outcome_id": "Out_RootCause",
    "measure": "Detected root cause",
-   "unit": "0/1 indicator",
+   "unit": "indicator",
    "direction": "up",
-   "how_measured": "Indicator for whether the participant correctly identified the root cause of the problem.",
+   "how_measured": "A binary indicator for correctly identifying the root cause of the problem, scored by the AI grader.",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "We also examine effects on task completion time, which is measured in minutes and top-coded at 20.",
    "page": 11,
-   "outcome_id": "out_5",
+   "outcome_id": "Out_Duration",
    "measure": "Task completion time",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Measured in minutes and top-coded at 20.",
+   "how_measured": "Time spent on the task measured in minutes on the platform, top-coded at 20.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "For the follow-up questions, the main outcome is a weighted average of the score on an open-ended question (graded on a 0–2 scale) and two binary indicators for correct answers to multiple-choice questions.",
+   "quote": "Finally, we preregistered as a secondary outcome participants’ perceived difficulty of the task, measured by means of a five-point Likert scale question.",
    "page": 11,
-   "outcome_id": "out_6",
-   "measure": "Overall follow-up score",
-   "unit": "z-score",
-   "direction": "up",
-   "how_measured": "Weighted average of open-ended score and two multiple-choice questions.",
-   "finding_type": "other",
+   "outcome_id": "Out_Difficulty",
+   "measure": "Perceived task difficulty",
+   "unit": "Likert scale",
+   "direction": "down",
+   "how_measured": "Self-reported perceived difficulty of the task on a five-point Likert scale.",
+   "finding_type": "secondary_outcome",
    "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "output",
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the score on an open-ended question (graded on a 0–2 scale)",
-   "page": 11,
-   "outcome_id": "out_7",
-   "measure": "Open-ended follow-up score",
-   "unit": "z-score",
+   "quote": "Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373) and are also balanced between treatment and control",
+   "page": 12,
+   "outcome_id": "Out_Completion",
+   "measure": "Experiment completion rate",
+   "unit": "percentage",
    "direction": "up",
-   "how_measured": "Graded on a 0-2 scale by AI-assisted scoring.",
+   "how_measured": "The share of participants assigned to the condition who fully finished the experiment.",
    "finding_type": "other",
    "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "output",
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "attrition",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "it directly. Next, they were presented with two multiple-choice questions: one assessing their interpretation of the figure from the task, and another probing factual recall",
-   "page": 10,
-   "outcome_id": "out_8",
-   "measure": "Multiple-choice follow-up score",
-   "unit": "z-score",
+   "quote": "we detected potential AI use for 6% of control-group participants based on direct evidence and an additional 7% based on abrupt word-count changes.",
+   "page": 13,
+   "outcome_id": "Out_AIUse",
+   "measure": "AI use",
+   "unit": "indicator",
    "direction": "up",
-   "how_measured": "Binary indicators for correct answers to multiple-choice questions.",
-   "finding_type": "other",
+   "how_measured": "Indicator for interaction with the assigned tool (treated) or detected external AI use via word count spikes and text evidence (control).",
+   "finding_type": "adoption_usage",
    "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "output",
-   "model_quote": "two binary indicators for correct answers to multiple-choice questions: one assessing their interpretation of the figure from the task, and another probing factual recall",
-   "check": "snapped"
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
   }
  ],
  "estimands": [
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_1_1",
+   "quote": "The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
+   "page": 15,
+   "estimand_id": "Est_Overall_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_1",
+   "outcome_id": "Out_Overall",
    "subgroup": "Low education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure 2",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In task_1, T1 versus C on out_1, for Low education, at Task",
+   "statement": "In Task_1, Treatment versus Control on Overall task score, for Low education",
    "check": "page"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_1_2",
+   "quote": "The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
+   "page": 15,
+   "estimand_id": "Est_Overall_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_1",
+   "outcome_id": "Out_Overall",
    "subgroup": "High education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure 2",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In task_1, T1 versus C on out_1, for High education, at Task",
+   "statement": "In Task_1, Treatment versus Control on Overall task score, for High education",
    "check": "page"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_1_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_1",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1",
-    "Figure 1"
-   ],
-   "statement": "In task_1, C versus C on out_1, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_1_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_1",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1",
-    "Figure 1"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_1, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_1_5",
+   "quote": "The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
+   "page": 15,
+   "estimand_id": "Est_Overall_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_1",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
+   "outcome_id": "Out_Overall",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In task_1, T1 versus C on out_1, for High vs. Low education, at Task",
+   "statement": "In Task_1, Treatment versus Control on Overall task score, for High education vs Low education",
    "check": "page"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_2_1",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Writing_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_2",
+   "outcome_id": "Out_Writing",
    "subgroup": "Low education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_2, for Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Writing score, for Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_2_2",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Writing_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_2",
+   "outcome_id": "Out_Writing",
    "subgroup": "High education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_2, for High education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Writing score, for High education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_2_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_2",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, C versus C on out_2, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_2_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_2",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_2, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_2_5",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Writing_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_2",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
+   "outcome_id": "Out_Writing",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_2, for High vs. Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Writing score, for High education vs Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_3_1",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Content_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_3",
+   "outcome_id": "Out_Content",
    "subgroup": "Low education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_3, for Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Content score, for Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_3_2",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Content_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_3",
+   "outcome_id": "Out_Content",
    "subgroup": "High education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_3, for High education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Content score, for High education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_3_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_3",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, C versus C on out_3, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_3_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_3",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_3, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_3_5",
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.",
+   "page": 20,
+   "estimand_id": "Est_Content_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_3",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
+   "outcome_id": "Out_Content",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_3, for High vs. Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Content score, for High education vs Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_4_1",
+   "quote": "Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants",
+   "page": 16,
+   "estimand_id": "Est_RootCause_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_4",
+   "outcome_id": "Out_RootCause",
    "subgroup": "Low education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_4, for Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Detected root cause, for Low education",
+   "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_4_2",
+   "quote": "Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants",
+   "page": 16,
+   "estimand_id": "Est_RootCause_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_4",
+   "outcome_id": "Out_RootCause",
    "subgroup": "High education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_4, for High education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Detected root cause, for High education",
+   "check": "other_page"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_4_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_4",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, C versus C on out_4, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_4_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_4",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_4, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_4_5",
+   "quote": "the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.",
+   "page": 20,
+   "estimand_id": "Est_RootCause_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_4",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
+   "outcome_id": "Out_RootCause",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_4, for High vs. Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Detected root cause, for High education vs Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_5_1",
+   "quote": "Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes",
+   "page": 16,
+   "estimand_id": "Est_Duration_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_5",
+   "outcome_id": "Out_Duration",
    "subgroup": "Low education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_5, for Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Task completion time, for Low education",
+   "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_5_2",
+   "quote": "Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes",
+   "page": 16,
+   "estimand_id": "Est_Duration_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_5",
+   "outcome_id": "Out_Duration",
    "subgroup": "High education",
-   "horizon": "Task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_5, for High education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Task completion time, for High education",
+   "check": "other_page"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_5_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_5",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, C versus C on out_5, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_5_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_5",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_5, for High vs. Low education, at Task",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_5_5",
+   "quote": "However, the difference in treatment effects across groups is not statistically significant.",
+   "page": 16,
+   "estimand_id": "Est_Duration_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_5",
-   "subgroup": "High vs. Low education",
-   "horizon": "Task",
+   "outcome_id": "Out_Duration",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In task_1, T1 versus C on out_5, for High vs. Low education, at Task",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Task completion time, for High education vs Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_6_1",
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
+   "estimand_id": "Est_Difficulty_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_6",
+   "outcome_id": "Out_Difficulty",
    "subgroup": "Low education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1",
-    "Table A.5"
+    "Figure A.1"
    ],
-   "statement": "In task_1, T1 versus C on out_6, for Low education, at Follow-up",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Perceived task difficulty, for Low education",
+   "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 31,
-   "estimand_id": "est_6_2",
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
+   "estimand_id": "Est_Difficulty_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_6",
+   "outcome_id": "Out_Difficulty",
    "subgroup": "High education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1",
-    "Table A.5"
+    "Figure A.1"
    ],
-   "statement": "In task_1, T1 versus C on out_6, for High education, at Follow-up",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Perceived task difficulty, for High education",
+   "check": "other_page"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_6_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_6",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1",
-    "Table A.5"
-   ],
-   "statement": "In task_1, C versus C on out_6, for High vs. Low education, at Follow-up",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_6_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_6",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table 1",
-    "Table A.5"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_6, for High vs. Low education, at Follow-up",
-   "check": "page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 31,
-   "estimand_id": "est_6_5",
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
+   "estimand_id": "Est_Difficulty_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_6",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
+   "outcome_id": "Out_Difficulty",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1",
-    "Table A.5"
+    "Figure A.1"
    ],
-   "statement": "In task_1, T1 versus C on out_6, for High vs. Low education, at Follow-up",
-   "check": "page"
+   "statement": "In Task_1, Treatment versus Control on Perceived task difficulty, for High education vs Low education",
+   "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 42,
-   "estimand_id": "est_7_1",
+   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points",
+   "page": 11,
+   "estimand_id": "Est_Completion_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_7",
+   "outcome_id": "Out_Completion",
    "subgroup": "Low education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.3"
    ],
-   "statement": "In task_1, T1 versus C on out_7, for Low education, at Follow-up",
+   "statement": "In Task_1, Treatment versus Control on Experiment completion rate, for Low education",
    "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 42,
-   "estimand_id": "est_7_2",
+   "quote": "in the high-education group it is 3.681 percentage points.",
+   "page": 11,
+   "estimand_id": "Est_Completion_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_7",
+   "outcome_id": "Out_Completion",
    "subgroup": "High education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.3"
    ],
-   "statement": "In task_1, T1 versus C on out_7, for High education, at Follow-up",
+   "statement": "In Task_1, Treatment versus Control on Experiment completion rate, for High education",
    "check": "other_page"
   },
   {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_7_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_7",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In task_1, C versus C on out_7, for High vs. Low education, at Follow-up",
-   "check": "other_page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_7_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_7",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_7, for High vs. Low education, at Follow-up",
-   "check": "other_page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_7_5",
+   "quote": "We also cannot reject equality of completion rates across all four treatment-by-education cells (p-value=0.531).",
+   "page": 11,
+   "estimand_id": "Est_Completion_HighVsLow",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_7",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
+   "outcome_id": "Out_Completion",
+   "subgroup": "High education vs Low education",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.3"
    ],
-   "statement": "In task_1, T1 versus C on out_7, for High vs. Low education, at Follow-up",
+   "statement": "In Task_1, Treatment versus Control on Experiment completion rate, for High education vs Low education",
    "check": "other_page"
   },
   {
-   "quote": "The top and central panels show the mean of the control group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 42,
-   "estimand_id": "est_8_1",
+   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 14,
+   "estimand_id": "Est_AIUse_Low",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_8",
+   "outcome_id": "Out_AIUse",
    "subgroup": "Low education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.5"
    ],
-   "statement": "In task_1, T1 versus C on out_8, for Low education, at Follow-up",
-   "check": "other_page"
+   "statement": "In Task_1, Treatment versus Control on AI use, for Low education",
+   "check": "page"
   },
   {
-   "quote": "The top and central panels show the mean of the control group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
-   "page": 42,
-   "estimand_id": "est_8_2",
+   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 14,
+   "estimand_id": "Est_AIUse_High",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_8",
+   "outcome_id": "Out_AIUse",
    "subgroup": "High education",
-   "horizon": "Follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.5"
    ],
-   "statement": "In task_1, T1 versus C on out_8, for High education, at Follow-up",
-   "check": "other_page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_8_3",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C",
-   "outcome_id": "out_8",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In task_1, C versus C on out_8, for High vs. Low education, at Follow-up",
-   "check": "other_page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_8_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_8",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "other",
-   "estimand_type": "not_applicable",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In task_1, T1 versus T1 on out_8, for High vs. Low education, at Follow-up",
-   "check": "other_page"
-  },
-  {
-   "quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
-   "page": 42,
-   "estimand_id": "est_8_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_8",
-   "subgroup": "High vs. Low education",
-   "horizon": "Follow-up",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In task_1, T1 versus C on out_8, for High vs. Low education, at Follow-up",
-   "check": "other_page"
+   "statement": "In Task_1, Treatment versus Control on AI use, for High education",
+   "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_1_1_main",
-   "estimand_id": "est_1_1",
+   "estimate_id": "est_overall_low_main",
+   "estimand_id": "Est_Overall_Low",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table for the primary outcome.",
    "source": {
     "exhibit": "Table 1",
     "panel": "Low education",
     "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+    "row": "Y^T_L - Y^C_L",
     "page": 31
    },
    "specification": "Difference in means",
@@ -934,64 +646,40 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.242***",
+   "se_cell_as_printed": "(0.088)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "1.242***",
    "page": 31,
    "text_quote": "Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
    "text_page": 3,
-   "check": "page",
-   "text_check": "page"
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_1_1_supp",
-   "estimand_id": "est_1_1",
-   "role": "supporting",
-   "why_role": "Presented alongside main table.",
-   "source": {
-    "exhibit": "Figure 1",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 33
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "Δ=1.242",
-   "effect_value": 1.242,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "pv<0.01",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "-education sample: treatment vs. control 05101520012345678910Overall",
-   "page": 35,
-   "text_quote": null,
-   "text_page": null,
-   "model_quote": "- Low education treatment vs. control: Δ=1.242 pv<0.01",
-   "check": "snapped"
-  },
-  {
-   "estimate_id": "est_1_2_main",
-   "estimand_id": "est_1_2",
+   "estimate_id": "est_overall_high_main",
+   "estimand_id": "Est_Overall_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table for the primary outcome.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High education",
     "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
+    "row": "Y^T_H - Y^C_H",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1010,213 +698,40 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.834***",
+   "se_cell_as_printed": "(0.084)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "0.834***",
    "page": 31,
    "text_quote": "Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
    "text_page": 3,
-   "check": "page",
-   "text_check": "page"
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_1_2_supp",
-   "estimand_id": "est_1_2",
-   "role": "supporting",
-   "why_role": "Presented alongside main table.",
-   "source": {
-    "exhibit": "Figure 1",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 33
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "Δ=0.834",
-   "effect_value": 0.834,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "pv<0.01",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "- High education treatment vs. control: Δ=0.834 pv<0.01",
-   "page": 34,
-   "text_quote": null,
-   "text_page": null,
-   "check": "table_cells"
-  },
-  {
-   "estimate_id": "est_1_3_main",
-   "estimand_id": "est_1_3",
+   "estimate_id": "est_overall_highvslow_main",
+   "estimand_id": "Est_Overall_HighVsLow",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table for the primary outcome.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High vs. Low education",
     "column": "Overall (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.548,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.548***",
-   "effect_value": 0.548,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.086,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
-   "text_quote": "In the absence of AI access, high-education individuals outperform low-education individuals by 0.548 SD.",
-   "text_page": 3,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_1_3_supp",
-   "estimand_id": "est_1_3",
-   "role": "supporting",
-   "why_role": "Presented alongside main table.",
-   "source": {
-    "exhibit": "Figure 1",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 33
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "Δ=0.548",
-   "effect_value": 0.548,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "pv<0.01",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "- High vs low education (control): Δ=0.548 (pv<0.01)",
-   "page": 33,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_1_4_main",
-   "estimand_id": "est_1_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 1.242,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 1.382,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.139",
-   "effect_value": 0.139,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.087,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": "Importantly, this gap between low- and high-education participants falls to 0.139 SD with AI access, closing 75% of the baseline difference.",
-   "text_page": 3,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_1_4_supp",
-   "estimand_id": "est_1_4",
-   "role": "supporting",
-   "why_role": "Presented alongside main table.",
-   "source": {
-    "exhibit": "Figure 1",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 33
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "Δ=0.139",
-   "effect_value": 0.139,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "pv=0.110",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "- High vs. low education (treatment): Δ=0.139 (pv=0.110)",
-   "page": 33,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_1_5_main",
-   "estimand_id": "est_1_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Overall (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
+    "row": "(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
     "page": 31
    },
    "specification": "Difference in differences",
@@ -1235,63 +750,40 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.408***",
+   "se_cell_as_printed": "(0.122)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
+   "placement_page": 31,
+   "quote": "-0.408***",
    "page": 31,
    "text_quote": "The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
    "text_page": 14,
-   "check": "page",
-   "text_check": "other_page"
+   "check": "table_cells",
+   "text_check": "other_page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_1_5_supp",
-   "estimand_id": "est_1_5",
-   "role": "supporting",
-   "why_role": "Presented alongside main table.",
-   "source": {
-    "exhibit": "Figure 1",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 33
-   },
-   "specification": "Difference in differences",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "Δ=-0.408",
-   "effect_value": -0.408,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "pv<0.01",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "- Treatment effects difference: Δ=-0.408 pv<0.01",
-   "page": 34,
-   "text_quote": null,
-   "text_page": null,
-   "check": "table_cells"
-  },
-  {
-   "estimate_id": "est_2_1_main",
-   "estimand_id": "est_2_1",
+   "estimate_id": "est_writing_low_main",
+   "estimand_id": "Est_Writing_Low",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "Low education",
     "column": "Writing (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+    "row": "Y^T_L - Y^C_L",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1310,25 +802,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.201***",
+   "se_cell_as_printed": "(0.084)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "1.201***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_2_2_main",
-   "estimand_id": "est_2_2",
+   "estimate_id": "est_writing_high_main",
+   "estimand_id": "Est_Writing_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High education",
     "column": "Writing (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
+    "row": "Y^T_H - Y^C_H",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1347,100 +853,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.820***",
+   "se_cell_as_printed": "(0.078)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "0.820***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_2_3_main",
-   "estimand_id": "est_2_3",
+   "estimate_id": "est_writing_highvslow_main",
+   "estimand_id": "Est_Writing_HighVsLow",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High vs. Low education",
     "column": "Writing (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.503,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.503***",
-   "effect_value": 0.503,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.082,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_2_4_main",
-   "estimand_id": "est_2_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Writing (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 1.201,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 1.323,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.122",
-   "effect_value": 0.122,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.08,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": "Among treated participants, high-education individuals still outperform low-education individuals by 0.122 SD in writing and 0.136 SD in content, although we are underpowered to detect these differences (p-values are 0.127 and 0.122, respectively).",
-   "text_page": 16,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_2_5_main",
-   "estimand_id": "est_2_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Writing (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
+    "row": "(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
     "page": 31
    },
    "specification": "Difference in differences",
@@ -1459,25 +904,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.382***",
+   "se_cell_as_printed": "(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
+   "placement_page": 31,
+   "quote": "-0.382***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_3_1_main",
-   "estimand_id": "est_3_1",
+   "estimate_id": "est_content_low_main",
+   "estimand_id": "Est_Content_Low",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "Low education",
     "column": "Content (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+    "row": "Y^T_L - Y^C_L",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1496,25 +955,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.166***",
+   "se_cell_as_printed": "(0.089)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "1.166***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_3_2_main",
-   "estimand_id": "est_3_2",
+   "estimate_id": "est_content_high_main",
+   "estimand_id": "Est_Content_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High education",
     "column": "Content (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
+    "row": "Y^T_H - Y^C_H",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1533,100 +1006,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.777***",
+   "se_cell_as_printed": "(0.085)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "0.777***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_3_3_main",
-   "estimand_id": "est_3_3",
+   "estimate_id": "est_content_highvslow_main",
+   "estimand_id": "Est_Content_HighVsLow",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High vs. Low education",
     "column": "Content (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.525,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.525***",
-   "effect_value": 0.525,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.086,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_3_4_main",
-   "estimand_id": "est_3_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Content (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 1.166,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 1.302,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.136",
-   "effect_value": 0.136,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.088,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": "Among treated participants, high-education individuals still outperform low-education individuals by 0.122 SD in writing and 0.136 SD in content, although we are underpowered to detect these differences (p-values are 0.127 and 0.122, respectively).",
-   "text_page": 16,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_3_5_main",
-   "estimand_id": "est_3_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Content (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
+    "row": "(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
     "page": 31
    },
    "specification": "Difference in differences",
@@ -1645,25 +1057,39 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.389***",
+   "se_cell_as_printed": "(0.123)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
+   "placement_page": 31,
+   "quote": "-0.389***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_4_1_main",
-   "estimand_id": "est_4_1",
+   "estimate_id": "est_rootcause_low_main",
+   "estimand_id": "Est_RootCause_Low",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "Low education",
     "column": "Detected root cause (0/1)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+    "row": "Y^T_L - Y^C_L",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1677,30 +1103,44 @@
    "effect_reported": "0.346***",
    "effect_value": 0.346,
    "effect_type": "mean_difference",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.036,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.346***",
+   "se_cell_as_printed": "(0.036)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "0.346***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_4_2_main",
-   "estimand_id": "est_4_2",
+   "estimate_id": "est_rootcause_high_main",
+   "estimand_id": "Est_RootCause_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High education",
     "column": "Detected root cause (0/1)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
+    "row": "Y^T_H - Y^C_H",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1714,104 +1154,44 @@
    "effect_reported": "0.234***",
    "effect_value": 0.234,
    "effect_type": "mean_difference",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.031,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.234***",
+   "se_cell_as_printed": "(0.031)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "0.234***",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_4_3_main",
-   "estimand_id": "est_4_3",
+   "estimate_id": "est_rootcause_highvslow_main",
+   "estimand_id": "Est_RootCause_HighVsLow",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High vs. Low education",
     "column": "Detected root cause (0/1)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.495,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.647,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.152***",
-   "effect_value": 0.152,
-   "effect_type": "mean_difference",
-   "effect_units": null,
-   "se": 0.038,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_4_4_main",
-   "estimand_id": "est_4_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Detected root cause (0/1)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.841,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.881,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.040",
-   "effect_value": 0.04,
-   "effect_type": "mean_difference",
-   "effect_units": null,
-   "se": 0.028,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_4_5_main",
-   "estimand_id": "est_4_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Detected root cause (0/1)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
+    "row": "(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
     "page": 31
    },
    "specification": "Difference in differences",
@@ -1825,30 +1205,44 @@
    "effect_reported": "-0.112**",
    "effect_value": -0.112,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.048,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "**",
    "statistic": null,
    "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.112**",
+   "se_cell_as_printed": "(0.048)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
+   "placement_page": 31,
+   "quote": "-0.112**",
    "page": 31,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_5_1_main",
-   "estimand_id": "est_5_1",
+   "estimate_id": "est_duration_low_main",
+   "estimand_id": "Est_Duration_Low",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "Low education",
     "column": "Duration (minutes)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+    "row": "Y^T_L - Y^C_L",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1867,26 +1261,40 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "*",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.961*",
+   "se_cell_as_printed": "(0.541)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "-0.961*",
    "page": 31,
    "text_quote": "Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes (significant at the 10% level).",
    "text_page": 16,
-   "check": "page",
-   "text_check": "other_page"
+   "check": "table_cells",
+   "text_check": "other_page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_5_2_main",
-   "estimand_id": "est_5_2",
+   "estimate_id": "est_duration_high_main",
+   "estimand_id": "Est_Duration_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High education",
     "column": "Duration (minutes)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
+    "row": "Y^T_H - Y^C_H",
     "page": 31
    },
    "specification": "Difference in means",
@@ -1905,101 +1313,40 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-1.514***",
+   "se_cell_as_printed": "(0.465)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The top and central panels show the mean of the control and treatment group and the difference between the treatment and control group for the low- and high-education groups, respectively.",
+   "placement_page": 31,
+   "quote": "-1.514***",
    "page": 31,
    "text_quote": "Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes (significant at the 1% level).",
    "text_page": 16,
-   "check": "page",
-   "text_check": "other_page"
+   "check": "table_cells",
+   "text_check": "other_page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_5_3_main",
-   "estimand_id": "est_5_3",
+   "estimate_id": "est_duration_highvslow_main",
+   "estimand_id": "Est_Duration_HighVsLow",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Main result table.",
    "source": {
     "exhibit": "Table 1",
     "panel": "High vs. Low education",
     "column": "Duration (minutes)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 10.697,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 10.423,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.274",
-   "effect_value": -0.274,
-   "effect_type": "mean_difference",
-   "effect_units": "minutes",
-   "se": 0.486,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_5_4_main",
-   "estimand_id": "est_5_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Duration (minutes)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 9.736,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 8.909,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.827",
-   "effect_value": -0.827,
-   "effect_type": "mean_difference",
-   "effect_units": "minutes",
-   "se": 0.522,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": "The combination of both factors implies that high-education treated participants finish the task 0.827 minutes faster on average than low-education treated participants (marginally insignificant, with p-value=0.113).",
-   "text_page": 17,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_5_5_main",
-   "estimand_id": "est_5_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Duration (minutes)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
+    "row": "(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
     "page": 31
    },
    "specification": "Difference in differences",
@@ -2021,754 +1368,325 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.553",
+   "se_cell_as_printed": "(0.713)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The bottom panel shows the difference between control and treatment means for the high- and low-education groups, as well as the difference between the treatment effects of both education groups.",
+   "placement_page": 31,
+   "quote": "-0.553",
    "page": 31,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_difficulty_low_main",
+   "estimand_id": "Est_Difficulty_Low",
+   "role": "main",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "7",
+   "effect_value": 7.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "at the 10% level",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_difficulty_high_main",
+   "estimand_id": "Est_Difficulty_High",
+   "role": "main",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "7",
+   "effect_value": 7.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "at the 10% level",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_completion_low_main",
+   "estimand_id": "Est_Completion_Low",
+   "role": "main",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.321",
+   "effect_value": 0.321,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.925,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_completion_high_main",
+   "estimand_id": "Est_Completion_High",
+   "role": "main",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "3.681",
+   "effect_value": 3.681,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.221,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_aiuse_low_main",
+   "estimand_id": "Est_AIUse_Low",
+   "role": "main",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Difference in proportions",
+   "n_ref": null,
+   "mean_ref": 11.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "70",
+   "effect_value": 70.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Overall, we estimate that 13% of the control-group participants were noncompliant (11% among low-education and 15% among high-education participants), implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_6_1_main",
-   "estimand_id": "est_6_1",
+   "estimate_id": "est_aiuse_high_main",
+   "estimand_id": "Est_AIUse_High",
    "role": "main",
-   "why_role": "Main table presenting primary results.",
+   "why_role": "Sole reported effect estimate for this estimand, provided in the text.",
    "source": {
-    "exhibit": "Table 1",
-    "panel": "Low education",
-    "column": "Follow-up (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
-    "page": 31
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
    },
-   "specification": "Difference in means",
+   "specification": "Difference in proportions",
    "n_ref": null,
-   "mean_ref": 0.0,
+   "mean_ref": 15.0,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": 0.171,
+   "mean_treat": null,
    "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.171**",
-   "effect_value": 0.171,
+   "n_obs": null,
+   "effect_reported": "71",
+   "effect_value": 71.0,
    "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.087,
+   "effect_units": "percentage points",
+   "se": null,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
-   "page": 31,
-   "text_quote": "As shown in Table 1, their follow-up score rises by 0.171 SD (significant at the 5% level). For high-education individuals, the estimated treatment effect is smaller (0.071 SD) and not statistically significant.",
-   "text_page": 18,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_1_supp",
-   "estimand_id": "est_6_1",
-   "role": "supporting",
-   "why_role": "Appendix table reporting same quantity.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "Low education",
-    "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.171,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.171**",
-   "effect_value": 0.171,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.087,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_2_main",
-   "estimand_id": "est_6_2",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High education",
-    "column": "Follow-up (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.3,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.371,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.071",
-   "effect_value": 0.071,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.08,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
-   "page": 31,
-   "text_quote": "As shown in Table 1, their follow-up score rises by 0.171 SD (significant at the 5% level). For high-education individuals, the estimated treatment effect is smaller (0.071 SD) and not statistically significant.",
-   "text_page": 18,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_2_supp",
-   "estimand_id": "est_6_2",
-   "role": "supporting",
-   "why_role": "Appendix table reporting same quantity.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High education",
-    "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.3,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.371,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.071",
-   "effect_value": 0.071,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.08,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_3_main",
-   "estimand_id": "est_6_3",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Follow-up (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.3,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.300***",
-   "effect_value": 0.3,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.083,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
-   "page": 31,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Overall, we estimate that 13% of the control-group participants were noncompliant (11% among low-education and 15% among high-education participants), implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
-  },
-  {
-   "estimate_id": "est_6_3_supp",
-   "estimand_id": "est_6_3",
-   "role": "supporting",
-   "why_role": "Appendix table reporting same quantity.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Overall (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.3,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.300***",
-   "effect_value": 0.3,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.083,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_4_main",
-   "estimand_id": "est_6_4",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Follow-up (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 31
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.171,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.371,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.200**",
-   "effect_value": 0.2,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.084,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
-   "page": 31,
-   "text_quote": "Third, despite the positive effect of access to AI on the follow-up scores of low-education participants, they still lag behind their high-education counterparts by 0.200 SD (significant at the 5% level).",
-   "text_page": 18,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_4_supp",
-   "estimand_id": "est_6_4",
-   "role": "supporting",
-   "why_role": "Appendix table reporting same quantity.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Overall (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.171,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.371,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.200**",
-   "effect_value": 0.2,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.084,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_6_5_main",
-   "estimand_id": "est_6_5",
-   "role": "main",
-   "why_role": "Main table presenting primary results.",
-   "source": {
-    "exhibit": "Table 1",
-    "panel": "High vs. Low education",
-    "column": "Follow-up (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
-    "page": 31
-   },
-   "specification": "Difference in differences",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.100",
-   "effect_value": -0.1,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SDs",
-   "se": 0.118,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
-   "page": 31,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_6_5_supp",
-   "estimand_id": "est_6_5",
-   "role": "supporting",
-   "why_role": "Appendix table reporting same quantity.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Overall (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
-    "page": 42
-   },
-   "specification": "Difference in differences",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.100",
-   "effect_value": -0.1,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SDs",
-   "se": 0.118,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_7_1_main",
-   "estimand_id": "est_7_1",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "Low education",
-    "column": "Open ended (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.237,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.237***",
-   "effect_value": 0.237,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.086,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_7_2_main",
-   "estimand_id": "est_7_2",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High education",
-    "column": "Open ended (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.26,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.378,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.118",
-   "effect_value": 0.118,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.079,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_7_3_main",
-   "estimand_id": "est_7_3",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Open ended (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.26,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.260***",
-   "effect_value": 0.26,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.083,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_7_4_main",
-   "estimand_id": "est_7_4",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Open ended (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.237,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.378,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.141*",
-   "effect_value": 0.141,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.082,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_7_5_main",
-   "estimand_id": "est_7_5",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Open ended (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
-    "page": 42
-   },
-   "specification": "Difference in differences",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.119",
-   "effect_value": -0.119,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SDs",
-   "se": 0.116,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_8_1_main",
-   "estimand_id": "est_8_1",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "Low education",
-    "column": "Multiple choice (z-score)",
-    "row": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": -0.078,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.078",
-   "effect_value": -0.078,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.091,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_8_2_main",
-   "estimand_id": "est_8_2",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High education",
-    "column": "Multiple choice (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.208,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.133,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "-0.075",
-   "effect_value": -0.075,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.083,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_8_3_main",
-   "estimand_id": "est_8_3",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Multiple choice (z-score)",
-    "row": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": 0.0,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.208,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.208**",
-   "effect_value": 0.208,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.083,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_8_4_main",
-   "estimand_id": "est_8_4",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Multiple choice (z-score)",
-    "row": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
-    "page": 42
-   },
-   "specification": "Difference in means",
-   "n_ref": null,
-   "mean_ref": -0.078,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 0.133,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.211**",
-   "effect_value": 0.211,
-   "effect_type": "mean_difference",
-   "effect_units": "SDs",
-   "se": 0.091,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
-  },
-  {
-   "estimate_id": "est_8_5_main",
-   "estimand_id": "est_8_5",
-   "role": "main",
-   "why_role": "Appendix table providing sole decomposition of follow-up outcome.",
-   "source": {
-    "exhibit": "Table A.5",
-    "panel": "High vs. Low education",
-    "column": "Multiple choice (z-score)",
-    "row": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 )",
-    "page": 42
-   },
-   "specification": "Difference in differences",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1174,
-   "effect_reported": "0.003",
-   "effect_value": 0.003,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SDs",
-   "se": 0.124,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "other_page"
   }
  ],
  "units": [
@@ -2780,70 +1698,41 @@
     [
      "T1",
      "C"
-    ],
-    [
-     "C",
-     "C"
-    ],
-    [
-     "T1",
-     "T1"
     ]
    ],
    "outcomes": [
-    "out_1",
-    "out_2",
-    "out_3",
-    "out_4"
+    "Out_Overall",
+    "Out_Writing",
+    "Out_Content",
+    "Out_RootCause"
    ],
    "estimands": [
-    "est_1_1",
-    "est_1_2",
-    "est_1_3",
-    "est_1_4",
-    "est_1_5",
-    "est_2_1",
-    "est_2_2",
-    "est_2_3",
-    "est_2_4",
-    "est_2_5",
-    "est_3_1",
-    "est_3_2",
-    "est_3_3",
-    "est_3_4",
-    "est_3_5",
-    "est_4_1",
-    "est_4_2",
-    "est_4_3",
-    "est_4_4",
-    "est_4_5"
+    "Est_Overall_Low",
+    "Est_Overall_High",
+    "Est_Overall_HighVsLow",
+    "Est_Writing_Low",
+    "Est_Writing_High",
+    "Est_Writing_HighVsLow",
+    "Est_Content_Low",
+    "Est_Content_High",
+    "Est_Content_HighVsLow",
+    "Est_RootCause_Low",
+    "Est_RootCause_High",
+    "Est_RootCause_HighVsLow"
    ],
    "estimates": [
-    "est_1_1_main",
-    "est_1_1_supp",
-    "est_1_2_main",
-    "est_1_2_supp",
-    "est_1_3_main",
-    "est_1_3_supp",
-    "est_1_4_main",
-    "est_1_4_supp",
-    "est_1_5_main",
-    "est_1_5_supp",
-    "est_2_1_main",
-    "est_2_2_main",
-    "est_2_3_main",
-    "est_2_4_main",
-    "est_2_5_main",
-    "est_3_1_main",
-    "est_3_2_main",
-    "est_3_3_main",
-    "est_3_4_main",
-    "est_3_5_main",
-    "est_4_1_main",
-    "est_4_2_main",
-    "est_4_3_main",
-    "est_4_4_main",
-    "est_4_5_main"
+    "est_overall_low_main",
+    "est_overall_high_main",
+    "est_overall_highvslow_main",
+    "est_writing_low_main",
+    "est_writing_high_main",
+    "est_writing_highvslow_main",
+    "est_content_low_main",
+    "est_content_high_main",
+    "est_content_highvslow_main",
+    "est_rootcause_low_main",
+    "est_rootcause_high_main",
+    "est_rootcause_highvslow_main"
    ],
    "attributes": {
     "level": "individual",
@@ -2856,13 +1745,11 @@
      "output"
     ],
     "estimand_types": [
-     "itt",
-     "not_applicable"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "interaction",
-     "other"
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -2874,22 +1761,22 @@
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 612
      },
      {
       "arm_id": "T1",
-      "label": "Treatment (AI Assistant)",
+      "label": "Treatment",
       "is_reference": false,
-      "ai_model": "OpenAI’s GPT-4.1-based AI assistant",
+      "ai_model": "OpenAI’s GPT-4.1 model",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 562
      }
     ]
@@ -2903,32 +1790,20 @@
     [
      "T1",
      "C"
-    ],
-    [
-     "C",
-     "C"
-    ],
-    [
-     "T1",
-     "T1"
     ]
    ],
    "outcomes": [
-    "out_5"
+    "Out_Duration"
    ],
    "estimands": [
-    "est_5_1",
-    "est_5_2",
-    "est_5_3",
-    "est_5_4",
-    "est_5_5"
+    "Est_Duration_Low",
+    "Est_Duration_High",
+    "Est_Duration_HighVsLow"
    ],
    "estimates": [
-    "est_5_1_main",
-    "est_5_2_main",
-    "est_5_3_main",
-    "est_5_4_main",
-    "est_5_5_main"
+    "est_duration_low_main",
+    "est_duration_high_main",
+    "est_duration_highvslow_main"
    ],
    "attributes": {
     "level": "individual",
@@ -2941,13 +1816,11 @@
      "worker"
     ],
     "estimand_types": [
-     "itt",
-     "not_applicable"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "interaction",
-     "other"
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -2959,22 +1832,22 @@
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 612
      },
      {
       "arm_id": "T1",
-      "label": "Treatment (AI Assistant)",
+      "label": "Treatment",
       "is_reference": false,
-      "ai_model": "OpenAI’s GPT-4.1-based AI assistant",
+      "ai_model": "OpenAI’s GPT-4.1 model",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 562
      }
     ]
@@ -2983,64 +1856,24 @@
   {
    "id": "U3",
    "task": "T1",
-   "category": "other",
+   "category": "secondary_outcome",
    "arm_pairs": [
     [
      "T1",
      "C"
-    ],
-    [
-     "C",
-     "C"
-    ],
-    [
-     "T1",
-     "T1"
     ]
    ],
    "outcomes": [
-    "out_6",
-    "out_7",
-    "out_8"
+    "Out_Difficulty"
    ],
    "estimands": [
-    "est_6_1",
-    "est_6_2",
-    "est_6_3",
-    "est_6_4",
-    "est_6_5",
-    "est_7_1",
-    "est_7_2",
-    "est_7_3",
-    "est_7_4",
-    "est_7_5",
-    "est_8_1",
-    "est_8_2",
-    "est_8_3",
-    "est_8_4",
-    "est_8_5"
+    "Est_Difficulty_Low",
+    "Est_Difficulty_High",
+    "Est_Difficulty_HighVsLow"
    ],
    "estimates": [
-    "est_6_1_main",
-    "est_6_1_supp",
-    "est_6_2_main",
-    "est_6_2_supp",
-    "est_6_3_main",
-    "est_6_3_supp",
-    "est_6_4_main",
-    "est_6_4_supp",
-    "est_6_5_main",
-    "est_6_5_supp",
-    "est_7_1_main",
-    "est_7_2_main",
-    "est_7_3_main",
-    "est_7_4_main",
-    "est_7_5_main",
-    "est_8_1_main",
-    "est_8_2_main",
-    "est_8_3_main",
-    "est_8_4_main",
-    "est_8_5_main"
+    "est_difficulty_low_main",
+    "est_difficulty_high_main"
    ],
    "attributes": {
     "level": "individual",
@@ -3050,16 +1883,14 @@
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output"
+     "worker"
     ],
     "estimand_types": [
-     "itt",
-     "not_applicable"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "interaction",
-     "other"
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -3071,22 +1902,160 @@
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 612
      },
      {
       "arm_id": "T1",
-      "label": "Treatment (AI Assistant)",
+      "label": "Treatment",
       "is_reference": false,
-      "ai_model": "OpenAI’s GPT-4.1-based AI assistant",
+      "ai_model": "OpenAI’s GPT-4.1 model",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "general_population",
-      "sample_expertise": "mixed",
-      "sample_population": "individuals aged 25 to 45 from Argentina",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
+      "n_arm": 562
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "Out_Completion"
+   ],
+   "estimands": [
+    "Est_Completion_Low",
+    "Est_Completion_High",
+    "Est_Completion_HighVsLow"
+   ],
+   "estimates": [
+    "est_completion_low_main",
+    "est_completion_high_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In our preregistered online experiment, 1,174 individuals aged 25 to 45 from Argentina were recruited to complete a workplace-relevant task with randomized access to an AI assistant.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
+      "n_arm": 612
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment",
+      "is_reference": false,
+      "ai_model": "OpenAI’s GPT-4.1 model",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
+      "n_arm": 562
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "Out_AIUse"
+   ],
+   "estimands": [
+    "Est_AIUse_Low",
+    "Est_AIUse_High"
+   ],
+   "estimates": [
+    "est_aiuse_low_main",
+    "est_aiuse_high_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In our preregistered online experiment, 1,174 individuals aged 25 to 45 from Argentina were recruited to complete a workplace-relevant task with randomized access to an AI assistant.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
+      "n_arm": 612
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment",
+      "is_reference": false,
+      "ai_model": "OpenAI’s GPT-4.1 model",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Low- and high-education adults in Argentina",
       "n_arm": 562
      }
     ]
@@ -3095,16 +2064,6 @@
  ],
  "task_evidence": {
   "T1": [
-   {
-    "chunk": "P6",
-    "page": 2,
-    "text": "To address these questions we designedarandomizedonlineexperimentoutsidefirmsinwhichhighschool-educated andpostsecondary-educatedadultscompletethesameincentivizedbusinessproblemsolving task either with or without access to a GPT-based assistant. By holding the task fixed and randomizing access across education-defined groups, we identify how AI changes the productivity advantage associated with formal education—that is, the between-group performance gap. We pair this task with an immediate non-AIassistedfollow-upmoduletoaskwhethertheAI-inducedperformancegainsaresolely contemporaneous or partly carry over once the tool is removed. Our experimental design deliberately trades off organizational realism for identification of educational heterogeneity that is typically compressed within firms.1 This choice allows us to 1Experimental designs differ from naturally-occurring settings along multiple dimensions (Harrison 1",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 98
-   },
    {
     "chunk": "P7",
     "page": 3,
@@ -3123,8 +2082,8 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "resources_context",
      "goal_path_specification",
+     "resources_context",
      "interdependence"
     ],
     "words": 128
@@ -3135,10 +2094,19 @@
     "text": "Section 7 presents robustness checks, and Section 8 concludes. 2 Experimental design 2.1 Recruitment strategy We conducted an online experiment in Argentina between September and November of 2025, in which participants were required to complete an incentivized task on a personal computer. We recruited participants using three reputable panel survey companies (see Appendix F.1 for more details). In addition to each panel’s standard participation arrangements, participants could earn up to AR$ 25,000 (approximately US$ 18) in supermarket gift cards based on their performance in the task and some follow-upquestionsrelatedtothetask. 5 Theexperimentwasdesignedtobecompleted in 20 minutes, with a maximum time limit of one hour.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 102
+   },
+   {
+    "chunk": "P26",
+    "page": 7,
+    "text": "Participants took 21 minutes on average to complete the experiment. 5Participants were informed that their compensation could range from AR$ 0 to AR$ 25,000 depending on their performance in the task and follow-up questions, evaluated as in a professional setting based oncontentandformat,withtopperformancereceivingthefullamountandpoorperformancereceiving AR$ 0 (see Appendix F.2 for the exact wording). For simplicity and for fairness reasons, we assigned participants to one of three equally sized payment tiers (AR$ 0, AR$ 12,500, or AR$ 25,000) based on their relative performance compared to other participants within the same treatment and education group (low/high).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
    },
    {
     "chunk": "P32",
@@ -3207,76 +2175,67 @@
     "words": 92
    },
    {
-    "chunk": "P209",
-    "page": 76,
-    "text": "F.2 Participant instructions Below,weprovidetheexactwording(translatedfromSpanish)oftheinitialinstructions andconsentformgiventoparticipantsatthestartoftheexperiment(AppendixF.2.1), and the instructions given to participants right before the task (Appendix F.2.2) and follow-up questions (Appendix F.2.3). F.2.1 Initial instructions and consent form We invite you to participate in this survey, conducted by university professors, to understand how people perform tasks in the workplace. First, we will ask you some general questions, and then we will ask you to complete a task that simulates typical workplace situations. In addition to the payment forcompletingthesurvey,youcanearnuptoanadditional25,000pesosinCarrefour supermarket gift cards, depending onhow you perform on the task. The better your performance on the task, the higher your reward.If you do very well, you will earn 25,000 pesos; if you do very poorly, you will receive 0 pesos in additional rewards.",
+    "chunk": "P39",
+    "page": 11,
+    "text": "scores are standardized relative to the average and standard deviation of the score of the low-education control group. We also examine effects on task completion time, which is measured in minutes and top-coded at 20. Forthefollow-upquestions,themainoutcomeisaweightedaverageofthescore on an open-ended question (graded on a 0–2 scale) and two binary indicators for correct answers to multiple-choice questions. We construct an overall follow-up score that assigns half the weight to the performance in the open-ended question and one quarter to each multiple-choice question. As with the task, scores are standardized relativetothelow-educationcontrolgroup,andweanalyzeeachcomponentseparately. Although all these outcomes were preregistered as primary, the overall task score is the natural focal outcome, with the remaining measures either direct decompositions of it or outcomes that are contingent on participants’ performance in the task (such as completion time or performance in the follow-up questions).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 135
+   },
+   {
+    "chunk": "P40",
+    "page": 11,
+    "text": "This structure follows the logic of hierarchical outcome families discussed in Calónico and Galiani (2025). Finally, we preregistered as a secondary outcome participants’ perceived difficulty of the task, measured by means of a five-point Likert scale question. We grade each participant’s response to the task and the open-ended followup question using an AI-assisted scoring procedure powered by OpenAI’s GPT-5mini model. Building on our preregistered grading criteria, we developed a detailed task-specific grading rubric for both the task and the open-ended follow-up question. Grading is performed one response at a time.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P166",
+    "page": 58,
+    "text": "D.1 Implementation of AI-assisted grading This appendix describes the AI-assisted grading procedure used to construct the task and follow-up outcomes analyzed in the paper. D.1.1 Task We graded participants’ responses using an AI-based scoring pipeline powered by OpenAI’sGPT-5-minimodel. Thegoalofthissystemistoimplementourpreregistered gradingschemeinatransparentandreproduciblemanner,whileensuringthatscoring relies exclusively on (i) the task materials and (ii) the participant’s response. During the piloting phase, and strictly following the preregistered scoring structure,wedevelopedtask-specificgradingrubrics,oneforeachofthethreetaskversions. Each rubric is stored as a structured JSON object that includes (a) the full task context (email, attached report components, and instructions) and (b) detailed scoring criteria for both the content and writing dimensions.",
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context"
+     "goal_path_specification"
     ],
-    "words": 121
+    "words": 97
    },
    {
-    "chunk": "P210",
-    "page": 76,
-    "text": "To participate,we need you to: •use a computer(it cannot be done on a cellphone), •not consult external sources or ask for help, and •complete the survey in one sitting, without leaving this page (it will take about 20 minutes). The platform will verify that these conditions are met. Your responses are confidential and anonymous. This survey is part of a study approved by the research ethics committees of CED- LAS (Center for Distributive, Labor and Social Studies) and the Nottingham School of Economics. If you have any questions, please contact us at: encuestas@cedlas.org.",
+    "chunk": "P167",
+    "page": 58,
+    "text": "In addition to these criteria, the JSON rubrics include short, illustrative examples for each score level within each sub-item. These examples are designed to leverage the in-context, few-shot learning capabilities of large language models by providing concrete anchors that map rubric language to typical response patterns.3 For content, the rubric specifies three diagnostic sub-questions (A1–A3), each scored on a 0–2 scale (maximum 6 points), and a solution component (maximum 4 points). The three diagnostic items correspond to the three diagnosis questions posed in the task email. A1 captures whether the participant directly addresses the first hypothesized mechanism mentioned in the email (the mechanism differs by task version).",
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context"
+     "goal_path_specification"
     ],
-    "words": 93
+    "words": 107
    },
    {
-    "chunk": "P212",
-    "page": 77,
-    "text": "F.2.2 Instructions before the task In the remainder of the survey, we will ask you to complete a task similar to a real work situation and then answer a few brief questions about the task. Pleasetake the taskseriously,asifitwereyourjob: wewillevaluateyourresponsesasabosswould, considering both their content and presentation. Remember thatyou can earn up to 25,000 pesos in Carrefour gift cards depending on your performance on the task and on the subsequent questions. You are not allowed to consult external sources or ask for help from other people—we are interested in seeing how you solve the problem on your own.For treatment group only:However,youwillhaveaccesstoavirtualassistantbasedonChatGPT(artificial intelligence), available on the same page as the task.",
+    "chunk": "P168",
+    "page": 58,
+    "text": "A2 captures whether the participant addresses the second hypothesized mechanism mentioned in the email (again task-specific). A3 is a general diagnostic question that asks whether the participant identifies other relevant evidence from the attached report beyond the first two hypotheses, for example additional patterns by branch, time, or product segment that help explain what is happening. Thesolutionrubricexplicitlyallowsparticipantstoproposeoneormoreconcrete actions. Each action is evaluated separately under three criteria: whether it addresses the root cause (B1), how specific it is (B2), and whether it is realistic (B3). 3“In-context learning” refers to a model’s ability to adapt its behavior to a task using instructions and examplesprovideddirectlyinthepromptatinferencetime,withoutupdatingmodelparameters.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P174",
+    "page": 60,
+    "text": "D.1.2 Follow-up question This subsection describes grading of the open-ended follow-up question. The two multiple-choice follow-up items are graded deterministically using the answer key. Wegradedtheopen-endedfollow-upquestionusingthesamegeneralapproachasfor the task, but with a simpler rubric and scoring scale. During the piloting phase, we developed one follow-up grading rubric for each task version. Each rubric is stored as a structured JSON file that contains (i) the follow-up question participants answered, (ii) a benchmark correct answer, and (iii) a three-level rubric defining what constitutes afullycorrectanswer,apartiallycorrectanswer,andanincorrectorirrelevantanswer. Therubricalsoincludesshortexamplesforeachscoreleveltoillustratehowthecriteria map into actual responses. WethenaskedGPT-5-minitoapplythisrubric. Weusedafixedsystempromptin Spanishthatinstructsthemodeltobehaveasanextremelyrigorousgrader,torelyonly on the rubric and the participant’s response, and to avoid inferring information that is not explicitly stated in the response.",
     "found": true,
     "informs": [
      "what_was_done"
     ],
     "words": 108
-   },
-   {
-    "chunk": "P213",
-    "page": 77,
-    "text": "Whether or not you use it is your choice: the reward depends solely on your answers, with or without the assistant. On the next page, we provide a tutorial on how to use the virtual assistant. F.2.3 Instructions before the follow-up questions Next, we will ask you a few short questions about the task you have just completed. Please remember that you can earn up to 25,000 pesos in Carrefour gift cards, depending on your performance.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 76
-   },
-   {
-    "chunk": "P214",
-    "page": 78,
-    "text": "F.3 Tutorial on how to use the AI assistant Thevirtualassistantwithwhichyouwillinteractusesartificialintelligence,andknows how to summarize, analyze or edit texts, interpret graphs or tables, and more. To use it,youjusthavetochatwiththeassistantasifyouwereaskingsomeoneforhelp: type yourquestionorrequestinthechatboxandpress\"Send.\"Youwillreceiveareplyand can continue talking about other aspects, ask for clarifications, etc. You can use the virtual assistant in different ways to complete the task. For example: •Share your answer with it, and ask it to edit or simplify it, or to correct it •Ask it specific questions, or request suggestions on how to solve the task •Provide it with the entire instructions, and ask it to solve it.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 95
-   },
-   {
-    "chunk": "P215",
-    "page": 78,
-    "text": "Afterwards, you can ask more questions or request clarifications if necessary You may freely use the assistant’s responses —it is there to help you, we will not consider that you are \"copying.\" You may even copy and paste part or all of what it writes. In the remainder of this page, we present a short practice task (which will not be graded) to guide you on how to use the virtual assistant. Practice task This practice task is a simplified version of the task you will do on the next page.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 91
-   },
-   {
-    "chunk": "P216",
-    "page": 78,
-    "text": "It includes an instruction and additional information needed to solve it. Below, you will seethevirtualassistant,andfinallyaresponseboxwhereyoumustwriteyoursolution to the task.Important:the virtual assistanthas access to the additional information, but not to the instructions. Instructions:Writeashortparagraphwiththenameofthelargestcountryonthemap and the names of the countries that surround it.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 40
    },
    {
     "chunk": "P219",
@@ -3285,10 +2244,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
      "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "resources_context",
+     "interdependence"
     ],
     "words": 95
    },
@@ -3299,9 +2257,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 61
@@ -3313,9 +2268,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 91
@@ -3326,41 +2278,9 @@
     "text": "3) Number of employees and their average tenure in each branch: North Branch South Branch Number of Employees Average Tenure (months) Number of Employees Average Tenure (months) Grill staff 2 0.5 2 4.0 Assembly staff 4 12.0 3 5.0 Cleaning staff 6 15.0 7 7.0 Total12 11.6 12 6.0 For control group only:Write an email below with your response to Ramiro. For treatment group only:At the end of the page you will find the space to write your responsetoRamiro. Below,youhavethevirtualassistant,incaseyouchoosetouseit. Write an email below with your response to Ramiro. One week after sending your email, you see Ramiro at a meeting.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 101
-   },
-   {
-    "chunk": "P223",
-    "page": 83,
-    "text": "He says: A47",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 3
-   },
-   {
-    "chunk": "P224",
-    "page": 84,
-    "text": "yousentmeyet. I’mjustabouttogointoameetingwherethistopicwillbediscussed. Could you briefly tell me why the North branch is getting low ratings on the delivery platform?” Write your response to Ramiro below. Page break What did the graph show about the evolution of the number of orders in the two branches?•Throughout the entire period, the North branch had more orders than the South branch •Inbothbranches, thenumberofordersremainedconstantthroughouttheentire period •From a certain point onward, the number of orders increased in both branches •The number of orders in the South branch remained constant, while those in the North branch increased Which of the following statements is correct? •There are more employees in the North branch than in the South branch •There are fewer employees in the North branch than in the South branch •There are more grill employees in the North branch than in the South branch •The number of grill employees is the same in both branches A48",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 149
    },
    {
     "chunk": "P225",
@@ -3369,10 +2289,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
      "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "resources_context",
+     "interdependence"
     ],
     "words": 117
    },
@@ -3383,9 +2302,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 21
@@ -3397,9 +2313,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 122
@@ -3410,41 +2323,9 @@
     "text": "3)Eachquarterwesendanemailtoourcustomerbaseadvertisingcertainproducts. Below are the products included in this email over the last two years: •Jan-Mar 2023: Portable fan, television, air conditioner •Apr-Jun 2023: Refrigerator, washing machine, microwave, portable heater •Jul-Sep 2023: Portable heater, space heater, dishwasher •Oct-Dec 2023: Computer, television, air conditioner, portable fan •Jan-Mar 2024: Electric kettle, air conditioner, portable heater •Apr-Jun 2024: Television, computer, portable fan, microwave •Jul-Sep 2024: Dishwasher, washing machine, electric oven •Oct-Dec 2024: Air conditioner, television, space heater For control group only:Write an email below with your response to Luis. For treatment group only:At the end of the page you will find the space to write your response to Luis.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 105
-   },
-   {
-    "chunk": "P229",
-    "page": 87,
-    "text": "Below, you have the virtual assistant, in case you choose to use it. Write an email below with your response to Luis.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 22
-   },
-   {
-    "chunk": "P230",
-    "page": 88,
-    "text": "One week after sending your email, you see Luis at the store. He says: you sent me yet. I’m just about to go into a meeting where this topic will be discussed. Could you briefly tell me why we are not selling more heaters in winter and portable fans in summer?” Write your response to Luis below. Page break What did the graph show about the evolution of portable fan sales during 2024? •They followed the same pattern as air conditioner sales •They remained constant throughout the year •They increased at the end of the year •They declined throughout the year Which of the following statements is true regarding the email that the company sends to its customer base? •The products advertised in a period may not match those of the same period in the previous year •The company sends this email every month •Portable heaters are never advertised in the email •Air conditioners are always advertised in the email A52",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 161
    },
    {
     "chunk": "P231",
@@ -3453,10 +2334,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
      "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "resources_context",
+     "interdependence"
     ],
     "words": 98
    },
@@ -3467,9 +2347,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 46
@@ -3481,9 +2358,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
      "resources_context"
     ],
     "words": 142
@@ -3494,11 +2368,7 @@
     "text": "Administrative staff can work from home on Fridays, while sales staff are required to be on site from Monday to Friday. The table below shows the characteristics of employees at each site according to their area of work: South site North site Area Number of Employees Average Tenure (years) Number of Employees Average Tenure (years) Administration 20 2.0 81 3.0 Sales 105 3.0 44 2.0 Total 125 2.8 125 2.6 For control group only:Write an email below with your response to Adriana. Fortreatmentgrouponly:AttheendofthepageyouwillfindthespacetowriteyourresponsetoAdriana. Below,youhavethevirtualassistant,incaseyouchoosetouseit.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 84
    },
@@ -3508,27 +2378,9 @@
     "text": "Write an email below with your response to Adriana. One week after sending your email, you see Adriana at a meeting. She says: you sent me yet. I’m just about to go into a meeting where this topic will be discussed. Could you briefly tell me why we are selling fewer lunches at the North site?” Write your response to Adriana below. Page break What did the graph show about daily lunch sales at both sites? •Sales at both sites increase on Tuesdays compared to Mondays •At both sites, Monday sales are higher than the previous week’s Friday sales •On Fridays, sales drop only at the North site •Every day, the North site sells fewer lunches than the South site A55",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 121
-   },
-   {
-    "chunk": "P236",
-    "page": 92,
-    "text": "Which of the following statements about Infotech employees is true? •OnlyattheNorthsiteareAdministrationstaffallowedtoworkremotelyoneday per week •Infotech has Administration and Cleaning staff •Both sites have the same total number of employees •There are more employees at the South site than at the North A56",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 41
    }
   ]
  },
@@ -3540,118 +2392,123 @@
     "id": "X1",
     "page": 7,
     "text": "We recruited participants using three reputable panel survey companies (see Appendix F.1 for more details).",
-    "unit_ids": [],
-    "may_hold": "more details on panel survey recruitment"
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "more details about panel survey companies"
    },
    {
     "id": "X2",
     "page": 7,
     "text": "5Participants were informed that their compensation could range from AR$ 0 to AR$ 25,000 depending on their performance in the task and follow-up questions, evaluated as in a professional setting based oncontentandformat,withtopperformancereceivingthefullamountandpoorperformancereceiving AR$ 0 (see Appendix F.2 for the exact wording).",
     "unit_ids": [],
-    "may_hold": "exact wording of compensation rules"
+    "may_hold": "exact wording of compensation instructions"
    },
    {
     "id": "X3",
     "page": 8,
     "text": "8Appendix B.1 depicts the different stages of the experiment, and Appendix F.2.1 presents the exact wording of the initial instructions and consent form translated from Spanish.",
     "unit_ids": [],
-    "may_hold": "stages of experiment and initial instructions"
+    "may_hold": "stages of the experiment and consent form wording"
    },
    {
     "id": "X4",
     "page": 9,
     "text": "10For treated participants, the AI assistant was preloaded with the same informational report attached totheemail (namely, thetext, figure, and tablethatparticipantshad toanalyze)andinitialized witha basic system prompt (see Appendix F.7 for details).",
-    "unit_ids": [
-     "U1",
-     "U2",
-     "U3"
-    ],
-    "may_hold": "details on the basic system prompt for AI assistant"
+    "unit_ids": [],
+    "may_hold": "basic system prompt details"
    },
    {
     "id": "X5",
     "page": 9,
     "text": "11The full wording of these tasks (translated from Spanish) is provided in Appendices F.4 to F.6.",
-    "unit_ids": [
-     "U1",
-     "U2",
-     "U3"
-    ],
-    "may_hold": "full wording of the tasks translated from Spanish"
+    "unit_ids": [],
+    "may_hold": "full wording of the tasks"
    },
    {
     "id": "X6",
     "page": 10,
     "text": "Panel C of Appendix Figure A.1).",
-    "unit_ids": [],
-    "may_hold": "figure on perceived task difficulty"
+    "unit_ids": [
+     "U3"
+    ],
+    "may_hold": "perceived difficulty by education"
    },
    {
     "id": "X7",
     "page": 10,
     "text": "At the same time, the majority of low-education participantsinthecontrolgroupreportedsomeleveloffamiliaritywiththetask(only 25%saiditwasnotatallsimilartotheirjobortoothertaskstheyhadfacedbefore),as shown in Appendix Figure A.2.",
     "unit_ids": [],
-    "may_hold": "figure on task familiarity"
+    "may_hold": "familiarity with the task"
    },
    {
     "id": "X8",
     "page": 10,
     "text": "Next, they were presented with two multiple-choice questions: one assessing their interpretation of the figure from the task, and another probing factual recall (see Appendices F.4 to F.6 for details).",
-    "unit_ids": [
-     "U3"
-    ],
-    "may_hold": "details on the multiple-choice and factual recall follow-up questions"
+    "unit_ids": [],
+    "may_hold": "details on multiple-choice questions"
    },
    {
     "id": "X9",
     "page": 11,
     "text": "Appendix D.1 provides the full system prompts, the task-specific rubrics, and the aggregation procedure.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "full system prompts, task-specific rubrics, and aggregation procedure for grading"
+    "may_hold": "system prompts, task-specific rubrics, and aggregation procedure"
    },
    {
     "id": "X10",
     "page": 12,
     "text": "Of the 1,795 participants who met the eligibility criteria, 1,174 (65%) completed the experiment.13 Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373) and are also balanced between treatment and control within each education group (Appendix Figure A.3).14 Intermsofobservables,thebalanceoftheoriginalrandomizationremainsintheanalysissample: baselinecharacteristicsarebalancedbetweentreatmentandcontrolamong completers (Panel B of Appendix Table A.1).",
-    "unit_ids": [],
-    "may_hold": "completion rates and baseline characteristic balance"
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "completion rates and balance"
    },
    {
     "id": "X11",
     "page": 12,
     "text": "Furthermore, finishers and non-finishers look similar on observables within each education group (Appendix Table A.2), and among completers, treatment and control remain balanced within each education group (Appendix Table A.3), with no joint differences detectable at conventional significance levels.",
-    "unit_ids": [],
-    "may_hold": "balance of finishers vs non-finishers and treatment vs control"
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "balance among finishers and non-finishers"
    },
    {
     "id": "X12",
     "page": 13,
     "text": "In terms of previous AI use, most participants in both education groups report havingusedAIbefore(68%loweducationand77%higheducation),withusagemainly concentratedinoccasionalandconstantusecategories,andslightlyhigheroverallprior use among high-education participants (Appendix Figure A.4).",
     "unit_ids": [],
-    "may_hold": "previous AI use by education group"
+    "may_hold": "previous AI use by education"
    },
    {
     "id": "X13",
     "page": 13,
     "text": "3.2 Treatment takeup and compliance Although treated participants were encouraged to use the assistant, its use was entirely optional, and they were informed that their rewards depended solely on their responses, regardless of whether they used the assistant or not (see Appendix F.2.2).",
     "unit_ids": [],
-    "may_hold": "participant instructions before the task"
+    "may_hold": "instructions on rewards and AI assistant use"
    },
    {
     "id": "X14",
     "page": 13,
     "text": "We then classified control-group participants as suspected AI users if they exited the experiment page and have a maximum word-count change comparable to that of treated participants who used the virtual assistant (see Appendix B.3 for additional details).",
-    "unit_ids": [],
-    "may_hold": "details on identifying suspected AI users in the control group"
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "classification of suspected AI users"
    },
    {
     "id": "X15",
     "page": 14,
     "text": "Overall, weestimatethat13%ofthecontrol-groupparticipantswerenoncompliant(11%amonglow-educationand15%amonghigh-educationparticipants),implying a70and71percentagepointdifferenceinAIusebetweentreatmentandcontrolinthe low- and high-education groups, respectively (Appendix Figure A.5).",
-    "unit_ids": [],
+    "unit_ids": [
+     "U5"
+    ],
     "may_hold": "difference in AI use between treatment and control"
    },
    {
@@ -3659,9 +2516,7 @@
     "page": 17,
     "text": "We provide a brief summary of the results for the other task performance outcomes here, with a more detailed discussion in Appendix C.1.",
     "unit_ids": [
-     "U1",
-     "U2",
-     "U3"
+     "U1"
     ],
     "may_hold": "detailed discussion of other task performance outcomes"
    },
@@ -3669,15 +2524,19 @@
     "id": "X17",
     "page": 18,
     "text": "As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
-    "unit_ids": [],
-    "may_hold": "figures of task difficulty perception"
+    "unit_ids": [
+     "U3"
+    ],
+    "may_hold": "perceived task difficulty"
    },
    {
     "id": "X18",
     "page": 18,
     "text": "However, AI access does not eliminate education-based differences in perceived difficulty, which remain visible among treated participants (Panel D of Appendix Figure A.1).",
-    "unit_ids": [],
-    "may_hold": "perceived difficulty for treated participants"
+    "unit_ids": [
+     "U3"
+    ],
+    "may_hold": "education-based differences in perceived difficulty"
    },
    {
     "id": "X19",
@@ -3690,24 +2549,27 @@
     "id": "X20",
     "page": 21,
     "text": "Appendix E provides further details on these measures, along with the prompt used for this analysis.",
-    "unit_ids": [],
-    "may_hold": "further details on AI use measures and analysis prompt"
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "details on AI use measures and analysis prompt"
    },
    {
     "id": "X21",
     "page": 22,
     "text": "Overall, our measures of AI use correlate positively with overall task scores, and together explain almost 49% of the variation in overall scores within the group of treated participants who used the AI assistant to complete the task (see Appendix Table A.6 for details).26 Table 3 summarizes the average patterns of AI use, distinguishing between the low- and high-education participants who used the assistant.",
     "unit_ids": [
-     "U1"
+     "U1",
+     "U5"
     ],
-    "may_hold": "correlation of AI use with overall task scores"
+    "may_hold": "correlation between AI use and overall task scores"
    },
    {
     "id": "X22",
     "page": 22,
     "text": "However, notably, perceptions of the usefulness of the assistant and comfort with its use are very similar across education groups (Appendix Figure A.9).",
     "unit_ids": [],
-    "may_hold": "perceptions of usefulness and comfort with the AI assistant"
+    "may_hold": "perceptions of the usefulness of the assistant"
    },
    {
     "id": "X23",
@@ -3716,136 +2578,136 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "treatment effects using individual grading iterations"
+    "may_hold": "treatment effects using individual iterations for overall score"
    },
    {
     "id": "X24",
     "page": 23,
     "text": "The results show that the estimated treatment effects and theirdifferencesarevirtuallyidenticalacrossiterations,indicatingthatourconclusions are not driven by random variation in the scoring process.27 Secondly, and as specified in our preregistration, we requested two Economics students(onethirdyearundergraduate,oneMastersstudent)fromtheUniversidadde San Andrés to independently grade a 10% random sample of our subjects’ responses, 27For further details about the consistency of grades across iterations, see Appendix D.2.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "details on the consistency of grades across iterations"
+    "may_hold": "consistency of grades across iterations"
    },
    {
     "id": "X25",
     "page": 24,
     "text": "Reassuringly, the correlations between the students’ manual grading and our own were all above 0.9, as discussed in Appendix D.3.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "correlations between students' manual grading and AI grading"
+    "may_hold": "correlations with manual grading"
    },
    {
     "id": "X26",
     "page": 24,
     "text": "Third, we examine the robustness of our results to variations in our grading procedure, and report the results in Appendix Figure A.7.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "results of variations in the grading procedure"
+    "may_hold": "robustness to variations in grading procedure"
    },
    {
     "id": "X27",
     "page": 25,
     "text": "Finally, we conduct a series of additional specification and sample robustness checks which we report in Appendix Figure A.8.",
-    "unit_ids": [],
+    "unit_ids": [
+     "U1"
+    ],
     "may_hold": "additional specification and sample robustness checks"
    },
    {
     "id": "X28",
     "page": 33,
     "text": "See Appendix E for further details on the classification methodology. * significant at 10%; ** significant at 5%; *** significant at 1%.",
-    "unit_ids": [],
-    "may_hold": "further details on classification methodology for AI use patterns"
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "classification methodology for AI use patterns"
    },
    {
     "id": "X29",
     "page": 36,
     "text": "Online Appendix for: “Does generative AI narrow education-based productivity gaps?",
     "unit_ids": [],
-    "may_hold": "online appendix title"
+    "may_hold": "Online Appendix title"
    },
    {
     "id": "X30",
     "page": 36,
     "text": "Evidence from a randomized experiment” A Appendix Tables and Figures A1 B Further details of the experiment A16 B.1 Overview of the experiment . . . . . . . . . . . . . . . . . . . . . . . . . .",
     "unit_ids": [],
-    "may_hold": "table of contents for the appendix"
+    "may_hold": "Table of Contents for Appendix"
    },
    {
     "id": "X31",
     "page": 36,
     "text": "A28 E Classification of patterns of AI use A35 F Supplementary materials A37 F.1 Recruitment materials . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
-    "unit_ids": [],
-    "may_hold": "table of contents for the appendix"
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "Classification of patterns of AI use section"
    },
    {
     "id": "X32",
     "page": 37,
     "text": "A Appendix Tables and Figures Table A.1: Balance between treatment and control Variable Control Treatment Difference P-value (diff.)",
     "unit_ids": [],
-    "may_hold": "table showing balance between treatment and control"
+    "may_hold": "balance between treatment and control table"
    },
    {
     "id": "X33",
     "page": 58,
     "text": "D AI-assisted grading In this appendix, we describe the AI-assisted grading procedure used to construct the task and follow-up outcomes analyzed in the paper (Appendix D.1), and analyze the stability of the AI-assisted scores across grading iterations (Appendix D.2).",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "description of AI-assisted grading procedure and stability of scores"
+    "may_hold": "stability of AI-assisted scores across iterations"
    },
    {
     "id": "X34",
     "page": 58,
     "text": "Furthermore, we compare the scores obtained using our AI-assisted procedure with scores obtained by manually applying our grading rubrics to a random sample of responses (Appendix D.3).",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "comparison of AI-assisted scores with manual grading"
+    "may_hold": "comparison with manual grading"
    },
    {
     "id": "X35",
     "page": 58,
     "text": "Finally, we describe an alternative AI-assisted grading procedure implemented by an independent researcher, and compare the scores obtained in that procedure with those obtained using our own AI-assisted grading (Appendix D.4).",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "description of an alternative AI-assisted grading procedure"
+    "may_hold": "alternative AI-assisted grading procedure"
    },
    {
     "id": "X36",
     "page": 58,
     "text": "D.1 Implementation of AI-assisted grading This appendix describes the AI-assisted grading procedure used to construct the task and follow-up outcomes analyzed in the paper.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "implementation details for the AI-assisted grading procedure"
+    "may_hold": "description of AI-assisted grading procedure"
    },
    {
     "id": "X37",
     "page": 61,
     "text": "This appendix examines the degree of variation in scores across these iterations.",
     "unit_ids": [
-     "U1",
-     "U3"
+     "U1"
     ],
-    "may_hold": "variation in scores across grading iterations"
+    "may_hold": "variation in scores across iterations"
    },
    {
     "id": "X38",
     "page": 71,
     "text": "E Classification of patterns of AI use This appendix describes in detail how we classified participants’ patterns of interaction with the AI assistant among the 471 treated participants who used the tool duringthetask.",
-    "unit_ids": [],
-    "may_hold": "classification methodology of participants' interaction patterns with the AI assistant"
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "classification of interaction patterns with the AI assistant"
    },
    {
     "id": "X39",
@@ -3859,17 +2721,13 @@
     "page": 76,
     "text": "F.2 Participant instructions Below,weprovidetheexactwording(translatedfromSpanish)oftheinitialinstructions andconsentformgiventoparticipantsatthestartoftheexperiment(AppendixF.2.1), and the instructions given to participants right before the task (Appendix F.2.2) and follow-up questions (Appendix F.2.3).",
     "unit_ids": [],
-    "may_hold": "exact wording of participant instructions and consent form"
+    "may_hold": "exact wording of participant instructions"
    },
    {
     "id": "X41",
     "page": 93,
     "text": "F.7 Prompt given to the AI assistant This appendix documents the exact prompts provided to the AI assistant during the experiment.",
-    "unit_ids": [
-     "U1",
-     "U2",
-     "U3"
-    ],
+    "unit_ids": [],
     "may_hold": "exact prompts provided to the AI assistant"
    }
   ]
@@ -3986,19 +2844,19 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_1_1_main",
-    "est_1_2_main",
-    "est_1_5_main"
+    "est_overall_low_main",
+    "est_overall_high_main",
+    "est_overall_highvslow_main"
    ],
    "coverage": "exact",
-   "why": "1.242 and 0.834 match the effect values in est_1_1_main and est_1_2_main for overall task score.",
+   "why": "1.242 and 0.834 SD effects on overall task score for low- and high-education participants in est_overall_low_main and est_overall_high_main.",
    "number_checks": [
     {
      "number": "1.242",
      "value": 1.242,
      "from": "I35",
      "found": "exact",
-     "in": "est_1_1_main",
+     "in": "est_overall_low_main",
      "field": "effect_reported"
     },
     {
@@ -4054,27 +2912,27 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_1_3_main",
-    "est_1_4_main"
+    "est_overall_low_main",
+    "est_overall_high_main"
    ],
-   "coverage": "exact",
-   "why": "0.548 matches the effect value in est_1_3_main, and 0.139 matches the effect value in est_1_4_main.",
+   "coverage": "partial",
+   "why": "The record contains the 0.548 baseline gap (the control mean for high-education participants, compared to 0.0 for low-education) but lacks the 0.139 gap under treatment and the three-quarters reduction.",
    "number_checks": [
     {
      "number": "0.548",
      "value": 0.548,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1_3_main",
-     "field": "effect_reported"
+     "in": "est_overall_high_main",
+     "field": "mean_ref"
     },
     {
      "number": "0.139",
      "value": 0.139,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "three",
@@ -4089,24 +2947,24 @@
      "value": 0.548,
      "from": "I37",
      "found": "exact",
-     "in": "est_1_3_main",
-     "field": "effect_reported"
+     "in": "est_overall_high_main",
+     "field": "mean_ref"
     },
     {
      "number": "0.139",
      "value": 0.139,
      "from": "I38",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "75%",
      "value": 75.0,
      "from": "I38",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "three",
@@ -4119,7 +2977,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "5/7",
+   "numbers_found": "2/7",
    "flag": null
   },
   {
@@ -4155,7 +3013,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record does not contain chat-log measures or outcomes related to prompt detail and workflow structure.",
+   "why": "The record lacks estimates for chat-log measures, prompt detail, workflow structure, or how effectively participants used the tool.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -4193,26 +3051,22 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [
-    "est_6_1_main",
-    "est_6_2_main",
-    "est_6_4_main"
-   ],
-   "coverage": "exact",
-   "why": "0.171 matches the effect value in est_6_1_main and 0.200 matches the effect value in est_6_4_main; the small, non-significant gain for high-education participants is supported by est_6_2_main.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for any follow-up performance outcomes (such as the 0.171 SD gain and 0.200 SD gap stated in the introduction).",
    "number_checks": [
     {
      "number": "0.171",
      "value": 0.171,
      "from": "I50",
-     "found": "exact",
-     "in": "est_6_1_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "1/1",
+   "numbers_found": "0/1",
    "flag": null
   },
   {
@@ -4238,7 +3092,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks subgroups or outcomes based on levels of AI assistance, time, or task engagement.",
+   "why": "The record lacks outcomes for follow-up performance and does not include estimates for subgroups based on engagement or intensive AI use.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -4263,16 +3117,18 @@
  ],
  "atomic_claims": [
   {
-   "id": "C1",
+   "id": "claim_1",
    "sentence_id": "A5",
-   "statement": "Output quality on the problem-solving task is higher with AI for all participants, with substantially larger improvements for lower-education individuals.",
+   "statement": "AI access improves output quality on the business problem-solving task for all participants, with the improvement being significantly larger for lower-education individuals.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "lower-education individuals / all participants",
+   "subgroup_or_horizon": "all participants; lower-education individuals",
    "intro_ids": [
     "I34",
+    "I35",
     "I45",
+    "I57",
     "I89"
    ],
    "conclusion_ids": [
@@ -4286,9 +3142,19 @@
      "text": "OurfindingsindicatethatAIassistancesubstantiallyraisesperformanceforboth educationgroups,butwithlargergainsamonglow-educationparticipants."
     },
     {
+     "id": "I35",
+     "page": 3,
+     "text": "Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for loweducationindividualsandby0.834SDforhigh-educationindividuals."
+    },
+    {
      "id": "I45",
      "page": 4,
      "text": "Our results establish that AI raises performance for both groups and disproportionatelybenefitslower-educationparticipants."
+    },
+    {
+     "id": "I57",
+     "page": 4,
+     "text": "Byassistingparticipantsinformulatingtheirresponsesandproducingthefinalwrittenoutput, AI substitutes for these scarcer inputs and leads to larger productivity gains for this group, even though higher-education participants also benefit."
     },
     {
      "id": "I89",
@@ -4304,17 +3170,18 @@
     }
    ],
    "numbers_in_restatements": [
+    "1.242",
     "three"
    ]
   },
   {
-   "id": "C2",
+   "id": "claim_2",
    "sentence_id": "A6",
-   "statement": "With AI access, the gap in output quality on the problem-solving task between higher- and lower-education participants decreases to 0.139 standard deviations, closing about three-quarters of the initial gap.",
+   "statement": "The gap in output quality on the business problem-solving task between higher-education and lower-education participants decreases with AI access, closing by about three-quarters of the original difference.",
    "unit_id": "U1",
-   "number": "0.139 standard deviations",
+   "number": "0.548 standard deviations, 0.139 standard deviations, three-quarters",
    "direction": "better",
-   "subgroup_or_horizon": "higher- and lower-education participants",
+   "subgroup_or_horizon": "lower-education vs higher-education participants",
    "intro_ids": [
     "I37",
     "I38",
@@ -4356,17 +3223,18 @@
    ]
   },
   {
-   "id": "C3",
+   "id": "claim_3",
    "sentence_id": "A7",
-   "statement": "Chat-log measures indicate that lower-education participants obtain substantial assistance from the AI, while higher-education participants use the tool more effectively across several margins, explaining why the performance gap narrows but does not disappear.",
-   "unit_id": null,
+   "statement": "Both lower-education and higher-education participants successfully adopt and use the AI assistant on the business problem-solving task, though higher-education participants use it somewhat more effectively.",
+   "unit_id": "U5",
    "number": null,
-   "direction": "mixed",
-   "subgroup_or_horizon": "higher- and lower-education participants",
+   "direction": "better",
+   "subgroup_or_horizon": "lower-education and higher-education participants",
    "intro_ids": [
     "I43",
     "I44",
     "I62",
+    "I84",
     "I92"
    ],
    "conclusion_ids": [
@@ -4390,6 +3258,11 @@
      "text": "The chat-log analysis is consistent with this interpretation: both groups obtain substantial assistance from the tool, but higher-education participants use it somewhat more effectively across margins such as prompt detail and workflow structure."
     },
     {
+     "id": "I84",
+     "page": 6,
+     "text": "This allowsustomovebeyondestimating heterogeneous treatment effects and examine how participants interact with the assistant, whether lower-education participants obtain substantial support from AI, and how differences in effective tool use help explain why the education gap narrows but does not disappear."
+    },
+    {
      "id": "I92",
      "page": 7,
      "text": "Fourth, on why the gap narrows but does not disappear,wefindthatlower-educationparticipantsobtainsubstantialassistancefrom AI, while higher-education participants use the tool somewhat more effectively across several margins."
@@ -4407,13 +3280,13 @@
    ]
   },
   {
-   "id": "C4",
+   "id": "claim_4",
    "sentence_id": "A8",
-   "statement": "Scores on the follow-up task show that treated participants do not perform worse than controls once AI is removed, and lower-education participants retain a portion of their gain despite the re-emergence of an education gap.",
-   "unit_id": "U3",
+   "statement": "On the unassisted follow-up module, treated participants do not perform worse than control participants once AI is removed, and lower-education participants maintain a portion of their AI-induced gains, even though a substantial education gap reappears.",
+   "unit_id": null,
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "treated participants / lower-education participants",
+   "subgroup_or_horizon": "treated participants; lower-education participants",
    "intro_ids": [
     "I49",
     "I50",
@@ -4458,9 +3331,9 @@
    ]
   },
   {
-   "id": "C5",
+   "id": "claim_5",
    "sentence_id": "A9",
-   "statement": "Intensive use of the AI assistant leads to strong output quality on the main problem-solving task regardless of the amount of time and effort participants dedicate.",
+   "statement": "Intensive use of the AI assistant leads to strong output quality on the business problem-solving task regardless of the participant's own time and effort devoted.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -4495,10 +3368,10 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "C6",
+   "id": "claim_6",
    "sentence_id": "A9",
-   "statement": "Scores on the follow-up task are substantially higher only when intensive use of the AI assistant is combined with sustained effort on the main task.",
-   "unit_id": "U3",
+   "statement": "Performance on the unassisted follow-up module is substantially higher only when the participant combined intensive AI use with sustained personal effort during the main task.",
+   "unit_id": null,
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": "intensive AI users with sustained effort",
@@ -4695,143 +3568,312 @@
   }
  ],
  "uncovered_units": [
-  "U2"
+  "U2",
+  "U3",
+  "U4"
  ],
  "numeric_claims": [
   {
-   "claim_id": "C1/I89",
+   "claim_id": "claim_1/I35",
+   "number": "1.242",
+   "unit_id": "U1",
+   "from": "I35",
+   "statement": "Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for loweducationindividualsandby0.834SDforhigh-educationindividuals."
+  },
+  {
+   "claim_id": "claim_1/I89",
    "number": "three",
    "unit_id": "U1",
    "from": "I89",
    "statement": "performance for both groups, with larger gains for lower-education participants closing about three-quarters of the baseline gap."
   },
   {
-   "claim_id": "C1/D3",
+   "claim_id": "claim_1/D3",
    "number": "three",
    "unit_id": "U1",
    "from": "D3",
    "statement": "First, on whether AI narrows the education-based performance gap, we find that AI closes about three-quarters of the baseline gap, with larger gains for lower-education participants."
   },
   {
-   "claim_id": "C2",
-   "number": "0.139 standard deviations",
+   "claim_id": "claim_2",
+   "number": "0.548 standard deviations, 0.139 standard deviations, three-quarters",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "With AI access, the gap in output quality on the problem-solving task between higher- and lower-education participants decreases to 0.139 standard deviations, closing about three-quarters of the initial gap."
+   "statement": "The gap in output quality on the business problem-solving task between higher-education and lower-education participants decreases with AI access, closing by about three-quarters of the original difference."
   },
   {
-   "claim_id": "C4/I50",
-   "number": "0.171",
-   "unit_id": "U3",
-   "from": "I50",
-   "statement": "If anything, AI accessmodestly improves follow-up performance among lower-education participants by about 0.171 SD, while highereducation participants also show a small, non-significant gain."
+   "claim_id": "claim_3/D6",
+   "number": "24",
+   "unit_id": "U5",
+   "from": "D6",
+   "statement": "Fourth, on why the gap narrows but does not disappear, lower-education participants obtain substantial assistance from AI, while higher-education participants use the tool somewhat more effectively across several 24"
   }
  ],
  "chains": [
   {
-   "claim_id": "C1/I89",
-   "number": "three",
+   "claim_id": "claim_1/I35",
+   "number": "1.242",
    "estimate_ids": [
-    "est_1_3_main",
-    "est_1_5_main"
+    "est_overall_low_main"
    ],
-   "printed_in": null,
+   "printed_in": "est_overall_low_main.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The phrase 'three-quarters' approximates the ratio of the absolute difference-in-differences estimate (-0.408) to the baseline gap between high and low education groups (0.548).",
+   "why": "The effect of AI access on the overall task score for low-education individuals is printed directly.",
    "unit_id": "U1",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
+   "claimed_value": 1.242,
+   "verified": true,
+   "computed": 1.242,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_overall_low_main",
+     "field": "effect_value",
+     "value": 1.242,
+     "source": "Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L",
+     "page": 31
+    }
+   ]
   },
   {
-   "claim_id": "C1/D3",
+   "claim_id": "claim_1/I89",
    "number": "three",
    "estimate_ids": [
-    "est_1_3_main",
-    "est_1_5_main"
+    "est_overall_highvslow_main",
+    "est_overall_high_main"
    ],
    "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The fraction 'three-quarters' represents the ratio of the difference-in-differences (-0.408) to the baseline education gap (0.548), meaning the gap was reduced by approximately 75%.",
+   "formula": "abs(effect_DiD) / gap",
+   "inputs": [
+    {
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
+     "field": "effect_value"
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "Three-quarters is the ratio of the difference-in-differences effect (-0.408) to the baseline gap (0.548, since the low-education baseline is 0).",
    "unit_id": "U1",
    "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
+   "verified": false,
+   "computed": 0.7445255474452553,
+   "cells": [
+    {
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
+     "field": "effect_value",
+     "value": -0.408,
+     "source": "Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
+     "page": 31
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref",
+     "value": 0.548,
+     "source": "Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H",
+     "page": 31
+    }
+   ]
   },
   {
-   "claim_id": "C2",
+   "claim_id": "claim_1/D3",
+   "number": "three",
+   "estimate_ids": [
+    "est_overall_highvslow_main",
+    "est_overall_high_main"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect_DiD) / gap",
+   "inputs": [
+    {
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
+     "field": "effect_value"
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "Three-quarters is the ratio of the difference-in-differences effect (-0.408) to the baseline gap (0.548).",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": false,
+   "computed": 0.7445255474452553,
+   "cells": [
+    {
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
+     "field": "effect_value",
+     "value": -0.408,
+     "source": "Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
+     "page": 31
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref",
+     "value": 0.548,
+     "source": "Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_2",
+   "number": "0.548",
+   "estimate_ids": [
+    "est_overall_high_main"
+   ],
+   "printed_in": "est_overall_high_main.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The baseline gap is given by the reference mean of the high-education group, as the low-education reference mean is 0.",
+   "unit_id": "U1",
+   "claimed_value": 0.548,
+   "verified": true,
+   "computed": 0.548,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref",
+     "value": 0.548,
+     "source": "Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_2",
    "number": "0.139",
    "estimate_ids": [
-    "est_1_4_main"
+    "est_overall_high_main",
+    "est_overall_low_main"
    ],
-   "printed_in": "est_1_4_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 0.139 is exactly the printed estimate for the difference in output quality between high and low education participants when both have AI access.",
+   "printed_in": null,
+   "formula": "mean_treat_high - mean_treat_low",
+   "inputs": [
+    {
+     "name": "mean_treat_high",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_treat"
+    },
+    {
+     "name": "mean_treat_low",
+     "estimate_id": "est_overall_low_main",
+     "field": "mean_treat"
+    }
+   ],
+   "why": "The remaining gap of 0.139 standard deviations is the difference between the high and low education group means under treatment (computing to 0.140 with the rounded estimates).",
    "unit_id": "U1",
    "claimed_value": 0.139,
-   "verified": true,
-   "computed": 0.139,
+   "verified": false,
+   "computed": 0.1399999999999999,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_1_4_main",
-     "field": "effect_value",
-     "value": 0.139,
-     "source": "Table 1, panel High vs. Low education, col Overall (z-score), row 𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿",
+     "name": "mean_treat_high",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_treat",
+     "value": 1.382,
+     "source": "Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H",
+     "page": 31
+    },
+    {
+     "name": "mean_treat_low",
+     "estimate_id": "est_overall_low_main",
+     "field": "mean_treat",
+     "value": 1.242,
+     "source": "Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L",
      "page": 31
     }
    ]
   },
   {
-   "claim_id": "C4/I50",
-   "number": "0.171",
+   "claim_id": "claim_2",
+   "number": "three-quarters",
    "estimate_ids": [
-    "est_6_1_main"
+    "est_overall_highvslow_main",
+    "est_overall_high_main"
    ],
-   "printed_in": "est_6_1_main.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number 0.171 is exactly the printed effect value for the follow-up performance improvement among lower-education participants.",
-   "unit_id": "U3",
-   "claimed_value": 0.171,
-   "verified": true,
-   "computed": 0.171,
+   "printed_in": null,
+   "formula": "abs(effect_DiD) / gap",
+   "inputs": [
+    {
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
+     "field": "effect_value"
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The fraction closing the gap is the ratio of the difference-in-differences effect (-0.408) to the baseline gap (0.548).",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": false,
+   "computed": 0.7445255474452553,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_6_1_main",
+     "name": "effect_DiD",
+     "estimate_id": "est_overall_highvslow_main",
      "field": "effect_value",
-     "value": 0.171,
-     "source": "Table 1, panel Low education, col Follow-up (z-score), row 𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿",
+     "value": -0.408,
+     "source": "Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L)",
+     "page": 31
+    },
+    {
+     "name": "gap",
+     "estimate_id": "est_overall_high_main",
+     "field": "mean_ref",
+     "value": 0.548,
+     "source": "Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H",
      "page": 31
     }
    ]
+  },
+  {
+   "claim_id": "claim_3/D6",
+   "number": "24",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 24 refers to a footnote or a page number, not to an estimate.",
+   "unit_id": "U5",
+   "claimed_value": 24.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
   }
  ],
  "decisions": [
   {
    "unit": "U1",
    "claims": [
-    "C1",
-    "C2",
-    "C5"
+    "claim_1",
+    "claim_2",
+    "claim_5"
    ],
    "numeric_claims": [
-    "C2"
+    "claim_2"
    ],
    "branch": "several claims, one numeric → prefer it → printed",
    "main": [
-    "est_1_4_main"
+    "est_overall_high_main"
    ],
-   "chain": "C2",
+   "chain": "claim_2",
    "note": "",
    "aggregate": [
-    "out_1: Overall task score — Weighted average of content and writing scores, graded by AI on a 0-10 scale and standardized relative to the low-education control group."
+    "Out_Overall: Overall task score — Graded using an AI-assisted scoring procedure (GPT-5-mini) based on content and writing, averaged across 10 iterations, and standardized."
    ]
   },
   {
@@ -4840,31 +3882,50 @@
    "numeric_claims": [],
    "branch": "no claim in the abstract or the discussion → results lead",
    "main": [
-    "est_5_1_main",
-    "est_5_2_main",
-    "est_5_3_main",
-    "est_5_4_main",
-    "est_5_5_main"
+    "est_duration_low_main",
+    "est_duration_high_main",
+    "est_duration_highvslow_main"
    ],
    "chain": null,
    "note": "no headline claim anywhere; the specification the results section leads with"
   },
   {
    "unit": "U3",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_difficulty_low_main",
+    "est_difficulty_high_main"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U4",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_completion_low_main",
+    "est_completion_high_main"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U5",
    "claims": [
-    "C4",
-    "C6"
+    "claim_3"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → one number in the restatements",
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_6_1_main"
+    "est_aiuse_low_main",
+    "est_aiuse_high_main"
    ],
-   "chain": "C4/I50",
-   "note": "",
-   "aggregate": [
-    "out_6: Overall follow-up score — Weighted average of open-ended score and two multiple-choice questions."
-   ]
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
   }
  ]
 }

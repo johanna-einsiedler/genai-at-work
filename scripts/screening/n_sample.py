@@ -12,6 +12,7 @@ scored against the judge and the unit pass afterwards.
 """
 import argparse
 import csv
+import math
 import html
 import json
 import random
@@ -239,6 +240,93 @@ def draw(a):
     print("snippets per paper (cue / other): median", sorted(k['n_snippets_cue'] for k in keyrows)[len(keyrows) // 2], "/", sorted(k['n_snippets_other'] for k in keyrows)[len(keyrows) // 2])
 
 
+BANDS = ("100-200", "50-99", "<50")
+
+
+def strict_bands():
+    """The first rule's automatic exclusions by the band of the largest size the two runs read, as draw_excluded drew them:
+    {band: [record ids]}, the pilot's papers left out (they were read in the pilot)."""
+    rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
+    runs = {}
+    for r in csv.DictReader((SS / "n_first.csv").open()):
+        runs.setdefault(r["record_id"], {})[r["run"]] = r
+    pilot = set(load_sample("1"))
+    auto_ex = [rid for rid, r in rt.items() if r["route"] == "0" and r["verdict"] == "false" and rid not in pilot and (TXT_DIR / f"{rid}.txt").exists()]
+    nmax = lambda rid: max((num(runs[rid][k]["n_max"]) or -1) for k in runs.get(rid, {}))
+    return {"100-200": [x for x in auto_ex if 100 <= nmax(x) <= 200], "50-99": [x for x in auto_ex if 50 <= nmax(x) < 100], "<50": [x for x in auto_ex if 0 <= nmax(x) < 50]}
+
+
+def joint_bound(strata, alpha=0.05):
+    """The one-sided (1 - alpha) upper bound on the number of wrong decisions in a population read in strata, each with a
+    simple random sample of its own. strata: [(N, n, k)], N papers of which n were read and k found wrong. The bound is the
+    largest sum of N_h p_h over the error rates p under which finding no more than the k found in all would still have
+    probability alpha or more: the inversion of the test on the total found, valid whatever the sampling rates. (A bound that
+    pools the samples as one simple random sample is not, when the strata were sampled at different rates: the audit's 60 of
+    the first rule were 30 of 78, 15 of 94 and 15 of 122, and were bounded as 60 of 304 until 30 Nov 2026.) A stratum read
+    in full counts its k; one not read at all counts whole. Returns the bound in papers."""
+    import numpy as np
+    from scipy import optimize, stats
+    S = [(N, n, k) for N, n, k in strata if N > 0]
+    fixed = sum(k for N, n, k in S if n >= N) + sum(N for N, n, k in S if n == 0)
+    part = [(N, n, k) for N, n, k in S if 0 < n < N]
+    if not part:
+        return float(fixed)
+    s_obs = sum(k for _, _, k in part)
+    Ns = np.array([N for N, _, _ in part], float)
+    if s_obs == 0:
+        # nothing found: maximise sum N_h (1 - exp(-x_h)) subject to sum n_h x_h = -ln(alpha), x_h >= 0, with x_h = -ln(1 - p_h);
+        # at the optimum x_h = max(0, ln(N_h / (lam n_h))), lam set by the constraint
+        L = -math.log(alpha)
+        ratio = [N / n for N, n, _ in part]
+        need = lambda lam: sum(n * max(0.0, math.log(r / lam)) for (N, n, _), r in zip(part, ratio)) - L
+        lo, hi = 1e-12, max(ratio)
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if need(mid) > 0 else (lo, mid)
+        x = [max(0.0, math.log(r / hi)) for r in ratio]
+        return fixed + float(sum(N * (1 - math.exp(-xi)) for (N, _, _), xi in zip(part, x)))
+
+    def tail(p):                                                     # P(the samples together find s_obs or fewer)
+        dist = np.array([1.0])
+        for (N, n, k), ph in zip(part, p):
+            dist = np.convolve(dist, stats.binom.pmf(np.arange(0, s_obs + 1), n, min(max(ph, 0.0), 1.0)))[: s_obs + 1]
+        return float(dist.sum())
+    best = 0.0
+    starts = [np.full(len(part), 0.05)]
+    for h, (N, n, k) in enumerate(part):                              # all the error in one stratum, as a start
+        p0 = np.zeros(len(part)); p0[h] = float(stats.beta.ppf(1 - alpha, s_obs + 1, max(n - s_obs, 1))); starts.append(p0)
+    for p0 in starts:
+        r = optimize.minimize(lambda p: -float(Ns @ p), p0, method="SLSQP", bounds=[(0.0, 1.0)] * len(part),
+                              constraints=[{"type": "ineq", "fun": lambda p: tail(p) - alpha}])
+        if r.success and tail(r.x) >= alpha - 1e-6:
+            best = max(best, float(Ns @ r.x))
+        if tail(p0) >= alpha - 1e-9:
+            best = max(best, float(Ns @ p0))
+    return fixed + best
+
+
+def audit_strata(v2, read):
+    """The strata of the audit of the gate's automatic exclusions with what was read in each: [(name, N, n, k)]. read:
+    {record_id: "over" | "not over" | "cannot tell"} over every set (a "cannot tell" is an exclusion as unclear, not a wrong
+    one). The first rule's exclusions by the band they were drawn from; the pilot's papers among them as a stratum read by
+    choice (the read ones known, an unread one counted as possibly wrong); the extension (rules A-C) as one stratum."""
+    bands = strict_bands()
+    pilot = set(load_sample("1"))
+    out = []
+    for b in BANDS:
+        ids = bands[b]; got = [read[r] for r in ids if read.get(r)]
+        out.append((f"first rule, largest size {b}", len(ids), len(got), sum(h == "over" for h in got)))
+    pil = [r for r, g in v2.items() if g["group"] == "certain_exclude" and r in pilot]
+    got = [read[r] for r in pil if read.get(r)]
+    if pil:                                                        # chosen, not drawn: no sample speaks for an unread one, which counts as wrong
+        unread = len(pil) - len(got)
+        out.append((f"first rule, the pilot's papers ({len(got)} read" + (f", {unread} not read and counted as wrong)" if unread else ")"), len(pil), len(pil), sum(h == "over" for h in got) + unread))
+    ac = [r for r, g in v2.items() if g["group"] in ("A", "B", "C")]
+    got = [read[r] for r in ac if read.get(r)]
+    out.append(("extension, rules A-C", len(ac), len(got), sum(h == "over" for h in got)))
+    return out
+
+
 def draw_excluded(a):
     """The validation draw: papers the gate pass excludes on its own (both runs false and certain, an individual unit,
     not routed), stratified toward the band under the cutoff where a misread flips the gate; the pilot's papers left
@@ -387,10 +475,17 @@ def consolidate(a):
         rr = [r for r in rows if r["role"] == role and r["human_over_200"]]
         n, k = len(rr), sum(1 for r in rr if r["outcome"] == "wrong exclusion"); u = sum(1 for r in rr if r["human_over_200"] == "cannot tell")
         ns = n - u; aud[role] = (Nk, n, k, u)
-        print(f"{role}: {Nk} exclusions, {n} read, {k} wrong, {u} unclear (excluded as unclear); bound {up(k, n):.3f} (unclear dropped instead: {ns} settled, bound {up(k, ns) if ns else float('nan'):.3f})")
+        print(f"{role}: {Nk} exclusions, {n} read, {k} wrong, {u} unclear (excluded as unclear)" + (f"; bound {up(k, n):.3f} (unclear dropped instead: {ns} settled, bound {up(k, ns) if ns else float('nan'):.3f})"
+                                                                                                       if role == "audit_extension" else "; drawn by size band, bounded with the strata below"))
     (n1, k1, u1), (n2, k2, u2) = aud["audit_strict"][1:], aud["audit_extension"][1:]
-    b = (N1 * up(k1, n1) + N2 * up(k2, n2)) / (N1 + N2); b_drop = (N1 * up(k1, n1 - u1) + N2 * up(k2, n2 - u2)) / (N1 + N2)
-    print(f"stratified audit of the {N1 + N2} automatic exclusions: {n1 + n2} read, {k1 + k2} wrong; one-sided 95% bound {b:.3f} (at most {b * (N1 + N2):.0f}); unclear dropped instead: {b_drop:.3f}")
+    # the bound over every automatic exclusion: the strata as they were drawn (the first rule's by size band), jointly
+    read = {r["record_id"]: r["human_over_200"] for r in rows if r["human_over_200"] and r["role"] in ("audit_strict", "audit_extension", "pilot")}
+    strata = audit_strata(v2, read)
+    for name, Nh, nh, kh in strata:
+        print(f"   {name}: {Nh} exclusions" + ("" if "pilot" in name else f", {nh} read, {kh} wrong"))
+    worst = joint_bound([(Nh, nh, kh) for _, Nh, nh, kh in strata]); total = sum(Nh for _, Nh, _, _ in strata)
+    print(f"stratified audit of the {total} automatic exclusions: {n1 + n2} read in the two audits, {k1 + k2} wrong; one-sided 95% bound over the strata jointly: "
+          f"at most {math.floor(worst + 1e-9)} wrong ({worst:.2f}), share {worst / total:.3f}")
     pc = [r for r in rows if r["role"] == "pass_check"]
     print(f"pass check: {len(pc)} passes shown, {sum(1 for r in pc if r['human_over_200'])} labelled, outcomes {dict(Counter(r['outcome'] for r in pc))}")
     print(f"decisions on the routed papers: {dict(Counter(r['outcome'] for r in rows if r['role'] == 'decision'))}")
@@ -447,9 +542,15 @@ def score_set3(a):
     for w in wrong:
         print("   wrong:", w)
     if n1 and n2:
-        bound = (N1 * up(k1, n1) + N2 * up(k2, n2)) / (N1 + N2)
-        print(f"joint bound over the gate's {N1 + N2} automatic exclusions ({N1} by the first rule, {k1} of {n1} read found over 200; {N2} by rules A-C, {k2} of {n2}): "
-              f"wrong exclusions at most {N1 * up(k1, n1) + N2 * up(k2, n2):.0f}, share {bound:.3f}")
+        read = {}
+        for no, f in (("1", CODERS / "labels_pilot.json"), ("2", f2)):
+            if f.exists():
+                read.update({rid: human(x) for rid, x in json.load(open(f)).get("labels", {}).items() if human(x)})
+        read.update({rid: human(lab[rid]) for rid, k in key.items() if k["stratum"] == "audit_rule" and rid in lab and human(lab[rid])})
+        strata_ = audit_strata(v2, read)
+        worst = joint_bound([(Nh, nh, kh) for _, Nh, nh, kh in strata_]); total = sum(Nh for _, Nh, _, _ in strata_)
+        print(f"joint bound over the gate's {total} automatic exclusions ({N1} by the first rule, {k1} of {n1} read found over 200; {N2} by rules A-C, {k2} of {n2}), the strata as drawn: "
+              f"wrong exclusions at most {math.floor(worst + 1e-9)} ({worst:.2f}), share {worst / total:.3f}")
     print(f"rule-D passes: {dict(strata['decoy_pass'])} (a paper put at 200 or under is a wrong pass; caught at extraction)")
     print(f"routed papers settled: {dict(strata['settle'])}")
     with (SS / "set3_decisions.csv").open("w", newline="") as fh:

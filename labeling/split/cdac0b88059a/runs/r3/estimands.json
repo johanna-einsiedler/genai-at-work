@@ -1,62 +1,62 @@
 {
  "tasks": [
   {
-   "quote": "In this paper, we study the staggered introduction of a generative AI-based conversational assistant using data from 5,179 customer support agents.",
-   "page": 2,
+   "quote": "answering technical support questions from US-based small business owners.",
+   "page": 9,
    "task_id": "T1",
-   "name": "Customer support chats",
-   "description": "Agents answer technical support questions from small business owners using a chat interface. The task involves diagnosing the problem and providing solutions. A subset of the analyses focuses on performance during system outages as a retention test without the AI.",
+   "name": "Technical Support Chat",
+   "description": "Agents provide chat-based technical support to small business owners. Note: Performance during AI system outages (unaided work) is tracked but not listed as a contrast outcome here.",
    "sample": "5,179 customer support agents",
-   "check": "page"
+   "check": "elsewhere"
   }
  ],
  "arms": [
   {
-   "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
+   "quote": "agents who are never given access to the AI tool during our sample period",
    "page": 11,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "No AI access",
+   "label": "No AI Access",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Working without the generative AI assistant (includes concurrent never-treated agents and the pre-treatment baseline for those eventually treated).",
-   "sample": "Customer support agents",
+   "treatment": "No access to the AI tool",
+   "sample": "never-treated agents and pre-treatment observations",
    "n": 3523,
-   "n_quote": "Never Treated 3,523",
+   "n_quote": "Agents | 5,179 | 3,523 | 1,341 | 1,636",
    "n_page": 53,
    "check": "elsewhere",
-   "n_check": "table_cells"
+   "n_check": "page"
   },
   {
-   "quote": "post-AI observations (“treated, post”). In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
-   "page": 11,
+   "quote": "The tool we study is built on a recent version of the Generative Pre-trained Transformer",
+   "page": 2,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "AI access",
+   "label": "AI Access",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to the generative AI tool that monitors customer chats and provides real-time suggestions and technical documentation links.",
-   "sample": "Customer support agents",
+   "treatment": "Access to the generative AI conversational assistant",
+   "sample": "treated agents post-deployment",
    "n": 1636,
-   "n_quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
-   "n_page": 11,
+   "n_quote": "Agents | 5,179 | 3,523 | 1,341 | 1,636",
+   "n_page": 53,
    "check": "elsewhere",
-   "n_check": "elsewhere"
+   "n_check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour.",
+   "quote": "Our primary measure of productivity is resolutions per hour (RPH)",
    "page": 12,
-   "outcome_id": "O_RPH",
-   "measure": "Resolutions per hour",
+   "outcome_id": "o1",
+   "measure": "Resolutions Per Hour",
    "unit": "chats per hour",
    "direction": "up",
-   "how_measured": "calculated as the number of chats an agent is able to successfully resolve per hour",
+   "how_measured": "number of customer issues successfully resolved per hour",
    "finding_type": "productivity_time",
    "measure_kind": "throughput",
    "outcome_class": "performance",
@@ -66,13 +66,13 @@
    "check": "elsewhere"
   },
   {
-   "quote": "Columns 4 through 6 produce these same patterns and magnitudes for the log of RPH.",
+   "quote": "produce these same patterns and magnitudes for the log of RPH.",
    "page": 14,
-   "outcome_id": "O_LogRPH",
-   "measure": "Log(Resolutions per hour)",
+   "outcome_id": "o2",
+   "measure": "Log(Resolutions Per Hour)",
    "unit": "log chats per hour",
    "direction": "up",
-   "how_measured": "natural logarithm of resolutions per hour",
+   "how_measured": "log of number of customer issues successfully resolved per hour",
    "finding_type": "productivity_time",
    "measure_kind": "throughput",
    "outcome_class": "performance",
@@ -82,29 +82,29 @@
    "check": "elsewhere"
   },
   {
-   "quote": "the average time it takes an agent to complete a conversation, the number of conversations they are able to handle per hour",
+   "quote": "average handle time (AHT), the average time an agent takes",
    "page": 12,
-   "outcome_id": "O_AHT",
-   "measure": "Average handle time",
+   "outcome_id": "o3",
+   "measure": "Average Handle Time",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "the average time it takes an agent to complete a conversation",
+   "how_measured": "average time to finish a chat",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "near_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
+   "quote": "report these results for logged outcomes.",
    "page": 15,
-   "outcome_id": "O_LogAHT",
-   "measure": "Log(Average handle time)",
+   "outcome_id": "o4",
+   "measure": "Log(Average Handle Time)",
    "unit": "log minutes",
    "direction": "down",
-   "how_measured": "natural logarithm of average handle time",
+   "how_measured": "log of average time to finish a chat",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -114,13 +114,13 @@
    "check": "elsewhere"
   },
   {
-   "quote": "the number of chats that an agent handles per hour (agents may handle multiple chats at once)",
-   "page": 2,
-   "outcome_id": "O_CPH",
-   "measure": "Chats per hour",
+   "quote": "chats per hour (CPH), the number of chats that an agent handles",
+   "page": 12,
+   "outcome_id": "o5",
+   "measure": "Chats Per Hour",
    "unit": "chats per hour",
    "direction": "up",
-   "how_measured": "the number of chats completed per hour incorporating multitasking",
+   "how_measured": "number of chats handled per hour",
    "finding_type": "productivity_time",
    "measure_kind": "throughput",
    "outcome_class": "performance",
@@ -130,13 +130,13 @@
    "check": "elsewhere"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
+   "quote": "report these results for logged outcomes.",
    "page": 15,
-   "outcome_id": "O_LogCPH",
-   "measure": "Log(Chats per hour)",
+   "outcome_id": "o6",
+   "measure": "Log(Chats Per Hour)",
    "unit": "log chats per hour",
    "direction": "up",
-   "how_measured": "natural logarithm of chats per hour",
+   "how_measured": "log of number of chats handled per hour",
    "finding_type": "productivity_time",
    "measure_kind": "throughput",
    "outcome_class": "performance",
@@ -146,29 +146,29 @@
    "check": "elsewhere"
   },
   {
-   "quote": "a small increase in the share of chats that are successfully resolved.",
-   "page": 2,
-   "outcome_id": "O_ResRate",
-   "measure": "Resolution rate",
+   "quote": "resolution rate (RR), the share of conversations that are successfully",
+   "page": 12,
+   "outcome_id": "o7",
+   "measure": "Resolution Rate",
    "unit": "share",
    "direction": "up",
-   "how_measured": "the share of conversations that the agent is able to resolve successfully",
+   "how_measured": "share of conversations successfully resolved",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "near_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
+   "quote": "report these results for logged outcomes.",
    "page": 15,
-   "outcome_id": "O_LogResRate",
-   "measure": "Log(Resolution rate)",
+   "outcome_id": "o8",
+   "measure": "Log(Resolution Rate)",
    "unit": "log share",
    "direction": "up",
-   "how_measured": "natural logarithm of resolution rate",
+   "how_measured": "log of share of conversations successfully resolved",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -178,95 +178,93 @@
    "check": "elsewhere"
   },
   {
-   "quote": "“net promoter score,” (customer satisfaction), which is calculated by randomly surveying customers after a chat",
+   "quote": "net promoter score (NPS), which is collected by the firm",
    "page": 12,
-   "outcome_id": "O_NPS",
-   "measure": "Customer satisfaction (NPS)",
+   "outcome_id": "o9",
+   "measure": "Customer Satisfaction (NPS)",
    "unit": "score",
    "direction": "up",
-   "how_measured": "randomly surveying customers after a chat and calculating the percentage of customers who would recommend an agent minus the percentage who would not",
-   "finding_type": "productivity_quality",
-   "measure_kind": "rating",
-   "outcome_class": "performance",
-   "measured_on": "recipient",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
-   "page": 15,
-   "outcome_id": "O_LogNPS",
-   "measure": "Log(Customer satisfaction (NPS))",
-   "unit": "log score",
-   "direction": "up",
-   "how_measured": "natural logarithm of NPS score",
-   "finding_type": "productivity_quality",
-   "measure_kind": "rating",
-   "outcome_class": "performance",
+   "how_measured": "post-call customer surveys",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
    "measured_on": "recipient",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "elsewhere"
   },
   {
-   "quote": "agent and customer text. We then aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
-   "page": 27,
-   "outcome_id": "O_CustSentiment",
-   "measure": "Mean customer sentiment",
-   "unit": "sentiment score",
+   "quote": "report these results for logged outcomes.",
+   "page": 15,
+   "outcome_id": "o10",
+   "measure": "Log(Customer Satisfaction (NPS))",
+   "unit": "log score",
    "direction": "up",
-   "how_measured": "computed using a language model fine-tuned for sentiment analysis on customer chat text",
+   "how_measured": "log of post-call customer surveys",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "aggregate these chat-level variables into a measure of average agent sentiment",
+   "page": 24,
+   "outcome_id": "o11",
+   "measure": "Mean(Customer Sentiment)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "sentiment analysis of customer text",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "recipient",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "we compute separate sentiment scores for both agent and customer text. We then aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
-   "check": "snapped"
+   "check": "elsewhere"
   },
   {
-   "quote": "agent and customer text. We then aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
-   "page": 27,
-   "outcome_id": "O_AgentSentiment",
-   "measure": "Mean agent sentiment",
-   "unit": "sentiment score",
+   "quote": "aggregate these chat-level variables into a measure of average agent sentiment",
+   "page": 24,
+   "outcome_id": "o12",
+   "measure": "Mean(Agent Sentiment)",
+   "unit": "score",
    "direction": "up",
-   "how_measured": "computed using a language model fine-tuned for sentiment analysis on agent chat text",
+   "how_measured": "sentiment analysis of agent text",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "we compute separate sentiment scores for both agent and customer text. We then aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
-   "check": "snapped"
+   "check": "elsewhere"
   },
   {
-   "quote": "The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor",
+   "quote": "share of an agent’s chats in which a customer requests",
    "page": 25,
-   "outcome_id": "O_Escalation",
-   "measure": "Requests for manager assistance",
+   "outcome_id": "o13",
+   "measure": "Share Requests Manager",
    "unit": "share",
    "direction": "down",
-   "how_measured": "share of an agent's chats in which a customer requests to speak to a manager or supervisor",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
+   "how_measured": "share of chats escalated to manager",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
    "measured_on": "recipient",
-   "finding_type_proposed": "escalation",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "elsewhere"
   },
   {
-   "quote": "we compare attrition rates among treated agents to those of untreated agents with the same tenure.",
+   "quote": "compare attrition rates among treated agents to those of untreated",
    "page": 26,
-   "outcome_id": "O_Attrition",
-   "measure": "Attrition likelihood",
-   "unit": "share",
+   "outcome_id": "o14",
+   "measure": "Attrition Likelihood",
+   "unit": "probability",
    "direction": "down",
-   "how_measured": "comparing attrition rates among treated agents to those of untreated agents with the same tenure",
+   "how_measured": "likelihood of worker attrition",
    "finding_type": "employment_hiring",
    "measure_kind": null,
    "outcome_class": "labour_market",
@@ -276,61 +274,13 @@
    "check": "elsewhere"
   },
   {
-   "quote": "average similarity between an agent’s chats each week and a comparison group of their conversations in the month prior to AI deployment",
-   "page": 46,
-   "outcome_id": "O_TextSimPreAI",
-   "measure": "Within-person textual similarity to pre-AI window",
-   "unit": "cosine similarity score",
-   "direction": "neutral",
-   "how_measured": "cosine similarity of semantic textual embeddings relative to a pre-AI baseline",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "communication change",
-   "measure_kind_proposed": null,
-   "check": "elsewhere"
-  },
-  {
-   "quote": "average difference between an agent’s pre-AI corpus of chat messages and that same agent’s post-AI corpus, controlling for year-month and agent tenure.",
-   "page": 46,
-   "outcome_id": "O_TextDiffPrePost",
-   "measure": "Text difference, pre vs post AI",
-   "unit": "difference score",
-   "direction": "neutral",
-   "how_measured": "difference between pre-AI and post-AI text embeddings",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "communication change",
-   "measure_kind_proposed": null,
-   "check": "elsewhere"
-  },
-  {
-   "quote": "average text similarity between the top and bottom quintile of agents.",
-   "page": 47,
-   "outcome_id": "O_TextSimHighLow",
-   "measure": "Text similarity between high- and low-skill workers",
-   "unit": "cosine similarity score",
-   "direction": "neutral",
-   "how_measured": "cosine similarity of semantic textual embeddings across different workers",
-   "finding_type": "output_diversity",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "elsewhere"
-  },
-  {
-   "quote": "We measure “adherence” starting at the chat level, using the share of AI recommendations that each agent follows.",
+   "quote": "using the share of AI recommendations that each agent follows.",
    "page": 18,
-   "outcome_id": "O_Adherence",
-   "measure": "AI adherence",
+   "outcome_id": "o15",
+   "measure": "AI Percent Adherence",
    "unit": "share",
    "direction": "neutral",
-   "how_measured": "share of AI recommendations that the agent copies or incorporates",
+   "how_measured": "share of recommendations followed",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -340,48 +290,63 @@
    "check": "elsewhere"
   },
   {
-   "quote": "focusing on within-agent changes in adherence (that is, adherence rates residualized by agent fixed effects).",
-   "page": 19,
-   "outcome_id": "O_ResidAdherence",
-   "measure": "Residualized AI adherence",
-   "unit": "residualized share",
+   "quote": "plot the cosine similarity between high- and low-skill agents at specific",
+   "page": 23,
+   "outcome_id": "o16",
+   "measure": "Text Similarity Between High and Low Skill",
+   "unit": "cosine similarity",
    "direction": "neutral",
-   "how_measured": "adherence rates residualized by agent fixed effects",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Panel A considers the impact of the introduction of AI assistance on chat duration (shorter is more efficient), using only post-adoption periods in",
-   "page": 22,
-   "outcome_id": "O_LogCallDur",
-   "measure": "Log(Call duration)",
-   "unit": "log minutes",
-   "direction": "down",
-   "how_measured": "natural logarithm of chat duration at the individual chat level",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
+   "how_measured": "cosine similarity of textual embeddings",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Panel A considers the impact of the introduction of AI assistance on chat duration (shorter is more efficient), using only post-adoption periods in which no outages are reported.",
-   "check": "snapped"
+   "check": "elsewhere"
+  },
+  {
+   "quote": "comparing the similarity of their chats in each given event-time week",
+   "page": 22,
+   "outcome_id": "o17",
+   "measure": "Within-Person Textual Similarity to Pre AI Window",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "cosine similarity to own prior chats",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication_style",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compares the magnitude of this pre- versus post-deployment change in textual",
+   "page": 23,
+   "outcome_id": "o18",
+   "measure": "Text Difference Within Worker Pre vs Post AI",
+   "unit": "difference in cosine similarity",
+   "direction": "neutral",
+   "how_measured": "difference in similarity pre vs post",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication_style",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 2 examines the impact of the deployment of the AI model on our primary measure of productivity, resolutions per hour, using a standard two-way fixed effects model.",
-   "page": 14,
-   "estimand_id": "E1",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 52,
+   "estimand_id": "e1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_RPH",
+   "outcome_id": "o1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -389,17 +354,17 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In T1, T1 versus C on Resolutions per hour, for full sample",
+   "statement": "In t1, T vs C on o1",
    "check": "elsewhere"
   },
   {
-   "quote": "Columns 4 through 6 produce these same patterns and magnitudes for the log of RPH.",
-   "page": 14,
-   "estimand_id": "E2",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 52,
+   "estimand_id": "e2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogRPH",
+   "outcome_id": "o2",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -408,17 +373,17 @@
     "Table 2",
     "Table A.1"
    ],
-   "statement": "In T1, T1 versus C on Log(Resolutions per hour), for full sample",
+   "statement": "In t1, T vs C on o2",
    "check": "elsewhere"
   },
   {
-   "quote": "In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects. Column 1 documents a 3.8 minute decrease in the average duration of customer chats",
-   "page": 14,
-   "estimand_id": "E3",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_AHT",
+   "outcome_id": "o3",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -426,17 +391,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Average handle time, for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o3",
+   "check": "other_page"
   },
   {
-   "quote": "Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
-   "page": 14,
-   "estimand_id": "E4",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CPH",
+   "outcome_id": "o4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -444,17 +409,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Chats per hour, for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o4",
+   "check": "other_page"
   },
   {
-   "quote": "Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates",
-   "page": 14,
-   "estimand_id": "E5",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_ResRate",
+   "outcome_id": "o5",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -462,17 +427,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Resolution rate, for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o5",
+   "check": "other_page"
   },
   {
-   "quote": "Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores",
-   "page": 15,
-   "estimand_id": "E6",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_NPS",
+   "outcome_id": "o6",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -480,17 +445,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Customer satisfaction (NPS), for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o6",
+   "check": "other_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
-   "page": 15,
-   "estimand_id": "E7",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogAHT",
+   "outcome_id": "o7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -498,17 +463,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Log(Average handle time), for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o7",
+   "check": "other_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
-   "page": 15,
-   "estimand_id": "E8",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogCPH",
+   "outcome_id": "o8",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -516,17 +481,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Log(Chats per hour), for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o8",
+   "check": "other_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
-   "page": 15,
-   "estimand_id": "E9",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogResRate",
+   "outcome_id": "o9",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -534,17 +499,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Log(Resolution rate), for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o9",
+   "check": "other_page"
   },
   {
-   "quote": "Columns 5 through 8 report these results for logged outcomes.",
-   "page": 15,
-   "estimand_id": "E10",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 53,
+   "estimand_id": "e10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogNPS",
+   "outcome_id": "o10",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -552,17 +517,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on Log(Customer satisfaction (NPS)), for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o10",
+   "check": "other_page"
   },
   {
-   "quote": "According to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points",
-   "page": 25,
-   "estimand_id": "E11",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 54,
+   "estimand_id": "e11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CustSentiment",
+   "outcome_id": "o11",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -570,17 +535,17 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on Mean customer sentiment, for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o11",
+   "check": "page"
   },
   {
-   "quote": "Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
-   "page": 25,
-   "estimand_id": "E12",
+   "quote": "presents the results of difference-in-difference regressions estimating the impact",
+   "page": 54,
+   "estimand_id": "e12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_AgentSentiment",
+   "outcome_id": "o12",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -588,825 +553,366 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on Mean agent sentiment, for full sample",
-   "check": "elsewhere"
+   "statement": "In t1, T vs C on o12",
+   "check": "page"
   },
   {
-   "quote": "Figure 3 shows the accompanying IW event study estimates of Sun and Abraham (2021) for the impact of AI assistance on RPH, in levels and logs.",
-   "page": 14,
-   "estimand_id": "E13",
+   "quote": "reports the coefficients and 95% confidence intervals for the event study",
+   "page": 49,
+   "estimand_id": "e13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_RPH",
+   "outcome_id": "o13",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Figure A.3"
-   ],
-   "statement": "In T1, T1 versus C on Resolutions per hour, for full sample, at Months to/from AI Deployment",
+   "exhibits": [],
+   "statement": "In t1, T vs C on o13",
    "check": "elsewhere"
   },
   {
-   "quote": "Figure 3 shows the accompanying IW event study estimates of Sun and Abraham (2021) for the impact of AI assistance on RPH, in levels and logs.",
-   "page": 14,
-   "estimand_id": "E14",
+   "quote": "presents the results of the impact of AI model deployment",
+   "page": 50,
+   "estimand_id": "e14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogRPH",
+   "outcome_id": "o14",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Figure A.3"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolutions per hour), for full sample, at Months to/from AI Deployment",
+   "exhibits": [],
+   "statement": "In t1, T vs C on o14",
    "check": "elsewhere"
   },
   {
-   "quote": "Figure 4 presents the accompanying event studies for additional outcomes. We see immediate impacts on average handle time",
-   "page": 15,
-   "estimand_id": "E15",
+   "quote": "plots the distribution of AI adherence, averaged at the agent-month",
+   "page": 42,
+   "estimand_id": "e15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LogAHT",
+   "outcome_id": "o15",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In T1, T1 versus C on Log(Average handle time), for full sample, at Months to/from AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Figure 4 presents the accompanying event studies for additional outcomes. We see immediate impacts on average handle time (Panel A) and chats per hour (Panel B)",
-   "page": 15,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogCPH",
-   "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In T1, T1 versus C on Log(Chats per hour), for full sample, at Months to/from AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Figure 4 presents the accompanying event studies for additional outcomes. We see immediate impacts on average handle time (Panel A)... and relatively flat patterns for resolution rate (Panel C)",
-   "page": 15,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogResRate",
-   "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolution rate), for full sample, at Months to/from AI Deployment",
-   "check": "fragments"
-  },
-  {
-   "quote": "and relatively flat patterns for resolution rate (Panel C) and customer satisfaction (Panel D).",
-   "page": 15,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogNPS",
-   "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In T1, T1 versus C on Log(Customer satisfaction (NPS)), for full sample, at Months to/from AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Panel A of Figure 5, we consider how our estimated productivity effects differ by an agent’s pre-AI productivity.",
-   "page": 15,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogRPH",
-   "subgroup": "Agent Skill at AI Deployment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolutions per hour), for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Panel B of Figure 5, we see a clear, monotonic pattern in which the least experienced agents see the greatest gains in resolutions per hour.",
-   "page": 16,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogRPH",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolutions per hour), for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
-   "page": 15,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogAHT",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In T1, T1 versus C on Log(Average handle time), for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
-   "page": 15,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogCPH",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In T1, T1 versus C on Log(Chats per hour), for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
-   "page": 15,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogResRate",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolution rate), for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 6 we show that less-skilled agents consistently see the largest gains across our other outcomes.",
-   "page": 15,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogNPS",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In T1, T1 versus C on Log(Customer satisfaction (NPS)), for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 7, we show the same patterns for other outcomes. In Panels A and B, we see that AI assistance generates large gains in call handling efficiency",
-   "page": 16,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogAHT",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "In T1, T1 versus C on Log(Average handle time), for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Panels A and B, we see that AI assistance generates large gains in call handling efficiency, measured by average handle times and chats per hour, respectively",
-   "page": 16,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogCPH",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "In T1, T1 versus C on Log(Chats per hour), for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Panels C and D, we find positive impacts of AI assistance on chat quality, as measured by resolution rates and customer satisfaction",
-   "page": 16,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogResRate",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolution rate), for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Panels C and D, we find positive impacts of AI assistance on chat quality, as measured by resolution rates and customer satisfaction",
-   "page": 16,
-   "estimand_id": "E28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogNPS",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "In T1, T1 versus C on Log(Customer satisfaction (NPS)), for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 8, we plot productivity variables by agent tenure for three distinct groups: agents who never receive access to the AI model",
-   "page": 18,
-   "estimand_id": "E29",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_RPH",
-   "subgroup": "Deployment Cohort",
-   "horizon": "Agent Tenure, Months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8"
-   ],
-   "statement": "In T1, T1 versus C on Resolutions per hour, for Deployment Cohort, at Agent Tenure, Months",
-   "check": "table_cells"
-  },
-  {
-   "quote": "In Appendix Figure A.4, we plot these curves for other outcomes.",
-   "page": 17,
-   "estimand_id": "E30",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_AHT",
-   "subgroup": "Deployment Cohort",
-   "horizon": "Agent Tenure, Months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.4"
-   ],
-   "statement": "In T1, T1 versus C on Average handle time, for Deployment Cohort, at Agent Tenure, Months",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Appendix Figure A.4, we plot these curves for other outcomes.",
-   "page": 17,
-   "estimand_id": "E31",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CPH",
-   "subgroup": "Deployment Cohort",
-   "horizon": "Agent Tenure, Months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.4"
-   ],
-   "statement": "In T1, T1 versus C on Chats per hour, for Deployment Cohort, at Agent Tenure, Months",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Appendix Figure A.4, we plot these curves for other outcomes.",
-   "page": 17,
-   "estimand_id": "E32",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_ResRate",
-   "subgroup": "Deployment Cohort",
-   "horizon": "Agent Tenure, Months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.4"
-   ],
-   "statement": "In T1, T1 versus C on Resolution rate, for Deployment Cohort, at Agent Tenure, Months",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Appendix Figure A.4, we plot these curves for other outcomes.",
-   "page": 17,
-   "estimand_id": "E33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_NPS",
-   "subgroup": "Deployment Cohort",
-   "horizon": "Agent Tenure, Months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.4"
-   ],
-   "statement": "In T1, T1 versus C on Customer satisfaction (NPS), for Deployment Cohort, at Agent Tenure, Months",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Panel B of Figure 9 shows that returns to AI model deployment are higher when agents actually follow recommendations.",
-   "page": 18,
-   "estimand_id": "E34",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogRPH",
-   "subgroup": "Initial Adherence at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 9"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolutions per hour), for Initial Adherence at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Appendix Figure A.5 shows the results for our other four outcome measures. The positive correlation between adherence and returns holds most strongly for average handle time",
-   "page": 19,
-   "estimand_id": "E35",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogAHT",
-   "subgroup": "Initial Adherence at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Average handle time), for Initial Adherence at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The positive correlation between adherence and returns holds most strongly for average handle time (Panel A) and chats per hour (Panel B)",
-   "page": 19,
-   "estimand_id": "E36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogCPH",
-   "subgroup": "Initial Adherence at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Chats per hour), for Initial Adherence at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "and more noisily for resolution rate (Panel C) and customer satisfaction (Panel D).",
-   "page": 19,
-   "estimand_id": "E37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogResRate",
-   "subgroup": "Initial Adherence at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Resolution rate), for Initial Adherence at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "and more noisily for resolution rate (Panel C) and customer satisfaction (Panel D).",
-   "page": 19,
-   "estimand_id": "E38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogNPS",
-   "subgroup": "Initial Adherence at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.5"
-   ],
-   "statement": "In T1, T1 versus C on Log(Customer satisfaction (NPS)), for Initial Adherence at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Panel A begins by considering agents who differ in their initial AI compliance, which we categorize based on terciles of AI adherence in the first month",
-   "page": 19,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Adherence",
-   "subgroup": "Adherence at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
+    "Figure 9",
     "Figure 10"
    ],
-   "statement": "In T1, T1 versus C on AI adherence, for Adherence at AI Model Deployment, at Months Since AI Deployment",
+   "statement": "In t1, T vs C on o15",
    "check": "elsewhere",
-   "contrast_type_model": "other"
+   "contrast_type_model": "none"
   },
   {
-   "quote": "Next, Panel B divides workers up by tenure at the time of AI deployment.",
-   "page": 19,
-   "estimand_id": "E40",
+   "quote": "plots the average text similarity between the top and bottom",
+   "page": 47,
+   "estimand_id": "e16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Adherence",
-   "subgroup": "Agent Tenure at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
-    "Figure 10"
-   ],
-   "statement": "In T1, T1 versus C on AI adherence, for Agent Tenure at AI Model Deployment, at Months Since AI Deployment",
-   "check": "elsewhere",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "In Panel C, we show the same analysis by worker skill at AI deployment.",
-   "page": 19,
-   "estimand_id": "E41",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Adherence",
-   "subgroup": "Agent Skill at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
-    "Figure 10"
-   ],
-   "statement": "In T1, T1 versus C on AI adherence, for Agent Skill at AI Model Deployment, at Months Since AI Deployment",
-   "check": "elsewhere",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "In Appendix Figure A.6 we repeat the analysis above, focusing on within-agent changes in adherence (that is, adherence rates residualized by agent fixed effects).",
-   "page": 19,
-   "estimand_id": "E42",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_ResidAdherence",
-   "subgroup": "Adherence at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
-    "Figure A.6"
-   ],
-   "statement": "In T1, T1 versus C on Residualized AI adherence, for Adherence at AI Model Deployment, at Months Since AI Deployment",
-   "check": "elsewhere",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "In Appendix Figure A.6 we repeat the analysis above, focusing on within-agent changes in adherence (that is, adherence rates residualized by agent fixed effects).",
-   "page": 19,
-   "estimand_id": "E43",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_ResidAdherence",
-   "subgroup": "Agent Tenure at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
-    "Figure A.6"
-   ],
-   "statement": "In T1, T1 versus C on Residualized AI adherence, for Agent Tenure at AI Model Deployment, at Months Since AI Deployment",
-   "check": "elsewhere",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "In Appendix Figure A.6 we repeat the analysis above, focusing on within-agent changes in adherence (that is, adherence rates residualized by agent fixed effects).",
-   "page": 19,
-   "estimand_id": "E44",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_ResidAdherence",
-   "subgroup": "Agent Skill at AI Model Deployment",
-   "horizon": "Months Since AI Deployment",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "descriptive",
-   "exhibits": [
-    "Figure A.6"
-   ],
-   "statement": "In T1, T1 versus C on Residualized AI adherence, for Agent Skill at AI Model Deployment, at Months Since AI Deployment",
-   "check": "elsewhere",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Panel A of Figure 13 plots the cosine similarity associated with these comparisons, We find that textual similarity to the pre-AI window is stable in the weeks leading up to the AI roll-out and drops immediately following AI deployment.",
-   "page": 22,
-   "estimand_id": "E45",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_TextSimPreAI",
+   "outcome_id": "o16",
    "subgroup": "full sample",
-   "horizon": "Event Time (Weeks)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 13"
-   ],
-   "statement": "In T1, T1 versus C on Within-person textual similarity to pre-AI window, for full sample, at Event Time (Weeks)",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Next, Panel B of Figure 13 compares the magnitude of this pre- versus post-deployment change in textual content varies by pre-AI worker skill.",
-   "page": 23,
-   "estimand_id": "E46",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_TextDiffPrePost",
-   "subgroup": "Agent Skill at AI Deployment",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 13"
-   ],
-   "statement": "In T1, T1 versus C on Text difference, pre vs post AI, for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "To examine this, we plot the cosine similarity between high- and low-skill agents at specific moments in calendar time, separately for workers with (blue dots) and without (red diamonds) access to AI assistance.",
-   "page": 23,
-   "estimand_id": "E47",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_TextSimHighLow",
-   "subgroup": "full sample",
-   "horizon": "Chat Date",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 14"
    ],
-   "statement": "In T1, T1 versus C on Text similarity between high- and low-skill workers, for full sample, at Chat Date",
+   "statement": "In t1, T vs C on o16",
    "check": "elsewhere"
   },
   {
-   "quote": "In Panel C, we see an immediate and persistent improvement in customer sentiment.",
-   "page": 25,
-   "estimand_id": "E48",
+   "quote": "plots the average similarity between an agent’s chats each week",
+   "page": 46,
+   "estimand_id": "e17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CustSentiment",
+   "outcome_id": "o17",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 15"
+    "Figure 13"
    ],
-   "statement": "In T1, T1 versus C on Mean customer sentiment, for full sample, at Months to/from AI Deployment",
+   "statement": "In t1, T vs C on o17",
    "check": "elsewhere"
   },
   {
-   "quote": "In Panel D, we see no detectable effect for agent sentiment, which is already very high at baseline.",
-   "page": 25,
-   "estimand_id": "E49",
+   "quote": "plots the average difference between an agent’s pre-AI corpus of",
+   "page": 46,
+   "estimand_id": "e18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_AgentSentiment",
+   "outcome_id": "o18",
+   "subgroup": "High Skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In t1, T vs C on o18 for SG25",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plots the average difference between an agent’s pre-AI corpus of",
+   "page": 46,
+   "estimand_id": "e19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "Low Skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In t1, T vs C on o18 for SG26",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the impacts of AI model deployment on log(resolutions per",
+   "page": 38,
+   "estimand_id": "e20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Skill Quintile 1 (Lowest)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In t1, T vs C on o2 for SG1",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the impacts of AI model deployment on log(resolutions per",
+   "page": 38,
+   "estimand_id": "e21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "Skill Quintile 5 (Highest)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In t1, T vs C on o2 for SG5",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the impacts of AI model deployment on measures of",
+   "page": 40,
+   "estimand_id": "e22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "0 Mos. Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In t1, T vs C on o4 for SG6",
+   "check": "other_page"
+  },
+  {
+   "quote": "plot the impact of AI model deployment on additional measures",
+   "page": 60,
+   "estimand_id": "e23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "Initial Adherence Q1 (Low)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.5"
+   ],
+   "statement": "In t1, T vs C on o4 for SG11",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "estimand_id": "e24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
+   "horizon": "month 0 post-deployment",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 15"
+    "Figure 3",
+    "Figure A.3"
    ],
-   "statement": "In T1, T1 versus C on Mean agent sentiment, for full sample, at Months to/from AI Deployment",
+   "statement": "In t1, T vs C on o2 at H0",
    "check": "elsewhere"
   },
   {
-   "quote": "Focusing on customer sentiment, Appendix Figure A.8 examines whether access to AI has different impacts for across agents.",
-   "page": 25,
-   "estimand_id": "E50",
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "estimand_id": "e25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CustSentiment",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.8"
-   ],
-   "statement": "In T1, T1 versus C on Mean customer sentiment, for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Focusing on customer sentiment, Appendix Figure A.8 examines whether access to AI has different impacts for across agents.",
-   "page": 25,
-   "estimand_id": "E51",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CustSentiment",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.8"
-   ],
-   "statement": "In T1, T1 versus C on Mean customer sentiment, for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Figure 16, consider the impact of access to AI-assistance on the frequency of chat escalation.",
-   "page": 25,
-   "estimand_id": "E52",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Escalation",
+   "outcome_id": "o2",
    "subgroup": "full sample",
-   "horizon": "Months to/from AI Deployment",
+   "horizon": "month 1 post-deployment",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 16"
+    "Figure 3",
+    "Figure A.3"
    ],
-   "statement": "In T1, T1 versus C on Requests for manager assistance, for full sample, at Months to/from AI Deployment",
+   "statement": "In t1, T vs C on o2 at H1",
    "check": "elsewhere"
   },
   {
-   "quote": "In Appendix Figure A.9, we consider how these patterns change by the skill and experience of the worker.",
-   "page": 26,
-   "estimand_id": "E53",
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "estimand_id": "e26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Escalation",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.9"
-   ],
-   "statement": "In T1, T1 versus C on Requests for manager assistance, for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "In Appendix Figure A.9, we consider how these patterns change by the skill and experience of the worker.",
-   "page": 26,
-   "estimand_id": "E54",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Escalation",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.9"
-   ],
-   "statement": "In T1, T1 versus C on Requests for manager assistance, for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure",
-   "page": 26,
-   "estimand_id": "E55",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Attrition",
-   "subgroup": "Agent Tenure at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 17"
-   ],
-   "statement": "In T1, T1 versus C on Attrition likelihood, for Agent Tenure at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "while Panel B considers heterogeneity by agent skill.",
-   "page": 26,
-   "estimand_id": "E56",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Attrition",
-   "subgroup": "Agent Skill at AI Deployment",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 17"
-   ],
-   "statement": "In T1, T1 versus C on Attrition likelihood, for Agent Skill at AI Deployment",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Figure 11 examines the impact of access to the AI system for chats that occur during and outside these outage periods.",
-   "page": 20,
-   "estimand_id": "E57",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LogCallDur",
+   "outcome_id": "o2",
    "subgroup": "full sample",
-   "horizon": "Weeks to/from AI Deployment",
+   "horizon": "month 5 post-deployment",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 11"
+    "Figure 3",
+    "Figure A.3"
    ],
-   "statement": "In T1, T1 versus C on Log(Call duration), for full sample, at Weeks to/from AI Deployment",
+   "statement": "In t1, T vs C on o2 at H5",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "agents are grouped into quintiles, with the most productive agents",
+   "page": 38,
+   "label": "Skill Quintile 1 (Lowest)",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "bottom quintile of pre-AI skill index",
+   "ordered_by": "pre-AI worker skill",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "agents are grouped into quintiles, with the most productive agents",
+   "page": 38,
+   "label": "Skill Quintile 5 (Highest)",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "top quintile of pre-AI skill index",
+   "ordered_by": "pre-AI worker skill",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "divide agents into five groups based on their tenure at",
+   "page": 40,
+   "label": "0 Mos. Tenure",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "0 months tenure at AI deployment",
+   "ordered_by": "pre-AI worker tenure",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "by quintile of initial adherence, the share of AI recommendations",
+   "page": 60,
+   "label": "Initial Adherence Q1 (Low)",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "lowest quintile of initial AI adherence",
+   "ordered_by": "initial AI adherence",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "average difference between an agent’s pre-AI corpus of chat messages",
+   "page": 46,
+   "label": "High Skill",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "highest quintile of pre-AI skill",
+   "ordered_by": "pre-AI worker skill",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "average difference between an agent’s pre-AI corpus of chat messages",
+   "page": 46,
+   "label": "Low Skill",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "lowest skill quintile",
+   "ordered_by": "pre-AI worker skill",
+   "position": "low",
+   "check": "elsewhere"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "label": "month 0 post-deployment",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "month 0 after AI deployment",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "label": "month 1 post-deployment",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "1 month after AI deployment",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "plot the coefficients and 95% confidence intervals from event study",
+   "page": 36,
+   "label": "month 5 post-deployment",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "5 months after AI deployment",
    "check": "elsewhere"
   }
  ]

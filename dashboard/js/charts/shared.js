@@ -1,7 +1,8 @@
 // shared.js — colours in fixed order, legends, formats and the describe() objects the tooltips show.
 import { esc, fmt, svgIn, widthOf, hash01 } from "../../lib/metalens-dash.js";
 import { labelFor } from "../derive.js";
-export { esc, fmt, svgIn, widthOf, hash01 };
+import { median, tailRank, pctText } from "../calc/common.js";
+export { esc, fmt, svgIn, widthOf, hash01, median, tailRank, pctText };
 
 // six pastel slots in fixed order; a seventh category folds into "other" (grey). Identity never
 // rests on colour alone: every mark has a legend entry, a tooltip and a table twin.
@@ -16,11 +17,7 @@ export function colourScale(values) {
   return { of: (v) => map.get(v) || OTHER, keys: order.length > SLOTS.length ? [...named, "other"] : named, folded: order.slice(SLOTS.length) };
 }
 
-// task types after the labels (the user, 27 Nov 2026): the single-task labels by size, then bundles, general work, other and the
-// entries that are no task
-export const tailRank = (k) => ({ bundle: 1, general_work: 2, other: 3, not_a_task: 4 }[k] || 0);
 
-export const pctText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
 export const gText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(2)}`);
 export const ciText = (lo, hi, f) => (lo == null || hi == null ? "" : ` [${f(lo)}, ${f(hi)}]`);
 
@@ -96,7 +93,15 @@ export const rowOut = (d, rid) => ({ id: estId(d, rid), rid, study: d.study, tas
 export const acronyms = (s) => String(s ?? "").replace(/\brcts?\b/gi, (m) => m.toUpperCase().replace(/S$/, "s")).replace(/\b(ai|llm|llms)\b/gi, (m) => m.toUpperCase().replace(/S$/, "s"));
 export const lc = (s) => { s = String(s ?? ""); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
 export const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
-export const median = (xs) => { const v = xs.filter((x) => x != null && Number.isFinite(x)).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+
+// what a unit of several estimates (calc/common.js studyUnits) shows in a tooltip or a table row: its tasks, its measures and
+// how many of its estimates point each way
+export function unitLabels(u) {
+  const items = u._items, n = u._n;
+  return Object.assign(u, { taskName: items.length === 1 ? items[0].taskName : `${new Set(items.map((d) => d.taskName)).size} tasks`,
+    measure: `${items.length} estimate${items.length === 1 ? "" : "s"}: ${summarizeList(items.map((d) => d.measure), 3)}`, howMeasured: summarizeList(items.map((d) => d.howMeasured), 3),
+    horizon: "", p: "", effReported: `${n.improved} better · ${n.null} no difference · ${n.worse} worse · ${n.notest} no test` });
+}
 
 export function countLine(root, text) {
   const p = document.createElement("p"); p.className = "count"; p.textContent = text; root.appendChild(p); return p;

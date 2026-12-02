@@ -111,6 +111,16 @@
    ],
    "note": "Safe unstemmed on arXiv: worker 2,798 / employee 644 / professional 5,802 / writer 666. developer and participant are dropped for arXiv via stem_unsafe and carried by the phrases above. Added 2026-10-17 (same check): users, programmers, engineers, practitioners — coding and platform experiments describe their subjects this way (e.g. GitHub users, software engineers)."
   },
+  "T1_B_population_more": {
+   "label": "T1 population, further words for people doing work",
+   "terms": [
+    "people",
+    "contributors",
+    "entrepreneurs",
+    "business owners"
+   ],
+   "note": "Added 2026-12-01 on the user's decision, after a check of known studies the search had missed: Li et al. (CHI 2024) speak of 'people', Otis et al. of 'entrepreneurs' and 'business owners', Yeverechyahu et al. of 'contributors' (that paper also lacks an outcome term and stays out). Counted before adding (widened variant, 2022 to 1 Dec 2026): arXiv, exact, people +161, contributors +12, entrepreneurs +1, business owners 0 over 4,144; OpenAlex engine counts +836, +183, +80, +10 over 31,723; Semantic Scholar +504, +85, +30, +4 over 19,525. 'students' (+290 / +5,902 / +3,813) and 'individuals' (+171 / +5,741 / +2,512, the engines also matching 'individual') were held back until a sample shows their yield. Used in T1.wide only: the frozen T1.primary, from which the pool was built, is unchanged; T1.wide contains it, so the four terms reach the original string's records too, and its formal amendment waits for the merge of the widened records into the pool."
+  },
   "T1_C_outcome": {
    "label": "T1 outcome — task performance",
    "terms": [
@@ -166,6 +176,41 @@
     "staggered introduction"
    ],
    "note": "staggered introduction/rollout/adoption added 2026-09-19: Brynjolfsson, Li & Raymond, 'Generative AI at Work', describes its design as a 'staggered introduction' and was missed in every source. Bare 'rollout' and 'adoption' were tested and rejected: adoption added +2,972 on S2 (reviews, surveys, perception studies) and rollout mostly software-engineering noise."
+  },
+  "T1_D_design_wide": {
+   "label": "T1 design, wider — any experiment or trial, and quasi-experimental vocabulary",
+   "terms": [
+    "experiment",
+    "experimental",
+    "experimentally",
+    "trial",
+    "RCT",
+    "A/B test",
+    "between-subject",
+    "within-subject",
+    "control condition",
+    "controlled study",
+    "causal",
+    "causally",
+    "causality",
+    "instrumental variable",
+    "regression discontinuity",
+    "event study",
+    "synthetic control",
+    "propensity score",
+    "fixed effects",
+    "panel data",
+    "before and after",
+    "ban",
+    "banned",
+    "rollout",
+    "roll-out",
+    "staggered",
+    "exogenous",
+    "matched sample",
+    "matching"
+   ],
+   "note": "Added 2026-12-01 (the user's decision of 30 Nov 2026 to widen the design block rather than drop it). The terms are the patterns 'experiment or trial' and 'quasi-experimental' of scripts/screening/no_design_sample.py (WIDER), under which the records of the no-design runs were screened: 387 of 5,371 kept at the abstract. A final word takes a plural s (experiments, trials, RCTs, between-subjects). The third pattern there, a stated estimate in percent ('we find ... 12%'), is a regular expression no database search can express; it alone caught 84 of the 5,371 (7 kept) and is not part of this block. Used only together with T1_D_design, in T1.wide."
   },
   "T2_B_population": {
    "label": "T2 population — tasks and occupations",
@@ -377,6 +422,17 @@
     "T1_C_outcome",
     "T1_D_design"
    ]
+  },
+  "T1.wide": {
+   "tier": "T1",
+   "label": "T1 widened — technology AND workers (with four further words) AND performance AND (design OR wider design terms)",
+   "groups": [
+    "A1_generic|A2_systems|T1_A_assist",
+    "T1_B_population|T1_B_population_more",
+    "T1_C_outcome",
+    "T1_D_design|T1_D_design_wide"
+   ],
+   "note": "Not frozen. The primary variant with its design row widened (first run 2026-12-01, window 2022-01-01 to 2026-12-01, terms fingerprint 391e28ea4c9c3d84) and, since later that day, four further population words (T1_B_population_more); a superset of T1.primary, so a run of it over a later window also carries the primary search forward."
   },
   "T1.sens_noC": {
    "tier": "T1",

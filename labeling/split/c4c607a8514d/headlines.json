@@ -3,13 +3,38 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "est_acceptance_text",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_acceptance",
+   "measure": "Accepted job offer",
+   "horizon": null
+  },
+  {
    "kind": "employment_hiring",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 65,
-   "headline": "e1_main",
-   "rule": "order",
+   "candidates": 33,
+   "headline": "est_job_offer_1",
+   "rule": "claim",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -20,10 +45,10 @@
    "plan": {
     "branch": "one claim, numeric → derived by formula",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "o_offer",
+   "outcome": "out_job_offer",
    "measure": "Received job offer",
    "horizon": null
   },
@@ -32,28 +57,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 5,
-   "headline": "e37_main",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "o_disengaged",
-   "measure": "Interview resulted in Disengaged interaction",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 7,
-   "headline": "e35_main",
+   "candidates": 36,
+   "headline": "est_applicant_questions_fig4",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -64,66 +69,21 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 10,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 21,
+    "in_record": 21,
+    "in_tier": 8
    },
-   "outcome": "o_comprehensive",
-   "measure": "Interview is comprehensive",
+   "outcome": "out_applicant_questions",
+   "measure": "Number of questions by applicant",
    "horizon": null
   },
   {
-   "kind": "productivity_time",
+   "kind": "performance_dispersion",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 2,
-   "headline": "e22_main",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 7,
-    "in_record": 0,
-    "in_tier": 0
-   },
-   "outcome": "o_info_elements",
-   "measure": "Mean number of unique information elements elicited per interview",
-   "horizon": null
-  },
-  {
-   "kind": "secondary_outcome",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 14,
-   "headline": "e45_main",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "o_comfort",
-   "measure": "Interview perceived as comfortable",
-   "horizon": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C2",
-   "candidates": 2,
-   "headline": "e61_main",
+   "candidates": 20,
+   "headline": "est_distance_availability_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -132,19 +92,282 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "o_choice_ai",
-   "measure": "Choice of Interviewer (AI = 1)",
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 20,
+    "in_record": 20,
+    "in_tier": 20
+   },
+   "outcome": "out_distance_score",
+   "measure": "Distance between average and actual recruiter question",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 6,
+   "headline": "est_comprehensive_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 5,
+    "in_tier": 5
+   },
+   "outcome": "out_comprehensive",
+   "measure": "Interview is comprehensive",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 4,
+   "headline": "est_exchanges_fig4",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 2
+   },
+   "outcome": "out_exchanges",
+   "measure": "Number of exchanges interviewer-applicant",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 13,
+   "headline": "est_comfort_text",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 13,
+    "in_record": 13,
+    "in_tier": 13
+   },
+   "outcome": "out_comfort",
+   "measure": "Interview comfortable",
+   "horizon": null
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 2,
+   "headline": "est_acceptance_chosen_human_text",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": false,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 4,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "out_acceptance",
+   "measure": "Accepted job offer",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 8,
+   "headline": "est_analytical_score_chosen_human_controls",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": false,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 4,
+    "in_tier": 2
+   },
+   "outcome": "out_analytical_score",
+   "measure": "Analytical test score",
+   "horizon": null
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "T1",
+   "candidates": 1,
+   "headline": "est_acceptance_chosen_ai_assigned_text",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": false,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_acceptance",
+   "measure": "Accepted job offer",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "T1",
+   "candidates": 4,
+   "headline": "est_analytical_score_chosen_ai_controls",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": false,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "out_analytical_score",
+   "measure": "Analytical test score",
+   "horizon": null
+  },
+  {
+   "kind": "employment_hiring",
+   "task": "T2",
+   "arm": "T3",
+   "vs_arm": "C2",
+   "candidates": 1,
+   "headline": "est_voluntary_separation_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_voluntary_separation",
+   "measure": "Separation was voluntary",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T2",
+   "arm": "T3",
+   "vs_arm": "C2",
+   "candidates": 4,
+   "headline": "est_csat_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "out_csat",
+   "measure": "Customer satisfaction",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T2",
+   "arm": "T3",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_handle_time_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "out_handle_time",
+   "measure": "Average handle time",
    "horizon": null
   }
  ],
  "headlines": [
-  "e1_main",
-  "e37_main",
-  "e35_main",
-  "e22_main",
-  "e45_main",
-  "e61_main"
+  "est_acceptance_text",
+  "est_job_offer_1",
+  "est_applicant_questions_fig4",
+  "est_distance_availability_1",
+  "est_comprehensive_1",
+  "est_exchanges_fig4",
+  "est_comfort_text",
+  "est_acceptance_chosen_human_text",
+  "est_analytical_score_chosen_human_controls",
+  "est_acceptance_chosen_ai_assigned_text",
+  "est_analytical_score_chosen_ai_controls",
+  "est_voluntary_separation_1",
+  "est_csat_1",
+  "est_handle_time_1"
  ],
  "excluded": [],
  "ai_alone_units": []

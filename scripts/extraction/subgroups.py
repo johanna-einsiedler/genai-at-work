@@ -104,7 +104,10 @@ def main() -> int:
             ans = cached_call(cache, client, key, SYSTEM, user, SCHEMA, model=a.model, max_tokens=16000)
             for it in ans["items"]:
                 if it["string"] in counts:
-                    done[it["string"]] = {"category": it["category"] if it["category"] in codes else "other", "kind": it["kind"], "note": it["note"]}
+                    cat = it["category"] if it["category"] in codes else "other"
+                    if it["kind"] == "full_sample" and cat == "other":      # the whole sample or a variant of it ("Full Panel", "matched sample"): no split, so no split category (filed under other until 30 Nov 2026)
+                        cat = "full_sample"
+                    done[it["string"]] = {"category": cat, "kind": it["kind"], "note": it["note"]}
         u = {}
         for c in cache.calls.values() if hasattr(cache, "calls") else []:
             for k in ("input_tokens", "output_tokens"):

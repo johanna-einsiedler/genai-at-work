@@ -1,0 +1,3841 @@
+{
+ "tasks": [
+  {
+   "quote": "The Application Development subsample completed tasks covering algorithmic problem-solving, software architecture, and machine learning",
+   "page": 10,
+   "task_id": "T1",
+   "name": "Application Development tasks",
+   "description": "Apprentices complete a baseline task, one within-curriculum task, and two beyond-curriculum tasks related to software engineering.",
+   "sample": "Application Development final-year IT apprentices",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the System Integration subsample completed tasks covering subnet planning, IT security architecture, and hybrid cloud migration",
+   "page": 10,
+   "task_id": "T2",
+   "name": "System Integration tasks",
+   "description": "Apprentices complete a baseline task, one within-curriculum task, and two beyond-curriculum tasks related to network engineering.",
+   "sample": "System Integration final-year IT apprentices",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "After completing a common pre-treatment baseline task, apprentices solve three occupation-specific tasks: one within the apprenticeship curriculum and two deliberately beyond it",
+   "page": 1,
+   "task_id": "T3",
+   "name": "Pooled IT tasks",
+   "description": "pooled over T1, T2. Apprentices complete occupation-specific tasks within and beyond their curriculum.",
+   "sample": "Final-year IT apprentices",
+   "check": "elsewhere"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "control-group apprentices were assigned to complete the same tasks without internet access.",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control (No internet)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Assigned to complete tasks without internet access (and without AI).",
+   "sample": "Control-group apprentices",
+   "n": 326,
+   "n_quote": "Observations 673 347 326 673",
+   "n_page": 7,
+   "check": "elsewhere",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "Treatment-group apprentices were given unrestricted access to individual ChatGPT Pro accounts and the broader internet",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment (ChatGPT access)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Given unrestricted access to individual ChatGPT Pro accounts and the broader internet.",
+   "sample": "Treatment-group apprentices",
+   "n": 347,
+   "n_quote": "Observations 673 347 326 673",
+   "n_page": 7,
+   "check": "elsewhere",
+   "n_check": "elsewhere"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "task productivity, measured as (i) the share of points achieved on a task",
+   "page": 12,
+   "outcome_id": "O1",
+   "measure": "Share of points achieved",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Evaluated using task-specific scoring rubrics and reference solutions, graded criterion-by-criterion.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Points per minute were calculated by dividing task scores by task completion time",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Points per minute",
+   "unit": "points per minute",
+   "direction": "up",
+   "how_measured": "Calculated by dividing task scores by task completion time recorded by the survey tool.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "outcome_id": "O3",
+   "measure": "Extensive margin: Gave an answer",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "An indicator equal to one if the participant gave a substantive answer.",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Among apprentices who submit an answer, those with AI access also achieve higher scores across all post-treatment tasks.",
+   "page": 2,
+   "outcome_id": "O4",
+   "measure": "Intensive margin: Share of points (if answer given)",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Share of points achieved evaluated on the restricted sample of participants who submitted an answer.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "comprehension, measured as the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "outcome_id": "O5",
+   "measure": "Comprehension questions answered correctly",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Multiple-choice comprehension questions covering the core concepts of the task, scored against an answer key.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we focus on two measures: task enjoyment (“I enjoyed working on this task”)",
+   "page": 14,
+   "outcome_id": "O6",
+   "measure": "Task enjoyment",
+   "unit": "standardized score",
+   "direction": "up",
+   "how_measured": "Reported subjective task experience on a five-point Likert scale, standardized using the control-group mean.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "and frustration (“The task was frustrating”).",
+   "page": 14,
+   "outcome_id": "O7",
+   "measure": "Task frustration",
+   "unit": "standardized score",
+   "direction": "down",
+   "how_measured": "Reported subjective task experience on a five-point Likert scale, standardized using the control-group mean.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring”",
+   "page": 83,
+   "outcome_id": "O8",
+   "measure": "Task boredom",
+   "unit": "standardized score",
+   "direction": "down",
+   "how_measured": "Reported subjective task experience on a five-point Likert scale, standardized using the control-group mean.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Application Development tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E47",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E48",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In System Integration tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E49",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E50",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of points achieved on each task.",
+   "page": 16,
+   "estimand_id": "E51",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table A.4"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E52",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E53",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the number of points achieved per minute spent on the task.",
+   "page": 18,
+   "estimand_id": "E54",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table A.7"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E55",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E56",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is an indicator equal to one if the participant gave an answer on the respective task.",
+   "page": 17,
+   "estimand_id": "E57",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.6",
+    "Table A.5"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Extensive margin: Gave an answer, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E58",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E59",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment coefficients are from OLS regressions of the outcome on the treatment indicator",
+   "page": 41,
+   "estimand_id": "E60",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.6"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Intensive margin: Share of points (if answer given), at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E61",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E62",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is the share of comprehension questions answered correctly after each task.",
+   "page": 19,
+   "estimand_id": "E63",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table A.9"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E64",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E65",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “Working on the task was fun” (Likert scale)",
+   "page": 48,
+   "estimand_id": "E66",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.12"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task enjoyment, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E67",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E68",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “The task was frustrating” (Likert scale)",
+   "page": 49,
+   "estimand_id": "E69",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.13"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task frustration, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E70",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E71",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcome is apprentices’ agreement with the statement “I found the task boring” (Likert scale)",
+   "page": 83,
+   "estimand_id": "E72",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Task boredom, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E73",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E74",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E75",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E76",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E77",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E78",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E79",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median vs below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E80",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median vs below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E81",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median vs below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E82",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E83",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E84",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E85",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E86",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E87",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E88",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher vs lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E89",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher vs lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E90",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.17"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Higher vs lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E91",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E92",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E93",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E94",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E95",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E96",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E97",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median vs below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E98",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median vs below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E99",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.15"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Above-median vs below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E100",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E101",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E102",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E103",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E104",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "estimand_id": "E105",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E106",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median vs below-median AI literacy, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E107",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median vs below-median AI literacy, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "estimand_id": "E108",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Above-median vs below-median AI literacy",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.16"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Above-median vs below-median AI literacy, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E109",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E110",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E111",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E112",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E113",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E114",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E115",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher vs lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E116",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher vs lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E117",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.19"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Points per minute, for Higher vs lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E118",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E119",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "estimand_id": "E120",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E121",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E122",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "estimand_id": "E123",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E124",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher vs lower pre-apprenticeship education, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E125",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher vs lower pre-apprenticeship education, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "estimand_id": "E126",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher vs lower pre-apprenticeship education",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.20"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Comprehension questions answered correctly, for Higher vs lower pre-apprenticeship education, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E127",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I understand how ChatGPT generates answers",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I understand how ChatGPT generates answers, at Within.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E128",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I understand how ChatGPT generates answers, at Beyond 1.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E129",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I understand how ChatGPT generates answers, at Beyond 2.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E130",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I understand how ChatGPT generates answers",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I understand how ChatGPT generates answers, at Within.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E131",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I understand how ChatGPT generates answers, at Beyond 1.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "estimand_id": "E132",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I understand how ChatGPT generates answers, at Beyond 2.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The heterogeneity by AI literacy is concentrated in items capturing apprentices’ ability to use AI effectively rather than their understanding of how the technology works.",
+   "page": 3,
+   "estimand_id": "E133",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I understand how ChatGPT generates answers",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I understand how ChatGPT generates answers, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The heterogeneity by AI literacy is concentrated in items capturing apprentices’ ability to use AI effectively rather than their understanding of how the technology works.",
+   "page": 3,
+   "estimand_id": "E134",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I understand how ChatGPT generates answers, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The heterogeneity by AI literacy is concentrated in items capturing apprentices’ ability to use AI effectively rather than their understanding of how the technology works.",
+   "page": 3,
+   "estimand_id": "E135",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I understand how ChatGPT generates answers",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I understand how ChatGPT generates answers, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E136",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can identify errors in ChatGPT’s responses, at Within.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E137",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can identify errors in ChatGPT’s responses, at Beyond 1.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E138",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can identify errors in ChatGPT’s responses, at Beyond 2.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E139",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can identify errors in ChatGPT’s responses, at Within.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E140",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can identify errors in ChatGPT’s responses, at Beyond 1.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "estimand_id": "E141",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can identify errors in ChatGPT’s responses, at Beyond 2.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Notably, self-reporting above-median ability to identify errors in ChatGPT responses is associated with a negative interaction effect",
+   "page": 22,
+   "estimand_id": "E142",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can identify errors in ChatGPT’s responses, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Notably, self-reporting above-median ability to identify errors in ChatGPT responses is associated with a negative interaction effect",
+   "page": 22,
+   "estimand_id": "E143",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can identify errors in ChatGPT’s responses, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Notably, self-reporting above-median ability to identify errors in ChatGPT responses is associated with a negative interaction effect",
+   "page": 22,
+   "estimand_id": "E144",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can identify errors in ChatGPT’s responses",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can identify errors in ChatGPT’s responses, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E145",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can formulate appropriate and effective questions",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can formulate appropriate and effective questions, at Within.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E146",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can formulate appropriate and effective questions, at Beyond 1.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E147",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can formulate appropriate and effective questions, at Beyond 2.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E148",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can formulate appropriate and effective questions",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can formulate appropriate and effective questions, at Within.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E149",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can formulate appropriate and effective questions, at Beyond 1.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E150",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can formulate appropriate and effective questions, at Beyond 2.",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "as well as \"I can formulate appropriate and effective questions for ChatGPT\" for the Within task only.",
+   "page": 22,
+   "estimand_id": "E151",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can formulate appropriate and effective questions",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can formulate appropriate and effective questions, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "as well as \"I can formulate appropriate and effective questions for ChatGPT\" for the Within task only.",
+   "page": 22,
+   "estimand_id": "E152",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can formulate appropriate and effective questions, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "as well as \"I can formulate appropriate and effective questions for ChatGPT\" for the Within task only.",
+   "page": 22,
+   "estimand_id": "E153",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can formulate appropriate and effective questions",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can formulate appropriate and effective questions, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E154",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to support my decision-making process, at Within.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E155",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to support my decision-making process, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E156",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to support my decision-making process, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E157",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to support my decision-making process, at Within.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E158",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to support my decision-making process, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E159",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to support my decision-making process, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "The interaction effect observed for the AI-literacy index is concentrated in the following three items: \"I can use ChatGPT to support my decision-making process.\"",
+   "page": 22,
+   "estimand_id": "E160",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to support my decision-making process, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The interaction effect observed for the AI-literacy index is concentrated in the following three items: \"I can use ChatGPT to support my decision-making process.\"",
+   "page": 22,
+   "estimand_id": "E161",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to support my decision-making process, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The interaction effect observed for the AI-literacy index is concentrated in the following three items: \"I can use ChatGPT to support my decision-making process.\"",
+   "page": 22,
+   "estimand_id": "E162",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to support my decision-making process",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to support my decision-making process, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E163",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to work more efficiently and productively, at Within.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E164",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to work more efficiently and productively, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E165",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to work more efficiently and productively, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E166",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to work more efficiently and productively, at Within.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E167",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to work more efficiently and productively, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E168",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to work more efficiently and productively, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E169",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to work more efficiently and productively, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E170",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to work more efficiently and productively, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E171",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to work more efficiently and productively",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to work more efficiently and productively, at Beyond 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E172",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to achieve my learning and educational goals, at Within.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E173",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E174",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Below-median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E175",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Within",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to achieve my learning and educational goals, at Within.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E176",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 1.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "estimand_id": "E177",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above-median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above-median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 2.",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E178",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Within",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to achieve my learning and educational goals, at Within.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E179",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 1.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "estimand_id": "E180",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Above vs below median: I can use ChatGPT to achieve my learning and educational goals",
+   "horizon": "Beyond 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.14"
+   ],
+   "statement": "In Pooled IT tasks, Treatment (ChatGPT access) versus Control (No internet) on Share of points achieved, for Above vs below median: I can use ChatGPT to achieve my learning and educational goals, at Beyond 2.",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We then split apprentices at the sample median into lower- and higher-AI-literacy groups.",
+   "page": 15,
+   "label": "Below-median AI literacy",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Apprentices with a below-median AI literacy score.",
+   "ordered_by": "AI literacy",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Table 3 reports treatment effects separately for apprentices with below- and above-median AI literacy.",
+   "page": 21,
+   "label": "Above-median AI literacy",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Apprentices with an above-median AI literacy score.",
+   "ordered_by": "AI literacy",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "However, the gains are larger for apprentices with above-median AI literacy. This difference is most pronounced on the Within task",
+   "page": 21,
+   "label": "Above-median vs below-median AI literacy",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above-median AI literacy versus below-median AI literacy.",
+   "ordered_by": "AI literacy",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the treatment effect is 32 percentage points for apprentices without a university-of-applied-sciences entrance qualification",
+   "page": 22,
+   "label": "Lower pre-apprenticeship education",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Apprentices without a university-of-applied-sciences entrance qualification.",
+   "ordered_by": "pre-apprenticeship education",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "compared with 24 percentage points for those with this qualification, a difference of 8 percentage points that is statistically significant",
+   "page": 22,
+   "label": "Higher pre-apprenticeship education",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Apprentices with a university-of-applied-sciences entrance qualification or higher.",
+   "ordered_by": "pre-apprenticeship education",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we examine heterogeneity by pre-apprenticeship education by interacting treatment assignment with an indicator for whether the apprentice holds at least a university-of-applied-sciences entrance qualification.",
+   "page": 15,
+   "label": "Higher vs lower pre-apprenticeship education",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Higher pre-apprenticeship education versus lower pre-apprenticeship education.",
+   "ordered_by": "pre-apprenticeship education",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "label": "Below-median: I understand how ChatGPT generates answers",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I understand how ChatGPT generates answers.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I understand how ChatGPT generates answers.: columns: | Baseline (1) | Baseline (2) | Within (3) | Within (4)",
+   "page": 53,
+   "label": "Above-median: I understand how ChatGPT generates answers",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I understand how ChatGPT generates answers.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The heterogeneity by AI literacy is concentrated in items capturing apprentices’ ability to use AI effectively rather than their understanding of how the technology works.",
+   "page": 3,
+   "label": "Above vs below median: I understand how ChatGPT generates answers",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I understand how ChatGPT generates answers.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "label": "Below-median: I can identify errors in ChatGPT’s responses",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I can identify errors in ChatGPT’s responses.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "check": "table_cells"
+  },
+  {
+   "quote": "I can identify errors in ChatGPT’s responses.: columns: | Baseline (1) | Baseline (2) | Within (3)",
+   "page": 53,
+   "label": "Above-median: I can identify errors in ChatGPT’s responses",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I can identify errors in ChatGPT’s responses.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Notably, self-reporting above-median ability to identify errors in ChatGPT responses is associated with a negative interaction effect",
+   "page": 22,
+   "label": "Above vs below median: I can identify errors in ChatGPT’s responses",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I can identify errors in ChatGPT’s responses.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "label": "Below-median: I can formulate appropriate and effective questions",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I can formulate appropriate and effective questions for ChatGPT.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can formulate appropriate and effective questions for ChatGPT.Treatment (Below Median",
+   "page": 53,
+   "label": "Above-median: I can formulate appropriate and effective questions",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I can formulate appropriate and effective questions for ChatGPT.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "model_quote": "I can formulate appropriate and effective questions for ChatGPT.: columns: | Baseline (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "as well as \"I can formulate appropriate and effective questions for ChatGPT\" for the Within task only.",
+   "page": 22,
+   "label": "Above vs below median: I can formulate appropriate and effective questions",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I can formulate appropriate and effective questions for ChatGPT.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "label": "Below-median: I can use ChatGPT to support my decision-making process",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I can use ChatGPT to support my decision-making process.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to support my decision-making process.Treatment (Below Median",
+   "page": 53,
+   "label": "Above-median: I can use ChatGPT to support my decision-making process",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I can use ChatGPT to support my decision-making process.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "model_quote": "I can use ChatGPT to support my decision-making process.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "The interaction effect observed for the AI-literacy index is concentrated in the following three items: \"I can use ChatGPT to support my decision-making process.\"",
+   "page": 22,
+   "label": "Above vs below median: I can use ChatGPT to support my decision-making process",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I can use ChatGPT to support my decision-making process.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "label": "Below-median: I can use ChatGPT to work more efficiently and productively",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I can use ChatGPT to work more efficiently and productively.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to work more efficiently and productively.Treatment (Below Median",
+   "page": 53,
+   "label": "Above-median: I can use ChatGPT to work more efficiently and productively",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I can use ChatGPT to work more efficiently and productively.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "model_quote": "I can use ChatGPT to work more efficiently and productively.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "label": "Above vs below median: I can use ChatGPT to work more efficiently and productively",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I can use ChatGPT to work more efficiently and productively.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "label": "Below-median: I can use ChatGPT to achieve my learning and educational goals",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Below median agreement to: I can use ChatGPT to achieve my learning and educational goals.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "low",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "I can use ChatGPT to achieve my learning and educational goals.Treatment (Below Median",
+   "page": 53,
+   "label": "Above-median: I can use ChatGPT to achieve my learning and educational goals",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median agreement to: I can use ChatGPT to achieve my learning and educational goals.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "model_quote": "I can use ChatGPT to achieve my learning and educational goals.: columns: | Baseline",
+   "check": "snapped"
+  },
+  {
+   "quote": "\"I can use ChatGPT to work more efficiently and productively.\" and \"I can use ChatGPT to achieve my learning and education goals.\"",
+   "page": 22,
+   "label": "Above vs below median: I can use ChatGPT to achieve my learning and educational goals",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Above median versus below median agreement to: I can use ChatGPT to achieve my learning and educational goals.",
+   "ordered_by": "AI literacy sub-item",
+   "position": "high",
+   "check": "elsewhere"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "The Baseline and Within tasks cover material that apprentices have already learned or are currently learning in the apprenticeship curriculum",
+   "page": 10,
+   "label": "Within",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "The post-treatment task that assesses content within the official apprenticeship curriculum.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the Beyond tasks approximate the skill requirements of entry-level software-engineering positions for Application Development apprentices",
+   "page": 11,
+   "label": "Beyond 1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "The first post-treatment task that assesses content deliberately beyond the apprenticeship curriculum.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The Beyond 1 and Beyond 2 tasks were developed to approximate the skill requirements of entry-level software- or network-engineering work",
+   "page": 10,
+   "label": "Beyond 2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "The second post-treatment task that assesses content deliberately beyond the apprenticeship curriculum.",
+   "check": "elsewhere"
+  }
+ ]
+}

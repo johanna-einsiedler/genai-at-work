@@ -1,6 +1,6 @@
 # Split extraction, a trial — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Four passes run 2026-11-17 06:50 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 42,071 input and 10,973 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:28 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 45,919 input and 14,769 output tokens, about $0.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,55 +8,56 @@ Four passes run 2026-11-17 06:50 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Primary sample analysis | Evaluating the impact of AI assistants on physician consultation volume in cardiology, cerebrovascular diseases, and malignant tumors over an 11-month period. | 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors | p. 8 ✓ “We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.” |
-| T2 | Expanded sample analysis | Evaluating the impact of AI assistants on consultation volume among a broader range of specialties, including high-risk and low-risk diseases, over a 16-week period. | 4,810 physicians across three high-risk and three low-risk specialties | p. 11 ✓ “we re-estimated the models using an expanded sample covering a broader range of specialties. Specifically, we collected data from 4,810 physicians” |
+| T1 | Medical consultations on OHP | Regular medical consultation services on the OHP by physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors. | physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors | p. 8 ✓ “We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.” |
+| T2 | Medical consultations on OHP (expanded sample) | Regular medical consultation services on the OHP by physicians specializing in an expanded set of diseases (high-risk and low-risk). | physicians across three high-risk specialties and three low-risk specialties | p. 11 ✓ “Specifically, we collected data from 4,810 physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties (gynecological diseases, anemia, and tuberculosis)” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group (Primary sample) | Did not receive an AI assistant | Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors without AI assistants | 2926 | p. 8 ✓ “while 2,926 physicians were not.” | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.” |
-| T1 | T1 |  |  | Treatment group (Primary sample) | Equipped with AI assistants trained on the individual physician's historical medical data and embedded in their profile | Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors with AI assistants | 742 | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants” | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.” |
-| C2 | T2 | yes | no_ai_concurrent | Control group (Expanded sample) | Did not receive an AI assistant | Physicians across three high-risk and three low-risk specialties without AI assistants | 3034 | p. 11 ✓ “4,810 physicians ... Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature” | p. 11 ✓ “Specifically, we collected data from 4,810 physicians across three high-risk specialties ... and three low-risk specialties ... Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature” |
-| T2 | T2 |  |  | Treatment group (Expanded sample) | Received the AI assistant feature | Physicians across three high-risk and three low-risk specialties with AI assistants | 1776 | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature” | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” |
+| C | T1 | yes | no_ai_concurrent | Control group | without AI assistants | physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors | 2926 | p. 8 ✓ “2,926 physicians in the control group (without AI assistants)” | p. 8 ✓ “2,926 physicians in the control group (without AI assistants)” |
+| T1 | T1 |  |  | Treatment group | AI assistants trained on each physician’s historical data | physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors | 742 | p. 8 ✓ “742 physicians in the treatment group (with AI assistants).” | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature” |
+| C2 | T2 | yes | no_ai_concurrent | Control group (expanded sample) | without AI assistants | physicians across three high-risk specialties and three low-risk specialties | 3034 |  | p. 11 ✓ “In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants” |
+| T2 | T2 |  |  | Treatment group (expanded sample) | received the AI assistant feature | physicians across three high-risk specialties and three low-risk specialties | 1776 | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” |
+| C3 | T1 | yes | no_ai_concurrent | LA-PSM Control group | physicians who had AI assistants after June 2025 as the new control group | physicians who had AI assistants after June 2025 | 1524 | p. 13 ✓ “AI assistants after June 2025 as the new control group (1,524 physicians” | p. 13 ✓ “AI assistants after June 2025 as the new control group (1,524 physicians” |
+| T3 | T1 |  |  | Fake treatment group | assigned to a fake treatment group | half of the control physicians |  |  | p. 12 ✓ “we randomly assigned half of the control physicians to a fake treatment group” |
+| C4 | T1 | yes | no_ai_concurrent | Fake control group | not assigned to fake treatment | the other half of the control physicians |  |  | p. 12 ✓ “randomly assigned half of the control physicians to a fake treatment group and re-estimated the DID model” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Monthly consultation volume | Log-transformed count | up | performance | output_count | productivity_time | worker | Log-transformed number of online consultation orders the physician received per month. | p. 8 ✓ “The dependent variable ConVol i,t represents the monthly consultation volume of a physician” |
-| O2 | Monthly review volume | Log-transformed count | up | performance | output_count | productivity_time | worker | Log-transformed number of patient reviews the physician received per month. | p. 13 ✓ “Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.” |
+| O_ConVol | monthly consultation volume | log | up | performance | output_count | productivity_time | worker | the number of online consultation orders the physician received per month | p. 8 ✓ “The dependent variable ConVol i,t represents the monthly consultation volume of a physician” |
+| O_RevVol | monthly review volume | log | up | performance | output_count | productivity_time | worker | the monthly review volume of physicians | p. 13 ✓ “we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample | Post-introduction | ai_vs_no_ai |  | Table 2, Table 4 | In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Post-introduction | p. 10 ✓ “Table 2 presents estimation results examining the effect of the introduction of AI assistants on physician consultation volume.” |
-| E2 | T1 | T1 vs C | O1 | Matched samples | Post-introduction | ai_vs_no_ai |  | Table 2 | In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Post-introduction | p. 10 ✓ “Model 2 presents the results of the PSM-DID model, which is consistent with the previous results.” |
-| E3 | T1 | T1 vs C | O1 | LA-PSM | Post-introduction | ai_vs_no_ai |  | Table 4 | In Task1, T1 versus C1 on Monthly consultation volume, for LA-PSM, at Post-introduction | p. 12 ✓ “First, to address potential self-selection arising from both the platform’s assignment criteria and physicians’ consent, we conducted a look-ahead PSM (LA-PSM) analysis.” |
-| E4 | T1 | T1 vs C | O1 | One-to-one matching | Post-introduction | ai_vs_no_ai |  | Table 4 | In Task1, T1 versus C1 on Monthly consultation volume, for One-to-one matching, at Post-introduction | p. 13 ✓ “Second, to verify that the results are not driven by a specific matching strategy, we re-estimated the model using one-to-one nearest neighbor PSM matching.” |
-| E5 | T1 | T1 vs C | O1 | CEM | Post-introduction | ai_vs_no_ai |  | Table 4 | In Task1, T1 versus C1 on Monthly consultation volume, for CEM, at Post-introduction | p. 13 ✓ “Third, we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.” |
-| E6 | T1 | T1 vs C | O1 | Hospital-time FE | Post-introduction | ai_vs_no_ai |  | Table 4 | In Task1, T1 versus C1 on Monthly consultation volume, for Hospital-time FE, at Post-introduction | p. 13 ✓ “We added hospital and time interactive fixed effects (Hospital-Time FE) to the model to absorb changes at the hospital level.” |
-| E7 | T1 | T1 vs C | O1 | Difference by Reputation | Post-introduction | interaction |  | Table 5 | In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Reputation, at Post-introduction | p. 13 ✓ “Model 1 in Table 5 examines the moderating effect of physician reputation.” |
-| E8 | T1 | T1 vs C | O1 | Difference by KnowBreadth | Post-introduction | interaction |  | Table 5 | In Task1, T1 versus C1 on Monthly consultation volume, for Difference by KnowBreadth, at Post-introduction | p. 13 ✓ “Model 2 in Table 5 adds the moderating effect of physician knowledge breadth.” |
-| E9 | T1 | T1 vs C | O1 | Male | Post-introduction | ai_vs_no_ai |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for Male, at Post-introduction | p. 13 ✓ “We defined a dummy variable, Gender, which equals 1 if the physician is male and 0 otherwise.” |
-| E10 | T1 | T1 vs C | O1 | Female | Post-introduction | ai_vs_no_ai |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for Female, at Post-introduction | p. 13 ✓ “The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians” |
-| E11 | T1 | T1 vs C | O1 | Difference by Gender | Post-introduction | interaction |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Gender, at Post-introduction | p. 13 ✓ “the interaction term between the introduction of AI assistants and gender is statistically insignificant” |
-| E12 | T1 | T1 vs C | O1 | First-tier city | Post-introduction | ai_vs_no_ai |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for First-tier city, at Post-introduction | p. 13 ✓ “We therefore defined a dummy variable, City, which equals 1 if the physician practices in a first-tier city and 0 otherwise.” |
-| E13 | T1 | T1 vs C | O1 | Non-first-tier city | Post-introduction | ai_vs_no_ai |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for Non-first-tier city, at Post-introduction | p. 13 ✓ “The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities” |
-| E14 | T1 | T1 vs C | O1 | Difference by City | Post-introduction | interaction |  | Table 6 | In Task1, T1 versus C1 on Monthly consultation volume, for Difference by City, at Post-introduction | p. 13 ✓ “The statistically significant interaction term ... further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.” |
-| E15 | T1 | T1 vs C | O2 | Full sample | Post-introduction | ai_vs_no_ai |  | Table 4 | In Task1, T1 versus C1 on Monthly review volume, for Full sample, at Post-introduction | p. 13 ✓ “Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.” |
-| E16 | T2 | T2 vs C2 | O1 | Full sample | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for Full sample, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E17 | T2 | T2 vs C2 | O1 | Matched samples | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E18 | T2 | T2 vs C2 | O1 | High-risk full samples | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for High-risk full samples, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E19 | T2 | T2 vs C2 | O1 | High-risk matched samples | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E20 | T2 | T2 vs C2 | O1 | Low-risk full samples | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk full samples, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E21 | T2 | T2 vs C2 | O1 | Low-risk matched samples | Post-introduction | ai_vs_no_ai |  | Table 3 | In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Post-introduction | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E22 | T1 | T1 vs C | O1 | Full sample | Pre- and post-treatment periods | ai_vs_no_ai |  | Figure 4 | In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Pre- and post-treatment periods | p. 11 ✓ “The results of the parallel trend test are shown in Figure 4(a) and 4(b).” |
-| E23 | T1 | T1 vs C | O1 | Matched samples | Pre- and post-treatment periods | ai_vs_no_ai |  | Figure 4 | In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods | p. 11 ✓ “There is no significant difference in the trends between the treatment and control groups during the pretreatment period, either before or after matching.” |
-| E24 | T2 | T2 vs C2 | O1 | Matched samples | Pre- and post-treatment periods | ai_vs_no_ai |  | Figure A1 | In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods | p. 20 ✓ “The results of the parallel trend test, shown in Figure A1, indicate that there was no significant difference in the number of online consultations” |
-| E25 | T2 | T2 vs C2 | O1 | High-risk matched samples | Pre- and post-treatment periods | ai_vs_no_ai |  | Figure A2 | In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Pre- and post-treatment periods | p. 21 ✓ “As shown in Figure A2, the samples from both subgroups passed the parallel trend test.” |
-| E26 | T2 | T2 vs C2 | O1 | Low-risk matched samples | Pre- and post-treatment periods | ai_vs_no_ai |  | Figure A2 | In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Pre- and post-treatment periods | p. 21 ✓ “As shown in Figure A2, the samples from both subgroups passed the parallel trend test.” |
+| E1 | T1 | T1 vs C | O_ConVol | full sample |  | ai_vs_no_ai |  | Table 2, Table 4 | In Task 1, Treatment group versus Control group on monthly consultation volume. | p. 10 ✓ “Table 2 presents estimation results examining the effect of the introduction of AI assistants on physician consultation volume.” |
+| E2 | T1 | T1 vs C | O_ConVol | Matched samples |  | ai_vs_no_ai |  | Table 2 | In Task 1, Treatment group versus Control group on monthly consultation volume, for Matched samples. | p. 10 ✓ “Model 2 presents the results of the PSM-DID model, which is consistent with the previous results.” |
+| E3 | T2 | T2 vs C2 | O_ConVol | full sample |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume. | p. 12 ✓ “The results in Table 3 consistently indicate that introducing AI assistants has a robust positive effect on consultation volume.” |
+| E4 | T2 | T2 vs C2 | O_ConVol | Matched samples |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Matched samples. | p. 11 ✓ “Table 3. Regression results of expanded sample ... Matched samples Model 2” |
+| E5 | T2 | T2 vs C2 | O_ConVol | High-risk full samples |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk full samples. | p. 12 ✓ “Table 3. Regression results of expanded sample Variables Full samples Matched” |
+| E6 | T2 | T2 vs C2 | O_ConVol | High-risk matched samples |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk matched samples. | p. 11 ✓ “Table 3. Regression results of expanded sample ... High-risk matched samples Model 4” |
+| E7 | T2 | T2 vs C2 | O_ConVol | Low-risk full samples |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk full samples. | p. 12 ✓ “Table 3. Regression results of expanded sample Variables Full samples Matched” |
+| E8 | T2 | T2 vs C2 | O_ConVol | Low-risk matched samples |  | ai_vs_no_ai |  | Table 3 | In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk matched samples. | p. 11 ✓ “Table 3. Regression results of expanded sample ... Low-risk matched samples Model 6” |
+| E9 | T1 | T1 vs C3 | O_ConVol | LA-PSM matched sample |  | ai_vs_no_ai |  | Table 4 | In Task 1, Treatment group versus LA-PSM Control group on monthly consultation volume, for LA-PSM matched sample. | p. 13 ✓ “matched them to the original treatment group using PSM to re-estimate the treatment effect.” |
+| E10 | T1 | T1 vs C | O_RevVol | full sample |  | ai_vs_no_ai |  | Table 4 | In Task 1, Treatment group versus Control group on monthly review volume. | p. 13 ✓ “Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.” |
+| E11 | T1 | T1 vs C | O_ConVol | One-to-one matched sample |  | ai_vs_no_ai |  | Table 4 | In Task 1, Treatment group versus Control group on monthly consultation volume, for One-to-one matched sample. | p. 13 ✓ “we re-estimated the model using one-to-one nearest neighbor PSM matching.” |
+| E12 | T1 | T1 vs C | O_ConVol | CEM matched sample |  | ai_vs_no_ai |  | Table 4 | In Task 1, Treatment group versus Control group on monthly consultation volume, for CEM matched sample. | p. 13 ✓ “we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.” |
+| E13 | T1 | T1 vs C | O_ConVol | higher reputation vs lower reputation |  | interaction |  | Table 5 | In Task 1, Treatment group versus Control group on monthly consultation volume, for higher reputation vs lower reputation. | p. 13 ✓ “Model 1 in Table 5 examines the moderating effect of physician reputation.” |
+| E14 | T1 | T1 vs C | O_ConVol | broader knowledge breadth vs narrower knowledge breadth |  | interaction |  | Table 5 | In Task 1, Treatment group versus Control group on monthly consultation volume, for broader knowledge breadth vs narrower knowledge breadth. | p. 13 ✓ “Model 2 in Table 5 adds the moderating effect of physician knowledge breadth.” |
+| E15 | T1 | T1 vs C | O_ConVol | Male |  | ai_vs_no_ai |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for Male. | p. 16 ✓ “Table 6. Regression results of heterogeneity analysis ... Gender 5 1 model 1” |
+| E16 | T1 | T1 vs C | O_ConVol | Female |  | ai_vs_no_ai |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for Female. | p. 13 ✓ “The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians” |
+| E17 | T1 | T1 vs C | O_ConVol | Male vs Female |  | interaction |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for Male vs Female. | p. 13 ✓ “the interaction term between the introduction of AI assistants and gender is statistically insignificant” |
+| E18 | T1 | T1 vs C | O_ConVol | First-tier city |  | ai_vs_no_ai |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city. | p. 16 ✓ “Table 6. Regression results of heterogeneity analysis Variables Gender 5 1” |
+| E19 | T1 | T1 vs C | O_ConVol | Non-first-tier city |  | ai_vs_no_ai |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for Non-first-tier city. | p. 13 ✓ “The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities” |
+| E20 | T1 | T1 vs C | O_ConVol | First-tier city vs Non-first-tier city |  | interaction |  | Table 6 | In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city vs Non-first-tier city. | p. 13 ✓ “The statistically significant interaction term ... confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.” |
+| E21 | T1 | T3 vs C4 | O_ConVol | full sample |  | ai_vs_no_ai |  | Table A7 | In Task 1, Fake treatment group versus Fake control group on monthly consultation volume. | p. 24 ✓ “Table A7. Regression results of placebo treatment tests Variables “Fake” treatment group September” |
+| E22 | T1 | T1 vs C | O_ConVol | full sample | September | ai_vs_no_ai |  | Table A7 | In Task 1, Treatment group versus Control group on monthly consultation volume, at September. | p. 24 ✓ “Table A7. Regression results of placebo treatment tests Variables “Fake” treatment” |
+| E23 | T1 | T1 vs C | O_ConVol | full sample | October | ai_vs_no_ai |  | Table A7 | In Task 1, Treatment group versus Control group on monthly consultation volume, at October. | p. 24 ✓ “Table A7. Regression results of placebo treatment tests ... October Model 3” |
+| E24 | T1 | T1 vs C | O_ConVol | full sample | November | ai_vs_no_ai |  | Table A7 | In Task 1, Treatment group versus Control group on monthly consultation volume, at November. | p. 24 ✓ “Table A7. Regression results of placebo treatment tests ... November Model 4” |
 
 ## b. The exhibits as printed
 
@@ -450,269 +451,270 @@ Charts displaying the results of the parallel trends test. No printed numbers in
 - p. 10 ✓ “Specifically, physicians with AI assistants experience a 3.6% increase in consultation volume compared to those without one after the feature was introduced.” — Effect of AI assistants on consultation volume.
 - p. 11 ✓ “Specifically, we collected data from 4,810 physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties (gynecological diseases, anemia, and tuberculosis), comprising 2,156 and 2,654 physicians, respectively.” — Sample size of expanded sample and its subgroups.
 - p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” — Number of treated physicians in high-risk and low-risk subgroups.
-- p. 13 ✓ “AI assistants after June 2025 as the new control group (1,524 physicians) and matched them to the original treatment group using PSM to re-estimate the treatment effect” — Size of the look-ahead PSM control group.
+- p. 12 ✓ “We used physicians who had AI assistants after June 2025 as the new control group (1,524 physicians) and matched them to the original treatment group using PSM to re-estimate the treatment effect.” — Size of the look-ahead PSM control group.
 - p. 20 ✓ “We performed PSM on all physicians, obtaining a matched sample of 622 physicians (303 in the treatment group and 319 in the control group).” — Matched sample size of the expanded sample.
 - p. 21 ✓ “Next, we estimated the effects on 2,156 physicians specializing in high-risk diseases and 2,654 physicians specializing in low-risk diseases, respectively.” — Subgroup sizes for the expanded sample.
 - p. 21 ✓ “After PSM, the high-risk group retained 301 physicians (155 in the treatment group and 146 in the control group), and the low-risk group retained 362 physicians (171 in the treatment group and 191 in the control group).” — Matched sample sizes for high-risk and low-risk subgroups.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Post-introduction
+### E1 — In Task 1, Treatment group versus Control group on monthly consultation volume.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_T2_M1 | main | Table 2, col Full samples Model 1, row Treat 3 Post | Baseline DID with physician and time FEs and controls |  |  |  |  |  |  | 40348 | 0.036** | 0.036 | difference_in_differences |  | 0.018 |  |  | **p < 0.05 |  |  | p. 11 ✓ “\| Treat 3 Post \| 0.036** \| 0.138** \|” | p. 10 ✓ “Specifically, physicians with AI assistants experience a 3.6% increase in consultation volume compared to those without one after the feature was introduced.” |
-| est_E1_T4_M6 | robustness | Table 4, col ConVol Negative binomial regression Model 6, row Treat 3 Post | Negative binomial regression |  |  |  |  |  |  | 40348 | 0.026* | 0.026 | difference_in_differences |  | 0.016 |  |  | *p < 0.1 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
+| est_E1_1 | main | Table 2, col Full samples Model 1, row Treat 3 Post | Difference-in-differences on the full sample |  | 3.864 |  |  |  |  | 40348 | 0.036** | 0.036 | difference_in_differences | log points | 0.018 |  |  | ** |  | robust | p. 11 ✓ “0.036**” | p. 10 ✓ “Specifically, physicians with AI assistants experience a 3.6% increase in consultation volume compared to those without one after the feature was introduced.” |
+| est_E1_2 | robustness | Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post | Difference-in-differences with hospital-time FE |  | 3.864 |  |  |  |  | 36157 | 0.035* | 0.035 | difference_in_differences | log points | 0.02 |  |  | * |  | robust | p. 14 ✓ “0.035*” |  |
+| est_E1_3 | robustness | Table 4, col ConVol Negative binomial regression Model 6, row Treat 3 Post | Negative binomial regression |  | 3.864 |  |  |  |  | 40348 | 0.026* | 0.026 | difference_in_differences | log points | 0.016 |  |  | * |  | robust | p. 14 ✓ “0.026*” |  |
 
-*Why est_E1_T2_M1 is the main estimate:* It is the main baseline DID estimation for the full sample, leading the results section.
+*Why est_E1_1 is the main estimate:* The first column of the main-text table and quoted in the text as the primary result.
 
-### E2 — In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_T2_M2 | main | Table 2, col Matched samples Model 2, row Treat 3 Post | PSM-DID matched sample estimation |  |  |  |  |  |  | 17105 | 0.138** | 0.138 | difference_in_differences |  | 0.056 |  |  | **p < 0.05 |  |  | p. 11 ✓ “\| Treat 3 Post \| 0.036** \| 0.138** \|” | p. 10 ✓ “The estimated effect remains significantly positive with a larger magnitude (β 5 0.138, p < 0.05).” |
-
-*Why est_E2_T2_M2 is the main estimate:* It is the main PSM-DID estimation, explicitly mentioned as mitigating selection bias for the matched samples.
-
-### E3 — In Task1, T1 versus C1 on Monthly consultation volume, for LA-PSM, at Post-introduction
+### E2 — In Task 1, Treatment group versus Control group on monthly consultation volume, for Matched samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_T4_M1 | main | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post | Look-ahead PSM matching estimation |  |  |  |  |  |  | 8294 | 0.098** | 0.098 | difference_in_differences |  | 0.044 |  |  | **p < 0.05 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
+| est_E2_1 | main | Table 2, col Matched samples Model 2, row Treat 3 Post | Difference-in-differences on PSM matched sample |  | 3.864 |  |  |  |  | 17105 | 0.138** | 0.138 | difference_in_differences | log points | 0.056 |  |  | ** |  | robust | p. 11 ✓ “0.138**” |  |
 
-*Why est_E3_T4_M1 is the main estimate:* The main estimate for this particular subgroup/method (LA-PSM).
+*Why est_E2_1 is the main estimate:* Check with matched samples.
 
-### E4 — In Task1, T1 versus C1 on Monthly consultation volume, for One-to-one matching, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4_T4_M3 | main | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post | One-to-one nearest neighbor PSM matching |  |  |  |  |  |  | 14366 | 0.054* | 0.054 | difference_in_differences |  | 0.029 |  |  | *p < 0.1 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
-
-*Why est_E4_T4_M3 is the main estimate:* The main estimate for this specific matching strategy.
-
-### E5 — In Task1, T1 versus C1 on Monthly consultation volume, for CEM, at Post-introduction
+### E3 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_T4_M4 | main | Table 4, col ConVol a CEM Model 4, row Treat 3 Post | Coarsened exact matching (CEM) |  |  |  |  |  |  | 40348 | 0.183*** | 0.183 | difference_in_differences |  | 0.015 |  |  | ***p < 0.01 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
+| est_E3_1 | main | Table 3, col Full samples Model 1, row Treat 3 Post | Difference-in-differences on expanded sample |  | 1.073 |  |  |  |  | 76960 | 0.054*** | 0.054 | difference_in_differences | log points | 0.013 |  |  | *** |  | robust | p. 12 ✓ “0.054***” |  |
 
-*Why est_E5_T4_M4 is the main estimate:* The main estimate for the CEM matching approach.
+*Why est_E3_1 is the main estimate:* First column of the expanded sample table.
 
-### E6 — In Task1, T1 versus C1 on Monthly consultation volume, for Hospital-time FE, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_T4_M5 | main | Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post | Hospital and time interactive fixed effects |  |  |  |  |  |  | 36157 | 0.035* | 0.035 | difference_in_differences |  | 0.02 |  |  | *p < 0.1 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
-
-*Why est_E6_T4_M5 is the main estimate:* The main estimate adding hospital-time fixed effects.
-
-### E7 — In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Reputation, at Post-introduction
+### E4 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Matched samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_T5_M1 | main | Table 5, col Model 1, row Treat 3 Post 3 Reputation | Interaction with reputation |  |  |  |  |  |  | 40348 | 0.072* | 0.072 | interaction |  | 0.039 |  |  | *p < 0.1 |  |  | p. 15 ✓ “\| Treat 3 Post 3 Reputation \| 0.072* \|  \|” |  |
+| est_E4_1 | main | Table 3, col Matched samples Model 2, row Treat 3 Post | Difference-in-differences on matched expanded sample |  | 1.073 |  |  |  |  | 9952 | 0.071** | 0.071 | difference_in_differences | log points | 0.035 |  |  | ** |  | robust | p. 12 ✓ “0.071**” |  |
 
-*Why est_E7_T5_M1 is the main estimate:* The main estimate for the interaction of treatment with reputation.
+*Why est_E4_1 is the main estimate:* PSM robustness check for the expanded sample.
 
-### E8 — In Task1, T1 versus C1 on Monthly consultation volume, for Difference by KnowBreadth, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_T5_M2 | main | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth | Interaction with knowledge breadth |  |  |  |  |  |  | 40348 | 0.053** | 0.053 | interaction |  | 0.026 |  |  | **p < 0.05 |  |  | p. 15 ✓ “\| Treat 3 Post 3 KnowBreadth \|  \| 0.053** \|” |  |
-
-*Why est_E8_T5_M2 is the main estimate:* The main estimate for the interaction of treatment with knowledge breadth.
-
-### E9 — In Task1, T1 versus C1 on Monthly consultation volume, for Male, at Post-introduction
+### E5 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk full samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9_T6_M1 | main | Table 6, col Gender 5 1 model 1, row Treat 3 Post | Subsample regression for male physicians |  |  |  |  |  |  | 28468 | 0.036* | 0.036 | difference_in_differences |  | 0.02 |  |  | *p < 0.1 |  |  | p. 16 ✓ “\| Treat 3 Post \| 0.036* \| 0.033 \| 0.031 \| 0.006 \| 0.073** \| 0.076** \|” |  |
+| est_E5_1 | main | Table 3, col High-risk full samples Model 3, row Treat 3 Post | Difference-in-differences on high-risk full samples |  | 1.073 |  |  |  |  | 34496 | 0.046** | 0.046 | difference_in_differences | log points | 0.019 |  |  | ** |  | robust | p. 12 ✓ “0.046**” |  |
 
-*Why est_E9_T6_M1 is the main estimate:* The main estimate for the male subgroup regression.
+*Why est_E5_1 is the main estimate:* Primary estimate for the high-risk subgroup.
 
-### E10 — In Task1, T1 versus C1 on Monthly consultation volume, for Female, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_T6_M2 | main | Table 6, col Gender 5 0 Model 2, row Treat 3 Post | Subsample regression for female physicians |  |  |  |  |  |  | 11880 | 0.033 | 0.033 | difference_in_differences |  | 0.038 |  |  |  |  |  | p. 16 ✓ “\| Treat 3 Post \| 0.036* \| 0.033 \| 0.031 \| 0.006 \| 0.073** \| 0.076** \|” |  |
-
-*Why est_E10_T6_M2 is the main estimate:* The main estimate for the female subgroup regression.
-
-### E11 — In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Gender, at Post-introduction
+### E6 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk matched samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_T6_M3 | main | Table 6, col Model 3, row Treat 3 Post 3 Gender | Interaction with gender |  |  |  |  |  |  | 40348 | 0.005 | 0.005 | interaction |  | 0.044 |  |  |  |  |  | p. 16 ✓ “\| Treat 3 Post 3 Gender \|  \|  \| 0.005 \|  \|  \|  \|” |  |
+| est_E6_1 | main | Table 3, col High-risk matched samples Model 4, row Treat 3 Post | Difference-in-differences on high-risk matched samples |  | 1.073 |  |  |  |  | 4816 | 0.100* | 0.1 | difference_in_differences | log points | 0.051 |  |  | * |  | robust | p. 12 ✓ “0.100*” |  |
 
-*Why est_E11_T6_M3 is the main estimate:* The main estimate for the interaction test by gender.
+*Why est_E6_1 is the main estimate:* Matched robustness check for high-risk subgroup.
 
-### E12 — In Task1, T1 versus C1 on Monthly consultation volume, for First-tier city, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_T6_M4 | main | Table 6, col City 5 1 Model 4, row Treat 3 Post | Subsample regression for first-tier cities |  |  |  |  |  |  | 23540 | 0.006 | 0.006 | difference_in_differences |  | 0.021 |  |  |  |  |  | p. 16 ✓ “\| Treat 3 Post \| 0.036* \| 0.033 \| 0.031 \| 0.006 \| 0.073** \| 0.076** \|” |  |
-
-*Why est_E12_T6_M4 is the main estimate:* The main estimate for the first-tier city subgroup.
-
-### E13 — In Task1, T1 versus C1 on Monthly consultation volume, for Non-first-tier city, at Post-introduction
+### E7 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk full samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_T6_M5 | main | Table 6, col City 5 0 Model 5, row Treat 3 Post | Subsample regression for non-first-tier cities |  |  |  |  |  |  | 16808 | 0.073** | 0.073 | difference_in_differences |  | 0.033 |  |  | **p < 0.05 |  |  | p. 16 ✓ “\| Treat 3 Post \| 0.036* \| 0.033 \| 0.031 \| 0.006 \| 0.073** \| 0.076** \|” |  |
+| est_E7_1 | main | Table 3, col Low-risk full samples Model 5, row Treat 3 Post | Difference-in-differences on low-risk full samples |  | 1.073 |  |  |  |  | 42464 | 0.061*** | 0.061 | difference_in_differences | log points | 0.017 |  |  | *** |  | robust | p. 12 ✓ “0.061***” |  |
 
-*Why est_E13_T6_M5 is the main estimate:* The main estimate for the non-first-tier city subgroup.
+*Why est_E7_1 is the main estimate:* Primary estimate for the low-risk subgroup.
 
-### E14 — In Task1, T1 versus C1 on Monthly consultation volume, for Difference by City, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_T6_M6 | main | Table 6, col Model 6, row Treat 3 Post 3 City | Interaction with city tier |  |  |  |  |  |  | 40348 | 0.076* | 0.076 | interaction |  | 0.039 |  |  | *p < 0.1 |  |  | p. 16 ✓ “\| Treat 3 Post 3 City \|  \|  \|  \|  \|  \| 0.076* \|” |  |
-
-*Why est_E14_T6_M6 is the main estimate:* The main estimate for the interaction test by city tier.
-
-### E15 — In Task1, T1 versus C1 on Monthly review volume, for Full sample, at Post-introduction
+### E8 — In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk matched samples.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_T4_M2 | main | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post | DID for alternative dependent variable (review volume) |  |  |  |  |  |  | 8668 | 0.121* | 0.121 | difference_in_differences |  | 0.062 |  |  | *p < 0.1 |  |  | p. 14 ✓ “\| Treat 3 Post \| 0.098** \| 0.121* \| 0.054* \| 0.183*** \| 0.035* \| 0.026* \|” |  |
+| est_E8_1 | main | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post | Difference-in-differences on low-risk matched samples |  | 1.073 |  |  |  |  | 5792 | 0.083* | 0.083 | difference_in_differences | log points | 0.044 |  |  | * |  | robust | p. 12 ✓ “0.083*” |  |
 
-*Why est_E15_T4_M2 is the main estimate:* The main estimate for this alternative dependent variable.
+*Why est_E8_1 is the main estimate:* Matched robustness check for low-risk subgroup.
 
-### E16 — In Task2, T2 versus C2 on Monthly consultation volume, for Full sample, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16_T3_M1 | main | Table 3, col Full samples Model 1, row Treat 3 Post | Expanded full sample DID |  |  |  |  |  |  | 76960 | 0.054*** | 0.054 | difference_in_differences |  | 0.013 |  |  | ***p < 0.01 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
-
-*Why est_E16_T3_M1 is the main estimate:* The main DID estimate for the full expanded sample.
-
-### E17 — In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Post-introduction
+### E9 — In Task 1, Treatment group versus LA-PSM Control group on monthly consultation volume, for LA-PSM matched sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_T3_M2 | main | Table 3, col Matched samples Model 2, row Treat 3 Post | Expanded matched sample PSM-DID |  |  |  |  |  |  | 9952 | 0.071** | 0.071 | difference_in_differences |  | 0.035 |  |  | **p < 0.05 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
+| est_E9_1 | main | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post | Look-ahead PSM matching strategy |  | 3.864 |  |  |  |  | 8294 | 0.098** | 0.098 | difference_in_differences | log points | 0.044 |  |  | ** |  | robust | p. 14 ✓ “0.098**” |  |
 
-*Why est_E17_T3_M2 is the main estimate:* The main PSM-DID estimate for the expanded matched sample.
+*Why est_E9_1 is the main estimate:* Look-ahead PSM check with future treated users as control.
 
-### E18 — In Task2, T2 versus C2 on Monthly consultation volume, for High-risk full samples, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_T3_M3 | main | Table 3, col High-risk full samples Model 3, row Treat 3 Post | High-risk full sample DID |  |  |  |  |  |  | 34496 | 0.046** | 0.046 | difference_in_differences |  | 0.019 |  |  | **p < 0.05 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
-
-*Why est_E18_T3_M3 is the main estimate:* The main estimate for the high-risk full sample.
-
-### E19 — In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Post-introduction
+### E10 — In Task 1, Treatment group versus Control group on monthly review volume.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_T3_M4 | main | Table 3, col High-risk matched samples Model 4, row Treat 3 Post | High-risk matched sample PSM-DID |  |  |  |  |  |  | 4816 | 0.100* | 0.1 | difference_in_differences |  | 0.051 |  |  | *p < 0.1 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
+| est_E10_1 | main | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post | Difference-in-differences on alternative dependent variable |  |  |  |  |  |  | 8668 | 0.121* | 0.121 | difference_in_differences | log points | 0.062 |  |  | * |  | robust | p. 14 ✓ “0.121*” |  |
 
-*Why est_E19_T3_M4 is the main estimate:* The main PSM-DID estimate for the high-risk matched sample.
+*Why est_E10_1 is the main estimate:* Alternative dependent variable check.
 
-### E20 — In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk full samples, at Post-introduction
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_T3_M5 | main | Table 3, col Low-risk full samples Model 5, row Treat 3 Post | Low-risk full sample DID |  |  |  |  |  |  | 42464 | 0.061*** | 0.061 | difference_in_differences |  | 0.017 |  |  | ***p < 0.01 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
-
-*Why est_E20_T3_M5 is the main estimate:* The main estimate for the low-risk full sample.
-
-### E21 — In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Post-introduction
+### E11 — In Task 1, Treatment group versus Control group on monthly consultation volume, for One-to-one matched sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_T3_M6 | main | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post | Low-risk matched sample PSM-DID |  |  |  |  |  |  | 5792 | 0.083* | 0.083 | difference_in_differences |  | 0.044 |  |  | *p < 0.1 |  |  | p. 12 ✓ “\| Treat 3 Post \| 0.054*** \| 0.071** \| 0.046** \| 0.100* \| 0.061*** \| 0.083* \|” |  |
+| est_E11_1 | main | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post | One-to-one matching |  | 3.864 |  |  |  |  | 14366 | 0.054* | 0.054 | difference_in_differences | log points | 0.029 |  |  | * |  | robust | p. 14 ✓ “0.054*” |  |
 
-*Why est_E21_T3_M6 is the main estimate:* The main PSM-DID estimate for the low-risk matched sample.
+*Why est_E11_1 is the main estimate:* Alternative matching strategy check.
 
-### E22 — In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Pre- and post-treatment periods
+### E12 — In Task 1, Treatment group versus Control group on monthly consultation volume, for CEM matched sample.
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E12_1 | main | Table 4, col ConVol a CEM Model 4, row Treat 3 Post | Coarsened Exact Matching (CEM) |  | 3.864 |  |  |  |  | 40348 | 0.183*** | 0.183 | difference_in_differences | log points | 0.015 |  |  | *** |  | robust | p. 14 ✓ “0.183***” |  |
 
-### E23 — In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods
+*Why est_E12_1 is the main estimate:* Alternative matching strategy check.
 
-*No estimate mapped.*
+### E13 — In Task 1, Treatment group versus Control group on monthly consultation volume, for higher reputation vs lower reputation.
 
-### E24 — In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E13_1 | main | Table 5, col Model 1, row Treat 3 Post 3 Reputation | Difference-in-differences with reputation moderation |  | 3.864 |  |  |  |  | 40348 | 0.072* | 0.072 | interaction | log points | 0.039 |  |  | * |  | robust | p. 15 ✓ “0.072*” |  |
 
-*No estimate mapped.*
+*Why est_E13_1 is the main estimate:* The primary interaction estimate testing H2.
 
-### E25 — In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Pre- and post-treatment periods
+### E14 — In Task 1, Treatment group versus Control group on monthly consultation volume, for broader knowledge breadth vs narrower knowledge breadth.
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E14_1 | main | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth | Difference-in-differences with knowledge breadth moderation |  | 3.864 |  |  |  |  | 40348 | 0.053** | 0.053 | interaction | log points | 0.026 |  |  | ** |  | robust | p. 15 ✓ “0.053**” |  |
 
-### E26 — In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Pre- and post-treatment periods
+*Why est_E14_1 is the main estimate:* The primary interaction estimate testing H3.
 
-*No estimate mapped.*
+### E15 — In Task 1, Treatment group versus Control group on monthly consultation volume, for Male.
 
-### Estimands without a number
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15_1 | main | Table 6, col Gender 5 1 model 1, row Treat 3 Post | Subsample difference-in-differences on Male physicians |  | 3.864 |  |  |  |  | 28468 | 0.036* | 0.036 | difference_in_differences | log points | 0.02 |  |  | * |  | robust | p. 16 ✓ “0.036*” |  |
 
-- E22: The exhibit is a chart for parallel trends showing no specific point estimates for the treatment effect.
-- E23: The exhibit is a chart for parallel trends showing no specific point estimates for the treatment effect.
-- E24: The exhibit is a chart for parallel trends showing no specific point estimates for the treatment effect.
-- E25: The exhibit is a chart for parallel trends showing no specific point estimates for the treatment effect.
-- E26: The exhibit is a chart for parallel trends showing no specific point estimates for the treatment effect.
+*Why est_E15_1 is the main estimate:* Subsample effect for Male.
+
+### E16 — In Task 1, Treatment group versus Control group on monthly consultation volume, for Female.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E16_1 | main | Table 6, col Gender 5 0 Model 2, row Treat 3 Post | Subsample difference-in-differences on Female physicians |  | 3.864 |  |  |  |  | 11880 | 0.033 | 0.033 | difference_in_differences | log points | 0.038 |  |  |  |  | robust | p. 16 ✓ “0.033” |  |
+| est_E16_2 | supporting | Table 6, col Model 3, row Treat 3 Post | Main effect term in Gender interaction model |  | 3.864 |  |  |  |  | 40348 | 0.031 | 0.031 | difference_in_differences | log points | 0.039 |  |  |  |  | robust | p. 16 ✓ “0.031” |  |
+
+*Why est_E16_1 is the main estimate:* Subsample effect for Female.
+
+### E17 — In Task 1, Treatment group versus Control group on monthly consultation volume, for Male vs Female.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17_1 | main | Table 6, col Model 3, row Treat 3 Post 3 Gender | Difference-in-differences with gender moderation |  | 3.864 |  |  |  |  | 40348 | 0.005 | 0.005 | interaction | log points | 0.044 |  |  |  |  | robust | p. 16 ✓ “0.005” |  |
+
+*Why est_E17_1 is the main estimate:* The primary interaction estimate testing for gender differences.
+
+### E18 — In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_1 | main | Table 6, col City 5 1 Model 4, row Treat 3 Post | Subsample difference-in-differences on First-tier city |  | 3.864 |  |  |  |  | 23540 | 0.006 | 0.006 | difference_in_differences | log points | 0.021 |  |  |  |  | robust | p. 16 ✓ “0.006” |  |
+
+*Why est_E18_1 is the main estimate:* Subsample effect for first-tier city.
+
+### E19 — In Task 1, Treatment group versus Control group on monthly consultation volume, for Non-first-tier city.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E19_1 | main | Table 6, col City 5 0 Model 5, row Treat 3 Post | Subsample difference-in-differences on Non-first-tier city |  | 3.864 |  |  |  |  | 16808 | 0.073** | 0.073 | difference_in_differences | log points | 0.033 |  |  | ** |  | robust | p. 16 ✓ “0.073**” |  |
+| est_E19_2 | supporting | Table 6, col Model 6, row Treat 3 Post | Main effect term in City interaction model |  | 3.864 |  |  |  |  | 40348 | 0.076** | 0.076 | difference_in_differences | log points | 0.033 |  |  | ** |  | robust | p. 16 ✓ “0.076**” |  |
+
+*Why est_E19_1 is the main estimate:* Subsample effect for non-first-tier city.
+
+### E20 — In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city vs Non-first-tier city.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20_1 | main | Table 6, col Model 6, row Treat 3 Post 3 City | Difference-in-differences with city moderation |  | 3.864 |  |  |  |  | 40348 | 0.076* | 0.076 | interaction | log points | 0.039 |  |  | * |  | robust | p. 16 ✓ “0.076*” |  |
+
+*Why est_E20_1 is the main estimate:* The primary interaction estimate testing for geographical differences.
+
+### E21 — In Task 1, Fake treatment group versus Fake control group on monthly consultation volume.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E21_1 | main | Table A7, col “Fake” treatment group Model 1, row Treat 3 Post | Placebo test with fake treatment group assignment |  | 3.864 |  |  |  |  | 10648 | 0.047 | 0.047 | difference_in_differences | log points | 0.058 |  |  |  |  | robust | p. 24 ✓ “0.047” |  |
+
+*Why est_E21_1 is the main estimate:* Placebo test using a fake treatment group.
+
+### E22 — In Task 1, Treatment group versus Control group on monthly consultation volume, at September.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E22_1 | main | Table A7, col September Model 2, row Treat 3 Post | Placebo test with fake treatment period in September |  | 3.864 |  |  |  |  | 7775 | 0.068 | 0.068 | difference_in_differences | log points | 0.089 |  |  |  |  | robust | p. 24 ✓ “0.068” |  |
+
+*Why est_E22_1 is the main estimate:* Placebo test using a fake treatment period.
+
+### E23 — In Task 1, Treatment group versus Control group on monthly consultation volume, at October.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E23_1 | main | Table A7, col October Model 3, row Treat 3 Post | Placebo test with fake treatment period in October |  | 3.864 |  |  |  |  | 7775 | 0.062 | 0.062 | difference_in_differences | log points | 0.081 |  |  |  |  | robust | p. 24 ✓ “0.062” |  |
+
+*Why est_E23_1 is the main estimate:* Placebo test using a fake treatment period.
+
+### E24 — In Task 1, Treatment group versus Control group on monthly consultation volume, at November.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E24_1 | main | Table A7, col November Model 4, row Treat 3 Post | Placebo test with fake treatment period in November |  | 3.864 |  |  |  |  | 7775 | 0.008 | 0.008 | difference_in_differences | log points | 0.079 |  |  |  |  | robust | p. 24 ✓ “0.008” |  |
+
+*Why est_E24_1 is the main estimate:* Placebo test using a fake treatment period.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table A7, Model 1, row Treat 3 Post: Placebo test using a fake treatment group assignment.
-- Table A7, Model 2, row Treat 3 Post: Placebo test using an earlier (fake) treatment time (September).
-- Table A7, Model 3, row Treat 3 Post: Placebo test using an earlier (fake) treatment time (October).
-- Table A7, Model 4, row Treat 3 Post: Placebo test using an earlier (fake) treatment time (November).
+- Table 5, Model 1, row Treat 3 Post: The treatment effect for the extrapolated case where Reputation equals zero.
+- Table 5, Model 2, row Treat 3 Post: The treatment effect for the case where KnowBreadth equals zero.
+- Table A8, Model 1, rows Reputation_dummy 3 D t: Differences in pre-treatment trends in consultation volume for physicians with high versus low reputation.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 6 ✓) |
-| research_design | "natural_experiment" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "natural_experiment" (p. 10 ✓) |
 | identification_strategy | "difference_in_differences" (p. 3 ✓) |
-| experimental_design | "across_person" (p. 3 ✓) |
-| unit_of_analysis | "individual" (p. 8 ✓) |
+| experimental_design | "across_person" (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 3 ✓) |
 | data_source | ["online_platform_data"] (p. 3 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
 | period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 6 |
-| sample_size | 4810 (p. 11 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "not_stated" |
-| focus_topic | "productivity" (p. 2 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
+| sample_size | 3668 (p. 8 ✓) |
+| preregistered | "not_stated" (p. 1 ✗) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" (p. 1 ✗) |
+| focus_topic | "substitute_complement" (p. 2 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study analyzes a natural rollout of AI assistants on an online healthcare platform. The primary sample covers high-risk specialties, and an expanded sample includes both high and low-risk specialties." |
+| study_notes | "The study's main sample size is 3668, with a robustness check later using an expanded sample of 4810." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Providing online medical consultations" |
-| task_label | "advising_recommending" (p. 2 ✓) |
+| task_name | "Medical consultations on OHP" |
+| task_label | "analytical_problem_solving" (p. 5 ✓) |
 | soc_major_group | "29" (p. 8 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 2 ✓) |
-| task_notes | "Physicians' consultation volume is tracked. AI assistants answer questions directly, and the impact on the physician's formal consultation volume is measured." |
+| task_structure | "open_ended" (p. 2 ✓) |
+| task_embodiment | "remote" (p. 1 ✓) |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group (Primary sample)" |
+| arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✓) |
 | sample_population | "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
 | sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 2926 (p. 8 ✓) |
-| arm_description | "Did not receive an AI assistant" (p. 8 ✓) |
+| arm_description | "without AI assistants" (p. 8 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -721,52 +723,120 @@ Charts displaying the results of the parallel trends test. No printed numbers in
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group (Primary sample)" |
+| arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
 | sample_population | "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
 | sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 742 (p. 8 ✓) |
-| arm_description | "Equipped with AI assistants trained on the individual physician's historical medical data and embedded in their profile" (p. 8 ✓) |
+| arm_description | "AI assistants trained on each physician’s historical data" (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "AI assistants, advanced conversational agents built on large language models (LLMs)" (p. 1 ✓) |
-| ai_role | "other" [proposed: autonomous agent engaging patients on physician's behalf] (p. 6 ✓) |
+| ai_model | "LLM-based architecture" (p. 6 ✓) |
+| ai_role | "ai_acts_human_oversees" (p. 7 ✓) |
+| ai_use_required | "required" (p. 7 ✓) |
 | is_agentic | true (p. 7 ✓) |
 | ai_measure | "adoption" (p. 7 ✓) |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "LA-PSM Control group" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 13 ✓) |
+| sample_population | "physicians who had AI assistants after June 2025" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 6 ✓) |
+| n_arm | 1524 (p. 13 ✓) |
+| arm_description | "physicians who had AI assistants after June 2025 as the new control group" (p. 13 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 13 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Fake treatment group" |
+| is_baseline | false |
+| control_type | null (p. 12 ✓) |
+| sample_population | "half of the control physicians" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 6 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "assigned to a fake treatment group" (p. 12 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 12 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "Fake control group" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 12 ✓) |
+| sample_population | "half of the control physicians" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "expert" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["China"] (p. 6 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "not assigned to fake treatment" (p. 12 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 12 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Providing online medical consultations (expanded sample)" |
-| task_label | "advising_recommending" (p. 2 ✓) |
+| task_name | "Medical consultations on OHP (expanded sample)" |
+| task_label | "analytical_problem_solving" (p. 5 ✓) |
 | soc_major_group | "29" (p. 11 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 2 ✓) |
-| task_notes | "Physicians' consultation volume is tracked across an expanded set of disease specialties." |
+| task_structure | "open_ended" (p. 2 ✓) |
+| task_embodiment | "remote" (p. 1 ✓) |
+| task_notes | "This refers to the expanded sample robustness check." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Control group (Expanded sample)" |
+| arm_label | "Control group (expanded sample)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "physicians across three high-risk and three low-risk specialties" (p. 11 ✓) |
+| sample_population | "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 11 ✓) |
 | sample_expertise | "expert" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 3034 (p. 11 ✓) |
-| arm_description | "Did not receive an AI assistant" (p. 11 ✓) |
+| arm_description | "without AI assistants" (p. 11 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -775,109 +845,135 @@ Charts displaying the results of the parallel trends test. No printed numbers in
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Treatment group (Expanded sample)" |
+| arm_label | "Treatment group (expanded sample)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "physicians across three high-risk and three low-risk specialties" (p. 11 ✓) |
+| sample_population | "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 11 ✓) |
 | sample_expertise | "expert" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 1776 (p. 11 ✓) |
-| arm_description | "Received the AI assistant feature" (p. 11 ✓) |
+| arm_description | "received the AI assistant feature" (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "AI assistant feature" (p. 11 ✓) |
-| ai_role | "other" [proposed: autonomous agent engaging patients on physician's behalf] (p. 6 ✓) |
+| ai_model | "LLM-based architecture" (p. 6 ✓) |
+| ai_role | "ai_acts_human_oversees" (p. 7 ✓) |
+| ai_use_required | "required" (p. 7 ✓) |
 | is_agentic | true (p. 7 ✓) |
 | ai_measure | "adoption" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 43 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 135/135.
+2 task(s), 7 arm(s), 52 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 179/181.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Monthly consultation volume | Full sample | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 2, col Full samples Model 1, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Full sample | Post-introduction | main | ✓ |  |  |  | 0.036** | 0.018 | **p < 0.05 | Table 2, col Full samples Model 1, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Full sample | Post-introduction | robustness |  |  |  |  | 0.026* | 0.016 | *p < 0.1 | Table 4, col ConVol Negative binomial regression Model 6, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Matched samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 2, col Matched samples Model 2, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Matched samples | Post-introduction | main | ✓ |  |  |  | 0.138** | 0.056 | **p < 0.05 | Table 2, col Matched samples Model 2, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | LA-PSM | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | LA-PSM | Post-introduction | main | ✓ |  |  |  | 0.098** | 0.044 | **p < 0.05 | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post |
-| T1 | C |  | Monthly review volume | Full sample | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post |
-| T1 | T1 | C | Monthly review volume | Full sample | Post-introduction | main | ✓ |  |  |  | 0.121* | 0.062 | *p < 0.1 | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | One-to-one matching | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | One-to-one matching | Post-introduction | main | ✓ |  |  |  | 0.054* | 0.029 | *p < 0.1 | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | CEM | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a CEM Model 4, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | CEM | Post-introduction | main | ✓ |  |  |  | 0.183*** | 0.015 | ***p < 0.01 | Table 4, col ConVol a CEM Model 4, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Hospital-time FE | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Hospital-time FE | Post-introduction | main | ✓ |  |  |  | 0.035* | 0.02 | *p < 0.1 | Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Difference by Reputation | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 1, row Treat 3 Post 3 Reputation |
-| T1 | T1 | C | Monthly consultation volume | Difference by Reputation | Post-introduction | main | ✓ |  |  |  | 0.072* | 0.039 | *p < 0.1 | Table 5, col Model 1, row Treat 3 Post 3 Reputation |
-| T1 | C |  | Monthly consultation volume | Difference by KnowBreadth | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth |
-| T1 | T1 | C | Monthly consultation volume | Difference by KnowBreadth | Post-introduction | main | ✓ |  |  |  | 0.053** | 0.026 | **p < 0.05 | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth |
-| T1 | C |  | Monthly consultation volume | Male | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col Gender 5 1 model 1, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Male | Post-introduction | main | ✓ |  |  |  | 0.036* | 0.02 | *p < 0.1 | Table 6, col Gender 5 1 model 1, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Female | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col Gender 5 0 Model 2, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Female | Post-introduction | main | ✓ |  |  |  | 0.033 | 0.038 |  | Table 6, col Gender 5 0 Model 2, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Difference by Gender | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 3, row Treat 3 Post 3 Gender |
-| T1 | T1 | C | Monthly consultation volume | Difference by Gender | Post-introduction | main | ✓ |  |  |  | 0.005 | 0.044 |  | Table 6, col Model 3, row Treat 3 Post 3 Gender |
-| T1 | C |  | Monthly consultation volume | First-tier city | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col City 5 1 Model 4, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | First-tier city | Post-introduction | main | ✓ |  |  |  | 0.006 | 0.021 |  | Table 6, col City 5 1 Model 4, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Non-first-tier city | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col City 5 0 Model 5, row Treat 3 Post |
-| T1 | T1 | C | Monthly consultation volume | Non-first-tier city | Post-introduction | main | ✓ |  |  |  | 0.073** | 0.033 | **p < 0.05 | Table 6, col City 5 0 Model 5, row Treat 3 Post |
-| T1 | C |  | Monthly consultation volume | Difference by City | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 6, row Treat 3 Post 3 City |
-| T1 | T1 | C | Monthly consultation volume | Difference by City | Post-introduction | main | ✓ |  |  |  | 0.076* | 0.039 | *p < 0.1 | Table 6, col Model 6, row Treat 3 Post 3 City |
-| T2 | C2 |  | Monthly consultation volume | Full sample | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col Full samples Model 1, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | Full sample | Post-introduction | main | ✓ |  |  |  | 0.054*** | 0.013 | ***p < 0.01 | Table 3, col Full samples Model 1, row Treat 3 Post |
-| T2 | C2 |  | Monthly consultation volume | Matched samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col Matched samples Model 2, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | Matched samples | Post-introduction | main | ✓ |  |  |  | 0.071** | 0.035 | **p < 0.05 | Table 3, col Matched samples Model 2, row Treat 3 Post |
-| T2 | C2 |  | Monthly consultation volume | High-risk full samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col High-risk full samples Model 3, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | High-risk full samples | Post-introduction | main | ✓ |  |  |  | 0.046** | 0.019 | **p < 0.05 | Table 3, col High-risk full samples Model 3, row Treat 3 Post |
-| T2 | C2 |  | Monthly consultation volume | High-risk matched samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col High-risk matched samples Model 4, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | High-risk matched samples | Post-introduction | main | ✓ |  |  |  | 0.100* | 0.051 | *p < 0.1 | Table 3, col High-risk matched samples Model 4, row Treat 3 Post |
-| T2 | C2 |  | Monthly consultation volume | Low-risk full samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col Low-risk full samples Model 5, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | Low-risk full samples | Post-introduction | main | ✓ |  |  |  | 0.061*** | 0.017 | ***p < 0.01 | Table 3, col Low-risk full samples Model 5, row Treat 3 Post |
-| T2 | C2 |  | Monthly consultation volume | Low-risk matched samples | Post-introduction | reference | ✓ |  |  |  |  |  |  | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
-| T2 | T2 | C2 | Monthly consultation volume | Low-risk matched samples | Post-introduction | main | ✓ |  |  |  | 0.083* | 0.044 | *p < 0.1 | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Full samples Model 1, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample |  | main | ✓ |  |  |  | 0.036** | 0.018 | ** | Table 2, col Full samples Model 1, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample |  | robustness |  |  |  |  | 0.035* | 0.02 | * | Table 4, col ConVol a Hospital-time FE Model 5, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample |  | robustness |  |  |  |  | 0.026* | 0.016 | * | Table 4, col ConVol Negative binomial regression Model 6, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | Matched samples |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Matched samples Model 2, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Matched samples |  | main | ✓ |  |  |  | 0.138** | 0.056 | ** | Table 2, col Matched samples Model 2, row Treat 3 Post |
+| T1 | C3 |  | monthly consultation volume | LA-PSM matched sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post |
+| T1 | T1 | C3 | monthly consultation volume | LA-PSM matched sample |  | main | ✓ |  |  |  | 0.098** | 0.044 | ** | Table 4, col ConVol a LA-PSM Model 1, row Treat 3 Post |
+| T1 | C |  | monthly review volume | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post |
+| T1 | T1 | C | monthly review volume | full sample |  | main | ✓ |  |  |  | 0.121* | 0.062 | * | Table 4, col RevVol a Alternative dependent variable Model 2, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | One-to-one matched sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | One-to-one matched sample |  | main | ✓ |  |  |  | 0.054* | 0.029 | * | Table 4, col ConVol a One-to-one matching Model 3, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | CEM matched sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col ConVol a CEM Model 4, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | CEM matched sample |  | main | ✓ |  |  |  | 0.183*** | 0.015 | *** | Table 4, col ConVol a CEM Model 4, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | higher reputation vs lower reputation |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 1, row Treat 3 Post 3 Reputation |
+| T1 | T1 | C | monthly consultation volume | higher reputation vs lower reputation |  | main | ✓ |  |  |  | 0.072* | 0.039 | * | Table 5, col Model 1, row Treat 3 Post 3 Reputation |
+| T1 | C |  | monthly consultation volume | broader knowledge breadth vs narrower knowledge breadth |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth |
+| T1 | T1 | C | monthly consultation volume | broader knowledge breadth vs narrower knowledge breadth |  | main | ✓ |  |  |  | 0.053** | 0.026 | ** | Table 5, col Model 2, row Treat 3 Post 3 KnowBreadth |
+| T1 | C |  | monthly consultation volume | Male |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Gender 5 1 model 1, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Male |  | main | ✓ |  |  |  | 0.036* | 0.02 | * | Table 6, col Gender 5 1 model 1, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | Female |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Gender 5 0 Model 2, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Female |  | main | ✓ |  |  |  | 0.033 | 0.038 |  | Table 6, col Gender 5 0 Model 2, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Female |  | supporting |  |  |  |  | 0.031 | 0.039 |  | Table 6, col Model 3, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | Male vs Female |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 3, row Treat 3 Post 3 Gender |
+| T1 | T1 | C | monthly consultation volume | Male vs Female |  | main | ✓ |  |  |  | 0.005 | 0.044 |  | Table 6, col Model 3, row Treat 3 Post 3 Gender |
+| T1 | C |  | monthly consultation volume | First-tier city |  | reference | ✓ |  |  |  |  |  |  | Table 6, col City 5 1 Model 4, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | First-tier city |  | main | ✓ |  |  |  | 0.006 | 0.021 |  | Table 6, col City 5 1 Model 4, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | Non-first-tier city |  | reference | ✓ |  |  |  |  |  |  | Table 6, col City 5 0 Model 5, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Non-first-tier city |  | main | ✓ |  |  |  | 0.073** | 0.033 | ** | Table 6, col City 5 0 Model 5, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | Non-first-tier city |  | supporting |  |  |  |  | 0.076** | 0.033 | ** | Table 6, col Model 6, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | First-tier city vs Non-first-tier city |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 6, row Treat 3 Post 3 City |
+| T1 | T1 | C | monthly consultation volume | First-tier city vs Non-first-tier city |  | main | ✓ |  |  |  | 0.076* | 0.039 | * | Table 6, col Model 6, row Treat 3 Post 3 City |
+| T1 | C4 |  | monthly consultation volume | full sample |  | reference | ✓ |  |  |  |  |  |  | Table A7, col “Fake” treatment group Model 1, row Treat 3 Post |
+| T1 | T3 | C4 | monthly consultation volume | full sample |  | main | ✓ |  |  |  | 0.047 | 0.058 |  | Table A7, col “Fake” treatment group Model 1, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | full sample | September | reference | ✓ |  |  |  |  |  |  | Table A7, col September Model 2, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample | September | main | ✓ |  |  |  | 0.068 | 0.089 |  | Table A7, col September Model 2, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | full sample | October | reference | ✓ |  |  |  |  |  |  | Table A7, col October Model 3, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample | October | main | ✓ |  |  |  | 0.062 | 0.081 |  | Table A7, col October Model 3, row Treat 3 Post |
+| T1 | C |  | monthly consultation volume | full sample | November | reference | ✓ |  |  |  |  |  |  | Table A7, col November Model 4, row Treat 3 Post |
+| T1 | T1 | C | monthly consultation volume | full sample | November | main | ✓ |  |  |  | 0.008 | 0.079 |  | Table A7, col November Model 4, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Full samples Model 1, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | full sample |  | main | ✓ |  |  |  | 0.054*** | 0.013 | *** | Table 3, col Full samples Model 1, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | Matched samples |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Matched samples Model 2, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | Matched samples |  | main | ✓ |  |  |  | 0.071** | 0.035 | ** | Table 3, col Matched samples Model 2, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | High-risk full samples |  | reference | ✓ |  |  |  |  |  |  | Table 3, col High-risk full samples Model 3, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | High-risk full samples |  | main | ✓ |  |  |  | 0.046** | 0.019 | ** | Table 3, col High-risk full samples Model 3, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | High-risk matched samples |  | reference | ✓ |  |  |  |  |  |  | Table 3, col High-risk matched samples Model 4, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | High-risk matched samples |  | main | ✓ |  |  |  | 0.100* | 0.051 | * | Table 3, col High-risk matched samples Model 4, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | Low-risk full samples |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Low-risk full samples Model 5, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | Low-risk full samples |  | main | ✓ |  |  |  | 0.061*** | 0.017 | *** | Table 3, col Low-risk full samples Model 5, row Treat 3 Post |
+| T2 | C2 |  | monthly consultation volume | Low-risk matched samples |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
+| T2 | T2 | C2 | monthly consultation volume | Low-risk matched samples |  | main | ✓ |  |  |  | 0.083* | 0.044 | * | Table 3, col Low-risk matched samples Model 6, row Treat 3 Post |
 
-### Checks: 2 failing, 63 warnings
+### Checks: 5 failing, 143 warnings
 
+- **fail** `study.preregistered` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
+- **fail** `study.incentivized` quote_not_found: quote not found in the PDF text (p. 1): "not_stated"
 - **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 3034 does not appear in its quote
 - **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 1776 does not appear in its quote
+- **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 4810 exceeds sample_size 3668
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.016 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 17105 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.056 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 8294 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 8668 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 14366 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.029 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.015 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 36157 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.039 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.026 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 28468 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 11880 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.038 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 36157 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.016 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 17105 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.056 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 8294 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 8668 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 14366 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.029 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.015 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.039 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.026 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 28468 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 11880 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.038 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.039 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
 - **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 23540 is on the cited page but not in the quote
 - **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
 - **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 16808 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.039 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 40348 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.039 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 10648 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 7775 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 7775 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.081 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 7775 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 76960 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.013 is on the cited page but not in the quote
 - **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 9952 is on the cited page but not in the quote
@@ -890,21 +986,8 @@ Charts displaying the results of the parallel trends test. No printed numbers in
 - **warn** `tasks[1].results[9].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
 - **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 5792 is on the cited page but not in the quote
 - **warn** `tasks[1].results[11].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
-- **warn** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “HosLevel” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[4]` exhibit_row_unreferenced: row “CliTitle” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[6]` exhibit_row_unreferenced: row “AcaTitle” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[8]` exhibit_row_unreferenced: row “CumCon a” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[10]` exhibit_row_unreferenced: row “CumRev a” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[12]` exhibit_row_unreferenced: row “CumArt a” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].rows[14]` exhibit_row_unreferenced: row “Constant” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Constant” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “Constant” of Table 4 carries coefficients but no estimate cites it
-- **info** `exhibits[Table 5].panels[0].rows[0]` exhibit_row_unreferenced: row “Treat 3 Post” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Treat 3 Reputation” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “Post 3 Reputation” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “Reputation” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[12]` exhibit_row_unreferenced: row “Treat 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[14]` exhibit_row_unreferenced: row “Post 3 KnowBreadth” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[16]` exhibit_row_unreferenced: row “KnowBreadth” of Table 5 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 5].panels[0].rows[18]` exhibit_row_unreferenced: row “Constant” of Table 5 carries coefficients but no estimate cites it
+- **warn** `estimates[est_E1_1]` number_not_in_source_row: mean_ref = 3.864 is not in the cited row “Treat 3 Post” nor its SE row
+- **warn** `estimates[est_E1_2]` number_not_in_source_row: mean_ref = 3.864 is not in the cited row “Treat 3 Post” nor its SE row
+- **warn** `estimates[est_E1_3]` number_not_in_source_row: mean_ref = 3.864 is not in the cited row “Treat 3 Post” nor its SE row
+- **warn** `estimates[est_E2_1]` number_not_in_source_row: mean_ref = 3.864 is not in the cited row “Treat 3 Post” nor its SE row
 - …

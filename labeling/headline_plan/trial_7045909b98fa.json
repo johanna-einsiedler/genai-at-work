@@ -1,22 +1,22 @@
 {
  "record_id": "7045909b98fa",
  "title": "GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment",
- "at": "2026-11-01 20:06",
+ "at": "2026-11-30 23:54",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 34610,
-  "output_tokens": 1870,
-  "thinking_tokens": 10764
+  "input_tokens": 39334,
+  "output_tokens": 1998,
+  "thinking_tokens": 11053
  },
- "cost": 0.220828,
+ "cost": 0.23528,
  "tasks": [
   {
-   "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers - supervisors of these employees.",
-   "page": 10,
+   "quote": "For example, sales team members used the assistant to prepare for customer meetings by generating summaries of each customer’s history",
+   "page": 9,
    "task_id": "T1",
-   "name": "Daily work tasks",
-   "description": "Daily work routines over three months, involving customer-facing sales, technical product and service support, and management.",
-   "sample": "Employees in generalist (sales), specialist (technical support), and manager roles at a technology services firm.",
+   "name": "Regular work in a tech services firm",
+   "description": "Employees perform their regular customer-facing and technical support work over three months, with or without a customized generative AI assistant, and self-report their intra-organizational collaboration and knowledge networks as well as project output.",
+   "sample": "316 employees across 42 teams",
    "check": "page"
   }
  ],
@@ -31,8 +31,8 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Business as usual, relying on traditional methods like manual search in databases, personal expertise, and emailing colleagues.",
-   "sample": "17 teams containing generalists, specialists, and managers.",
+   "treatment": "business as usual without access to the AI tool",
+   "sample": "control teams",
    "n": 121,
    "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
    "n_page": 10,
@@ -40,37 +40,19 @@
    "n_check": "page"
   },
   {
-   "quote": "The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model. This produced an AI assistant connected to the organizational knowledge bases and communication data",
-   "page": 9,
+   "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.",
+   "page": 11,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "GenAI Treatment",
+   "label": "GenAI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to a grounded GenAI assistant connected to organizational knowledge bases, CRM, and communication data, providing real-time support and knowledge retrieval.",
-   "sample": "25 teams containing generalists, specialists, and managers.",
+   "treatment": "a grounded GenAI assistant",
+   "sample": "experimental teams",
    "n": 197,
    "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
-   "n_page": 10,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time",
-   "page": 11,
-   "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Pre-treatment baseline (AI group)",
-   "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "Baseline work output before the implementation of the grounded GenAI assistant.",
-   "sample": "Employees in the treatment group prior to the intervention.",
-   "n": 197,
-   "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group",
    "n_page": 10,
    "check": "page",
    "n_check": "page"
@@ -78,598 +60,1722 @@
  ],
  "outcomes": [
   {
-   "quote": "Degree captures an individual’s overall connectivity within a network and is defined as the number of direct ties an actor maintains relative to the total number of possible ties in that network.",
-   "page": 13,
+   "quote": "With whom did you work closely during the last 3 months to achieve your objectives?",
+   "page": 12,
    "outcome_id": "O1",
-   "measure": "Knowledge network degree centrality",
+   "measure": "Collaboration networks - Degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of direct ties seeking or providing expert advice relative to possible ties.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor",
+   "quote": "In-degree measures the number of incoming ties to an actor.",
    "page": 13,
    "outcome_id": "O2",
-   "measure": "Knowledge network in-degree centrality",
+   "measure": "Collaboration networks - In-degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of incoming ties for expert advice.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates",
+   "quote": "Out-degree measures the number of outgoing ties from an individual .",
    "page": 13,
    "outcome_id": "O3",
-   "measure": "Knowledge network out-degree centrality",
+   "measure": "Collaboration networks - Out-degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of outgoing ties seeking expert advice.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Degree, out-degree and in-degree for collaboration networks were calculated from the survey data following standard network analysis definitions",
-   "page": 13,
+   "quote": "To whom did you reach out during the last 3 months for expert advice regarding your core product / service?",
+   "page": 12,
    "outcome_id": "O4",
-   "measure": "Collaboration network degree centrality",
+   "measure": "Knowledge networks - Degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of direct ties for achieving work objectives.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor",
+   "quote": "It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
    "page": 13,
    "outcome_id": "O5",
-   "measure": "Collaboration network in-degree centrality",
+   "measure": "Knowledge networks - In-degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of incoming ties for achieving work objectives.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates",
+   "quote": "It shows how many connections an actor initiates, indicating their influence or activity within the network",
    "page": 13,
    "outcome_id": "O6",
-   "measure": "Collaboration network out-degree centrality",
+   "measure": "Knowledge networks - Out-degree",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "Self-reported number of outgoing ties for achieving work objectives.",
+   "how_measured": "calculated from the survey data following standard network analysis definitions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
+   "quote": "As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
    "page": 17,
    "outcome_id": "O7",
-   "measure": "Satisfaction with knowledge access",
+   "measure": "Satisfaction with perceived knowledge access",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Self-reported satisfaction with perceived knowledge access when requesting advice.",
+   "how_measured": "subjective survey question",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "We measured employee output by asking participants to report, based on their current CRM records, the number of projects they had worked on during the past three months",
+   "quote": "On how many customer projects did you work / have you actively supported during the last 3 months based on your current CRM reporting?",
    "page": 17,
    "outcome_id": "O8",
    "measure": "Number of projects managed",
    "unit": "projects",
    "direction": "up",
-   "how_measured": "Self-reported number of customer projects worked on or actively supported during the last 3 months based on CRM reporting.",
+   "how_measured": "self-reported from CRM",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Basic demographics (e.g., gender composition) were recorded: Overall, about 37% of participants were female.",
+   "page": 11,
+   "outcome_id": "O9",
+   "measure": "Female",
+   "unit": "proportion",
+   "direction": "neutral",
+   "how_measured": "demographic data collection",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "demographic",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Some of these employees were generalists (sales team members), whereas others were specialists (technical support).",
+   "page": 3,
+   "outcome_id": "O10",
+   "measure": "Generalist role",
+   "unit": "proportion",
+   "direction": "neutral",
+   "how_measured": "organizational role designation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "role",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The decision to randomize at the team level (cluster randomization) was made to avoid cross-contamination",
+   "page": 10,
+   "outcome_id": "O11",
+   "measure": "Team size",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "organizational data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "team characteristic",
+   "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O5",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O7",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables. The primary independent variable was a binary indicator for treatment assignment",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O8",
    "subgroup": "full sample",
-   "horizon": "3-month difference",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for full sample, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Female, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Generalist role, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Team size, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O1",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O2",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O3",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O4",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "generalists vs specialists",
-   "horizon": "3-month difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O5",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for generalists vs specialists, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O6",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O7",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network in-degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O8",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Knowledge network out-degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O9",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Female, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O10",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network in-degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Generalist role, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O11",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 1"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Team size, for team level, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
    "page": 14,
    "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
+    "Table 4a",
     "Figure 2"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at post-pre difference",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
    "page": 14,
    "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "team-level aggregated",
-   "horizon": "3-month difference",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
+    "Table 4a",
     "Figure 2"
    ],
-   "statement": "In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for team-level aggregated, at 3-month difference",
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at post-pre difference",
    "check": "page"
   },
   {
-   "quote": "generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation",
-   "page": 18,
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O8",
-   "subgroup": "generalists",
-   "horizon": "3 months",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "not_applicable",
-   "exhibits": [],
-   "statement": "In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for generalists, at 3 months",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at post-pre difference",
    "check": "page"
   },
   {
-   "quote": "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation",
-   "page": 18,
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
    "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O8",
-   "subgroup": "specialists",
-   "horizon": "3 months",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "not_applicable",
-   "exhibits": [],
-   "statement": "In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for specialists, at 3 months",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimated a series of linear regressions using these difference scores as the outcome variables.",
+   "page": 14,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Generalists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for Generalists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant",
+   "page": 16,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In T1, T1 versus C1 on Number of projects managed, for Generalists vs Specialists, at post-pre difference",
    "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E4_text",
+   "estimate_id": "est_E1_tbl2a",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Collaboration networks",
+    "column": null,
+    "row": "Degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 9.571,
+   "sd_ref": 5.518,
+   "n_treat": null,
+   "mean_treat": 10.655,
+   "sd_treat": 6.875,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "9.571",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E2_tbl2a",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Collaboration networks",
+    "column": null,
+    "row": "In-degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 4.815,
+   "sd_ref": 4.029,
+   "n_treat": null,
+   "mean_treat": 5.289,
+   "sd_treat": 4.759,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "4.815",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E3_tbl2a",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Collaboration networks",
+    "column": null,
+    "row": "Out-degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 4.756,
+   "sd_ref": 3.064,
+   "n_treat": null,
+   "mean_treat": 5.365,
+   "sd_treat": 3.372,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "4.756",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E4_tbl2a",
    "estimand_id": "E4",
    "role": "main",
-   "why_role": "The text highlights this result as the main causal effect of the GenAI adoption on collaboration network degree centrality.",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Knowledge networks",
+    "column": null,
+    "row": "Degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 3.824,
+   "sd_ref": 2.874,
+   "n_treat": null,
+   "mean_treat": 4.178,
+   "sd_treat": 3.473,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "3.824",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E5_tbl2a",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Knowledge networks",
+    "column": null,
+    "row": "In-degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 1.941,
+   "sd_ref": 2.92,
+   "n_treat": null,
+   "mean_treat": 2.076,
+   "sd_treat": 3.425,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "1.941",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E6_tbl2a",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Knowledge networks",
+    "column": null,
+    "row": "Out-degree",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 1.882,
+   "sd_ref": 1.276,
+   "n_treat": null,
+   "mean_treat": 2.102,
+   "sd_treat": 1.203,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "1.882",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E7_tbl2a",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Collaboration networks",
+    "column": null,
+    "row": "Satisfaction",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 3.303,
+   "sd_ref": 1.537,
+   "n_treat": null,
+   "mean_treat": 3.244,
+   "sd_treat": 1.515,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "3.303",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E8_tbl2a",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Pre-treatment summary statistics.",
+   "source": {
+    "exhibit": "Table 2a",
+    "panel": "Collaboration networks",
+    "column": null,
+    "row": "Projects",
+    "page": 36
+   },
+   "specification": "Pre-treatment levels",
+   "n_ref": null,
+   "mean_ref": 8.731,
+   "sd_ref": 5.478,
+   "n_treat": null,
+   "mean_treat": 9.934,
+   "sd_treat": 5.881,
+   "n_obs": 316,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "8.731",
+   "page": 36,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E23_text",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Main text result for collaboration networks.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -677,14 +1783,14 @@
     "row": null,
     "page": 14
    },
-   "specification": "Difference-in-differences treatment effect, clustered at team level",
+   "specification": "Difference-in-differences",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.12,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 7.77,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 316,
    "effect_reported": "6.65",
    "effect_value": 6.65,
    "effect_type": "difference_in_differences",
@@ -695,55 +1801,32 @@
    "p_value": null,
    "p_reported": "< .001",
    "statistic": null,
-   "cluster_level": "team level",
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": "compared to 1.12 in the control group",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).",
    "page": 14,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E10_text",
-   "estimand_id": "E10",
+   "estimate_id": "est_E55_text",
+   "estimand_id": "E55",
    "role": "main",
-   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for knowledge in-degree centrality.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 16
-   },
-   "specification": "Interaction between GenAI adoption and generalist status",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "-3.954",
-   "effect_value": -3.954,
-   "effect_type": "interaction",
-   "effect_units": "ties",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< .05",
-   "statistic": null,
-   "cluster_level": "team level",
-   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05), indicating that generalists experienced a smaller gain.",
-   "page": 16,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E12_text",
-   "estimand_id": "E12",
-   "role": "main",
-   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration degree centrality.",
+   "why_role": "Main text result for interaction effect.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -751,14 +1834,14 @@
     "row": null,
     "page": 15
    },
-   "specification": "Interaction between GenAI adoption and generalist status",
+   "specification": "OLS with interaction",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 282,
    "effect_reported": "-0.151",
    "effect_value": -0.151,
    "effect_type": "interaction",
@@ -769,18 +1852,32 @@
    "p_value": null,
    "p_reported": "> .10",
    "statistic": null,
-   "cluster_level": "team level",
-   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "capturing the differential effects of GenAI adoption for generalists relative to specialists",
+   "placement_page": 15,
+   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10)",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E13_text",
-   "estimand_id": "E13",
+   "estimate_id": "est_E56_text",
+   "estimand_id": "E56",
    "role": "main",
-   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration in-degree centrality.",
+   "why_role": "Main text result for interaction effect.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -788,14 +1885,14 @@
     "row": null,
     "page": 15
    },
-   "specification": "Interaction between GenAI adoption and generalist status",
+   "specification": "OLS with interaction",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 282,
    "effect_reported": "0.204",
    "effect_value": 0.204,
    "effect_type": "interaction",
@@ -806,18 +1903,32 @@
    "p_value": null,
    "p_reported": "> .10",
    "statistic": null,
-   "cluster_level": "team level",
-   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "capturing the differential effects of GenAI adoption for generalists relative to specialists",
+   "placement_page": 15,
+   "quote": "in-degree centrality (b = 0.204; p > .10)",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E14_text",
-   "estimand_id": "E14",
+   "estimate_id": "est_E57_text",
+   "estimand_id": "E57",
    "role": "main",
-   "why_role": "Reported as the primary test for the differential effect between generalists and specialists for collaboration out-degree centrality.",
+   "why_role": "Main text result for interaction effect.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -825,14 +1936,14 @@
     "row": null,
     "page": 15
    },
-   "specification": "Interaction between GenAI adoption and generalist status",
+   "specification": "OLS with interaction",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 282,
    "effect_reported": "-0.506",
    "effect_value": -0.506,
    "effect_type": "interaction",
@@ -843,18 +1954,83 @@
    "p_value": null,
    "p_reported": "> .10",
    "statistic": null,
-   "cluster_level": "team level",
-   "quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "capturing the differential effects of GenAI adoption for generalists relative to specialists",
+   "placement_page": 15,
+   "quote": "or out-degree centrality (b = -0.506; p > .10).",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E16_text",
-   "estimand_id": "E16",
+   "estimate_id": "est_E59_text",
+   "estimand_id": "E59",
    "role": "main",
-   "why_role": "Main result testing the differential effect on output between generalists and specialists.",
+   "why_role": "Main text result for interaction effect.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "OLS with interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282,
+   "effect_reported": "-3.954",
+   "effect_value": -3.954,
+   "effect_type": "interaction",
+   "effect_units": "ties",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .05",
+   "statistic": null,
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "between GenAI adoption and generalist status",
+   "placement_page": 16,
+   "quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05)",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E62_text",
+   "estimand_id": "E62",
+   "role": "main",
+   "why_role": "Main text result for interaction effect.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -862,14 +2038,14 @@
     "row": null,
     "page": 18
    },
-   "specification": "Interaction between GenAI adoption and generalist status for output",
+   "specification": "OLS with interaction",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 282,
    "effect_reported": "2.48",
    "effect_value": 2.48,
    "effect_type": "interaction",
@@ -880,86 +2056,26 @@
    "p_value": null,
    "p_reported": "< .01",
    "statistic": null,
-   "cluster_level": "team level",
-   "quote": "As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01), indicating that generalists experience a substantially higher absolute increase in output than specialists.",
+   "cluster_level": "team",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "between GenAI adoption and generalist status",
+   "placement_page": 18,
+   "quote": "As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01)",
    "page": 18,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E25_text",
-   "estimand_id": "E25",
-   "role": "main",
-   "why_role": "Provides the main within-group effect of GenAI adoption on output for generalists over time.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 18
-   },
-   "specification": "Pre-post comparison for generalists",
-   "n_ref": null,
-   "mean_ref": 12.7,
-   "sd_ref": 4.63,
-   "n_treat": null,
-   "mean_treat": 16.3,
-   "sd_treat": 4.63,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": "projects",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< .001",
-   "statistic": "t = 13.17",
-   "cluster_level": null,
-   "quote": "The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation (MAI.pre = 12.7; SDAI.pre = 4.63; t = 13.17; p < .001).",
-   "page": 18,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E26_text",
-   "estimand_id": "E26",
-   "role": "main",
-   "why_role": "Provides the main within-group effect of GenAI adoption on output for specialists over time.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 18
-   },
-   "specification": "Pre-post comparison for specialists",
-   "n_ref": null,
-   "mean_ref": 4.29,
-   "sd_ref": 3.08,
-   "n_treat": null,
-   "mean_treat": 5.42,
-   "sd_treat": 3.58,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": "projects",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< .001",
-   "statistic": "t = 6.39",
-   "cluster_level": null,
-   "quote": "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation (MAI.pre = 4.29; SDAI.pre = 3.08; t = 6.39; p < .001).",
-   "page": 18,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   }
  ],
  "units": [
@@ -979,7 +2095,10 @@
     "O3",
     "O4",
     "O5",
-    "O6"
+    "O6",
+    "O9",
+    "O10",
+    "O11"
    ],
    "estimands": [
     "E1",
@@ -994,24 +2113,60 @@
     "E12",
     "E13",
     "E14",
+    "E15",
+    "E16",
     "E17",
-    "E18",
-    "E19",
     "E20",
     "E21",
-    "E22"
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E55",
+    "E56",
+    "E57",
+    "E58",
+    "E59",
+    "E60"
    ],
    "estimates": [
-    "est_E4_text",
-    "est_E10_text",
-    "est_E12_text",
-    "est_E13_text",
-    "est_E14_text"
+    "est_E1_tbl2a",
+    "est_E2_tbl2a",
+    "est_E3_tbl2a",
+    "est_E4_tbl2a",
+    "est_E5_tbl2a",
+    "est_E6_tbl2a",
+    "est_E23_text",
+    "est_E55_text",
+    "est_E56_text",
+    "est_E57_text",
+    "est_E59_text"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_quote": "Primary outcomes we measured include collaboration and knowledge-sharing interactions, the number of projects handled, and satisfaction with knowledge access. These outcomes are self-reported by employees.",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1019,14 +2174,14 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
      "interaction"
     ],
     "cluster_levels": [
-     "team level"
+     "team"
     ],
     "arms": [
      {
@@ -1038,21 +2193,21 @@
       "is_agentic": null,
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
+      "sample_expertise": "expert",
       "sample_population": "teams in the control group",
       "n_arm": 121
      },
      {
       "arm_id": "T1",
-      "label": "GenAI Treatment",
+      "label": "GenAI",
       "is_reference": false,
-      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
-      "sample_population": "teams in the treatment group",
+      "sample_expertise": "expert",
+      "sample_population": "experimental teams",
       "n_arm": 197
      }
     ]
@@ -1073,14 +2228,20 @@
    ],
    "estimands": [
     "E7",
-    "E15",
-    "E23"
+    "E18",
+    "E29",
+    "E37",
+    "E45",
+    "E53",
+    "E61"
    ],
-   "estimates": [],
+   "estimates": [
+    "est_E7_tbl2a"
+   ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_quote": "Primary outcomes we measured include collaboration and knowledge-sharing interactions, the number of projects handled, and satisfaction with knowledge access. These outcomes are self-reported by employees.",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1088,7 +2249,7 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
@@ -1105,21 +2266,21 @@
       "is_agentic": null,
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
+      "sample_expertise": "expert",
       "sample_population": "teams in the control group",
       "n_arm": 121
      },
      {
       "arm_id": "T1",
-      "label": "GenAI Treatment",
+      "label": "GenAI",
       "is_reference": false,
-      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
-      "sample_population": "teams in the treatment group",
+      "sample_expertise": "expert",
+      "sample_population": "experimental teams",
       "n_arm": 197
      }
     ]
@@ -1133,10 +2294,6 @@
     [
      "T1",
      "C"
-    ],
-    [
-     "T1",
-     "T2"
     ]
    ],
    "outcomes": [
@@ -1144,20 +2301,21 @@
    ],
    "estimands": [
     "E8",
-    "E16",
-    "E24",
-    "E25",
-    "E26"
+    "E19",
+    "E30",
+    "E38",
+    "E46",
+    "E54",
+    "E62"
    ],
    "estimates": [
-    "est_E16_text",
-    "est_E25_text",
-    "est_E26_text"
+    "est_E8_tbl2a",
+    "est_E62_text"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We study 316 employees across 42 teams, randomly assigning teams to receive access to a “grounded” GenAI tool tailored to the firm’s knowledge base (treatment) or to work as usual without access to such a tool (control).",
+    "level_quote": "Primary outcomes we measured include collaboration and knowledge-sharing interactions, the number of projects handled, and satisfaction with knowledge access. These outcomes are self-reported by employees.",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1165,16 +2323,14 @@
      "worker"
     ],
     "estimand_types": [
-     "itt",
-     "not_applicable"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "interaction",
-     "pre_vs_post"
+     "interaction"
     ],
     "cluster_levels": [
-     "team level"
+     "team"
     ],
     "arms": [
      {
@@ -1186,34 +2342,21 @@
       "is_agentic": null,
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
+      "sample_expertise": "expert",
       "sample_population": "teams in the control group",
       "n_arm": 121
      },
      {
       "arm_id": "T1",
-      "label": "GenAI Treatment",
+      "label": "GenAI",
       "is_reference": false,
-      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o as the foundational model",
+      "ai_model": "grounded models building on GPT-4 and eventually GPT-4o",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
-      "sample_population": "teams in the treatment group",
-      "n_arm": 197
-     },
-     {
-      "arm_id": "T2",
-      "label": "Pre-treatment baseline (AI group)",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "mixed",
-      "sample_population": "treatment group employees before intervention",
+      "sample_expertise": "expert",
+      "sample_population": "experimental teams",
       "n_arm": 197
      }
     ]
@@ -1228,21 +2371,9 @@
     "text": "We theorize that adopting GenAI reshapes employees’ interaction patterns, because it can act as a self-automator (freeing up time for collaboration) and as a knowledge catalyst (increasing the value of individuals as sources of knowledge), thereby rewiring interactions. We further propose role -based differences in these effects across specialists (deep domain experts) and generalists (broad integrators). We test these ideas in a randomized field experiment with 316 employees at a European technology services firm, randomly assigning members of 42 teams to either use a GenAI assista nt customized with organization-specific knowledge (treatment) or work as usual without it (control).",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 99
-   },
-   {
-    "chunk": "P8",
-    "page": 3,
-    "text": "3 network by altering how easy it is for them to work with others and in the knowledge-sharing network by altering their value as a source of knowledge. Our baseline prediction is that GenAI adoption reshapes both collaboration and knowledge-sharing networks within organizations by increasing their density. We refine this prediction by distinguishing how these effects differ for specialists, who possess deep expertise in a narrow domain (Becker 1962), and generalists, who are adequately competent in multiple domains (Teodoridis 2018, Fahrenkopf et al. 2020, Raveendran et al. 2022, Koehler et al. 2024).",
-    "found": true,
-    "informs": [
-     "knowledge_education"
-    ],
-    "words": 92
    },
    {
     "chunk": "P10",
@@ -1256,23 +2387,13 @@
     "words": 94
    },
    {
-    "chunk": "P24",
-    "page": 8,
-    "text": "8 the context of open-source software development, recent research has found that those who were initially more constrained in collaboration (i.e. the specialists) derived greater network benefits from GenAI (Hoffmann et al. 2025). Further, the increase in value of a specialist’s knowledge to others after GenAI adoption should be greater than the corresponding increase in the value of a generalists knowledge to others. Specialists develop expertise through years of study and practice in a narrow domain, which entails knowledge that may not be easy to share, but is more valuable when shared.",
-    "found": true,
-    "informs": [
-     "knowledge_education"
-    ],
-    "words": 92
-   },
-   {
     "chunk": "P27",
     "page": 9,
     "text": "9 To test our theory, we conducted a randomized controlled trial with pre- and postintervention assessments at a technology service provider company in Central Europe. The organizational context involved knowledge-intensive work and team collaboration, making it a suitable setting to examine the effects of grounded GenAI on output and network dynamics. Teams within this organization operated independently as each team in this organization focused on distinct products and services, which limited inter-team influence. This setup allowed a controlled implementation of grounded GenAI in some teams (treatment) but not in others (control).",
     "found": true,
     "informs": [
      "what_was_done",
-     "interdependence"
+     "knowledge_education"
     ],
     "words": 91
    },
@@ -1294,9 +2415,9 @@
     "found": true,
     "informs": [
      "what_was_done",
+     "resources_context",
      "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "interdependence"
     ],
     "words": 104
    },
@@ -1308,7 +2429,6 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
      "interdependence"
     ],
     "words": 103
@@ -1330,7 +2450,8 @@
     "text": "This control condition provides a baseline to compare against the AI-assisted performance of the experimental group. We carried out the data collection via online surveys administered at two points in time. Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time within individuals and teams. The three-month interval was chosen to allow the technology to materialize effects in work behaviors and routines (Hollenbeck and Jamieson 2015, Costopulos Cappi and Accorinti 2017).",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "interdependence"
     ],
     "words": 98
    },
@@ -1340,8 +2461,7 @@
     "text": "We collected answers from 318 individuals, but two respondents only had one answer each in the pre- or post-treatment survey. Therefore, the final sample size was 316 (all of whom provided both pre- and postintervention responses). The high response rate reduces concern about nonresponse bias and strengthens the validity of the results (Baruch and Holtom 2008). Variables For our measures of collaboration networks, we assessed social interactions related to work: “With whom did you work closely during the last 3 months to achieve your objectives? (please name any relevant colleague, first name + last or email address).”",
     "found": true,
     "informs": [
-     "what_was_done",
-     "interdependence"
+     "what_was_done"
     ],
     "words": 97
    },
@@ -1351,8 +2471,7 @@
     "text": "For measuring the knowledge network, we asked: “To whom did you reach out during the last 3 months for expert advice regarding your core product / service? (please name any relevant colleague, first name + last or email address).” This involved employees identifying the relevant network actors for collaboration and knowledge networks, which included listing all relevant individuals involved in the respective networks (Tichy and Fombrun 1979, Wasserman 1994).",
     "found": true,
     "informs": [
-     "what_was_done",
-     "interdependence"
+     "what_was_done"
     ],
     "words": 69
    },
@@ -1363,7 +2482,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification"
+     "goal_path_specification",
+     "interdependence"
     ],
     "words": 99
    },
@@ -1374,7 +2494,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification"
+     "interdependence"
     ],
     "words": 97
    }
@@ -1410,10 +2530,10 @@
    "intro_has_number": false,
    "note": "The provided text for A1 is a block of multiple sentences covering background, theory, methods, and results.",
    "estimate_ids": [
-    "est_E4_text"
+    "est_E23_text"
    ],
    "coverage": "partial",
-   "why": "The record contains an estimate showing a significant increase in collaboration network centrality for the full sample, but it lacks the corresponding estimates for knowledge-sharing networks.",
+   "why": "The record provides an estimate for the increase in overall collaboration network ties (degree), but lacks estimates for knowledge-sharing networks as well as specific incoming and outgoing ties.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1442,10 +2562,8 @@
    "intro_has_number": false,
    "note": "The provided text for A2 is a block of multiple sentences covering results and implications.",
    "estimate_ids": [
-    "est_E10_text",
-    "est_E16_text",
-    "est_E25_text",
-    "est_E26_text"
+    "est_E59_text",
+    "est_E62_text"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1458,19 +2576,91 @@
  ],
  "atomic_claims": [
   {
-   "id": "c1",
+   "id": "C1",
    "sentence_id": "A1",
-   "statement": "Centrality in collaboration and knowledge-sharing networks was significantly higher for employees using the GenAI tool compared to the control group.",
+   "statement": "centrality in collaboration networks: higher with the GenAI tool",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I24"
+    "I24",
+    "I27"
    ],
    "conclusion_ids": [
     "D2",
+    "D7",
+    "D22",
     "D24",
+    "D63",
+    "D94"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I24",
+     "page": 4,
+     "text": "Relative to the control group, members of the treatment group exhibit an increase in the number of incoming and outgoing collaboration and knowledge-sharing ties: Gen AI adoption increases, rather than decreases the density of interactions in the organization."
+    },
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "Taken together, these findings provide causal evidence that GenAI tools do not merely alter individual productivity; they can rewire human-human interaction in ways that increase user’s overall density, and individual centrality in social networks, though they do so unevenly across roles."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 19,
+     "text": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
+    },
+    {
+     "id": "D7",
+     "page": 20,
+     "text": "Generalists and specialists exhibited significant and nearly equal increases in overall degree centrality after adopting grounded GenAI, indicating that connectivity gains accrued broadly across roles."
+    },
+    {
+     "id": "D22",
+     "page": 21,
+     "text": "GenAI adoption simultaneously “rewires” the intra-firm network, making employees more connected in both work and knowledge relationships, and boosts productivity, with some differentiation across roles in output but not in overall networking gains."
+    },
+    {
+     "id": "D24",
+     "page": 21,
+     "text": "This provides causal evidence that GenAI tools do not merely alter individual productivity; they can reshape human-human interaction patterns in organizations and do so in ways that increase users’ centrality in social networks (both as knowledge sources and collaborators)."
+    },
+    {
+     "id": "D63",
+     "page": 25,
+     "text": "On the positive side, everyone can become more connected and visible in the network, as evidenced by the parallel increases in ties for both types of employees."
+    },
+    {
+     "id": "D94",
+     "page": 28,
+     "text": "Through a randomized field experiment, we showed that grounded GenAI not only boosts individual productivity but also reconfigures the social networks within the firm, increasing connectivity and knowledge sharing among employees."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A1",
+   "statement": "centrality in knowledge-sharing networks: higher with the GenAI tool",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I24",
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D22",
+    "D24",
+    "D36",
     "D42",
     "D44",
     "D94"
@@ -1481,6 +2671,11 @@
      "id": "I24",
      "page": 4,
      "text": "Relative to the control group, members of the treatment group exhibit an increase in the number of incoming and outgoing collaboration and knowledge-sharing ties: Gen AI adoption increases, rather than decreases the density of interactions in the organization."
+    },
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "Taken together, these findings provide causal evidence that GenAI tools do not merely alter individual productivity; they can rewire human-human interaction in ways that increase user’s overall density, and individual centrality in social networks, though they do so unevenly across roles."
     }
    ],
    "conclusion": [
@@ -1490,9 +2685,19 @@
      "text": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
     },
     {
+     "id": "D22",
+     "page": 21,
+     "text": "GenAI adoption simultaneously “rewires” the intra-firm network, making employees more connected in both work and knowledge relationships, and boosts productivity, with some differentiation across roles in output but not in overall networking gains."
+    },
+    {
      "id": "D24",
      "page": 21,
      "text": "This provides causal evidence that GenAI tools do not merely alter individual productivity; they can reshape human-human interaction patterns in organizations and do so in ways that increase users’ centrality in social networks (both as knowledge sources and collaborators)."
+    },
+    {
+     "id": "D36",
+     "page": 23,
+     "text": "Users of the GenAI became more central in knowledge networks and increased their output, reflecting a scenario where automation of certain tasks (information search, initial drafting, and routine coordination) freed up capacity for more collaboration and production, a virtuous cycle of reinforcement between solo work and joint work."
     },
     {
      "id": "D42",
@@ -1515,13 +2720,13 @@
    ]
   },
   {
-   "id": "c2",
+   "id": "C3",
    "sentence_id": "A2",
-   "statement": "The increase in knowledge centrality was greater for specialists than for generalists when using the GenAI tool.",
+   "statement": "centrality in knowledge-sharing networks: greater increase for specialists compared to generalists",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "specialists vs generalists",
+   "subgroup_or_horizon": "specialists vs. generalists",
    "intro_ids": [
     "I26"
    ],
@@ -1531,6 +2736,7 @@
     "D10",
     "D23",
     "D61",
+    "D66",
     "D96"
    ],
    "source": "abstract",
@@ -1568,6 +2774,11 @@
      "text": "We found that both customer-facing staff (generalists) and technical experts (specialists) benefited in their network connectivity from the GenAI deployment, even though performance gains were larger for generalists, and influence gains (centrality in in-degree terms) were larger for specialists."
     },
     {
+     "id": "D66",
+     "page": 25,
+     "text": "The greater influence gains of specialists could alter the political dynamics of the organization."
+    },
+    {
      "id": "D96",
      "page": 28,
      "text": "GenAI can allow those in generalist roles to especially accelerate their performance, while allowing for those in specialized roles to increase their influence as sources of knowledge, illustrating how AI can have differential impacts on output even as it broadly enhances collaboration."
@@ -1576,19 +2787,21 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "c3",
+   "id": "C4",
    "sentence_id": "A2",
-   "statement": "Productivity, measured by the number of executed projects, showed greater gains for generalists compared to specialists when using the GenAI tool.",
+   "statement": "productivity, measured as the number of projects executed: greater increase for generalists compared to specialists",
    "unit_id": "U3",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "generalists vs specialists",
+   "subgroup_or_horizon": "generalists vs. specialists",
    "intro_ids": [
     "I26"
    ],
    "conclusion_ids": [
     "D17",
+    "D18",
     "D23",
+    "D38",
     "D61",
     "D65",
     "D96"
@@ -1608,9 +2821,19 @@
      "text": "21 In additional analysis, we also found that generalists using the GenAI assistant completed more projects over the study period than their control-group counterparts, and these gains were higher than those observed for specialists."
     },
     {
+     "id": "D18",
+     "page": 21,
+     "text": "This role-based divergence in output aligns with theoretical expectation that generalists, whose work inherently involves integrating diverse inputs and coordinating across boundaries, can leverage GenAI to achieve larger productivity gains (Raisch and Krakowski 2021)."
+    },
+    {
      "id": "D23",
      "page": 21,
      "text": "In other words, the introduction of GenAI in our setting enhanced connectivity and knowledge flow among all employees, while allowing generalists to translate these benefits into greater performance improvements than specialists, and specialists into greater influence within the network as sources of knowledge than generalists."
+    },
+    {
+     "id": "D38",
+     "page": 23,
+     "text": "In particular, our finding that generalists saw especially large performance boosts with AI is consistent with the idea of human-AI complementarity: When an enabling technology raises the returns on both individual and collaborative effort, those who rely on blending those efforts (generalists) stand to gain the most (Milgrom and Roberts 1990, Kretschmer and Puranam 2008)."
     },
     {
      "id": "D61",
@@ -2143,14 +3366,21 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "c1/D2",
+   "claim_id": "C1/D2",
    "number": "1,",
    "unit_id": "U1",
    "from": "D2",
    "statement": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
   },
   {
-   "claim_id": "c3/D17",
+   "claim_id": "C2/D2",
+   "number": "1,",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "First, confirming Hypothesis 1, we found that employees with access to the grounded GenAI assistant experienced substantial increases in their collaboration and knowledge-sharing network centrality relative to the control group."
+  },
+  {
+   "claim_id": "C4/D17",
    "number": "21",
    "unit_id": "U3",
    "from": "D17",
@@ -2159,15 +3389,15 @@
  ],
  "chains": [
   {
-   "claim_id": "c1/D2",
+   "claim_id": "C1/D2",
    "number": "1",
    "estimate_ids": [
-    "est_E4_text"
+    "est_E23_text"
    ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 1 refers to the label of the hypothesis being confirmed, not a quantitative value derived from the estimates.",
+   "why": "The number 1 refers to a hypothesis identifier rather than a quantitative result, though the qualitative claim is supported by the estimated effect on collaboration network degree.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -2175,17 +3405,31 @@
    "cells": []
   },
   {
-   "claim_id": "c3/D17",
-   "number": "21",
+   "claim_id": "C2/D2",
+   "number": "1",
    "estimate_ids": [
-    "est_E16_text",
-    "est_E25_text",
-    "est_E26_text"
+    "est_E23_text"
    ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 21 is a footnote or paragraph marker and does not represent a quantitative finding from the estimates.",
+   "why": "The number 1 refers to a hypothesis identifier rather than a quantitative result, though the qualitative claim is supported by the estimated effect on collaboration network degree.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D17",
+   "number": "21",
+   "estimate_ids": [
+    "est_E62_text"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 21 is a footnote marker rather than a quantitative estimate, though the qualitative claim rests on the positive interaction effect on the number of projects managed.",
    "unit_id": "U3",
    "claimed_value": 21.0,
    "verified": null,
@@ -2197,20 +3441,27 @@
   {
    "unit": "U1",
    "claims": [
-    "c1",
-    "c2"
+    "C1",
+    "C2",
+    "C3"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E4_text",
-    "est_E10_text",
-    "est_E12_text",
-    "est_E13_text",
-    "est_E14_text"
+    "est_E1_tbl2a",
+    "est_E2_tbl2a",
+    "est_E3_tbl2a",
+    "est_E4_tbl2a",
+    "est_E5_tbl2a",
+    "est_E6_tbl2a",
+    "est_E23_text",
+    "est_E55_text",
+    "est_E56_text",
+    "est_E57_text",
+    "est_E59_text"
    ],
    "chain": null,
-   "note": ""
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U2",
@@ -2219,21 +3470,22 @@
    ],
    "numeric_claims": [],
    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
-   "main": [],
+   "main": [
+    "est_E7_tbl2a"
+   ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U3",
    "claims": [
-    "c3"
+    "C4"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_E16_text",
-    "est_E25_text",
-    "est_E26_text"
+    "est_E8_tbl2a",
+    "est_E62_text"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"

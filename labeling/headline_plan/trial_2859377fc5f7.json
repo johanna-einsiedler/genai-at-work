@@ -1,22 +1,22 @@
 {
  "record_id": "2859377fc5f7",
  "title": "Leading the Crowd: The Impact of Transformational Leadership and Emotional Capabilities in Conversational Crowdsourcing",
- "at": "2026-11-17 15:35",
+ "at": "2026-11-30 23:49",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 67885,
-  "output_tokens": 2645,
-  "thinking_tokens": 10157
+  "input_tokens": 67802,
+  "output_tokens": 2126,
+  "thinking_tokens": 8835
  },
- "cost": 0.289394,
+ "cost": 0.267136,
  "tasks": [
   {
-   "quote": "For the experiment, we designed an idea generation task in which the crowdworkers had to collect innovative product ideas.",
-   "page": 4,
+   "quote": "The experimental task was to generate as many ideas for travel cases as possible within ten minutes.",
+   "page": 14,
    "task_id": "T1",
-   "name": "Travel case idea generation",
-   "description": "A 10-minute microtask where crowdworkers generate innovative product ideas for travel cases while conversing with a conversational agent (Crowy).",
-   "sample": "239 participants on Amazon Mechanical Turk",
+   "name": "Idea generation for travel cases",
+   "description": "Participants generated innovative ideas for travel cases guided by a conversational agent.",
+   "sample": "239 crowdworkers on MTurk",
    "check": "page"
   }
  ],
@@ -28,28 +28,28 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Baseline treatment",
+   "label": "Baseline CA",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Conversational agent with no leadership and no emotional capabilities.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "Baseline CA with no leadership and no emotional capabilities.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "a (2) leadership treatment : the CA has transformational leadership capabilities only",
+   "quote": "a (2) leadership treatment: the CA has transformational leadership capabilities only",
    "page": 15,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Leadership treatment",
+   "label": "Leadership CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with transformational leadership capabilities only.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with transformational leadership capabilities only.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -62,28 +62,28 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Emotional treatment",
+   "label": "Emotional CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with emotional capabilities only.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with emotional capabilities only.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "a (4) full treatment: the CA has transformational leadership and emotional capabilities.",
+   "quote": "a (4) full treatment: the CA has transformational leadership and emotional capabilities",
    "page": 15,
    "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
-   "label": "Full treatment",
+   "label": "Leadership and Emotional CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with transformational leadership and emotional capabilities.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with transformational leadership and emotional capabilities.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -94,11 +94,11 @@
   {
    "quote": "To measure the quality of the exchange relationship between the CA and the participant we adapted the LMX-7 questionnaire.",
    "page": 16,
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "measure": "Leader-member exchange (LMX)",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted LMX-7 questionnaire with four items.",
+   "how_measured": "LMX-7 questionnaire",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -110,11 +110,11 @@
   {
    "quote": "We conducted a second study with a new cohort of crowdworkers (376 participants) in which multiple crowdworkers assessed the quality of each idea.",
    "page": 17,
-   "outcome_id": "O_Quality",
-   "measure": "Objective performance: Idea quality",
-   "unit": "rating scale",
+   "outcome_id": "Idea_quality",
+   "measure": "Idea quality",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Quality assessed by three independent crowdworkers on a four-dimensional scale.",
+   "how_measured": "assessed by independent crowdworkers",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -126,27 +126,27 @@
   {
    "quote": "Second, we collected the elaboration of each idea in terms of written letters per idea.",
    "page": 17,
-   "outcome_id": "O_Elaboration",
-   "measure": "Objective performance: Idea elaboration",
+   "outcome_id": "Idea_elaboration",
+   "measure": "Idea elaboration",
    "unit": "letters per idea",
    "direction": "up",
-   "how_measured": "Averaged number of letters per idea provided by a participant.",
+   "how_measured": "letters per idea",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "elaboration",
+   "measure_kind_proposed": "letters per idea",
    "check": "page"
   },
   {
    "quote": "Third, we assessed idea quantity and counted the number of ideas produced by each crowdworker.",
    "page": 17,
-   "outcome_id": "O_Quantity",
-   "measure": "Objective performance: Idea quantity",
+   "outcome_id": "Idea_quantity",
+   "measure": "Idea quantity",
    "unit": "ideas",
    "direction": "up",
-   "how_measured": "Number of ideas provided by a participant.",
+   "how_measured": "count of ideas produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -158,11 +158,11 @@
   {
    "quote": "We measured the subjective performance perceptions of the participants with a four-item scale of perceived effectiveness by Dennis et al.",
    "page": 17,
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "measure": "Perceived effectiveness",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Four-item scale of perceived effectiveness by Dennis et al.",
+   "how_measured": "four-item scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -172,29 +172,29 @@
    "check": "page"
   },
   {
-   "quote": "In addition to performance, we measured the perceived enjoyment of the crowdworkers during task execution to analyze the enjoyment",
+   "quote": "Therefore, we used a three-item scale by F<ller et al. (2009).",
    "page": 17,
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "measure": "Perceived enjoyment",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Three-item scale by Füller et al.",
+   "how_measured": "three-item scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "near_page"
   },
   {
-   "quote": "To ensure that the manipulation of the transformational leadership capabilities was effective, we collected the perceived leadership effectiveness",
+   "quote": "To ensure that the manipulation of the transformational leadership capabilities was effective, we collected the perceived leadership effectiveness of the CA with an adapted scale by van Knippenberg and van Knippenberg (2005).",
    "page": 17,
-   "outcome_id": "O_LeadershipEffectiveness",
+   "outcome_id": "Perceived_leadership",
    "measure": "Perceived leadership effectiveness",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted scale by van Knippenberg and van Knippenberg (2005) with three items.",
+   "how_measured": "adapted scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -204,13 +204,13 @@
    "check": "page"
   },
   {
-   "quote": "For emotional capabilities of the CA, we collected the perceived empathy of the CA with an adapted scale by Watson et al.",
+   "quote": "For emotional capabilities of the CA, we collected the perceived empathy of the CA with an adapted scale by Watson et al. (1998)",
    "page": 17,
-   "outcome_id": "O_Empathy",
+   "outcome_id": "Perceived_empathy",
    "measure": "Perceived empathy",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted scale by Watson et al. (1998) with three items.",
+   "how_measured": "adapted scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -222,51 +222,51 @@
  ],
  "estimands": [
   {
-   "quote": "transformational leadership capabilities by a CA have a positive effect on LMX (β = 0.456, f² = 0.267, p < 0.001).",
-   "page": 20,
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 4",
-    "Table 2"
+    "Figure 4"
    ],
-   "statement": "In T1, T1 versus C on O_LMX, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "we also analyzed the relationship of emotional capabilities by a CA on LMX. To complement our analysis, we see a positive direct effect",
-   "page": 20,
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 1",
+    "Figure 4"
    ],
-   "statement": "In T1, T2 versus C on O_LMX, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -274,37 +274,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T3 versus C on O_LMX, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "emotional capabilities in the CA have a small negative moderating effect on the relationship between transformational leadership capabilities in the CA and LMX",
-   "page": 20,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
-   "subgroup": "interaction of leadership and emotional capabilities",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus C on O_LMX, for interaction of leadership and emotional capabilities.",
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "However, we also see lower values for idea quality and elaboration with the transformational leadership treatments.",
-   "page": 18,
-   "estimand_id": "E5",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
+   "outcome_id": "Idea_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -312,17 +292,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Quality, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea quality.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX... is higher... but lower for idea quality and perceived enjoyment.",
-   "page": 18,
-   "estimand_id": "E6",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
+   "outcome_id": "Idea_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -330,36 +310,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Quality, for full sample.",
-   "check": "fragments"
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea quality.",
+   "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E7",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Quality, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "However, we also see lower values for idea quality and elaboration with the transformational leadership treatments.",
-   "page": 18,
-   "estimand_id": "E8",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
+   "outcome_id": "Idea_elaboration",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -367,17 +346,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Elaboration, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea elaboration.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E9",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
+   "outcome_id": "Idea_elaboration",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -385,36 +364,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Elaboration, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea elaboration.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_elaboration",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea elaboration.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E10",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Elaboration, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E11",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
+   "outcome_id": "Idea_quantity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -422,17 +400,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Quantity, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea quantity.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E12",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
+   "outcome_id": "Idea_quantity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -440,36 +418,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Quantity, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea quantity.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_quantity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea quantity.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E13",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Quantity, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E14",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -477,17 +454,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Effectiveness, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived effectiveness.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E15",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -495,36 +472,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Effectiveness, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived effectiveness.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Perceived_effectiveness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Perceived effectiveness.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E16",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Effectiveness, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E17",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -532,17 +508,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Enjoyment, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived enjoyment.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX... is higher... but lower for idea quality and perceived enjoyment.",
-   "page": 18,
-   "estimand_id": "E18",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -550,17 +526,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Enjoyment, for full sample.",
-   "check": "fragments"
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived enjoyment.",
+   "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
-   "estimand_id": "E19",
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -568,101 +544,56 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T3 versus C on O_Enjoyment, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Perceived enjoyment.",
+   "check": "page"
   },
   {
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.001) between the baseline condition (M = 3.28, SD = 1.77) and the transformational leadership condition",
+   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.001) between the baseline condition (M = 3.28, SD = 1.77) and the transformational leadership condition (M = 5.06, SD = 1.61).",
+   "page": 42,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Perceived_leadership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived leadership effectiveness.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.05) between the baseline condition (M = 3.62, SD = 1.57) and the emotional capabilities condition (M = 4.39, SD = 1.84).",
    "page": 42,
    "estimand_id": "E20",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LeadershipEffectiveness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In T1, T1 versus C on O_LeadershipEffectiveness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.05) between the baseline condition (M = 3.62, SD = 1.57) and the emotional capabilities condition",
-   "page": 42,
-   "estimand_id": "E21",
-   "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Empathy",
+   "outcome_id": "Perceived_empathy",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T2 versus C on O_Empathy, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived empathy.",
    "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "E1_Fig4",
+   "estimate_id": "est_E1_Table1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "Main structural model results used for hypotheses testing.",
-   "source": {
-    "exhibit": "Figure 4",
-    "panel": null,
-    "column": null,
-    "row": "Transformational leadership capabilities -> Leader-member exchange (LMX)",
-    "page": 20
-   },
-   "specification": "PLS-SEM",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.456***",
-   "effect_value": 0.456,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< 0.001",
-   "statistic": "f2 = 0.267",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.456***",
-   "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "Transformational leadership capabilities Leader-member exchange (LMX",
-   "page": 20,
-   "text_quote": "As indicated by the descriptive analysis, transformational leadership capabilities by a CA have a positive effect on LMX (β = 0.456, f² = 0.267, p < 0.001).",
-   "text_page": 20,
-   "model_quote": "Transformational leadership capabilities -> Leader-member exchange (LMX): 0.456***",
-   "check": "snapped",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "E1_Tab1",
-   "estimand_id": "E1",
-   "role": "supporting",
-   "why_role": "Descriptive statistics table providing per-arm levels.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "LMX",
+    "row": "LMX Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 3.119,
    "sd_ref": 1.493,
@@ -672,7 +603,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -683,28 +614,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.180",
-   "se_cell_as_printed": "1.394",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row LMX Mean, column Baseline characteristics",
+   "mean_ref_quote": "3.119",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "LMX Mean | 3.119 | 5.180 | 4.000 | 5.072",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E2_Tab1",
+   "estimate_id": "est_E2_Table1",
    "estimand_id": "E2",
    "role": "main",
-   "why_role": "Only raw means reported for this specific estimand in the table.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "LMX",
+    "row": "LMX Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 3.119,
    "sd_ref": 1.493,
@@ -714,7 +654,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -725,70 +665,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "4.000",
-   "se_cell_as_printed": "1.719",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row LMX Mean, column Baseline characteristics",
+   "mean_ref_quote": "3.119",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "LMX Mean | 3.119 | 5.180 | 4.000 | 5.072",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E2_text",
-   "estimand_id": "E2",
-   "role": "supporting",
-   "why_role": "Direct effect reported in text to complement the analysis.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 20
-   },
-   "specification": "PLS-SEM direct effect",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.116",
-   "effect_value": 0.116,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< 0.05",
-   "statistic": "f2 = 0.017",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "To complement our analysis, we see a positive direct effect (β = 0.116, f² = 0.017, p < 0.05).",
-   "page": 20,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E3_Tab1",
+   "estimate_id": "est_E3_Table1",
    "estimand_id": "E3",
    "role": "main",
-   "why_role": "Only raw means reported for this specific estimand.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "LMX",
+    "row": "LMX Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 3.119,
    "sd_ref": 1.493,
@@ -798,7 +705,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -809,72 +716,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.072",
-   "se_cell_as_printed": "1.429",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row LMX Mean, column Baseline characteristics",
+   "mean_ref_quote": "3.119",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "LMX Mean | 3.119 | 5.180 | 4.000 | 5.072",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E4_Fig4",
+   "estimate_id": "est_E4_Table1",
    "estimand_id": "E4",
    "role": "main",
-   "why_role": "Main structural model results used for hypotheses testing.",
-   "source": {
-    "exhibit": "Figure 4",
-    "panel": null,
-    "column": null,
-    "row": "Emotional capabilities -> Leader-member exchange (LMX)",
-    "page": 20
-   },
-   "specification": "PLS-SEM",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "-0.141*",
-   "effect_value": -0.141,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< 0.05",
-   "statistic": "f2 = 0.026",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "-0.141*",
-   "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "leadership capabilities Leader-member exchange (LMX",
-   "page": 20,
-   "text_quote": "Contrary to our expectation, emotional capabilities in the CA have a small negative moderating effect on the relationship between transformational leadership capabilities in the CA and LMX (β = -0.141, f² = 0.026, p < 0.05).",
-   "text_page": 20,
-   "model_quote": "Emotional capabilities -> Leader-member exchange (LMX): -0.141*",
-   "check": "snapped",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "E5_Tab1",
-   "estimand_id": "E5",
-   "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "Objective performance: Idea quality",
+    "row": "Objective performance: Idea quality Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 4.807,
    "sd_ref": 0.682,
@@ -884,7 +756,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -895,28 +767,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "4.608",
-   "se_cell_as_printed": "0.813",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quality Mean, column Baseline characteristics",
+   "mean_ref_quote": "4.807",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quality Mean | 4.807 | 4.608 | 4.736 | 4.629",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E6_Tab1",
-   "estimand_id": "E6",
+   "estimate_id": "est_E5_Table1",
+   "estimand_id": "E5",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "Objective performance: Idea quality",
+    "row": "Objective performance: Idea quality Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 4.807,
    "sd_ref": 0.682,
@@ -926,7 +807,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -937,28 +818,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "4.736",
-   "se_cell_as_printed": "0.741",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quality Mean, column Baseline characteristics",
+   "mean_ref_quote": "4.807",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quality Mean | 4.807 | 4.608 | 4.736 | 4.629",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E7_Tab1",
-   "estimand_id": "E7",
+   "estimate_id": "est_E6_Table1",
+   "estimand_id": "E6",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "Objective performance: Idea quality",
+    "row": "Objective performance: Idea quality Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 4.807,
    "sd_ref": 0.682,
@@ -968,7 +858,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -979,28 +869,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "4.629",
-   "se_cell_as_printed": "0.788",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quality Mean, column Baseline characteristics",
+   "mean_ref_quote": "4.807",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quality Mean | 4.807 | 4.608 | 4.736 | 4.629",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E8_Tab1",
-   "estimand_id": "E8",
+   "estimate_id": "est_E7_Table1",
+   "estimand_id": "E7",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "Objective performance: Idea elaboration",
+    "row": "Objective performance: Idea elaboration Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 114.594,
    "sd_ref": 69.201,
@@ -1010,7 +909,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1021,28 +920,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "100.524",
-   "se_cell_as_printed": "53.268",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea elaboration Mean, column Baseline characteristics",
+   "mean_ref_quote": "114.594",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea elaboration Mean | 114.594 | 100.524 | 117.971 | 111.434",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E9_Tab1",
-   "estimand_id": "E9",
+   "estimate_id": "est_E8_Table1",
+   "estimand_id": "E8",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "Objective performance: Idea elaboration",
+    "row": "Objective performance: Idea elaboration Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 114.594,
    "sd_ref": 69.201,
@@ -1052,7 +960,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1063,28 +971,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "117.971",
-   "se_cell_as_printed": "72.973",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea elaboration Mean, column Baseline characteristics",
+   "mean_ref_quote": "114.594",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea elaboration Mean | 114.594 | 100.524 | 117.971 | 111.434",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E10_Tab1",
-   "estimand_id": "E10",
+   "estimate_id": "est_E9_Table1",
+   "estimand_id": "E9",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "Objective performance: Idea elaboration",
+    "row": "Objective performance: Idea elaboration Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 114.594,
    "sd_ref": 69.201,
@@ -1094,7 +1011,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1105,28 +1022,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "111.434",
-   "se_cell_as_printed": "62.53",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea elaboration Mean, column Baseline characteristics",
+   "mean_ref_quote": "114.594",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea elaboration Mean | 114.594 | 100.524 | 117.971 | 111.434",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E11_Tab1",
-   "estimand_id": "E11",
+   "estimate_id": "est_E10_Table1",
+   "estimand_id": "E10",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "Objective performance: Idea quantity",
+    "row": "Objective performance: Idea quantity Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 6.424,
    "sd_ref": 3.292,
@@ -1136,7 +1062,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1147,28 +1073,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "7.264",
-   "se_cell_as_printed": "2.811",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quantity Mean, column Baseline characteristics",
+   "mean_ref_quote": "6.424",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quantity Mean | 6.424 | 7.264 | 6.734 | 6.896",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E12_Tab1",
-   "estimand_id": "E12",
+   "estimate_id": "est_E11_Table1",
+   "estimand_id": "E11",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "Objective performance: Idea quantity",
+    "row": "Objective performance: Idea quantity Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 6.424,
    "sd_ref": 3.292,
@@ -1178,7 +1113,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1189,28 +1124,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "6.734",
-   "se_cell_as_printed": "3.02",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quantity Mean, column Baseline characteristics",
+   "mean_ref_quote": "6.424",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quantity Mean | 6.424 | 7.264 | 6.734 | 6.896",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E13_Tab1",
-   "estimand_id": "E13",
+   "estimate_id": "est_E12_Table1",
+   "estimand_id": "E12",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "Objective performance: Idea quantity",
+    "row": "Objective performance: Idea quantity Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 6.424,
    "sd_ref": 3.292,
@@ -1220,7 +1164,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1231,28 +1175,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "6.896",
-   "se_cell_as_printed": "2.477",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Objective performance: Idea quantity Mean, column Baseline characteristics",
+   "mean_ref_quote": "6.424",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Objective performance: Idea quantity Mean | 6.424 | 7.264 | 6.734 | 6.896",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E14_Tab1",
-   "estimand_id": "E14",
+   "estimate_id": "est_E13_Table1",
+   "estimand_id": "E13",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "Perceived effectiveness",
+    "row": "Perceived effectiveness Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.441,
    "sd_ref": 0.898,
@@ -1262,7 +1215,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1273,28 +1226,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.599",
-   "se_cell_as_printed": "1.064",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived effectiveness Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.441",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived effectiveness Mean | 5.441 | 5.599 | 5.465 | 5.635",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E15_Tab1",
-   "estimand_id": "E15",
+   "estimate_id": "est_E14_Table1",
+   "estimand_id": "E14",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "Perceived effectiveness",
+    "row": "Perceived effectiveness Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.441,
    "sd_ref": 0.898,
@@ -1304,7 +1266,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1315,28 +1277,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.465",
-   "se_cell_as_printed": "1.024",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived effectiveness Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.441",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived effectiveness Mean | 5.441 | 5.599 | 5.465 | 5.635",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E16_Tab1",
-   "estimand_id": "E16",
+   "estimate_id": "est_E15_Table1",
+   "estimand_id": "E15",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "Perceived effectiveness",
+    "row": "Perceived effectiveness Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.441,
    "sd_ref": 0.898,
@@ -1346,7 +1317,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1357,28 +1328,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.635",
-   "se_cell_as_printed": "1.191",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived effectiveness Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.441",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived effectiveness Mean | 5.441 | 5.599 | 5.465 | 5.635",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E17_Tab1",
-   "estimand_id": "E17",
+   "estimate_id": "est_E16_Table1",
+   "estimand_id": "E16",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Transformational leadership capabilities",
-    "row": "Perceived enjoyment",
+    "row": "Perceived enjoyment Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.147,
    "sd_ref": 1.429,
@@ -1388,7 +1368,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1399,28 +1379,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.471",
-   "se_cell_as_printed": "1.515",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived enjoyment Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.147",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived enjoyment Mean | 5.147 | 5.471 | 5.135 | 5.333",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E18_Tab1",
-   "estimand_id": "E18",
+   "estimate_id": "est_E17_Table1",
+   "estimand_id": "E17",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Emotional capabilities",
-    "row": "Perceived enjoyment",
+    "row": "Perceived enjoyment Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.147,
    "sd_ref": 1.429,
@@ -1430,7 +1419,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1441,28 +1430,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.135",
-   "se_cell_as_printed": "1.46",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived enjoyment Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.147",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived enjoyment Mean | 5.147 | 5.471 | 5.135 | 5.333",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "E19_Tab1",
-   "estimand_id": "E19",
+   "estimate_id": "est_E18_Table1",
+   "estimand_id": "E18",
    "role": "main",
-   "why_role": "Descriptive statistics are the only reported estimates for the treatment effects on this outcome.",
+   "why_role": "The only estimate reported for this estimand.",
    "source": {
     "exhibit": "Table 1",
     "panel": null,
     "column": "Leadership and emotional capabilities",
-    "row": "Perceived enjoyment",
+    "row": "Perceived enjoyment Mean",
     "page": 19
    },
-   "specification": "Raw means and SDs",
+   "specification": "Descriptive means and standard deviations",
    "n_ref": null,
    "mean_ref": 5.147,
    "sd_ref": 1.429,
@@ -1472,7 +1470,7 @@
    "n_obs": null,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -1483,98 +1481,23 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.333",
-   "se_cell_as_printed": "1.602",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Perceived enjoyment Mean, column Baseline characteristics",
+   "mean_ref_quote": "5.147",
+   "mean_ref_page": 19,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Perceived enjoyment Mean | 5.147 | 5.471 | 5.135 | 5.333",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E20_text",
-   "estimand_id": "E20",
-   "role": "main",
-   "why_role": "Text alone reports this manipulation check.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 42
-   },
-   "specification": "Tukey HSD post hoc comparison",
-   "n_ref": null,
-   "mean_ref": 3.28,
-   "sd_ref": 1.77,
-   "n_treat": null,
-   "mean_treat": 5.06,
-   "sd_treat": 1.61,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< 0.001",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.001) between the baseline condition (M = 3.28, SD = 1.77) and the transformational leadership condition (M = 5.06, SD = 1.61).",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E21_text",
-   "estimand_id": "E21",
-   "role": "main",
-   "why_role": "Text alone reports this manipulation check.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 42
-   },
-   "specification": "Tukey HSD post hoc comparison",
-   "n_ref": null,
-   "mean_ref": 3.62,
-   "sd_ref": 1.57,
-   "n_treat": null,
-   "mean_treat": 4.39,
-   "sd_treat": 1.84,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< 0.05",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.05) between the baseline condition (M = 3.62, SD = 1.57) and the emotional capabilities condition (M = 4.39, SD = 1.84).",
-   "page": 42,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "table_cells"
   }
  ],
  "units": [
@@ -1597,47 +1520,41 @@
     ]
    ],
    "outcomes": [
-    "O_LMX",
-    "O_Effectiveness",
-    "O_Enjoyment",
-    "O_LeadershipEffectiveness",
-    "O_Empathy"
+    "LMX",
+    "Perceived_effectiveness",
+    "Perceived_enjoyment",
+    "Perceived_leadership",
+    "Perceived_empathy"
    ],
    "estimands": [
     "E1",
     "E2",
     "E3",
-    "E4",
+    "E13",
     "E14",
     "E15",
     "E16",
     "E17",
     "E18",
     "E19",
-    "E20",
-    "E21"
+    "E20"
    ],
    "estimates": [
-    "E1_Fig4",
-    "E1_Tab1",
-    "E2_Tab1",
-    "E2_text",
-    "E3_Tab1",
-    "E4_Fig4",
-    "E14_Tab1",
-    "E15_Tab1",
-    "E16_Tab1",
-    "E17_Tab1",
-    "E18_Tab1",
-    "E19_Tab1",
-    "E20_text",
-    "E21_text"
+    "est_E1_Table1",
+    "est_E2_Table1",
+    "est_E3_Table1",
+    "est_E13_Table1",
+    "est_E14_Table1",
+    "est_E15_Table1",
+    "est_E16_Table1",
+    "est_E17_Table1",
+    "est_E18_Table1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We recruited 256 participants via MTurk.",
-    "level_page": 14,
+    "level_quote": "Therefore, we conducted a between-subject online field experiment with 239 participants on the online platform Amazon Mechanical Turk.",
+    "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -1647,61 +1564,60 @@
      "None"
     ],
     "contrast_types": [
-     "ai_variant",
-     "interaction"
+     "ai_variant"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Baseline treatment",
+      "label": "Baseline CA",
       "is_reference": true,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T1",
-      "label": "Leadership treatment",
+      "label": "Leadership CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T2",
-      "label": "Emotional treatment",
+      "label": "Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T3",
-      "label": "Full treatment",
+      "label": "Leadership and Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      }
     ]
@@ -1726,30 +1642,30 @@
     ]
    ],
    "outcomes": [
-    "O_Quality",
-    "O_Elaboration"
+    "Idea_quality",
+    "Idea_elaboration"
    ],
    "estimands": [
+    "E4",
     "E5",
     "E6",
     "E7",
     "E8",
-    "E9",
-    "E10"
+    "E9"
    ],
    "estimates": [
-    "E5_Tab1",
-    "E6_Tab1",
-    "E7_Tab1",
-    "E8_Tab1",
-    "E9_Tab1",
-    "E10_Tab1"
+    "est_E4_Table1",
+    "est_E5_Table1",
+    "est_E6_Table1",
+    "est_E7_Table1",
+    "est_E8_Table1",
+    "est_E9_Table1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We recruited 256 participants via MTurk.",
-    "level_page": 14,
+    "level_quote": "Therefore, we conducted a between-subject online field experiment with 239 participants on the online platform Amazon Mechanical Turk.",
+    "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -1765,54 +1681,54 @@
     "arms": [
      {
       "arm_id": "C",
-      "label": "Baseline treatment",
+      "label": "Baseline CA",
       "is_reference": true,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T1",
-      "label": "Leadership treatment",
+      "label": "Leadership CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T2",
-      "label": "Emotional treatment",
+      "label": "Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T3",
-      "label": "Full treatment",
+      "label": "Leadership and Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      }
     ]
@@ -1837,23 +1753,23 @@
     ]
    ],
    "outcomes": [
-    "O_Quantity"
+    "Idea_quantity"
    ],
    "estimands": [
+    "E10",
     "E11",
-    "E12",
-    "E13"
+    "E12"
    ],
    "estimates": [
-    "E11_Tab1",
-    "E12_Tab1",
-    "E13_Tab1"
+    "est_E10_Table1",
+    "est_E11_Table1",
+    "est_E12_Table1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We recruited 256 participants via MTurk.",
-    "level_page": 14,
+    "level_quote": "Therefore, we conducted a between-subject online field experiment with 239 participants on the online platform Amazon Mechanical Turk.",
+    "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -1869,54 +1785,54 @@
     "arms": [
      {
       "arm_id": "C",
-      "label": "Baseline treatment",
+      "label": "Baseline CA",
       "is_reference": true,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T1",
-      "label": "Leadership treatment",
+      "label": "Leadership CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T2",
-      "label": "Emotional treatment",
+      "label": "Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      },
      {
       "arm_id": "T3",
-      "label": "Full treatment",
+      "label": "Leadership and Emotional CA",
       "is_reference": false,
       "ai_model": "Microsoft Bot framework",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "participants on the online platform Amazon Mechanical Turk",
+      "sample_population": "participants via MTurk",
       "n_arm": null
      }
     ]
@@ -1925,6 +1841,16 @@
  ],
  "task_evidence": {
   "T1": [
+   {
+    "chunk": "P11",
+    "page": 4,
+    "text": "Therefore, we articulate the following two research questions: RQ1: What is the effect of transformational leadership capabilities of conversational agents on leader-member exchange, performance, and enjoyment in conversational crowdsourcing? RQ2: How is the effect of transformational leadership capabilities of conversational agents in conversational crowdsourcing on leader -member exchange moderated by emotional capabilities of conversational agents? In this study we seek answers to these two research questions. Therefore, we conducted a between-subject online field experiment with 239 participants on the online platform Amazon Mechanical Turk. For the experiment, we designed an idea generation task in which the crowdworkers had to collect innovative product ideas.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
    {
     "chunk": "P51",
     "page": 13,
@@ -1942,8 +1868,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "knowledge_education"
+     "knowledge_education",
+     "goal_path_specification"
     ],
     "words": 91
    },
@@ -1964,7 +1890,8 @@
     "text": "Afterwards, they started the task execution. The CA asked two questions to assess the emotional state of the participant (i.e., “How do you feel today?”, “Do you like travel cases?”). Then, the CA asked the participants to start the tas k and, when the crowdworkers were ready, the CA started the idea gene ration phase in which the participants were able to enter ideas. This phase lasted for ten minutes. During the idea generation phase, participants were able share their ideas with the CA via the",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 86
    },
@@ -1975,20 +1902,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "interdependence"
+     "resources_context"
     ],
     "words": 106
-   },
-   {
-    "chunk": "P56",
-    "page": 14,
-    "text": "A common microtask form is creative idea generation or ideation tasks (Oppenlaender et al., 2020) . Those tasks are characterized as “open-ended tasks and activities in which users develop new ideas” (Kerne et al., 2014, p. 1). Using crowd work to benefit from the creativity of the crowdworkers is promising and widely applied due to the easy access to a larger number of diverse individuals (Oppenlaender et al., 2020). Therefore, to evaluate the effect of transformational leadership capabilities in conversational crowdsourcing, we decided to develop a creative ideation task based on the task design of Kovjanic et al. (2013) who investigated the relationship between a human leader and followers in their crowdsourcing experiment.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "goal_path_specification"
-    ],
-    "words": 113
    },
    {
     "chunk": "P57",
@@ -2001,56 +1917,6 @@
      "interdependence"
     ],
     "words": 104
-   },
-   {
-    "chunk": "P59",
-    "page": 15,
-    "text": "14 participants (MAge = 38.85, SDAge = 10.49) of which 111 participants were female (46.44%) and 128 male (53.56%). Experimental Treatment Conditions We employed a between -subjects full factorial design with two factors: transformational leadership capabilities (presence/absence) and emotional capabilities (presence/absence). The four resulting treatments are: a (1) baseline treatment: the CA has no leadership and no emotional capabilities, a (2) leadership treatment : the CA has transformational leadership capabilities only, an (3) emotional treatment: the CA has emotional capabilities only, and a (4) full treatment: the CA has transformational leadership and emotional capabilities.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 94
-   },
-   {
-    "chunk": "P60",
-    "page": 15,
-    "text": "Figure 3 shows the treatment and baseline characteristics in the introduction screen and the conversational interface of the experiment. To introduce transformational leadership capabilities into the experimental treatment we operationalized the three styles of the transformational leadership theory: individualized consideration, intellectual stimulation, and inspirational motivation (Bass & Steidlmeier, 1999). We decided against the operationalization of idealized influence . I dealized influence in the leader i s defined as “charisma which is envisioning, confident, and sets high standards for emulation” (Bass & Steidlmeier, 1999). In our creativity microtask, the CA has limited short -term interactions with the crowdworkers.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 97
-   },
-   {
-    "chunk": "P61",
-    "page": 15,
-    "text": "Since the provision of charisma is highly complex it is difficult to operationalize it in a CA. The three leadership styles were selectively applied in differen t forms throughout the experimental task by the CA. For i ndividualized consideration, the CA showed individually attention for the crowdworker (i.e., “I have checked your ideas…”), for inspirational motivation the CA tried to individually motivate the crow dworker (i.e., “We will be successful!” ), and for intellectual stimulation the CA aimed to provide support for solution seeking (i.e., “Think about what you like.” ).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 91
-   },
-   {
-    "chunk": "P62",
-    "page": 15,
-    "text": "For a detailed description of the CA design , the detailed treatment characteristics, and t he application form and timing of the leadership styles please see Appendix A. We operationalized the emotional capabilities with a system -driven adaptation of the messages. Therefore, we measured the sentiment in the answers to the two small -talk questions in the beginning of the chat interaction of the crowdworkers and the CA. For this assessment we used a sentiment analysis which abstracts discrete emotions on a continuous scale from negative to positive (from -1 to 1) .",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 93
-   },
-   {
-    "chunk": "P63",
-    "page": 15,
-    "text": "For this, w e used the sentiment an alysis tool VADER (Hutto & Gilbert, 2014) . Depending on the positive or negative sentiment of the answers, the CA changed its answers (e.g., “That's nice to hear” vs. “Well, then let's forget the rest of the day!”) and used emojis (e.g., “:-)”).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 51
    },
    {
     "chunk": "P66",
@@ -2073,56 +1939,6 @@
     "words": 97
    },
    {
-    "chunk": "P68",
-    "page": 17,
-    "text": "Third, we assessed idea quantity and counted the number of ideas produced by each crowdworker. To assure uniqueness, two authors checked the ideas independently and removed redundant ideas. Perceived Effectiveness: We measured the subjective performance perceptions of the participants with a four -item scale of perceived effectiveness by Dennis et al. (Dennis et al., 1996). Perceived enjoyment: In addition to performance, we measured the perceived enjoyment of the crowdworkers during task execution to analyze the enjoyment of the participants when conducting conversational crowdsourcing. Therefore, we used a three-item scale by Füller et al. (2009).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 94
-   },
-   {
-    "chunk": "P72",
-    "page": 18,
-    "text": "Procedures First, the participants received an introduction which explained that the participants had to evaluate the quality of innovative travel case ideas. The introduction specified that the ideas were not limited to any area or domain. Second, participants received a tutorial for the assessment of the idea quality and the relevant quality dimensions. For the quality dimensions, we followed Dean et al. (2006) that defined four idea quality dimensions: novelty, feasibility, relevance, specificity. Subsequently, we aggregated them into one idea quality measure. The items for feasibility and relevance are derived from the definition by Dean et al. (2006).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 98
-   },
-   {
-    "chunk": "P73",
-    "page": 18,
-    "text": "For novelty and specificity, we used items by Blohm et al. (2011). This resulted in a four-item scale for idea quality (i.e., Please rate the extent: (1) to which the idea is novel, (2) to which the idea can be implemented easily (considering costs, time, inf rastructure, legal issues , etc.), (3) to which the idea's utility is clearly described, (4) to which the idea clearly applies to the stated problem). Third, the participants received an example of an idea description to familiarize with the idea complexity . After this introduction, the idea quality evaluation began.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 96
-   },
-   {
-    "chunk": "P113",
-    "page": 28,
-    "text": "27 Appendix Appendix A: Supplementary Materials This Appendix contains details about th e conversational agent (CA) design, about the transformational leadership categories which informed the experimental treatment condition design, and about the experimental treatment phases. Conversational Agent Design . We implemented a CA with the name “C rowy” with a common CA development framework (Microsoft Bot framework). The CA led the crowdworkers through the ideation task. After the welcome screen, it introduced itself to the participants by its name. From that moment on, all information was provided to the participants by the CA.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 93
-   },
-   {
-    "chunk": "P114",
-    "page": 28,
-    "text": "For the CA design with transformational leader ship capabilities, we had to make a decision regarding the gender of the CA . However, to the best of our knowledge there are no established scientific findings in leadership research with regards to the role of gender of CAs and its relation to strength of leadership. To solve this challenge, we determined the CA gender dynamically to match the gender of the participant. Previous research has shown that interacting with an avatar of the same gender yields higher persuasiveness (Guadagno et al., 2007).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 91
-   },
-   {
     "chunk": "P124",
     "page": 33,
     "text": "32 according to common ethical principles. Followers perceive this often as charisma and this creates trust and respect. It lets the followers want to identify with the leader. Experimental Treatment Phases . The experience of the experimental treatments took place in three experimental treatment phases (ETP) (cf. Figure A2). In the first ETP (ETP1) the participants read through two informative screens that contained an introduction text for the travel case innovation task by the CA but not in a conversational form (cf. Figure A 3). Afterwards, they entered ETP2 in form of the conversational chat window.",
@@ -2143,26 +1959,6 @@
     "words": 114
    },
    {
-    "chunk": "P126",
-    "page": 33,
-    "text": "With this approach of an initial textual address by a leader as part of the experimental treatment we followed Kovjanic et al. (2013) and Felfe and Schyns (2006). We present an overview of the transformational leadership and emotional capabilities over the three ETP s in Table A2 as well as exemplary treatment capabilities over the ETP in Figure A3 and A4. In the phase of ETP1, we presented the transformational leadership capability in form of a textual introduction as address by the CA. The participants received either a neutral introduction or one with transformational leadership capabilities.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 96
-   },
-   {
-    "chunk": "P127",
-    "page": 33,
-    "text": "We manipulated this address with inspirational motivation and individual consideration styles. As example for inspirational motivation the participants experienced “We want us to be the best manufacturers of travel cases”. This communicates a positive and inspiring outlook for the organi zational future (Howell & Hall-Merenda, 1999). The CA used phrases like “I will guide you through this task” to let the p articipants experienc ing an individual consideration and having the feeling of guidance. In ETP2, participants chatted directly with the CA. The CA provided phrases like “We will be successful!” to motivate the participants (inspirational motivation) and “Now we are meeting, finally!” to show individual focus on the participant (individual consideration).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 112
-   },
-   {
     "chunk": "P128",
     "page": 33,
     "text": "Further, the CA provided emotional capabilities with empathetic answers based on a dialogue with the user adapted on the sentiment measured in the answers of the users in ETP2 and sent emojis in ETP2 and ETP3. In ETP3, the participants remained in the conversational interaction and executed the idea generation task. Thereby, the idea collection took place together with the CA that provided",
@@ -2173,54 +1969,15 @@
     "words": 63
    },
    {
-    "chunk": "P129",
-    "page": 34,
-    "text": "33 different input from time to time. For example, when a new product idea was collected the CA mentioned “Are there more product ideas where this use case might apply?” to intellectually stimulate idea generation (intellectual stimulation). We paid attention not to provide additional task-related information to maintain equality between the treatment conditions. Further, in ETP3, the CA sent a thankful motivation (“All right, keep going” as inspirational motivation) and praises and acknowledgements to the participants (“You are fast with your ideas”). Three experimental treatment phases Figure A2. Summary of the Three Experimental Treatment Phases.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 95
-   },
-   {
-    "chunk": "P130",
-    "page": 35,
-    "text": "34 Table A2. Experimental Treatment Characteristics and Capabilities over Three Experimental Treatment Phases. Treatment phase Baseline characteristics* Transformational leadership capabilities Emotional capabilities Inspirational motivation Individualized Intellectual stimulation ETP1: Traditional introduction screen Incognito introduction of CA and company by CA. ▪ Vision statement (e.g., “We want us to be the best manufacturers of travel cases”) ▪ CA as leader (e.g., “I will guide you through this task”) N/A N/A ETP2: Conversational introduction ▪ User welcome (e.g., “Hello Crowdworker”) ▪ General start message (“This is the start.”) ▪ Final start of task (i.e., “Tell me your ideas”) ▪ Motivation (e.g., “Our project is a real challenge.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 104
-   },
-   {
     "chunk": "P131",
     "page": 35,
     "text": "It requires your honest dedication.”, “We will be successful!”) ▪ Enthusiastic user greeting (i.e., “Hey Crowdworker!”) ▪ Personal start message (i.e., “Now we are meeting, finally!”) N/A ▪ Empathetic question (e.g., “How do you feel today?”) ▪ Dynamic, empathetic answering based on user answer (e.g., “That's nice to hear” vs. “Well, then let's forget the rest of the day!”) ▪ Dynamic, communication with emojis (e.g., “:-)”) ETP3: Conversational task execution ▪ Informative discourse (e.g., “Idea is too short. Please describe your idea in five words or more”) ▪ Objective reactions (e.g., “Thank you”, “I cannot answer this question”) ▪ Thankful motivation (e.g., “Thank you for uploading this idea.”, “All right, keep going”) ▪ Process observation (e.g., “I have checked your ideas…”) ▪ Praise and acknowledgement (e.g., “You are fast with your ideas”) ▪ Farewell (e.g., “It was a pleasure working with you!”) ▪ Solution stimuli (e.g., “Think about what you like.”, “Are there more product ideas where this use case might apply?”) ▪ Dynamic, communication with emojis (e.g., “:-)”) Note: *Characteristics in the baseline treatment were present in all treatment conditions.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 181
-   },
-   {
-    "chunk": "P134",
-    "page": 38,
-    "text": "37 Appendix B. Measurement Items and Characteristics. Measurement Items. Table B1 shows all constructs and their respective measurement items or operationalizations (for the objective performance constructs). Measurement Items. Construct Nr. Description LMX 1 Do you know how satisfied the crowd work agent Crowy was with what you did? 2 How well did the crowd work agent Crowy understand your problems and needs? 3 How well did the crowd work agent Crowy recognize your potential? 4 How would you characterize your working relationship with the crowd work agent Crowy? Objective performance: - Quality assessed by three independent crowdworkers.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 97
-   },
-   {
-    "chunk": "P135",
-    "page": 38,
-    "text": "Idea quality assessment items from the Idea Quality Evaluation Study:* Please rate the extent… • …to which the idea is novel • …to which the idea can be implemented easily (considering costs, time, infrastructure, legal issues etc.) • …to which the idea's utility is clearly described …to which the idea clearly applies to the stated problem Objective performance: - Averaged number of letters per idea provided by a participant. Objective performance: - Number of ideas provided by a participant. Perceived 1 How effective have you been at generating ideas? 2 How effective have you been at making up ideas?",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 99
    }
   ]
  },
@@ -2233,7 +1990,7 @@
     "page": 6,
     "text": "To showcase the leadership abilities of contemporary CAs and their realization of conversational crowdsourcing, we have provided an exemplary conversation of a crowdworker with ChatGPT behaving as a leader (see Appendix A, Section A1.2, Table A1 for details).",
     "unit_ids": [],
-    "may_hold": "exemplary conversation with ChatGPT"
+    "may_hold": "Exemplary conversation with a conversational agent"
    },
    {
     "id": "X2",
@@ -2244,7 +2001,7 @@
      "U2",
      "U3"
     ],
-    "may_hold": "task interface details"
+    "may_hold": "Chat and task interface details"
    },
    {
     "id": "X3",
@@ -2255,7 +2012,7 @@
      "U2",
      "U3"
     ],
-    "may_hold": "CA design and treatment characteristics"
+    "may_hold": "Detailed CA design and treatment characteristics"
    },
    {
     "id": "X4",
@@ -2264,7 +2021,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "measurement items and scales"
+    "may_hold": "Measurement items and scales"
    },
    {
     "id": "X5",
@@ -2273,7 +2030,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "measurement model reliability and validity"
+    "may_hold": "Reliability, validity, and correlation matrix"
    },
    {
     "id": "X6",
@@ -2282,7 +2039,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "test for common method variance"
+    "may_hold": "Test for common method variance"
    },
    {
     "id": "X7",
@@ -2293,7 +2050,7 @@
      "U2",
      "U3"
     ],
-    "may_hold": "manipulation check details"
+    "may_hold": "Manipulation check details"
    },
    {
     "id": "X8",
@@ -2304,7 +2061,7 @@
      "U2",
      "U3"
     ],
-    "may_hold": "CA design and experimental treatment phases"
+    "may_hold": "Details about CA design and experimental treatments"
    },
    {
     "id": "X9",
@@ -2313,7 +2070,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "measurement items and characteristics"
+    "may_hold": "Measurement items and characteristics"
    },
    {
     "id": "X10",
@@ -2322,7 +2079,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "test for common-method variance"
+    "may_hold": "Assessment of common-method variance"
    },
    {
     "id": "X11",
@@ -2333,7 +2090,7 @@
      "U2",
      "U3"
     ],
-    "may_hold": "manipulation checks"
+    "may_hold": "Manipulation check effectiveness"
    }
   ]
  },
@@ -2482,12 +2239,11 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E1_Fig4",
-    "E1_Tab1",
-    "E5_Tab1",
-    "E8_Tab1",
-    "E14_Tab1",
-    "E17_Tab1"
+    "est_E1_Table1",
+    "est_E4_Table1",
+    "est_E7_Table1",
+    "est_E13_Table1",
+    "est_E16_Table1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2497,7 +2253,7 @@
      "value": 4.0,
      "from": "I41",
      "found": "exact",
-     "in": "E1_Tab1",
+     "in": "est_E1_Table1",
      "field": "quote"
     }
    ],
@@ -2523,10 +2279,11 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E4_Fig4"
+    "est_E1_Table1",
+    "est_E3_Table1"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The claim rests on a comparison between the Leadership CA and the Leadership and Emotional CA that the record does not estimate as such.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -2566,9 +2323,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "claim-1",
+   "id": "A7-U1",
    "sentence_id": "A7",
-   "statement": "Transformational leadership by conversational agents led to positive effects on leader-member exchange (LMX), perceived effectiveness, and task enjoyment among crowdworkers.",
+   "statement": "Transformational leadership showed a positive effect on crowdworkers' leader-member exchange (LMX), perceived effectiveness, and perceived enjoyment.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -2581,6 +2338,7 @@
    "conclusion_ids": [
     "D2",
     "D3",
+    "D8",
     "D114"
    ],
    "source": "abstract",
@@ -2613,6 +2371,11 @@
      "text": "This, in turn, resulted in higher subjective perceptions of effectiveness and enjoyment of the crowdworker."
     },
     {
+     "id": "D8",
+     "page": 22,
+     "text": "Positive Effect of CA's Transformational Leadership Capabilities on LMX To the best of our knowledge, our study is the first to investigate and show the positive effect of transformational leadership capabilities in conversational crowdsourcing agents on the relationship between the crowdworker and such agents (i.e., LMX) as perceived by the crowdworkers."
+    },
+    {
      "id": "D114",
      "page": 27,
      "text": "Our results are ambivalent with a positive effect of CAs with transformational leadership capabilities on LMX and a positive stimulation of perceived effectiveness and task enjoyment by the crowdworkers."
@@ -2621,9 +2384,9 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "claim-2",
+   "id": "A7-U2",
    "sentence_id": "A7",
-   "statement": "Transformational leadership by conversational agents negatively impacted the quality and elaboration of the ideas generated by crowdworkers.",
+   "statement": "Transformational leadership had a negative effect on the quality and elaboration of the generated ideas.",
    "unit_id": "U2",
    "number": null,
    "direction": "worse",
@@ -2635,6 +2398,7 @@
    "conclusion_ids": [
     "D4",
     "D32",
+    "D33",
     "D115"
    ],
    "source": "abstract",
@@ -2662,6 +2426,11 @@
      "text": "While the crowdworkers reported an increase in enjoyment, our findings show a significant negative effect on two objec tive performance variables, namely idea quality and idea elaboration."
     },
     {
+     "id": "D33",
+     "page": 23,
+     "text": "In detail, the crowdworkers that experienced transformational leadership capabilities had a better perception of the relationship with the supervising CA but were less performant in creating high-quality ideas and in providing more detailed descriptions."
+    },
+    {
      "id": "D115",
      "page": 27,
      "text": "The objective performance in terms of idea quality and elaboration, in turn, was worse in the case of conversational crowdsourcing with transformational leadership and emotional capabilities."
@@ -2672,19 +2441,20 @@
    ]
   },
   {
-   "id": "claim-3",
+   "id": "A8-U1",
    "sentence_id": "A8",
-   "statement": "The addition of emotional capabilities to the conversational agents weakened the positive, stimulating effect of transformational leadership on leader-member exchange (LMX).",
+   "statement": "The addition of emotional capabilities to the conversational agent reduced the positive effect that transformational leadership had on leader-member exchange (LMX).",
    "unit_id": "U1",
    "number": null,
    "direction": "worse",
-   "subgroup_or_horizon": "Moderation by emotional capabilities",
+   "subgroup_or_horizon": null,
    "intro_ids": [
     "I39"
    ],
    "conclusion_ids": [
     "D5",
     "D14",
+    "D15",
     "D116"
    ],
    "source": "abstract",
@@ -2707,6 +2477,11 @@
      "text": "Negative Moderation Effect of Emotional Capabilities Our results show a negative moderation effect of emotional capabilities on the relationship between transformational leadership capabilities and LMX."
     },
     {
+     "id": "D15",
+     "page": 22,
+     "text": "That means with an increase in emotional capabilities in the CA we observe a weaker effect of transformational leadership capabilities on LMX."
+    },
+    {
      "id": "D116",
      "page": 27,
      "text": "Further, the emotional capabilities of CAs reduced the positive effect of transformational leadership capabilities on LMX."
@@ -2717,7 +2492,7 @@
   {
    "id": "d1",
    "sentence_id": "D4",
-   "statement": "Objective performance in terms of idea quantity remains unaffected by transformational leadership.",
+   "statement": "objective performance remains unaffected (i.e., idea quantity)",
    "unit_id": "U3",
    "number": null,
    "direction": "null_effect",
@@ -4192,7 +3967,7 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "claim-2/D32",
+   "claim_id": "A7-U2/D32",
    "number": "two",
    "unit_id": "U2",
    "from": "D32",
@@ -4201,13 +3976,13 @@
  ],
  "chains": [
   {
-   "claim_id": "claim-2/D32",
+   "claim_id": "A7-U2/D32",
    "number": "two",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 'two' is a count of objective performance variables and is not derived from any printed estimate values.",
+   "why": "The number 'two' is a count of the objective performance variables measured (idea quality and idea elaboration), not a derived statistical value from the estimates.",
    "unit_id": "U2",
    "claimed_value": 2.0,
    "verified": null,
@@ -4219,48 +3994,42 @@
   {
    "unit": "U1",
    "claims": [
-    "claim-1",
-    "claim-3"
+    "A7-U1",
+    "A8-U1"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "E1_Fig4",
-    "E2_Tab1",
-    "E3_Tab1",
-    "E4_Fig4",
-    "E14_Tab1",
-    "E15_Tab1",
-    "E16_Tab1",
-    "E17_Tab1",
-    "E18_Tab1",
-    "E19_Tab1",
-    "E20_text",
-    "E21_text"
+    "est_E1_Table1",
+    "est_E2_Table1",
+    "est_E3_Table1",
+    "est_E13_Table1",
+    "est_E14_Table1",
+    "est_E15_Table1",
+    "est_E16_Table1",
+    "est_E17_Table1",
+    "est_E18_Table1"
    ],
    "chain": null,
-   "note": ""
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U2",
    "claims": [
-    "claim-2"
+    "A7-U2"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "E5_Tab1",
-    "E6_Tab1",
-    "E7_Tab1",
-    "E8_Tab1",
-    "E9_Tab1",
-    "E10_Tab1"
+    "est_E4_Table1",
+    "est_E5_Table1",
+    "est_E6_Table1",
+    "est_E7_Table1",
+    "est_E8_Table1",
+    "est_E9_Table1"
    ],
    "chain": null,
-   "note": "the restatements carry no number about this unit",
-   "aggregate": [
-    "O_Elaboration: Objective performance: Idea elaboration — Averaged number of letters per idea provided by a participant."
-   ]
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U3",
@@ -4270,9 +4039,9 @@
    "numeric_claims": [],
    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "E11_Tab1",
-    "E12_Tab1",
-    "E13_Tab1"
+    "est_E10_Table1",
+    "est_E11_Table1",
+    "est_E12_Table1"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"

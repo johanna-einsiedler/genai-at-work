@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human-AI Interaction in Creative Tasks: an Experimental Investigation (221ab826bf01)
 
-Four passes run 2026-11-17 14:29 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 46,282 input and 15,245 output tokens, about $0.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:23 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 49,785 input and 9,983 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,80 +8,68 @@ Four passes run 2026-11-17 14:29 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Creative writing task | An open-ended creative writing task where participants wrote a short text (approximately 150 words in 15 minutes). Compositions were evaluated on creativity by independent raters on Prolific. Participants also completed a post-experiment questionnaire including the Divergent Association Test (DAT), which served as a baseline ability measure. | 360 participants, primarily students in economics-related programs | p. 4 ✓ “The task consists of writing a short composition based on the question: "If you had the talent to create something simply with your thoughts, what would you create?"” |
+| T1 | Creative Writing Task | Participants completed an open-ended creative writing task under different incentive schemes, with or without access to a generative AI assistant, evaluated by independent external raters. | 360 participants, primarily students in economics-related programs | p. 3 ✓ “Participants in the laboratory experiment completed a creative writing task based on the question: "If you had the talent to create something simply with your thoughts, what would you create?"” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | No AI | No access to generative AI | students in economics-related programs | 148 | p. 13 ✓ “Column (4) uses the No-AI sample (AI=0)” | p. 2 ✓ “participants are randomly assigned to either receive access to a large language model (ChatGPT-4.2) or not.” |
-| T1 | T1 |  |  | AI access | Access to a generative AI assistant (ChatGPT-4.2 API) | students in economics-related programs | 212 | p. 13 ✓ “Column (5) uses the AI sample (AI=1)” | p. 6 ✓ “In AI treatments, participants had access to a generative AI assistant implemented via the ChatGPT-4.2 API” |
-| T2 | T1 |  |  | AI (active use) | Access to ChatGPT-4.2 API and actively submitted at least one query | students in economics-related programs |  |  | p. 2 ✓ “participants with access who do not submit queries perform no better than those without AI... the gain is entirely driven by active use” |
-| T3 | T1 |  |  | AI (no use) | Access to ChatGPT-4.2 API but did not submit any queries | students in economics-related programs |  |  | p. 2 ✓ “participants with access who do not submit queries perform no better than those without AI” |
-| C2 | T1 | yes | other | Lottery incentive | Lottery payment scheme: one random participant per group receives 15 euros | students in economics-related programs |  |  | p. 7 ✓ “Lottery (L): Within each group of four, one participant is randomly selected to receive 15 euros, independently of performance.” |
-| T4 | T1 |  |  | Tournament incentive | Tournament payment scheme: winner receives 2.4 euros per point | students in economics-related programs |  |  | p. 7 ✓ “Tournament (T): Participants are randomly grouped in fours... The group member with the highest average score receives 2.4 euros per point” |
-| T5 | T1 |  |  | Piece rate incentive | Piece-rate payment scheme: 0.6 euros per point | students in economics-related programs |  |  | p. 7 ✓ “Piece-Rate (PR): Earnings equal 0.6 times the average creativity score assigned by four external evaluators” |
-| C3 | T1 | yes | other | Lottery incentive with AI | Lottery payment scheme with AI access | students in economics-related programs | 62 | p. 11 ✓ “L&AI (6) ... Obs. 62” | p. 7 ✓ “Lottery (L): Within each group of four, one participant is randomly selected to receive 15 euros, independently of performance.” |
-| T6 | T1 |  |  | Tournament incentive with AI | Tournament payment scheme with AI access | students in economics-related programs | 88 | p. 14 ✓ “T&AI (4) ... Obs. 88” | p. 7 ✓ “Tournament (T): Participants are randomly grouped in fours... The group member with the highest average score receives 2.4 euros per point” |
-| T7 | T1 |  |  | Piece rate incentive with AI | Piece-rate payment scheme with AI access | students in economics-related programs | 62 | p. 11 ✓ “PR&AI (5) ... Obs. 62” | p. 7 ✓ “Piece-Rate (PR): Earnings equal 0.6 times the average creativity score assigned by four external evaluators” |
+| C | T1 | yes | no_ai_concurrent | No AI | Participants complete the writing task without AI access. | Students | 148 | p. 16 ✓ “148” | p. 3 ✓ “participants are randomly assigned to either receive access to a large language model (ChatGPT-4.2) or not.” |
+| T1 | T1 |  |  | AI Access | Participants had access to a generative AI assistant implemented via the ChatGPT-4.2 API. | Students | 212 | p. 14 ✓ “212” | p. 4 ✓ “In AI treatments, participants had access to a generative AI assistant implemented via the ChatGPT-4.2 API and embedded in the experimental interface.” |
+| C2 | T1 | yes | other | Lottery | Within each group of four, one participant is randomly selected to receive 15 euros, independently of performance. | Students |  |  | p. 4 ✓ “Lottery (L): Within each group of four, one participant is randomly selected to receive 15 euros, independently of performance.” |
+| T2 | T1 |  |  | Tournament | The group member with the highest average score receives 2.4 euros per point, while others receive zero. | Students |  |  | p. 4 ✓ “Tournament (T): Participants are randomly grouped in fours... The group member with the highest average score receives 2.4 euros per point” |
+| T3 | T1 |  |  | Piece-Rate | Earnings equal 0.6 times the average creativity score assigned by four external evaluators. | Students |  |  | p. 4 ✓ “Piece-Rate (PR): Earnings equal 0.6 times the average creativity score assigned by four external evaluators” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| score | Average creativity score | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by four independent external evaluators | p. 2 ✓ “Creative performance is measured by the average score assigned by independent evaluators recruited through the Prolific platform” |
-| chars | Writing length | characters | neutral | performance | output_count | productivity_time | output | counted on the final text | p. 11 ✓ “Number of characters is the length of the text measured in characters.” |
-| ai_use | Active AI use | probability | neutral | behaviour |  | adoption_usage | worker | dummy extracted from interaction logs | p. 11 ✓ “AI (use) is a dummy equal to 1 if the participant sent at least one query to the AI” |
-| queries | Interaction intensity | count | neutral | behaviour |  | adoption_usage | worker | counted from interaction logs | p. 11 ✓ “Number of queries filled is the number of such queries.” |
-| similarity | Reliance on AI-generated content | cosine similarity index (0 to 1) | neutral | behaviour |  | other | output | computational text analysis (TF-IDF vector representations) | p. 11 ✓ “Similarity is the TF-IDF cosine similarity between the concatenated AI-generated texts and the participant’s final writing.” |
-| idea_request | Ideation request dummy | probability | neutral | behaviour |  | adoption_usage | worker | evaluated using Claude 4.6 Sonnet API classifier | p. 11 ✓ “Idea request is a LLM-based classification dummy equal to 1 if the participant’s queries contain at least one request for ideas” |
-| idea_request_index | Ideation request index | score (0 to 1) | neutral | behaviour |  | adoption_usage | worker | continuous ideation score generated by API classifier | p. 11 ✓ “Idea request index is the maximum cosine similarity score between submitted queries and a reference ideation prompt, ranging from 0 to 1.” |
-| ai_first_keywords | AI-first keywords | count | neutral | behaviour |  | adoption_usage | output | textual analysis | p. 22 ✓ “AI-first keywords... measure of AI-assisted idea generation that considers the number of keywords first introduced by AI that are part of the final creative output” |
-| user_first_keywords | User-first keywords | count | neutral | behaviour |  | adoption_usage | output | textual analysis | p. 22 ✓ “versus the number of keywords first introduced by a human participant” |
+| out_score | Average creativity score | 1 to 10 scale | up | performance | rating | productivity_quality | output | Average of the four creativity evaluations assigned to each text by external raters. | p. 6 ✓ “Creativity was measured on a 1 to 10 scale. The main outcome variable is the average of the four evaluations assigned to each text.” |
+| out_length | Number of characters | characters | neutral | performance | other | productivity_time | output | The length of the final text measured in characters. | p. 11 ✓ “Number of characters is the length of the text measured in characters.” |
+| out_dat | DAT score | 0 to 100 scale | up | subjective |  | secondary_outcome | worker | Computed as the average semantic distance between the words provided by the participant. | p. 11 ✓ “DAT score is the Divergent Association Test (Olson et al., 2021), computed as the average semantic distance (ranging from 0 to 100) between the words provided by the participant” |
+| out_ai_use | AI (use) | dummy | up | behaviour |  | adoption_usage | worker | A binary indicator equaling 1 if the participant sent at least one query to the AI. | p. 11 ✓ “AI (use) is a dummy equal to 1 if the participant sent at least one query to the AI” |
+| out_queries | Number of queries filled | count | up | behaviour |  | adoption_usage | worker | The number of queries sent to the AI by the participant. | p. 11 ✓ “Number of queries filled is the number of such queries.” |
+| out_similarity | Similarity | 0 to 1 scale | up | behaviour |  | adoption_usage | output | TF-IDF cosine similarity between the concatenated AI-generated texts and the final composition. | p. 11 ✓ “Similarity is the TF-IDF cosine similarity between the concatenated AI-generated texts and the participant’s final writing.” |
+| out_idea_req | Idea request | dummy | up | behaviour |  | adoption_usage | worker | Binary indicator based on LLM classification identifying if queries contain idea requests. | p. 11 ✓ “Idea request is a LLM-based classification dummy equal to 1 if the participant’s queries contain at least one request for ideas to the AI.” |
+| out_idea_req_idx | Idea request index | 0 to 1 scale | up | behaviour |  | adoption_usage | worker | Maximum continuous ideation score from 0 to 1 reflecting the strength of the idea-request signal. | p. 11 ✓ “Idea request index is the maximum cosine similarity score between submitted queries and a reference ideation prompt, ranging from 0 to 1.” |
+| out_ai_first | AI-first keywords | count | up | behaviour |  | adoption_usage | output | The number of keywords first introduced by AI that appear in the final creative output. | p. 22 ✓ “measure of AI-assisted idea generation that considers the number of keywords first introduced by AI that are part of the final creative output” |
+| out_user_first | User-first keywords | count | up | behaviour |  | adoption_usage | output | The number of keywords first introduced by a human participant. | p. 22 ✓ “versus the number of keywords first introduced by a human participant” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | score | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In task1, ai versus no_ai on score, for full sample | p. 14 ✓ “Column (1) shows that allowing participants to access AI improves performance. The coefficient on AI access is positive and statistically significant” |
-| E2 | T1 | T2 vs C | score | full sample |  | ai_vs_no_ai |  | Table 2 | In task1, ai_use versus no_ai on score, for full sample | p. 12 ✓ “Participants who used the AI obtain significantly higher scores” |
-| E3 | T1 | T3 vs C | score | full sample |  | ai_vs_no_ai |  | Table 2 | In task1, ai_no_use versus no_ai on score, for full sample | p. 12 ✓ “participants who had access to AI but did not submit any queries show no performance advantage relative to the no-AI group.” |
-| E4 | T1 | T1 vs T1 | score | interaction intensity |  | dose |  | Table 2 | In task1, ai versus ai on score, for interaction intensity | p. 12 ✓ “Column (3) further examines how the intensity of AI interaction relates to performance, using Number of queries filled as a measure of usage intensity.” |
-| E5 | T1 | T1 vs T1 | similarity | Idea request |  | association |  | Table 3 | In task1, ai versus ai on similarity, for Idea request | p. 14 ✓ “Focusing on the extended specification with the binary idea request measure, AI-supported ideation significantly increases reliance on AI-generated content.” |
-| E6 | T1 | T1 vs T1 | similarity | Idea request index |  | association |  | Table 3 | In task1, ai versus ai on similarity, for Idea request index | p. 16 ✓ “When AI-supported ideation is measured using the continuous variable Idea Request Index, the results are consistent with those reported above.” |
-| E7 | T1 | T1 vs T1 | score | Similarity |  | association |  | Table 3 | In task1, ai versus ai on score, for Similarity | p. 16 ✓ “In the extended specification, Similarity has a positive and statistically significant effect on performance, and confirms our Prediction 3.” |
-| E8 | T1 | T1 vs T1 | score | Idea request |  | association |  | Table 3 | In task1, ai versus ai on score, for Idea request | p. 16 ✓ “Once Similarity is taken into account, the direct effect of requesting ideas from AI on performance vanishes.” |
-| E9 | T1 | T1 vs T1 | score | Idea request index |  | association |  | Table 3 | In task1, ai versus ai on score, for Idea request index | p. 16 ✓ “As in the binary specification, there is no direct effect of ideation intensity on performance.” |
-| E10 | T1 | T1 vs T1 | similarity | Residualized number of queries |  | association |  | Table 3 | In task1, ai versus ai on similarity, for Residualized number of queries | p. 14 ✓ “The residualized number of queries, which captures AI interaction intensity orthogonal to the ideation decision, has a positive and statistically significant effect on Similarity” |
-| E11 | T1 | T1 vs T1 | score | Residualized number of queries |  | association |  | Table 3 | In task1, ai versus ai on score, for Residualized number of queries | p. 16 ✓ “The residualized number of queries has a positive effect on creativity scores, while its squared term is negative and statistically significant.” |
-| E12 | T1 | T1 vs T1 | ai_use | Individual characteristics |  | association |  | Table 4 | In task1, ai versus ai on ai_use, for Individual characteristics | p. 17 ✓ “Table 4 examines how participants’ characteristics predict several dimensions of AI interaction during the task.” |
-| E13 | T1 | T1 vs T1 | queries | Individual characteristics |  | association |  | Table 4 | In task1, ai versus ai on queries, for Individual characteristics | p. 17 ✓ “Table 4 examines how participants’ characteristics predict several dimensions of AI interaction during the task.” |
-| E14 | T1 | T1 vs T1 | similarity | Individual characteristics |  | association |  | Table 4 | In task1, ai versus ai on similarity, for Individual characteristics | p. 17 ✓ “Table 4 examines how participants’ characteristics predict several dimensions of AI interaction during the task.” |
-| E15 | T1 | T1 vs T1 | idea_request | Individual characteristics |  | association |  | Table 4 | In task1, ai versus ai on idea_request, for Individual characteristics | p. 17 ✓ “Table 4 examines how participants’ characteristics predict several dimensions of AI interaction during the task.” |
-| E16 | T1 | T1 vs T1 | idea_request_index | Individual characteristics |  | association |  | Table 4 | In task1, ai versus ai on idea_request_index, for Individual characteristics | p. 17 ✓ “Table 4 examines how participants’ characteristics predict several dimensions of AI interaction during the task.” |
-| E17 | T1 | T4 vs C2 | score | full sample |  | other |  | Table 5 | In task1, tournament versus lottery on score, for full sample | p. 19 ✓ “In particular, neither the tournament nor the piece-rate scheme is associated with changes in the final score assigned to the text (column 1)” |
-| E18 | T1 | T5 vs C2 | score | full sample |  | other |  | Table 5 | In task1, piece_rate versus lottery on score, for full sample | p. 19 ✓ “In particular, neither the tournament nor the piece-rate scheme is associated with changes in the final score assigned to the text (column 1)” |
-| E19 | T1 | T4 vs C2 | chars | full sample |  | other |  | Table 5 | In task1, tournament versus lottery on chars, for full sample | p. 19 ✓ “Similarly, the amount of text produced, measured by the number of characters (column 2), does not vary across incentive schemes.” |
-| E20 | T1 | T5 vs C2 | chars | full sample |  | other |  | Table 5 | In task1, piece_rate versus lottery on chars, for full sample | p. 19 ✓ “Similarly, the amount of text produced, measured by the number of characters (column 2), does not vary across incentive schemes.” |
-| E22 | T1 | T1 vs C | chars | full sample |  | ai_vs_no_ai |  | Table 5 | In task1, ai versus no_ai on chars, for full sample | p. 19 ✓ “The table reports regressions where the baseline category is the lottery scheme... amount of text produced, measured by the number of characters (column 2)” |
-| E23 | T1 | T6 vs C3 | ai_use | full sample |  | other |  | Table 5 | In task1, ai_tournament versus ai_lottery on ai_use, for full sample | p. 19 ✓ “Columns (4)–(8) show that the probability of using AI... do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E24 | T1 | T7 vs C3 | ai_use | full sample |  | other |  | Table 5 | In task1, ai_piece_rate versus ai_lottery on ai_use, for full sample | p. 19 ✓ “Columns (4)–(8) show that the probability of using AI... do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E25 | T1 | T6 vs C3 | queries | full sample |  | other |  | Table 5 | In task1, ai_tournament versus ai_lottery on queries, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... number of queries filled... do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E26 | T1 | T7 vs C3 | queries | full sample |  | other |  | Table 5 | In task1, ai_piece_rate versus ai_lottery on queries, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... number of queries filled... do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E27 | T1 | T6 vs C3 | similarity | full sample |  | other |  | Table 5 | In task1, ai_tournament versus ai_lottery on similarity, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... similarity between AI-generated content and the final text... do not substantially vary across the incentive schemes” |
-| E28 | T1 | T7 vs C3 | similarity | full sample |  | other |  | Table 5 | In task1, ai_piece_rate versus ai_lottery on similarity, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... similarity between AI-generated content and the final text... do not substantially vary across the incentive schemes” |
-| E29 | T1 | T6 vs C3 | idea_request | full sample |  | other |  | Table 5 | In task1, ai_tournament versus ai_lottery on idea_request, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... likelihood of requesting ideas from AI do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E30 | T1 | T7 vs C3 | idea_request | full sample |  | other |  | Table 5 | In task1, ai_piece_rate versus ai_lottery on idea_request, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... likelihood of requesting ideas from AI do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E31 | T1 | T6 vs C3 | idea_request_index | full sample |  | other |  | Table 5 | In task1, ai_tournament versus ai_lottery on idea_request_index, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... likelihood of requesting ideas from AI do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E32 | T1 | T7 vs C3 | idea_request_index | full sample |  | other |  | Table 5 | In task1, ai_piece_rate versus ai_lottery on idea_request_index, for full sample | p. 19 ✓ “Columns (4)–(8) show that the... likelihood of requesting ideas from AI do not substantially vary across the incentive schemes introduced in our experiment.” |
-| E33 | T1 | T1 vs T1 | similarity | AI-first keywords |  | association |  | Table 1 (p. 53) | In task1, ai versus ai on similarity, for AI-first keywords | p. 53 ✓ “This table replicates the econometric approach of Table 3 in the main paper using the behavioral indicators of AI reliance AI-first keywords and User-first keywords” |
-| E34 | T1 | T1 vs T1 | similarity | User-first keywords |  | association |  | Table 1 (p. 53) | In task1, ai versus ai on similarity, for User-first keywords | p. 53 ✓ “This table replicates the econometric approach of Table 3 in the main paper using the behavioral indicators of AI reliance AI-first keywords and User-first keywords” |
-| E35 | T1 | T1 vs T1 | score | AI-first keywords |  | association |  | Table 1 (p. 53) | In task1, ai versus ai on score, for AI-first keywords | p. 53 ✓ “This table replicates the econometric approach of Table 3 in the main paper using the behavioral indicators of AI reliance AI-first keywords and User-first keywords” |
-| E36 | T1 | T1 vs T1 | score | User-first keywords |  | association |  | Table 1 (p. 53) | In task1, ai versus ai on score, for User-first keywords | p. 53 ✓ “This table replicates the econometric approach of Table 3 in the main paper using the behavioral indicators of AI reliance AI-first keywords and User-first keywords” |
-| E37 | T1 | C vs C | score | Number of characters |  | association |  | Table 2 | In task1, no_ai versus no_ai on score, for Number of characters | p. 12 ✓ “Columns (4) and (5) estimate the same specification separately for the no-AI and AI samples... positive effect of writing length on performance” |
-| E38 | T1 | T1 vs T1 | score | Number of characters |  | association |  | Table 2 | In task1, ai versus ai on score, for Number of characters | p. 12 ✓ “Columns (4) and (5) estimate the same specification separately for the no-AI and AI samples... positive effect of writing length on performance disappears when AI is available.” |
-| E39 | T1 | C vs C | score | DAT score |  | association |  | Table 2 | In task1, no_ai versus no_ai on score, for DAT score | p. 12 ✓ “only in the no-AI sample we do observe a significant inverted-U relationship between performance and baseline creative potential, measured by the DAT score.” |
-| E40 | T1 | T1 vs T1 | score | DAT score |  | association |  | Table 2 | In task1, ai versus ai on score, for DAT score | p. 13 ✓ “AI assistance attenuates the relationship between individual baseline creative potential and creative performance.” |
+| est_ai_vs_noai_score | T1 | T1 vs C | out_score | full sample |  | ai_vs_no_ai |  | Table 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 11 ✓ “Column (1) shows that allowing participants to access AI improves performance.” |
+| est_ai_use_vs_noai_score | T1 | T1 vs C | out_score | Active AI users |  | ai_vs_no_ai |  | Table 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score, for Active AI users. | p. 12 ✓ “Participants who used the AI obtain significantly higher scores” |
+| est_ai_nouse_vs_noai_score | T1 | T1 vs C | out_score | AI non-users |  | ai_vs_no_ai |  | Table 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score, for AI non-users. | p. 12 ✓ “participants who had access to AI but did not submit any queries show no performance advantage relative to the no-AI group.” |
+| est_queries_score | T1 | T1 vs C | out_score | full sample |  | ai_vs_no_ai |  | Table 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 12 ✓ “Column (3) further examines how the intensity of AI interaction relates to performance, using Number of queries filled as a measure of usage intensity.” |
+| est_tourn_vs_lottery_score | T1 | T2 vs C2 | out_score | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Average creativity score. | p. 19 ✓ “neither the tournament nor the piece-rate scheme is associated with changes in the final score assigned to the text (column 1)” |
+| est_piece_vs_lottery_score | T1 | T3 vs C2 | out_score | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Average creativity score. | p. 19 ✓ “The table reports regressions where the baseline category is the lottery scheme” |
+| est_tourn_vs_lottery_length | T1 | T2 vs C2 | out_length | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Number of characters. | p. 19 ✓ “amount of text produced, measured by the number of characters (column 2), does not vary across incentive schemes.” |
+| est_piece_vs_lottery_length | T1 | T3 vs C2 | out_length | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Number of characters. | p. 19 ✓ “Table 5 examines whether the incentive structure under which participants perform the creative task affects creative outcomes” |
+| est_tourn_vs_lottery_dat | T1 | T2 vs C2 | out_dat | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on DAT score. | p. 19 ✓ “neither the tournament nor the piece-rate scheme is associated with changes in the final score assigned to the text (column 1) or the DAT creativity score (column 3).” |
+| est_piece_vs_lottery_dat | T1 | T3 vs C2 | out_dat | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on DAT score. | p. 19 ✓ “coefficients associated with the tournament and piece-rate schemes capture deviations from a condition in which remuneration is independent of performance.” |
+| est_tourn_vs_lottery_ai_use | T1 | T2 vs C2 | out_ai_use | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on AI (use). | p. 19 ✓ “Columns (4)–(8) show that the probability of using AI... do not substantially vary across the incentive schemes” |
+| est_piece_vs_lottery_ai_use | T1 | T3 vs C2 | out_ai_use | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on AI (use). | p. 19 ✓ “find little evidence that incentive schemes systematically affect how participants interact with AI.” |
+| est_tourn_vs_lottery_queries | T1 | T2 vs C2 | out_queries | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Number of queries filled. | p. 19 ✓ “the number of queries filled... do not substantially vary across the incentive schemes introduced in our experiment.” |
+| est_piece_vs_lottery_queries | T1 | T3 vs C2 | out_queries | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Number of queries filled. | p. 19 ✓ “decision to rely on AI support is largely driven by individual strategies or task-related considerations rather than by the external incentive environment.” |
+| est_tourn_vs_lottery_similarity | T1 | T2 vs C2 | out_similarity | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Similarity. | p. 19 ✓ “the similarity between AI-generated content and the final text... do not substantially vary across the incentive schemes” |
+| est_piece_vs_lottery_similarity | T1 | T3 vs C2 | out_similarity | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Similarity. | p. 19 ✓ “participants do not appear to substitute AI support for effort more aggressively when facing stronger incentives” |
+| est_tourn_vs_lottery_idea_req | T1 | T2 vs C2 | out_idea_req | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Idea request. | p. 19 ✓ “likelihood of requesting ideas from AI do not substantially vary across the incentive schemes introduced in our experiment.” |
+| est_piece_vs_lottery_idea_req | T1 | T3 vs C2 | out_idea_req | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Idea request. | p. 19 ✓ “nor do they increase AI use to gain a competitive advantage.” |
+| est_tourn_vs_lottery_idea_req_idx | T1 | T2 vs C2 | out_idea_req_idx | full sample |  | other |  | Table 5 | In Creative Writing Task, Tournament versus Lottery on Idea request index. | p. 20 ✓ “Effects of the incentive scheme: outcomes, writing behavior, and AI-related measures” |
+| est_piece_vs_lottery_idea_req_idx | T1 | T3 vs C2 | out_idea_req_idx | full sample |  | other |  | Table 5 | In Creative Writing Task, Piece-Rate versus Lottery on Idea request index. | p. 20 ✓ “The omitted baseline incentive scheme category is Lottery.” |
+| est_idea_req_similarity | T1 | T1 vs C | out_similarity | full sample |  | association |  | Table 3, Figure 2 | In Creative Writing Task, AI Access versus No AI on Similarity. | p. 14 ✓ “AI-supported ideation significantly increases reliance on AI-generated content.” |
+| est_idea_req_idx_similarity | T1 | T1 vs C | out_similarity | full sample |  | association |  | Table 3 | In Creative Writing Task, AI Access versus No AI on Similarity. | p. 16 ✓ “higher ideation intensity significantly increases Similarity” |
+| est_resid_queries_similarity | T1 | T1 vs C | out_similarity | full sample |  | ai_vs_no_ai |  | Table 3 | In Creative Writing Task, AI Access versus No AI on Similarity. | p. 14 ✓ “The residualized number of queries, which captures AI interaction intensity orthogonal to the ideation decision, has a positive and statistically significant effect on Similarity” |
+| est_similarity_score | T1 | T1 vs C | out_score | full sample |  | ai_vs_no_ai |  | Table 3, Figure 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 16 ✓ “Similarity has a positive and statistically significant effect on performance” |
+| est_idea_req_score | T1 | T1 vs C | out_score | full sample |  | association |  | Table 3, Figure 2 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 16 ✓ “the direct effect of requesting ideas from AI on performance vanishes.” |
+| est_idea_req_idx_score | T1 | T1 vs C | out_score | full sample |  | association |  | Table 3 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 16 ✓ “As in the binary specification, there is no direct effect of ideation intensity on performance.” |
+| est_resid_queries_score | T1 | T1 vs C | out_score | full sample |  | ai_vs_no_ai |  | Table 3 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 16 ✓ “The residualized number of queries has a positive effect on creativity scores” |
+| est_ai_first_similarity | T1 | T1 vs C | out_similarity | full sample |  | association |  | Table 1 | In Creative Writing Task, AI Access versus No AI on Similarity. | p. 53 ✓ “Table 1 (p. 53): SEMs: ideation and execution... Panel A: Mediator equation (Similarity)... AI-first keywords” |
+| est_user_first_similarity | T1 | T1 vs C | out_similarity | full sample |  | association |  | Table 1 | In Creative Writing Task, AI Access versus No AI on Similarity. | p. 53 ✓ “User-first keywords” |
+| est_ai_first_score | T1 | T1 vs C | out_score | full sample |  | association |  | Table 1 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 53 ✓ “Table 1 (p. 53): SEMs: ideation and execution... Panel B: Outcome equation (Average score)... AI-first keywords” |
+| est_user_first_score | T1 | T1 vs C | out_score | full sample |  | association |  | Table 1 | In Creative Writing Task, AI Access versus No AI on Average creativity score. | p. 53 ✓ “User-first keywords” |
 
 ## b. The exhibits as printed
 
@@ -345,412 +333,344 @@ Path diagram illustrating the mediation model.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In task1, ai versus no_ai on score, for full sample
+### est_ai_vs_noai_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_1 | main | Table 2, col (1), row AI | OLS, full sample |  |  |  |  |  |  | 360 | 0.299* | 0.299 | mean_difference | points | 0.131 |  |  |  |  |  | p. 13 ✗ “AI 0.299*” | p. 15 ✓ “IN CREATIVE TASKS access is positive and statistically significant, indicating that participants assigned to AI treatments receive higher creativity scores than those in the no-AI conditions” |
-| est_E1_2 | robustness | Table 5, col Score (OLS) (1), row AI | OLS, full sample, controlling for incentive schemes |  |  |  |  |  |  | 360 | 0.398** | 0.398 | mean_difference | points | 0.139 |  |  |  |  |  | p. 20 ✗ “AI 0.398**” |  |
+| est_ai_vs_noai_score_main | main | Table 2, col AI=0 (1), row AI | OLS with robust standard errors |  |  |  |  |  |  | 360 | 0.299* | 0.299 | regression_coefficient | outcome_units | 0.131 |  |  |  |  |  | p. 14 ✓ “Column (1) shows that allowing participants to access AI improves performance. The coefficient on AI access is positive and statistically significant” |  |
+| est_ai_vs_noai_score_rob | robustness | Table 5, col Score (OLS) (1), row AI | OLS with robust standard errors, controlling for incentive scheme |  |  |  |  |  |  | 360 | 0.398** | 0.398 | regression_coefficient | outcome_units | 0.139 |  |  |  |  |  | p. 23 ✓ “AI \| 0.398**” |  |
 
-*Why est_E1_1 is the main estimate:* Column (1) shows that allowing participants to access AI improves performance.
+*Why est_ai_vs_noai_score_main is the main estimate:* This is the primary specification in the main results table establishing the overall effect of AI access.
 
-### E2 — In task1, ai_use versus no_ai on score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | Table 2, col (2), row AI (use) | OLS, full sample, active AI use dummy |  |  |  |  |  |  | 360 | 0.411** | 0.411 | mean_difference | points | 0.138 |  |  |  |  |  | p. 13 ✓ “AI (use) 0.411**” | p. 12 ✓ “Participants who used the AI obtain significantly higher scores” |
-
-*Why est_E2_1 is the main estimate:* The improvement in performance is entirely driven by active use.
-
-### E3 — In task1, ai_no_use versus no_ai on score, for full sample
+### est_ai_use_vs_noai_score — In Creative Writing Task, AI Access versus No AI on Average creativity score, for Active AI users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_1 | main | Table 2, col (2), row AI (no use) | OLS, full sample, inactive AI use dummy |  |  |  |  |  |  | 360 | -0.082 | -0.082 | mean_difference | points | 0.231 |  |  |  |  |  | p. 13 ✓ “AI (no use) -0.082” | p. 12 ✓ “whereas participants who had access to AI but did not submit any queries show no performance advantage relative to the no-AI group.” |
+| est_ai_use_vs_noai_score_main | main | Table 2, col AI=0 (2), row AI (use) | OLS with robust standard errors |  |  |  |  |  |  | 360 | 0.411** | 0.411 | regression_coefficient | outcome_units | 0.138 |  |  |  |  |  | p. 13 ✓ “AI (use) \|  \| 0.411** \|  \|  \|  \|” |  |
 
-*Why est_E3_1 is the main estimate:* Participants who had access to AI but did not submit any queries show no performance advantage.
+*Why est_ai_use_vs_noai_score_main is the main estimate:* The only specification provided for the effect on active users vs no AI.
 
-### E4 — In task1, ai versus ai on score, for interaction intensity
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4_1 | main | Table 2, col (3), row Number of queries filled | OLS, full sample |  |  |  |  |  |  | 360 | 0.269*** | 0.269 | regression_coefficient | points per query | 0.063 |  |  |  |  |  | p. 13 ✓ “Number of queries filled 0.269***” | p. 12 ✓ “The positive coefficient on the linear term and negative coefficient on its squared term, both highly significant, reveal a concave relationship between interaction intensity and creative performance” |
-| est_E4_2 | robustness | Table 2, col (5), row Number of queries filled | OLS, AI sample only |  |  |  |  |  |  | 212 | 0.267*** | 0.267 | regression_coefficient | points per query | 0.062 |  |  |  |  |  | p. 13 ✓ “of queries filledindicate” |  |
-
-*Why est_E4_1 is the main estimate:* Examines how the intensity of AI interaction relates to performance.
-
-### E5 — In task1, ai versus ai on similarity, for Idea request
+### est_ai_nouse_vs_noai_score — In Creative Writing Task, AI Access versus No AI on Average creativity score, for AI non-users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_1 | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request | SEM mediator equation, Extended Direct |  |  |  |  |  |  | 212 | 0.303*** | 0.303 | regression_coefficient | index | 0.028 |  |  |  |  |  | p. 18 ✓ “Idea request 0.303***” | p. 14 ✓ “Focusing on the extended specification with the binary idea request measure, AI-supported ideation significantly increases reliance on AI-generated content.” |
+| est_ai_nouse_vs_noai_score_main | main | Table 2, col AI=0 (2), row AI (no use) | OLS with robust standard errors |  |  |  |  |  |  | 360 | -0.082 | -0.082 | regression_coefficient | outcome_units | 0.231 |  |  |  |  |  | p. 13 ✓ “AI (no use) \| -0.082” |  |
 
-*Why est_E5_1 is the main estimate:* The extended specification with the binary idea request measure is highlighted in the text.
+*Why est_ai_nouse_vs_noai_score_main is the main estimate:* The only specification provided for the effect of having AI access but not using it.
 
-### E6 — In task1, ai versus ai on similarity, for Idea request index
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_1 | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Idea request index | SEM mediator equation, Extended Direct |  |  |  |  |  |  | 212 | 0.446*** | 0.446 | regression_coefficient | index | 0.034 |  |  |  |  |  | p. 10 ✓ “Idea request index” | p. 16 ✓ “In the extended specification, higher ideation intensity significantly increases Similarity” |
-
-*Why est_E6_1 is the main estimate:* Extended specification highlighted in the text for continuous ideation support.
-
-### E7 — In task1, ai versus ai on score, for Similarity
+### est_queries_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_1 | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Similarity | SEM outcome equation, Extended Direct |  |  |  |  |  |  | 212 | 0.848* | 0.848 | regression_coefficient | points | 0.431 |  |  |  |  |  | p. 18 ✓ “Similarity 0.848*” | p. 16 ✓ “In the extended specification, Similarity has a positive and statistically significant effect on performance” |
+| est_queries_score_main | main | Table 2, col AI=0 (3), row Number of queries filled | OLS with quadratic term, full sample |  |  |  |  |  |  | 360 | 0.269*** | 0.269 | regression_coefficient | outcome_units | 0.063 |  |  |  |  |  | p. 13 ✓ “Number of queries filled \| 0.269***” |  |
+| est_queries_score_supp | supporting | Table 2, col AI=1 (5), row Number of queries filled | OLS with quadratic term, AI sample only |  |  |  |  |  |  | 212 | 0.267*** | 0.267 | regression_coefficient | outcome_units | 0.062 |  |  |  |  |  | p. 13 ✓ “Number of queries filled \| 0.267***” |  |
 
-*Why est_E7_1 is the main estimate:* In the extended specification, Similarity has a positive and statistically significant effect on performance.
+*Why est_queries_score_main is the main estimate:* The full sample regression estimating the association between queries and score.
 
-### E8 — In task1, ai versus ai on score, for Idea request
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_1 | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Idea request | SEM outcome equation, Extended Direct |  |  |  |  |  |  | 212 | 0.188 | 0.188 | regression_coefficient | points | 0.237 |  |  |  |  |  | p. 16 ✓ “Idea request 0.188” | p. 16 ✓ “Once Similarity is taken into account, the direct effect of requesting ideas from AI on performance vanishes.” |
-| est_E8_2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Idea request | SEM outcome equation, Extended Indirect |  |  |  |  |  |  | 212 | 0.257 | 0.257 | regression_coefficient | points | 0.134 |  |  |  |  |  | p. 18 ✓ “Idea request 0.257” | p. 16 ✓ “By contrast, the indirect effect operating through Similarity is positive and statistically significant” |
-
-*Why est_E8_1 is the main estimate:* The direct effect vanishes once Similarity is accounted for.
-
-### E9 — In task1, ai versus ai on score, for Idea request index
+### est_tourn_vs_lottery_score — In Creative Writing Task, Tournament versus Lottery on Average creativity score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_col7 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Idea request index | Parsimonious Direct |  |  |  |  |  |  | 212 | 0.278 | 0.278 | regression_coefficient |  | 0.31 |  |  |  |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” |  |
-| E9_col8 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Idea request index | Parsimonious Indirect |  |  |  |  |  |  | 212 | 0.431* | 0.431 | regression_coefficient |  | 0.197 |  |  | * |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” |  |
-| E9_col9 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Idea request index | Parsimonious Total |  |  |  |  |  |  | 212 | 0.709** | 0.709 | regression_coefficient |  | 0.238 |  |  | ** |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” |  |
-| E9_col10 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Idea request index | Extended Direct |  |  |  |  |  |  | 212 | 0.301 | 0.301 | regression_coefficient |  | 0.31 |  |  |  |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” | p. 16 ✓ “As in the binary specification, there is no direct effect of ideation intensity on performance.” |
-| E9_col11 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Idea request index | Extended Indirect |  |  |  |  |  |  | 212 | 0.416* | 0.416 | regression_coefficient |  | 0.199 |  |  | * |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” | p. 16 ✓ “In the extended specification, higher ideation intensity significantly increases Similarity, and the indirect effect on performance through AI-generated content remains positive and statistically significant.” |
-| E9_col12 | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Idea request index | Extended Total |  |  |  |  |  |  | 212 | 0.718** | 0.718 | regression_coefficient |  | 0.24 |  |  | ** |  |  | p. 15 ✓ “Idea request index \| \| \| \| \| \| \| 0.278 \| 0.431* \| 0.709** \| 0.301 \| 0.416* \| 0.718**” | p. 16 ✓ “When AI-supported ideation is measured using the continuous variable Idea Request Index, the results are consistent with those reported above.” |
+| est_tourn_vs_lottery_score_main | main | Table 5, col Score (OLS) (1), row Tournament | OLS with robust standard errors |  | 5.681 |  |  |  |  | 360 | 0.103 | 0.103 | regression_coefficient | outcome_units | 0.17 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103” |  |
 
-*Why E9_col12 is the main estimate:* Preferred extended specification total effect
+*Why est_tourn_vs_lottery_score_main is the main estimate:* The primary regression for comparing the incentive scheme effect on scores.
 
-### E10 — In task1, ai versus ai on similarity, for Residualized number of queries
+### est_piece_vs_lottery_score — In Creative Writing Task, Piece-Rate versus Lottery on Average creativity score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_col1 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Residualized number of queries | Parsimonious Direct with Idea request |  |  |  |  |  |  | 212 | 0.089*** | 0.089 | regression_coefficient |  | 0.007 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.089*** \| \| \| 0.089*** \| \| \| 0.078*** \| \| \| 0.078*** \| \|” |  |
-| E10_col4 | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Residualized number of queries | Extended Direct with Idea request |  |  |  |  |  |  | 212 | 0.089*** | 0.089 | regression_coefficient |  | 0.007 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.089*** \| \| \| 0.089*** \| \| \| 0.078*** \| \| \| 0.078*** \| \|” | p. 14 ✓ “The residualized number of queries, which captures AI interaction intensity orthogonal to the ideation decision, has a positive and statistically significant effect on Similarity” |
-| E10_col7 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Residualized number of queries | Parsimonious Direct with Idea request index |  |  |  |  |  |  | 212 | 0.078*** | 0.078 | regression_coefficient |  | 0.008 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.089*** \| \| \| 0.089*** \| \| \| 0.078*** \| \| \| 0.078*** \| \|” |  |
-| E10_col10 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Residualized number of queries | Extended Direct with Idea request index |  |  |  |  |  |  | 212 | 0.078*** | 0.078 | regression_coefficient |  | 0.007 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.089*** \| \| \| 0.089*** \| \| \| 0.078*** \| \| \| 0.078*** \| \|” |  |
+| est_piece_vs_lottery_score_main | main | Table 5, col Score (OLS) (1), row Piece Rate | OLS with robust standard errors |  | 5.681 |  |  |  |  | 360 | -0.045 | -0.045 | regression_coefficient | outcome_units | 0.173 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045” |  |
 
-*Why E10_col4 is the main estimate:* Preferred extended specification direct effect, explicitly discussed in text
+*Why est_piece_vs_lottery_score_main is the main estimate:* The primary regression for comparing the incentive scheme effect on scores.
 
-### E11 — In task1, ai versus ai on score, for Residualized number of queries
+### est_tourn_vs_lottery_length — In Creative Writing Task, Tournament versus Lottery on Number of characters.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_col1 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Residualized number of queries | Parsimonious Direct with Idea request |  |  |  |  |  |  | 212 | 0.123* | 0.123 | regression_coefficient |  | 0.057 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Residualized number of queries | Parsimonious Indirect with Idea request |  |  |  |  |  |  | 212 | 0.078* | 0.078 | regression_coefficient |  | 0.038 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col3 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Residualized number of queries | Parsimonious Total with Idea request |  |  |  |  |  |  | 212 | 0.201*** | 0.201 | regression_coefficient |  | 0.045 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col4 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Residualized number of queries | Extended Direct with Idea request |  |  |  |  |  |  | 212 | 0.122* | 0.122 | regression_coefficient |  | 0.056 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col5 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Residualized number of queries | Extended Indirect with Idea request |  |  |  |  |  |  | 212 | 0.076 | 0.076 | regression_coefficient |  | 0.039 |  |  |  |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col6 | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Residualized number of queries | Extended Total with Idea request |  |  |  |  |  |  | 212 | 0.198*** | 0.198 | regression_coefficient |  | 0.045 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” | p. 16 ✓ “The residualized number of queries has a positive effect on creativity scores” |
-| E11_col7 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Residualized number of queries | Parsimonious Direct with Idea request index |  |  |  |  |  |  | 212 | 0.109* | 0.109 | regression_coefficient |  | 0.054 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col8 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Residualized number of queries | Parsimonious Indirect with Idea request index |  |  |  |  |  |  | 212 | 0.074* | 0.074 | regression_coefficient |  | 0.034 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col9 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Residualized number of queries | Parsimonious Total with Idea request index |  |  |  |  |  |  | 212 | 0.183*** | 0.183 | regression_coefficient |  | 0.044 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col10 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Residualized number of queries | Extended Direct with Idea request index |  |  |  |  |  |  | 212 | 0.107* | 0.107 | regression_coefficient |  | 0.054 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col11 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Residualized number of queries | Extended Indirect with Idea request index |  |  |  |  |  |  | 212 | 0.073* | 0.073 | regression_coefficient |  | 0.034 |  |  | * |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
-| E11_col12 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Residualized number of queries | Extended Total with Idea request index |  |  |  |  |  |  | 212 | 0.180*** | 0.18 | regression_coefficient |  | 0.044 |  |  | *** |  |  | p. 15 ✓ “Residualized number of queries \| 0.123* \| 0.078* \| 0.201*** \| 0.122* \| 0.076 \| 0.198*** \| 0.109* \| 0.074* \| 0.183*** \| 0.107* \| 0.073* \| 0.180***” |  |
+| est_tourn_vs_lottery_length_main | main | Table 5, col Number of characters (OLS) (2), row Tournament | OLS with robust standard errors |  | 893.283 |  |  |  |  | 360 | 13.106 | 13.106 | regression_coefficient | outcome_units | 33.999 |  |  |  |  |  | p. 23 ✓ “Tournament \| 13.106” |  |
 
-*Why E11_col6 is the main estimate:* Preferred extended specification total effect, discussed in text
+*Why est_tourn_vs_lottery_length_main is the main estimate:* The primary regression for comparing the incentive scheme effect on length.
 
-### E12 — In task1, ai versus ai on ai_use, for Individual characteristics
+### est_piece_vs_lottery_length — In Creative Writing Task, Piece-Rate versus Lottery on Number of characters.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_1 | main | Table 4, col AI (use) (Probit AME) (1), row Number of books owned | Probit AME |  |  |  |  |  |  | 212 | -0.069* | -0.069 | regression_coefficient | probability | 0.028 |  |  |  |  |  | p. 18 ✓ “Number of books owned -0.069*” | p. 2 ✓ “cultural capital (proxied by books owned) predicts lower AI use” |
-| est_E12_2 | supporting | Table 4, col AI (use) (Probit AME) (1), row AI exposure | Probit AME |  |  |  |  |  |  | 212 | 0.045* | 0.045 | regression_coefficient | probability | 0.02 |  |  |  |  |  | p. 18 ✓ “AI exposure 0.045*” | p. 2 ✓ “while prior AI exposure predicts higher use” |
+| est_piece_vs_lottery_length_main | main | Table 5, col Number of characters (OLS) (2), row Piece Rate | OLS with robust standard errors |  | 893.283 |  |  |  |  | 360 | 18.290 | 18.29 | regression_coefficient | outcome_units | 40.661 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| 18.290” |  |
 
-*Why est_E12_1 is the main estimate:* Cultural capital predicts lower AI use.
+*Why est_piece_vs_lottery_length_main is the main estimate:* The primary regression for comparing the incentive scheme effect on length.
 
-### E13 — In task1, ai versus ai on queries, for Individual characteristics
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_male | supporting | Table 4, col Number of queries filled (Oprobit) (2), row Male | Male |  |  |  |  |  |  | 212 | 0.084 | 0.084 | regression_coefficient |  | 0.152 |  |  |  |  |  | p. 18 ✓ “Male \| 0.028 \| 0.084 \| 0.006 \| 0.037 \| 0.054” |  |
-| E13_dat | supporting | Table 4, col Number of queries filled (Oprobit) (2), row DAT score | DAT score |  |  |  |  |  |  | 212 | 0.250 | 0.25 | regression_coefficient |  | 0.47 |  |  |  |  |  | p. 18 ✓ “DAT score \| 0.218 \| 0.250 \| 0.068 \| 0.335* \| 0.252” |  |
-| E13_books | main | Table 4, col Number of queries filled (Oprobit) (2), row Number of books owned | Number of books owned |  |  |  |  |  |  | 212 | -0.151* | -0.151 | regression_coefficient |  | 0.074 |  |  | * |  |  | p. 18 ✓ “Number of books owned \| -0.069* \| -0.151* \| -0.052** \| -0.066* \| -0.060*” | p. 2 ✓ “cultural capital (proxied by books owned) predicts lower AI use” |
-| E13_ai_exp | supporting | Table 4, col Number of queries filled (Oprobit) (2), row AI exposure | AI exposure |  |  |  |  |  |  | 212 | 0.202*** | 0.202 | regression_coefficient |  | 0.054 |  |  | *** |  |  | p. 18 ✓ “AI exposure \| 0.045* \| 0.202*** \| 0.063*** \| 0.045 \| 0.044*” | p. 2 ✓ “while prior AI exposure predicts higher use” |
-
-*Why E13_books is the main estimate:* Explicitly highlighted in the text
-
-### E14 — In task1, ai versus ai on similarity, for Individual characteristics
+### est_tourn_vs_lottery_dat — In Creative Writing Task, Tournament versus Lottery on DAT score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_male | supporting | Table 4, col Similarity (OLS) (3), row Male | Male |  |  |  |  |  |  | 212 | 0.006 | 0.006 | regression_coefficient |  | 0.04 |  |  |  |  |  | p. 18 ✓ “Male \| 0.028 \| 0.084 \| 0.006 \| 0.037 \| 0.054” |  |
-| E14_dat | supporting | Table 4, col Similarity (OLS) (3), row DAT score | DAT score |  |  |  |  |  |  | 212 | 0.068 | 0.068 | regression_coefficient |  | 0.12 |  |  |  |  |  | p. 18 ✓ “DAT score \| 0.218 \| 0.250 \| 0.068 \| 0.335* \| 0.252” |  |
-| E14_books | main | Table 4, col Similarity (OLS) (3), row Number of books owned | Number of books owned |  |  |  |  |  |  | 212 | -0.052** | -0.052 | regression_coefficient |  | 0.019 |  |  | ** |  |  | p. 18 ✓ “Number of books owned \| -0.069* \| -0.151* \| -0.052** \| -0.066* \| -0.060*” | p. 18 ✓ “cultural capital... is negatively associated with all measures of AI use” |
-| E14_ai_exp | supporting | Table 4, col Similarity (OLS) (3), row AI exposure | AI exposure |  |  |  |  |  |  | 212 | 0.063*** | 0.063 | regression_coefficient |  | 0.014 |  |  | *** |  |  | p. 18 ✓ “AI exposure \| 0.045* \| 0.202*** \| 0.063*** \| 0.045 \| 0.044*” | p. 18 ✓ “prior exposure to AI technologies... is positively associated with all dimensions of AI use” |
+| est_tourn_vs_lottery_dat_main | main | Table 5, col DAT score (OLS) (3), row Tournament | OLS with robust standard errors |  | 83.76 |  |  |  |  | 360 | -0.133 | -0.133 | regression_coefficient | outcome_units | 0.664 |  |  |  |  |  | p. 23 ✓ “Tournament \| -0.133” |  |
 
-*Why E14_books is the main estimate:* Explicitly highlighted in the text
+*Why est_tourn_vs_lottery_dat_main is the main estimate:* The primary regression for comparing the incentive scheme effect on DAT.
 
-### E15 — In task1, ai versus ai on idea_request, for Individual characteristics
+### est_piece_vs_lottery_dat — In Creative Writing Task, Piece-Rate versus Lottery on DAT score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_male | supporting | Table 4, col Idea request (Probit AME) (4), row Male | Male |  |  |  |  |  |  | 212 | 0.037 | 0.037 | regression_coefficient |  | 0.068 |  |  |  |  |  | p. 18 ✓ “Male \| 0.028 \| 0.084 \| 0.006 \| 0.037 \| 0.054” |  |
-| E15_dat | supporting | Table 4, col Idea request (Probit AME) (4), row DAT score | DAT score |  |  |  |  |  |  | 212 | 0.335* | 0.335 | regression_coefficient |  | 0.154 |  |  | * |  |  | p. 18 ✓ “DAT score \| 0.218 \| 0.250 \| 0.068 \| 0.335* \| 0.252” |  |
-| E15_books | main | Table 4, col Idea request (Probit AME) (4), row Number of books owned | Number of books owned |  |  |  |  |  |  | 212 | -0.066* | -0.066 | regression_coefficient |  | 0.033 |  |  | * |  |  | p. 18 ✓ “Number of books owned \| -0.069* \| -0.151* \| -0.052** \| -0.066* \| -0.060*” | p. 18 ✓ “cultural capital... is negatively associated with all measures of AI use” |
-| E15_ai_exp | supporting | Table 4, col Idea request (Probit AME) (4), row AI exposure | AI exposure |  |  |  |  |  |  | 212 | 0.045 | 0.045 | regression_coefficient |  | 0.025 |  |  |  |  |  | p. 18 ✓ “AI exposure \| 0.045* \| 0.202*** \| 0.063*** \| 0.045 \| 0.044*” | p. 18 ✓ “prior exposure to AI technologies... is positively associated with all dimensions of AI use” |
+| est_piece_vs_lottery_dat_main | main | Table 5, col DAT score (OLS) (3), row Piece Rate | OLS with robust standard errors |  | 83.76 |  |  |  |  | 360 | -0.600 | -0.6 | regression_coefficient | outcome_units | 0.684 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.600” |  |
 
-*Why E15_books is the main estimate:* Explicitly highlighted in the text
+*Why est_piece_vs_lottery_dat_main is the main estimate:* The primary regression for comparing the incentive scheme effect on DAT.
 
-### E16 — In task1, ai versus ai on idea_request_index, for Individual characteristics
+### est_tourn_vs_lottery_ai_use — In Creative Writing Task, Tournament versus Lottery on AI (use).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_male | supporting | Table 4, col Idea request index (OLS) (5), row Male | Male |  |  |  |  |  |  | 212 | 0.054 | 0.054 | regression_coefficient |  | 0.059 |  |  |  |  |  | p. 18 ✓ “Male \| 0.028 \| 0.084 \| 0.006 \| 0.037 \| 0.054” |  |
-| E16_dat | supporting | Table 4, col Idea request index (OLS) (5), row DAT score | DAT score |  |  |  |  |  |  | 212 | 0.252 | 0.252 | regression_coefficient |  | 0.128 |  |  |  |  |  | p. 18 ✓ “DAT score \| 0.218 \| 0.250 \| 0.068 \| 0.335* \| 0.252” |  |
-| E16_books | main | Table 4, col Idea request index (OLS) (5), row Number of books owned | Number of books owned |  |  |  |  |  |  | 212 | -0.060* | -0.06 | regression_coefficient |  | 0.03 |  |  | * |  |  | p. 18 ✓ “Number of books owned \| -0.069* \| -0.151* \| -0.052** \| -0.066* \| -0.060*” | p. 18 ✓ “cultural capital... is negatively associated with all measures of AI use” |
-| E16_ai_exp | supporting | Table 4, col Idea request index (OLS) (5), row AI exposure | AI exposure |  |  |  |  |  |  | 212 | 0.044* | 0.044 | regression_coefficient |  | 0.02 |  |  | * |  |  | p. 18 ✓ “AI exposure \| 0.045* \| 0.202*** \| 0.063*** \| 0.045 \| 0.044*” | p. 18 ✓ “prior exposure to AI technologies... is positively associated with all dimensions of AI use” |
+| est_tourn_vs_lottery_ai_use_main | main | Table 5, col AI (use) (Probit AME) (4), row Tournament | Probit AME with robust standard errors |  |  |  |  |  |  | 212 | 0.028 | 0.028 | regression_coefficient | outcome_units | 0.066 |  |  |  |  |  | p. 23 ✓ “Tournament \| 0.028” |  |
 
-*Why E16_books is the main estimate:* Explicitly highlighted in the text
+*Why est_tourn_vs_lottery_ai_use_main is the main estimate:* The primary regression estimating the effect of incentive scheme on AI use.
 
-### E17 — In task1, tournament versus lottery on score, for full sample
+### est_piece_vs_lottery_ai_use — In Creative Writing Task, Piece-Rate versus Lottery on AI (use).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_1 | main | Table 5, col Score (OLS) (1), row Tournament | OLS, relative to Lottery baseline |  |  |  |  |  |  | 360 | 0.103 | 0.103 | mean_difference | points | 0.17 |  |  |  |  |  | p. 20 ✓ “Tournament 0.103” | p. 19 ✓ “neither the tournament nor the piece-rate scheme is associated with changes in the final score” |
-| est_E17_2 | robustness | Table 1, panel Performance and Subjective Variables, col T (1), row Average score | Descriptive means | 49 | 5.816 | 1.311 | 52 | 5.615 | 1.317 | 101 |  |  |  |  |  |  |  |  |  |  | p. 11 ✓ “Average score 5.615” |  |
+| est_piece_vs_lottery_ai_use_main | main | Table 5, col AI (use) (Probit AME) (4), row Piece Rate | Probit AME with robust standard errors |  |  |  |  |  |  | 212 | -0.113 | -0.113 | regression_coefficient | outcome_units | 0.079 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.113” |  |
 
-*Why est_E17_1 is the main estimate:* Neither tournament nor piece-rate is associated with changes in the final score.
+*Why est_piece_vs_lottery_ai_use_main is the main estimate:* The primary regression estimating the effect of incentive scheme on AI use.
 
-### E18 — In task1, piece_rate versus lottery on score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_1 | main | Table 5, col Score (OLS) (1), row Piece Rate | OLS, relative to Lottery baseline |  |  |  |  |  |  | 360 | -0.045 | -0.045 | mean_difference | points | 0.173 |  |  |  |  |  | p. 20 ✓ “Piece Rate -0.045” |  |
-
-*Why est_E18_1 is the main estimate:* Piece-rate scheme is not associated with changes in score.
-
-### E19 — In task1, tournament versus lottery on chars, for full sample
+### est_tourn_vs_lottery_queries — In Creative Writing Task, Tournament versus Lottery on Number of queries filled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Table 5, col Number of characters (OLS) (2), row Tournament | Tournament dummy OLS |  |  |  |  |  |  | 360 | 13.106 | 13.106 | regression_coefficient |  | 33.999 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” | p. 19 ✓ “the amount of text produced, measured by the number of characters (column 2), does not vary across incentive schemes.” |
+| est_tourn_vs_lottery_queries_main | main | Table 5, col Number of queries filled (OLS) (5), row Tournament | OLS with robust standard errors |  | 3.29 |  |  |  |  | 212 | -0.665 | -0.665 | regression_coefficient | outcome_units | 0.537 |  |  |  |  |  | p. 23 ✓ “Tournament \| -0.665” |  |
 
-*Why E19_main is the main estimate:* Only estimate for this effect
+*Why est_tourn_vs_lottery_queries_main is the main estimate:* The primary regression estimating the effect of incentive scheme on queries.
 
-### E20 — In task1, piece_rate versus lottery on chars, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Table 5, col Number of characters (OLS) (2), row Piece Rate | Piece rate dummy OLS |  |  |  |  |  |  | 360 | 18.290 | 18.29 | regression_coefficient |  | 40.661 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” | p. 19 ✓ “the amount of text produced, measured by the number of characters (column 2), does not vary across incentive schemes.” |
-
-*Why E20_main is the main estimate:* Only estimate for this effect
-
-### E22 — In task1, ai versus no_ai on chars, for full sample
+### est_piece_vs_lottery_queries — In Creative Writing Task, Piece-Rate versus Lottery on Number of queries filled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22_1 | main | Table 5, col Number of characters (OLS) (2), row AI | OLS, full sample |  |  |  |  |  |  | 360 | 84.268** | 84.268 | mean_difference | characters | 31.587 |  |  |  |  |  | p. 20 ✗ “AI 84.268**” |  |
+| est_piece_vs_lottery_queries_main | main | Table 5, col Number of queries filled (OLS) (5), row Piece Rate | OLS with robust standard errors |  | 3.29 |  |  |  |  | 212 | -0.177 | -0.177 | regression_coefficient | outcome_units | 0.654 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.177” |  |
 
-*Why est_E22_1 is the main estimate:* Table 5 estimates the AI dummy on text length.
+*Why est_piece_vs_lottery_queries_main is the main estimate:* The primary regression estimating the effect of incentive scheme on queries.
 
-### E23 — In task1, ai_tournament versus ai_lottery on ai_use, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 5, col AI (use) (Probit AME) (4), row Tournament | Tournament dummy Probit AME |  |  |  |  |  |  | 212 | 0.028 | 0.028 | regression_coefficient |  | 0.066 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” | p. 19 ✓ “Columns (4)–(8) show that the probability of using AI... do not substantially vary across the incentive schemes” |
-
-*Why E23_main is the main estimate:* Only estimate for this effect
-
-### E24 — In task1, ai_piece_rate versus ai_lottery on ai_use, for full sample
+### est_tourn_vs_lottery_similarity — In Creative Writing Task, Tournament versus Lottery on Similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Table 5, col AI (use) (Probit AME) (4), row Piece Rate | Piece rate dummy Probit AME |  |  |  |  |  |  | 212 | -0.113 | -0.113 | regression_coefficient |  | 0.079 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” | p. 19 ✓ “Columns (4)–(8) show that the probability of using AI... do not substantially vary across the incentive schemes” |
+| est_tourn_vs_lottery_similarity_main | main | Table 5, col Similarity (OLS) (6), row Tournament | OLS with robust standard errors |  | 0.46 |  |  |  |  | 212 | -0.018 | -0.018 | regression_coefficient | outcome_units | 0.049 |  |  |  |  |  | p. 23 ✓ “Tournament \| -0.018” |  |
 
-*Why E24_main is the main estimate:* Only estimate for this effect
+*Why est_tourn_vs_lottery_similarity_main is the main estimate:* The primary regression estimating the effect of incentive scheme on similarity.
 
-### E25 — In task1, ai_tournament versus ai_lottery on queries, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | Table 5, col Number of queries filled (OLS) (5), row Tournament | Tournament dummy OLS |  |  |  |  |  |  | 212 | -0.665 | -0.665 | regression_coefficient |  | 0.537 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” |  |
-
-*Why E25_main is the main estimate:* Only estimate for this effect
-
-### E26 — In task1, ai_piece_rate versus ai_lottery on queries, for full sample
+### est_piece_vs_lottery_similarity — In Creative Writing Task, Piece-Rate versus Lottery on Similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | Table 5, col Number of queries filled (OLS) (5), row Piece Rate | Piece rate dummy OLS |  |  |  |  |  |  | 212 | -0.177 | -0.177 | regression_coefficient |  | 0.654 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” |  |
+| est_piece_vs_lottery_similarity_main | main | Table 5, col Similarity (OLS) (6), row Piece Rate | OLS with robust standard errors |  | 0.46 |  |  |  |  | 212 | -0.085 | -0.085 | regression_coefficient | outcome_units | 0.055 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.085” |  |
 
-*Why E26_main is the main estimate:* Only estimate for this effect
+*Why est_piece_vs_lottery_similarity_main is the main estimate:* The primary regression estimating the effect of incentive scheme on similarity.
 
-### E27 — In task1, ai_tournament versus ai_lottery on similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | Table 5, col Similarity (OLS) (6), row Tournament | Tournament dummy OLS |  |  |  |  |  |  | 212 | -0.018 | -0.018 | regression_coefficient |  | 0.049 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” |  |
-
-*Why E27_main is the main estimate:* Only estimate for this effect
-
-### E28 — In task1, ai_piece_rate versus ai_lottery on similarity, for full sample
+### est_tourn_vs_lottery_idea_req — In Creative Writing Task, Tournament versus Lottery on Idea request.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | Table 5, col Similarity (OLS) (6), row Piece Rate | Piece rate dummy OLS |  |  |  |  |  |  | 212 | -0.085 | -0.085 | regression_coefficient |  | 0.055 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” |  |
+| est_tourn_vs_lottery_idea_req_main | main | Table 5, col Idea request (Probit AME) (7), row Tournament | Probit AME with robust standard errors |  |  |  |  |  |  | 212 | -0.098 | -0.098 | regression_coefficient | outcome_units | 0.082 |  |  |  |  |  | p. 23 ✓ “Tournament \| -0.098” |  |
 
-*Why E28_main is the main estimate:* Only estimate for this effect
+*Why est_tourn_vs_lottery_idea_req_main is the main estimate:* The primary regression estimating the effect of incentive scheme on idea requests.
 
-### E29 — In task1, ai_tournament versus ai_lottery on idea_request, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | Table 5, col Idea request (Probit AME) (7), row Tournament | Tournament dummy Probit AME |  |  |  |  |  |  | 212 | -0.098 | -0.098 | regression_coefficient |  | 0.082 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” |  |
-
-*Why E29_main is the main estimate:* Only estimate for this effect
-
-### E30 — In task1, ai_piece_rate versus ai_lottery on idea_request, for full sample
+### est_piece_vs_lottery_idea_req — In Creative Writing Task, Piece-Rate versus Lottery on Idea request.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Table 5, col Idea request (Probit AME) (7), row Piece Rate | Piece rate dummy Probit AME |  |  |  |  |  |  | 212 | -0.048 | -0.048 | regression_coefficient |  | 0.09 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” |  |
+| est_piece_vs_lottery_idea_req_main | main | Table 5, col Idea request (Probit AME) (7), row Piece Rate | Probit AME with robust standard errors |  |  |  |  |  |  | 212 | -0.048 | -0.048 | regression_coefficient | outcome_units | 0.09 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.048” |  |
 
-*Why E30_main is the main estimate:* Only estimate for this effect
+*Why est_piece_vs_lottery_idea_req_main is the main estimate:* The primary regression estimating the effect of incentive scheme on idea requests.
 
-### E31 — In task1, ai_tournament versus ai_lottery on idea_request_index, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | Table 5, col Idea request index (OLS) (8), row Tournament | Tournament dummy OLS |  |  |  |  |  |  | 212 | -0.049 | -0.049 | regression_coefficient |  | 0.068 |  |  |  |  |  | p. 20 ✓ “Tournament \| 0.103 \| 13.106 \| -0.133 \| 0.028 \| -0.665 \| -0.018 \| -0.098 \| -0.049” |  |
-
-*Why E31_main is the main estimate:* Only estimate for this effect
-
-### E32 — In task1, ai_piece_rate versus ai_lottery on idea_request_index, for full sample
+### est_tourn_vs_lottery_idea_req_idx — In Creative Writing Task, Tournament versus Lottery on Idea request index.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_main | main | Table 5, col Idea request index (OLS) (8), row Piece Rate | Piece rate dummy OLS |  |  |  |  |  |  | 212 | -0.033 | -0.033 | regression_coefficient |  | 0.077 |  |  |  |  |  | p. 20 ✓ “Piece Rate \| -0.045 \| 18.290 \| -0.600 \| -0.113 \| -0.177 \| -0.085 \| -0.048 \| -0.033” |  |
+| est_tourn_vs_lottery_idea_req_idx_main | main | Table 5, col Idea request index (OLS) (8), row Tournament | OLS with robust standard errors |  | 0.465 |  |  |  |  | 212 | -0.049 | -0.049 | regression_coefficient | outcome_units | 0.068 |  |  |  |  |  | p. 23 ✓ “Tournament \| -0.049” |  |
 
-*Why E32_main is the main estimate:* Only estimate for this effect
+*Why est_tourn_vs_lottery_idea_req_idx_main is the main estimate:* The primary regression estimating the effect of incentive scheme on idea request index.
 
-### E33 — In task1, ai versus ai on similarity, for AI-first keywords
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_col1 | supporting | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row AI-first keywords | Parsimonious Direct |  |  |  |  |  |  | 212 | 0.133*** | 0.133 | regression_coefficient |  | 0.005 |  |  | *** |  |  | p. 53 ✓ “AI-first keywords \| 0.133*** \| \| \| 0.134*** \| \|” |  |
-| E33_col4 | main | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row AI-first keywords | Extended Direct |  |  |  |  |  |  | 212 | 0.134*** | 0.134 | regression_coefficient |  | 0.005 |  |  | *** |  |  | p. 53 ✓ “AI-first keywords \| 0.133*** \| \| \| 0.134*** \| \|” |  |
-
-*Why E33_col4 is the main estimate:* Extended specification
-
-### E34 — In task1, ai versus ai on similarity, for User-first keywords
+### est_piece_vs_lottery_idea_req_idx — In Creative Writing Task, Piece-Rate versus Lottery on Idea request index.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_col1 | supporting | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row User-first keywords | Parsimonious Direct |  |  |  |  |  |  | 212 | 0.116*** | 0.116 | regression_coefficient |  | 0.008 |  |  | *** |  |  | p. 53 ✓ “User-first keywords \| 0.116*** \| \| \| 0.116*** \| \|” |  |
-| E34_col4 | main | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row User-first keywords | Extended Direct |  |  |  |  |  |  | 212 | 0.116*** | 0.116 | regression_coefficient |  | 0.008 |  |  | *** |  |  | p. 53 ✓ “User-first keywords \| 0.116*** \| \| \| 0.116*** \| \|” |  |
+| est_piece_vs_lottery_idea_req_idx_main | main | Table 5, col Idea request index (OLS) (8), row Piece Rate | OLS with robust standard errors |  | 0.465 |  |  |  |  | 212 | -0.033 | -0.033 | regression_coefficient | outcome_units | 0.077 |  |  |  |  |  | p. 23 ✓ “Piece Rate \| -0.033” |  |
 
-*Why E34_col4 is the main estimate:* Extended specification
+*Why est_piece_vs_lottery_idea_req_idx_main is the main estimate:* The primary regression estimating the effect of incentive scheme on idea request index.
 
-### E35 — In task1, ai versus ai on score, for AI-first keywords
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_col1 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row AI-first keywords | Parsimonious Direct |  |  |  |  |  |  | 212 | 0.065 | 0.065 | regression_coefficient |  | 0.098 |  |  |  |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” |  |
-| E35_col2 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row AI-first keywords | Parsimonious Indirect |  |  |  |  |  |  | 212 | 0.202* | 0.202 | regression_coefficient |  | 0.081 |  |  | * |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” |  |
-| E35_col3 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row AI-first keywords | Parsimonious Total |  |  |  |  |  |  | 212 | 0.267*** | 0.267 | regression_coefficient |  | 0.067 |  |  | *** |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” |  |
-| E35_col4 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Direct (4), row AI-first keywords | Extended Direct |  |  |  |  |  |  | 212 | 0.074 | 0.074 | regression_coefficient |  | 0.097 |  |  |  |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” |  |
-| E35_col5 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row AI-first keywords | Extended Indirect |  |  |  |  |  |  | 212 | 0.196* | 0.196 | regression_coefficient |  | 0.082 |  |  | * |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” |  |
-| E35_col6 | main | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row AI-first keywords | Extended Total |  |  |  |  |  |  | 212 | 0.270*** | 0.27 | regression_coefficient |  | 0.066 |  |  | *** |  |  | p. 53 ✓ “AI-first keywords \| 0.065 \| 0.202* \| 0.267*** \| 0.074 \| 0.196* \| 0.270***” | p. 22 ✓ “our results on the positive effects of AI-assisted ideation on creative performance continue to hold” |
-
-*Why E35_col6 is the main estimate:* Extended specification total effect
-
-### E36 — In task1, ai versus ai on score, for User-first keywords
+### est_idea_req_similarity — In Creative Writing Task, AI Access versus No AI on Similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_col1 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row User-first keywords | Parsimonious Direct |  |  |  |  |  |  | 212 | -0.118 | -0.118 | regression_coefficient |  | 0.095 |  |  |  |  |  | p. 53 ✓ “User-first keywords \| -0.118 \| 0.176* \| 0.058 \| -0.111 \| 0.170* \| 0.059” |  |
-| E36_col2 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row User-first keywords | Parsimonious Indirect |  |  |  |  |  |  | 212 | 0.176* | 0.176 | regression_coefficient |  | 0.073 |  |  | * |  |  | p. 53 ✓ “User-first keywords \| -0.118 \| 0.176* \| 0.058 \| -0.111 \| 0.170* \| 0.059” |  |
-| E36_col3 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row User-first keywords | Parsimonious Total |  |  |  |  |  |  | 212 | 0.058 | 0.058 | regression_coefficient |  | 0.067 |  |  |  |  |  | p. 53 ✓ “User-first keywords \| -0.118 \| 0.176* \| 0.058 \| -0.111 \| 0.170* \| 0.059” |  |
-| E36_col4 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Direct (4), row User-first keywords | Extended Direct |  |  |  |  |  |  | 212 | -0.111 | -0.111 | regression_coefficient |  | 0.094 |  |  |  |  |  | p. 53 ✓ “User-first keywords 0.116*** 0.116*** (0.008” |  |
-| E36_col5 | supporting | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row User-first keywords | Extended Indirect |  |  |  |  |  |  | 212 | 0.170* | 0.17 | regression_coefficient |  | 0.073 |  |  | * |  |  | p. 53 ✓ “User-first keywords \| -0.118 \| 0.176* \| 0.058 \| -0.111 \| 0.170* \| 0.059” |  |
-| E36_col6 | main | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row User-first keywords | Extended Total |  |  |  |  |  |  | 212 | 0.059 | 0.059 | regression_coefficient |  | 0.066 |  |  |  |  |  | p. 53 ✓ “User-first keywords \| -0.118 \| 0.176* \| 0.058 \| -0.111 \| 0.170* \| 0.059” |  |
+| est_idea_req_similarity_main | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.303*** | 0.303 | regression_coefficient | outcome_units | 0.028 |  |  |  |  |  | p. 18 ✓ “Idea request \| 0.303***” |  |
+| est_idea_req_similarity_supp | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Idea request | SEM maximum likelihood with bootstrap SEs, parsimonious model |  | 0.354 |  |  |  |  | 212 | 0.308*** | 0.308 | regression_coefficient | outcome_units | 0.027 |  |  |  |  |  | p. 15 ✓ “Idea request \| 0.308***” |  |
 
-*Why E36_col6 is the main estimate:* Extended specification total effect
+*Why est_idea_req_similarity_main is the main estimate:* The extended direct specification of the SEM mediator equation controlling for covariates.
 
-### E37 — In task1, no_ai versus no_ai on score, for Number of characters
+### est_idea_req_idx_similarity — In Creative Writing Task, AI Access versus No AI on Similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37_1 | main | Table 2, col AI=0 (4), row Number of characters | OLS, No-AI sample |  |  |  |  |  |  | 148 | 1.36x10-3** | 0.00136 | regression_coefficient | points per character | 0.000398 |  |  |  |  |  | p. 13 ✓ “Number of characters” | p. 12 ✓ “Only in the no-AI sample, Number of characters is strongly associated with higher scores.” |
+| est_idea_req_idx_similarity_main | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Idea request index | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.446*** | 0.446 | regression_coefficient | outcome_units | 0.034 |  |  |  |  |  | p. 15 ✓ “Idea request index \| 0.446***” |  |
+| est_idea_req_idx_similarity_supp | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Idea request index | SEM maximum likelihood with bootstrap SEs, parsimonious model |  | 0.28 |  |  |  |  | 212 | 0.451*** | 0.451 | regression_coefficient | outcome_units | 0.033 |  |  |  |  |  | p. 15 ✓ “Idea request index \| 0.451***” |  |
 
-*Why est_E37_1 is the main estimate:* Number of characters is strongly associated with higher scores in the No-AI sample.
+*Why est_idea_req_idx_similarity_main is the main estimate:* The extended direct specification of the SEM mediator equation controlling for covariates.
 
-### E38 — In task1, ai versus ai on score, for Number of characters
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E38_1 | main | Table 2, col AI=1 (5), row Number of characters | OLS, AI sample |  |  |  |  |  |  | 212 | 4.78x10-4 | 0.000478 | regression_coefficient | points per character | 0.000382 |  |  |  |  |  | p. 13 ✓ “Number of characters” | p. 12 ✓ “This suggests that, with AI support, writing length becomes less informative about the quality of the final output.” |
-
-*Why est_E38_1 is the main estimate:* The positive effect of writing length on performance disappears when AI is available.
-
-### E39 — In task1, no_ai versus no_ai on score, for DAT score
+### est_resid_queries_similarity — In Creative Writing Task, AI Access versus No AI on Similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_dat | main | Table 2, col AI=0 (4), row DAT score | Linear term of DAT score on score, AI=0 sample |  |  |  |  |  |  | 148 | 0.805*** | 0.805 | regression_coefficient |  | 0.11 |  |  | *** |  |  | p. 13 ✓ “DAT score \| 0.606** \| 0.578** \| 0.597** \| 0.805*** \| -0.067” | p. 12 ✓ “only in the no-AI sample we do observe a significant inverted-U relationship between performance and baseline creative potential, measured by the DAT score.” |
-| E39_dat2 | supporting | Table 2, col AI=0 (4), row DAT score2 | Squared term of DAT score on score, AI=0 sample |  |  |  |  |  |  | 148 | -0.005*** | -0.005 | regression_coefficient |  | 0.001 |  |  | *** |  |  | p. 13 ✓ “DAT score2 \| -0.004** \| -0.003** \| -0.004** \| -0.005*** \| 0.000” | p. 12 ✓ “only in the no-AI sample we do observe a significant inverted-U relationship between performance and baseline creative potential, measured by the DAT score.” |
+| est_resid_queries_similarity_main | main | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Residualized number of queries | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.089*** | 0.089 | regression_coefficient | outcome_units | 0.007 |  |  |  |  |  | p. 15 ✓ “Residualized number of queries \| 0.089***” |  |
+| est_resid_queries_similarity_supp1 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Residualized number of queries | SEM maximum likelihood with bootstrap SEs, parsimonious model |  |  |  |  |  |  | 212 | 0.089*** | 0.089 | regression_coefficient | outcome_units | 0.007 |  |  |  |  |  | p. 15 ✓ “Residualized number of queries \| 0.089***” |  |
+| est_resid_queries_similarity_supp2 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Residualized number of queries | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.078*** | 0.078 | regression_coefficient | outcome_units | 0.007 |  |  |  |  |  | p. 15 ✓ “Residualized number of queries \| 0.078***” |  |
+| est_resid_queries_similarity_supp3 | supporting | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Residualized number of queries | SEM maximum likelihood with bootstrap SEs, parsimonious model |  |  |  |  |  |  | 212 | 0.078*** | 0.078 | regression_coefficient | outcome_units | 0.008 |  |  |  |  |  | p. 15 ✓ “Residualized number of queries \| 0.078***” |  |
 
-*Why E39_dat is the main estimate:* Explicitly discussed in text
+*Why est_resid_queries_similarity_main is the main estimate:* The extended specification capturing interaction intensity orthogonal to the idea request measure.
 
-### E40 — In task1, ai versus ai on score, for DAT score
+### est_similarity_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_dat | main | Table 2, col AI=1 (5), row DAT score | Linear term of DAT score on score, AI=1 sample |  |  |  |  |  |  | 212 | -0.067 | -0.067 | regression_coefficient |  | 0.477 |  |  |  |  |  | p. 13 ✓ “DAT score \| 0.606** \| 0.578** \| 0.597** \| 0.805*** \| -0.067” | p. 16 ✓ “levels: ∗∗∗ p<0.001, ∗∗ p<0.01, ∗ p<0.05. terms are highly significant only in Column (4), suggesting that AI assistance attenuates the relationship between individual baseline creative potential and creative performance” |
-| E40_dat2 | supporting | Table 2, col AI=1 (5), row DAT score2 | Squared term of DAT score on score, AI=1 sample |  |  |  |  |  |  | 212 | 0.000 | 0.0 | regression_coefficient |  | 0.003 |  |  |  |  |  | p. 13 ✓ “DAT score2 \| -0.004** \| -0.003** \| -0.004** \| -0.005*** \| 0.000” | p. 16 ✓ “levels: ∗∗∗ p<0.001, ∗∗ p<0.01, ∗ p<0.05. terms are highly significant only in Column (4), suggesting that AI assistance attenuates the relationship between individual baseline creative potential and creative performance” |
+| est_similarity_score_main | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Similarity | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.848* | 0.848 | regression_coefficient | outcome_units | 0.431 |  |  |  |  |  | p. 18 ✓ “Similarity \| 0.848*” |  |
+| est_similarity_score_supp1 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Similarity | SEM maximum likelihood with bootstrap SEs, parsimonious model |  |  |  |  |  |  | 212 | 0.870* | 0.87 | regression_coefficient | outcome_units | 0.423 |  |  |  |  |  | p. 15 ✓ “Similarity \| 0.870*” |  |
+| est_similarity_score_supp2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Similarity | SEM maximum likelihood with bootstrap SEs, extended model |  |  |  |  |  |  | 212 | 0.933* | 0.933 | regression_coefficient | outcome_units | 0.437 |  |  |  |  |  | p. 18 ✓ “Similarity \| 0.933*” |  |
+| est_similarity_score_supp3 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Similarity | SEM maximum likelihood with bootstrap SEs, parsimonious model |  |  |  |  |  |  | 212 | 0.955* | 0.955 | regression_coefficient | outcome_units | 0.428 |  |  |  |  |  | p. 18 ✓ “Similarity \| 0.955*” |  |
 
-*Why E40_dat is the main estimate:* Discussed in text as comparison to AI=0 sample
+*Why est_similarity_score_main is the main estimate:* The extended specification of the SEM outcome equation showing the effect of similarity on score.
+
+### est_idea_req_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_idea_req_score_main | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Idea request | SEM maximum likelihood with bootstrap SEs, extended model, total effect |  |  |  |  |  |  | 212 | 0.444* | 0.444 | regression_coefficient | outcome_units | 0.193 |  |  |  |  |  | p. 18 ✓ “Idea request \| 0.444*” |  |
+| est_idea_req_score_supp1 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Idea request | SEM maximum likelihood with bootstrap SEs, extended model, direct effect |  |  |  |  |  |  | 212 | 0.188 | 0.188 | regression_coefficient | outcome_units | 0.237 |  |  |  |  |  | p. 16 ✓ “Idea request \| 0.188” |  |
+| est_idea_req_score_supp2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Idea request | SEM maximum likelihood with bootstrap SEs, extended model, indirect effect |  |  |  |  |  |  | 212 | 0.257 | 0.257 | regression_coefficient | outcome_units | 0.134 |  |  |  |  |  | p. 18 ✓ “Idea request \| 0.257” |  |
+| est_idea_req_score_supp3 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Idea request | SEM maximum likelihood with bootstrap SEs, parsimonious model, total effect |  |  |  |  |  |  | 212 | 0.431* | 0.431 | regression_coefficient | outcome_units | 0.192 |  |  |  |  |  | p. 18 ✓ “Idea request \| 0.431*” |  |
+| est_idea_req_score_supp4 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Idea request | SEM maximum likelihood with bootstrap SEs, parsimonious model, direct effect |  |  |  |  |  |  | 212 | 0.163 | 0.163 | regression_coefficient | outcome_units | 0.236 |  |  |  |  |  | p. 15 ✓ “Idea request \| 0.163” |  |
+| est_idea_req_score_supp5 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Idea request | SEM maximum likelihood with bootstrap SEs, parsimonious model, indirect effect |  |  |  |  |  |  | 212 | 0.268* | 0.268 | regression_coefficient | outcome_units | 0.134 |  |  |  |  |  | p. 18 ✓ “Idea request \| 0.268*” |  |
+
+*Why est_idea_req_score_main is the main estimate:* The total effect of the extended SEM model, establishing the overall impact of idea requests.
+
+### est_idea_req_idx_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_idea_req_idx_score_main | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Idea request index | SEM maximum likelihood with bootstrap SEs, extended model, total effect |  |  |  |  |  |  | 212 | 0.718** | 0.718 | regression_coefficient | outcome_units | 0.24 |  |  |  |  |  | p. 15 ✓ “Idea request index \| 0.718**” |  |
+| est_idea_req_idx_score_supp1 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Idea request index | SEM maximum likelihood with bootstrap SEs, extended model, direct effect |  |  |  |  |  |  | 212 | 0.301 | 0.301 | regression_coefficient | outcome_units | 0.31 |  |  |  |  |  | p. 10 ✓ “Idea request index” |  |
+| est_idea_req_idx_score_supp2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Idea request index | SEM maximum likelihood with bootstrap SEs, extended model, indirect effect |  |  |  |  |  |  | 212 | 0.416* | 0.416 | regression_coefficient | outcome_units | 0.199 |  |  |  |  |  | p. 15 ✓ “Idea request index \| 0.416*” |  |
+| est_idea_req_idx_score_supp3 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Idea request index | SEM maximum likelihood with bootstrap SEs, parsimonious model, total effect |  |  |  |  |  |  | 212 | 0.709** | 0.709 | regression_coefficient | outcome_units | 0.238 |  |  |  |  |  | p. 10 ✓ “Idea request index” |  |
+| est_idea_req_idx_score_supp4 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Idea request index | SEM maximum likelihood with bootstrap SEs, parsimonious model, direct effect |  |  |  |  |  |  | 212 | 0.278 | 0.278 | regression_coefficient | outcome_units | 0.31 |  |  |  |  |  | p. 15 ✓ “Idea request index \| 0.278” |  |
+| est_idea_req_idx_score_supp5 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Idea request index | SEM maximum likelihood with bootstrap SEs, parsimonious model, indirect effect |  |  |  |  |  |  | 212 | 0.431* | 0.431 | regression_coefficient | outcome_units | 0.197 |  |  |  |  |  | p. 10 ✓ “Idea request index” |  |
+
+*Why est_idea_req_idx_score_main is the main estimate:* The total effect of the extended SEM model using the idea request index.
+
+### est_resid_queries_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_resid_queries_score_1 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Residualized number of queries | SEM, Parsimonious Direct effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.123* | 0.123 | regression_coefficient | outcome_units | 0.057 |  |  | * |  |  | p. 18 ✓ “0.123*” |  |
+| est_resid_queries_score_2 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Residualized number of queries | SEM, Parsimonious Indirect effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.078* | 0.078 | regression_coefficient | outcome_units | 0.038 |  |  | * |  |  | p. 18 ✓ “0.078*” |  |
+| est_resid_queries_score_3 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Residualized number of queries | SEM, Parsimonious Total effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.201*** | 0.201 | regression_coefficient | outcome_units | 0.045 |  |  | *** |  |  | p. 18 ✓ “0.201***” |  |
+| est_resid_queries_score_4 | main | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Residualized number of queries | SEM, Extended Direct effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.122* | 0.122 | regression_coefficient | outcome_units | 0.056 |  |  | * |  |  | p. 18 ✓ “0.122*” | p. 16 ✓ “The residualized number of queries has a positive effect on creativity scores, while its squared term is negative and statistically significant.” |
+| est_resid_queries_score_5 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Residualized number of queries | SEM, Extended Indirect effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.076 | 0.076 | regression_coefficient | outcome_units | 0.039 |  |  |  |  |  | p. 18 ✓ “0.076” |  |
+| est_resid_queries_score_6 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Residualized number of queries | SEM, Extended Total effect, residualized number of queries on score |  |  |  |  |  |  | 212 | 0.198*** | 0.198 | regression_coefficient | outcome_units | 0.045 |  |  | *** |  |  | p. 18 ✓ “0.198***” |  |
+| est_resid_queries_score_7 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Residualized number of queries | SEM, Parsimonious Direct effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.109* | 0.109 | regression_coefficient | outcome_units | 0.054 |  |  | * |  |  | p. 18 ✓ “0.109*” |  |
+| est_resid_queries_score_8 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Residualized number of queries | SEM, Parsimonious Indirect effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.074* | 0.074 | regression_coefficient | outcome_units | 0.034 |  |  | * |  |  | p. 18 ✓ “0.074*” |  |
+| est_resid_queries_score_9 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Residualized number of queries | SEM, Parsimonious Total effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.183*** | 0.183 | regression_coefficient | outcome_units | 0.044 |  |  | *** |  |  | p. 18 ✓ “0.183***” |  |
+| est_resid_queries_score_10 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Residualized number of queries | SEM, Extended Direct effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.107* | 0.107 | regression_coefficient | outcome_units | 0.054 |  |  | * |  |  | p. 18 ✓ “0.107*” |  |
+| est_resid_queries_score_11 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Residualized number of queries | SEM, Extended Indirect effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.073* | 0.073 | regression_coefficient | outcome_units | 0.034 |  |  | * |  |  | p. 18 ✓ “0.073*” |  |
+| est_resid_queries_score_12 | supporting | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Residualized number of queries | SEM, Extended Total effect, residualized number of queries on score, using Idea request index |  |  |  |  |  |  | 212 | 0.180*** | 0.18 | regression_coefficient | outcome_units | 0.044 |  |  | *** |  |  | p. 18 ✓ “0.180***” |  |
+
+*Why est_resid_queries_score_4 is the main estimate:* The text discusses the independent role of interaction intensity specifically referencing the direct effect in the extended model.
+
+### est_ai_first_similarity — In Creative Writing Task, AI Access versus No AI on Similarity.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_ai_first_similarity_1 | robustness | Table 1, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row AI-first keywords | SEM, Parsimonious Direct effect, AI-first keywords on similarity |  |  |  |  |  |  | 212 | 0.133*** | 0.133 | regression_coefficient | outcome_units | 0.005 |  |  | *** |  |  | p. 53 ✓ “0.133***” |  |
+| est_ai_first_similarity_2 | main | Table 1, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row AI-first keywords | SEM, Extended Direct effect, AI-first keywords on similarity |  |  |  |  |  |  | 212 | 0.134*** | 0.134 | regression_coefficient | outcome_units | 0.005 |  |  | *** |  |  | p. 53 ✓ “0.134***” |  |
+
+*Why est_ai_first_similarity_2 is the main estimate:* Main estimate for this estimand, using the preferred extended specification.
+
+### est_user_first_similarity — In Creative Writing Task, AI Access versus No AI on Similarity.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_user_first_similarity_1 | robustness | Table 1, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row User-first keywords | SEM, Parsimonious Direct effect, User-first keywords on similarity |  |  |  |  |  |  | 212 | 0.116*** | 0.116 | regression_coefficient | outcome_units | 0.008 |  |  | *** |  |  | p. 53 ✓ “0.116***” |  |
+| est_user_first_similarity_2 | main | Table 1, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row User-first keywords | SEM, Extended Direct effect, User-first keywords on similarity |  |  |  |  |  |  | 212 | 0.116*** | 0.116 | regression_coefficient | outcome_units | 0.008 |  |  | *** |  |  | p. 53 ✓ “0.116***” |  |
+
+*Why est_user_first_similarity_2 is the main estimate:* Main estimate for this estimand, using the preferred extended specification.
+
+### est_ai_first_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_ai_first_score_1 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row AI-first keywords | SEM, Parsimonious Direct effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.065 | 0.065 | regression_coefficient | outcome_units | 0.098 |  |  |  |  |  | p. 53 ✓ “0.065” |  |
+| est_ai_first_score_2 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row AI-first keywords | SEM, Parsimonious Indirect effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.202* | 0.202 | regression_coefficient | outcome_units | 0.081 |  |  | * |  |  | p. 53 ✓ “0.202*” |  |
+| est_ai_first_score_3 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row AI-first keywords | SEM, Parsimonious Total effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.267*** | 0.267 | regression_coefficient | outcome_units | 0.067 |  |  | *** |  |  | p. 53 ✓ “0.267***” |  |
+| est_ai_first_score_4 | main | Table 1, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row AI-first keywords | SEM, Extended Direct effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.074 | 0.074 | regression_coefficient | outcome_units | 0.097 |  |  |  |  |  | p. 53 ✓ “0.074” |  |
+| est_ai_first_score_5 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row AI-first keywords | SEM, Extended Indirect effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.196* | 0.196 | regression_coefficient | outcome_units | 0.082 |  |  | * |  |  | p. 53 ✓ “0.196*” |  |
+| est_ai_first_score_6 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Extended Total (6), row AI-first keywords | SEM, Extended Total effect, AI-first keywords on score |  |  |  |  |  |  | 212 | 0.270*** | 0.27 | regression_coefficient | outcome_units | 0.066 |  |  | *** |  |  | p. 53 ✓ “0.270***” |  |
+
+*Why est_ai_first_score_4 is the main estimate:* Main estimate for this estimand, using the preferred extended specification.
+
+### est_user_first_score — In Creative Writing Task, AI Access versus No AI on Average creativity score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_user_first_score_1 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row User-first keywords | SEM, Parsimonious Direct effect, User-first keywords on score |  |  |  |  |  |  | 212 | -0.118 | -0.118 | regression_coefficient | outcome_units | 0.095 |  |  |  |  |  | p. 53 ✓ “-0.118” |  |
+| est_user_first_score_2 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row User-first keywords | SEM, Parsimonious Indirect effect, User-first keywords on score |  |  |  |  |  |  | 212 | 0.176* | 0.176 | regression_coefficient | outcome_units | 0.073 |  |  | * |  |  | p. 53 ✓ “0.176*” |  |
+| est_user_first_score_3 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row User-first keywords | SEM, Parsimonious Total effect, User-first keywords on score |  |  |  |  |  |  | 212 | 0.058 | 0.058 | regression_coefficient | outcome_units | 0.067 |  |  |  |  |  | p. 53 ✓ “0.058” |  |
+| est_user_first_score_4 | main | Table 1, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row User-first keywords | SEM, Extended Direct effect, User-first keywords on score |  |  |  |  |  |  | 212 | -0.111 | -0.111 | regression_coefficient | outcome_units | 0.094 |  |  |  |  |  | p. 53 ✓ “-0.111” |  |
+| est_user_first_score_5 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row User-first keywords | SEM, Extended Indirect effect, User-first keywords on score |  |  |  |  |  |  | 212 | 0.170* | 0.17 | regression_coefficient | outcome_units | 0.073 |  |  | * |  |  | p. 53 ✓ “0.170*” |  |
+| est_user_first_score_6 | robustness | Table 1, panel Panel B: Outcome equation (Average score), col Extended Total (6), row User-first keywords | SEM, Extended Total effect, User-first keywords on score |  |  |  |  |  |  | 212 | 0.059 | 0.059 | regression_coefficient | outcome_units | 0.066 |  |  |  |  |  | p. 53 ✓ “0.059” |  |
+
+*Why est_user_first_score_4 is the main estimate:* Main estimate for this estimand, using the preferred extended specification.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 2, Columns 1, 2, 3: Effect of Number of characters, Male, DAT score, DAT score2 on score as covariates in the full sample regressions
-- Table 2, Columns 3, 5: Quadratic effect of Number of queries filled on score
-- Table 2, Columns 1, 2, 3, 4, 5: Quadratic effect of DAT score on score
-- Table 3, Panel A & B: Effect of covariates (Number of characters, Male, DAT score, DAT score2, Residualized number of queries2) on similarity and score
-- Table 4, Columns 1 to 5: Effect of covariates (Male, DAT score, DAT score2) on AI usage measures
-- Table 1 (p. 53), Panel A & B: Effect of covariates on similarity and score in the keyword models
+- Table 2, Col 4: The association between baseline covariates and score in the No AI sample.
+- Table 2, Col 5: The association between baseline covariates and score in the AI sample.
+- Table 3, Panel A and B covariate rows: The association between covariates (characters, Male, DAT) and Similarity/Score.
+- Table 3, Panel A and B, Residualized number of queries squared: The quadratic effect of queries intensity.
+- Table 4, All rows: The individual determinants of AI usage (association with Male, DAT score, Books, AI exposure).
+- Table 5, Col 2, AI row: The effect of AI access on writing length.
+- Table 5, Col 3, AI row: The effect of AI access on DAT score.
 
-*Pass c was asked in 2 request(s) of 39, 25 estimands.*
+*Pass c was asked in 2 request(s) of 26, 5 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "lab_rct" (p. 6 ✓) |
+| research_design | "lab_rct" (p. 2 ✓) |
 | identification_strategy | "random_assignment" (p. 2 ✓) |
-| experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 3 ✓) |
+| experimental_design | "across_person" (p. 6 ✓) |
+| unit_of_analysis | "individual" (p. 6 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 360 (p. 5 ✓) |
+| sample_size | 360 (p. 8 ✓) |
 | preregistered | "not_stated" |
-| incentivized | "yes" (p. 4 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "yes" (p. 7 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| focus_topic_secondary | ["substitute_complement"] (p. 4 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | "2x3 between subjects design crossing AI access (Yes/No) and Incentive scheme (Tournament, Piece-Rate, Lottery)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Creative writing task" |
-| task_label | "writing" (p. 2 ✓) |
-| soc_major_group | "not_applicable" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | null |
+| task_name | "Creative Writing Task" |
+| task_label | "thinking_creatively" (p. 6 ✓) |
+| soc_major_group | "not_applicable" (p. 6 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "Participants wrote a short creative composition." |
 
 **Arm C**
 
@@ -759,17 +679,18 @@ Path diagram illustrating the mediation model.
 | arm_id | "C" |
 | arm_label | "No AI" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | 148 (p. 13 ✓) |
-| arm_description | "No access to generative AI" (p. 2 ✓) |
+| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| sample_population | "primarily students in economics-related programs" (p. 8 ✓) |
+| sample_population_type | "students" (p. 8 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["Italy"] (p. 8 ✓) |
+| n_arm | 148 (p. 16 ✓) |
+| arm_description | "Participants complete the writing task without AI access." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -778,62 +699,21 @@ Path diagram illustrating the mediation model.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI access" |
+| arm_label | "AI Access" |
 | is_baseline | false |
-| control_type | null (p. 6 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | 212 (p. 13 ✓) |
-| arm_description | "Access to a generative AI assistant (ChatGPT-4.2 API)" (p. 6 ✓) |
+| control_type | null (p. 4 ✓) |
+| sample_population | "primarily students in economics-related programs" (p. 8 ✓) |
+| sample_population_type | "students" (p. 8 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["Italy"] (p. 8 ✓) |
+| n_arm | 212 (p. 14 ✓) |
+| arm_description | "Participants had access to a generative AI assistant implemented via the ChatGPT-4.2 API." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "AI (active use)" |
-| is_baseline | false |
-| control_type | null (p. 2 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Access to ChatGPT-4.2 API and actively submitted at least one query" (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
-
-**Arm T3**
-
-| field | value |
-|---|---|
-| arm_id | "T3" |
-| arm_label | "AI (no use)" |
-| is_baseline | false |
-| control_type | null (p. 2 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Access to ChatGPT-4.2 API but did not submit any queries" (p. 2 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_model | "ChatGPT-4.2 API" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm C2**
@@ -841,398 +721,264 @@ Path diagram illustrating the mediation model.
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Lottery incentive" |
+| arm_label | "Lottery" |
 | is_baseline | true |
-| control_type | "other" (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Lottery payment scheme: one random participant per group receives 15 euros" (p. 7 ✓) |
+| control_type | "other" (p. 4 ✓) |
+| sample_population | "primarily students in economics-related programs" (p. 8 ✓) |
+| sample_population_type | "students" (p. 8 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["Italy"] (p. 8 ✓) |
+| n_arm | null (p. 4 ✓) |
+| arm_description | "Within each group of four, one participant is randomly selected to receive 15 euros, independently of performance." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T4**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
-| arm_label | "Tournament incentive" |
+| arm_id | "T2" |
+| arm_label | "Tournament" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Tournament payment scheme: winner receives 2.4 euros per point" (p. 7 ✓) |
+| control_type | null (p. 4 ✓) |
+| sample_population | "primarily students in economics-related programs" (p. 8 ✓) |
+| sample_population_type | "students" (p. 8 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["Italy"] (p. 8 ✓) |
+| n_arm | null (p. 4 ✓) |
+| arm_description | "The group member with the highest average score receives 2.4 euros per point, while others receive zero." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T5**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
-| arm_label | "Piece rate incentive" |
+| arm_id | "T3" |
+| arm_label | "Piece-Rate" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Piece-rate payment scheme: 0.6 euros per point" (p. 7 ✓) |
+| control_type | null (p. 4 ✓) |
+| sample_population | "primarily students in economics-related programs" (p. 8 ✓) |
+| sample_population_type | "students" (p. 8 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["Italy"] (p. 8 ✓) |
+| n_arm | null (p. 4 ✓) |
+| arm_description | "Earnings equal 0.6 times the average creativity score assigned by four external evaluators." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
+| ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "Lottery incentive with AI" |
-| is_baseline | true |
-| control_type | "other" (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | 62 (p. 11 ✓) |
-| arm_description | "Lottery payment scheme with AI access" (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
-
-**Arm T6**
-
-| field | value |
-|---|---|
-| arm_id | "T6" |
-| arm_label | "Tournament incentive with AI" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | 88 (p. 14 ✓) |
-| arm_description | "Tournament payment scheme with AI access" (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
-
-**Arm T7**
-
-| field | value |
-|---|---|
-| arm_id | "T7" |
-| arm_label | "Piece rate incentive with AI" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "students in economics-related programs" (p. 5 ✓) |
-| sample_population_type | "students" (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | 62 (p. 11 ✓) |
-| arm_description | "Piece-rate payment scheme with AI access" (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT-4.2 API" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 10 arm(s), 119 result row(s) (30 reference-arm rows, 69 marked main). Quotes found: 334/334.
+1 task(s), 5 arm(s), 86 result row(s) (12 reference-arm rows, 43 marked main). Quotes found: 228/228.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Average creativity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1), row AI |
-| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.299* | 0.131 |  | Table 2, col (1), row AI |
+| T1 | C |  | Average creativity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=0 (1), row AI |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.299* | 0.131 |  | Table 2, col AI=0 (1), row AI |
 | T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.398** | 0.139 |  | Table 5, col Score (OLS) (1), row AI |
-| T1 | T2 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.411** | 0.138 |  | Table 2, col (2), row AI (use) |
-| T1 | T3 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | -0.082 | 0.231 |  | Table 2, col (2), row AI (no use) |
-| T1 | T1 |  | Average creativity score | interaction intensity |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (3), row Number of queries filled |
-| T1 | T1 | T1 | Average creativity score | interaction intensity |  | main | ✓ |  |  |  | 0.269*** | 0.063 |  | Table 2, col (3), row Number of queries filled |
-| T1 | T1 | T1 | Average creativity score | interaction intensity |  | robustness |  |  |  |  | 0.267*** | 0.062 |  | Table 2, col (5), row Number of queries filled |
-| T1 | T1 |  | Reliance on AI-generated content | Idea request |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request |
-| T1 | T1 | T1 | Reliance on AI-generated content | Idea request |  | main | ✓ |  |  |  | 0.303*** | 0.028 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request |
-| T1 | T1 |  | Reliance on AI-generated content | Idea request index |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Idea request index |
-| T1 | T1 | T1 | Reliance on AI-generated content | Idea request index |  | main | ✓ |  |  |  | 0.446*** | 0.034 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Idea request index |
-| T1 | T1 |  | Average creativity score | Similarity |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Similarity |
-| T1 | T1 | T1 | Average creativity score | Similarity |  | main | ✓ |  |  |  | 0.848* | 0.431 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Similarity |
-| T1 | T1 |  | Average creativity score | Idea request |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Idea request |
-| T1 | T1 | T1 | Average creativity score | Idea request |  | main | ✓ |  |  |  | 0.188 | 0.237 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Idea request |
-| T1 | T1 | T1 | Average creativity score | Idea request |  | supporting |  |  |  |  | 0.257 | 0.134 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Idea request |
-| T1 | T1 |  | Active AI use | Individual characteristics |  | reference | ✓ |  |  |  |  |  |  | Table 4, col AI (use) (Probit AME) (1), row Number of books owned |
-| T1 | T1 | T1 | Active AI use | Individual characteristics |  | main | ✓ |  |  |  | -0.069* | 0.028 |  | Table 4, col AI (use) (Probit AME) (1), row Number of books owned |
-| T1 | T1 | T1 | Active AI use | Individual characteristics |  | supporting |  |  |  |  | 0.045* | 0.02 |  | Table 4, col AI (use) (Probit AME) (1), row AI exposure |
-| T1 | C2 |  | Average creativity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Score (OLS) (1), row Tournament |
-| T1 | T4 | C2 | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.103 | 0.17 |  | Table 5, col Score (OLS) (1), row Tournament |
-| T1 | T4 | C2 | Average creativity score | full sample |  | robustness |  | 52 | 5.615 | 1.317 |  |  |  | Table 1, panel Performance and Subjective Variables, col T (1), row Average score |
-| T1 | T5 | C2 | Average creativity score | full sample |  | main | ✓ |  |  |  | -0.045 | 0.173 |  | Table 5, col Score (OLS) (1), row Piece Rate |
-| T1 | C |  | Writing length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Number of characters (OLS) (2), row AI |
-| T1 | T1 | C | Writing length | full sample |  | main | ✓ |  |  |  | 84.268** | 31.587 |  | Table 5, col Number of characters (OLS) (2), row AI |
-| T1 | C |  | Average creativity score | Number of characters |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=0 (4), row Number of characters |
-| T1 | C | C | Average creativity score | Number of characters |  | main | ✓ |  |  |  | 1.36x10-3** | 0.000398 |  | Table 2, col AI=0 (4), row Number of characters |
-| T1 | T1 |  | Average creativity score | Number of characters |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=1 (5), row Number of characters |
-| T1 | T1 | T1 | Average creativity score | Number of characters |  | main | ✓ |  |  |  | 4.78x10-4 | 0.000382 |  | Table 2, col AI=1 (5), row Number of characters |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | supporting |  |  |  |  | 0.278 | 0.31 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Idea request index |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | supporting |  |  |  |  | 0.431* | 0.197 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Idea request index |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | supporting |  |  |  |  | 0.709** | 0.238 | ** | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Idea request index |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | supporting |  |  |  |  | 0.301 | 0.31 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Idea request index |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | supporting |  |  |  |  | 0.416* | 0.199 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Idea request index |
-| T1 | T1 |  | Average creativity score | Idea request index |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Idea request index |
-| T1 | T1 | T1 | Average creativity score | Idea request index |  | main | ✓ |  |  |  | 0.718** | 0.24 | ** | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Idea request index |
-| T1 | T1 | T1 | Reliance on AI-generated content | Residualized number of queries |  | supporting |  |  |  |  | 0.089*** | 0.007 | *** | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Residualized number of queries |
-| T1 | T1 |  | Reliance on AI-generated content | Residualized number of queries |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Residualized number of queries |
-| T1 | T1 | T1 | Reliance on AI-generated content | Residualized number of queries |  | main | ✓ |  |  |  | 0.089*** | 0.007 | *** | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Residualized number of queries |
-| T1 | T1 | T1 | Reliance on AI-generated content | Residualized number of queries |  | supporting |  |  |  |  | 0.078*** | 0.008 | *** | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Residualized number of queries |
-| T1 | T1 | T1 | Reliance on AI-generated content | Residualized number of queries |  | supporting |  |  |  |  | 0.078*** | 0.007 | *** | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.123* | 0.057 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.078* | 0.038 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.201*** | 0.045 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.122* | 0.056 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.076 | 0.039 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Residualized number of queries |
-| T1 | T1 |  | Average creativity score | Residualized number of queries |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | main | ✓ |  |  |  | 0.198*** | 0.045 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.109* | 0.054 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.074* | 0.034 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.183*** | 0.044 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.107* | 0.054 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.073* | 0.034 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Residualized number of queries |
-| T1 | T1 | T1 | Average creativity score | Residualized number of queries |  | supporting |  |  |  |  | 0.180*** | 0.044 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Residualized number of queries |
-| T1 | T1 | T1 | Interaction intensity | Individual characteristics |  | supporting |  |  |  |  | 0.084 | 0.152 |  | Table 4, col Number of queries filled (Oprobit) (2), row Male |
-| T1 | T1 | T1 | Interaction intensity | Individual characteristics |  | supporting |  |  |  |  | 0.250 | 0.47 |  | Table 4, col Number of queries filled (Oprobit) (2), row DAT score |
-| T1 | T1 |  | Interaction intensity | Individual characteristics |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Number of queries filled (Oprobit) (2), row Number of books owned |
-| T1 | T1 | T1 | Interaction intensity | Individual characteristics |  | main | ✓ |  |  |  | -0.151* | 0.074 | * | Table 4, col Number of queries filled (Oprobit) (2), row Number of books owned |
-| T1 | T1 | T1 | Interaction intensity | Individual characteristics |  | supporting |  |  |  |  | 0.202*** | 0.054 | *** | Table 4, col Number of queries filled (Oprobit) (2), row AI exposure |
-| T1 | T1 | T1 | Reliance on AI-generated content | Individual characteristics |  | supporting |  |  |  |  | 0.006 | 0.04 |  | Table 4, col Similarity (OLS) (3), row Male |
-| T1 | T1 | T1 | Reliance on AI-generated content | Individual characteristics |  | supporting |  |  |  |  | 0.068 | 0.12 |  | Table 4, col Similarity (OLS) (3), row DAT score |
-| T1 | T1 |  | Reliance on AI-generated content | Individual characteristics |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Similarity (OLS) (3), row Number of books owned |
-| T1 | T1 | T1 | Reliance on AI-generated content | Individual characteristics |  | main | ✓ |  |  |  | -0.052** | 0.019 | ** | Table 4, col Similarity (OLS) (3), row Number of books owned |
-| T1 | T1 | T1 | Reliance on AI-generated content | Individual characteristics |  | supporting |  |  |  |  | 0.063*** | 0.014 | *** | Table 4, col Similarity (OLS) (3), row AI exposure |
-| T1 | T1 | T1 | Ideation request dummy | Individual characteristics |  | supporting |  |  |  |  | 0.037 | 0.068 |  | Table 4, col Idea request (Probit AME) (4), row Male |
-| T1 | T1 | T1 | Ideation request dummy | Individual characteristics |  | supporting |  |  |  |  | 0.335* | 0.154 | * | Table 4, col Idea request (Probit AME) (4), row DAT score |
-| T1 | T1 |  | Ideation request dummy | Individual characteristics |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Idea request (Probit AME) (4), row Number of books owned |
-| T1 | T1 | T1 | Ideation request dummy | Individual characteristics |  | main | ✓ |  |  |  | -0.066* | 0.033 | * | Table 4, col Idea request (Probit AME) (4), row Number of books owned |
-| T1 | T1 | T1 | Ideation request dummy | Individual characteristics |  | supporting |  |  |  |  | 0.045 | 0.025 |  | Table 4, col Idea request (Probit AME) (4), row AI exposure |
-| T1 | T1 | T1 | Ideation request index | Individual characteristics |  | supporting |  |  |  |  | 0.054 | 0.059 |  | Table 4, col Idea request index (OLS) (5), row Male |
-| T1 | T1 | T1 | Ideation request index | Individual characteristics |  | supporting |  |  |  |  | 0.252 | 0.128 |  | Table 4, col Idea request index (OLS) (5), row DAT score |
-| T1 | T1 |  | Ideation request index | Individual characteristics |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Idea request index (OLS) (5), row Number of books owned |
-| T1 | T1 | T1 | Ideation request index | Individual characteristics |  | main | ✓ |  |  |  | -0.060* | 0.03 | * | Table 4, col Idea request index (OLS) (5), row Number of books owned |
-| T1 | T1 | T1 | Ideation request index | Individual characteristics |  | supporting |  |  |  |  | 0.044* | 0.02 | * | Table 4, col Idea request index (OLS) (5), row AI exposure |
-| T1 | C2 |  | Writing length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Number of characters (OLS) (2), row Tournament |
-| T1 | T4 | C2 | Writing length | full sample |  | main | ✓ |  |  |  | 13.106 | 33.999 |  | Table 5, col Number of characters (OLS) (2), row Tournament |
-| T1 | T5 | C2 | Writing length | full sample |  | main | ✓ |  |  |  | 18.290 | 40.661 |  | Table 5, col Number of characters (OLS) (2), row Piece Rate |
-| T1 | C3 |  | Active AI use | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col AI (use) (Probit AME) (4), row Tournament |
-| T1 | T6 | C3 | Active AI use | full sample |  | main | ✓ |  |  |  | 0.028 | 0.066 |  | Table 5, col AI (use) (Probit AME) (4), row Tournament |
-| T1 | T7 | C3 | Active AI use | full sample |  | main | ✓ |  |  |  | -0.113 | 0.079 |  | Table 5, col AI (use) (Probit AME) (4), row Piece Rate |
-| T1 | C3 |  | Interaction intensity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Number of queries filled (OLS) (5), row Tournament |
-| T1 | T6 | C3 | Interaction intensity | full sample |  | main | ✓ |  |  |  | -0.665 | 0.537 |  | Table 5, col Number of queries filled (OLS) (5), row Tournament |
-| T1 | T7 | C3 | Interaction intensity | full sample |  | main | ✓ |  |  |  | -0.177 | 0.654 |  | Table 5, col Number of queries filled (OLS) (5), row Piece Rate |
-| T1 | C3 |  | Reliance on AI-generated content | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Similarity (OLS) (6), row Tournament |
-| T1 | T6 | C3 | Reliance on AI-generated content | full sample |  | main | ✓ |  |  |  | -0.018 | 0.049 |  | Table 5, col Similarity (OLS) (6), row Tournament |
-| T1 | T7 | C3 | Reliance on AI-generated content | full sample |  | main | ✓ |  |  |  | -0.085 | 0.055 |  | Table 5, col Similarity (OLS) (6), row Piece Rate |
-| T1 | C3 |  | Ideation request dummy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Idea request (Probit AME) (7), row Tournament |
-| T1 | T6 | C3 | Ideation request dummy | full sample |  | main | ✓ |  |  |  | -0.098 | 0.082 |  | Table 5, col Idea request (Probit AME) (7), row Tournament |
-| T1 | T7 | C3 | Ideation request dummy | full sample |  | main | ✓ |  |  |  | -0.048 | 0.09 |  | Table 5, col Idea request (Probit AME) (7), row Piece Rate |
-| T1 | C3 |  | Ideation request index | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Idea request index (OLS) (8), row Tournament |
-| T1 | T6 | C3 | Ideation request index | full sample |  | main | ✓ |  |  |  | -0.049 | 0.068 |  | Table 5, col Idea request index (OLS) (8), row Tournament |
-| T1 | T7 | C3 | Ideation request index | full sample |  | main | ✓ |  |  |  | -0.033 | 0.077 |  | Table 5, col Idea request index (OLS) (8), row Piece Rate |
-| T1 | T1 | T1 | Reliance on AI-generated content | AI-first keywords |  | supporting |  |  |  |  | 0.133*** | 0.005 | *** | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row AI-first keywords |
-| T1 | T1 |  | Reliance on AI-generated content | AI-first keywords |  | reference | ✓ |  |  |  |  |  |  | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row AI-first keywords |
-| T1 | T1 | T1 | Reliance on AI-generated content | AI-first keywords |  | main | ✓ |  |  |  | 0.134*** | 0.005 | *** | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row AI-first keywords |
-| T1 | T1 | T1 | Reliance on AI-generated content | User-first keywords |  | supporting |  |  |  |  | 0.116*** | 0.008 | *** | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row User-first keywords |
-| T1 | T1 |  | Reliance on AI-generated content | User-first keywords |  | reference | ✓ |  |  |  |  |  |  | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row User-first keywords |
-| T1 | T1 | T1 | Reliance on AI-generated content | User-first keywords |  | main | ✓ |  |  |  | 0.116*** | 0.008 | *** | Table 1 (p. 53), panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | supporting |  |  |  |  | 0.065 | 0.098 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | supporting |  |  |  |  | 0.202* | 0.081 | * | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | supporting |  |  |  |  | 0.267*** | 0.067 | *** | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | supporting |  |  |  |  | 0.074 | 0.097 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Direct (4), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | supporting |  |  |  |  | 0.196* | 0.082 | * | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row AI-first keywords |
-| T1 | T1 |  | Average creativity score | AI-first keywords |  | reference | ✓ |  |  |  |  |  |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | AI-first keywords |  | main | ✓ |  |  |  | 0.270*** | 0.066 | *** | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row AI-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | supporting |  |  |  |  | -0.118 | 0.095 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | supporting |  |  |  |  | 0.176* | 0.073 | * | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | supporting |  |  |  |  | 0.058 | 0.067 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | supporting |  |  |  |  | -0.111 | 0.094 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Direct (4), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | supporting |  |  |  |  | 0.170* | 0.073 | * | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row User-first keywords |
-| T1 | T1 |  | Average creativity score | User-first keywords |  | reference | ✓ |  |  |  |  |  |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row User-first keywords |
-| T1 | T1 | T1 | Average creativity score | User-first keywords |  | main | ✓ |  |  |  | 0.059 | 0.066 |  | Table 1 (p. 53), panel Panel B: Outcome equation (Average score), col Extended Total (6), row User-first keywords |
-| T1 | C |  | Average creativity score | DAT score |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=0 (4), row DAT score |
-| T1 | C | C | Average creativity score | DAT score |  | main | ✓ |  |  |  | 0.805*** | 0.11 | *** | Table 2, col AI=0 (4), row DAT score |
-| T1 | C | C | Average creativity score | DAT score |  | supporting |  |  |  |  | -0.005*** | 0.001 | *** | Table 2, col AI=0 (4), row DAT score2 |
-| T1 | T1 |  | Average creativity score | DAT score |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=1 (5), row DAT score |
-| T1 | T1 | T1 | Average creativity score | DAT score |  | main | ✓ |  |  |  | -0.067 | 0.477 |  | Table 2, col AI=1 (5), row DAT score |
-| T1 | T1 | T1 | Average creativity score | DAT score |  | supporting |  |  |  |  | 0.000 | 0.003 |  | Table 2, col AI=1 (5), row DAT score2 |
+| T1 | C |  | Average creativity score | Active AI users |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=0 (2), row AI (use) |
+| T1 | T1 | C | Average creativity score | Active AI users |  | main | ✓ |  |  |  | 0.411** | 0.138 |  | Table 2, col AI=0 (2), row AI (use) |
+| T1 | C |  | Average creativity score | AI non-users |  | reference | ✓ |  |  |  |  |  |  | Table 2, col AI=0 (2), row AI (no use) |
+| T1 | T1 | C | Average creativity score | AI non-users |  | main | ✓ |  |  |  | -0.082 | 0.231 |  | Table 2, col AI=0 (2), row AI (no use) |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.269*** | 0.063 |  | Table 2, col AI=0 (3), row Number of queries filled |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.267*** | 0.062 |  | Table 2, col AI=1 (5), row Number of queries filled |
+| T1 | C2 |  | Average creativity score | full sample |  | reference | ✓ |  | 5.681 |  |  |  |  | Table 5, col Score (OLS) (1), row Tournament |
+| T1 | T2 | C2 | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.103 | 0.17 |  | Table 5, col Score (OLS) (1), row Tournament |
+| T1 | T3 | C2 | Average creativity score | full sample |  | main | ✓ |  |  |  | -0.045 | 0.173 |  | Table 5, col Score (OLS) (1), row Piece Rate |
+| T1 | C2 |  | Number of characters | full sample |  | reference | ✓ |  | 893.283 |  |  |  |  | Table 5, col Number of characters (OLS) (2), row Tournament |
+| T1 | T2 | C2 | Number of characters | full sample |  | main | ✓ |  |  |  | 13.106 | 33.999 |  | Table 5, col Number of characters (OLS) (2), row Tournament |
+| T1 | T3 | C2 | Number of characters | full sample |  | main | ✓ |  |  |  | 18.290 | 40.661 |  | Table 5, col Number of characters (OLS) (2), row Piece Rate |
+| T1 | C2 |  | DAT score | full sample |  | reference | ✓ |  | 83.76 |  |  |  |  | Table 5, col DAT score (OLS) (3), row Tournament |
+| T1 | T2 | C2 | DAT score | full sample |  | main | ✓ |  |  |  | -0.133 | 0.664 |  | Table 5, col DAT score (OLS) (3), row Tournament |
+| T1 | T3 | C2 | DAT score | full sample |  | main | ✓ |  |  |  | -0.600 | 0.684 |  | Table 5, col DAT score (OLS) (3), row Piece Rate |
+| T1 | C2 |  | AI (use) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col AI (use) (Probit AME) (4), row Tournament |
+| T1 | T2 | C2 | AI (use) | full sample |  | main | ✓ |  |  |  | 0.028 | 0.066 |  | Table 5, col AI (use) (Probit AME) (4), row Tournament |
+| T1 | T3 | C2 | AI (use) | full sample |  | main | ✓ |  |  |  | -0.113 | 0.079 |  | Table 5, col AI (use) (Probit AME) (4), row Piece Rate |
+| T1 | C2 |  | Number of queries filled | full sample |  | reference | ✓ |  | 3.29 |  |  |  |  | Table 5, col Number of queries filled (OLS) (5), row Tournament |
+| T1 | T2 | C2 | Number of queries filled | full sample |  | main | ✓ |  |  |  | -0.665 | 0.537 |  | Table 5, col Number of queries filled (OLS) (5), row Tournament |
+| T1 | T3 | C2 | Number of queries filled | full sample |  | main | ✓ |  |  |  | -0.177 | 0.654 |  | Table 5, col Number of queries filled (OLS) (5), row Piece Rate |
+| T1 | C2 |  | Similarity | full sample |  | reference | ✓ |  | 0.46 |  |  |  |  | Table 5, col Similarity (OLS) (6), row Tournament |
+| T1 | T2 | C2 | Similarity | full sample |  | main | ✓ |  |  |  | -0.018 | 0.049 |  | Table 5, col Similarity (OLS) (6), row Tournament |
+| T1 | T3 | C2 | Similarity | full sample |  | main | ✓ |  |  |  | -0.085 | 0.055 |  | Table 5, col Similarity (OLS) (6), row Piece Rate |
+| T1 | C2 |  | Idea request | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Idea request (Probit AME) (7), row Tournament |
+| T1 | T2 | C2 | Idea request | full sample |  | main | ✓ |  |  |  | -0.098 | 0.082 |  | Table 5, col Idea request (Probit AME) (7), row Tournament |
+| T1 | T3 | C2 | Idea request | full sample |  | main | ✓ |  |  |  | -0.048 | 0.09 |  | Table 5, col Idea request (Probit AME) (7), row Piece Rate |
+| T1 | C2 |  | Idea request index | full sample |  | reference | ✓ |  | 0.465 |  |  |  |  | Table 5, col Idea request index (OLS) (8), row Tournament |
+| T1 | T2 | C2 | Idea request index | full sample |  | main | ✓ |  |  |  | -0.049 | 0.068 |  | Table 5, col Idea request index (OLS) (8), row Tournament |
+| T1 | T3 | C2 | Idea request index | full sample |  | main | ✓ |  |  |  | -0.033 | 0.077 |  | Table 5, col Idea request index (OLS) (8), row Piece Rate |
+| T1 | C |  | Similarity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  |  |  | 0.303*** | 0.028 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Idea request |
+| T1 | T1 | C | Similarity | full sample |  | supporting |  |  |  |  | 0.308*** | 0.027 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Idea request |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  |  |  | 0.446*** | 0.034 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Idea request index |
+| T1 | T1 | C | Similarity | full sample |  | supporting |  |  |  |  | 0.451*** | 0.033 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Idea request index |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  |  |  | 0.089*** | 0.007 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row Residualized number of queries |
+| T1 | T1 | C | Similarity | full sample |  | supporting |  |  |  |  | 0.089*** | 0.007 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row Residualized number of queries |
+| T1 | T1 | C | Similarity | full sample |  | supporting |  |  |  |  | 0.078*** | 0.007 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Extended Direct (10), row Residualized number of queries |
+| T1 | T1 | C | Similarity | full sample |  | supporting |  |  |  |  | 0.078*** | 0.008 |  | Table 3, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (7), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.848* | 0.431 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Similarity |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.870* | 0.423 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Similarity |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.933* | 0.437 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Similarity |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.955* | 0.428 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Similarity |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.444* | 0.193 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.188 | 0.237 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.257 | 0.134 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.431* | 0.192 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.163 | 0.236 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.268* | 0.134 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Idea request |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.718** | 0.24 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.301 | 0.31 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.416* | 0.199 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.709** | 0.238 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.278 | 0.31 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.431* | 0.197 |  | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Idea request index |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.123* | 0.057 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.078* | 0.038 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.201*** | 0.045 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.122* | 0.056 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.076 | 0.039 |  | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.198*** | 0.045 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (6), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.109* | 0.054 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (7), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.074* | 0.034 | * | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (8), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.183*** | 0.044 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Parsimonious Total (9), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.107* | 0.054 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Direct (10), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.073* | 0.034 | * | Table 3, panel Panel B: Outcome equation (Average score), col Extended Indirect (11), row Residualized number of queries |
+| T1 | T1 | C | Average creativity score | full sample |  | supporting |  |  |  |  | 0.180*** | 0.044 | *** | Table 3, panel Panel B: Outcome equation (Average score), col Extended Total (12), row Residualized number of queries |
+| T1 | T1 | C | Similarity | full sample |  | robustness |  |  |  |  | 0.133*** | 0.005 | *** | Table 1, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row AI-first keywords |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  |  |  | 0.134*** | 0.005 | *** | Table 1, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row AI-first keywords |
+| T1 | T1 | C | Similarity | full sample |  | robustness |  |  |  |  | 0.116*** | 0.008 | *** | Table 1, panel Panel A: Mediator equation (Similarity), col Parsimonious Direct (1), row User-first keywords |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  |  |  | 0.116*** | 0.008 | *** | Table 1, panel Panel A: Mediator equation (Similarity), col Extended Direct (4), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.065 | 0.098 |  | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.202* | 0.081 | * | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.267*** | 0.067 | *** | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | 0.074 | 0.097 |  | Table 1, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.196* | 0.082 | * | Table 1, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.270*** | 0.066 | *** | Table 1, panel Panel B: Outcome equation (Average score), col Extended Total (6), row AI-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | -0.118 | 0.095 |  | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Direct (1), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.176* | 0.073 | * | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Indirect (2), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.058 | 0.067 |  | Table 1, panel Panel B: Outcome equation (Average score), col Parsimonious Total (3), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | main | ✓ |  |  |  | -0.111 | 0.094 |  | Table 1, panel Panel B: Outcome equation (Average score), col Extended Direct (4), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.170* | 0.073 | * | Table 1, panel Panel B: Outcome equation (Average score), col Extended Indirect (5), row User-first keywords |
+| T1 | T1 | C | Average creativity score | full sample |  | robustness |  |  |  |  | 0.059 | 0.066 |  | Table 1, panel Panel B: Outcome equation (Average score), col Extended Total (6), row User-first keywords |
 
-### Checks: 83 failing, 402 warnings
+### Checks: 42 failing, 296 warnings
 
-- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 148 does not appear in its quote
-- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 212 does not appear in its quote
-- **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = 0.267 does not appear in its quote
-- **fail** `tasks[0].results[11].effect:effect_value` number_not_in_quote: effect_value = 0.446 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 1.317 does not appear in its quote
-- **fail** `tasks[0].results[27].effect:effect_value` number_not_in_quote: effect_value = 0.00136 does not appear in its quote
-- **fail** `tasks[0].results[29].effect:effect_value` number_not_in_quote: effect_value = 0.000478 does not appear in its quote
-- **fail** `tasks[0].results[76].effect:se` number_not_in_quote: se = 33.999 does not appear in its quote
-- **fail** `tasks[0].results[77].effect:se` number_not_in_quote: se = 40.661 does not appear in its quote
-- **fail** `tasks[0].results[109].effect:effect_value` number_not_in_quote: effect_value = -0.111 does not appear in its quote
-- **fail** `tasks[0].results[6]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[7]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[9]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[11]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[13]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[15]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[16]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[18]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[19]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[27]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[29]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[30]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[31]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[32]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[33]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[34]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[36]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[37]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[39]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[40]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[41]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[42]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[43]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[44]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[45]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[46]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[48]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[49]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[50]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[51]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[52]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[53]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[54]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[55]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[56]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[58]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[59]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[60]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[61]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[63]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[64]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[65]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[66]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[68]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[69]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[70]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[71]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[73]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[74]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[93]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[95]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[96]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[98]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[99]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[100]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[101]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[102]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[103]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[105]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[106]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[107]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[108]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[109]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[110]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[112]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[114]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[115]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[117]` vs_self: vs_arm equals arm
-- **fail** `tasks[0].results[118]` vs_self: vs_arm equals arm
-- **fail** `estimates[est_E37_1]` source_cell_mismatch: effect 0.00136 is not printed in the cited cell “1.36×10 −3**” (Table 2, row “Number of characters”, column “AI=0 (4)”)
-- **fail** `estimates[est_E38_1]` source_cell_mismatch: effect 0.000478 is not printed in the cited cell “4.78×10 −4” (Table 2, row “Number of characters”, column “AI=1 (5)”)
-- **fail** `estimates[est_E37_1]` effect_reported_mismatch: effect_value 0.00136 is not in effect_reported “1.36x10-3**”
-- **fail** `estimates[est_E38_1]` effect_reported_mismatch: effect_value 0.000478 is not in effect_reported “4.78x10-4”
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.131 is on the cited page but not in the quote
+- **fail** `tasks[0].results[1].effect:effect_value` number_not_in_quote: effect_value = 0.299 does not appear in its quote
+- **fail** `tasks[0].results[1].effect:se` number_not_in_quote: se = 0.131 does not appear in its quote
+- **fail** `tasks[0].results[4].effect:se` number_not_in_quote: se = 0.138 does not appear in its quote
+- **fail** `tasks[0].results[6].effect:se` number_not_in_quote: se = 0.231 does not appear in its quote
+- **fail** `tasks[0].results[7].effect:se` number_not_in_quote: se = 0.063 does not appear in its quote
+- **fail** `tasks[0].results[8].effect:se` number_not_in_quote: se = 0.062 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 5.681 does not appear in its quote
+- **fail** `tasks[0].results[11].effect:se` number_not_in_quote: se = 0.173 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 893.283 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 83.76 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 3.29 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 0.46 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 0.465 does not appear in its quote
+- **fail** `tasks[0].results[35].effect:se` number_not_in_quote: se = 0.027 does not appear in its quote
+- **fail** `tasks[0].results[36].effect:se` number_not_in_quote: se = 0.034 does not appear in its quote
+- **fail** `tasks[0].results[37].effect:se` number_not_in_quote: se = 0.033 does not appear in its quote
+- **fail** `tasks[0].results[38].effect:se` number_not_in_quote: se = 0.007 does not appear in its quote
+- **fail** `tasks[0].results[39].effect:se` number_not_in_quote: se = 0.007 does not appear in its quote
+- **fail** `tasks[0].results[40].effect:se` number_not_in_quote: se = 0.007 does not appear in its quote
+- **fail** `tasks[0].results[43].effect:se` number_not_in_quote: se = 0.423 does not appear in its quote
+- **fail** `tasks[0].results[47].effect:se` number_not_in_quote: se = 0.237 does not appear in its quote
+- **fail** `tasks[0].results[50].effect:se` number_not_in_quote: se = 0.236 does not appear in its quote
+- **fail** `tasks[0].results[52].effect:se` number_not_in_quote: se = 0.24 does not appear in its quote
+- **fail** `tasks[0].results[53].effect:effect_value` number_not_in_quote: effect_value = 0.301 does not appear in its quote
+- **fail** `tasks[0].results[53].effect:se` number_not_in_quote: se = 0.31 does not appear in its quote
+- **fail** `tasks[0].results[54].effect:se` number_not_in_quote: se = 0.199 does not appear in its quote
+- **fail** `tasks[0].results[55].effect:effect_value` number_not_in_quote: effect_value = 0.709 does not appear in its quote
+- **fail** `tasks[0].results[55].effect:se` number_not_in_quote: se = 0.238 does not appear in its quote
+- **fail** `tasks[0].results[56].effect:se` number_not_in_quote: se = 0.31 does not appear in its quote
+- **fail** `tasks[0].results[57].effect:effect_value` number_not_in_quote: effect_value = 0.431 does not appear in its quote
+- **fail** `tasks[0].results[57].effect:se` number_not_in_quote: se = 0.197 does not appear in its quote
+- **fail** `tasks[0].results[7]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[36]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[38]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[42]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[46]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[52]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[61]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[71]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[73]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[77]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[83]` duplicate_main: a second main row for the same estimand
+- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.139 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.231 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.063 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.034 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.431 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.237 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.134 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[6].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[8].effect:n_obs` n_not_in_quote: n_obs = 212 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[10].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.17 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 33.999 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 40.661 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.664 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.684 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.17 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].stats:n` n_not_in_quote: n = 52 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[22].effect:n_obs` n_not_in_quote: n_obs = 101 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[23].effect:n_obs` n_not_in_quote: n_obs = 360 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.173 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 360 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 31.587 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.000398 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.537 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.654 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.049 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.055 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.082 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.000382 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.31 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.197 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.068 is on the cited page but not in the quote
 - **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.238 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.31 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.077 is on the cited page but not in the quote
 - **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.199 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
 - **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.24 is on the cited page but not in the quote
 - **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
 - **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
 - **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.057 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.431 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:se` number_on_page_not_in_quote: se = 0.437 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.428 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:se` number_on_page_not_in_quote: se = 0.193 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 212 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 0.134 is on the cited page but not in the quote
 - …

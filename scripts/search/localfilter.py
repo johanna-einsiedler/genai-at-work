@@ -94,6 +94,8 @@ def in_window(record, d1, key="date"):
     v = str(record.get(key) or "")
     if len(v) >= 10:
         return v[:10] <= str(d1)
+    if len(v) >= 7 and v[:4].isdigit() and v[4] in "-/" and v[5:7].isdigit():
+        return (int(v[:4]), int(v[5:7])) <= (d1.year, d1.month)      # a year and a month: kept up to the month the window ends in ("2026-11" passed a window ending 4 Oct 2026 until 30 Nov 2026)
     if len(v) >= 4 and v[:4].isdigit():
         return int(v[:4]) <= d1.year
     return True

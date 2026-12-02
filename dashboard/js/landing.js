@@ -19,14 +19,14 @@ async function main() {
 }
 
 // The overview tiles: every number comes from the release, as the chart below it does.
-function overview({ model, counts }) {
+function overview({ model }) {
   const years = model.papers.map((p) => +String(p.year || p.date || "").slice(0, 4)).filter(Boolean);
   const fmt = (n) => n.toLocaleString("en-GB");
   const stats = {
     studies: fmt(model.papers.length),
     years: years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : `${Math.min(...years)}–${Math.max(...years)}`) : "–",
     tasks: fmt(model.papers.reduce((s, p) => s + p.tasks.length, 0)),
-    estimates: fmt(counts.rows - (counts.reference || 0)),
+    estimates: fmt(model.rows.filter((d) => d.role !== "reference").length),
   };
   for (const [k, v] of Object.entries(stats)) { const el = document.querySelector(`[data-stat="${k}"]`); if (el) el.textContent = v; }
 }

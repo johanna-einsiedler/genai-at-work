@@ -1,0 +1,2408 @@
+{
+ "tasks": [
+  {
+   "quote": "we build a panel of 802 developers and 196,212 PRs from January 2024 to April 2026.",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Regular software engineering work",
+   "description": "Developers' regular work observed over a period, authoring and reviewing pull requests in a corporate setting.",
+   "sample": "802 developers and 196,212 PRs from January 2024 to April 2026",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+   "page": 1,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-adoption baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Months before a developer starts using AI tools",
+   "sample": "Developers in the panel",
+   "n": 564,
+   "n_quote": "estimation sample (≥3 active months) 564",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Adopted it equals one in months when developer i uses Cursor or Claude Code in the telemetry",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI Adopted",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Developer has started using AI coding tools (Cursor or Claude Code)",
+   "sample": "Developers in the panel",
+   "n": 451,
+   "n_quote": "AI-tool adopters / never-adopters 451 / 113",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "comparing AI-authored and other PRs within author and month, controlling for change size",
+   "page": 9,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Other PRs",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Pull requests without the created-by-ai label",
+   "sample": "Pull requests (non-bot)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "We use the company’s own created-by-ai PR label, an internal convention for PRs that the company attributes to AI",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-authored PRs",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests with the created-by-ai label",
+   "sample": "Pull requests (non-bot)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "how much throughput increases with accumulated AI use once the model-release jumps are held separate.",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower accumulated AI use",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Lower cumulative lines written by AI tools",
+   "sample": "Developers in the panel",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a developer’s total AI-written lines through the previous month",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher accumulated AI use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher cumulative lines written by AI tools",
+   "sample": "Developers in the panel",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "where y it is the number of PRs authored by developer i in month t",
+   "page": 4,
+   "outcome_id": "o1",
+   "measure": "log(Monthly PRs)",
+   "unit": "log points",
+   "direction": "up",
+   "how_measured": "count of authored PRs per month (log transformed)",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Median PR size nearly doubled from the baseline to April 2026 (35 to 61 lines)",
+   "page": 7,
+   "outcome_id": "o2",
+   "measure": "log(1+Avg PR Size)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "lines changed per PR (log transformed)",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "lines_of_code",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE I: Developer-level difference-in-differences (Eq. 1). Outcome AI Adopted Post Mandate ... log(1+Avg Review Time)",
+   "page": 7,
+   "outcome_id": "o3",
+   "measure": "log(1+Avg Review Time)",
+   "unit": "log points",
+   "direction": "down",
+   "how_measured": "average time for reviews (log transformed)",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "TABLE I: Developer-level difference-in-differences (Eq. 1). Outcome AI Adopted ... log(1+Avg Review Comments)",
+   "page": 7,
+   "outcome_id": "o4",
+   "measure": "log(1+Avg Review Comments)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "average comments per review (log transformed)",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "the merge rate drifts down only slightly (from 91% to 85%).",
+   "page": 6,
+   "outcome_id": "o5",
+   "measure": "Merge Rate",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "share of PRs that merge",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the share of a developer’s PRs that are reverts does not increase with adoption",
+   "page": 9,
+   "outcome_id": "o6",
+   "measure": "Revert Rate",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "share of PRs that are reverted",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-authored PRs merge at the same rate as other PRs, even though they are larger",
+   "page": 9,
+   "outcome_id": "o7",
+   "measure": "P(merged)",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "whether a PR is merged",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the share of PRs that are reverts declined slightly company-wide (Figure 8)",
+   "page": 9,
+   "outcome_id": "o8",
+   "measure": "P(is a revert)",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "whether a PR is a revert",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-authored PRs receive about 9% more human comments post-mandate.",
+   "page": 9,
+   "outcome_id": "o9",
+   "measure": "log(1+Comments)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "number of comments on a PR (log transformed)",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "review lead, from the first human review to merge or close.",
+   "page": 3,
+   "outcome_id": "o10",
+   "measure": "log(1+Review Lead)",
+   "unit": "log points",
+   "direction": "down",
+   "how_measured": "time from first human review to merge or close",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "total cycle time, from first commit to merge or close",
+   "page": 3,
+   "outcome_id": "o11",
+   "measure": "log(1+Total Cycle)",
+   "unit": "log points",
+   "direction": "down",
+   "how_measured": "time from first commit to merge or close",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "buggier PRs would go through more review rounds, and PRs merged with less scrutiny would draw less human review, yet review rounds are flat",
+   "page": 9,
+   "outcome_id": "o12",
+   "measure": "Review Rounds (Poisson)",
+   "unit": "rounds",
+   "direction": "down",
+   "how_measured": "number of review rounds per PR",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-authored PRs are no less likely to receive a human review (Table IV).",
+   "page": 9,
+   "outcome_id": "o13",
+   "measure": "Human Review Coverage (LPM)",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "whether a PR receives any human review",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "review_coverage",
+   "measure_kind_proposed": "review_coverage",
+   "check": "page"
+  },
+  {
+   "quote": "coding lead (first commit to PR opened)",
+   "page": 14,
+   "outcome_id": "o14",
+   "measure": "log(1+Coding Lead)",
+   "unit": "log points",
+   "direction": "down",
+   "how_measured": "time from first commit to PR opened",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "pickup (opened to first human review)",
+   "page": 14,
+   "outcome_id": "o15",
+   "measure": "log(1+Pickup)",
+   "unit": "log points",
+   "direction": "down",
+   "how_measured": "time from opened to first human review",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Lines changed per developer-month also increased faster than PR counts",
+   "page": 7,
+   "outcome_id": "o16",
+   "measure": "Lines changed",
+   "unit": "lines",
+   "direction": "up",
+   "how_measured": "monthly count of lines changed per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "files and commits per PR stayed unchanged.",
+   "page": 7,
+   "outcome_id": "o17",
+   "measure": "Files changed",
+   "unit": "files",
+   "direction": "up",
+   "how_measured": "monthly count of files changed per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Commits; Shape of a developer’s PRs; log(1+lines/PR); log(1+files/PR); log(1+commits/PR)",
+   "page": 17,
+   "outcome_id": "o18",
+   "measure": "Commits",
+   "unit": "commits",
+   "direction": "up",
+   "how_measured": "monthly count of commits per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+lines/PR); log(1+files/PR); log(1+commits/PR); Share≤10lines; Share≥500lines",
+   "page": 17,
+   "outcome_id": "o19",
+   "measure": "log(1+lines/PR)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "lines per PR",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "lines_of_code",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+files/PR); log(1+commits/PR); Share≤10lines; Share≥500lines",
+   "page": 17,
+   "outcome_id": "o20",
+   "measure": "log(1+files/PR)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "files per PR",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "files",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+commits/PR); Share≤10lines; Share≥500lines",
+   "page": 17,
+   "outcome_id": "o21",
+   "measure": "log(1+commits/PR)",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "commits per PR",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "commits",
+   "check": "table_cells"
+  },
+  {
+   "quote": "the share of PRs with 10 lines or fewer decreased by nine percentage points.",
+   "page": 7,
+   "outcome_id": "o22",
+   "measure": "Share ≤ 10 lines",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of PRs with 10 lines or fewer",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "size_distribution",
+   "check": "page"
+  },
+  {
+   "quote": "Share≤10lines; Share≥500lines",
+   "page": 17,
+   "outcome_id": "o23",
+   "measure": "Share ≥ 500 lines",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of PRs with 500 lines or more",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "work_size",
+   "measure_kind_proposed": "size_distribution",
+   "check": "table_cells"
+  },
+  {
+   "quote": "feature PRs per developer grow 2.1× and bug-fix PRs 2.6× at April 2026 usage",
+   "page": 7,
+   "outcome_id": "o24",
+   "measure": "Feature PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly count of feature PRs per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "bug-fix PRs 2.6× at April 2026 usage, compared with 1.8× for all PRs",
+   "page": 7,
+   "outcome_id": "o25",
+   "measure": "Bug fix PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly count of bug fix PRs per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "maintenance PRs (dependency updates, tests, documentation, and cleanup) grow at the overall rate.",
+   "page": 7,
+   "outcome_id": "o26",
+   "measure": "Maintenance PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly count of maintenance PRs per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Revert PRs per developer do increase, but more slowly than all PRs",
+   "page": 9,
+   "outcome_id": "o27",
+   "measure": "Revert PRs",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "monthly count of revert PRs per developer",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In total, 33% of PRs do not match any of the patterns and are labeled other.",
+   "page": 17,
+   "outcome_id": "o28",
+   "measure": "Other PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly count of other PRs per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Developers gain about one active day per month (14.1 to 15.2), and off-hours activity rises",
+   "page": 7,
+   "outcome_id": "o29",
+   "measure": "Active days / month",
+   "unit": "days",
+   "direction": "neutral",
+   "how_measured": "active days per month per developer based on timestamps",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "work_effort",
+   "measure_kind_proposed": "time_worked",
+   "check": "page"
+  },
+  {
+   "quote": "Weekend activity increases slightly in absolute terms (0.3 to 0.6 active weekend days per month)",
+   "page": 18,
+   "outcome_id": "o30",
+   "measure": "Weekend days / month",
+   "unit": "days",
+   "direction": "neutral",
+   "how_measured": "weekend days per month per developer based on timestamps",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "work_effort",
+   "measure_kind_proposed": "time_worked",
+   "check": "page"
+  },
+  {
+   "quote": "off-hours activity rises from 7% to 11%.",
+   "page": 7,
+   "outcome_id": "o31",
+   "measure": "Off-hours share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of events more than five hours from developer's reference hour",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "work_effort",
+   "measure_kind_proposed": "time_worked",
+   "check": "page"
+  },
+  {
+   "quote": "the daily span from first to last event lengthens by about 40 minutes.",
+   "page": 18,
+   "outcome_id": "o32",
+   "measure": "Daily span, hours",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "daily span from first to last event",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "work_effort",
+   "measure_kind_proposed": "time_worked",
+   "check": "page"
+  },
+  {
+   "quote": "PRs per active day as a Poisson model of PR counts with log(active days) as an offset",
+   "page": 18,
+   "outcome_id": "o33",
+   "measure": "PRs / active day (offset)",
+   "unit": "count per day",
+   "direction": "up",
+   "how_measured": "PR counts with log(active days) as offset",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We distinguish substantive reviews, which include a human-written comment",
+   "page": 8,
+   "outcome_id": "o34",
+   "measure": "Substantive reviews / month",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "monthly count of commented reviews per reviewer",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review_activity",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "from silent approvals, which do not.",
+   "page": 8,
+   "outcome_id": "o35",
+   "measure": "Silent approvals / month",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "monthly count of approve-only reviews per reviewer",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review_activity",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "median reviews per reviewer per month, and within-developer event study.",
+   "page": 8,
+   "outcome_id": "o36",
+   "measure": "Review activity",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "median reviews per reviewer per month",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review_activity",
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "whether the same author opened a bug-fix PR in the same repository within 7 or 14 days",
+   "page": 18,
+   "outcome_id": "o37",
+   "measure": "Follow-up fix PR within 7 days",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "whether the same author opened a bug-fix PR in the same repository within 7 days",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "AI-labeled PRs are followed by a fix 5.3 percentage points more often within 7 days",
+   "page": 18,
+   "outcome_id": "o38",
+   "measure": "Follow-up fix PR within 14 days",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "whether the same author opened a bug-fix PR in the same repository within 14 days",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "use follow-up feature PRs as a placebo outcome that defect-driven rework should not affect.",
+   "page": 18,
+   "outcome_id": "o39",
+   "measure": "Follow-up feature PR within 7 days",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "whether the same author opened a new-feature PR in the same repository within 7 days",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "by a feature PR 4.8 points more often (base 58.0%).",
+   "page": 18,
+   "outcome_id": "o40",
+   "measure": "Follow-up feature PR within 14 days",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "whether the same author opened a new-feature PR in the same repository within 14 days",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "TABLE I: Developer-level difference-in-differences (Eq. 1). Developer fixed",
+   "page": 7,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I",
+    "Table VII",
+    "Table VIII",
+    "Table IX",
+    "Table X",
+    "Figure 14"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs)",
+   "model_quote": "TABLE I: Developer-level difference-in-differences (Eq. 1). Outcome AI Adopted",
+   "check": "snapped"
+  },
+  {
+   "quote": "log(1+Avg PR Size)",
+   "page": 7,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+Avg PR Size)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Avg Review Time)",
+   "page": 7,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+Avg Review Time)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Avg Review Comments)",
+   "page": 7,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+Avg Review Comments)",
+   "check": "page"
+  },
+  {
+   "quote": "Merge Rate",
+   "page": 7,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Merge Rate",
+   "check": "page"
+  },
+  {
+   "quote": "Revert Rate",
+   "page": 7,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Revert Rate",
+   "check": "page"
+  },
+  {
+   "quote": "Total (within-developer change)",
+   "page": 7,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II",
+    "Table VIII",
+    "Table IX",
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), at April 2026 usage",
+   "check": "page"
+  },
+  {
+   "quote": "IC",
+   "page": 8,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "IC",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for IC",
+   "check": "empty"
+  },
+  {
+   "quote": "Senior",
+   "page": 8,
+   "estimand_id": "e9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Senior",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Senior",
+   "check": "empty"
+  },
+  {
+   "quote": "Staff",
+   "page": 8,
+   "estimand_id": "e10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Staff",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Staff",
+   "check": "empty"
+  },
+  {
+   "quote": "Principal",
+   "page": 8,
+   "estimand_id": "e11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Principal",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Principal",
+   "check": "page"
+  },
+  {
+   "quote": "Management",
+   "page": 8,
+   "estimand_id": "e12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Management",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Management",
+   "check": "page"
+  },
+  {
+   "quote": "Pre-2022 (legacy)",
+   "page": 8,
+   "estimand_id": "e13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Pre-2022 (legacy)",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Pre-2022 (legacy)",
+   "check": "page"
+  },
+  {
+   "quote": "2022+ (newer)",
+   "page": 8,
+   "estimand_id": "e14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "2022+ (newer)",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for 2022+ (newer)",
+   "check": "page"
+  },
+  {
+   "quote": "Quality (linear probability); P(merged)",
+   "page": 9,
+   "estimand_id": "e15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on P(merged)",
+   "check": "page"
+  },
+  {
+   "quote": "P(is a revert)",
+   "page": 9,
+   "estimand_id": "e16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on P(is a revert)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Comments)",
+   "page": 9,
+   "estimand_id": "e17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Comments)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Review Lead)",
+   "page": 9,
+   "estimand_id": "e18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Table VI"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Review Lead)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Total Cycle)",
+   "page": 9,
+   "estimand_id": "e19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Table VI"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Total Cycle)",
+   "check": "page"
+  },
+  {
+   "quote": "Review Rounds (Poisson)",
+   "page": 9,
+   "estimand_id": "e20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Review Rounds (Poisson)",
+   "check": "page"
+  },
+  {
+   "quote": "Human Review Coverage (LPM)",
+   "page": 9,
+   "estimand_id": "e21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Human Review Coverage (LPM)",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE IV: Per-PR effects of thecreated-by-ailabel (Eq. 4). columns: Outcome | Pooled | Post-mandate rows: Quality (linear probability); P(merged)",
+   "page": 9,
+   "estimand_id": "e22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on P(merged), at Post-mandate",
+   "check": "table_cells"
+  },
+  {
+   "quote": "P(is a revert) Post-mandate",
+   "page": 9,
+   "estimand_id": "e23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on P(is a revert), at Post-mandate",
+   "check": "not_found"
+  },
+  {
+   "quote": "human comments post-mandate",
+   "page": 9,
+   "estimand_id": "e24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Comments), at Post-mandate",
+   "model_quote": "log(1+Comments) Post-mandate",
+   "check": "snapped"
+  },
+  {
+   "quote": "log(1+Review Lead) Post-mandate",
+   "page": 9,
+   "estimand_id": "e25",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Table VI",
+    "Figure 11"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Review Lead), at Post-mandate",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+Total Cycle) Post-mandate",
+   "page": 9,
+   "estimand_id": "e26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Table VI",
+    "Figure 11"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Total Cycle), at Post-mandate",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Review Rounds (Poisson) Post-mandate",
+   "page": 9,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Review Rounds (Poisson), at Post-mandate",
+   "check": "not_found"
+  },
+  {
+   "quote": "Human Review Coverage (LPM) Post-mandate",
+   "page": 9,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Human Review Coverage (LPM), at Post-mandate",
+   "check": "not_found"
+  },
+  {
+   "quote": "log(1+Coding Lead)",
+   "page": 15,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VI"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Coding Lead)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Pickup)",
+   "page": 15,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VI"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Pickup)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+Coding Lead) Post-mandate",
+   "page": 15,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VI",
+    "Figure 11"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Coding Lead), at Post-mandate",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+Pickup) Post-mandate",
+   "page": 15,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": "Post-mandate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VI",
+    "Figure 11"
+   ],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on log(1+Pickup), at Post-mandate",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Lines changed",
+   "page": 17,
+   "estimand_id": "e35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Lines changed",
+   "check": "page"
+  },
+  {
+   "quote": "Files changed",
+   "page": 17,
+   "estimand_id": "e36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Files changed",
+   "check": "page"
+  },
+  {
+   "quote": "Commits",
+   "page": 17,
+   "estimand_id": "e37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Commits",
+   "check": "empty"
+  },
+  {
+   "quote": "log(1+lines/PR)",
+   "page": 17,
+   "estimand_id": "e38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+lines/PR)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+files/PR)",
+   "page": 17,
+   "estimand_id": "e39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+files/PR)",
+   "check": "page"
+  },
+  {
+   "quote": "log(1+commits/PR)",
+   "page": 17,
+   "estimand_id": "e40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+commits/PR)",
+   "check": "page"
+  },
+  {
+   "quote": "Share≤10lines",
+   "page": 17,
+   "estimand_id": "e41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o22",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Share ≤ 10 lines",
+   "check": "page"
+  },
+  {
+   "quote": "Share≥500lines",
+   "page": 17,
+   "estimand_id": "e42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o23",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Share ≥ 500 lines",
+   "check": "page"
+  },
+  {
+   "quote": "Lines changed per developer",
+   "page": 7,
+   "estimand_id": "e44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Lines changed, at April 2026 usage",
+   "model_quote": "Lines changed Apr 26 use",
+   "check": "snapped"
+  },
+  {
+   "quote": "Files changed Apr 26 use",
+   "page": 17,
+   "estimand_id": "e45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Files changed, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Commits Apr 26 use",
+   "page": 17,
+   "estimand_id": "e46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Commits, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+lines/PR) Apr 26 use",
+   "page": 17,
+   "estimand_id": "e47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+lines/PR), at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+files/PR) Apr 26 use",
+   "page": 17,
+   "estimand_id": "e48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+files/PR), at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "log(1+commits/PR) Apr 26 use",
+   "page": 17,
+   "estimand_id": "e49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(1+commits/PR), at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Share≤10lines Apr 26 use",
+   "page": 17,
+   "estimand_id": "e50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o22",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Share ≤ 10 lines, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Share≥500lines Apr 26 use",
+   "page": 17,
+   "estimand_id": "e51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o23",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Share ≥ 500 lines, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Feature",
+   "page": 17,
+   "estimand_id": "e52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o24",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Feature PRs",
+   "check": "empty"
+  },
+  {
+   "quote": "Bug fix",
+   "page": 17,
+   "estimand_id": "e53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o25",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Bug fix PRs",
+   "check": "empty"
+  },
+  {
+   "quote": "Maintenance",
+   "page": 17,
+   "estimand_id": "e54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o26",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Maintenance PRs",
+   "check": "page"
+  },
+  {
+   "quote": "Revert",
+   "page": 17,
+   "estimand_id": "e55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o27",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Revert PRs",
+   "check": "empty"
+  },
+  {
+   "quote": "Other",
+   "page": 17,
+   "estimand_id": "e56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o28",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Other PRs",
+   "check": "empty"
+  },
+  {
+   "quote": "Feature Apr 26 use",
+   "page": 17,
+   "estimand_id": "e57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o24",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Feature PRs, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Bug fix Apr 26 use",
+   "page": 17,
+   "estimand_id": "e58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o25",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Bug fix PRs, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Maintenance Apr 26 use",
+   "page": 17,
+   "estimand_id": "e59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o26",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Maintenance PRs, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Revert Apr 26 use",
+   "page": 17,
+   "estimand_id": "e60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o27",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Revert PRs, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Other Apr 26 use",
+   "page": 17,
+   "estimand_id": "e61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o28",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IX"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Other PRs, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Active days / month",
+   "page": 18,
+   "estimand_id": "e62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o29",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Active days / month",
+   "check": "page"
+  },
+  {
+   "quote": "Weekend days / month",
+   "page": 18,
+   "estimand_id": "e63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o30",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Weekend days / month",
+   "check": "page"
+  },
+  {
+   "quote": "Off-hours share",
+   "page": 18,
+   "estimand_id": "e64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o31",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Off-hours share",
+   "check": "page"
+  },
+  {
+   "quote": "Daily span, hours",
+   "page": 18,
+   "estimand_id": "e65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o32",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Daily span, hours",
+   "check": "page"
+  },
+  {
+   "quote": "PRs / active day (offset)",
+   "page": 18,
+   "estimand_id": "e66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o33",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on PRs / active day (offset)",
+   "check": "page"
+  },
+  {
+   "quote": "Active days / month Apr 26 use",
+   "page": 18,
+   "estimand_id": "e67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o29",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Active days / month, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Weekend days / month 0.29",
+   "page": 18,
+   "estimand_id": "e68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o30",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Weekend days / month, at April 2026 usage",
+   "model_quote": "Weekend days / month Apr 26 use",
+   "check": "snapped"
+  },
+  {
+   "quote": "Off-hours share Apr 26 use",
+   "page": 18,
+   "estimand_id": "e69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o31",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Off-hours share, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Daily span, hours Apr 26 use",
+   "page": 18,
+   "estimand_id": "e70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o32",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Daily span, hours, at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "PRs / active day (offset) Apr 26 use",
+   "page": 18,
+   "estimand_id": "e71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o33",
+   "subgroup": "full sample",
+   "horizon": "April 2026 usage",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table X"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on PRs / active day (offset), at April 2026 usage",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Accumulated use (β)",
+   "page": 19,
+   "estimand_id": "e72",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II",
+    "Table XI"
+   ],
+   "statement": "In Regular software engineering work, Higher accumulated AI use versus Lower accumulated AI use on log(Monthly PRs)",
+   "check": "page"
+  },
+  {
+   "quote": "heavy users (top usage quartile) pull sharply away from average and light users",
+   "page": 7,
+   "estimand_id": "e73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Heavy",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Heavy",
+   "check": "page"
+  },
+  {
+   "quote": "average and light users after adoption",
+   "page": 7,
+   "estimand_id": "e74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Average",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Average",
+   "check": "page"
+  },
+  {
+   "quote": "light users after adoption",
+   "page": 7,
+   "estimand_id": "e75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "Light",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), for Light",
+   "check": "page"
+  },
+  {
+   "quote": "substantive",
+   "page": 8,
+   "estimand_id": "e76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o34",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Substantive reviews / month",
+   "check": "page"
+  },
+  {
+   "quote": "all reviews",
+   "page": 8,
+   "estimand_id": "e78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o36",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on Review activity",
+   "check": "page"
+  },
+  {
+   "quote": "the adoption effect rises from 1.51× at three months to 1.55× at six",
+   "page": 7,
+   "estimand_id": "e80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": "3 months post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), at 3 months post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "to 1.55× at six and 1.99× at nine",
+   "page": 7,
+   "estimand_id": "e81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": "6 months post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), at 6 months post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "and 1.99× at nine (Suppl. Figure 14).",
+   "page": 7,
+   "estimand_id": "e82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": "9 months post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Regular software engineering work, AI Adopted versus Pre-adoption baseline on log(Monthly PRs), at 9 months post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "AI-labeled PRs are followed by a fix 5.3 percentage points more often within 7 days",
+   "page": 18,
+   "estimand_id": "e83",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Follow-up fix PR within 7 days",
+   "check": "page"
+  },
+  {
+   "quote": "whether the same author opened a bug-fix PR in the same repository within 7 or 14 days",
+   "page": 18,
+   "estimand_id": "e84",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Follow-up fix PR within 14 days",
+   "check": "table_cells"
+  },
+  {
+   "quote": "use follow-up feature PRs as a placebo outcome that defect-driven rework should not affect.",
+   "page": 18,
+   "estimand_id": "e85",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Follow-up feature PR within 7 days",
+   "check": "page"
+  },
+  {
+   "quote": "by a feature PR 4.8 points more often (base 58.0%).",
+   "page": 18,
+   "estimand_id": "e86",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Regular software engineering work, AI-authored PRs versus Other PRs on Follow-up feature PR within 14 days",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "individual contributor, senior, staff, principal, and management tiers.",
+   "page": 4,
+   "label": "IC",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "individual contributor tier",
+   "ordered_by": "seniority",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "senior, staff, principal, and management tiers.",
+   "page": 4,
+   "label": "Senior",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "senior engineer tier",
+   "ordered_by": "seniority",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "staff, principal, and management tiers.",
+   "page": 4,
+   "label": "Staff",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "staff engineer tier",
+   "ordered_by": "seniority",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "principal, and management tiers.",
+   "page": 4,
+   "label": "Principal",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "principal engineer tier",
+   "ordered_by": "seniority",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "management tiers.",
+   "page": 4,
+   "label": "Management",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "management tier",
+   "ordered_by": "seniority",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "repositories created before and after 2022",
+   "page": 3,
+   "label": "Pre-2022 (legacy)",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "repositories created before 2022",
+   "ordered_by": "code age",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "created since 2022",
+   "page": 8,
+   "label": "2022+ (newer)",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "repositories created since 2022",
+   "ordered_by": "code age",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "heavy users (top usage quartile) pull sharply away from average and light users",
+   "page": 7,
+   "label": "Heavy",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "top usage quartile",
+   "ordered_by": "usage",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "average and light users after adoption",
+   "page": 7,
+   "label": "Average",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "middle usage quartile",
+   "ordered_by": "usage",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "light users after adoption",
+   "page": 7,
+   "label": "Light",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "bottom usage quartile",
+   "ordered_by": "usage",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "We then evaluate the fitted change at the observed April 2026 usage level",
+   "page": 6,
+   "label": "April 2026 usage",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Fitted change evaluated at the April 2026 usage level.",
+   "check": "page"
+  },
+  {
+   "quote": "Post t marks months after the June 2025 mandate.",
+   "page": 5,
+   "label": "Post-mandate",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Months after the June 2025 mandate.",
+   "check": "page"
+  },
+  {
+   "quote": "the adoption effect rises from 1.51× at three months to 1.55× at six",
+   "page": 7,
+   "label": "3 months post-adoption",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Three months after first AI tool use.",
+   "check": "page"
+  },
+  {
+   "quote": "to 1.55× at six and 1.99× at nine",
+   "page": 7,
+   "label": "6 months post-adoption",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Six months after first AI tool use.",
+   "check": "page"
+  },
+  {
+   "quote": "and 1.99× at nine (Suppl. Figure 14).",
+   "page": 7,
+   "label": "9 months post-adoption",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Nine months after first AI tool use.",
+   "check": "page"
+  }
+ ]
+}

@@ -1,38 +1,38 @@
 {
  "record_id": "fe4646de830c",
  "title": "Generative AI and Idea Implementation: An Attention-Based View",
- "at": "2026-11-17 16:24",
+ "at": "2026-11-30 23:44",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 38617,
-  "output_tokens": 2141,
-  "thinking_tokens": 9493
+  "input_tokens": 38681,
+  "output_tokens": 1766,
+  "thinking_tokens": 8606
  },
- "cost": 0.216842,
+ "cost": 0.201826,
  "tasks": [
   {
-   "quote": "The data for this study were collected through a field experiment with a longitudinal survey design at a US-based IT service company",
-   "page": 14,
+   "quote": "the organization encouraged employees to produce innovation across multiple domains, including R&D, business models, strategy formulation, customer relations, and internal process improvement.",
+   "page": 18,
    "task_id": "T1",
-   "name": "Idea implementation and communication at an IT service company",
-   "description": "Employees generated and implemented innovation ideas over a 5-month period, interacting with colleagues and being evaluated on their innovation implementation and generation performance.",
-   "sample": "262 knowledge workers at a US-based IT service company",
+   "name": "Innovation implementation and communication",
+   "description": "Employees engaged in their regular work of proposing and implementing innovations across multiple domains (e.g., R&D, business models, process improvement), and communicating with colleagues to mobilize support.",
+   "sample": "287 eligible knowledge workers at a US-based IT service company",
    "check": "other_page"
   }
  ],
  "arms": [
   {
-   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
-   "page": 16,
+   "quote": "In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees",
+   "page": 17,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control group",
+   "label": "Control group (pre-treatment)",
    "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not use ChatGPT Enterprise",
-   "sample": "Knowledge workers in the control group",
+   "control_type": "no_ai_prior",
+   "treatment": "Regular communication and innovation work before the pilot study started.",
+   "sample": "Knowledge workers randomly assigned to the control group",
    "n": 127,
    "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
    "n_page": 17,
@@ -40,7 +40,43 @@
    "n_check": "other_page"
   },
   {
+   "quote": "survey data were collected immediately before the pilot began and again after its conclusion, with a five-month interval between waves",
+   "page": 16,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group (pre-treatment)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Regular communication and innovation work before the pilot study started.",
+   "sample": "Knowledge workers randomly assigned to the treatment group",
+   "n": 135,
+   "n_quote": "obtained responses from 135 treatment-group members",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
    "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to ChatGPT Enterprise (control group).",
+   "sample": "Knowledge workers randomly assigned to the control group",
+   "n": 127,
+   "n_quote": "127 control-group members (of 136). The final sample therefore consists of 262 individuals",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "the company explicitly instructed treatment group employees to use ChatGPT Enterprise to support and improve their communication across multiple contexts",
    "page": 16,
    "arm_id": "T1",
    "task_ids": [
@@ -49,60 +85,24 @@
    "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to and use of ChatGPT Enterprise for communication purposes",
-   "sample": "Knowledge workers in the treatment group",
+   "treatment": "Access to ChatGPT Enterprise, with explicit instructions to use it to support and improve communication across multiple contexts.",
+   "sample": "Knowledge workers randomly assigned to the treatment group",
    "n": 135,
-   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_quote": "obtained responses from 135 treatment-group members",
    "n_page": 17,
-   "check": "other_page",
-   "n_check": "other_page"
-  },
-  {
-   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
-   "page": 17,
-   "arm_id": "C2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Control group in the pre-treatment period",
-   "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "Baseline period with no ChatGPT Enterprise",
-   "sample": "Knowledge workers in the control group",
-   "n": 127,
-   "n_quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
-   "n_page": 29,
-   "check": "other_page",
-   "n_check": "other_page"
-  },
-  {
-   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
-   "page": 17,
-   "arm_id": "C3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Treatment group in the pre-treatment period",
-   "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "Baseline period with no ChatGPT Enterprise",
-   "sample": "Knowledge workers in the treatment group",
-   "n": 135,
-   "n_quote": "the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
-   "n_page": 29,
    "check": "other_page",
    "n_check": "other_page"
   }
  ],
  "outcomes": [
   {
-   "quote": "we operationalized the dependent variable as the change in each employee’s idea implementation performance score, calculated as the mean score for innovations implemented during the treatment period",
-   "page": 26,
-   "outcome_id": "O1",
-   "measure": "Change in Idea Implementation Performance",
+   "quote": "Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period.",
+   "page": 22,
+   "outcome_id": "O_IdeaImpl",
+   "measure": "Idea Implementation Performance",
    "unit": "10-point scale",
    "direction": "up",
-   "how_measured": "Evaluated by a review committee based on direct observations and documentation",
+   "how_measured": "Evaluated annually by a review committee based on direct observations and documentation by project leaders/team members, assessing mobilization of support, resolving bottlenecks, and coordinating effort.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -112,29 +112,13 @@
    "check": "other_page"
   },
   {
-   "quote": "To test H2, we operationalized the mediator as the change in AFCi between the first and second survey waves.",
-   "page": 26,
-   "outcome_id": "O2",
-   "measure": "Change in Attention from Colleagues (AFC)",
-   "unit": "Normalized 7-point scale score",
-   "direction": "up",
-   "how_measured": "Average of the attention ratings the employee received from their communication partners",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "recipient",
-   "finding_type_proposed": "attention received",
-   "measure_kind_proposed": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "the orange bars represent the average AFC score from the second survey (capturing attention received during the five-month treatment period).",
-   "page": 29,
-   "outcome_id": "O3",
+   "quote": "calculated AFC for each focal employee as the average of the attention ratings they received from their communication partners.",
+   "page": 23,
+   "outcome_id": "O_AFC",
    "measure": "Attention from Colleagues (AFC)",
-   "unit": "Normalized 7-point scale score",
+   "unit": "7-point Likert scale",
    "direction": "up",
-   "how_measured": "Average of the attention ratings the employee received from their communication partners",
+   "how_measured": "Survey-based average of attention ratings received from communication partners (noticing, encoding, interpreting, focusing).",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -144,29 +128,29 @@
    "check": "other_page"
   },
   {
-   "quote": "We used a difference-in-differences regression model, with the dependent variable as the change in the score of POR from the first to the second survey.",
+   "quote": "We then computed POR as the average of these ratings across all communication partners.",
    "page": 35,
-   "outcome_id": "O4",
-   "measure": "Change in Perception of Relevance (POR)",
-   "unit": "7-point scale score",
+   "outcome_id": "O_POR",
+   "measure": "Perception of Relevance (POR)",
+   "unit": "7-point Likert scale",
    "direction": "up",
-   "how_measured": "Average of the perceived relevance ratings each partner assigned to the employee's information",
+   "how_measured": "Survey-based average of perceived relevance ratings assigned to the focal employee’s information by their communication partners.",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "recipient",
    "finding_type_proposed": "perceived relevance",
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
-   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
-   "page": 38,
-   "outcome_id": "O5",
-   "measure": "Change in Idea Performance",
-   "unit": "10-point scale",
+   "quote": "The company’s performance evaluation system included an independent measure of idea performance, defined as the extent to which employees propose feasible solutions",
+   "page": 37,
+   "outcome_id": "O_IdeaPerf",
+   "measure": "Idea Performance",
+   "unit": "Score",
    "direction": "up",
-   "how_measured": "Evaluated by a review committee as an independent measure of idea performance",
+   "how_measured": "Independent performance evaluation score assessing the extent to which employees propose feasible solutions to innovation-related problems.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -178,54 +162,34 @@
  ],
  "estimands": [
   {
-   "quote": "This result indicates that employees who used ChatGPT Enterprise were evaluated as making greater contributions to idea implementation than those in the control group.",
-   "page": 28,
+   "quote": "The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).",
+   "page": 27,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_IdeaImpl",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5",
     "Figure 1"
    ],
-   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, for full sample.",
-   "check": "other_page"
+   "statement": "In T1, T versus C on O_IdeaImpl, for full sample, at during the treatment period.",
+   "check": "elsewhere"
   },
   {
-   "quote": "using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases",
-   "page": 32,
+   "quote": "in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0",
+   "page": 36,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "by network constraint",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5",
-    "Figure 3"
-   ],
-   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, by network constraint.",
-   "model_quote": "This result suggests that the benefit of using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases).",
-   "check": "snapped"
-  },
-  {
-   "quote": "Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.",
-   "page": 30,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AFC",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
@@ -233,98 +197,118 @@
     "Figure 1",
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for full sample.",
-   "check": "other_page"
+   "statement": "In T1, T versus C on O_AFC, for full sample, at during the treatment period.",
+   "model_quote": "In Model 5, however, the coefficient for Treatment Group is positive and highly significant (b = 0.092; SE = 0.021; p < 0.001; 95% CI[0.051, 0.133]).",
+   "check": "snapped"
   },
   {
-   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
-   "page": 29,
-   "estimand_id": "E4",
+   "quote": "To test H3, we have included the interaction term, Treatment Group × Network Constraint, in Model 6 of Table 5.",
+   "page": 30,
+   "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "pre_vs_post",
+   "outcome_id": "O_IdeaImpl",
+   "subgroup": "lower vs higher network constraint",
+   "horizon": "during the treatment period",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 5",
+    "Figure 3"
    ],
-   "statement": "In T1, T1 versus T1_pre on Attention from Colleagues (AFC), for full sample.",
+   "statement": "In T1, T versus C on O_IdeaImpl, for lower vs higher network constraint, at during the treatment period.",
    "check": "other_page"
   },
   {
    "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
    "page": 29,
-   "estimand_id": "E5",
+   "estimand_id": "E4",
    "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AFC",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "during the treatment period",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In T1, C versus C_pre on Attention from Colleagues (AFC), for full sample.",
+   "statement": "In T1, C versus C_pre on O_AFC, for full sample, at during the treatment period.",
    "check": "other_page"
   },
   {
-   "quote": "This result indicates that employees using ChatGPT Enterprise experienced a significantly greater increase in the perceived relevance of their communications, as evaluated by their colleagues, than employees in the control group.",
+   "quote": "the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 29,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T versus T_pre on O_AFC, for full sample, at during the treatment period.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant",
    "page": 35,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_POR",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for full sample.",
+   "statement": "In T1, T versus C on O_POR, for full sample, at during the treatment period.",
    "check": "other_page"
   },
   {
-   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "quote": "As shown in Models 2 and 3 of Table 7, where the dependent variables are changes in POR and AFC, respectively, the coefficient on this variable is positive",
    "page": 36,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "more versus less frequent users",
-   "horizon": null,
+   "vs_arm_id": "C3",
+   "outcome_id": "O_POR",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for more versus less frequent users.",
+   "statement": "In T1, T versus C on O_POR, for full sample, at during the treatment period.",
    "check": "other_page",
    "contrast_type_model": "dose"
   },
   {
-   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention",
    "page": 36,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "more versus less frequent users",
-   "horizon": null,
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for more versus less frequent users.",
+   "statement": "In T1, T versus C on O_AFC, for full sample, at during the treatment period.",
    "check": "other_page",
    "contrast_type_model": "dose"
   },
@@ -334,51 +318,33 @@
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_IdeaPerf",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "during the treatment period",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on Change in Idea Performance, for full sample.",
-   "check": "other_page"
-  },
-  {
-   "quote": "As reported in Model 4 of Table 7, the coefficient on this variable is not statistically significant, indicating that the use of additional AI tools does not explain variation in employees’ ability to attract colleagues’ attention.",
-   "page": 37,
-   "estimand_id": "E10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "other AI tool users versus non-users",
-   "horizon": null,
-   "contrast_type": "association",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for other AI tool users versus non-users.",
+   "statement": "In T1, T versus C on O_IdeaPerf, for full sample, at during the treatment period.",
    "check": "other_page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "E1_T5_M2",
+   "estimate_id": "est_1_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "Main diff-in-diff specification testing H1.",
+   "why_role": "Main difference-in-differences estimate in the primary results table.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
     "column": "Model 2",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 52
+    "page": 51
    },
-   "specification": "Difference-in-differences with controls.",
+   "specification": "Difference-in-differences with controls",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -388,40 +354,48 @@
    "n_obs": 262,
    "effect_reported": "0.841*",
    "effect_value": 0.841,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.415,
    "ci_low": 0.028,
    "ci_high": 1.654,
    "p_value": 0.043,
-   "p_reported": "*",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.841*",
    "se_cell_as_printed": "(0.415)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.841*",
    "page": 52,
-   "text_quote": "coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; pvalue = 0.043; CI95[0.028, 1.654",
-   "text_page": 29,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": "The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).",
+   "text_page": 27,
+   "check": "table_cells",
+   "text_check": "elsewhere"
   },
   {
-   "estimate_id": "E1_T5_M3",
+   "estimate_id": "est_1_2",
    "estimand_id": "E1",
    "role": "supporting",
-   "why_role": "Model including mediator to test H2.",
+   "why_role": "Difference-in-differences with mediator included.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
     "column": "Model 3",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 52
+    "page": 51
    },
-   "specification": "Difference-in-differences with controls and mediator.",
+   "specification": "Difference-in-differences including change in AFC (mediator)",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -431,39 +405,48 @@
    "n_obs": 262,
    "effect_reported": "0.328*",
    "effect_value": 0.328,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.152,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "*",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.328*",
    "se_cell_as_printed": "(0.152)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
-   "page": 52,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.328*",
+   "page": 50,
+   "text_quote": "Notably, the coefficient for Treatment Group remains positive and statistically significant, although its magnitude decreases from 0.841 to 0.328 when Change in AFC is included in the same model.",
+   "text_page": 30,
+   "check": "table_cells",
+   "text_check": "other_page"
   },
   {
-   "estimate_id": "E1_F1_Direct",
+   "estimate_id": "est_1_3",
    "estimand_id": "E1",
-   "role": "robustness",
-   "why_role": "Bootstrapping analysis for direct effect.",
+   "role": "supporting",
+   "why_role": "Direct effect from the mediation analysis",
    "source": {
     "exhibit": "Figure 1",
     "panel": null,
     "column": null,
     "row": "Direct Effect (X -> Y)",
-    "page": 55
+    "page": 54
    },
-   "specification": "Bootstrapping analysis direct effect.",
+   "specification": "Direct effect path in bootstrapped mediation analysis",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -474,12 +457,12 @@
    "effect_reported": "0.198*",
    "effect_value": 0.198,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.079,
    "ci_low": 0.043,
    "ci_high": 0.353,
    "p_value": 0.012,
-   "p_reported": "*",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
@@ -487,26 +470,34 @@
    "cell_as_printed": "0.198*",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "Direct Effect (X -> Y): 0.198*",
-   "page": 29,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.198*",
+   "page": 55,
    "text_quote": "The direct effect of Treatment Group on the change (Δ) in idea implementation performance remained positive and significant (β = 0.198, SE = 0.079, p = 0.012, 95% CI[0.043, 0.353]).",
-   "text_page": 29,
+   "text_page": 28,
    "check": "table_cells",
-   "text_check": "page"
+   "text_check": "other_page"
   },
   {
-   "estimate_id": "E2_T5_M6",
-   "estimand_id": "E2",
-   "role": "main",
-   "why_role": "Main test of H3 interaction.",
+   "estimate_id": "est_1_4",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Main effect of AI in the model with network constraint interaction",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
     "column": "Model 6",
-    "row": "Treatment Group × Network Constraint",
-    "page": 52
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 51
    },
-   "specification": "Difference-in-differences with interaction term.",
+   "specification": "Difference-in-differences main effect in the interaction model",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -514,44 +505,52 @@
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 262,
-   "effect_reported": "-1.135**",
-   "effect_value": -1.135,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": 0.496,
-   "ci_low": -2.107,
-   "ci_high": -0.163,
-   "p_value": 0.022,
-   "p_reported": "**",
+   "effect_reported": "0.518*",
+   "effect_value": 0.518,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": 0.22,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "-1.135**",
-   "se_cell_as_printed": "(0.496)",
+   "cell_as_printed": "0.518*",
+   "se_cell_as_printed": "(0.220)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group × Network Constraint | | | | | | -1.135**",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.518*",
    "page": 52,
-   "text_quote": "The coefficient for this interaction term is negative and significant (b = –1.135; SE = 0.496; p-value = 0.022; CI95[–2.107, –0.163]).",
+   "text_quote": "In the same model, the use of ChatGPT Enterprise is associated with a 0.518 increase in the score compared to the control group, as indicated by the coefficient for Treatment Group.",
    "text_page": 31,
-   "check": "page",
-   "text_check": "page"
+   "check": "table_cells",
+   "text_check": "other_page"
   },
   {
-   "estimate_id": "E3_T5_M5",
-   "estimand_id": "E3",
+   "estimate_id": "est_2_1",
+   "estimand_id": "E2",
    "role": "main",
-   "why_role": "Main test of the first stage of mediation.",
+   "why_role": "Main difference-in-differences estimate for AFC in the primary results table.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
     "column": "Model 5",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 52
+    "page": 51
    },
-   "specification": "Difference-in-differences with controls.",
+   "specification": "Difference-in-differences with controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.381,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -559,40 +558,50 @@
    "n_obs": 262,
    "effect_reported": "0.092***",
    "effect_value": 0.092,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.021,
-   "ci_low": null,
-   "ci_high": null,
+   "ci_low": 0.051,
+   "ci_high": 0.133,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": "< 0.001",
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.092***",
    "se_cell_as_printed": "(0.021)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "during the pre-treatment period (captured by the first survey), the average AFC scores were similar across groups (0.381 for the control group and 0.392 for the treatment group).",
+   "mean_ref_page": 30,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.092***",
    "page": 52,
-   "text_quote": "Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.",
-   "text_page": 31,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": "in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0",
+   "text_page": 36,
+   "check": "table_cells",
+   "model_text_quote": "In Model 5, however, the coefficient for Treatment Group is positive and highly significant (b = 0.092; SE = 0.021; p < 0.001; 95% CI[0.051, 0.133]).",
+   "text_check": "snapped",
+   "mean_ref_check": "other_page"
   },
   {
-   "estimate_id": "E3_F1_Indirect",
-   "estimand_id": "E3",
-   "role": "robustness",
-   "why_role": "Bootstrapping analysis path.",
+   "estimate_id": "est_2_2",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Indirect effect path from mediation analysis",
    "source": {
     "exhibit": "Figure 1",
     "panel": null,
     "column": null,
     "row": "Indirect Effect (X -> M)",
-    "page": 55
+    "page": 54
    },
-   "specification": "Bootstrapping analysis.",
+   "specification": "Indirect effect path in bootstrapped mediation analysis",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -603,12 +612,12 @@
    "effect_reported": "0.097**",
    "effect_value": 0.097,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.035,
    "ci_low": 0.028,
    "ci_high": 0.166,
    "p_value": 0.006,
-   "p_reported": "**",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
@@ -616,27 +625,34 @@
    "cell_as_printed": "0.097**",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "indirect effect was 0.068 (= 0.097",
-   "page": 29,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.097**",
+   "page": 54,
    "text_quote": "assignment to the treatment group was positively associated with change (Δ) in AFC (β = 0.097, SE = 0.035, p = 0.006, 95% CI[0.028, 0.166])",
-   "text_page": 29,
-   "model_quote": "Indirect Effect (X -> M): 0.097**",
-   "check": "snapped",
-   "text_check": "page"
+   "text_page": 28,
+   "check": "table_cells",
+   "text_check": "other_page"
   },
   {
-   "estimate_id": "E3_T7_M4",
-   "estimand_id": "E3",
+   "estimate_id": "est_2_3",
+   "estimand_id": "E2",
    "role": "robustness",
-   "why_role": "Robustness check controlling for other AI tools.",
+   "why_role": "Model adding control for other AI tool use.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
     "column": "Model 4",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 54
+    "page": 53
    },
-   "specification": "Difference-in-differences controlling for other AI tools.",
+   "specification": "Difference-in-differences controlling for other AI tool use",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -646,31 +662,39 @@
    "n_obs": 262,
    "effect_reported": "0.090***",
    "effect_value": 0.09,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.024,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.090***",
    "se_cell_as_printed": "(0.024)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
-   "page": 54,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.090***",
+   "page": 52,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "estimate_id": "E4_text",
-   "estimand_id": "E4",
-   "role": "main",
-   "why_role": "T-test of pre-post difference in treatment group.",
+   "estimate_id": "est_2_4",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Percentage increase derived from main estimate",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -678,49 +702,158 @@
     "row": null,
     "page": 30
    },
-   "specification": "Paired t-test.",
+   "specification": "Difference-in-differences effect expressed as percentage of pre-treatment mean",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": 135,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": null,
+   "n_obs": null,
+   "effect_reported": "23.5%",
+   "effect_value": 23.5,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
    "se": null,
    "ci_low": null,
    "ci_high": null,
-   "p_value": 0.008,
+   "p_value": null,
    "p_reported": null,
-   "statistic": "t = 2.328",
+   "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
-   "sign_as_printed": null,
-   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "the treatment group experienced a 23.5% increase in AFC (0.092 / 0.392).",
    "page": 30,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "estimate_id": "E5_text",
-   "estimand_id": "E5",
+   "estimate_id": "est_3_1",
+   "estimand_id": "E3",
    "role": "main",
-   "why_role": "T-test of pre-post difference in control group.",
+   "why_role": "Only estimate of the interaction effect",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Model 6",
+    "row": "Treatment Group × Network Constraint",
+    "page": 51
+   },
+   "specification": "Difference-in-differences interaction with network constraint",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "-1.135**",
+   "effect_value": -1.135,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.496,
+   "ci_low": -2.107,
+   "ci_high": -0.163,
+   "p_value": 0.022,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Huber-White robust standard errors",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-1.135**",
+   "se_cell_as_printed": "(0.496)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-1.135**",
+   "page": 52,
+   "text_quote": "The coefficient for this interaction term is negative and significant (b = –1.135; SE = 0.496; p-value = 0.022; CI95[–2.107, –0.163]).",
+   "text_page": 30,
+   "check": "table_cells",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "est_3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Interaction effect scaled to a one SD decrease in Network Constraint",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 30
+    "page": 31
    },
-   "specification": "Paired t-test.",
+   "specification": "Interaction effect scaled to a one SD decrease in Network Constraint",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.351",
+   "effect_value": 0.351,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Specifically, a one standard deviation (SD) decrease in Network Constraint corresponds to a 0.351 (= 1.135 × 0.309) increase in the idea implementation score.",
+   "page": 31,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Only estimate of the pre-post change in the control group",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 29
+   },
+   "specification": "Paired t-test of pre- and treatment periods for the control group",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -730,7 +863,7 @@
    "n_obs": 127,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
@@ -744,25 +877,83 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
-   "page": 30,
+   "page": 29,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "estimate_id": "E6_T7_M1",
+   "estimate_id": "est_5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Only estimate of the pre-post change in the treatment group",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 29
+   },
+   "specification": "Paired t-test of pre- and treatment periods for the treatment group",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 135,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.008,
+   "p_reported": null,
+   "statistic": "t = 2.328",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 29,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_6_1",
    "estimand_id": "E6",
    "role": "main",
-   "why_role": "Main test of treatment effect on perceived relevance.",
+   "why_role": "Main estimate for the perception of relevance outcome",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
     "column": "Model 1",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 54
+    "page": 53
    },
-   "specification": "Difference-in-differences with controls.",
+   "specification": "Difference-in-differences regression on perception of relevance",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -772,124 +963,48 @@
    "n_obs": 262,
    "effect_reported": "0.043***",
    "effect_value": 0.043,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.011,
    "ci_low": 0.021,
    "ci_high": 0.065,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": "< 0.001",
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.043***",
    "se_cell_as_printed": "(0.011)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.043***",
    "page": 54,
-   "text_quote": "As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0.065]).",
-   "text_page": 36,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": "in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0",
+   "text_page": 30,
+   "check": "table_cells",
+   "text_check": "elsewhere"
   },
   {
-   "estimate_id": "E7_T7_M2",
-   "estimand_id": "E7",
-   "role": "main",
-   "why_role": "Test of frequency of use on relevance.",
-   "source": {
-    "exhibit": "Table 7",
-    "panel": null,
-    "column": "Model 2",
-    "row": "Frequency of Generative AI Use for Communication",
-    "page": 54
-   },
-   "specification": "Regression within treatment group.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 135,
-   "effect_reported": "0.133**",
-   "effect_value": 0.133,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.051,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "**",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "per_protocol",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.133**",
-   "se_cell_as_printed": "(0.051)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "Frequency of Generative AI Use for Communication | | 0.133** | 0.126* | |",
-   "page": 54,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E8_T7_M3",
-   "estimand_id": "E8",
-   "role": "main",
-   "why_role": "Test of frequency of use on attention.",
-   "source": {
-    "exhibit": "Table 7",
-    "panel": null,
-    "column": "Model 3",
-    "row": "Frequency of Generative AI Use for Communication",
-    "page": 54
-   },
-   "specification": "Regression within treatment group.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 135,
-   "effect_reported": "0.126*",
-   "effect_value": 0.126,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.057,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "*",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "per_protocol",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.126*",
-   "se_cell_as_printed": "(0.057)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "Frequency of Generative AI Use for Communication | | 0.133** | 0.126* | |",
-   "page": 54,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E9_T7_M5",
+   "estimate_id": "est_9_1",
    "estimand_id": "E9",
    "role": "main",
-   "why_role": "Falsification test on idea generation.",
+   "why_role": "Main estimate for the idea performance manipulation check",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
     "column": "Model 5",
     "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-    "page": 54
+    "page": 53
    },
-   "specification": "Difference-in-differences with controls.",
+   "specification": "Difference-in-differences regression on idea performance",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -899,67 +1014,33 @@
    "n_obs": 262,
    "effect_reported": "0.097",
    "effect_value": 0.097,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
    "se": 0.101,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Huber-White robust standard errors",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.097",
    "se_cell_as_printed": "(0.101)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.097",
    "page": 54,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E10_T7_M4",
-   "estimand_id": "E10",
-   "role": "main",
-   "why_role": "Control check for other AI tools.",
-   "source": {
-    "exhibit": "Table 7",
-    "panel": null,
-    "column": "Model 4",
-    "row": "Other AI Tool Use",
-    "page": 54
-   },
-   "specification": "Difference-in-differences controlling for other AI tools.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 262,
-   "effect_reported": "0.006",
-   "effect_value": 0.006,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.008,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "not_applicable",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.006",
-   "se_cell_as_printed": "(0.008)",
-   "sign_as_printed": null,
-   "quote": "Other AI Tool Use | | | | 0.006 |",
-   "page": 54,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
+   "check": "table_cells"
   }
  ],
  "units": [
@@ -970,30 +1051,32 @@
    "arm_pairs": [
     [
      "T1",
-     "C"
+     "C3"
     ]
    ],
    "outcomes": [
-    "O1",
-    "O5"
+    "O_IdeaImpl",
+    "O_IdeaPerf"
    ],
    "estimands": [
     "E1",
-    "E2",
+    "E3",
     "E9"
    ],
    "estimates": [
-    "E1_T5_M2",
-    "E1_T5_M3",
-    "E1_F1_Direct",
-    "E2_T5_M6",
-    "E9_T7_M5"
+    "est_1_1",
+    "est_1_2",
+    "est_1_3",
+    "est_1_4",
+    "est_3_1",
+    "est_3_2",
+    "est_9_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "The final sample therefore consists of 262 individuals observed across both waves.",
-    "level_page": 18,
+    "level_quote": "Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period.",
+    "level_page": 23,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -1006,10 +1089,12 @@
      "ai_vs_no_ai",
      "interaction"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "Huber-White robust standard errors"
+    ],
     "arms": [
      {
-      "arm_id": "C",
+      "arm_id": "C3",
       "label": "Control group",
       "is_reference": true,
       "ai_model": null,
@@ -1018,7 +1103,7 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
+      "sample_population": "Knowledge workers randomly assigned to the control group",
       "n_arm": 127
      },
      {
@@ -1031,7 +1116,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
+      "sample_population": "Knowledge workers randomly assigned to the treatment group",
       "n_arm": 135
      }
     ]
@@ -1044,47 +1129,43 @@
    "arm_pairs": [
     [
      "T1",
+     "C3"
+    ],
+    [
+     "C3",
      "C"
     ],
     [
      "T1",
-     "C3"
-    ],
-    [
-     "C",
      "C2"
     ]
    ],
    "outcomes": [
-    "O2",
-    "O3",
-    "O4"
+    "O_AFC",
+    "O_POR"
    ],
    "estimands": [
-    "E3",
+    "E2",
     "E4",
     "E5",
     "E6",
     "E7",
-    "E8",
-    "E10"
+    "E8"
    ],
    "estimates": [
-    "E3_T5_M5",
-    "E3_F1_Indirect",
-    "E3_T7_M4",
-    "E4_text",
-    "E5_text",
-    "E6_T7_M1",
-    "E7_T7_M2",
-    "E8_T7_M3",
-    "E10_T7_M4"
+    "est_2_1",
+    "est_2_2",
+    "est_2_3",
+    "est_2_4",
+    "est_4_1",
+    "est_5_1",
+    "est_6_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "The final sample therefore consists of 262 individuals observed across both waves.",
-    "level_page": 18,
+    "level_quote": "Survey data were collected immediately before the pilot began and again after its conclusion, with a five-month interval between waves, allowing us to identify employees’ communication partners and assess attention-related outcomes over time.",
+    "level_page": 17,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -1095,13 +1176,40 @@
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "association",
      "pre_vs_post"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "Huber-White robust standard errors"
+    ],
     "arms": [
      {
       "arm_id": "C",
+      "label": "Control group (pre-treatment)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Knowledge workers randomly assigned to the control group",
+      "n_arm": 127
+     },
+     {
+      "arm_id": "C2",
+      "label": "Treatment group (pre-treatment)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Knowledge workers randomly assigned to the treatment group",
+      "n_arm": 135
+     },
+     {
+      "arm_id": "C3",
       "label": "Control group",
       "is_reference": true,
       "ai_model": null,
@@ -1110,34 +1218,8 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
+      "sample_population": "Knowledge workers randomly assigned to the control group",
       "n_arm": 127
-     },
-     {
-      "arm_id": "C2",
-      "label": "Control group in the pre-treatment period",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
-      "n_arm": 127
-     },
-     {
-      "arm_id": "C3",
-      "label": "Treatment group in the pre-treatment period",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "professionals_in_domain",
-      "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
-      "n_arm": 135
      },
      {
       "arm_id": "T1",
@@ -1149,7 +1231,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "knowledge workers",
+      "sample_population": "Knowledge workers randomly assigned to the treatment group",
       "n_arm": 135
      }
     ]
@@ -1165,9 +1247,21 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context"
+     "knowledge_education"
     ],
     "words": 95
+   },
+   {
+    "chunk": "P45",
+    "page": 15,
+    "text": "Colleagues embedded in cohesive networks begin from the opposite position, already sharing language and frames with partners whose attention their proposals command with little adaptation, so for them the technology adds correspondingly less. We therefore expect the implementation benefit of generative AI to be more pronounced for brokers than for those in more cohesive, constrained networks. Hypothesis 3 (H3): The positive effect of generative AI on idea implementation will be stronger for employees occupying brokerage positions than for employees embedded in more constrained networks. METHODS Research Setting and Design The data for this study were collected through a field experiment with a longitudinal survey design at a US-based IT service company (hereafter, “the company”).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 114
    },
    {
     "chunk": "P46",
@@ -1176,21 +1270,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education",
-     "interdependence",
-     "resources_context"
+     "knowledge_education"
     ],
     "words": 40
-   },
-   {
-    "chunk": "P47",
-    "page": 16,
-    "text": "15 address the specific needs of customers using these products. Because of the breadth of its services, employees are encouraged to maintain a holistic perspective that integrates understanding of customer needs, technological capabilities, and commercial objectives. Accordingly, employees regularly collaborate to provide integrated and innovative solutions to clients. In April 2024, the company launched a pilot study to introduce ChatGPT Enterprise to its employees. ChatGPT Enterprise, released by OpenAI in August 2023, is a business version of ChatGPT designed for organizational use. A major barrier to corporate adoption of generative AI tools like ChatGPT has been a concern over data privacy and security, particularly the risk that proprietary information could be exposed or that employees might inadvertently include confidential data in their prompts.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 123
    },
    {
     "chunk": "P51",
@@ -1208,32 +1290,9 @@
     "text": "Because our goal was to examine the effect of generative AI on idea implementation and because implementation is inherently communicative, we designed the study to isolate the effect of generative AI use in the context of communication. Accordingly, the company explicitly instructed treatment group employees to use ChatGPT Enterprise to support and improve their communication across multiple contexts, including emails, presentations, documents, and conversations. Employees were encouraged to use the tool to refine both written and verbal messages to enhance clarity and comprehension for their colleagues. Although the company did",
     "found": true,
     "informs": [
-     "what_was_done",
-     "goal_path_specification"
-    ],
-    "words": 90
-   },
-   {
-    "chunk": "P53",
-    "page": 18,
-    "text": "17 not mandate specific prompts, it provided OpenAI’s usage guidelines, which included example prompts to support effective use in communication. Longitudinal Survey Data In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees to collect baseline information about their communication patterns. To encourage candid participation, we described the survey as an effort to improve communication practices and collaborative culture within the organization, without disclosing our specific objective of evaluating the effects of ChatGPT Enterprise on idea implementation performance.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "goal_path_specification",
-     "resources_context"
-    ],
-    "words": 90
-   },
-   {
-    "chunk": "P54",
-    "page": 18,
-    "text": "Based on responses to this initial survey, we randomly assigned 140 employees to the treatment group and 147 to the control group. The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%. The second survey wave was administered five months after the treatment group began using ChatGPT Enterprise. We recontacted all participants who had completed the first survey and obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136). The final sample therefore consists of 262 individuals observed across both waves.",
-    "found": true,
-    "informs": [
      "what_was_done"
     ],
-    "words": 96
+    "words": 90
    },
    {
     "chunk": "P57",
@@ -1242,19 +1301,11 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
     ],
     "words": 91
-   },
-   {
-    "chunk": "P58",
-    "page": 19,
-    "text": "The five-month recall window was applied consistently across both survey waves to ensure comparability before and after the intervention, corresponding to the duration of the treatment period, five months. Because the second survey was administered five months after the first, we presented each participant with the list of communication partners they had reported in the initial survey during the second wave. Participants were then asked to update this list by adding new contacts, removing former contacts, or retaining existing ones. This procedure was used to strengthen the validity of our longitudinal design by promoting consistency in the measurement of communication networks over time.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 103
    },
    {
     "chunk": "P67",
@@ -1262,8 +1313,7 @@
     "text": "Second, we conducted a dyad-level factor analysis, which revealed that attention and tie strength loaded on two distinct latent factors, providing empirical evidence that they capture separable constructs. Variables Dependent Variable. To test H1, we measured Idea Implementation Performance, which captures the extent to which focal employees mobilized support from their communication partners and translated collective effort into tangible outcomes. The company operated a formal incentive system to promote innovation-related behavior: employees who proposed innovation ideas and/or successfully carried them through to completion were eligible for financial bonuses of up to 15% of their annual salary, based on evaluations of their individual contributions.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "goal_path_specification"
+     "what_was_done"
     ],
     "words": 103
    },
@@ -1287,7 +1337,8 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
-     "interdependence"
+     "interdependence",
+     "resources_context"
     ],
     "words": 108
    },
@@ -1297,7 +1348,8 @@
     "text": "During the treatment period, the company identified 22 innovations as significant changes to current products or processes, as well as launches of new products or adoption of new processes (for the list of innovations, see Table 2). To ensure that our performance measure captured the effect of generative AI use, we included only innovations that began in March (one month prior to the start of the treatment period) and concluded no later than one month after the end of the treatment. According to company executives, this one-month pre- and post-treatment window primarily reflected pre-implementation and wrap-up phases, during which substantive idea implementation activities were minimal.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "interdependence"
     ],
     "words": 105
    },
@@ -1307,10 +1359,19 @@
     "text": "This inclusion criterion ensured close temporal alignment between employees’ use of generative AI and the innovation activities under evaluation. Across these 22 innovations, the average time from idea inception to final outcome was approximately 6.6 months. Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period. Scores were measured on a 10-point scale and provided an indicator of an individual’s ability to mobilize collaborative support and translate effort into tangible outcomes.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "interdependence"
+     "what_was_done"
     ],
     "words": 85
+   },
+   {
+    "chunk": "P72",
+    "page": 24,
+    "text": "23 The firm’s evaluation scheme aligns closely with prior research that conceptualizes individual-level innovation as encompassing both idea generation and implementation (e.g., Obstfeld, 2005; Iorio, 2022; Ter Wal et al., 2020; Rhee and Leonardi, 2024). In particular, our operationalization is highly consistent with their definition of innovation, which involves “the process of bringing any new problem-solving idea into use” (Ibarra, 1993: 482). Also, these studies, like ours, did not focus on a single innovation or a small subset of projects but instead evaluated individuals across the full set of innovations within the organization.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
    },
    {
     "chunk": "P83",
@@ -1319,7 +1380,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "resources_context"
     ],
     "words": 99
    },
@@ -1334,47 +1395,6 @@
     "words": 90
    },
    {
-    "chunk": "P104",
-    "page": 33,
-    "text": "Polishing refines and streamlines content through copyediting, ensuring that messages are clear and readable to recipients. Paraphrasing involves translating domain language into more accessible vocabulary and expressions. Framing emphasizes positioning information to align with the priorities and decisionmaking frameworks of recipients. The first two operate on the form of a message; the latter two, which correspond to the capacities our theory identifies, adapt a message to its recipients. Notably, these usage patterns varied across groups. Our interviews reveal that clarifying and polishing were the most common tactics discovered across all three score groups while paraphrasing and framing were used exclusively by the high- and medium-score groups.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 106
-   },
-   {
-    "chunk": "P119",
-    "page": 37,
-    "text": "Consistent with this broader trend, the focal company prohibited the use of generative AI tools for work-related purposes. Employees accessing the company intranet were explicitly blocked from platforms such as OpenAI, Claude, and Gemini during the treatment period, thereby limiting opportunities for external AI use in work contexts. Our survey data further corroborates compliance with this policy. Among the treatmentgroup employees, 116 respondents (85.9%) reported that they did not use any generative AI tools other than ChatGPT Enterprise for work during the treatment period. Likewise, 103 employees in",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "resources_context"
-    ],
-    "words": 88
-   },
-   {
-    "chunk": "P159",
-    "page": 48,
-    "text": "4.97 1.46 1 7 The content of my communications with this person was relevant to my task domain. 5.09 1.55 1 7 Frequency of Generative AI Use for Communication Purposes (4 Items) How often did you use ChatGPT Enterprise to assist with email communication with work colleagues in the past five months? 5.42 1.61 4 7 How often did you use ChatGPT Enterprise to help prepare slides for presentations to work colleagues in the past five months? 4.87 1.83 3 7 How often did you use ChatGPT Enterprise to help draft or refine documents shared with work colleagues in the past five months?",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 103
-   },
-   {
-    "chunk": "P160",
-    "page": 48,
-    "text": "5.13 1.59 4 7 How often did you use ChatGPT Enterprise to assist with informal or workplace chat conversations with colleagues in the past five months? 4.69 1.87 3 7 The Attention and Perceived Relevance items were measured using a 7-point Likert scale, ranging from 1 (strongly disagree) to 7 (strongly agree). The Frequency of GenAI Use for Communication items were measured on a 7point scale with the following categories: Never (1 – e.g., 0 times during the period), Rarely (2 – e.g., once per month or less), Occasionally (3 – e.g., a few times per month), Sometimes (4 – e.g., once per week), Frequently (5 – e.g., several times per week), Very Frequently (6 – e.g., every day), and Almost Always (7 – e.g., every hour).",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 127
-   },
-   {
     "chunk": "P161",
     "page": 49,
     "text": "Innovations Implemented During the Treatment Period # Innovation Implementation Outcome 1 AI-assisted workflow drafting (beta) Feature released internally and piloted with clients 2 Real-time process monitoring dashboard Dashboard deployed to production and used by teams 3 Pre-built workflow template library Templates added to product and used in deployments 4 Role-based UI for project managers New UI rolled out to all internal users 5 API integration with ServiceNow Integration used in at least one client project 6 Improved permissions/access module Compliance-related feature implemented for client 7 Mobile usability improvements Updates released to clients 8 Automated regression testing tool Adopted by QA for new releases 9 Redesign of client onboarding workflow New onboarding adopted across projects 10 Cross-functional project kickoff protocol Used by sales, consulting, engineering 11 Structured post-project review process Formal reviews conducted for completed projects 12 Internal AI-use governance workflow Organization-wide policy and approval process adopted 13 Shared internal knowledge base Knowledge repository launched and actively used 14 Standardized proposal scoping workflow New workflow adopted by sales and delivery 15 Redesign of support escalation process New escalation procedure documented and used 16 Product backlog prioritization workflow Adopted by product leadership 17 AI-enhanced process redesign service (pilot) Delivered to 1–2 paying clients 18 Packaged offering for small-business clients Sold to first clients 19 Rapid-deployment implementation package Used in multiple new engagements 20 Client-facing analytics reporting service Adopted by existing clients 21 Organization-wide OKR adoption Used in goal-setting and evaluations 22 Structured client feedback integration Feedback systematically incorporated into decisions",
@@ -1382,6 +1402,8 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
      "resources_context"
     ],
     "words": 248
@@ -1393,7 +1415,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 98
    },
@@ -1404,7 +1427,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "resources_context"
     ],
     "words": 107
    },
@@ -1415,7 +1438,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 90
    },
@@ -1426,7 +1450,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 109
    },
@@ -1437,7 +1462,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 63
    }
@@ -1454,7 +1480,7 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "supplementary analyses on perceived relevance"
+    "may_hold": "survey data on perceived relevance"
    }
   ]
  },
@@ -1580,7 +1606,7 @@
    "intro_has_number": false,
    "note": "Restatement in introduction differs slightly in wording",
    "estimate_ids": [
-    "E1_T5_M2"
+    "est_1_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1624,28 +1650,30 @@
    "intro_has_number": true,
    "note": "Sentence states multiple findings",
    "estimate_ids": [
-    "E3_T5_M5",
-    "E1_T5_M3",
-    "E2_T5_M6"
+    "est_2_4",
+    "est_1_2",
+    "est_1_3",
+    "est_2_2",
+    "est_3_1"
    ],
-   "coverage": "partial",
-   "why": "The record does not contain the 23.5% figure (which is likely a computed percentage), but it supports the increase in attention, the partial mediation, and the interaction with network constraint (brokerage).",
+   "coverage": "exact",
+   "why": "23.5% matches the percent change in attention from colleagues in est_2_4",
    "number_checks": [
     {
      "number": "23.5%",
      "value": 23.5,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_2_4",
+     "field": "effect_reported"
     },
     {
      "number": "23.5%",
      "value": 23.5,
      "from": "I36",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_2_4",
+     "field": "effect_reported"
     },
     {
      "number": "4",
@@ -1658,7 +1686,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/3",
+   "numbers_found": "2/3",
    "flag": null
   },
   {
@@ -1679,9 +1707,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "A7-U1",
+   "id": "c1",
    "sentence_id": "A7",
-   "statement": "Employees with access to the AI had significantly higher performance in advancing ideas into products, services, and processes.",
+   "statement": "Output quality on the innovation implementation and communication task (advancing ideas into products, services, and processes): higher for employees with AI access.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -1693,6 +1721,7 @@
    ],
    "conclusion_ids": [
     "D1",
+    "D3",
     "D52"
    ],
    "source": "abstract",
@@ -1720,6 +1749,11 @@
      "text": "DISCUSSION AND CONCLUSION This study highlights the pivotal role of generative AI in enhancing individuals’ contributions to idea implementation by increasing the attention they receive from coworkers."
     },
     {
+     "id": "D3",
+     "page": 39,
+     "text": "Specifically, we show that the positive effect of generative AI on idea implementation is partially mediated by heightened attention from communication partners."
+    },
+    {
      "id": "D52",
      "page": 43,
      "text": "In conclusion, this study demonstrates the substantive effect of generative AI on idea implementation in innovation and, by doing so, addresses one of the core challenges posed by bounded rationality in organizations: attention (March and Simon, 1958; Cyert and March, 1963; Simon, 1976)."
@@ -1730,20 +1764,22 @@
    ]
   },
   {
-   "id": "A8-U2",
+   "id": "c2",
    "sentence_id": "A8",
-   "statement": "Employees using the AI attracted more attention from their colleagues, which partially mediated the main effect.",
+   "statement": "Attention from colleagues on the innovation implementation and communication task: higher for employees with AI access, by 23.5%, which partially mediated the effect.",
    "unit_id": "U2",
    "number": "23.5%",
    "direction": "better",
-   "subgroup_or_horizon": null,
+   "subgroup_or_horizon": "employees in brokerage positions",
    "intro_ids": [
     "I36",
-    "I37"
+    "I37",
+    "I39"
    ],
    "conclusion_ids": [
     "D1",
-    "D3"
+    "D3",
+    "D5"
    ],
    "source": "abstract",
    "intro": [
@@ -1756,6 +1792,11 @@
      "id": "I37",
      "page": 4,
      "text": "Our mediation analysis indicates that increased attention partially explains the"
+    },
+    {
+     "id": "I39",
+     "page": 5,
+     "text": "This benefit, moreover, was not evenly distributed: it was more pronounced for employees occupying brokerage positions, who span otherwise disconnected groups and for whom mobilizing support has traditionally been most difficult, than for those embedded in more constrained networks."
     }
    ],
    "conclusion": [
@@ -1768,42 +1809,16 @@
      "id": "D3",
      "page": 39,
      "text": "Specifically, we show that the positive effect of generative AI on idea implementation is partially mediated by heightened attention from communication partners."
-    }
-   ],
-   "numbers_in_restatements": [
-    "23.5%"
-   ]
-  },
-  {
-   "id": "A8-U1",
-   "sentence_id": "A8",
-   "statement": "The improvement in idea implementation performance was partially explained by attention and was especially pronounced for employees in brokerage positions.",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": "employees in brokerage positions",
-   "intro_ids": [
-    "I39"
-   ],
-   "conclusion_ids": [
-    "D5"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I39",
-     "page": 5,
-     "text": "This benefit, moreover, was not evenly distributed: it was more pronounced for employees occupying brokerage positions, who span otherwise disconnected groups and for whom mobilizing support has traditionally been most difficult, than for those embedded in more constrained networks."
-    }
-   ],
-   "conclusion": [
+    },
     {
      "id": "D5",
      "page": 39,
      "text": "Moreover, this effect is especially pronounced for employees whose idea implementation capacity is limited, such as network brokers, rather than for those who already excel at mobilizing support and coordinating collective action."
     }
    ],
-   "numbers_in_restatements": []
+   "numbers_in_restatements": [
+    "23.5%"
+   ]
   }
  ],
  "conclusion_sentences": [
@@ -2081,29 +2096,29 @@
  "uncovered_units": [],
  "numeric_claims": [
   {
-   "claim_id": "A7-U1/D52",
+   "claim_id": "c1/D52",
    "number": "one",
    "unit_id": "U1",
    "from": "D52",
    "statement": "In conclusion, this study demonstrates the substantive effect of generative AI on idea implementation in innovation and, by doing so, addresses one of the core challenges posed by bounded rationality in organizations: attention (March and Simon, 1958; Cyert and March, 1963; Simon, 1976)."
   },
   {
-   "claim_id": "A8-U2",
+   "claim_id": "c2",
    "number": "23.5%",
    "unit_id": "U2",
    "from": "abstract",
-   "statement": "Employees using the AI attracted more attention from their colleagues, which partially mediated the main effect."
+   "statement": "Attention from colleagues on the innovation implementation and communication task: higher for employees with AI access, by 23.5%, which partially mediated the effect."
   }
  ],
  "chains": [
   {
-   "claim_id": "A7-U1/D52",
+   "claim_id": "c1/D52",
    "number": "one",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 'one' is a count of challenges mentioned in the text and does not represent a measured quantity from the estimates.",
+   "why": "The word 'one' refers to a count of core challenges (attention) and is not a statistical quantity derived from any estimate.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -2111,47 +2126,27 @@
    "cells": []
   },
   {
-   "claim_id": "A8-U2",
+   "claim_id": "c2",
    "number": "23.5%",
    "estimate_ids": [
-    "E1_F1_Direct",
-    "E1_T5_M2"
+    "est_2_4"
    ],
-   "printed_in": null,
-   "formula": "direct_effect / total_effect",
-   "inputs": [
-    {
-     "name": "direct_effect",
-     "estimate_id": "E1_F1_Direct",
-     "field": "effect_value"
-    },
-    {
-     "name": "total_effect",
-     "estimate_id": "E1_T5_M2",
-     "field": "effect_value"
-    }
-   ],
-   "why": "The 23.5% represents the ratio of the direct effect obtained from the bootstrapping analysis to the total effect from the main difference-in-differences specification.",
+   "printed_in": "est_2_4.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The 23.5% increase is directly printed as the difference-in-differences effect expressed as a percentage.",
    "unit_id": "U2",
    "claimed_value": 23.5,
    "verified": true,
-   "computed": 0.23543400713436388,
+   "computed": 23.5,
    "cells": [
     {
-     "name": "direct_effect",
-     "estimate_id": "E1_F1_Direct",
+     "name": "effect_value",
+     "estimate_id": "est_2_4",
      "field": "effect_value",
-     "value": 0.198,
-     "source": "Figure 1, row Direct Effect (X -> Y)",
-     "page": 55
-    },
-    {
-     "name": "total_effect",
-     "estimate_id": "E1_T5_M2",
-     "field": "effect_value",
-     "value": 0.841,
-     "source": "Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
-     "page": 52
+     "value": 23.5,
+     "source": "text",
+     "page": 30
     }
    ]
   }
@@ -2160,38 +2155,35 @@
   {
    "unit": "U1",
    "claims": [
-    "A7-U1",
-    "A8-U1"
+    "c1"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "E1_T5_M2",
-    "E2_T5_M6",
-    "E9_T7_M5"
+    "est_1_1",
+    "est_3_1",
+    "est_9_1"
    ],
    "chain": null,
-   "note": ""
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U2",
    "claims": [
-    "A8-U2"
+    "c2"
    ],
    "numeric_claims": [
-    "A8-U2"
+    "c2"
    ],
-   "branch": "one claim, numeric → derived by formula",
+   "branch": "one claim, numeric → printed",
    "main": [
-    "E1_F1_Direct",
-    "E1_T5_M2"
+    "est_2_4"
    ],
-   "chain": "A8-U2",
+   "chain": "c2",
    "note": "",
    "aggregate": [
-    "O2: Change in Attention from Colleagues (AFC) — Average of the attention ratings the employee received from their communication partners",
-    "O3: Attention from Colleagues (AFC) — Average of the attention ratings the employee received from their communication partners",
-    "O4: Change in Perception of Relevance (POR) — Average of the perceived relevance ratings each partner assigned to the employee's information"
+    "O_AFC: Attention from Colleagues (AFC) — Survey-based average of attention ratings received from communication partners (noticing, encoding, interpreting, focusing).",
+    "O_POR: Perception of Relevance (POR) — Survey-based average of perceived relevance ratings assigned to the focal employee’s information by their communication partners."
    ]
   }
  ]

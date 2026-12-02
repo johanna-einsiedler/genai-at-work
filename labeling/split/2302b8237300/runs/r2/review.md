@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI as a cognitive collaborator: Assimilation and accommodation in human–machine teaming for innovation (2302b8237300)
 
-Four passes run 2026-11-17 05:07 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 96,507 input and 74,786 output tokens, about $1.09. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:23 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 36,160 input and 8,824 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,52 +8,52 @@ Four passes run 2026-11-17 05:07 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Open-ended innovation challenge | Participants completed a 90-minute open-ended innovation challenge, such as developing a novel digital product or reimagining customer service, working either individually or in dyads. | 371 mid-career professionals from various industries in South Korea | p. 2 ✓ “Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.” |
+| T1 | Innovation challenge | Participants completed an open-ended innovation challenge, such as developing a novel digital product or reimagining customer service processes, working either individually or in teams. | 371 mid-career professionals from various industries in South Korea | p. 5 ✓ “Participants engaged in a complex, open-ended innovation challenge intended to mirror the ambiguity and multidimensionality of real-world organizational problems.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Individual No AI | Completed the open-ended innovation challenge individually without GenAI support | Mid-career professionals | 92 | p. 6 ✓ “Individual No AI 92 6.2 / 0.8 5.8 / 0.9 6.4 / 0.7” | p. 2 ✓ “Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.” |
-| C2 | T1 | yes | no_ai_concurrent | Team No AI | Completed the open-ended innovation challenge in teams (dyads) without GenAI support | Mid-career professionals | 95 | p. 6 ✓ “Team No AI 95 6.5 / 0.9 6.1 / 1.0 6.7 / 0.8” | p. 2 ✓ “Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.” |
-| T1 | T1 |  |  | Individual AI | Completed the open-ended innovation challenge individually using GenAI (GPT-4) after a 45-minute training module | Mid-career professionals | 90 | p. 6 ✓ “Individual AI 90 7.3 / 0.7 7.1 / 0.8 7.1 / 0.6” | p. 5 ✓ “Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.” |
-| T2 | T1 |  |  | Team AI | Completed the open-ended innovation challenge in teams (dyads) using GenAI (GPT-4) after a 45-minute training module | Mid-career professionals | 94 | p. 6 ✓ “Team AI 94 7.5 / 0.6 7.4 / 0.7 7.3 / 0.5” | p. 5 ✓ “Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.” |
+| C | T1 | yes | no_ai_concurrent | No AI | Participants worked on the innovation challenge without any generative AI support. | Professionals working either alone or in dyads |  |  | p. 2 ✓ “Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.” |
+| T1 | T1 |  |  | GenAI | Participants received training and used GPT-4 to assist with the innovation challenge. | Professionals working either alone or in dyads |  |  | p. 5 ✓ “Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Solution quality | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters who were blind to participant conditions and identity. | p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale” |
-| O2 | Solution novelty | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters who were blind to participant conditions and identity. | p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale” |
-| O3 | Solution feasibility | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters who were blind to participant conditions and identity. | p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale” |
-| O4 | Cross-functional knowledge integration | 1 to 7 index | up | performance | rating | productivity_quality | output | Evaluated by experts using a balance index ranging from 1 to 7. | p. 5 ✓ “Cross-functional knowledge integration was also evaluated by experts, who judged the extent to which technical and commercial perspectives were jointly represented.” |
-| O5 | Positive emotion change | 7-point Likert scale change score | up | subjective |  | secondary_outcome | worker | Computed by comparing participants' pre- and post-task self-reports of positive affective states. | p. 6 ✓ “Positive emotions like excitement and motivation, as well as negative emotions such as frustration and anxiety, were assessed on a 7-point Likert scale.” |
-| O6 | Negative emotion change | 7-point Likert scale change score | down | subjective |  | secondary_outcome | worker | Computed by comparing participants' pre- and post-task self-reports of negative affective states. | p. 6 ✓ “Positive emotions like excitement and motivation, as well as negative emotions such as frustration and anxiety, were assessed on a 7-point Likert scale.” |
+| O1 | Solution quality | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters blind to participant conditions. | p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale” |
+| O2 | Solution novelty | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters blind to participant conditions. | p. 6 ✓ “The most significant differences were observed in novelty and integration, suggesting that GenAI’s contributions extend beyond efficiency” |
+| O3 | Solution feasibility | 10-point Likert scale | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters blind to participant conditions. | p. 5 ✓ “Independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale adapted from Dell’Acqua et al. (2025).” |
+| O4 | Cross-functional knowledge integration | 1 to 7 balance index | up | performance | rating | productivity_quality | output | Evaluated by independent expert raters on a balance index ranging from 1 (functionally skewed) to 7 (fully integrated). | p. 5 ✓ “Cross-functional knowledge integration was also evaluated by experts, who judged the extent to which technical and commercial perspectives were jointly represented.” |
+| O5 | Positive emotion change | 7-point Likert change score | up | subjective |  | secondary_outcome | worker | Self-reported change between pre- and post-task surveys. | p. 6 ✓ “Positive emotions like excitement and motivation, as well as negative emotions such as frustration and anxiety, were assessed on a 7-point Likert scale.” |
+| O6 | Negative emotion change | 7-point Likert change score | down | subjective |  | secondary_outcome | worker | Self-reported change between pre- and post-task surveys. | p. 6 ✓ “Change scores were computed to capture how the interaction between the innovation task and GenAI shaped affective dynamics.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 4, Table 5, Table 6 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for full sample. | p. 6 ✓ “Individuals using GenAI outperformed those without it (β = 0.41, p < .01)” |
-| E2 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 6 | In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution quality, for full sample. | p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it (β = 0.11, n.s.)” |
-| E3 | T1 | T2 vs C2 | O1 | Team vs Individual |  | interaction |  | Table 3, Table 6 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution quality, for Team vs Individual. | p. 6 ✓ “teams using GenAI achieved the strongest results overall (β = 0.58, p < .001)” |
-| E4 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 6 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution quality, for full sample. | p. 6 ✓ “participants using GenAI (whether individually or in teams) produced solutions that were higher in quality, novelty, and feasibility than those in non-AI conditions.” |
-| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 4, Table 5, Table 6 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E6 | T1 | C2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution novelty, for full sample. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E7 | T1 | T2 vs C2 | O2 | Team vs Individual |  | interaction |  | Table 3 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution novelty, for Team vs Individual. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E8 | T1 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Table 2 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution novelty, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E9 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 4, Table 5, Table 6 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E10 | T1 | C2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution feasibility, for full sample. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E11 | T1 | T2 vs C2 | O3 | Team vs Individual |  | interaction |  | Table 3 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution feasibility, for Team vs Individual. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E12 | T1 | T2 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Table 2 | In Open-ended innovation challenge, Team AI versus Team No AI on Solution feasibility, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E13 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 4, Table 5, Table 6 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E14 | T1 | C2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 6 | In Open-ended innovation challenge, Team No AI versus Individual No AI on Cross-functional knowledge integration, for full sample. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E15 | T1 | T2 vs C2 | O4 | Team vs Individual |  | interaction |  | Table 3, Table 6 | In Open-ended innovation challenge, Team AI versus Team No AI on Cross-functional knowledge integration, for Team vs Individual. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E16 | T1 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Table 2 | In Open-ended innovation challenge, Team AI versus Team No AI on Cross-functional knowledge integration, for full sample. | p. 6 ✓ “participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
-| E17 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 6 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Positive emotion change, for full sample. | p. 6 ✓ “individuals and teams using GenAI reported substantial increases in positive emotions.” |
-| E18 | T1 | T2 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 6 | In Open-ended innovation challenge, Team AI versus Team No AI on Positive emotion change, for full sample. | p. 6 ✓ “individuals and teams using GenAI reported substantial increases in positive emotions.” |
-| E19 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 2 | In Open-ended innovation challenge, Individual AI versus Individual No AI on Negative emotion change, for full sample. | p. 6 ✓ “However, they also experienced somewhat greater frustration and anxiety compared to the baseline” |
-| E20 | T1 | T2 vs C2 | O6 | full sample |  | ai_vs_no_ai |  | Table 2 | In Open-ended innovation challenge, Team AI versus Team No AI on Negative emotion change, for full sample. | p. 6 ✓ “However, they also experienced somewhat greater frustration and anxiety compared to the baseline” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4, Table 6 | In Innovation challenge, GenAI versus No AI on Solution quality, for full sample. | p. 6 ✓ “Participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
+| E2 | T1 | T1 vs C | O1 | individual |  | ai_vs_no_ai |  | Table 2, Table 3 | In Innovation challenge, GenAI versus No AI on Solution quality, for individual. | p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01)” |
+| E3 | T1 | T1 vs C | O1 | team |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Solution quality, for team. | p. 6 ✓ “Teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” |
+| E4 | T1 | T1 vs C | O1 | team vs individual |  | interaction |  | Table 3 | In Innovation challenge, GenAI versus No AI on Solution quality, for team vs individual. | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes” |
+| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4 | In Innovation challenge, GenAI versus No AI on Solution novelty, for full sample. | p. 6 ✓ “Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes” |
+| E6 | T1 | T1 vs C | O2 | individual |  | ai_vs_no_ai |  | Table 2, Table 3 | In Innovation challenge, GenAI versus No AI on Solution novelty, for individual. | p. 6 ✓ “Table 3: Regression and ANOVA results (main effects of GenAI and collaboration).” |
+| E7 | T1 | T1 vs C | O2 | team |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Solution novelty, for team. | p. 6 ✓ “Team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution” |
+| E8 | T1 | T1 vs C | O2 | team vs individual |  | interaction |  | Table 3 | In Innovation challenge, GenAI versus No AI on Solution novelty, for team vs individual. | p. 6 ✓ “These findings support H1–1 and H1–2, establishing that GenAI enhances individual performance and amplifies team-based outcomes” |
+| E9 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4 | In Innovation challenge, GenAI versus No AI on Solution feasibility, for full sample. | p. 7 ✓ “GenAI users delivered solutions that were higher quality and more novel, feasible, and cross-functionally integrated than those of non-AI users.” |
+| E10 | T1 | T1 vs C | O3 | individual |  | ai_vs_no_ai |  | Table 2, Table 3 | In Innovation challenge, GenAI versus No AI on Solution feasibility, for individual. | p. 6 ✓ “Participants using GenAI (whether individually or in teams) produced solutions that were higher in quality, novelty, and feasibility than those in non-AI conditions.” |
+| E11 | T1 | T1 vs C | O3 | team |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Solution feasibility, for team. | p. 7 ✓ “Team GenAI use produced the strongest descriptive outcomes, underscoring its potential for collective creativity.” |
+| E12 | T1 | T1 vs C | O3 | team vs individual |  | interaction |  | Table 3 | In Innovation challenge, GenAI versus No AI on Solution feasibility, for team vs individual. | p. 6 ✓ “Table 2 summarizes the descriptive results across the four experimental conditions.” |
+| E13 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4, Table 6 | In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for full sample. | p. 8 ✓ “GenAI groups had significantly higher quality scores” |
+| E14 | T1 | T1 vs C | O4 | individual |  | ai_vs_no_ai |  | Table 2, Table 3 | In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for individual. | p. 8 ✓ “Group means support the AI effect; weak main team effect” |
+| E15 | T1 | T1 vs C | O4 | team |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for team. | p. 7 ✓ “Teams with GenAI displayed higher integration scores” |
+| E16 | T1 | T1 vs C | O4 | team vs individual |  | interaction |  | Table 3 | In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for team vs individual. | p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it ( β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” |
+| E17 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Positive emotion change, for full sample. | p. 6 ✓ “Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.” |
+| E18 | T1 | T1 vs C | O5 | individual |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Positive emotion change, for individual. | p. 5 ✓ “Individuals and teams using GenAI will report greater increases in positive emotions (e.g., excitement, engagement).” |
+| E19 | T1 | T1 vs C | O5 | team |  | ai_vs_no_ai |  | Table 2, Table 6 | In Innovation challenge, GenAI versus No AI on Positive emotion change, for team. | p. 8 ✓ “Δ Emotion ↑ in GenAI groups (Team: + 1.2)” |
+| E20 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Negative emotion change, for full sample. | p. 6 ✓ “However, they also experienced somewhat greater frustration and anxiety compared to the baseline” |
+| E21 | T1 | T1 vs C | O6 | individual |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Negative emotion change, for individual. | p. 6 ✓ “accompanied by somewhat greater reductions in negative emotions.” |
+| E22 | T1 | T1 vs C | O6 | team |  | ai_vs_no_ai |  | Table 2 | In Innovation challenge, GenAI versus No AI on Negative emotion change, for team. | p. 6 ✓ “Table 2: Descriptive statistics by experimental condition.” |
 
 ## b. The exhibits as printed
 
@@ -154,7 +154,7 @@ Cells found on the page: 16/16 (table_cells).
 |  | Digital literacy | “ I am confident in using digital platforms. ” | 7-point Likert | Control variable |
 |  | Baseline emotion | “ I feel energized for the upcoming task. ” | 7-point Likert | Baseline for Δ emotion |
 |  | Baseline anxiety | “ I feel anxious about the upcoming task. ” | 7-point Likert | Reverse-coded; baseline control |
-| Post-task | Cognitive Strategy | “ GenAI helped me rethink the nature of the task. ” | 7-point Likert | Mediator (Accommodation) |
+| Post- task | Cognitive Strategy | “ GenAI helped me rethink the nature of the task. ” | 7-point Likert | Mediator (Accommodation) |
 |  |  | “ I applied GenAI without changing how I usually work. ” | 7-point Likert | Mediator (Assimilation) |
 |  |  | “ Interacting with GenAI made me redefine my approach. ” | 7-point Likert | Mediator (Accommodation) |
 |  |  | “ I used GenAI primarily to speed up tasks I already knew how to do. ” | 7-point Likert | Mediator (Assimilation) |
@@ -170,284 +170,261 @@ Cells found on the page: 16/16 (table_cells).
 
 ### Fig. 1 (p. 4) — Research Framework.
 
-A conceptual diagram showing how GenAI Use and Collaboration Structure influence Innovation Outcomes.
+
 
 ### Numbers stated in the text
 
-- p. 2 ✓ “To test our hypotheses, we conducted a randomized 2 × 2 factorial field experiment with 371 professionals working in technology, marketing, and R & D in South Korea.” — study sample size
-- p. 5 ✓ “The study recruited 371 mid-career professionals from various industries, including information technology, manufacturing, consumer goods, healthcare, finance, and digital services.” — study sample size
-- p. 5 ✓ “Functional representation was balanced across research and development (32 %), marketing (28 %), planning and strategy (25 %), and other roles like operations and consulting (15 %).” — sample roles breakdown
-- p. 5 ✓ “The sample included male and female professionals, with a median of 12 years of work experience, capturing perspectives across career stages.” — sample median experience
-- p. 5 ✓ “Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.” — task training duration
-- p. 5 ✓ “Subsequently, all participants entered a 90-minute problem-solving phase, either working alone or in dyads.” — task duration
-- p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale adapted from Dell ’ Acqua et al. (2025) .” — outcome evaluation scale
-- p. 5 ✓ “Raters were blind to participant conditions and identity, and inter-rater reliability was acceptable (ICC2 = 0.51).” — inter-rater reliability
-- p. 6 ✓ “Independent coders achieved 89 % inter-rater reliability, with discrepancies resolved through consensus.” — coding reliability
-- p. 6 ✓ “As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” — descriptive outcomes for an arm
-- p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” — effect size on quality
-- p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it ( β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” — effect size of collaboration
-- p. 6 ✓ “Specifically, accommodation explained 37 % of GenAI ’ s indirect effect on novelty and 29 % of its effect on integration.” — mediation percentages
-- p. 8 ✓ “Across a randomized 2 × 2 field experiment involving 371 professionals, our findings demonstrate that GenAI consistently enhances innovation outcomes, but its transformative potential is primarily realized through cognitive accommodation.” — study sample size
-- p. 9 ✓ “Building on Piaget ’ s framework of assimilation and accommodation, we conducted a randomized 2 × 2 field experiment with 371 professionals.” — study sample size
+- p. 2 ✓ “To test our hypotheses, we conducted a randomized 2 × 2 factorial field experiment with 371 professionals working in technology, marketing, and R & D in South Korea.” — Sample size and experimental design
+- p. 5 ✓ “The study recruited 371 mid-career professionals from various industries, including information technology, manufacturing, consumer goods, healthcare, finance, and digital services.” — Sample size
+- p. 5 ✓ “Functional representation was balanced across research and development (32 %), marketing (28 %), planning and strategy (25 %), and other roles like operations and consulting (15 %).” — Sample composition by function
+- p. 5 ✓ “The sample included male and female professionals, with a median of 12 years of work experience, capturing perspectives across career stages.” — Sample characteristics (work experience)
+- p. 5 ✓ “Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.” — Intervention arm duration
+- p. 5 ✓ “Subsequently, all participants entered a 90-minute problem-solving phase, either working alone or in dyads.” — Task duration
+- p. 5 ✓ “Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale adapted from Dell ’ Acqua et al. (2025) .” — Measurement scale
+- p. 5 ✓ “Raters were blind to participant conditions and identity, and inter-rater reliability was acceptable (ICC2 = 0.51).” — Inter-rater reliability
+- p. 5 ✓ “A balance index ranging from 1 (functionally skewed) to 7 (fully integrated) was applied, with 4 indicating a balanced integration of perspectives.” — Measurement scale
+- p. 6 ✓ “To examine the mediating role of cognitive strategy, we conducted causal mediation analyses using the PROCESS macro (Model 4), with bootstrapped confidence intervals (5000 resamples) for each innovation outcome.” — Number of resamples for statistical analysis
+- p. 6 ✓ “Independent coders achieved 89 % inter-rater reliability, with discrepancies resolved through consensus.” — Inter-rater reliability
+- p. 6 ✓ “As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” — Team GenAI outcomes
+- p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” — Main effects of GenAI and team
+- p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it ( β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” — Team effect without GenAI
+- p. 6 ✓ “Specifically, accommodation explained 37 % of GenAI ’ s indirect effect on novelty and 29 % of its effect on integration.” — Mediation effect sizes
+- p. 8 ✓ “Across a randomized 2 × 2 field experiment involving 371 professionals, our findings demonstrate that GenAI consistently enhances innovation outcomes, but its transformative potential is primarily realized through cognitive accommodation.” — Study design and sample size
+- p. 9 ✓ “Building on Piaget ’ s framework of assimilation and accommodation, we conducted a randomized 2 × 2 field experiment with 371 professionals.” — Study design and sample size
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for full sample.
+### E1 — In Innovation challenge, GenAI versus No AI on Solution quality, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_est1 | supporting | Table 2, col Quality M/SD, row Individual AI | Unadjusted means | 92 | 6.2 | 0.8 | 90 | 7.3 | 0.7 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
-| E1_est2 | main | Table 3, panel Quality, col β, row GenAI (vs. no AI) | OLS regression of Quality on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .41 | 0.41 | regression_coefficient |  | 0.12 |  |  | < 0.01 |  |  | p. 6 ✓ “Quality \| GenAI (vs. no AI) \| .41 \| .12 \| < 0.01” | p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” |
+| est_E1_T4 | main | Table 4, col Direct Effect of GenAI, row Quality | Direct effect (controlling for accommodation) |  |  |  |  |  |  | 371 | .28** | 0.28 | regression_coefficient | sd_units |  |  |  | ** |  |  | p. 7 ✓ “Quality \| .28**” |  |
 
-*Why E1_est2 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E1_T4 is the main estimate:* Direct effect from mediation analysis; no total effect for full sample reported.
 
-### E2 — In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution quality, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_est1 | supporting | Table 2, col Quality M/SD, row Team No AI | Unadjusted means | 92 | 6.2 | 0.8 | 95 | 6.5 | 0.9 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team No AI \| 95 \| 6.5 / 0.9 \| 6.1 / 1.0 \| 6.7 / 0.8 \| 4.5 / 0.7 \| + 0.3 \| 0.3” |  |
-| E2_est2 | main | Table 3, panel Quality, col β, row Collaboration (team) | OLS regression of Quality on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .11 | 0.11 | regression_coefficient |  | 0.1 |  |  | n.s. |  |  | p. 6 ✓ “ \| Collaboration (team) \| .11 \| .10 \| n.s.” | p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it ( β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” |
-
-*Why E2_est2 is the main estimate:* Main regression results presented in Table 3.
-
-### E3 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution quality, for Team vs Individual.
+### E2 — In Innovation challenge, GenAI versus No AI on Solution quality, for individual.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_est1 | main | Table 3, panel Quality, col β, row GenAI × Team | OLS regression of Quality on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .58 | 0.58 | interaction |  | 0.15 |  |  | < 0.001 |  |  | p. 6 ✓ “ \| GenAI × Team \| .58 \| .15 \| < 0.001” | p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” |
+| est_E2_T2 | supporting | Table 2, col Quality M/SD, row Individual AI | Descriptive means | 92 | 6.2 | 0.8 | 90 | 7.3 | 0.7 | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.3 / 0.7” |  |
+| est_E2_T3 | main | Table 3, panel Quality, col β, row GenAI (vs. no AI) | Main effect in ANOVA/regression |  | 6.2 |  |  |  |  | 371 | .41 | 0.41 | regression_coefficient | sd_units | 0.12 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI (vs. no AI) \| .41 \| .12 \| < 0.01” | p. 6 ✓ “Individuals using GenAI outperformed those without it ( β = 0.41, p < .01)” |
 
-*Why E3_est1 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E2_T3 is the main estimate:* Main text quotes this as the effect for individuals
 
-### E4 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution quality, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_est1 | main | Table 2, col Quality M/SD, row Team AI | Unadjusted means | 95 | 6.5 | 0.9 | 94 | 7.5 | 0.6 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” | p. 6 ✓ “As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
-
-*Why E4_est1 is the main estimate:* Only estimate provided for this specific contrast.
-
-### E5 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for full sample.
+### E3 — In Innovation challenge, GenAI versus No AI on Solution quality, for team.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_est1 | supporting | Table 2, col Novelty M/SD, row Individual AI | Unadjusted means | 92 | 5.8 | 0.9 | 90 | 7.1 | 0.8 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
-| E5_est2 | main | Table 3, panel Novelty, col β, row GenAI (vs. no AI) | OLS regression of Novelty on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .44 | 0.44 | regression_coefficient |  | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “Novelty \| GenAI (vs. no AI) \| .44 \| .13 \| < 0.01” |  |
+| est_E3_T2 | supporting | Table 2, col Quality M/SD, row Team AI | Descriptive means | 95 | 6.5 | 0.9 | 94 | 7.5 | 0.6 | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.5 / 0.6” | p. 6 ✓ “team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
+| est_E3_T3 | main | Table 3, panel Quality, col β, row GenAI × Team | Effect for teams |  | 6.5 |  |  |  |  | 371 | .58 | 0.58 | regression_coefficient | sd_units | 0.15 |  |  | < 0.001 |  |  | p. 6 ✓ “GenAI × Team \| .58 \| .15 \| < 0.001” | p. 6 ✓ “teams using GenAI achieved the strongest results overall ( β = 0.58, p < .001).” |
 
-*Why E5_est2 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E3_T3 is the main estimate:* Main text interprets this row as the effect for teams
 
-### E6 — In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution novelty, for full sample.
+### E4 — In Innovation challenge, GenAI versus No AI on Solution quality, for team vs individual.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_est1 | supporting | Table 2, col Novelty M/SD, row Team No AI | Unadjusted means | 92 | 5.8 | 0.9 | 95 | 6.1 | 1.0 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team No AI \| 95 \| 6.5 / 0.9 \| 6.1 / 1.0 \| 6.7 / 0.8 \| 4.5 / 0.7 \| + 0.3 \| 0.3” |  |
-| E6_est2 | main | Table 3, panel Novelty, col β, row Collaboration (team) | OLS regression of Novelty on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .14 | 0.14 | regression_coefficient |  | 0.11 |  |  | n.s. |  |  | p. 6 ✓ “ \| Collaboration (team) \| .14 \| .11 \| n.s.” |  |
+*No estimate mapped.*
 
-*Why E6_est2 is the main estimate:* Main regression results presented in Table 3.
-
-### E7 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution novelty, for Team vs Individual.
+### E5 — In Innovation challenge, GenAI versus No AI on Solution novelty, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_est1 | main | Table 3, panel Novelty, col β, row GenAI × Team | OLS regression of Novelty on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .52 | 0.52 | interaction |  | 0.14 |  |  | < 0.001 |  |  | p. 6 ✓ “ \| GenAI × Team \| .52 \| .14 \| < 0.001” |  |
+| est_E5_T4 | main | Table 4, col Direct Effect of GenAI, row Novelty | Direct effect (controlling for accommodation) |  |  |  |  |  |  | 371 | .32** | 0.32 | regression_coefficient | sd_units |  |  |  | ** |  |  | p. 7 ✓ “Novelty \| .32**” |  |
 
-*Why E7_est1 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E5_T4 is the main estimate:* Direct effect from mediation analysis
 
-### E8 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution novelty, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_est1 | main | Table 2, col Novelty M/SD, row Team AI | Unadjusted means | 95 | 6.1 | 1.0 | 94 | 7.4 | 0.7 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” |  |
-
-*Why E8_est1 is the main estimate:* Only estimate provided for this specific contrast.
-
-### E9 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for full sample.
+### E6 — In Innovation challenge, GenAI versus No AI on Solution novelty, for individual.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_est1 | supporting | Table 2, col Feasibility M/SD, row Individual AI | Unadjusted means | 92 | 6.4 | 0.7 | 90 | 7.1 | 0.6 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
-| E9_est2 | main | Table 3, panel Feasibility, col β, row GenAI (vs. no AI) | OLS regression of Feasibility on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .38 | 0.38 | regression_coefficient |  | 0.11 |  |  | < 0.01 |  |  | p. 6 ✓ “Feasibility \| GenAI (vs. no AI) \| .38 \| .11 \| < 0.01” |  |
+| est_E6_T2 | supporting | Table 2, col Novelty M/SD, row Individual AI | Descriptive means | 92 | 5.8 | 0.9 | 90 | 7.1 | 0.8 | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.1 / 0.8” |  |
+| est_E6_T3 | main | Table 3, panel Novelty, col β, row GenAI (vs. no AI) | Main effect in ANOVA/regression |  | 5.8 |  |  |  |  | 371 | .44 | 0.44 | regression_coefficient | sd_units | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI (vs. no AI) \| .44 \| .13 \| < 0.01” |  |
 
-*Why E9_est2 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E6_T3 is the main estimate:* Main regression table
 
-### E10 — In Open-ended innovation challenge, Team No AI versus Individual No AI on Solution feasibility, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_est1 | supporting | Table 2, col Feasibility M/SD, row Team No AI | Unadjusted means | 92 | 6.4 | 0.7 | 95 | 6.7 | 0.8 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team No AI \| 95 \| 6.5 / 0.9 \| 6.1 / 1.0 \| 6.7 / 0.8 \| 4.5 / 0.7 \| + 0.3 \| 0.3” |  |
-| E10_est2 | main | Table 3, panel Feasibility, col β, row Collaboration (team) | OLS regression of Feasibility on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .09 | 0.09 | regression_coefficient |  | 0.12 |  |  | n.s. |  |  | p. 6 ✓ “ \| Collaboration (team) \| .09 \| .12 \| n.s.” |  |
-
-*Why E10_est2 is the main estimate:* Main regression results presented in Table 3.
-
-### E11 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution feasibility, for Team vs Individual.
+### E7 — In Innovation challenge, GenAI versus No AI on Solution novelty, for team.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_est1 | main | Table 3, panel Feasibility, col β, row GenAI × Team | OLS regression of Feasibility on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .49 | 0.49 | interaction |  | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “ \| GenAI × Team \| .49 \| .13 \| < 0.01” |  |
+| est_E7_T2 | supporting | Table 2, col Novelty M/SD, row Team AI | Descriptive means | 95 | 6.1 | 1.0 | 94 | 7.4 | 0.7 | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.4 / 0.7” |  |
+| est_E7_T3 | main | Table 3, panel Novelty, col β, row GenAI × Team | Effect for teams |  | 6.1 |  |  |  |  | 371 | .52 | 0.52 | regression_coefficient | sd_units | 0.14 |  |  | < 0.001 |  |  | p. 6 ✓ “GenAI × Team \| .52 \| .14 \| < 0.001” |  |
 
-*Why E11_est1 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E7_T3 is the main estimate:* Main text interprets this row as the effect for teams
 
-### E12 — In Open-ended innovation challenge, Team AI versus Team No AI on Solution feasibility, for full sample.
+### E8 — In Innovation challenge, GenAI versus No AI on Solution novelty, for team vs individual.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_est1 | main | Table 2, col Feasibility M/SD, row Team AI | Unadjusted means | 95 | 6.7 | 0.8 | 94 | 7.3 | 0.5 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” |  |
+*No estimate mapped.*
 
-*Why E12_est1 is the main estimate:* Only estimate provided for this specific contrast.
-
-### E13 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for full sample.
+### E9 — In Innovation challenge, GenAI versus No AI on Solution feasibility, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_est1 | supporting | Table 2, col Integration M/SD, row Individual AI | Unadjusted means | 92 | 4.2 | 0.6 | 90 | 5.8 | 0.5 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
-| E13_est2 | main | Table 3, panel Integration, col β, row GenAI (vs. no AI) | OLS regression of Integration on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .46 | 0.46 | regression_coefficient |  | 0.12 |  |  | < 0.01 |  |  | p. 6 ✓ “Integration \| GenAI (vs. no AI) \| .46 \| .12 \| < 0.01” |  |
+| est_E9_T4 | main | Table 4, col Direct Effect of GenAI, row Feasibility | Direct effect (controlling for accommodation) |  |  |  |  |  |  | 371 | .26** | 0.26 | regression_coefficient | sd_units |  |  |  | ** |  |  | p. 7 ✓ “Feasibility \| .26**” |  |
 
-*Why E13_est2 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E9_T4 is the main estimate:* Direct effect from mediation analysis
 
-### E14 — In Open-ended innovation challenge, Team No AI versus Individual No AI on Cross-functional knowledge integration, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_est1 | supporting | Table 2, col Integration M/SD, row Team No AI | Unadjusted means | 92 | 4.2 | 0.6 | 95 | 4.5 | 0.7 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team No AI \| 95 \| 6.5 / 0.9 \| 6.1 / 1.0 \| 6.7 / 0.8 \| 4.5 / 0.7 \| + 0.3 \| 0.3” |  |
-| E14_est2 | main | Table 3, panel Integration, col β, row Collaboration (team) | OLS regression of Integration on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .10 | 0.1 | regression_coefficient |  | 0.1 |  |  | n.s. |  |  | p. 6 ✓ “ \| Collaboration (team) \| .10 \| .10 \| n.s.” |  |
-
-*Why E14_est2 is the main estimate:* Main regression results presented in Table 3.
-
-### E15 — In Open-ended innovation challenge, Team AI versus Team No AI on Cross-functional knowledge integration, for Team vs Individual.
+### E10 — In Innovation challenge, GenAI versus No AI on Solution feasibility, for individual.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_est1 | main | Table 3, panel Integration, col β, row GenAI × Team | OLS regression of Integration on GenAI, Collaboration, and their interaction |  |  |  |  |  |  |  | .50 | 0.5 | interaction |  | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “ \| GenAI × Team \| .50 \| .13 \| < 0.01” |  |
+| est_E10_T2 | supporting | Table 2, col Feasibility M/SD, row Individual AI | Descriptive means | 92 | 6.4 | 0.7 | 90 | 7.1 | 0.6 | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.1 / 0.6” |  |
+| est_E10_T3 | main | Table 3, panel Feasibility, col β, row GenAI (vs. no AI) | Main effect in ANOVA/regression |  | 6.4 |  |  |  |  | 371 | .38 | 0.38 | regression_coefficient | sd_units | 0.11 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI (vs. no AI) \| .38 \| .11 \| < 0.01” |  |
 
-*Why E15_est1 is the main estimate:* Main regression results presented in Table 3.
+*Why est_E10_T3 is the main estimate:* Main regression table
 
-### E16 — In Open-ended innovation challenge, Team AI versus Team No AI on Cross-functional knowledge integration, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_est1 | main | Table 2, col Integration M/SD, row Team AI | Unadjusted means | 95 | 4.5 | 0.7 | 94 | 6.1 | 0.5 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” | p. 6 ✓ “As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
-
-*Why E16_est1 is the main estimate:* Only estimate provided for this specific contrast.
-
-### E17 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Positive emotion change, for full sample.
+### E11 — In Innovation challenge, GenAI versus No AI on Solution feasibility, for team.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_est1 | main | Table 2, col Positive Emotion Δ, row Individual AI | Unadjusted means | 92 | 0.1 |  | 90 | 0.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
+| est_E11_T2 | supporting | Table 2, col Feasibility M/SD, row Team AI | Descriptive means | 95 | 6.7 | 0.8 | 94 | 7.3 | 0.5 | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “7.3 / 0.5” |  |
+| est_E11_T3 | main | Table 3, panel Feasibility, col β, row GenAI × Team | Effect for teams |  | 6.7 |  |  |  |  | 371 | .49 | 0.49 | regression_coefficient | sd_units | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI × Team \| .49 \| .13 \| < 0.01” |  |
 
-*Why E17_est1 is the main estimate:* Only estimate provided for this specific contrast.
+*Why est_E11_T3 is the main estimate:* Main text interprets this row as the effect for teams
 
-### E18 — In Open-ended innovation challenge, Team AI versus Team No AI on Positive emotion change, for full sample.
+### E12 — In Innovation challenge, GenAI versus No AI on Solution feasibility, for team vs individual.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_est1 | main | Table 2, col Positive Emotion Δ, row Team AI | Unadjusted means | 95 | 0.3 |  | 94 | 1.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” | p. 6 ✓ “As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
+*No estimate mapped.*
 
-*Why E18_est1 is the main estimate:* Only estimate provided for this specific contrast.
-
-### E19 — In Open-ended innovation challenge, Individual AI versus Individual No AI on Negative emotion change, for full sample.
+### E13 — In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_est1 | main | Table 2, col Negative Emotion Δ, row Individual AI | Unadjusted means | 92 | 0.2 |  | 90 | 0.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Individual AI \| 90 \| 7.3 / 0.7 \| 7.1 / 0.8 \| 7.1 / 0.6 \| 5.8 / 0.5 \| + 0.9 \| 0.6” |  |
+| est_E13_T4 | main | Table 4, col Direct Effect of GenAI, row Integration | Direct effect (controlling for accommodation) |  |  |  |  |  |  | 371 | .31** | 0.31 | regression_coefficient | sd_units |  |  |  | ** |  |  | p. 7 ✓ “Integration \| .31**” |  |
 
-*Why E19_est1 is the main estimate:* Only estimate provided for this specific contrast.
+*Why est_E13_T4 is the main estimate:* Direct effect from mediation analysis
 
-### E20 — In Open-ended innovation challenge, Team AI versus Team No AI on Negative emotion change, for full sample.
+### E14 — In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for individual.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_est1 | main | Table 2, col Negative Emotion Δ, row Team AI | Unadjusted means | 95 | 0.3 |  | 94 | 0.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Team AI \| 94 \| 7.5 / 0.6 \| 7.4 / 0.7 \| 7.3 / 0.5 \| 6.1 / 0.5 \| + 1.2 \| 0.8” |  |
+| est_E14_T2 | supporting | Table 2, col Integration M/SD, row Individual AI | Descriptive means | 92 | 4.2 | 0.6 | 90 | 5.8 | 0.5 | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “5.8 / 0.5” |  |
+| est_E14_T3 | main | Table 3, panel Integration, col β, row GenAI (vs. no AI) | Main effect in ANOVA/regression |  | 4.2 |  |  |  |  | 371 | .46 | 0.46 | regression_coefficient | sd_units | 0.12 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI (vs. no AI) \| .46 \| .12 \| < 0.01” |  |
 
-*Why E20_est1 is the main estimate:* Only estimate provided for this specific contrast.
+*Why est_E14_T3 is the main estimate:* Main regression table
+
+### E15 — In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for team.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15_T2 | supporting | Table 2, col Integration M/SD, row Team AI | Descriptive means | 95 | 4.5 | 0.7 | 94 | 6.1 | 0.5 | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “6.1 / 0.5” | p. 6 ✓ “team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
+| est_E15_T3 | main | Table 3, panel Integration, col β, row GenAI × Team | Effect for teams |  | 4.5 |  |  |  |  | 371 | .50 | 0.5 | regression_coefficient | sd_units | 0.13 |  |  | < 0.01 |  |  | p. 6 ✓ “GenAI × Team \| .50 \| .13 \| < 0.01” |  |
+
+*Why est_E15_T3 is the main estimate:* Main text interprets this row as the effect for teams
+
+### E16 — In Innovation challenge, GenAI versus No AI on Cross-functional knowledge integration, for team vs individual.
+
+*No estimate mapped.*
+
+### E17 — In Innovation challenge, GenAI versus No AI on Positive emotion change, for full sample.
+
+*No estimate mapped.*
+
+### E18 — In Innovation challenge, GenAI versus No AI on Positive emotion change, for individual.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_T2 | main | Table 2, col Positive Emotion Δ, row Individual AI | Descriptive means | 92 | 0.1 |  | 90 | 0.9 |  | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “+ 0.9” |  |
+
+*Why est_E18_T2 is the main estimate:* Only printed estimate for this estimand
+
+### E19 — In Innovation challenge, GenAI versus No AI on Positive emotion change, for team.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E19_T2 | main | Table 2, col Positive Emotion Δ, row Team AI | Descriptive means | 95 | 0.3 |  | 94 | 1.2 |  | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “+ 1.2” | p. 6 ✓ “team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).” |
+
+*Why est_E19_T2 is the main estimate:* Only printed estimate for this estimand
+
+### E20 — In Innovation challenge, GenAI versus No AI on Negative emotion change, for full sample.
+
+*No estimate mapped.*
+
+### E21 — In Innovation challenge, GenAI versus No AI on Negative emotion change, for individual.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E21_T2 | main | Table 2, col Negative Emotion Δ, row Individual AI | Descriptive means | 92 | 0.2 |  | 90 | 0.6 |  | 182 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “0.6” |  |
+
+*Why est_E21_T2 is the main estimate:* Only printed estimate for this estimand
+
+### E22 — In Innovation challenge, GenAI versus No AI on Negative emotion change, for team.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E22_T2 | main | Table 2, col Negative Emotion Δ, row Team AI | Descriptive means | 95 | 0.3 |  | 94 | 0.8 |  | 189 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “0.8” |  |
+
+*Why est_E22_T2 is the main estimate:* Only printed estimate for this estimand
+
+### Estimands without a number
+
+- E4: The authors interpret the interaction term as the effect for teams; the true interaction effect (difference-in-differences) is not reported.
+- E8: The authors interpret the interaction term as the effect for teams; the true interaction effect is not reported.
+- E12: The authors interpret the interaction term as the effect for teams; the true interaction effect is not reported.
+- E16: The authors interpret the interaction term as the effect for teams; the true interaction effect is not reported.
+- E17: The text mentions an increase in positive emotions for GenAI groups but prints no aggregate number for the full sample.
+- E20: No numbers for negative emotion change are printed or pooled for the full sample.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 4, Row Quality: Main effect of GenAI and mediation via accommodation on Quality across full sample
-- Table 4, Row Novelty: Main effect of GenAI and mediation via accommodation on Novelty across full sample
-- Table 4, Row Feasibility: Main effect of GenAI and mediation via accommodation on Feasibility across full sample
-- Table 4, Row Integration: Main effect of GenAI and mediation via accommodation on Integration across full sample
-- Table 5, Row Quality: Moderation effect of positive emotion on the relationship between accommodation and Quality
-- Table 5, Row Novelty: Moderation effect of positive emotion on the relationship between accommodation and Novelty
-- Table 5, Row Feasibility: Moderation effect of positive emotion on the relationship between accommodation and Feasibility
-- Table 5, Row Integration: Moderation effect of positive emotion on the relationship between accommodation and Integration
-- Table 6, Row H1-2: Main effect of Team on Quality across the full sample
-- Table 6, Row H1-3: Main effect of Accommodation on Quality
-- Table 6, Row H2-2: Effect of Accommodation on Knowledge Integration
-- Table 6, Row H3-2: Effect of Accommodation on Emotional Engagement
+- Table 3, row Collaboration (team) across all panels: The main effect of being in a team (vs individual) without AI support.
+- Table 4, columns Indirect Effect via Accommodation and % Mediated: The mediation effect of GenAI via cognitive accommodation.
+- Table 5, all rows: The moderating effect of emotional engagement on the relationship between accommodation and outcomes.
+- Table 6, rows H1-2, H1-3, H2-2, H3-2: Various coefficients corresponding to team effects, mediation, and moderation tested in the hypotheses.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "online_rct" (p. 5 ✓) |
+| research_design | "field_rct" (p. 2 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
+| experimental_design | "across_person" (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 6 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 371 (p. 5 ✓) |
+| sample_size | 371 (p. 2 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
-| focus_topic | "other" [proposed: innovation and collaboration] (p. 1 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "Online RCT (controlled virtual environment) with 371 mid-career professionals in South Korea. The study uses a 2x2 design (Individual vs Team x AI vs No AI)." |
+| focus_topic | "other" [proposed: innovation and teamwork] (p. 1 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The study assigned participants either individually or in teams (dyads) into AI and No AI conditions." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Open-ended innovation challenge" |
-| task_label | "ideation" (p. 5 ✓) |
+| task_name | "Innovation challenge" |
+| task_label | "thinking_creatively" (p. 5 ✓) |
 | soc_major_group | "13" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Participants completed a 90-minute task. Measured on quality, novelty, feasibility, and cross-functional integration." |
+| task_notes | "The task was performed either individually or in teams (dyads)." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Individual No AI" |
+| arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
-| n_arm | 92 (p. 6 ✓) |
-| arm_description | "Completed the open-ended innovation challenge individually without GenAI support" (p. 2 ✓) |
-| arm_notes | null |
+| n_arm | null (p. 2 ✓) |
+| arm_description | "Participants worked on the innovation challenge without any generative AI support." (p. 2 ✓) |
+| arm_notes | "Combines the Individual No AI and Team No AI groups from the study." |
 | ai_model | null |
 | ai_role | "none" (p. 2 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Team No AI" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "mid-career professionals" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["South Korea"] (p. 2 ✓) |
-| n_arm | 95 (p. 6 ✓) |
-| arm_description | "Completed the open-ended innovation challenge in teams (dyads) without GenAI support" (p. 2 ✓) |
-| arm_notes | "Teams are composed of dyads." |
-| ai_model | null |
-| ai_role | "none" (p. 2 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -456,159 +433,132 @@ A conceptual diagram showing how GenAI Use and Collaboration Structure influence
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Individual AI" |
+| arm_label | "GenAI" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "mid-career professionals" (p. 5 ✓) |
+| sample_population | "mid-career professionals from various industries" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Korea"] (p. 2 ✓) |
-| n_arm | 90 (p. 6 ✓) |
-| arm_description | "Completed the open-ended innovation challenge individually using GenAI (GPT-4) after a 45-minute training module" (p. 5 ✓) |
-| arm_notes | null |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Participants received training and used GPT-4 to assist with the innovation challenge." (p. 5 ✓) |
+| arm_notes | "Combines the Individual AI and Team AI groups from the study." |
 | ai_model | "GPT-4" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "Team AI" |
-| is_baseline | false |
-| control_type | null (p. 5 ✓) |
-| sample_population | "mid-career professionals" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["South Korea"] (p. 2 ✓) |
-| n_arm | 94 (p. 6 ✓) |
-| arm_description | "Completed the open-ended innovation challenge in teams (dyads) using GenAI (GPT-4) after a 45-minute training module" (p. 5 ✓) |
-| arm_notes | "Teams are composed of dyads." |
-| ai_model | "GPT-4" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "not_stated" |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 44 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 131/131.
+1 task(s), 2 arm(s), 40 result row(s) (16 reference-arm rows, 24 marked main). Quotes found: 103/103.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Solution quality | full sample |  | reference |  | 92 | 6.2 | 0.8 |  |  |  | Table 2, col Quality M/SD, row Individual AI |
-| T1 | T1 | C | Solution quality | full sample |  | supporting |  | 90 | 7.3 | 0.7 |  |  |  | Table 2, col Quality M/SD, row Individual AI |
-| T1 | T1 | C | Solution quality | full sample |  | main | ✓ |  |  |  | .41 | 0.12 | < 0.01 | Table 3, panel Quality, col β, row GenAI (vs. no AI) |
-| T1 | C2 | C | Solution quality | full sample |  | supporting |  | 95 | 6.5 | 0.9 |  |  |  | Table 2, col Quality M/SD, row Team No AI |
-| T1 | C2 | C | Solution quality | full sample |  | main | ✓ |  |  |  | .11 | 0.1 | n.s. | Table 3, panel Quality, col β, row Collaboration (team) |
-| T1 | C2 |  | Solution quality | Team vs Individual |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Quality, col β, row GenAI × Team |
-| T1 | T2 | C2 | Solution quality | Team vs Individual |  | main | ✓ |  |  |  | .58 | 0.15 | < 0.001 | Table 3, panel Quality, col β, row GenAI × Team |
-| T1 | C2 |  | Solution quality | full sample |  | reference | ✓ | 95 | 6.5 | 0.9 |  |  |  | Table 2, col Quality M/SD, row Team AI |
-| T1 | T2 | C2 | Solution quality | full sample |  | main | ✓ | 94 | 7.5 | 0.6 |  |  |  | Table 2, col Quality M/SD, row Team AI |
-| T1 | C |  | Solution novelty | full sample |  | reference |  | 92 | 5.8 | 0.9 |  |  |  | Table 2, col Novelty M/SD, row Individual AI |
-| T1 | T1 | C | Solution novelty | full sample |  | supporting |  | 90 | 7.1 | 0.8 |  |  |  | Table 2, col Novelty M/SD, row Individual AI |
-| T1 | T1 | C | Solution novelty | full sample |  | main | ✓ |  |  |  | .44 | 0.13 | < 0.01 | Table 3, panel Novelty, col β, row GenAI (vs. no AI) |
-| T1 | C2 | C | Solution novelty | full sample |  | supporting |  | 95 | 6.1 | 1.0 |  |  |  | Table 2, col Novelty M/SD, row Team No AI |
-| T1 | C2 | C | Solution novelty | full sample |  | main | ✓ |  |  |  | .14 | 0.11 | n.s. | Table 3, panel Novelty, col β, row Collaboration (team) |
-| T1 | C2 |  | Solution novelty | Team vs Individual |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Novelty, col β, row GenAI × Team |
-| T1 | T2 | C2 | Solution novelty | Team vs Individual |  | main | ✓ |  |  |  | .52 | 0.14 | < 0.001 | Table 3, panel Novelty, col β, row GenAI × Team |
-| T1 | C2 |  | Solution novelty | full sample |  | reference | ✓ | 95 | 6.1 | 1.0 |  |  |  | Table 2, col Novelty M/SD, row Team AI |
-| T1 | T2 | C2 | Solution novelty | full sample |  | main | ✓ | 94 | 7.4 | 0.7 |  |  |  | Table 2, col Novelty M/SD, row Team AI |
-| T1 | C |  | Solution feasibility | full sample |  | reference |  | 92 | 6.4 | 0.7 |  |  |  | Table 2, col Feasibility M/SD, row Individual AI |
-| T1 | T1 | C | Solution feasibility | full sample |  | supporting |  | 90 | 7.1 | 0.6 |  |  |  | Table 2, col Feasibility M/SD, row Individual AI |
-| T1 | T1 | C | Solution feasibility | full sample |  | main | ✓ |  |  |  | .38 | 0.11 | < 0.01 | Table 3, panel Feasibility, col β, row GenAI (vs. no AI) |
-| T1 | C2 | C | Solution feasibility | full sample |  | supporting |  | 95 | 6.7 | 0.8 |  |  |  | Table 2, col Feasibility M/SD, row Team No AI |
-| T1 | C2 | C | Solution feasibility | full sample |  | main | ✓ |  |  |  | .09 | 0.12 | n.s. | Table 3, panel Feasibility, col β, row Collaboration (team) |
-| T1 | C2 |  | Solution feasibility | Team vs Individual |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Feasibility, col β, row GenAI × Team |
-| T1 | T2 | C2 | Solution feasibility | Team vs Individual |  | main | ✓ |  |  |  | .49 | 0.13 | < 0.01 | Table 3, panel Feasibility, col β, row GenAI × Team |
-| T1 | C2 |  | Solution feasibility | full sample |  | reference | ✓ | 95 | 6.7 | 0.8 |  |  |  | Table 2, col Feasibility M/SD, row Team AI |
-| T1 | T2 | C2 | Solution feasibility | full sample |  | main | ✓ | 94 | 7.3 | 0.5 |  |  |  | Table 2, col Feasibility M/SD, row Team AI |
-| T1 | C |  | Cross-functional knowledge integration | full sample |  | reference |  | 92 | 4.2 | 0.6 |  |  |  | Table 2, col Integration M/SD, row Individual AI |
-| T1 | T1 | C | Cross-functional knowledge integration | full sample |  | supporting |  | 90 | 5.8 | 0.5 |  |  |  | Table 2, col Integration M/SD, row Individual AI |
-| T1 | T1 | C | Cross-functional knowledge integration | full sample |  | main | ✓ |  |  |  | .46 | 0.12 | < 0.01 | Table 3, panel Integration, col β, row GenAI (vs. no AI) |
-| T1 | C2 | C | Cross-functional knowledge integration | full sample |  | supporting |  | 95 | 4.5 | 0.7 |  |  |  | Table 2, col Integration M/SD, row Team No AI |
-| T1 | C2 | C | Cross-functional knowledge integration | full sample |  | main | ✓ |  |  |  | .10 | 0.1 | n.s. | Table 3, panel Integration, col β, row Collaboration (team) |
-| T1 | C2 |  | Cross-functional knowledge integration | Team vs Individual |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Integration, col β, row GenAI × Team |
-| T1 | T2 | C2 | Cross-functional knowledge integration | Team vs Individual |  | main | ✓ |  |  |  | .50 | 0.13 | < 0.01 | Table 3, panel Integration, col β, row GenAI × Team |
-| T1 | C2 |  | Cross-functional knowledge integration | full sample |  | reference | ✓ | 95 | 4.5 | 0.7 |  |  |  | Table 2, col Integration M/SD, row Team AI |
-| T1 | T2 | C2 | Cross-functional knowledge integration | full sample |  | main | ✓ | 94 | 6.1 | 0.5 |  |  |  | Table 2, col Integration M/SD, row Team AI |
-| T1 | C |  | Positive emotion change | full sample |  | reference | ✓ | 92 | 0.1 |  |  |  |  | Table 2, col Positive Emotion Δ, row Individual AI |
-| T1 | T1 | C | Positive emotion change | full sample |  | main | ✓ | 90 | 0.9 |  |  |  |  | Table 2, col Positive Emotion Δ, row Individual AI |
-| T1 | C2 |  | Positive emotion change | full sample |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Positive Emotion Δ, row Team AI |
-| T1 | T2 | C2 | Positive emotion change | full sample |  | main | ✓ | 94 | 1.2 |  |  |  |  | Table 2, col Positive Emotion Δ, row Team AI |
-| T1 | C |  | Negative emotion change | full sample |  | reference | ✓ | 92 | 0.2 |  |  |  |  | Table 2, col Negative Emotion Δ, row Individual AI |
-| T1 | T1 | C | Negative emotion change | full sample |  | main | ✓ | 90 | 0.6 |  |  |  |  | Table 2, col Negative Emotion Δ, row Individual AI |
-| T1 | C2 |  | Negative emotion change | full sample |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
-| T1 | T2 | C2 | Negative emotion change | full sample |  | main | ✓ | 94 | 0.8 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
+| T1 | C |  | Solution quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Direct Effect of GenAI, row Quality |
+| T1 | T1 | C | Solution quality | full sample |  | main | ✓ |  |  |  | .28** |  | ** | Table 4, col Direct Effect of GenAI, row Quality |
+| T1 | C |  | Solution quality | individual |  | reference |  | 92 | 6.2 | 0.8 |  |  |  | Table 2, col Quality M/SD, row Individual AI |
+| T1 | T1 | C | Solution quality | individual |  | supporting |  | 90 | 7.3 | 0.7 |  |  |  | Table 2, col Quality M/SD, row Individual AI |
+| T1 | T1 | C | Solution quality | individual |  | main | ✓ |  |  |  | .41 | 0.12 | < 0.01 | Table 3, panel Quality, col β, row GenAI (vs. no AI) |
+| T1 | C |  | Solution quality | team |  | reference |  | 95 | 6.5 | 0.9 |  |  |  | Table 2, col Quality M/SD, row Team AI |
+| T1 | T1 | C | Solution quality | team |  | supporting |  | 94 | 7.5 | 0.6 |  |  |  | Table 2, col Quality M/SD, row Team AI |
+| T1 | T1 | C | Solution quality | team |  | main | ✓ |  |  |  | .58 | 0.15 | < 0.001 | Table 3, panel Quality, col β, row GenAI × Team |
+| T1 | C |  | Solution novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Direct Effect of GenAI, row Novelty |
+| T1 | T1 | C | Solution novelty | full sample |  | main | ✓ |  |  |  | .32** |  | ** | Table 4, col Direct Effect of GenAI, row Novelty |
+| T1 | C |  | Solution novelty | individual |  | reference |  | 92 | 5.8 | 0.9 |  |  |  | Table 2, col Novelty M/SD, row Individual AI |
+| T1 | T1 | C | Solution novelty | individual |  | supporting |  | 90 | 7.1 | 0.8 |  |  |  | Table 2, col Novelty M/SD, row Individual AI |
+| T1 | T1 | C | Solution novelty | individual |  | main | ✓ |  |  |  | .44 | 0.13 | < 0.01 | Table 3, panel Novelty, col β, row GenAI (vs. no AI) |
+| T1 | C |  | Solution novelty | team |  | reference |  | 95 | 6.1 | 1.0 |  |  |  | Table 2, col Novelty M/SD, row Team AI |
+| T1 | T1 | C | Solution novelty | team |  | supporting |  | 94 | 7.4 | 0.7 |  |  |  | Table 2, col Novelty M/SD, row Team AI |
+| T1 | T1 | C | Solution novelty | team |  | main | ✓ |  |  |  | .52 | 0.14 | < 0.001 | Table 3, panel Novelty, col β, row GenAI × Team |
+| T1 | C |  | Solution feasibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Direct Effect of GenAI, row Feasibility |
+| T1 | T1 | C | Solution feasibility | full sample |  | main | ✓ |  |  |  | .26** |  | ** | Table 4, col Direct Effect of GenAI, row Feasibility |
+| T1 | C |  | Solution feasibility | individual |  | reference |  | 92 | 6.4 | 0.7 |  |  |  | Table 2, col Feasibility M/SD, row Individual AI |
+| T1 | T1 | C | Solution feasibility | individual |  | supporting |  | 90 | 7.1 | 0.6 |  |  |  | Table 2, col Feasibility M/SD, row Individual AI |
+| T1 | T1 | C | Solution feasibility | individual |  | main | ✓ |  |  |  | .38 | 0.11 | < 0.01 | Table 3, panel Feasibility, col β, row GenAI (vs. no AI) |
+| T1 | C |  | Solution feasibility | team |  | reference |  | 95 | 6.7 | 0.8 |  |  |  | Table 2, col Feasibility M/SD, row Team AI |
+| T1 | T1 | C | Solution feasibility | team |  | supporting |  | 94 | 7.3 | 0.5 |  |  |  | Table 2, col Feasibility M/SD, row Team AI |
+| T1 | T1 | C | Solution feasibility | team |  | main | ✓ |  |  |  | .49 | 0.13 | < 0.01 | Table 3, panel Feasibility, col β, row GenAI × Team |
+| T1 | C |  | Cross-functional knowledge integration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Direct Effect of GenAI, row Integration |
+| T1 | T1 | C | Cross-functional knowledge integration | full sample |  | main | ✓ |  |  |  | .31** |  | ** | Table 4, col Direct Effect of GenAI, row Integration |
+| T1 | C |  | Cross-functional knowledge integration | individual |  | reference |  | 92 | 4.2 | 0.6 |  |  |  | Table 2, col Integration M/SD, row Individual AI |
+| T1 | T1 | C | Cross-functional knowledge integration | individual |  | supporting |  | 90 | 5.8 | 0.5 |  |  |  | Table 2, col Integration M/SD, row Individual AI |
+| T1 | T1 | C | Cross-functional knowledge integration | individual |  | main | ✓ |  |  |  | .46 | 0.12 | < 0.01 | Table 3, panel Integration, col β, row GenAI (vs. no AI) |
+| T1 | C |  | Cross-functional knowledge integration | team |  | reference |  | 95 | 4.5 | 0.7 |  |  |  | Table 2, col Integration M/SD, row Team AI |
+| T1 | T1 | C | Cross-functional knowledge integration | team |  | supporting |  | 94 | 6.1 | 0.5 |  |  |  | Table 2, col Integration M/SD, row Team AI |
+| T1 | T1 | C | Cross-functional knowledge integration | team |  | main | ✓ |  |  |  | .50 | 0.13 | < 0.01 | Table 3, panel Integration, col β, row GenAI × Team |
+| T1 | C |  | Positive emotion change | individual |  | reference | ✓ | 92 | 0.1 |  |  |  |  | Table 2, col Positive Emotion Δ, row Individual AI |
+| T1 | T1 | C | Positive emotion change | individual |  | main | ✓ | 90 | 0.9 |  |  |  |  | Table 2, col Positive Emotion Δ, row Individual AI |
+| T1 | C |  | Positive emotion change | team |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Positive Emotion Δ, row Team AI |
+| T1 | T1 | C | Positive emotion change | team |  | main | ✓ | 94 | 1.2 |  |  |  |  | Table 2, col Positive Emotion Δ, row Team AI |
+| T1 | C |  | Negative emotion change | individual |  | reference | ✓ | 92 | 0.2 |  |  |  |  | Table 2, col Negative Emotion Δ, row Individual AI |
+| T1 | T1 | C | Negative emotion change | individual |  | main | ✓ | 90 | 0.6 |  |  |  |  | Table 2, col Negative Emotion Δ, row Individual AI |
+| T1 | C |  | Negative emotion change | team |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
+| T1 | T1 | C | Negative emotion change | team |  | main | ✓ | 94 | 0.8 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
 
-### Checks: 11 failing, 53 warnings
+### Checks: 0 failing, 92 warnings
 
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 6.2 does not appear in its quote
-- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 6.5 does not appear in its quote
-- **fail** `tasks[0].results[7].stats:sd` number_not_in_quote: sd = 0.9 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 6.4 does not appear in its quote
-- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 6.7 does not appear in its quote
-- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 4.2 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 4.5 does not appear in its quote
-- **fail** `tasks[0].results[36].stats:mean` number_not_in_quote: mean = 0.1 does not appear in its quote
-- **fail** `tasks[0].results[38].stats:mean` number_not_in_quote: mean = 0.3 does not appear in its quote
-- **fail** `tasks[0].results[40].stats:mean` number_not_in_quote: mean = 0.2 does not appear in its quote
-- **fail** `tasks[0].results[42].stats:mean` number_not_in_quote: mean = 0.3 does not appear in its quote
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 90 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].stats:n` number_on_page_not_in_quote: n = 90 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
 - **warn** `tasks[0].results[18].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 90 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 90 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[34].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[36].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].stats:n` number_on_page_not_in_quote: n = 90 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[38].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].stats:n` number_on_page_not_in_quote: n = 92 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
-- **warn** `estimates[E1_est1]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Individual AI” nor its SE row
-- **warn** `estimates[E1_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Quality', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
-- **warn** `estimates[E2_est1]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Team No AI” nor its SE row
-- **warn** `estimates[E2_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Quality', 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
-- **warn** `estimates[E3_est1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Quality', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
-- **warn** `estimates[E4_est1]` number_not_in_source_row: mean_ref = 6.5 is not in the cited row “Team AI” nor its SE row
-- **warn** `estimates[E4_est1]` number_not_in_source_row: sd_ref = 0.9 is not in the cited row “Team AI” nor its SE row
-- **warn** `estimates[E5_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Novelty', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
-- **warn** `estimates[E6_est1]` number_not_in_source_row: mean_ref = 5.8 is not in the cited row “Team No AI” nor its SE row
-- **warn** `estimates[E6_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Novelty', 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
-- **warn** `estimates[E7_est1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Novelty', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
-- **warn** `estimates[E9_est1]` number_not_in_source_row: mean_ref = 6.4 is not in the cited row “Individual AI” nor its SE row
-- **warn** `estimates[E9_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Feasibility', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
-- **warn** `estimates[E10_est1]` number_not_in_source_row: mean_ref = 6.4 is not in the cited row “Team No AI” nor its SE row
-- **warn** `estimates[E10_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Feasibility', 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
-- **warn** `estimates[E11_est1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Feasibility', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
-- **warn** `estimates[E12_est1]` number_not_in_source_row: mean_ref = 6.7 is not in the cited row “Team AI” nor its SE row
-- **warn** `estimates[E13_est1]` number_not_in_source_row: mean_ref = 4.2 is not in the cited row “Individual AI” nor its SE row
-- **warn** `estimates[E13_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Integration', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
-- **warn** `estimates[E14_est1]` number_not_in_source_row: mean_ref = 4.2 is not in the cited row “Team No AI” nor its SE row
-- **warn** `estimates[E14_est1]` number_not_in_source_row: sd_ref = 0.6 is not in the cited row “Team No AI” nor its SE row
-- **warn** `estimates[E14_est2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Integration', 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
-- **warn** `estimates[E15_est1]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Integration', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
-- **warn** `estimates[E16_est1]` number_not_in_source_row: mean_ref = 4.5 is not in the cited row “Team AI” nor its SE row
-- **warn** `estimates[E17_est1]` number_not_in_source_row: mean_ref = 0.1 is not in the cited row “Individual AI” nor its SE row
-- **warn** `estimates[E18_est1]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
-- **warn** `estimates[E19_est1]` number_not_in_source_row: mean_ref = 0.2 is not in the cited row “Individual AI” nor its SE row
-- **warn** `estimates[E20_est1]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
-- **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Individual No AI” of Table 2 carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **warn** `tasks[0].results[39].stats:n` number_on_page_not_in_quote: n = 94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
+- **warn** `estimates[est_E2_T2]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E2_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Quality', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E3_T2]` number_not_in_source_row: mean_ref = 6.5 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E3_T2]` number_not_in_source_row: sd_ref = 0.9 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E3_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Quality', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
+- **warn** `estimates[est_E6_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Novelty', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E7_T2]` number_not_in_source_row: sd_ref = 1.0 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E7_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Novelty', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
+- **warn** `estimates[est_E10_T2]` number_not_in_source_row: mean_ref = 6.4 is not in the cited row “Individual AI” nor its SE row
+- **warn** `estimates[est_E10_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Feasibility', 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
+- **warn** `estimates[est_E11_T2]` number_not_in_source_row: mean_ref = 6.7 is not in the cited row “Team AI” nor its SE row
+- **warn** `estimates[est_E11_T3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': 'Feasibility', 'column': 'β', 'row': 'GenAI × Team', 'page': 6}
+- **warn** `estimates[est_E14_T2]` number_not_in_source_row: mean_ref = 4.2 is not in the cited row “Individual AI” nor its SE row
+- …

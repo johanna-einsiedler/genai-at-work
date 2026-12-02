@@ -29,7 +29,8 @@ ABSTRACT_REASON = {"E1_not_ai": "no generative AI as the treatment", "E3_no_work
                    "E17_small_sample": "200 people or fewer stated in the abstract (a rule in force since 24 Nov 2026)"}
 JUDGE_REASON = {"t1_ai_treatment": "no generative AI as the treatment", "t1_work_outcome": "no work outcome",
                 "t1_design": "no experimental or quasi-experimental comparison"}
-FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work unit", "work outcome": "no work outcome"}
+FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work unit", "work outcome": "no work outcome",
+                    "AI treatment": "no generative AI as the treatment", "design": "no experimental or quasi-experimental comparison"}   # the reviews of 27 Nov 2026 name the AI treatment: the script had stopped on them since
 
 
 ROLE = {key: role for role, _, key in ROWS}

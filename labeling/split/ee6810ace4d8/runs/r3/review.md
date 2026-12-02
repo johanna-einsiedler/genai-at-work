@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-17 16:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 61,675 input and 9,354 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:26 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 65,405 input and 12,205 output tokens, about $0.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,158 +8,120 @@ Four passes run 2026-11-17 16:44 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Email task | Improve an email addressing a hypothetical workplace dispute. | working-age UK residents with a ChatGPT account | p. 10 ✓ “In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate.” |
-| T2 | Assessment task | Evaluate the persuasiveness of two texts presenting opposing views. | working-age UK residents with a ChatGPT account | p. 10 ✓ “In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.” |
-| T3 | Comprehension task | Answer questions about a complex text. | working-age UK residents with a ChatGPT account | p. 10 ✓ “In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.” |
+| T1 | Email | Improve an email addressing a hypothetical workplace dispute. | Working-age UK residents with a ChatGPT account | p. 10 ✓ “In the first task, participants were presented with an email addressing a hypothetical workplace dispute and were asked to make any improvements they deemed appropriate.” |
+| T2 | Assessment | Evaluate the persuasiveness of two texts presenting opposing views on a universal basic income. | Working-age UK residents with a ChatGPT account | p. 10 ✓ “In the second task, respondents evaluated the persuasiveness of two texts of about 500 words, each presenting opposing views on the merits of a universal basic income.” |
+| T3 | Comprehension | Answer three short questions about a complex text on the economic history of Ireland. | Working-age UK residents with a ChatGPT account | p. 10 ✓ “In the final task we asked participants to answer three short questions about a complex text on the economic history of Ireland.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1, T2, T3 | yes | no_ai_concurrent | Control group | instructed to complete the survey without using ChatGPT | working-age UK residents with a ChatGPT account | 537 | p. 9 ✓ “a control group (N = 537) which was instructed to complete the survey without using ChatGPT.” | p. 9 ✓ “The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.” |
-| T1 | T1, T2, T3 |  |  | Treatment group | incentivized and encouraged to use ChatGPT | working-age UK residents with a ChatGPT account | 504 | p. 9 ✓ “a treatment group (N = 504) which was encouraged to use ChatGPT” | p. 9 ✓ “The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.” |
+| C | T1, T2, T3 | yes | no_ai_concurrent | Control | Instructed to complete the survey without using ChatGPT. | Working-age UK residents | 537 | p. 9 ✓ “a control group (N = 537) which was instructed to complete the survey without using ChatGPT” | p. 9 ✓ “a control group (N = 537) which was instructed to complete the survey without using ChatGPT” |
+| T1 | T1, T2, T3 |  |  | Treatment | Incentivized or encouraged to use ChatGPT. | Working-age UK residents | 504 | p. 9 ✓ “The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT” | p. 9 ✓ “The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Email time spent | seconds | down | performance | duration | productivity_time | worker | time recorded automatically by the survey platform, top-coded at 900 seconds | p. 11 ✓ “As a second measure of productivity, we recorded the time (in seconds) respondents spent on each of the tasks.” |
-| O2 | Assessment time spent | seconds | down | performance | duration | productivity_time | worker | time recorded automatically by the survey platform, top-coded at 900 seconds | p. 11 ✓ “As a second measure of productivity, we recorded the time (in seconds) respondents spent on each of the tasks.” |
-| O3 | Comprehension time spent | seconds | down | performance | duration | productivity_time | worker | time recorded automatically by the survey platform, top-coded at 900 seconds | p. 11 ✓ “As a second measure of productivity, we recorded the time (in seconds) respondents spent on each of the tasks.” |
-| O4 | Email score | Points (1-5 scale) | up | performance | rating | productivity_quality | output | evaluated on a 1 to 5 scale using GPT-4 according to a detailed grading rubric | p. 11 ✓ “First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme” |
-| O5 | Assessment score | Points (1-5 scale) | up | performance | rating | productivity_quality | output | evaluated on a 1 to 5 scale using GPT-4 according to a detailed grading rubric | p. 11 ✓ “First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme” |
-| O6 | Comprehension score | Points (1-5 scale) | up | performance | rating | productivity_quality | output | evaluated on a 1 to 5 scale using GPT-4 according to a detailed grading rubric | p. 11 ✓ “First, we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme” |
-| O7 | Email score coefficient of variation | CV | neutral | performance | dispersion | performance_dispersion | output | calculated as the ratio of the standard deviation to the mean of the scores | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
-| O8 | Assessment score coefficient of variation | CV | neutral | performance | dispersion | performance_dispersion | output | calculated as the ratio of the standard deviation to the mean of the scores | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
-| O9 | Comprehension score coefficient of variation | CV | neutral | performance | dispersion | performance_dispersion | output | calculated as the ratio of the standard deviation to the mean of the scores | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
-| O10 | Email task compliance | percentage | up | behaviour |  | adoption_usage | worker | self-reported use of AI tools to complete the task | p. 19 ✓ “In addition to visually inspecting the answers, we asked respondents after each task to self-report which, if any, online tools they used.” |
-| O11 | Assessment task compliance | percentage | up | behaviour |  | adoption_usage | worker | self-reported use of AI tools to complete the task | p. 19 ✓ “In addition to visually inspecting the answers, we asked respondents after each task to self-report which, if any, online tools they used.” |
-| O12 | Comprehension task compliance | percentage | up | behaviour |  | adoption_usage | worker | self-reported use of AI tools to complete the task | p. 19 ✓ “In addition to visually inspecting the answers, we asked respondents after each task to self-report which, if any, online tools they used.” |
-| O13 | Email task Turnitin AI detection score | percentage | up | behaviour |  | adoption_usage | output | computed by Turnitin AI detection tool on a random sample of responses | p. 52 ✓ “Scores range from 0-100 and estimate the percentage of the document that 24Turnitin is a commercial” |
-| O14 | Assessment task Turnitin AI detection score | percentage | up | behaviour |  | adoption_usage | output | computed by Turnitin AI detection tool on a random sample of responses | p. 52 ✓ “Scores range from 0-100 and estimate the percentage of the document that 24Turnitin is a commercial” |
-| O15 | Comprehension task Turnitin AI detection score | percentage | up | behaviour |  | adoption_usage | output | computed by Turnitin AI detection tool on a random sample of responses | p. 52 ✓ “Scores range from 0-100 and estimate the percentage of the document that 24Turnitin is a commercial” |
+| time_spent | Time to complete the task | seconds | down | performance | duration | productivity_time | worker | Recorded by the survey software, top-coded at 900 seconds. | p. 11 ✓ “we recorded the time (in seconds) respondents spent on each of the tasks.” |
+| grade_gpt4 | Answer quality (graded by GPT-4) | points | up | performance | rating | productivity_quality | output | Evaluated on a 1-5 scale using GPT-4 and a detailed grading scheme. | p. 11 ✓ “we evaluated their answers on a five-point scale using GPT-4 and a detailed grading scheme” |
+| grade_cv | Within-task variation in grades | coefficient of variation | neutral | performance | dispersion | performance_dispersion | worker | Ratio of the standard deviation to the mean. | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
+| ai_use | Self-reported ChatGPT use | share | up | behaviour |  | adoption_usage | worker | Self-reported by respondents. | p. 19 ✓ “we asked respondents after each task to self-report which, if any, online tools they used.” |
+| turnitin_ai | Turnitin AI detection score | percentage | up | output |  | adoption_usage | output | Percentage of the document that is AI generated as estimated by Turnitin's detection tool. | p. 52 ✓ “Scores range from 0-100 and estimate the percentage of the document that 24Turnitin is a commercial” |
+| grade_human_r1 | Answer quality (graded by human R1) | points | up | performance | rating | productivity_quality | output | Evaluated on a 1-5 scale by a human coder. | p. 11 ✓ “two of the authors coded a random subset of 100 answers based on the same grading scheme.” |
+| icc | Inter-coder reliability | ICC | neutral | performance |  | other | output | Agreement between different coders measured by intra-class correlation. | p. 11 ✓ “Average inter-coder agreement between ChatGPT and human coders, as measured by intra-class correlations, was similar to human- human inter-coder agreement” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Email task, Treatment group versus Control group on Email time spent, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E2 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Figure 3, Figure S4, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Email task, Treatment group versus Control group on Email score, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E3 | T1 | T1 vs C | O1 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Email task, Treatment group versus Control group on Email time spent, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E4 | T1 | T1 vs C | O4 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Email task, Treatment group versus Control group on Email score, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E5 | T1 | T1 vs C | O1 | Female vs Male |  | interaction |  | Figure 6, Table S3, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email time spent, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E6 | T1 | T1 vs C | O4 | Female vs Male |  | interaction |  | Figure 7, Table S3, Table S13, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email score, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E7 | T1 | T1 vs C | O1 | Under 40 vs 40+ |  | interaction |  | Figure 6, Table S4 | In Email task, Treatment group versus Control group on Email time spent, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E8 | T1 | T1 vs C | O4 | Under 40 vs 40+ |  | interaction |  | Figure 7, Table S4, Table S13 | In Email task, Treatment group versus Control group on Email score, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E9 | T1 | T1 vs C | O1 | Degree vs No Degree |  | interaction |  | Figure 6, Table S5, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email time spent, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E10 | T1 | T1 vs C | O4 | Degree vs No Degree |  | interaction |  | Figure 7, Table S5, Table S13, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email score, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E11 | T1 | T1 vs C | O1 | Professional vs Non-Professional |  | interaction |  | Figure 6, Table S6, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email time spent, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E12 | T1 | T1 vs C | O4 | Professional vs Non-Professional |  | interaction |  | Figure 7, Table S6, Table S13, Table S20, Table S21 | In Email task, Treatment group versus Control group on Email score, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E13 | T1 | T1 vs C | O1 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Email task, Treatment group versus Control group on Email time spent, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E14 | T1 | T1 vs C | O4 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Email task, Treatment group versus Control group on Email score, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E15 | T1 | T1 vs C | O1 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Email task, Treatment group versus Control group on Email time spent, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E16 | T1 | T1 vs C | O4 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Email task, Treatment group versus Control group on Email score, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E17 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Full sample | p. 13 ✓ “Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task” |
-| E18 | T1 | T1 vs C | O7 | Professionals |  | ai_vs_no_ai |  | Table S18 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Professionals | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E19 | T1 | T1 vs C | O7 | Managers |  | ai_vs_no_ai |  | Table S18 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Managers | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E20 | T1 | T1 vs C | O7 | Clerical & Service |  | ai_vs_no_ai |  | Table S18 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Clerical & Service | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E21 | T1 | T1 vs C | O7 | Manual |  | ai_vs_no_ai |  | Table S18 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Manual | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E22 | T1 | T1 vs C | O7 | Other |  | ai_vs_no_ai |  | Table S18 | In Email task, Treatment group versus Control group on Email score coefficient of variation, for Other | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E23 | T1 | T1 vs C | O10 | Full sample |  | ai_vs_no_ai |  | Table S1, Table S12, Table S19, Table S23, Table S24 | In Email task, Treatment group versus Control group on Email task compliance, for Full sample | p. 19 ✓ “people generally report high compliance with the instructions: well over 90% in the control group state for each task that they did not use AI, and between two thirds and three quarters of respondents in the treatment group report that they did” |
-| E24 | T1 | T1 vs C | O10 | Frequent vs Infrequent AI user |  | interaction |  | Table S2 | In Email task, Treatment group versus Control group on Email task compliance, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E25 | T1 | T1 vs C | O10 | Female vs Male |  | interaction |  | Table S3 | In Email task, Treatment group versus Control group on Email task compliance, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E26 | T1 | T1 vs C | O10 | Under 40 vs 40+ |  | interaction |  | Table S4 | In Email task, Treatment group versus Control group on Email task compliance, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E27 | T1 | T1 vs C | O10 | Degree vs No Degree |  | interaction |  | Table S5 | In Email task, Treatment group versus Control group on Email task compliance, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E28 | T1 | T1 vs C | O10 | Professional vs Non-Professional |  | interaction |  | Table S6 | In Email task, Treatment group versus Control group on Email task compliance, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E29 | T1 | T1 vs C | O10 | Under 50 vs 50+ |  | interaction |  | Table S25 | In Email task, Treatment group versus Control group on Email task compliance, for Under 50 vs 50+ | p. 20 ✓ “The first-stage regressions in this analysis indicate that workers aged 50 and older in the treatment group are less likely to actually use AI” |
-| E30 | T1 | T1 vs C | O10 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Email task, Treatment group versus Control group on Email task compliance, for Mobile device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E31 | T1 | T1 vs C | O10 | Other device |  | ai_vs_no_ai |  | Table S12 | In Email task, Treatment group versus Control group on Email task compliance, for Other device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E32 | T1 | T1 vs C | O4 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Email task, Treatment group versus Control group on Email score, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E33 | T1 | T1 vs C | O4 | Other device |  | ai_vs_no_ai |  | Table S12 | In Email task, Treatment group versus Control group on Email score, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E34 | T1 | T1 vs C | O1 | Mobile device |  | ai_vs_no_ai |  |  | In Email task, Treatment group versus Control group on Email time spent, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E35 | T1 | T1 vs C | O1 | Other device |  | ai_vs_no_ai |  |  | In Email task, Treatment group versus Control group on Email time spent, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E36 | T1 | T1 vs C | O10 | Age 15-35 |  | ai_vs_no_ai |  | Table S16 | In Email task, Treatment group versus Control group on Email task compliance, for Age 15-35 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E37 | T1 | T1 vs C | O10 | Age 36-50 |  | ai_vs_no_ai |  | Table S16 | In Email task, Treatment group versus Control group on Email task compliance, for Age 36-50 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E38 | T1 | T1 vs C | O10 | Age 51+ |  | ai_vs_no_ai |  | Table S16 | In Email task, Treatment group versus Control group on Email task compliance, for Age 51+ | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E39 | T1 | T1 vs C | O13 | Full sample |  | ai_vs_no_ai |  | Table S17 | In Email task, Treatment group versus Control group on Email task Turnitin AI detection score, for Full sample | p. 20 ✓ “As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.” |
-| E40 | T2 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E41 | T2 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Figure 3, Figure S4, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Assessment task, Treatment group versus Control group on Assessment score, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E42 | T2 | T1 vs C | O2 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E43 | T2 | T1 vs C | O5 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Assessment task, Treatment group versus Control group on Assessment score, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E44 | T2 | T1 vs C | O2 | Female vs Male |  | interaction |  | Figure 6, Table S3, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E45 | T2 | T1 vs C | O5 | Female vs Male |  | interaction |  | Figure 7, Table S3, Table S14, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment score, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E46 | T2 | T1 vs C | O2 | Under 40 vs 40+ |  | interaction |  | Figure 6, Table S4 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E47 | T2 | T1 vs C | O5 | Under 40 vs 40+ |  | interaction |  | Figure 7, Table S4, Table S14 | In Assessment task, Treatment group versus Control group on Assessment score, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E48 | T2 | T1 vs C | O2 | Degree vs No Degree |  | interaction |  | Figure 6, Table S5, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E49 | T2 | T1 vs C | O5 | Degree vs No Degree |  | interaction |  | Figure 7, Table S5, Table S14, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment score, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E50 | T2 | T1 vs C | O2 | Professional vs Non-Professional |  | interaction |  | Figure 6, Table S6, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E51 | T2 | T1 vs C | O5 | Professional vs Non-Professional |  | interaction |  | Figure 7, Table S6, Table S14, Table S20, Table S21 | In Assessment task, Treatment group versus Control group on Assessment score, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E52 | T2 | T1 vs C | O2 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E53 | T2 | T1 vs C | O5 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Assessment task, Treatment group versus Control group on Assessment score, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E54 | T2 | T1 vs C | O2 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Assessment task, Treatment group versus Control group on Assessment time spent, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E55 | T2 | T1 vs C | O5 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Assessment task, Treatment group versus Control group on Assessment score, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E56 | T2 | T1 vs C | O8 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Full sample | p. 13 ✓ “Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task” |
-| E57 | T2 | T1 vs C | O8 | Professionals |  | ai_vs_no_ai |  | Table S18 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Professionals | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E58 | T2 | T1 vs C | O8 | Managers |  | ai_vs_no_ai |  | Table S18 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Managers | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E59 | T2 | T1 vs C | O8 | Clerical & Service |  | ai_vs_no_ai |  | Table S18 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Clerical & Service | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E60 | T2 | T1 vs C | O8 | Manual |  | ai_vs_no_ai |  | Table S18 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Manual | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E61 | T2 | T1 vs C | O8 | Other |  | ai_vs_no_ai |  | Table S18 | In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Other | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E62 | T2 | T1 vs C | O11 | Full sample |  | ai_vs_no_ai |  | Table S1, Table S12, Table S19, Table S23, Table S24 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Full sample | p. 19 ✓ “people generally report high compliance with the instructions: well over 90% in the control group state for each task that they did not use AI, and between two thirds and three quarters of respondents in the treatment group report that they did” |
-| E63 | T2 | T1 vs C | O11 | Frequent vs Infrequent AI user |  | interaction |  | Table S2 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E64 | T2 | T1 vs C | O11 | Female vs Male |  | interaction |  | Table S3 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E65 | T2 | T1 vs C | O11 | Under 40 vs 40+ |  | interaction |  | Table S4 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E66 | T2 | T1 vs C | O11 | Degree vs No Degree |  | interaction |  | Table S5 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E67 | T2 | T1 vs C | O11 | Professional vs Non-Professional |  | interaction |  | Table S6 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E68 | T2 | T1 vs C | O11 | Under 50 vs 50+ |  | interaction |  | Table S25 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Under 50 vs 50+ | p. 20 ✓ “The first-stage regressions in this analysis indicate that workers aged 50 and older in the treatment group are less likely to actually use AI” |
-| E69 | T2 | T1 vs C | O11 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Mobile device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E70 | T2 | T1 vs C | O11 | Other device |  | ai_vs_no_ai |  | Table S12 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Other device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E71 | T2 | T1 vs C | O5 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Assessment task, Treatment group versus Control group on Assessment score, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E72 | T2 | T1 vs C | O5 | Other device |  | ai_vs_no_ai |  | Table S12 | In Assessment task, Treatment group versus Control group on Assessment score, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E73 | T2 | T1 vs C | O2 | Mobile device |  | ai_vs_no_ai |  |  | In Assessment task, Treatment group versus Control group on Assessment time spent, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E74 | T2 | T1 vs C | O2 | Other device |  | ai_vs_no_ai |  |  | In Assessment task, Treatment group versus Control group on Assessment time spent, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E75 | T2 | T1 vs C | O11 | Age 15-35 |  | ai_vs_no_ai |  | Table S16 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 15-35 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E76 | T2 | T1 vs C | O11 | Age 36-50 |  | ai_vs_no_ai |  | Table S16 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 36-50 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E77 | T2 | T1 vs C | O11 | Age 51+ |  | ai_vs_no_ai |  | Table S16 | In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 51+ | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E78 | T2 | T1 vs C | O14 | Full sample |  | ai_vs_no_ai |  | Table S17 | In Assessment task, Treatment group versus Control group on Assessment task Turnitin AI detection score, for Full sample | p. 20 ✓ “As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.” |
-| E79 | T3 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E80 | T3 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Figure 3, Figure S4, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Full sample | p. 13 ✓ “Figure 3 shows the LATE of using AI.15 The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
-| E81 | T3 | T1 vs C | O3 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E82 | T3 | T1 vs C | O6 | Frequent vs Infrequent AI user |  | interaction |  | Figure 4, Table S2, Table S20 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E83 | T3 | T1 vs C | O3 | Female vs Male |  | interaction |  | Figure 6, Table S3, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E84 | T3 | T1 vs C | O6 | Female vs Male |  | interaction |  | Figure 7, Table S3, Table S15, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E85 | T3 | T1 vs C | O3 | Under 40 vs 40+ |  | interaction |  | Figure 6, Table S4 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E86 | T3 | T1 vs C | O6 | Under 40 vs 40+ |  | interaction |  | Figure 7, Table S4, Table S15 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E87 | T3 | T1 vs C | O3 | Degree vs No Degree |  | interaction |  | Figure 6, Table S5, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E88 | T3 | T1 vs C | O6 | Degree vs No Degree |  | interaction |  | Figure 7, Table S5, Table S15, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E89 | T3 | T1 vs C | O3 | Professional vs Non-Professional |  | interaction |  | Figure 6, Table S6, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E90 | T3 | T1 vs C | O6 | Professional vs Non-Professional |  | interaction |  | Figure 7, Table S6, Table S15, Table S20, Table S21 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E91 | T3 | T1 vs C | O3 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E92 | T3 | T1 vs C | O6 | Under 50 vs 50+ |  | interaction |  | Table S20, Table S21, Table S25 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
-| E93 | T3 | T1 vs C | O3 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E94 | T3 | T1 vs C | O6 | Complier vs Non-Complier |  | interaction |  | Figure S7, Table S19 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Complier vs Non-Complier | p. 19 ✓ “In Figure S7 we plot the predicted values of time spent and grade achieved by treatment and compliance status.” |
-| E95 | T3 | T1 vs C | O9 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Full sample | p. 13 ✓ “Compared to the control group, within-task variation in grades in the treatment group is lower but only marginally statistically significantly different for the email task” |
-| E96 | T3 | T1 vs C | O9 | Professionals |  | ai_vs_no_ai |  | Table S18 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Professionals | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E97 | T3 | T1 vs C | O9 | Managers |  | ai_vs_no_ai |  | Table S18 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Managers | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E98 | T3 | T1 vs C | O9 | Clerical & Service |  | ai_vs_no_ai |  | Table S18 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Clerical & Service | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E99 | T3 | T1 vs C | O9 | Manual |  | ai_vs_no_ai |  | Table S18 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Manual | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E100 | T3 | T1 vs C | O9 | Other |  | ai_vs_no_ai |  | Table S18 | In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Other | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
-| E101 | T3 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Table S1, Table S12, Table S19, Table S23, Table S24 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Full sample | p. 19 ✓ “people generally report high compliance with the instructions: well over 90% in the control group state for each task that they did not use AI, and between two thirds and three quarters of respondents in the treatment group report that they did” |
-| E102 | T3 | T1 vs C | O12 | Frequent vs Infrequent AI user |  | interaction |  | Table S2 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Frequent vs Infrequent AI user | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently (at least once per week) to our 2SLS model.” |
-| E103 | T3 | T1 vs C | O12 | Female vs Male |  | interaction |  | Table S3 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Female vs Male | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E104 | T3 | T1 vs C | O12 | Under 40 vs 40+ |  | interaction |  | Table S4 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Under 40 vs 40+ | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E105 | T3 | T1 vs C | O12 | Degree vs No Degree |  | interaction |  | Table S5 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Degree vs No Degree | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E106 | T3 | T1 vs C | O12 | Professional vs Non-Professional |  | interaction |  | Table S6 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Professional vs Non-Professional | p. 19 ✓ “To examine H3, which hypothesizes heterogeneous effects by demographic groups, we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
-| E107 | T3 | T1 vs C | O12 | Under 50 vs 50+ |  | interaction |  | Table S25 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Under 50 vs 50+ | p. 20 ✓ “The first-stage regressions in this analysis indicate that workers aged 50 and older in the treatment group are less likely to actually use AI” |
-| E108 | T3 | T1 vs C | O12 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Mobile device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E109 | T3 | T1 vs C | O12 | Other device |  | ai_vs_no_ai |  | Table S12 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Other device | p. 10 ✓ “Self-reported AI uptake indeed tends to be slightly lower among users of mobile devices, by about 10 percentage points in the control group and by up to 7 percentage points in the treatment group.” |
-| E110 | T3 | T1 vs C | O6 | Mobile device |  | ai_vs_no_ai |  | Table S12 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E111 | T3 | T1 vs C | O6 | Other device |  | ai_vs_no_ai |  | Table S12 | In Comprehension task, Treatment group versus Control group on Comprehension score, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E112 | T3 | T1 vs C | O3 | Mobile device |  | ai_vs_no_ai |  |  | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Mobile device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E113 | T3 | T1 vs C | O3 | Other device |  | ai_vs_no_ai |  |  | In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Other device | p. 10 ✓ “performance, both in terms of grades and time spent on the tasks, is very similar for respondents who used a mobile device and those who used a laptop or desktop computer” |
-| E114 | T3 | T1 vs C | O12 | Age 15-35 |  | ai_vs_no_ai |  | Table S16 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 15-35 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E115 | T3 | T1 vs C | O12 | Age 36-50 |  | ai_vs_no_ai |  | Table S16 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 36-50 | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E116 | T3 | T1 vs C | O12 | Age 51+ |  | ai_vs_no_ai |  | Table S16 | In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 51+ | p. 19 ✓ “compliance in the control group increases with age, while it decreases with age in the treatment group (see Table S16).” |
-| E117 | T3 | T1 vs C | O15 | Full sample |  | ai_vs_no_ai |  | Table S17 | In Comprehension task, Treatment group versus Control group on Comprehension task Turnitin AI detection score, for Full sample | p. 20 ✓ “As expected, the treatment group consistently received higher AI detection scores than the control group for all three tasks, as outlined in Table S17.” |
+| T1_time_full | T1 | T1 vs C | time_spent | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T1, T versus C on time_spent | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T1_score_full | T1 | T1 vs C | grade_gpt4 | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T1, T versus C on grade_gpt4 | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T1_cv_full | T1 | T1 vs C | grade_cv | full sample |  | ai_vs_no_ai |  | Table 2 | In T1, T versus C on grade_cv | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
+| T2_time_full | T2 | T1 vs C | time_spent | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T2, T versus C on time_spent | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T2_score_full | T2 | T1 vs C | grade_gpt4 | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T2, T versus C on grade_gpt4 | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T2_cv_full | T2 | T1 vs C | grade_cv | full sample |  | ai_vs_no_ai |  | Table 2 | In T2, T versus C on grade_cv | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
+| T3_time_full | T3 | T1 vs C | time_spent | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T3, T versus C on time_spent | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T3_score_full | T3 | T1 vs C | grade_gpt4 | full sample |  | ai_vs_no_ai |  | Figure 3, Table S1, Table S11, Table S19, Table S21, Table S22, Table S23, Table S24 | In T3, T versus C on grade_gpt4 | p. 12 ✓ “The difference in time spent and grade achieved between treatment and control group is highly statistically significant” |
+| T3_cv_full | T3 | T1 vs C | grade_cv | full sample |  | ai_vs_no_ai |  | Table 2 | In T3, T versus C on grade_cv | p. 13 ✓ “we calculate the coefficient of variation (CV) as a measure of the relative variability of the grades in each task and group.” |
+| T1_ai_use_full | T1 | T1 vs C | ai_use | full sample |  | ai_vs_no_ai |  | Table S1, Table S11, Table S12, Table S23, Table S24 | In T1, T versus C on ai_use | p. 19 ✓ “we asked respondents after each task to self-report which, if any, online tools they used.” |
+| T2_ai_use_full | T2 | T1 vs C | ai_use | full sample |  | ai_vs_no_ai |  | Table S1, Table S11, Table S12, Table S23, Table S24 | In T2, T versus C on ai_use | p. 19 ✓ “we asked respondents after each task to self-report which, if any, online tools they used.” |
+| T3_ai_use_full | T3 | T1 vs C | ai_use | full sample |  | ai_vs_no_ai |  | Table S1, Table S11, Table S12, Table S23, Table S24 | In T3, T versus C on ai_use | p. 19 ✓ “we asked respondents after each task to self-report which, if any, online tools they used.” |
+| T1_turnitin_full | T1 | T1 vs C | turnitin_ai | full sample |  | ai_vs_no_ai |  | Table S17 | In T1, T versus C on turnitin_ai | p. 20 ✓ “we uploaded a random selection of responses from the treatment and control groups for each of the tasks into Turnitin and compared AI detection scores” |
+| T2_turnitin_full | T2 | T1 vs C | turnitin_ai | full sample |  | ai_vs_no_ai |  | Table S17 | In T2, T versus C on turnitin_ai | p. 20 ✓ “we uploaded a random selection of responses from the treatment and control groups for each of the tasks into Turnitin and compared AI detection scores” |
+| T3_turnitin_full | T3 | T1 vs C | turnitin_ai | full sample |  | ai_vs_no_ai |  | Table S17 | In T3, T versus C on turnitin_ai | p. 20 ✓ “we uploaded a random selection of responses from the treatment and control groups for each of the tasks into Turnitin and compared AI detection scores” |
+| T1_grade_r1_full | T1 | T1 vs C | grade_human_r1 | full sample |  | ai_vs_no_ai |  | Table S10 | In T1, T versus C on grade_human_r1 | p. 11 ✓ “there was no systematic ChatGPT-human difference in the score difference between the treatment and control group” |
+| T2_grade_r1_full | T2 | T1 vs C | grade_human_r1 | full sample |  | ai_vs_no_ai |  | Table S10 | In T2, T versus C on grade_human_r1 | p. 11 ✓ “there was no systematic ChatGPT-human difference in the score difference between the treatment and control group” |
+| T3_grade_r1_full | T3 | T1 vs C | grade_human_r1 | full sample |  | ai_vs_no_ai |  | Table S10 | In T3, T versus C on grade_human_r1 | p. 11 ✓ “there was no systematic ChatGPT-human difference in the score difference between the treatment and control group” |
+| T1_icc_full | T1 | T1 vs C | icc | full sample |  | ai_vs_no_ai |  | Table S9 | In T1, T versus C on icc | p. 11 ✓ “Average inter-coder agreement between ChatGPT and human coders, as measured by intra-class correlations, was similar to human- human inter-coder agreement” |
+| T2_icc_full | T2 | T1 vs C | icc | full sample |  | ai_vs_no_ai |  | Table S9 | In T2, T versus C on icc | p. 11 ✓ “Average inter-coder agreement between ChatGPT and human coders, as measured by intra-class correlations, was similar to human- human inter-coder agreement” |
+| T3_icc_full | T3 | T1 vs C | icc | full sample |  | ai_vs_no_ai |  | Table S9 | In T3, T versus C on icc | p. 11 ✓ “Average inter-coder agreement between ChatGPT and human coders, as measured by intra-class correlations, was similar to human- human inter-coder agreement” |
+| T1_time_freq_vs_infreq | T1 | T1 vs C | time_spent | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T1, T versus C on time_spent, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_score_freq_vs_infreq | T1 | T1 vs C | grade_gpt4 | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T1, T versus C on grade_gpt4, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T2_time_freq_vs_infreq | T2 | T1 vs C | time_spent | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T2, T versus C on time_spent, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T2_score_freq_vs_infreq | T2 | T1 vs C | grade_gpt4 | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T2, T versus C on grade_gpt4, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T3_time_freq_vs_infreq | T3 | T1 vs C | time_spent | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T3, T versus C on time_spent, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T3_score_freq_vs_infreq | T3 | T1 vs C | grade_gpt4 | Frequent vs Infrequent |  | interaction |  | Table S2, Table S20 | In T3, T versus C on grade_gpt4, for Frequent vs Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_time_freq | T1 | T1 vs C | time_spent | Frequent |  | ai_vs_no_ai |  | Figure 4 | In T1, T versus C on time_spent, for Frequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_score_freq | T1 | T1 vs C | grade_gpt4 | Frequent |  | ai_vs_no_ai |  | Figure 4 | In T1, T versus C on grade_gpt4, for Frequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_time_infreq | T1 | T1 vs C | time_spent | Infrequent |  | ai_vs_no_ai |  | Figure 4 | In T1, T versus C on time_spent, for Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_score_infreq | T1 | T1 vs C | grade_gpt4 | Infrequent |  | ai_vs_no_ai |  | Figure 4 | In T1, T versus C on grade_gpt4, for Infrequent | p. 15 ✓ “we add an interaction term which indicates whether respondents use AI tools such as ChatGPT frequently” |
+| T1_time_fem_vs_male | T1 | T1 vs C | time_spent | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22 | In T1, T versus C on time_spent, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_fem_vs_male | T1 | T1 vs C | grade_gpt4 | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22, Table S13 | In T1, T versus C on grade_gpt4, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T2_time_fem_vs_male | T2 | T1 vs C | time_spent | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22 | In T2, T versus C on time_spent, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T2_score_fem_vs_male | T2 | T1 vs C | grade_gpt4 | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22, Table S14 | In T2, T versus C on grade_gpt4, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T3_time_fem_vs_male | T3 | T1 vs C | time_spent | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22 | In T3, T versus C on time_spent, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T3_score_fem_vs_male | T3 | T1 vs C | grade_gpt4 | Female vs Male |  | interaction |  | Table S3, Table S20, Table S21, Table S22, Table S15 | In T3, T versus C on grade_gpt4, for Female vs Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_female | T1 | T1 vs C | time_spent | Female |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Female | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_female | T1 | T1 vs C | grade_gpt4 | Female |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Female | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_male | T1 | T1 vs C | time_spent | Male |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_male | T1 | T1 vs C | grade_gpt4 | Male |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Male | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_u40_vs_40p | T1 | T1 vs C | time_spent | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22 | In T1, T versus C on time_spent, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_score_u40_vs_40p | T1 | T1 vs C | grade_gpt4 | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22, Table S13 | In T1, T versus C on grade_gpt4, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T2_time_u40_vs_40p | T2 | T1 vs C | time_spent | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22 | In T2, T versus C on time_spent, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T2_score_u40_vs_40p | T2 | T1 vs C | grade_gpt4 | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22, Table S14 | In T2, T versus C on grade_gpt4, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T3_time_u40_vs_40p | T3 | T1 vs C | time_spent | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22 | In T3, T versus C on time_spent, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T3_score_u40_vs_40p | T3 | T1 vs C | grade_gpt4 | Under 40 vs 40+ |  | interaction |  | Table S4, Table S22, Table S15 | In T3, T versus C on grade_gpt4, for Under 40 vs 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_time_u40 | T1 | T1 vs C | time_spent | Under 40 |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Under 40 | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_score_u40 | T1 | T1 vs C | grade_gpt4 | Under 40 |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Under 40 | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_time_40p | T1 | T1 vs C | time_spent | 40+ |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_score_40p | T1 | T1 vs C | grade_gpt4 | 40+ |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for 40+ | p. 19 ✓ “Next, we investigate potential heterogeneity by age, distinguishing between respondents under 40 and those aged 40 years and older.” |
+| T1_time_u50_vs_50p | T1 | T1 vs C | time_spent | Under 50 vs 50+ |  | interaction |  | Table S25, Table S20, Table S21 | In T1, T versus C on time_spent, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
+| T1_score_u50_vs_50p | T1 | T1 vs C | grade_gpt4 | Under 50 vs 50+ |  | interaction |  | Table S25, Table S20, Table S21 | In T1, T versus C on grade_gpt4, for Under 50 vs 50+ | p. 20 ✓ “Even when distinguishing instead between workers under 50 and those aged 50 years and older, there is no evidence that older workers benefit less from using ChatGPT.” |
+| T1_time_deg_vs_nodeg | T1 | T1 vs C | time_spent | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22 | In T1, T versus C on time_spent, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_deg_vs_nodeg | T1 | T1 vs C | grade_gpt4 | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22, Table S13 | In T1, T versus C on grade_gpt4, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T2_time_deg_vs_nodeg | T2 | T1 vs C | time_spent | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22 | In T2, T versus C on time_spent, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T2_score_deg_vs_nodeg | T2 | T1 vs C | grade_gpt4 | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22, Table S14 | In T2, T versus C on grade_gpt4, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T3_time_deg_vs_nodeg | T3 | T1 vs C | time_spent | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22 | In T3, T versus C on time_spent, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T3_score_deg_vs_nodeg | T3 | T1 vs C | grade_gpt4 | Degree vs No degree |  | interaction |  | Table S5, Table S20, Table S21, Table S22, Table S15 | In T3, T versus C on grade_gpt4, for Degree vs No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_degree | T1 | T1 vs C | time_spent | Degree |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_degree | T1 | T1 vs C | grade_gpt4 | Degree |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_nodegree | T1 | T1 vs C | time_spent | No degree |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_score_nodegree | T1 | T1 vs C | grade_gpt4 | No degree |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for No degree | p. 19 ✓ “we include interactions of AI use (instrumented by treatment assignment) with sex, age, education, or occupation” |
+| T1_time_prof_vs_nonprof | T1 | T1 vs C | time_spent | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22 | In T1, T versus C on time_spent, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_score_prof_vs_nonprof | T1 | T1 vs C | grade_gpt4 | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22, Table S13 | In T1, T versus C on grade_gpt4, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T2_time_prof_vs_nonprof | T2 | T1 vs C | time_spent | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22 | In T2, T versus C on time_spent, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T2_score_prof_vs_nonprof | T2 | T1 vs C | grade_gpt4 | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22, Table S14 | In T2, T versus C on grade_gpt4, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T3_time_prof_vs_nonprof | T3 | T1 vs C | time_spent | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22 | In T3, T versus C on time_spent, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T3_score_prof_vs_nonprof | T3 | T1 vs C | grade_gpt4 | Professional vs Non-professional |  | interaction |  | Table S6, Table S20, Table S21, Table S22, Table S15 | In T3, T versus C on grade_gpt4, for Professional vs Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_time_prof | T1 | T1 vs C | time_spent | Professional |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_score_prof | T1 | T1 vs C | grade_gpt4 | Professional |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_time_nonprof | T1 | T1 vs C | time_spent | Non-professional |  | ai_vs_no_ai |  | Figure 6 | In T1, T versus C on time_spent, for Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_score_nonprof | T1 | T1 vs C | grade_gpt4 | Non-professional |  | ai_vs_no_ai |  | Figure 7 | In T1, T versus C on grade_gpt4, for Non-professional | p. 20 ✓ “while professionals and managers in the control group achieve marginally higher scores in all three tasks” |
+| T1_ai_use_mobile | T1 | T1 vs C | ai_use | Mobile device |  | ai_vs_no_ai |  | Table S12 | In T1, T versus C on ai_use, for Mobile device | p. 10 ✓ “we recorded the operating system of the device used to complete the survey, based on which we created a dummy for respondents who used a mobile device” |
+| T1_ai_use_other | T1 | T1 vs C | ai_use | Other device |  | ai_vs_no_ai |  | Table S12 | In T1, T versus C on ai_use, for Other device | p. 10 ✓ “we recorded the operating system of the device used to complete the survey, based on which we created a dummy for respondents who used a mobile device” |
+| T1_ai_use_15_35 | T1 | T1 vs C | ai_use | 15 - 35 |  | ai_vs_no_ai |  | Table S16 | In T1, T versus C on ai_use, for 15 - 35 | p. 21 ✓ “Cross-classification of age by treatment group and compliance status.” |
+| T1_ai_use_36_50 | T1 | T1 vs C | ai_use | 36 - 50 |  | ai_vs_no_ai |  | Table S16 | In T1, T versus C on ai_use, for 36 - 50 | p. 21 ✓ “Cross-classification of age by treatment group and compliance status.” |
+| T1_ai_use_51p | T1 | T1 vs C | ai_use | 51+ |  | ai_vs_no_ai |  | Table S16 | In T1, T versus C on ai_use, for 51+ | p. 21 ✓ “Cross-classification of age by treatment group and compliance status.” |
+| T1_time_compliers | T1 | T1 vs C | time_spent | Compliers |  | ai_vs_no_ai |  | Figure S7, Table S19 | In T1, T versus C on time_spent, for Compliers | p. 19 ✓ “The overall increase in performance in the treatment group is entirely driven by the compliers.” |
+| T1_score_compliers | T1 | T1 vs C | grade_gpt4 | Compliers |  | ai_vs_no_ai |  | Figure S7, Table S19 | In T1, T versus C on grade_gpt4, for Compliers | p. 19 ✓ “The overall increase in performance in the treatment group is entirely driven by the compliers.” |
+| T1_time_noncompliers | T1 | T1 vs C | time_spent | Non-compliers |  | ai_vs_no_ai |  | Figure S7 | In T1, T versus C on time_spent, for Non-compliers | p. 19 ✓ “Non-compliers in the treatment group perform very similar to compliers in the control group” |
+| T1_score_noncompliers | T1 | T1 vs C | grade_gpt4 | Non-compliers |  | ai_vs_no_ai |  | Figure S7 | In T1, T versus C on grade_gpt4, for Non-compliers | p. 19 ✓ “Non-compliers in the treatment group perform very similar to compliers in the control group” |
+| T1_cv_professionals | T1 | T1 vs C | grade_cv | Professionals |  | ai_vs_no_ai |  | Table S18 | In T1, T versus C on grade_cv, for Professionals | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
+| T1_cv_managers | T1 | T1 vs C | grade_cv | Managers |  | ai_vs_no_ai |  | Table S18 | In T1, T versus C on grade_cv, for Managers | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
+| T1_cv_clerical | T1 | T1 vs C | grade_cv | Clerical & Service |  | ai_vs_no_ai |  | Table S18 | In T1, T versus C on grade_cv, for Clerical & Service | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
+| T1_cv_manual | T1 | T1 vs C | grade_cv | Manual |  | ai_vs_no_ai |  | Table S18 | In T1, T versus C on grade_cv, for Manual | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
+| T1_cv_other | T1 | T1 vs C | grade_cv | Other |  | ai_vs_no_ai |  | Table S18 | In T1, T versus C on grade_cv, for Other | p. 13 ✓ “Even within broad occupational categories, we see no unambiguous pattern (see Table S18).” |
 
 ## b. The exhibits as printed
 
@@ -1178,7 +1140,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 
 ### Numbers stated in the text
 
-- p. 2 ✓ “In the first study of this kind, we recruited a sample of 1,041 working-age UKresidentswithaChatGPTaccountandrandomlyallocatedthemtoatreatmentgroupthatisincentivized” — Total sample size recruited for the study.
+- p. 2 ✓ “In the first study of this kind, we recruited a sample of 1,041 working-age UK residents with a ChatGPT account and randomly allocated them to a treatment group that is incentivized to use ChatGPT and a control group.” — Total sample size recruited for the study.
 - p. 8 ✓ “Most remarkable, however, is the gender gap in ChatGPT use, which amounts to 9 percentage points in the US study and 20 percentage points in the Danish study (Humlum and Vestergaard, 2024; Bick, Blandin and Deming, 2024).” — Descriptive statistics on ChatGPT use gender gaps in prior studies.
 - p. 10 ✓ “For our pre-registered online experiment, we recruited 1,041 respondents who had ChatGPT accounts through the survey company YouGov.” — Sample size for the pre-registered online experiment.
 - p. 10 ✓ “The sample was split into a treatment group (N = 504) which was encouraged to use ChatGPT and a control group (N = 537) which was instructed to complete the survey without using ChatGPT.” — Sample sizes for the treatment and control groups.
@@ -1201,1049 +1163,707 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Email task, Treatment group versus Control group on Email time spent, for Full sample
+### T1_time_full — In T1, T versus C on time_spent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_S1 | main | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI | LATE, basic |  |  |  |  |  |  | 1041 | -134.010*** | -134.01 | regression_coefficient | seconds | 14.548 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” |  |
-| E1_S11 | supporting | Table S11, col Control \| Treatment, row Email \| Median time | Descriptive medians by arm |  | 263.2 |  |  | 182.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Median time 263.2 182.4” |  |
-| E1_S19A | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Email Time (1), row Treatment | ITT, unconditional |  |  |  |  |  |  | 1041 | -89.212*** | -89.212 | regression_coefficient | seconds | 9.79 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E1_S19C | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Time (1), row Treatment | ITT, excluding non-compliers |  |  |  |  |  |  | 870 | -116.245*** | -116.245 | regression_coefficient | seconds | 10.466 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E1_S21 | robustness | Table S21, col Email Time (1), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | -86.298*** | -86.298 | regression_coefficient | seconds | 9.925 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E1_S22 | robustness | Table S22, col Email Time (1), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | -89.355*** | -89.355 | regression_coefficient | seconds | 9.892 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E1_S23 | robustness | Table S23, panel Panel A: Second stage, col Email Time (1), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | -128.419*** | -128.419 | regression_coefficient | seconds | 14.497 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E1_S24 | robustness | Table S24, panel Panel A: Second stage, col Email Time (1), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | -133.717*** | -133.717 | regression_coefficient | seconds | 14.679 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
+| T1_time_full_main | main | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI | 2SLS |  | 314.465 |  |  |  |  | 1041 | -134.010*** | -134.01 | regression_coefficient | seconds | 14.548 |  |  | *** |  |  | p. 34 ✓ “-134.010***” |  |
+| T1_time_full_itt | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Email Time (1), row Treatment | ITT |  | 304.234 |  |  |  |  | 1041 | -89.212*** | -89.212 | regression_coefficient | seconds | 9.79 |  |  | *** |  |  | p. 68 ✓ “-89.212***” |  |
+| T1_time_full_median | robustness | Table S11, col Treatment, row Median time | Median |  | 263.2 |  |  | 182.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “182.4” |  |
 
-*Why E1_S1 is the main estimate:* The authors state they use a LATE (2SLS) approach as their main specification.
+*Why T1_time_full_main is the main estimate:* 2SLS is the main specification stated in the text
 
-### E2 — In Email task, Treatment group versus Control group on Email score, for Full sample
+### T1_score_full — In T1, T versus C on grade_gpt4
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_S1 | main | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI | LATE, basic |  |  |  |  |  |  | 1041 | 1.262*** | 1.262 | regression_coefficient | Points (1-5 scale) | 0.122 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” | p. 13 ✓ “AI use increased the average score in the — arguably least complicated — email task by 1.26 points (0.92 SD)” |
-| E2_S11 | supporting | Table S11, col Control \| Treatment, row Email \| Mean score (SD) | Descriptive means by arm |  | 3.1 | 1.2 |  | 3.9 | 1.4 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “3 5 Mean score (SD) 3.1 (1.2) 3.9 (1.4” |  |
-| E2_S19A | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Email Score (4), row Treatment | ITT, unconditional |  |  |  |  |  |  | 1041 | 0.840*** | 0.84 | regression_coefficient | Points (1-5 scale) | 0.081 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E2_S19C | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Score (4), row Treatment | ITT, excluding non-compliers |  |  |  |  |  |  | 870 | 1.061*** | 1.061 | regression_coefficient | Points (1-5 scale) | 0.084 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E2_S21 | robustness | Table S21, col Email Score (4), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | 0.810*** | 0.81 | regression_coefficient | Points (1-5 scale) | 0.082 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E2_S22 | robustness | Table S22, col Email Score (4), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | 0.840*** | 0.84 | regression_coefficient | Points (1-5 scale) | 0.081 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E2_S23 | robustness | Table S23, panel Panel A: Second stage, col Email Score (4), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | 1.205*** | 1.205 | regression_coefficient | Points (1-5 scale) | 0.123 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E2_S24 | robustness | Table S24, panel Panel A: Second stage, col Email Score (4), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | 1.257*** | 1.257 | regression_coefficient | Points (1-5 scale) | 0.122 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
+| T1_score_full_main | main | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI | 2SLS |  | 2.982 |  |  |  |  | 1041 | 1.262*** | 1.262 | regression_coefficient | points | 0.122 |  |  | *** |  |  | p. 34 ✓ “1.262***” |  |
+| T1_score_full_mean | robustness | Table S11, col Treatment, row Mean score (SD) | Mean |  | 3.1 | 1.2 |  | 3.9 | 1.4 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “3.9 (1.4)” |  |
 
-*Why E2_S1 is the main estimate:* The authors state they use a LATE (2SLS) approach as their main specification.
+*Why T1_score_full_main is the main estimate:* 2SLS is the main specification
 
-### E3 — In Email task, Treatment group versus Control group on Email time spent, for Frequent vs Infrequent AI user
+### T1_cv_full — In T1, T versus C on grade_cv
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_S2 | main | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user | LATE interaction with Frequent AI user |  |  |  |  |  |  | 1041 | 17.484 | 17.484 | interaction | seconds | 32.306 |  |  |  |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 17.484 \| -19.931 \| -17.493 \| 0.006 \| 0.623** \| 0.596*” |  |
-| E3_S20 | robustness | Table S20, col Email Time (1), row Treatment x GPT frequent | ITT interaction with GPT frequent |  |  |  |  |  |  | 1041 | 1.307 | 1.307 | interaction | seconds | 21.64 |  |  |  |  |  | p. 69 ✓ “Treatment x GPT frequent \| 1.307 \| -25.266 \| -16.657 \| 0.108 \| 0.446*** \| 0.497***” |  |
+| T1_cv_full_main | main | Table 2, col CV Treated, row Email | Coefficient of variation |  | 38.344 |  |  | 36.227 |  |  |  |  |  |  |  |  | 0.098 | 0.098 | 1.120 |  | p. 15 ✓ “36.227” |  |
 
-*Why E3_S2 is the main estimate:* Main text discusses Figure 4, referring to this table for LATE interaction effects.
+*Why T1_cv_full_main is the main estimate:* Only estimate of CV for the full sample
 
-### E4 — In Email task, Treatment group versus Control group on Email score, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_S2 | main | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user | LATE interaction with Frequent AI user |  |  |  |  |  |  | 1041 | 0.006 | 0.006 | interaction | Points (1-5 scale) | 0.27 |  |  |  |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 17.484 \| -19.931 \| -17.493 \| 0.006 \| 0.623** \| 0.596*” |  |
-| E4_S20 | robustness | Table S20, col Email Score (4), row Treatment x GPT frequent | ITT interaction with GPT frequent |  |  |  |  |  |  | 1041 | 0.108 | 0.108 | interaction | Points (1-5 scale) | 0.179 |  |  |  |  |  | p. 69 ✓ “Treatment x GPT frequent \| 1.307 \| -25.266 \| -16.657 \| 0.108 \| 0.446*** \| 0.497***” |  |
-
-*Why E4_S2 is the main estimate:* Main text discusses Figure 4, referring to this table for LATE interaction effects.
-
-### E5 — In Email task, Treatment group versus Control group on Email time spent, for Female vs Male
+### T2_time_full — In T2, T versus C on time_spent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_S3 | main | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female | LATE interaction with Female |  |  |  |  |  |  | 1041 | 23.157 | 23.157 | interaction | seconds | 30.79 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
-| E5_S20 | robustness | Table S20, col Email Time (1), row Treatment x Female | ITT interaction with Female |  |  |  |  |  |  | 1041 | 12.741 | 12.741 | interaction | seconds | 20.959 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
-| E5_S21 | robustness | Table S21, col Email Time (1), row Treatment x Female | ITT interaction with Female, weighted |  |  |  |  |  |  | 1041 | 6.441 | 6.441 | interaction | seconds | 22.347 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
+| T2_time_full_main | main | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI | 2SLS |  | 368.981 |  |  |  |  | 1041 | -234.902*** | -234.902 | regression_coefficient | seconds | 18.99 |  |  | *** |  |  | p. 34 ✓ “-234.902***” |  |
 
-*Why E5_S3 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T2_time_full_main is the main estimate:* 2SLS is the main specification
 
-### E6 — In Email task, Treatment group versus Control group on Email score, for Female vs Male
+### T2_score_full — In T2, T versus C on grade_gpt4
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_S3 | main | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female | LATE interaction with Female |  |  |  |  |  |  | 1041 | -0.441 | -0.441 | interaction | Points (1-5 scale) | 0.26 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
-| E6_S20 | robustness | Table S20, col Email Score (4), row Treatment x Female | ITT interaction with Female |  |  |  |  |  |  | 1041 | -0.270 | -0.27 | interaction | Points (1-5 scale) | 0.173 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
-| E6_S21 | robustness | Table S21, col Email Score (4), row Treatment x Female | ITT interaction with Female, weighted |  |  |  |  |  |  | 1041 | -0.198 | -0.198 | interaction | Points (1-5 scale) | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
+| T2_score_full_main | main | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI | 2SLS |  | 2.392 |  |  |  |  | 1041 | 0.645*** | 0.645 | regression_coefficient | points | 0.095 |  |  | *** |  |  | p. 34 ✓ “0.645***” |  |
 
-*Why E6_S3 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T2_score_full_main is the main estimate:* 2SLS is the main specification
 
-### E7 — In Email task, Treatment group versus Control group on Email time spent, for Under 40 vs 40+
+### T2_cv_full — In T2, T versus C on grade_cv
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_S4 | main | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 | LATE interaction with Under 40 |  |  |  |  |  |  | 1041 | 36.034 | 36.034 | interaction | seconds | 29.264 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
+| T2_cv_full_main | main | Table 2, col CV Treated, row Assessment | Coefficient of variation |  | 35.552 |  |  | 41.525 |  |  |  |  |  |  |  |  | 0.0 | 0.000 | 1.364 |  | p. 15 ✓ “41.525” |  |
 
-*Why E7_S4 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T2_cv_full_main is the main estimate:* Only estimate of CV for the full sample
 
-### E8 — In Email task, Treatment group versus Control group on Email score, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_S4 | main | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 | LATE interaction with Under 40 |  |  |  |  |  |  | 1041 | 0.079 | 0.079 | interaction | Points (1-5 scale) | 0.246 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
-
-*Why E8_S4 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
-
-### E9 — In Email task, Treatment group versus Control group on Email time spent, for Degree vs No Degree
+### T3_time_full — In T3, T versus C on time_spent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_S5 | main | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree | LATE interaction with Degree |  |  |  |  |  |  | 1027 | -11.028 | -11.028 | interaction | seconds | 36.303 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
-| E9_S20 | robustness | Table S20, col Email Time (1), row Treatment x Uni | ITT interaction with Uni degree |  |  |  |  |  |  | 1027 | -7.644 | -7.644 | interaction | seconds | 24.451 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
-| E9_S21 | robustness | Table S21, col Email Time (1), row Treatment x Uni | ITT interaction with Uni degree, weighted |  |  |  |  |  |  | 1027 | -25.873 | -25.873 | interaction | seconds | 22.569 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+| T3_time_full_main | main | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI | 2SLS |  | 323.082 |  |  |  |  | 1041 | -101.230*** | -101.23 | regression_coefficient | seconds | 17.993 |  |  | *** |  |  | p. 34 ✓ “-101.230***” |  |
 
-*Why E9_S5 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T3_time_full_main is the main estimate:* 2SLS is the main specification
 
-### E10 — In Email task, Treatment group versus Control group on Email score, for Degree vs No Degree
+### T3_score_full — In T3, T versus C on grade_gpt4
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_S5 | main | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree | LATE interaction with Degree |  |  |  |  |  |  | 1027 | 0.215 | 0.215 | interaction | Points (1-5 scale) | 0.303 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
-| E10_S20 | robustness | Table S20, col Email Score (4), row Treatment x Uni | ITT interaction with Uni degree |  |  |  |  |  |  | 1027 | 0.146 | 0.146 | interaction | Points (1-5 scale) | 0.2 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
-| E10_S21 | robustness | Table S21, col Email Score (4), row Treatment x Uni | ITT interaction with Uni degree, weighted |  |  |  |  |  |  | 1027 | 0.174 | 0.174 | interaction | Points (1-5 scale) | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+| T3_score_full_main | main | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI | 2SLS |  | 1.909 |  |  |  |  | 1041 | 2.137*** | 2.137 | regression_coefficient | points | 0.117 |  |  | *** |  |  | p. 34 ✓ “2.137***” |  |
 
-*Why E10_S5 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T3_score_full_main is the main estimate:* 2SLS is the main specification
 
-### E11 — In Email task, Treatment group versus Control group on Email time spent, for Professional vs Non-Professional
+### T3_cv_full — In T3, T versus C on grade_cv
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_S6 | main | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional | LATE interaction with Professional |  |  |  |  |  |  | 1041 | -4.803 | -4.803 | interaction | seconds | 31.667 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048” |  |
-| E11_S20 | robustness | Table S20, col Email Time (1), row Treatment x Professional | ITT interaction with Professional |  |  |  |  |  |  | 1041 | -7.522 | -7.522 | interaction | seconds | 20.914 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115” |  |
-| E11_S21 | robustness | Table S21, col Email Time (1), row Treatment x Professional | ITT interaction with Professional, weighted |  |  |  |  |  |  | 1041 | -17.507 | -17.507 | interaction | seconds | 20.567 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098 \| 0.004 \| 0.050 \| -0.251” |  |
+| T3_cv_full_main | main | Table 2, col CV Treated, row Comprehension | Coefficient of variation |  | 50.028 |  |  | 46.412 |  |  |  |  |  |  |  |  | 0.044 | 0.044 | 1.162 |  | p. 15 ✓ “46.412” |  |
 
-*Why E11_S6 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T3_cv_full_main is the main estimate:* Only estimate of CV for the full sample
 
-### E12 — In Email task, Treatment group versus Control group on Email score, for Professional vs Non-Professional
+### T1_ai_use_full — In T1, T versus C on ai_use
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_S6 | main | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional | LATE interaction with Professional |  |  |  |  |  |  | 1041 | -0.095 | -0.095 | interaction | Points (1-5 scale) | 0.266 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048” |  |
-| E12_S20 | robustness | Table S20, col Email Score (4), row Treatment x Professional | ITT interaction with Professional |  |  |  |  |  |  | 1041 | -0.021 | -0.021 | interaction | Points (1-5 scale) | 0.172 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115” |  |
-| E12_S21 | robustness | Table S21, col Email Score (4), row Treatment x Professional | ITT interaction with Professional, weighted |  |  |  |  |  |  | 1041 | 0.004 | 0.004 | interaction | Points (1-5 scale) | 0.169 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098 \| 0.004 \| 0.050 \| -0.251” |  |
+| T1_ai_use_full_main | main | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment | OLS first stage |  | 0.076 |  |  |  |  | 1041 | 0.666*** | 0.666 | regression_coefficient | proportion | 0.022 |  |  | *** |  |  | p. 34 ✓ “0.666***” |  |
 
-*Why E12_S6 is the main estimate:* Main text discusses Figure 6 and 7, referring to this table for LATE interaction effects.
+*Why T1_ai_use_full_main is the main estimate:* First stage of the main 2SLS specification
 
-### E13 — In Email task, Treatment group versus Control group on Email time spent, for Under 50 vs 50+
+### T2_ai_use_full — In T2, T versus C on ai_use
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_S25 | main | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 | LATE interaction with Under 50 |  |  |  |  |  |  | 1041 | 115.879* | 115.879 | interaction | seconds | 45.201 |  |  | * |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
-| E13_S20 | robustness | Table S20, col Email Time (1), row Treatment × Under 50 | ITT interaction with Under 50 |  |  |  |  |  |  | 1041 | 35.910 | 35.91 | interaction | seconds | 24.319 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
-| E13_S21 | robustness | Table S21, col Email Time (1), row Treatment × Under 50 | ITT interaction with Under 50, weighted |  |  |  |  |  |  | 1041 | 49.422 | 49.422 | interaction | seconds | 28.476 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
+| T2_ai_use_full_main | main | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment | OLS first stage |  | 0.056 |  |  |  |  | 1041 | 0.668*** | 0.668 | regression_coefficient | proportion | 0.022 |  |  | *** |  |  | p. 34 ✓ “0.668***” |  |
 
-*Why E13_S25 is the main estimate:* Main text introduces the age 50 threshold as a robustness check for LATE effects.
+*Why T2_ai_use_full_main is the main estimate:* First stage of the main 2SLS specification
 
-### E14 — In Email task, Treatment group versus Control group on Email score, for Under 50 vs 50+
+### T3_ai_use_full — In T3, T versus C on ai_use
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_S25 | main | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 | LATE interaction with Under 50 |  |  |  |  |  |  | 1041 | 0.241 | 0.241 | interaction | Points (1-5 scale) | 0.379 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
-| E14_S20 | robustness | Table S20, col Email Score (4), row Treatment × Under 50 | ITT interaction with Under 50 |  |  |  |  |  |  | 1041 | 0.381 | 0.381 | interaction | Points (1-5 scale) | 0.201 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
-| E14_S21 | robustness | Table S21, col Email Score (4), row Treatment × Under 50 | ITT interaction with Under 50, weighted |  |  |  |  |  |  | 1041 | 0.372 | 0.372 | interaction | Points (1-5 scale) | 0.235 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
+| T3_ai_use_full_main | main | Table S1, panel Panel B: First stage, col Comp. Time (3), row Treatment | OLS first stage |  | 0.056 |  |  |  |  | 1041 | 0.631*** | 0.631 | regression_coefficient | proportion | 0.023 |  |  | *** |  |  | p. 34 ✓ “0.631***” |  |
 
-*Why E14_S25 is the main estimate:* Main text introduces the age 50 threshold as a robustness check for LATE effects.
+*Why T3_ai_use_full_main is the main estimate:* First stage of the main 2SLS specification
 
-### E15 — In Email task, Treatment group versus Control group on Email time spent, for Complier vs Non-Complier
+### T1_turnitin_full — In T1, T versus C on turnitin_ai
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_S19B | main | Table S19, panel Panel B: Interaction treatment x compliance, col Email Time (1), row Treatment x AI Use | ITT compliance interaction |  |  |  |  |  |  | 1041 | 28.252 | 28.252 | interaction | seconds | 29.75 |  |  |  |  |  | p. 68 ✓ “Treatment x AI Use \| 28.252 \| -17.611 \| 91.493** \| 2.027*** \| 1.289*** \| 1.940***” |  |
+| T1_turnitin_full_main | main | Table S17, col Treat., row Mean | Raw means |  | 86.7 |  |  | 97.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “97.8” |  |
 
-*Why E15_S19B is the main estimate:* This is the main test of interaction with compliance presented in the text.
+*Why T1_turnitin_full_main is the main estimate:* Only estimate of Turnitin AI score for this task
 
-### E16 — In Email task, Treatment group versus Control group on Email score, for Complier vs Non-Complier
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_S19B | main | Table S19, panel Panel B: Interaction treatment x compliance, col Email Score (4), row Treatment x AI Use | ITT compliance interaction |  |  |  |  |  |  | 1041 | 2.027*** | 2.027 | interaction | Points (1-5 scale) | 0.239 |  |  | *** |  |  | p. 68 ✓ “Treatment x AI Use \| 28.252 \| -17.611 \| 91.493** \| 2.027*** \| 1.289*** \| 1.940***” |  |
-
-*Why E16_S19B is the main estimate:* This is the main test of interaction with compliance presented in the text.
-
-### E17 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Full sample
+### T2_turnitin_full — In T2, T versus C on turnitin_ai
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_T2 | main | Table 2, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Coefficient of variation comparison |  | 38.344 |  |  | 36.227 |  |  |  |  |  | CV |  |  | 0.098 | 0.098 | 1.120 |  | p. 15 ✓ “Email \| 36.227 \| 38.344 \| 1.120 \| 0.098” |  |
+| T2_turnitin_full_main | main | Table S17, col Treat., row Mean | Raw means |  | 0.0 |  |  | 25.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “25.2” |  |
 
-*Why E17_T2 is the main estimate:* Main exhibit comparing coefficient of variation.
+*Why T2_turnitin_full_main is the main estimate:* Only estimate of Turnitin AI score for this task
 
-### E18 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Professionals
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_S18 | main | Table S18, panel Professionals, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Within-occupational group variation |  | 36.407 |  |  | 34.072 |  |  |  |  |  | CV |  |  | 0.171 | 0.171 | 1.142 |  | p. 67 ✓ “Email \| 34.072 \| 36.407 \| 1.142 \| 0.171 \| 39.7” |  |
-
-*Why E18_S18 is the main estimate:* Only estimate provided.
-
-### E19 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Managers
+### T3_turnitin_full — In T3, T versus C on turnitin_ai
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_S18 | main | Table S18, panel Managers, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Within-occupational group variation |  | 37.462 |  |  | 37.391 |  |  |  |  |  | CV |  |  | 0.492 | 0.492 | 1.003 |  | p. 67 ✓ “Email \| 37.391 \| 37.462 \| 1.003 \| 0.492 \| 27.7” |  |
+| T3_turnitin_full_main | main | Table S17, col Treat., row Mean | Raw means |  | 0.0 |  |  | 13.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “13.5” |  |
 
-*Why E19_S18 is the main estimate:* Only estimate provided.
+*Why T3_turnitin_full_main is the main estimate:* Only estimate of Turnitin AI score for this task
 
-### E20 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Clerical & Service
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_S18 | main | Table S18, panel Clerical & Service, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Within-occupational group variation |  | 39.273 |  |  | 31.771 |  |  |  |  |  | CV |  |  | 0.013 | 0.013 | 1.528 |  | p. 67 ✓ “Email \| 31.771 \| 39.273 \| 1.528 \| 0.013 \| 22.6” |  |
-
-*Why E20_S18 is the main estimate:* Only estimate provided.
-
-### E21 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Manual
+### T1_grade_r1_full — In T1, T versus C on grade_human_r1
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_S18 | main | Table S18, panel Manual, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Within-occupational group variation |  | 46.716 |  |  | 60.384 |  |  |  |  |  | CV |  |  | 0.1 | 0.100 | 1.671 |  | p. 67 ✓ “Email \| 60.384 \| 46.716 \| 1.671 \| 0.100 \| 6.4” |  |
+| T1_grade_r1_full_main | main | Table S10, col C, row R1 | Raw difference of means in subsample |  | 3.1 | 1.0 |  | 4.0 | 1.2 |  | 0.9 | 0.9 | mean_difference | points |  |  |  |  |  |  | p. 40 ✓ “0.9” |  |
 
-*Why E21_S18 is the main estimate:* Only estimate provided.
+*Why T1_grade_r1_full_main is the main estimate:* Only estimate for coder R1 in this task
 
-### E22 — In Email task, Treatment group versus Control group on Email score coefficient of variation, for Other
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_S18 | main | Table S18, panel Other, col CV Treated \| CV Control \| F-statistic \| p-value, row Email | Within-occupational group variation |  | 46.81 |  |  | 25.59 |  |  |  |  |  | CV |  |  | 0.009 | 0.009 | 3.346 |  | p. 67 ✓ “Email \| 25.590 \| 46.810 \| 3.346 \| 0.009 \| 3.7” |  |
-
-*Why E22_S18 is the main estimate:* Only estimate provided.
-
-### E23 — In Email task, Treatment group versus Control group on Email task compliance, for Full sample
+### T2_grade_r1_full — In T2, T versus C on grade_human_r1
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_S1 | main | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment | First stage, basic |  |  |  |  |  |  | 1041 | 0.666*** | 0.666 | regression_coefficient |  | 0.022 |  |  | *** |  |  | p. 34 ✓ “Treatment \| 0.666*** \| 0.668*** \| 0.631*** \| 0.666*** \| 0.668*** \| 0.631***” |  |
-| E23_S23 | robustness | Table S23, panel Panel B: First stage, col Email Time (1), row Treatment | First stage with weights |  |  |  |  |  |  | 1041 | 0.672*** | 0.672 | regression_coefficient |  | 0.022 |  |  | *** |  |  | p. 71 ✓ “Treatment \| 0.672*** \| 0.697*** \| 0.663*** \| 0.672*** \| 0.697*** \| 0.663***” |  |
-| E23_S24 | robustness | Table S24, panel Panel B: First stage, col Email Time (1), row Treatment | First stage with controls |  |  |  |  |  |  | 1027 | 0.668*** | 0.668 | regression_coefficient |  | 0.022 |  |  | *** |  |  | p. 72 ✓ “Treatment \| 0.668*** \| 0.669*** \| 0.628*** \| 0.668*** \| 0.669*** \| 0.628***” |  |
+| T2_grade_r1_full_main | main | Table S10, col C, row R1 | Raw difference of means in subsample |  | 2.8 | 1.4 |  | 3.1 | 1.2 |  | 0.3 | 0.3 | mean_difference | points |  |  |  |  |  |  | p. 40 ✓ “0.3” |  |
 
-*Why E23_S1 is the main estimate:* First stage estimate corresponding to the main LATE model.
+*Why T2_grade_r1_full_main is the main estimate:* Only estimate for coder R1 in this task
 
-### E24 — In Email task, Treatment group versus Control group on Email task compliance, for Frequent vs Infrequent AI user
+### T3_grade_r1_full — In T3, T versus C on grade_human_r1
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_S2 | main | Table S2, panel Panel B: First stage, col Email Time (1), row Treatment × Frequent AI user | First stage interaction with Frequent AI user |  |  |  |  |  |  | 1041 | 0.077 | 0.077 | interaction |  | 0.047 |  |  |  |  |  | p. 34 ✓ “Treatment × Frequent AI user \| 0.077 \| 0.051 \| 0.057 \| 0.077 \| 0.051 \| 0.057” |  |
+| T3_grade_r1_full_main | main | Table S10, col C, row R1 | Raw difference of means in subsample |  | 2.4 |  |  | 3.5 |  |  | 1.1 | 1.1 | mean_difference | points |  |  |  |  |  |  | p. 40 ✓ “1.1” |  |
 
-*Why E24_S2 is the main estimate:* First stage estimate for the respective interaction model.
+*Why T3_grade_r1_full_main is the main estimate:* Only estimate for coder R1 in this task
 
-### E25 — In Email task, Treatment group versus Control group on Email task compliance, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_S3 | main | Table S3, panel Panel B: First stage, col Email Time (1), row Treatment × Female | First stage interaction with Female |  |  |  |  |  |  | 1041 | 0.021 | 0.021 | interaction |  | 0.048 |  |  |  |  |  | p. 35 ✓ “Treatment × Female \| 0.021 \| -0.037 \| -0.008 \| 0.021 \| -0.037 \| -0.008” |  |
-
-*Why E25_S3 is the main estimate:* First stage estimate for the respective interaction model.
-
-### E26 — In Email task, Treatment group versus Control group on Email task compliance, for Under 40 vs 40+
+### T1_icc_full — In T1, T versus C on icc
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_S4 | main | Table S4, panel Panel B: First stage, col Email Time (1), row Treatment × Under 40 | First stage interaction with Under 40 |  |  |  |  |  |  | 1041 | 0.054 | 0.054 | interaction |  | 0.044 |  |  |  |  |  | p. 36 ✓ “Treatment × Under 40 \| 0.054 \| 0.052 \| 0.106* \| 0.054 \| 0.052 \| 0.106*” |  |
+| T1_icc_full_main | main | Table S9, col T, row Email | Intra-class correlation for GPT-4 & R1 |  | 0.545 |  |  | 0.764 |  |  |  |  |  |  |  |  |  |  |  |  | p. 40 ✓ “0.764” |  |
 
-*Why E26_S4 is the main estimate:* First stage estimate for the respective interaction model.
+*Why T1_icc_full_main is the main estimate:* GPT-4 & R1 ICC for full sample
 
-### E27 — In Email task, Treatment group versus Control group on Email task compliance, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_S5 | main | Table S5, panel Panel B: First stage, col Email Time (1), row Treatment × Degree | First stage interaction with Degree |  |  |  |  |  |  | 1027 | 0.002 | 0.002 | interaction |  | 0.055 |  |  |  |  |  | p. 37 ✓ “Treatment × Degree \| 0.002 \| -0.020 \| 0.048 \| 0.002 \| -0.020 \| 0.048” |  |
-
-*Why E27_S5 is the main estimate:* First stage estimate for the respective interaction model.
-
-### E28 — In Email task, Treatment group versus Control group on Email task compliance, for Professional vs Non-Professional
+### T2_icc_full — In T2, T versus C on icc
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_S6 | main | Table S6, panel Panel B: First stage, col Email Time (1), row Treatment × Professional | First stage interaction with Professional |  |  |  |  |  |  | 1041 | 0.033 | 0.033 | interaction |  | 0.048 |  |  |  |  |  | p. 38 ✓ “Treatment × Professional \| 0.033 \| 0.033 \| -0.040 \| 0.033 \| 0.033 \| -0.040” |  |
+| T2_icc_full_main | main | Table S9, col T, row Assessment | Intra-class correlation for GPT-4 & R1 |  | 0.784 |  |  | 0.67 |  |  |  |  |  |  |  |  |  |  |  |  | p. 40 ✓ “0.670” |  |
 
-*Why E28_S6 is the main estimate:* First stage estimate for the respective interaction model.
+*Why T2_icc_full_main is the main estimate:* GPT-4 & R1 ICC for full sample
 
-### E29 — In Email task, Treatment group versus Control group on Email task compliance, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_S25 | main | Table S25, panel Panel B: First stage, col Email Time (1), row Treatment × Under 50 | First stage interaction with Under 50 |  |  |  |  |  |  | 1041 | 0.199*** | 0.199 | interaction |  | 0.055 |  |  | *** |  |  | p. 73 ✓ “Treatment × Under 50 \| 0.199*** \| 0.107* \| 0.187*** \| 0.199*** \| 0.107* \| 0.187***” |  |
-
-*Why E29_S25 is the main estimate:* First stage estimate for the respective interaction model.
-
-### E30 — In Email task, Treatment group versus Control group on Email task compliance, for Mobile device
+### T3_icc_full — In T3, T versus C on icc
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_S12 | main | Table S12, panel Email, col Mobile device, row AI: Yes | Descriptive compliance by device type |  | 5 |  |  | 75 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 19 (5%) \| 22 (15%) \| 258 (75%) \| 116 (73%)” |  |
+| T3_icc_full_main | main | Table S9, col T, row Comprehension | Intra-class correlation for GPT-4 & R1 |  | 0.883 |  |  | 0.958 |  |  |  |  |  |  |  |  |  |  |  |  | p. 40 ✓ “0.958” |  |
 
-*Why E30_S12 is the main estimate:* Only estimate provided.
+*Why T3_icc_full_main is the main estimate:* GPT-4 & R1 ICC for full sample
 
-### E31 — In Email task, Treatment group versus Control group on Email task compliance, for Other device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_S12 | main | Table S12, panel Email, col Other device, row AI: Yes | Descriptive compliance by device type |  | 15 |  |  | 73 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 19 (5%) \| 22 (15%) \| 258 (75%) \| 116 (73%)” |  |
-
-*Why E31_S12 is the main estimate:* Only estimate provided.
-
-### E32 — In Email task, Treatment group versus Control group on Email score, for Mobile device
+### T1_time_freq_vs_infreq — In T1, T versus C on time_spent, for Frequent vs Infrequent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_S12 | main | Table S12, panel Email, col Mobile device, row Mean score (SD) | Descriptive mean by device type |  | 3.1 | 1.2 |  | 3.9 | 1.4 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 3.1 (1.2) \| 3.1 (1.2) \| 3.9 (1.4) \| 3.9 (1.4)” |  |
+| T1_time_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user | 2SLS interaction |  | 316.339 |  |  |  |  | 1041 | 17.484 | 17.484 | interaction | seconds | 32.306 |  |  |  |  |  | p. 34 ✓ “17.484” |  |
+| T1_time_freq_vs_infreq_robustness | robustness | Table S20, col Email Time (1), row Treatment x GPT frequent | ITT interaction |  | 311.919 |  |  |  |  | 1041 | 1.307 | 1.307 | interaction | seconds | 21.64 |  |  |  |  |  | p. 69 ✓ “1.307” |  |
 
-*Why E32_S12 is the main estimate:* Only estimate provided.
+*Why T1_time_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
 
-### E33 — In Email task, Treatment group versus Control group on Email score, for Other device
+### T1_score_freq_vs_infreq — In T1, T versus C on grade_gpt4, for Frequent vs Infrequent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_S12 | main | Table S12, panel Email, col Other device, row Mean score (SD) | Descriptive mean by device type |  | 3.1 | 1.2 |  | 3.9 | 1.4 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 3.1 (1.2) \| 3.1 (1.2) \| 3.9 (1.4) \| 3.9 (1.4)” |  |
+| T1_score_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user | 2SLS interaction |  | 3.07 |  |  |  |  | 1041 | 0.006 | 0.006 | interaction | points | 0.27 |  |  |  |  |  | p. 34 ✓ “0.006” |  |
 
-*Why E33_S12 is the main estimate:* Only estimate provided.
+*Why T1_score_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
 
-### E34 — In Email task, Treatment group versus Control group on Email time spent, for Mobile device
+### T2_time_freq_vs_infreq — In T2, T versus C on time_spent, for Frequent vs Infrequent
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T2_time_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user | 2SLS interaction |  | 365.287 |  |  |  |  | 1041 | -19.931 | -19.931 | interaction | seconds | 42.51 |  |  |  |  |  | p. 34 ✓ “-19.931” |  |
+
+*Why T2_time_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
+
+### T2_score_freq_vs_infreq — In T2, T versus C on grade_gpt4, for Frequent vs Infrequent
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T2_score_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user | 2SLS interaction |  | 2.457 |  |  |  |  | 1041 | 0.623** | 0.623 | interaction | points | 0.214 |  |  | ** |  |  | p. 34 ✓ “0.623**” |  |
+
+*Why T2_score_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
+
+### T3_time_freq_vs_infreq — In T3, T versus C on time_spent, for Frequent vs Infrequent
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_time_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user | 2SLS interaction |  | 322.157 |  |  |  |  | 1041 | -17.493 | -17.493 | interaction | seconds | 40.234 |  |  |  |  |  | p. 34 ✓ “-17.493” |  |
+
+*Why T3_time_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
+
+### T3_score_freq_vs_infreq — In T3, T versus C on grade_gpt4, for Frequent vs Infrequent
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_score_freq_vs_infreq_main | main | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user | 2SLS interaction |  | 2.015 |  |  |  |  | 1041 | 0.596* | 0.596 | interaction | points | 0.263 |  |  | * |  |  | p. 34 ✓ “0.596*” |  |
+
+*Why T3_score_freq_vs_infreq_main is the main estimate:* 2SLS interaction model
+
+### T1_time_freq — In T1, T versus C on time_spent, for Frequent
 
 *No estimate mapped.*
 
-### E35 — In Email task, Treatment group versus Control group on Email time spent, for Other device
+### T1_score_freq — In T1, T versus C on grade_gpt4, for Frequent
 
 *No estimate mapped.*
 
-### E36 — In Email task, Treatment group versus Control group on Email task compliance, for Age 15-35
+### T1_time_infreq — In T1, T versus C on time_spent, for Infrequent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_S16 | main | Table S16, panel Email, col Complier, row 15 - 35 | Descriptive compliance by age group |  | 88 |  |  | 84 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “15 - 35 \| 186 (88%) \| 26 (12%) \| 159 (84%) \| 31 (16%)” |  |
+| T1_time_infreq_main | main | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI | 2SLS |  | 316.339 |  |  |  |  | 1041 | -139.413*** | -139.413 | regression_coefficient | seconds | 18.965 |  |  | *** |  |  | p. 34 ✓ “-139.413***” |  |
 
-*Why E36_S16 is the main estimate:* Only estimate provided.
+*Why T1_time_infreq_main is the main estimate:* Main effect of Used AI in the interaction model gives the effect for Infrequent users
 
-### E37 — In Email task, Treatment group versus Control group on Email task compliance, for Age 36-50
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E37_S16 | main | Table S16, panel Email, col Complier, row 36 - 50 | Descriptive compliance by age group |  | 95 |  |  | 75 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “36 - 50 \| 219 (95%) \| 12 (5%) \| 163 (75%) \| 53 (25%)” |  |
-
-*Why E37_S16 is the main estimate:* Only estimate provided.
-
-### E38 — In Email task, Treatment group versus Control group on Email task compliance, for Age 51+
+### T1_score_infreq — In T1, T versus C on grade_gpt4, for Infrequent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E38_S16 | main | Table S16, panel Email, col Complier, row 51+ | Descriptive compliance by age group |  | 97 |  |  | 53 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “51+ \| 91 (97%) \| 3 (3%) \| 52 (53%) \| 46 (47%)” |  |
+| T1_score_infreq_main | main | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI | 2SLS |  | 3.07 |  |  |  |  | 1041 | 1.334*** | 1.334 | regression_coefficient | points | 0.158 |  |  | *** |  |  | p. 34 ✓ “1.334***” |  |
 
-*Why E38_S16 is the main estimate:* Only estimate provided.
+*Why T1_score_infreq_main is the main estimate:* Main effect of Used AI in the interaction model gives the effect for Infrequent users
 
-### E39 — In Email task, Treatment group versus Control group on Email task Turnitin AI detection score, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_S17 | main | Table S17, col Treat. \| Control, row Mean | Descriptive mean Turnitin AI detection score |  | 86.7 |  |  | 97.8 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 53 ✓ “Mean \| 97.8 \| 86.7 \| 25.2 \| 0.0 \| 13.5 \| 0.0” |  |
-
-*Why E39_S17 is the main estimate:* Only estimate provided.
-
-### E40 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Full sample
+### T1_time_fem_vs_male — In T1, T versus C on time_spent, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_S1 | main | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI | LATE, basic |  |  |  |  |  |  | 1041 | -234.902*** | -234.902 | regression_coefficient | seconds | 18.99 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” | p. 13 ✓ “Predicted time savings range between 101 and 235 seconds” |
-| E40_S11 | supporting | Table S11, col Control \| Treatment, row Assessment \| Median time | Descriptive medians by arm |  | 287.3 |  |  | 132.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Assessment \| Median time \| 287.3 \| 132.4” |  |
-| E40_S19A | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Ass. Time (2), row Treatment | ITT, unconditional |  |  |  |  |  |  | 1041 | -156.995*** | -156.995 | regression_coefficient | seconds | 13.084 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E40_S19C | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Ass. Time (2), row Treatment | ITT, excluding non-compliers |  |  |  |  |  |  | 872 | -211.197*** | -211.197 | regression_coefficient | seconds | 13.946 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E40_S21 | robustness | Table S21, col Ass. Time (2), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | -156.017*** | -156.017 | regression_coefficient | seconds | 13.113 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E40_S22 | robustness | Table S22, col Ass. Time (2), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | -157.988*** | -157.988 | regression_coefficient | seconds | 13.135 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E40_S23 | robustness | Table S23, panel Panel A: Second stage, col Ass. Time (2), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | -223.851*** | -223.851 | regression_coefficient | seconds | 18.284 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E40_S24 | robustness | Table S24, panel Panel A: Second stage, col Ass. Time (2), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | -236.270*** | -236.27 | regression_coefficient | seconds | 19.151 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
+| T1_time_fem_vs_male_main | main | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female | 2SLS interaction |  | 315.145 |  |  |  |  | 1041 | 23.157 | 23.157 | interaction | seconds | 30.79 |  |  |  |  |  | p. 35 ✓ “23.157” |  |
+| T1_time_fem_vs_male_itt | robustness | Table S20, col Email Time (1), row Treatment x Female | ITT interaction |  | 302.785 |  |  |  |  | 1041 | 12.741 | 12.741 | interaction | seconds | 20.959 |  |  |  |  |  | p. 69 ✓ “12.741” |  |
 
-*Why E40_S1 is the main estimate:* The authors state they use a LATE (2SLS) approach as their main specification.
+*Why T1_time_fem_vs_male_main is the main estimate:* 2SLS interaction model for sex
 
-### E41 — In Assessment task, Treatment group versus Control group on Assessment score, for Full sample
+### T1_score_fem_vs_male — In T1, T versus C on grade_gpt4, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_1 | main | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI | 2SLS estimation of LATE (second stage) |  |  |  |  |  |  | 1041 | 0.645*** | 0.645 | regression_coefficient | Points | 0.095 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” | p. 13 ✓ “boosted scores in the assessment task by only 0.65 points” |
-| E41_2 | supporting | Table S11, row Assessment Mean score (SD) | Comparison of unadjusted means |  | 2.4 | 0.9 |  | 2.9 | 1.2 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 2.4 (0.9) \| 2.9 (1.2)” |  |
-| E41_3 | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Ass. Score (5), row Treatment | Unconditional ITT |  |  |  |  |  |  | 1041 | 0.431*** | 0.431 | regression_coefficient | Points | 0.064 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E41_4 | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Ass. Score (5), row Treatment | Unconditional ITT excluding non-compliers |  |  |  |  |  |  | 872 | 0.601*** | 0.601 | regression_coefficient | Points | 0.069 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E41_5 | robustness | Table S21, col Ass. Score (5), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | 0.446*** | 0.446 | regression_coefficient | Points | 0.064 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E41_6 | robustness | Table S22, col Ass. Score (5), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | 0.436*** | 0.436 | regression_coefficient | Points | 0.064 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E41_7 | robustness | Table S23, panel Panel A: Second stage, col Ass. Score (5), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | 0.640*** | 0.64 | regression_coefficient | Points | 0.092 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E41_8 | robustness | Table S24, panel Panel A: Second stage, col Ass. Score (5), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | 0.652*** | 0.652 | regression_coefficient | Points | 0.095 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
+| T1_score_fem_vs_male_LATE | main | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female | 2SLS |  | 2.877 |  |  |  |  | 1041 | -0.441 | -0.441 | regression_coefficient | points | 0.26 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
+| T1_score_fem_vs_male_ITT | robustness | Table S20, col Email Score (4), row Treatment x Female | ITT |  | 3.0 |  |  |  |  | 1041 | -0.270 | -0.27 | regression_coefficient | points | 0.173 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
+| T1_score_fem_vs_male_ITT_weight | robustness | Table S21, col Email Score (4), row Treatment x Female | ITT weighted |  | 3.024 |  |  |  |  | 1041 | -0.198 | -0.198 | regression_coefficient | points | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
 
-*Why E41_1 is the main estimate:* The 2SLS estimate is the main specification the text quotes to present the effect of AI use on assessment scores.
+*Why T1_score_fem_vs_male_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E42 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Frequent vs Infrequent AI user
+### T2_time_fem_vs_male — In T2, T versus C on time_spent, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E42_1 | main | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user | 2SLS interaction |  |  |  |  |  |  | 1041 | -19.931 | -19.931 | interaction | seconds | 42.51 |  |  |  |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 17.484 \| -19.931 \| -17.493 \| 0.006 \| 0.623** \| 0.596*” |  |
-| E42_2 | robustness | Table S20, col Ass. Time (2), row Treatment x GPT frequent | ITT interaction |  |  |  |  |  |  | 1041 | -25.266 | -25.266 | interaction | seconds | 28.927 |  |  |  |  |  | p. 69 ✓ “Treatment x GPT frequent \| 1.307 \| -25.266 \| -16.657 \| 0.108 \| 0.446*** \| 0.497***” |  |
+| T2_time_fem_vs_male_LATE | main | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female | 2SLS |  | 375.628 |  |  |  |  | 1041 | 33.796 | 33.796 | regression_coefficient | seconds | 41.507 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
+| T2_time_fem_vs_male_ITT | robustness | Table S20, col Ass. Time (2), row Treatment x Female | ITT |  | 360.258 |  |  |  |  | 1041 | 30.833 | 30.833 | regression_coefficient | seconds | 28.013 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
+| T2_time_fem_vs_male_ITT_weight | robustness | Table S21, col Ass. Time (2), row Treatment x Female | ITT weighted |  | 347.079 |  |  |  |  | 1041 | 10.875 | 10.875 | regression_coefficient | seconds | 29.546 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
 
-*Why E42_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test of this interaction as presented in the text.
+*Why T2_time_fem_vs_male_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E43 — In Assessment task, Treatment group versus Control group on Assessment score, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E43_1 | main | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user | 2SLS interaction |  |  |  |  |  |  | 1041 | 0.623** | 0.623 | interaction | Points | 0.214 |  |  | ** |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 17.484 \| -19.931 \| -17.493 \| 0.006 \| 0.623** \| 0.596*” |  |
-| E43_2 | robustness | Table S20, col Ass. Score (5), row Treatment x GPT frequent | ITT interaction |  |  |  |  |  |  | 1041 | 0.446*** | 0.446 | interaction | Points | 0.141 |  |  | *** |  |  | p. 69 ✓ “Treatment x GPT frequent \| 1.307 \| -25.266 \| -16.657 \| 0.108 \| 0.446*** \| 0.497***” |  |
-
-*Why E43_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E44 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Female vs Male
+### T2_score_fem_vs_male — In T2, T versus C on grade_gpt4, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E44_1 | main | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female | 2SLS interaction |  |  |  |  |  |  | 1041 | 33.796 | 33.796 | interaction | seconds | 41.507 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
-| E44_2 | robustness | Table S20, col Ass. Time (2), row Treatment x Female | ITT interaction |  |  |  |  |  |  | 1041 | 30.833 | 30.833 | interaction | seconds | 28.013 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
-| E44_3 | robustness | Table S21, col Ass. Time (2), row Treatment x Female | ITT interaction with weights |  |  |  |  |  |  | 1041 | 10.875 | 10.875 | interaction | seconds | 29.546 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
+| T2_score_fem_vs_male_LATE | main | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female | 2SLS |  | 2.387 |  |  |  |  | 1041 | -0.045 | -0.045 | regression_coefficient | points | 0.208 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
+| T2_score_fem_vs_male_ITT | robustness | Table S20, col Ass. Score (5), row Treatment x Female | ITT |  | 2.428 |  |  |  |  | 1041 | -0.053 | -0.053 | regression_coefficient | points | 0.137 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
+| T2_score_fem_vs_male_ITT_weight | robustness | Table S21, col Ass. Score (5), row Treatment x Female | ITT weighted |  | 2.399 |  |  |  |  | 1041 | -0.050 | -0.05 | regression_coefficient | points | 0.144 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
 
-*Why E44_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
+*Why T2_score_fem_vs_male_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E45 — In Assessment task, Treatment group versus Control group on Assessment score, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E45_1 | main | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female | 2SLS interaction |  |  |  |  |  |  | 1041 | -0.045 | -0.045 | interaction | Points | 0.208 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
-| E45_2 | robustness | Table S20, col Ass. Score (5), row Treatment x Female | ITT interaction |  |  |  |  |  |  | 1041 | -0.053 | -0.053 | interaction | Points | 0.137 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
-| E45_3 | robustness | Table S21, col Ass. Score (5), row Treatment x Female | ITT interaction with weights |  |  |  |  |  |  | 1041 | -0.050 | -0.05 | interaction | Points | 0.144 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
-
-*Why E45_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E46 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Under 40 vs 40+
+### T3_time_fem_vs_male — In T3, T versus C on time_spent, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E46_1 | main | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 | 2SLS interaction |  |  |  |  |  |  | 1041 | 61.717 | 61.717 | interaction | seconds | 38.146 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
+| T3_time_fem_vs_male_LATE | main | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female | 2SLS |  | 330.498 |  |  |  |  | 1041 | 64.484 | 64.484 | regression_coefficient | seconds | 38.598 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
+| T3_time_fem_vs_male_ITT | robustness | Table S20, col Comp. Time (3), row Treatment x Female | ITT |  | 322.863 |  |  |  |  | 1041 | 41.309 | 41.309 | regression_coefficient | seconds | 24.471 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
+| T3_time_fem_vs_male_ITT_weight | robustness | Table S21, col Comp. Time (3), row Treatment x Female | ITT weighted |  | 313.668 |  |  |  |  | 1041 | 25.519 | 25.519 | regression_coefficient | seconds | 25.883 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
 
-*Why E46_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
+*Why T3_time_fem_vs_male_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E47 — In Assessment task, Treatment group versus Control group on Assessment score, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E47_1 | main | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 | 2SLS interaction |  |  |  |  |  |  | 1041 | -0.010 | -0.01 | interaction | Points | 0.19 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
-
-*Why E47_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E48 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Degree vs No Degree
+### T3_score_fem_vs_male — In T3, T versus C on grade_gpt4, for Female vs Male
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E48_1 | main | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree | 2SLS interaction |  |  |  |  |  |  | 1027 | -55.758 | -55.758 | interaction | seconds | 46.408 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
-| E48_2 | robustness | Table S20, col Ass. Time (2), row Treatment x Uni | ITT interaction |  |  |  |  |  |  | 1027 | -33.169 | -33.169 | interaction | seconds | 32.513 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
-| E48_3 | robustness | Table S21, col Ass. Time (2), row Treatment x Uni | ITT interaction with weights |  |  |  |  |  |  | 1027 | -68.680** | -68.68 | interaction | seconds | 29.637 |  |  | ** |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+| T3_score_fem_vs_male_LATE | main | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female | 2SLS |  | 1.884 |  |  |  |  | 1041 | 0.137 | 0.137 | regression_coefficient | points | 0.25 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484 \| -0.441 \| -0.045 \| 0.137” |  |
+| T3_score_fem_vs_male_ITT | robustness | Table S20, col Comp. Score (6), row Treatment x Female | ITT |  | 2.015 |  |  |  |  | 1041 | 0.069 | 0.069 | regression_coefficient | points | 0.174 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309 \| -0.270 \| -0.053 \| 0.069” |  |
+| T3_score_fem_vs_male_ITT_weight | robustness | Table S21, col Comp. Score (6), row Treatment x Female | ITT weighted |  | 1.954 |  |  |  |  | 1041 | 0.059 | 0.059 | regression_coefficient | points | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519 \| -0.198 \| -0.050 \| 0.059” |  |
 
-*Why E48_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
+*Why T3_score_fem_vs_male_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E49 — In Assessment task, Treatment group versus Control group on Assessment score, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E49_1 | main | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree | 2SLS interaction |  |  |  |  |  |  | 1027 | 0.037 | 0.037 | interaction | Points | 0.232 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
-| E49_2 | robustness | Table S20, col Ass. Score (5), row Treatment x Uni | ITT interaction |  |  |  |  |  |  | 1027 | 0.012 | 0.012 | interaction | Points | 0.159 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
-| E49_3 | robustness | Table S21, col Ass. Score (5), row Treatment x Uni | ITT interaction with weights |  |  |  |  |  |  | 1027 | -0.090 | -0.09 | interaction | Points | 0.144 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
-
-*Why E49_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E50 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E50_1 | main | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional | 2SLS interaction |  |  |  |  |  |  | 1041 | -43.670 | -43.67 | interaction | seconds | 41.413 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048” |  |
-| E50_2 | robustness | Table S20, col Ass. Time (2), row Treatment x Professional | ITT interaction |  |  |  |  |  |  | 1041 | -36.356 | -36.356 | interaction | seconds | 27.934 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115” |  |
-| E50_3 | robustness | Table S21, col Ass. Time (2), row Treatment x Professional | ITT interaction with weights |  |  |  |  |  |  | 1041 | -63.466* | -63.466 | interaction | seconds | 27.122 |  |  | * |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098 \| 0.004 \| 0.050 \| -0.251” |  |
-
-*Why E50_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E51 — In Assessment task, Treatment group versus Control group on Assessment score, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E51_1 | main | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional | 2SLS interaction |  |  |  |  |  |  | 1041 | 0.050 | 0.05 | interaction | Points | 0.206 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048” |  |
-| E51_2 | robustness | Table S20, col Ass. Score (5), row Treatment x Professional | ITT interaction |  |  |  |  |  |  | 1041 | 0.054 | 0.054 | interaction | Points | 0.136 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115” |  |
-| E51_3 | robustness | Table S21, col Ass. Score (5), row Treatment x Professional | ITT interaction with weights |  |  |  |  |  |  | 1041 | 0.050 | 0.05 | interaction | Points | 0.132 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098 \| 0.004 \| 0.050 \| -0.251” |  |
-
-*Why E51_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E52 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E52_1 | main | Table S25, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 50 | LATE interaction with age |  |  |  |  |  |  | 1041 | 84.392 | 84.392 | interaction | seconds | 52.484 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
-| E52_2 | robustness | Table S20, col Ass. Time (2), row Treatment × Under 50 | ITT interaction |  |  |  |  |  |  | 1041 | 25.498 | 25.498 | interaction | seconds | 32.312 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
-| E52_3 | robustness | Table S21, col Ass. Time (2), row Treatment × Under 50 | ITT interaction with weights |  |  |  |  |  |  | 1041 | 33.810 | 33.81 | interaction | seconds | 37.501 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
-
-*Why E52_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test for this robustness check mentioned in the text.
-
-### E53 — In Assessment task, Treatment group versus Control group on Assessment score, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E53_1 | main | Table S25, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 50 | LATE interaction with age |  |  |  |  |  |  | 1041 | 0.067 | 0.067 | interaction | Points | 0.263 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
-| E53_2 | robustness | Table S20, col Ass. Score (5), row Treatment × Under 50 | ITT interaction |  |  |  |  |  |  | 1041 | 0.110 | 0.11 | interaction | Points | 0.16 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
-| E53_3 | robustness | Table S21, col Ass. Score (5), row Treatment × Under 50 | ITT interaction with weights |  |  |  |  |  |  | 1041 | 0.099 | 0.099 | interaction | Points | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
-
-*Why E53_1 is the main estimate:* The 2SLS interaction model represents the paper's preferred test.
-
-### E54 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Complier vs Non-Complier
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E54_1 | main | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Time (2), row Treatment x AI Use | ITT Interaction treatment x compliance |  |  |  |  |  |  | 1041 | -17.611 | -17.611 | interaction | seconds | 43.225 |  |  |  |  |  | p. 68 ✓ “Treatment x AI Use \| 28.252 \| -17.611 \| 91.493** \| 2.027*** \| 1.289*** \| 1.940***” |  |
-
-*Why E54_1 is the main estimate:* Only available estimate of this interaction.
-
-### E55 — In Assessment task, Treatment group versus Control group on Assessment score, for Complier vs Non-Complier
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E55_1 | main | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Score (5), row Treatment x AI Use | ITT Interaction treatment x compliance |  |  |  |  |  |  | 1041 | 1.289*** | 1.289 | interaction | Points | 0.214 |  |  | *** |  |  | p. 68 ✓ “Treatment x AI Use \| 28.252 \| -17.611 \| 91.493** \| 2.027*** \| 1.289*** \| 1.940***” |  |
-
-*Why E55_1 is the main estimate:* Only available estimate of this interaction.
-
-### E56 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E56_1 | main | Table 2, row Assessment | Comparison of CV |  | 35.552 |  |  | 41.525 |  |  |  |  | other |  |  |  | 0.0 |  | 1.364 |  | p. 15 ✓ “Assessment \| 41.525 \| 35.552 \| 1.364 \| 0.000” |  |
-
-*Why E56_1 is the main estimate:* The main exhibit testing within-task variation in the sample.
-
-### E57 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Professionals
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E57_1 | main | Table S18, panel Professionals, row Assess. | Comparison of CV |  | 33.423 |  |  | 40.196 |  |  |  |  | other |  |  |  | 0.004 |  | 1.446 |  | p. 67 ✓ “ \| Assess. \| 40.196 \| 33.423 \| 1.446 \| 0.004 \| \|” |  |
-
-*Why E57_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E58 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Managers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E58_1 | main | Table S18, panel Managers, row Assess. | Comparison of CV |  | 37.156 |  |  | 40.317 |  |  |  |  | other |  |  |  | 0.164 |  | 1.177 |  | p. 67 ✓ “ \| Assess. \| 40.317 \| 37.156 \| 1.177 \| 0.164 \| \|” |  |
-
-*Why E58_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E59 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Clerical & Service
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E59_1 | main | Table S18, panel Clerical & Service, row Assess. | Comparison of CV |  | 36.275 |  |  | 40.574 |  |  |  |  | other |  |  |  | 0.113 |  | 1.251 |  | p. 67 ✓ “ \| Assess. \| 40.574 \| 36.275 \| 1.251 \| 0.113 \| \|” |  |
-
-*Why E59_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E60 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Manual
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E60_1 | main | Table S18, panel Manual, row Assess. | Comparison of CV |  | 39.038 |  |  | 56.921 |  |  |  |  | other |  |  |  | 0.03 |  | 2.126 |  | p. 67 ✓ “ \| Assess. \| 56.921 \| 39.038 \| 2.126 \| 0.030 \| \|” |  |
-
-*Why E60_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E61 — In Assessment task, Treatment group versus Control group on Assessment score coefficient of variation, for Other
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E61_1 | main | Table S18, panel Other, row Assess. | Comparison of CV |  | 32.856 |  |  | 31.18 |  |  |  |  | other |  |  |  | 0.421 |  | 1.110 |  | p. 67 ✓ “ \| Assess. \| 31.180 \| 32.856 \| 1.110 \| 0.421 \| \|” |  |
-
-*Why E61_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E62 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E62_1 | main | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment | First stage |  |  |  |  |  |  | 1041 | 0.668*** | 0.668 | regression_coefficient | percentage points | 0.022 |  |  | *** |  |  | p. 34 ✓ “Treatment \| 0.666*** \| 0.668*** \| 0.631*** \| 0.666*** \| 0.668*** \| 0.631***” |  |
-| E62_2 | robustness | Table S23, panel Panel B: First stage, col Ass. Time (2), row Treatment | First stage with weights |  |  |  |  |  |  | 1041 | 0.697*** | 0.697 | regression_coefficient | percentage points | 0.021 |  |  | *** |  |  | p. 71 ✓ “Treatment \| 0.672*** \| 0.697*** \| 0.663*** \| 0.672*** \| 0.697*** \| 0.663***” |  |
-| E62_3 | robustness | Table S24, panel Panel B: First stage, col Ass. Time (2), row Treatment | First stage with controls |  |  |  |  |  |  | 1027 | 0.669*** | 0.669 | regression_coefficient | percentage points | 0.022 |  |  | *** |  |  | p. 72 ✓ “Treatment \| 0.668*** \| 0.669*** \| 0.628*** \| 0.668*** \| 0.669*** \| 0.628***” |  |
-
-*Why E62_1 is the main estimate:* The first stage of the preferred 2SLS model estimates the treatment effect on compliance.
-
-### E63 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E63_1 | main | Table S2, panel Panel B: First stage, col Ass. Time (2), row Treatment × Frequent AI user | First stage interaction |  |  |  |  |  |  | 1041 | 0.051 | 0.051 | interaction | percentage points | 0.047 |  |  |  |  |  | p. 34 ✓ “Treatment × Frequent AI user \| 0.077 \| 0.051 \| 0.057 \| 0.077 \| 0.051 \| 0.057” |  |
-
-*Why E63_1 is the main estimate:* The first stage interaction of the paper's preferred model.
-
-### E64 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E64_1 | main | Table S3, panel Panel B: First stage, col Ass. Time (2), row Treatment × Female | First stage interaction |  |  |  |  |  |  | 1041 | -0.037 | -0.037 | interaction | percentage points | 0.047 |  |  |  |  |  | p. 35 ✓ “Treatment × Female \| 0.021 \| -0.037 \| -0.008 \| 0.021 \| -0.037 \| -0.008” |  |
-
-*Why E64_1 is the main estimate:* The first stage interaction of the paper's preferred model.
-
-### E65 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E65_1 | main | Table S4, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 40 | First stage interaction |  |  |  |  |  |  | 1041 | 0.052 | 0.052 | interaction | percentage points | 0.043 |  |  |  |  |  | p. 36 ✓ “Treatment × Under 40 \| 0.054 \| 0.052 \| 0.106* \| 0.054 \| 0.052 \| 0.106*” |  |
-
-*Why E65_1 is the main estimate:* The first stage interaction of the paper's preferred model.
-
-### E66 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E66_1 | main | Table S5, panel Panel B: First stage, col Ass. Time (2), row Treatment × Degree | First stage interaction |  |  |  |  |  |  | 1027 | -0.020 | -0.02 | interaction | percentage points | 0.054 |  |  |  |  |  | p. 37 ✓ “Treatment × Degree \| 0.002 \| -0.020 \| 0.048 \| 0.002 \| -0.020 \| 0.048” |  |
-
-*Why E66_1 is the main estimate:* The first stage interaction of the paper's preferred model.
-
-### E67 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E67_1 | main | Table S6, panel Panel B: First stage, col Ass. Time (2), row Treatment × Professional | First stage interaction |  |  |  |  |  |  | 1041 | 0.033 | 0.033 | interaction | percentage points | 0.047 |  |  |  |  |  | p. 38 ✓ “Treatment × Professional \| 0.033 \| 0.033 \| -0.040 \| 0.033 \| 0.033 \| -0.040” |  |
-
-*Why E67_1 is the main estimate:* The first stage interaction of the paper's preferred model.
-
-### E68 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E68_1 | main | Table S25, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 50 | First stage interaction |  |  |  |  |  |  | 1041 | 0.107* | 0.107 | interaction | percentage points | 0.054 |  |  | * |  |  | p. 73 ✓ “Treatment × Under 50 \| 0.199*** \| 0.107* \| 0.187*** \| 0.199*** \| 0.107* \| 0.187***” |  |
-
-*Why E68_1 is the main estimate:* Only available estimate for this interaction.
-
-### E69 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Mobile device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E69_1 | main | Table S12, col Mobile device, row AI: Yes | Descriptive cross-tabulation | 386 | 3.0 |  | 346 | 70.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 11 (3%) \| 19 (13%) \| 243 (70%) \| 122 (77%)” |  |
-
-*Why E69_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E70 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Other device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E70_1 | main | Table S12, col Other device, row AI: Yes | Descriptive cross-tabulation | 151 | 13.0 |  | 158 | 77.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 11 (3%) \| 19 (13%) \| 243 (70%) \| 122 (77%)” |  |
-
-*Why E70_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E71 — In Assessment task, Treatment group versus Control group on Assessment score, for Mobile device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E71_1 | main | Table S12, col Mobile device, row Mean score (SD) | Descriptive cross-tabulation |  | 2.4 | 0.9 |  | 2.8 | 1.2 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 2.4 (0.9) \| 2.4 (0.8) \| 2.8 (1.2) \| 2.9 (1.2)” |  |
-
-*Why E71_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E72 — In Assessment task, Treatment group versus Control group on Assessment score, for Other device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E72_1 | main | Table S12, col Other device, row Mean score (SD) | Descriptive cross-tabulation |  | 2.4 | 0.8 |  | 2.9 | 1.2 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 2.4 (0.9) \| 2.4 (0.8) \| 2.8 (1.2) \| 2.9 (1.2)” |  |
-
-*Why E72_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E73 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Mobile device
+### T1_time_female — In T1, T versus C on time_spent, for Female
 
 *No estimate mapped.*
 
-### E74 — In Assessment task, Treatment group versus Control group on Assessment time spent, for Other device
+### T1_score_female — In T1, T versus C on grade_gpt4, for Female
 
 *No estimate mapped.*
 
-### E75 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 15-35
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E75_1 | main | Table S16, panel Assessment, col 15 - 35, row 15 - 35 | Descriptive cross-tabulation |  | 8.0 |  |  | 81.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “ \| 15 - 35 \| 194 (92%) \| 18 (8%) \| 153 (81%) \| 37 (19%) \|” |  |
-
-*Why E75_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E76 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 36-50
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E76_1 | main | Table S16, panel Assessment, col 36 - 50, row 36 - 50 | Descriptive cross-tabulation |  | 4.0 |  |  | 71.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “ \| 36 - 50 \| 221 (96%) \| 10 (4%) \| 154 (71%) \| 62 (29%) \|” |  |
-
-*Why E76_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E77 — In Assessment task, Treatment group versus Control group on Assessment task compliance, for Age 51+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E77_1 | main | Table S16, panel Assessment, col 51+, row 51+ | Descriptive cross-tabulation |  | 2.0 |  |  | 59.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “ \| 51+ \| 92 (98%) \| 2 (2%) \| 58 (59%) \| 40 (41%) \|” |  |
-
-*Why E77_1 is the main estimate:* Only available estimate for this subgroup.
-
-### E78 — In Assessment task, Treatment group versus Control group on Assessment task Turnitin AI detection score, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E78_1 | main | Table S17, col Assessment, row Mean | Descriptive comparison |  | 0.0 |  |  | 25.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “Mean \| 97.8 \| 86.7 \| 25.2 \| 0.0 \| 13.5 \| 0.0” |  |
-
-*Why E78_1 is the main estimate:* Only available estimate for this comparison.
-
-### E79 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E79_1 | main | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI | 2SLS estimation of LATE (second stage) |  |  |  |  |  |  | 1041 | -101.230*** | -101.23 | regression_coefficient | seconds | 17.993 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” | p. 16 ✓ “completion time was only 0.54 SD shorter” |
-| E79_2 | supporting | Table S11, row Comprehension Median time | Comparison of medians |  | 272.3 |  |  | 212.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Median time \| 272.3 \| 212.6” |  |
-| E79_3 | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Comp.Time (3), row Treatment | Unconditional ITT |  |  |  |  |  |  | 1041 | -63.840*** | -63.84 | regression_coefficient | seconds | 11.439 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E79_4 | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Comp.Time (3), row Treatment | Unconditional ITT excluding non-compliers |  |  |  |  |  |  | 853 | -88.204*** | -88.204 | regression_coefficient | seconds | 12.315 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E79_5 | robustness | Table S21, col Comp.Time (3), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | -65.938*** | -65.938 | regression_coefficient | seconds | 11.491 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E79_6 | robustness | Table S22, col Comp.Time (3), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | -64.704*** | -64.704 | regression_coefficient | seconds | 11.51 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E79_7 | robustness | Table S23, panel Panel A: Second stage, col Comp. Time (3), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | -99.492*** | -99.492 | regression_coefficient | seconds | 17.228 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E79_8 | robustness | Table S24, panel Panel A: Second stage, col Comp. Time (3), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | -103.046*** | -103.046 | regression_coefficient | seconds | 18.236 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
-
-*Why E79_1 is the main estimate:* The 2SLS estimate is the main specification the text quotes to present the effect of AI use on completion time.
-
-### E80 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E80_1 | main | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI | 2SLS estimation of LATE (second stage) |  |  |  |  |  |  | 1041 | 2.137*** | 2.137 | regression_coefficient | Points | 0.117 |  |  | *** |  |  | p. 34 ✓ “Used AI \| -134.010*** \| -234.902*** \| -101.230*** \| 1.262*** \| 0.645*** \| 2.137***” | p. 13 ✓ “return to AI use was greatest in the comprehension task with 2.14 points” |
-| E80_2 | supporting | Table S11, row Comprehension Mean score (SD) | Comparison of unadjusted means |  | 2.0 | 1.0 |  | 3.4 | 1.6 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 2.0 (1.0) \| 3.4 (1.6)” |  |
-| E80_3 | robustness | Table S19, panel Panel A: Unconditional treatment effects, col Comp. Score (6), row Treatment | Unconditional ITT |  |  |  |  |  |  | 1041 | 1.348*** | 1.348 | regression_coefficient | Points | 0.081 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -89.212*** \| -156.995*** \| -63.840*** \| 0.840*** \| 0.431*** \| 1.348***” |  |
-| E80_4 | robustness | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Comp. Score (6), row Treatment | Unconditional ITT excluding non-compliers |  |  |  |  |  |  | 853 | 1.989*** | 1.989 | regression_coefficient | Points | 0.08 |  |  | *** |  |  | p. 68 ✓ “Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989***” |  |
-| E80_5 | robustness | Table S21, col Comp. Score (6), row Treatment | ITT with weights |  |  |  |  |  |  | 1041 | 1.424*** | 1.424 | regression_coefficient | Points | 0.082 |  |  | *** |  |  | p. 70 ✓ “Treatment \| -86.298*** \| -156.017*** \| -65.938*** \| 0.810*** \| 0.446*** \| 1.424***” |  |
-| E80_6 | robustness | Table S22, col Comp. Score (6), row Treatment | ITT with controls |  |  |  |  |  |  | 1027 | 1.344*** | 1.344 | regression_coefficient | Points | 0.081 |  |  | *** |  |  | p. 71 ✓ “Treatment \| -89.355*** \| -157.988*** \| -64.704*** \| 0.840*** \| 0.436*** \| 1.344***” |  |
-| E80_7 | robustness | Table S23, panel Panel A: Second stage, col Comp. Score (6), row Used AI | LATE with weights |  |  |  |  |  |  | 1041 | 2.149*** | 2.149 | regression_coefficient | Points | 0.113 |  |  | *** |  |  | p. 71 ✓ “Used AI \| -128.419*** \| -223.851*** \| -99.492*** \| 1.205*** \| 0.640*** \| 2.149***” |  |
-| E80_8 | robustness | Table S24, panel Panel A: Second stage, col Comp. Score (6), row Used AI | LATE with controls |  |  |  |  |  |  | 1027 | 2.141*** | 2.141 | regression_coefficient | Points | 0.117 |  |  | *** |  |  | p. 72 ✓ “Used AI \| -133.717*** \| -236.270*** \| -103.046*** \| 1.257*** \| 0.652*** \| 2.141***” |  |
-
-*Why E80_1 is the main estimate:* The 2SLS estimate is the main specification the text quotes to present the effect of AI use on comprehension scores.
-
-### E81 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E81_main | main | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | -17.493 | -17.493 | interaction | seconds | 40.234 |  |  |  |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 17.484 \| -19.931 \| -17.493” |  |
-| E81_itt | robustness | Table S20, col Comp.Time (3), row Treatment x GPT frequent | ITT interaction model |  |  |  |  |  |  | 1041 | -16.657 | -16.657 | interaction | seconds | 25.34 |  |  |  |  |  | p. 69 ✓ “Treatment x GPT frequent \| 1.307 \| -25.266 \| -16.657” |  |
-
-*Why E81_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E82 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E82_main | main | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 0.596* | 0.596 | interaction | Points (1-5 scale) | 0.263 |  |  |  |  |  | p. 34 ✓ “Used AI × Frequent AI user \| 0.006 \| 0.623** \| 0.596*” | p. 16 ✓ “In the comprehension task, the treatment effect is 30 percent larger for frequent users, erasing the performance differential observed in the control group.17” |
-| E82_itt | robustness | Table S20, col Comp. Score (6), row Treatment x GPT frequent | ITT interaction model |  |  |  |  |  |  | 1041 | 0.497*** | 0.497 | interaction | Points (1-5 scale) | 0.179 |  |  |  |  |  | p. 69 ✓ “Treatment x GPT frequent \| 0.108 \| 0.446*** \| 0.497***” |  |
-
-*Why E82_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E83 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E83_main | main | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 64.484 | 64.484 | interaction | seconds | 38.598 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| 23.157 \| 33.796 \| 64.484” |  |
-| E83_itt | robustness | Table S20, col Comp.Time (3), row Treatment x Female | ITT interaction model |  |  |  |  |  |  | 1041 | 41.309 | 41.309 | interaction | seconds | 24.471 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| 12.741 \| 30.833 \| 41.309” |  |
-| E83_itt_weights | robustness | Table S21, col Comp.Time (3), row Treatment x Female | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | 25.519 | 25.519 | interaction | seconds | 25.883 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| 6.441 \| 10.875 \| 25.519” |  |
-
-*Why E83_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E84 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E84_main | main | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 0.137 | 0.137 | interaction | Points (1-5 scale) | 0.25 |  |  |  |  |  | p. 35 ✓ “Used AI × Female \| -0.441 \| -0.045 \| 0.137” |  |
-| E84_itt | robustness | Table S20, col Comp. Score (6), row Treatment x Female | ITT interaction model |  |  |  |  |  |  | 1041 | 0.069 | 0.069 | interaction | Points (1-5 scale) | 0.174 |  |  |  |  |  | p. 69 ✓ “Treatment x Female \| -0.270 \| -0.053 \| 0.069” |  |
-| E84_itt_weights | robustness | Table S21, col Comp. Score (6), row Treatment x Female | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | 0.059 | 0.059 | interaction | Points (1-5 scale) | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Female \| -0.198 \| -0.050 \| 0.059” |  |
-
-*Why E84_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E85 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E85_main | main | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 3.525 | 3.525 | interaction | seconds | 36.502 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525” |  |
-
-*Why E85_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E86 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E86_main | main | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | -0.229 | -0.229 | interaction | Points (1-5 scale) | 0.236 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 0.079 \| -0.010 \| -0.229” |  |
-
-*Why E86_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E87 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E87_main | main | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1027 | -14.318 | -14.318 | interaction | seconds | 47.327 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318” |  |
-| E87_itt | robustness | Table S20, col Comp.Time (3), row Treatment x Uni | ITT interaction model |  |  |  |  |  |  | 1027 | -13.461 | -13.461 | interaction | seconds | 28.461 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461” |  |
-| E87_itt_weights | robustness | Table S21, col Comp.Time (3), row Treatment x Uni | ITT interaction model with survey weights |  |  |  |  |  |  | 1027 | -39.357 | -39.357 | interaction | seconds | 25.99 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357” |  |
-
-*Why E87_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E88 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E88_main | main | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1027 | -0.122 | -0.122 | interaction | Points (1-5 scale) | 0.305 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| 0.215 \| 0.037 \| -0.122” |  |
-| E88_itt | robustness | Table S20, col Comp. Score (6), row Treatment x Uni | ITT interaction model |  |  |  |  |  |  | 1027 | 0.030 | 0.03 | interaction | Points (1-5 scale) | 0.201 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| 0.146 \| 0.012 \| 0.030” |  |
-| E88_itt_weights | robustness | Table S21, col Comp. Score (6), row Treatment x Uni | ITT interaction model with survey weights |  |  |  |  |  |  | 1027 | -0.117 | -0.117 | interaction | Points (1-5 scale) | 0.183 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| 0.174 \| -0.090 \| -0.117” |  |
-
-*Why E88_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E89 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E89_main | main | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 12.397 | 12.397 | interaction | seconds | 37.703 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397” |  |
-| E89_itt | robustness | Table S20, col Comp.Time (3), row Treatment x Professional | ITT interaction model |  |  |  |  |  |  | 1041 | 11.975 | 11.975 | interaction | seconds | 24.44 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975” |  |
-| E89_itt_weights | robustness | Table S21, col Comp.Time (3), row Treatment x Professional | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | -10.098 | -10.098 | interaction | seconds | 23.829 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098” |  |
-
-*Why E89_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E90 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E90_main | main | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | -0.048 | -0.048 | interaction | Points (1-5 scale) | 0.243 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -0.095 \| 0.050 \| -0.048” |  |
-| E90_itt | robustness | Table S20, col Comp. Score (6), row Treatment x Professional | ITT interaction model |  |  |  |  |  |  | 1041 | -0.115 | -0.115 | interaction | Points (1-5 scale) | 0.173 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -0.021 \| 0.054 \| -0.115” |  |
-| E90_itt_weights | robustness | Table S21, col Comp. Score (6), row Treatment x Professional | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | -0.251 | -0.251 | interaction | Points (1-5 scale) | 0.169 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| 0.004 \| 0.050 \| -0.251” |  |
-
-*Why E90_main is the main estimate:* Main specification (LATE without controls) plotted in the paper's main figures.
-
-### E91 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E91_main | main | Table S25, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 50 | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 33.710 | 33.71 | interaction | seconds | 55.443 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710” |  |
-| E91_itt | robustness | Table S20, col Comp.Time (3), row Treatment × Under 50 | ITT interaction model |  |  |  |  |  |  | 1041 | -1.975 | -1.975 | interaction | seconds | 28.41 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975” |  |
-| E91_itt_weights | robustness | Table S21, col Comp.Time (3), row Treatment × Under 50 | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | 6.741 | 6.741 | interaction | seconds | 33.003 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741” |  |
-
-*Why E91_main is the main estimate:* Main text preferred specification (LATE for subgroup Under 50 vs 50+).
-
-### E92 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E92_main | main | Table S25, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 50 | 2SLS (LATE) interaction model without controls |  |  |  |  |  |  | 1041 | 0.220 | 0.22 | interaction | Points (1-5 scale) |  |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 0.241 \| 0.067 \| 0.220” |  |
-| E92_itt | robustness | Table S20, col Comp. Score (6), row Treatment × Under 50 | ITT interaction model |  |  |  |  |  |  | 1041 | 0.514* | 0.514 | interaction | Points (1-5 scale) | 0.202 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 0.381 \| 0.110 \| 0.514*” |  |
-| E92_itt_weights | robustness | Table S21, col Comp. Score (6), row Treatment × Under 50 | ITT interaction model with survey weights |  |  |  |  |  |  | 1041 | 0.552* | 0.552 | interaction | Points (1-5 scale) | 0.235 |  |  |  |  |  | p. 73 ✓ “Treatment × Under 50 0.199 ∗∗∗ 0” |  |
-
-*Why E92_main is the main estimate:* Main text preferred specification (LATE for subgroup Under 50 vs 50+).
-
-### E93 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Complier vs Non-Complier
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E93_main | main | Table S19, panel Panel B: Interaction treatment x compliance, col Comp.Time (3), row Treatment x AI Use | Linear model interacting treatment assignment with compliance indicator |  |  |  |  |  |  | 1041 | 91.493** | 91.493 | interaction | seconds | 38.47 |  |  |  |  |  | p. 68 ✓ “Treatment x AI Use \| 28.252 \| -17.611 \| 91.493**” |  |
-
-*Why E93_main is the main estimate:* Main specification for treatment and compliance interaction.
-
-### E94 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Complier vs Non-Complier
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E94_main | main | Table S19, panel Panel B: Interaction treatment x compliance, col Comp. Score (6), row Treatment x AI Use | Linear model interacting treatment assignment with compliance indicator |  |  |  |  |  |  | 1041 | 1.940*** | 1.94 | interaction | Points (1-5 scale) | 0.24 |  |  |  |  |  | p. 68 ✓ “Treatment x AI Use \| 2.027*** \| 1.289*** \| 1.940***” |  |
-
-*Why E94_main is the main estimate:* Main specification for treatment and compliance interaction.
-
-### E95 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E95_main | main | Table 2, row Comprehension | Comparison of coefficient of variation (CV) between groups |  | 50.028 |  |  | 46.412 |  |  |  |  |  |  |  |  | 0.044 |  | 1.162 |  | p. 15 ✓ “Comprehension \| 46.412 \| 50.028 \| 1.162 \| 0.044” |  |
-
-*Why E95_main is the main estimate:* The only table presenting variation in scores.
-
-### E96 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Professionals
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E96_main | main | Table S18, panel Professionals, row Comp. | Comparison of coefficient of variation (CV) between groups within subgroup |  | 48.751 |  |  | 44.391 |  |  |  |  |  |  |  |  | 0.09 |  | 1.206 |  | p. 67 ✓ “Comp. \| 44.391 \| 48.751 \| 1.206 \| 0.090 \|” |  |
-
-*Why E96_main is the main estimate:* The only table presenting variation in scores for this subgroup.
-
-### E97 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Managers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E97_main | main | Table S18, panel Managers, row Comp. | Comparison of coefficient of variation (CV) between groups within subgroup |  | 51.613 |  |  | 46.79 |  |  |  |  |  |  |  |  | 0.123 |  | 1.217 |  | p. 67 ✓ “Comp. \| 46.790 \| 51.613 \| 1.217 \| 0.123 \|” |  |
-
-*Why E97_main is the main estimate:* The only table presenting variation in scores for this subgroup.
-
-### E98 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Clerical & Service
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E98_main | main | Table S18, panel Clerical & Service, row Comp. | Comparison of coefficient of variation (CV) between groups within subgroup |  | 47.075 |  |  | 44.325 |  |  |  |  |  |  |  |  | 0.263 |  | 1.128 |  | p. 67 ✓ “Comp. \| 44.325 \| 47.075 \| 1.128 \| 0.263 \|” |  |
-
-*Why E98_main is the main estimate:* The only table presenting variation in scores for this subgroup.
-
-### E99 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Manual
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E99_main | main | Table S18, panel Manual, row Comp. | Comparison of coefficient of variation (CV) between groups within subgroup |  | 44.183 |  |  | 69.474 |  |  |  |  |  |  |  |  | 0.012 |  | 2.473 |  | p. 67 ✓ “Comp. \| 69.474 \| 44.183 \| 2.473 \| 0.012 \|” |  |
-
-*Why E99_main is the main estimate:* The only table presenting variation in scores for this subgroup.
-
-### E100 — In Comprehension task, Treatment group versus Control group on Comprehension score coefficient of variation, for Other
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E100_main | main | Table S18, panel Other, row Comp. | Comparison of coefficient of variation (CV) between groups within subgroup |  | 52.98 |  |  | 44.525 |  |  |  |  |  |  |  |  | 0.242 |  | 1.416 |  | p. 67 ✓ “Comp. \| 44.525 \| 52.980 \| 1.416 \| 0.242 \|” |  |
-
-*Why E100_main is the main estimate:* The only table presenting variation in scores for this subgroup.
-
-### E101 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E101_main | main | Table S1, panel Panel B: First stage, col Comp. Score (6), row Treatment | First-stage regression without controls estimating effect of assignment on AI use |  |  |  |  |  |  | 1041 | 0.631*** | 0.631 | regression_coefficient | percentage points | 0.023 |  |  |  |  |  | p. 34 ✓ “Treatment \| 0.666*** \| 0.668*** \| 0.631***” |  |
-| E101_weights | robustness | Table S23, panel Panel B: First stage, col Comp. Score (6), row Treatment | First-stage regression with survey weights |  |  |  |  |  |  | 1041 | 0.663*** | 0.663 | regression_coefficient | percentage points | 0.022 |  |  |  |  |  | p. 71 ✓ “Treatment \| 0.672*** \| 0.697*** \| 0.663***” |  |
-| E101_controls | robustness | Table S24, panel Panel B: First stage, col Comp. Score (6), row Treatment | First-stage regression with controls |  |  |  |  |  |  | 1027 | 0.628*** | 0.628 | regression_coefficient | percentage points | 0.022 |  |  |  |  |  | p. 72 ✓ “Treatment \| 0.668*** \| 0.669*** \| 0.628***” |  |
-
-*Why E101_main is the main estimate:* Main specification (First stage without controls).
-
-### E102 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Frequent vs Infrequent AI user
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E102_main | main | Table S2, panel Panel B: First stage, col Comp. Score (6), row Treatment × Frequent AI user | First-stage interaction model |  |  |  |  |  |  | 1041 | 0.057 | 0.057 | interaction | percentage points | 0.048 |  |  |  |  |  | p. 34 ✓ “Treatment × Frequent AI user \| 0.077 \| 0.051 \| 0.057” |  |
-
-*Why E102_main is the main estimate:* Main specification (First stage interaction).
-
-### E103 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Female vs Male
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E103_main | main | Table S3, panel Panel B: First stage, col Comp. Score (6), row Treatment × Female | First-stage interaction model |  |  |  |  |  |  | 1041 | -0.008 | -0.008 | interaction | percentage points | 0.048 |  |  |  |  |  | p. 35 ✓ “Treatment × Female \| 0.021 \| -0.037 \| -0.008” |  |
-
-*Why E103_main is the main estimate:* Main specification (First stage interaction).
-
-### E104 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Under 40 vs 40+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E104_main | main | Table S4, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 40 | First-stage interaction model |  |  |  |  |  |  | 1041 | 0.106* | 0.106 | interaction | percentage points | 0.044 |  |  |  |  |  | p. 36 ✓ “Treatment × Under 40 \| 0.054 \| 0.052 \| 0.106*” |  |
-
-*Why E104_main is the main estimate:* Main specification (First stage interaction).
-
-### E105 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Degree vs No Degree
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E105_main | main | Table S5, panel Panel B: First stage, col Comp. Score (6), row Treatment × Degree | First-stage interaction model |  |  |  |  |  |  | 1027 | 0.048 | 0.048 | interaction | percentage points | 0.056 |  |  |  |  |  | p. 37 ✓ “Treatment × Degree \| 0.002 \| -0.020 \| 0.048” |  |
-
-*Why E105_main is the main estimate:* Main specification (First stage interaction).
-
-### E106 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Professional vs Non-Professional
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E106_main | main | Table S6, panel Panel B: First stage, col Comp. Score (6), row Treatment × Professional | First-stage interaction model |  |  |  |  |  |  | 1041 | -0.040 | -0.04 | interaction | percentage points | 0.048 |  |  |  |  |  | p. 38 ✓ “Treatment × Professional \| 0.033 \| 0.033 \| -0.040” |  |
-
-*Why E106_main is the main estimate:* Main specification (First stage interaction).
-
-### E107 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Under 50 vs 50+
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E107_main | main | Table S25, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 50 | First-stage interaction model |  |  |  |  |  |  | 1041 | 0.187*** | 0.187 | interaction | percentage points | 0.055 |  |  |  |  |  | p. 73 ✓ “Treatment × Under 50 \| 0.199*** \| 0.107* \| 0.187***” |  |
-
-*Why E107_main is the main estimate:* Main specification (First stage interaction).
-
-### E108 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Mobile device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E108_main | main | Table S12, panel Comprehension, col Mobile device, row AI: Yes | Descriptive comparison of compliance rates by subgroup | 386 | 2 |  | 346 | 67 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 9 (2%) \| 21 (14%) \| 231 (67%) \| 115 (73%)” |  |
-
-*Why E108_main is the main estimate:* The only table presenting compliance descriptive statistics by device type.
-
-### E109 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Other device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E109_main | main | Table S12, panel Comprehension, col Other device, row AI: Yes | Descriptive comparison of compliance rates by subgroup | 151 | 14 |  | 158 | 73 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 42 ✓ “AI: Yes \| 9 (2%) \| 21 (14%) \| 231 (67%) \| 115 (73%)” |  |
-
-*Why E109_main is the main estimate:* The only table presenting compliance descriptive statistics by device type.
-
-### E110 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Mobile device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E110_main | main | Table S12, panel Comprehension, col Mobile device, row Mean score (SD) | Descriptive comparison of performance by subgroup | 386 | 1.9 | 1.0 | 346 | 3.3 | 1.6 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 1.9 (1.0) \| 2.3 (1.1) \| 3.3 (1.6) \| 3.6 (1.5)” |  |
-
-*Why E110_main is the main estimate:* The only table presenting descriptive statistics on performance by device type.
-
-### E111 — In Comprehension task, Treatment group versus Control group on Comprehension score, for Other device
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E111_main | main | Table S12, panel Comprehension, col Other device, row Mean score (SD) | Descriptive comparison of performance by subgroup | 151 | 2.3 | 1.1 | 158 | 3.6 | 1.5 |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “Mean score (SD) \| 1.9 (1.0) \| 2.3 (1.1) \| 3.3 (1.6) \| 3.6 (1.5)” |  |
-
-*Why E111_main is the main estimate:* The only table presenting descriptive statistics on performance by device type.
-
-### E112 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Mobile device
+### T1_time_male — In T1, T versus C on time_spent, for Male
 
 *No estimate mapped.*
 
-### E113 — In Comprehension task, Treatment group versus Control group on Comprehension time spent, for Other device
+### T1_score_male — In T1, T versus C on grade_gpt4, for Male
 
 *No estimate mapped.*
 
-### E114 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 15-35
+### T1_time_u40_vs_40p — In T1, T versus C on time_spent, for Under 40 vs 40+
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E114_main | main | Table S16, panel Comprehension, col 15 - 35, row 15 - 35 | Descriptive comparison of compliance rates by age group | 212 | 8 |  | 190 | 81 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “15 - 35 \| 194 (92%) \| 18 (8%) \| 153 (81%) \| 37 (19%)” |  |
+| T1_time_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 | 2SLS |  | 327.306 |  |  |  |  | 1041 | 36.034 | 36.034 | regression_coefficient | seconds | 29.264 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
 
-*Why E114_main is the main estimate:* The only table presenting compliance rates by age.
+*Why T1_time_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E115 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 36-50
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E115_main | main | Table S16, panel Comprehension, col 36 - 50, row 36 - 50 | Descriptive comparison of compliance rates by age group | 231 | 5 |  | 216 | 67 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “36 - 50 \| 220 (95%) \| 11 (5%) \| 144 (67%) \| 72 (33%)” |  |
-
-*Why E115_main is the main estimate:* The only table presenting compliance rates by age.
-
-### E116 — In Comprehension task, Treatment group versus Control group on Comprehension task compliance, for Age 51+
+### T1_score_u40_vs_40p — In T1, T versus C on grade_gpt4, for Under 40 vs 40+
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E116_main | main | Table S16, panel Comprehension, col 51+, row 51+ | Descriptive comparison of compliance rates by age group | 94 | 1 |  | 98 | 50 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “51+ \| 93 (99%) \| 1 (1%) \| 49 (50%) \| 49 (50%)” |  |
+| T1_score_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 | 2SLS |  | 3.036 |  |  |  |  | 1041 | 0.079 | 0.079 | regression_coefficient | points | 0.246 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
 
-*Why E116_main is the main estimate:* The only table presenting compliance rates by age.
+*Why T1_score_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
 
-### E117 — In Comprehension task, Treatment group versus Control group on Comprehension task Turnitin AI detection score, for Full sample
+### T2_time_u40_vs_40p — In T2, T versus C on time_spent, for Under 40 vs 40+
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E117_main | main | Table S17, col Comprehension, row Mean | Descriptive comparison of mean Turnitin AI detection score by arm |  | 0.0 |  |  | 13.5 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 53 ✓ “Mean \| 97.8 \| 86.7 \| 25.2 \| 0.0 \| 13.5 \| 0.0” |  |
+| T2_time_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 | 2SLS |  | 391.692 |  |  |  |  | 1041 | 61.717 | 61.717 | regression_coefficient | seconds | 38.146 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
 
-*Why E117_main is the main estimate:* The only table presenting Turnitin AI detection scores.
+*Why T2_time_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T2_score_u40_vs_40p — In T2, T versus C on grade_gpt4, for Under 40 vs 40+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T2_score_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 | 2SLS |  | 2.319 |  |  |  |  | 1041 | -0.010 | -0.01 | regression_coefficient | points | 0.19 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
+
+*Why T2_score_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T3_time_u40_vs_40p — In T3, T versus C on time_spent, for Under 40 vs 40+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_time_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 | 2SLS |  | 334.533 |  |  |  |  | 1041 | 3.525 | 3.525 | regression_coefficient | seconds | 36.502 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
+
+*Why T3_time_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T3_score_u40_vs_40p — In T3, T versus C on grade_gpt4, for Under 40 vs 40+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_score_u40_vs_40p_LATE | main | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 | 2SLS |  | 1.844 |  |  |  |  | 1041 | -0.229 | -0.229 | regression_coefficient | points | 0.236 |  |  |  |  |  | p. 36 ✓ “Used AI × Under 40 \| 36.034 \| 61.717 \| 3.525 \| 0.079 \| -0.010 \| -0.229” |  |
+
+*Why T3_score_u40_vs_40p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_time_u40 — In T1, T versus C on time_spent, for Under 40
+
+*No estimate mapped.*
+
+### T1_score_u40 — In T1, T versus C on grade_gpt4, for Under 40
+
+*No estimate mapped.*
+
+### T1_time_40p — In T1, T versus C on time_spent, for 40+
+
+*No estimate mapped.*
+
+### T1_score_40p — In T1, T versus C on grade_gpt4, for 40+
+
+*No estimate mapped.*
+
+### T1_time_u50_vs_50p — In T1, T versus C on time_spent, for Under 50 vs 50+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1_time_u50_vs_50p_LATE | main | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 | 2SLS |  | 359.441 |  |  |  |  | 1041 | 115.879* | 115.879 | regression_coefficient | seconds | 45.201 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
+| T1_time_u50_vs_50p_ITT | robustness | Table S20, col Email Time (1), row Treatment × Under 50 | ITT |  | 352.451 |  |  |  |  | 1041 | 35.910 | 35.91 | regression_coefficient | seconds | 24.319 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
+| T1_time_u50_vs_50p_ITT_weight | robustness | Table S21, col Email Time (1), row Treatment × Under 50 | ITT weighted |  | 356.261 |  |  |  |  | 1041 | 49.422 | 49.422 | regression_coefficient | seconds | 28.476 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
+
+*Why T1_time_u50_vs_50p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_score_u50_vs_50p — In T1, T versus C on grade_gpt4, for Under 50 vs 50+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1_score_u50_vs_50p_LATE | main | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 | 2SLS |  | 3.098 |  |  |  |  | 1041 | 0.241 | 0.241 | regression_coefficient | points | 0.379 |  |  |  |  |  | p. 73 ✓ “Used AI × Under 50 \| 115.879* \| 84.392 \| 33.710 \| 0.241 \| 0.067 \| 0.220” |  |
+| T1_score_u50_vs_50p_ITT | robustness | Table S20, col Email Score (4), row Treatment × Under 50 | ITT |  | 3.13 |  |  |  |  | 1041 | 0.381 | 0.381 | regression_coefficient | points | 0.201 |  |  |  |  |  | p. 69 ✓ “Treatment × Under 50 \| 35.910 \| 25.498 \| -1.975 \| 0.381 \| 0.110 \| 0.514*” |  |
+| T1_score_u50_vs_50p_ITT_weight | robustness | Table S21, col Email Score (4), row Treatment × Under 50 | ITT weighted |  | 3.082 |  |  |  |  | 1041 | 0.372 | 0.372 | regression_coefficient | points | 0.235 |  |  |  |  |  | p. 70 ✓ “Treatment × Under 50 \| 49.422 \| 33.810 \| 6.741 \| 0.372 \| 0.099 \| 0.552*” |  |
+
+*Why T1_score_u50_vs_50p_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_time_deg_vs_nodeg — In T1, T versus C on time_spent, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1_time_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree | 2SLS |  | 305.677 |  |  |  |  | 1027 | -11.028 | -11.028 | regression_coefficient | seconds | 36.303 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T1_time_deg_vs_nodeg_ITT | robustness | Table S20, col Email Time (1), row Treatment x Uni | ITT |  | 301.123 |  |  |  |  | 1027 | -7.644 | -7.644 | regression_coefficient | seconds | 24.451 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T1_time_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Email Time (1), row Treatment x Uni | ITT weighted |  | 285.749 |  |  |  |  | 1027 | -25.873 | -25.873 | regression_coefficient | seconds | 22.569 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T1_time_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_score_deg_vs_nodeg — In T1, T versus C on grade_gpt4, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1_score_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree | 2SLS |  | 2.896 |  |  |  |  | 1027 | 0.215 | 0.215 | regression_coefficient | points | 0.303 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T1_score_deg_vs_nodeg_ITT | robustness | Table S20, col Email Score (4), row Treatment x Uni | ITT |  | 2.936 |  |  |  |  | 1027 | 0.146 | 0.146 | regression_coefficient | points | 0.2 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T1_score_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Email Score (4), row Treatment x Uni | ITT weighted |  | 2.961 |  |  |  |  | 1027 | 0.174 | 0.174 | regression_coefficient | points | 0.184 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T1_score_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T2_time_deg_vs_nodeg — In T2, T versus C on time_spent, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T2_time_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree | 2SLS |  | 357.486 |  |  |  |  | 1027 | -55.758 | -55.758 | regression_coefficient | seconds | 46.408 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T2_time_deg_vs_nodeg_ITT | robustness | Table S20, col Ass. Time (2), row Treatment x Uni | ITT |  | 353.965 |  |  |  |  | 1027 | -33.169 | -33.169 | regression_coefficient | seconds | 32.513 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T2_time_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Ass. Time (2), row Treatment x Uni | ITT weighted |  | 330.37 |  |  |  |  | 1027 | -68.680** | -68.68 | regression_coefficient | seconds | 29.637 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T2_time_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T2_score_deg_vs_nodeg — In T2, T versus C on grade_gpt4, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T2_score_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree | 2SLS |  | 2.291 |  |  |  |  | 1027 | 0.037 | 0.037 | regression_coefficient | points | 0.232 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T2_score_deg_vs_nodeg_ITT | robustness | Table S20, col Ass. Score (5), row Treatment x Uni | ITT |  | 2.303 |  |  |  |  | 1027 | 0.012 | 0.012 | regression_coefficient | points | 0.159 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T2_score_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Ass. Score (5), row Treatment x Uni | ITT weighted |  | 2.289 |  |  |  |  | 1027 | -0.090 | -0.09 | regression_coefficient | points | 0.144 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T2_score_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T3_time_deg_vs_nodeg — In T3, T versus C on time_spent, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_time_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree | 2SLS |  | 316.082 |  |  |  |  | 1027 | -14.318 | -14.318 | regression_coefficient | seconds | 47.327 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T3_time_deg_vs_nodeg_ITT | robustness | Table S20, col Comp. Time (3), row Treatment x Uni | ITT |  | 313.569 |  |  |  |  | 1027 | -13.461 | -13.461 | regression_coefficient | seconds | 28.461 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T3_time_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Comp. Time (3), row Treatment x Uni | ITT weighted |  | 293.855 |  |  |  |  | 1027 | -39.357 | -39.357 | regression_coefficient | seconds | 25.99 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T3_time_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T3_score_deg_vs_nodeg — In T3, T versus C on grade_gpt4, for Degree vs No degree
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T3_score_deg_vs_nodeg_LATE | main | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree | 2SLS |  | 1.758 |  |  |  |  | 1027 | -0.122 | -0.122 | regression_coefficient | points | 0.305 |  |  |  |  |  | p. 37 ✓ “Used AI × Degree \| -11.028 \| -55.758 \| -14.318 \| 0.215 \| 0.037 \| -0.122” |  |
+| T3_score_deg_vs_nodeg_ITT | robustness | Table S20, col Comp. Score (6), row Treatment x Uni | ITT |  | 1.82 |  |  |  |  | 1027 | 0.030 | 0.03 | regression_coefficient | points | 0.201 |  |  |  |  |  | p. 69 ✓ “Treatment x Uni \| -7.644 \| -33.169 \| -13.461 \| 0.146 \| 0.012 \| 0.030” |  |
+| T3_score_deg_vs_nodeg_ITT_weight | robustness | Table S21, col Comp. Score (6), row Treatment x Uni | ITT weighted |  | 1.698 |  |  |  |  | 1027 | -0.117 | -0.117 | regression_coefficient | points | 0.183 |  |  |  |  |  | p. 70 ✓ “Treatment x Uni \| -25.873 \| -68.680** \| -39.357 \| 0.174 \| -0.090 \| -0.117” |  |
+
+*Why T3_score_deg_vs_nodeg_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_time_degree — In T1, T versus C on time_spent, for Degree
+
+*No estimate mapped.*
+
+### T1_score_degree — In T1, T versus C on grade_gpt4, for Degree
+
+*No estimate mapped.*
+
+### T1_time_nodegree — In T1, T versus C on time_spent, for No degree
+
+*No estimate mapped.*
+
+### T1_score_nodegree — In T1, T versus C on grade_gpt4, for No degree
+
+*No estimate mapped.*
+
+### T1_time_prof_vs_nonprof — In T1, T versus C on time_spent, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1_time_prof_vs_nonprof_LATE | main | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional | 2SLS |  | 305.279 |  |  |  |  | 1041 | -4.803 | -4.803 | regression_coefficient | seconds | 31.667 |  |  |  |  |  | p. 38 ✓ “Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048” |  |
+| T1_time_prof_vs_nonprof_ITT | robustness | Table S20, col Email Time (1), row Treatment x Professional | ITT |  | 296.63 |  |  |  |  | 1041 | -7.522 | -7.522 | regression_coefficient | seconds | 20.914 |  |  |  |  |  | p. 69 ✓ “Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115” |  |
+| T1_time_prof_vs_nonprof_ITT_weight | robustness | Table S21, col Email Time (1), row Treatment x Professional | ITT weighted |  | 286.139 |  |  |  |  | 1041 | -17.507 | -17.507 | regression_coefficient | seconds | 20.567 |  |  |  |  |  | p. 70 ✓ “Treatment x Professional \| -17.507 \| -63.466* \| -10.098 \| 0.004 \| 0.050 \| -0.251” |  |
+
+*Why T1_time_prof_vs_nonprof_LATE is the main estimate:* The text explicitly states they estimated the local average treatment effect (LATE) using a 2SLS approach as their main model.
+
+### T1_score_prof_vs_nonprof — In T1, T versus C on grade_gpt4, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_score_prof_vs_nonprof_main | main | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional | 2SLS interaction |  | 2.891 |  |  |  |  | 1041 | -0.095 | -0.095 | interaction | points | 0.266 |  |  |  |  |  | p. 38 ✓ “\| Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048 \|” |  |
+| est_T1_score_prof_vs_nonprof_rob | robustness | Table S20, col Email Score (4), row Treatment x Professional | ITT interaction |  | 2.978 |  |  |  |  | 1041 | -0.021 | -0.021 | interaction | points | 0.172 |  |  |  |  |  | p. 69 ✓ “\| Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115 \|” |  |
+
+*Why est_T1_score_prof_vs_nonprof_main is the main estimate:* LATE interaction models are the main specifications
+
+### T2_time_prof_vs_nonprof — In T2, T versus C on time_spent, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T2_time_prof_vs_nonprof_main | main | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional | 2SLS interaction |  | 356.749 |  |  |  |  | 1041 | -43.670 | -43.67 | interaction | seconds | 41.413 |  |  |  |  |  | p. 38 ✓ “\| Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048 \|” |  |
+| est_T2_time_prof_vs_nonprof_rob | robustness | Table S20, col Ass. Time (2), row Treatment x Professional | ITT interaction |  | 348.861 |  |  |  |  | 1041 | -36.356 | -36.356 | interaction | seconds | 27.934 |  |  |  |  |  | p. 69 ✓ “\| Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115 \|” |  |
+
+*Why est_T2_time_prof_vs_nonprof_main is the main estimate:* LATE interaction models are the main specifications
+
+### T2_score_prof_vs_nonprof — In T2, T versus C on grade_gpt4, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T2_score_prof_vs_nonprof_main | main | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional | 2SLS interaction |  | 2.29 |  |  |  |  | 1041 | 0.050 | 0.05 | interaction | points | 0.206 |  |  |  |  |  | p. 38 ✓ “\| Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048 \|” |  |
+| est_T2_score_prof_vs_nonprof_rob | robustness | Table S20, col Ass. Score (5), row Treatment x Professional | ITT interaction |  | 2.313 |  |  |  |  | 1041 | 0.054 | 0.054 | interaction | points | 0.136 |  |  |  |  |  | p. 69 ✓ “\| Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115 \|” |  |
+
+*Why est_T2_score_prof_vs_nonprof_main is the main estimate:* LATE interaction models are the main specifications
+
+### T3_time_prof_vs_nonprof — In T3, T versus C on time_spent, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T3_time_prof_vs_nonprof_main | main | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional | 2SLS interaction |  | 327.921 |  |  |  |  | 1041 | 12.397 | 12.397 | interaction | seconds | 37.703 |  |  |  |  |  | p. 38 ✓ “\| Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048 \|” |  |
+| est_T3_time_prof_vs_nonprof_rob | robustness | Table S20, col Comp. Time (3), row Treatment x Professional | ITT interaction |  | 324.318 |  |  |  |  | 1041 | 11.975 | 11.975 | interaction | seconds | 24.44 |  |  |  |  |  | p. 69 ✓ “\| Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115 \|” |  |
+
+*Why est_T3_time_prof_vs_nonprof_main is the main estimate:* LATE interaction models are the main specifications
+
+### T3_score_prof_vs_nonprof — In T3, T versus C on grade_gpt4, for Professional vs Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T3_score_prof_vs_nonprof_main | main | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional | 2SLS interaction |  | 1.775 |  |  |  |  | 1041 | -0.048 | -0.048 | interaction | points | 0.243 |  |  |  |  |  | p. 38 ✓ “\| Used AI × Professional \| -4.803 \| -43.670 \| 12.397 \| -0.095 \| 0.050 \| -0.048 \|” |  |
+| est_T3_score_prof_vs_nonprof_rob | robustness | Table S20, col Comp. Score (6), row Treatment x Professional | ITT interaction |  | 1.846 |  |  |  |  | 1041 | -0.115 | -0.115 | interaction | points | 0.173 |  |  |  |  |  | p. 69 ✓ “\| Treatment x Professional \| -7.522 \| -36.356 \| 11.975 \| -0.021 \| 0.054 \| -0.115 \|” |  |
+
+*Why est_T3_score_prof_vs_nonprof_main is the main estimate:* LATE interaction models are the main specifications
+
+### T1_time_prof — In T1, T versus C on time_spent, for Professional
+
+*No estimate mapped.*
+
+### T1_score_prof — In T1, T versus C on grade_gpt4, for Professional
+
+*No estimate mapped.*
+
+### T1_time_nonprof — In T1, T versus C on time_spent, for Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_time_nonprof_main | main | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI | 2SLS effect for non-professionals (base term in interaction) |  | 305.279 |  |  |  |  | 1041 | -131.182*** | -131.182 | regression_coefficient | seconds | 26.415 |  |  | *** |  |  | p. 38 ✓ “\| Used AI \| -131.182*** \| -205.098*** \| -109.294*** \| 1.324*** \| 0.604*** \| 2.161*** \|” |  |
+| est_T1_time_nonprof_rob | robustness | Table S20, col Email Time (1), row Treatment | ITT effect for non-professionals (base term) |  | 296.63 |  |  |  |  | 1041 | -84.341*** | -84.341 | regression_coefficient | seconds | 17.176 |  |  | *** |  |  | p. 69 ✓ “\| Treatment \| -84.341*** \| -132.305*** \| -71.796*** \| 0.851*** \| 0.389*** \| 1.420*** \|” |  |
+
+*Why est_T1_time_nonprof_main is the main estimate:* LATE effect corresponds to base term in interaction
+
+### T1_score_nonprof — In T1, T versus C on grade_gpt4, for Non-professional
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_score_nonprof_main | main | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI | 2SLS effect for non-professionals (base term in interaction) |  | 2.891 |  |  |  |  | 1041 | 1.324*** | 1.324 | regression_coefficient | points | 0.222 |  |  | *** |  |  | p. 38 ✓ “\| Used AI \| -131.182*** \| -205.098*** \| -109.294*** \| 1.324*** \| 0.604*** \| 2.161*** \|” |  |
+| est_T1_score_nonprof_rob | robustness | Table S20, col Email Score (4), row Treatment | ITT effect for non-professionals (base term) |  | 2.978 |  |  |  |  | 1041 | 0.851*** | 0.851 | regression_coefficient | points | 0.141 |  |  | *** |  |  | p. 69 ✓ “\| Treatment \| -84.341*** \| -132.305*** \| -71.796*** \| 0.851*** \| 0.389*** \| 1.420*** \|” |  |
+
+*Why est_T1_score_nonprof_main is the main estimate:* LATE effect corresponds to base term in interaction
+
+### T1_ai_use_mobile — In T1, T versus C on ai_use, for Mobile device
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_ai_use_mobile_main | main | Table S12, col Mobile device, row AI: Yes | Cross-classification of treatment group by type of device |  | 5.0 |  |  | 75.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “\| AI: Yes \| 19 (5%) \| 22 (15%) \| 258 (75%) \| 116 (73%) \|” |  |
+
+*Why est_T1_ai_use_mobile_main is the main estimate:* Descriptive comparison of levels
+
+### T1_ai_use_other — In T1, T versus C on ai_use, for Other device
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_ai_use_other_main | main | Table S12, col Other device, row AI: Yes | Cross-classification of treatment group by type of device |  | 15.0 |  |  | 73.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 42 ✓ “\| AI: Yes \| 19 (5%) \| 22 (15%) \| 258 (75%) \| 116 (73%) \|” |  |
+
+*Why est_T1_ai_use_other_main is the main estimate:* Descriptive comparison of levels
+
+### T1_ai_use_15_35 — In T1, T versus C on ai_use, for 15 - 35
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_ai_use_15_35_main | main | Table S16, col Control Non-complier / Treatment Complier, row 15 - 35 | Cross-classification of age by treatment group and compliance status |  | 12.0 |  |  | 84.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “\|  \| 15 - 35 \| 186 (88%) \| 26 (12%) \| 159 (84%) \| 31 (16%) \|” |  |
+
+*Why est_T1_ai_use_15_35_main is the main estimate:* Descriptive comparison of levels
+
+### T1_ai_use_36_50 — In T1, T versus C on ai_use, for 36 - 50
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_ai_use_36_50_main | main | Table S16, col Control Non-complier / Treatment Complier, row 36 - 50 | Cross-classification of age by treatment group and compliance status |  | 5.0 |  |  | 75.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “\|  \| 36 - 50 \| 219 (95%) \| 12 (5%) \| 163 (75%) \| 53 (25%) \|” |  |
+
+*Why est_T1_ai_use_36_50_main is the main estimate:* Descriptive comparison of levels
+
+### T1_ai_use_51p — In T1, T versus C on ai_use, for 51+
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_ai_use_51p_main | main | Table S16, col Control Non-complier / Treatment Complier, row 51+ | Cross-classification of age by treatment group and compliance status |  | 3.0 |  |  | 53.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “\|  \| 51+ \| 91 (97%) \| 3 (3%) \| 52 (53%) \| 46 (47%) \|” |  |
+
+*Why est_T1_ai_use_51p_main is the main estimate:* Descriptive comparison of levels
+
+### T1_time_compliers — In T1, T versus C on time_spent, for Compliers
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_time_compliers_main | main | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Time (1), row Treatment | OLS excluding non-compliers |  | 312.072 |  |  |  |  | 870 | -116.245*** | -116.245 | regression_coefficient | seconds | 10.466 |  |  | *** |  |  | p. 68 ✓ “\| Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989*** \|” |  |
+
+*Why est_T1_time_compliers_main is the main estimate:* Unconditional treatment effects excluding non-compliers is the specification
+
+### T1_score_compliers — In T1, T versus C on grade_gpt4, for Compliers
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_score_compliers_main | main | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Score (4), row Treatment | OLS excluding non-compliers |  | 3.147 |  |  |  |  | 870 | 1.061*** | 1.061 | regression_coefficient | points | 0.084 |  |  | *** |  |  | p. 68 ✓ “\| Treatment \| -116.245*** \| -211.197*** \| -88.204*** \| 1.061*** \| 0.601*** \| 1.989*** \|” |  |
+
+*Why est_T1_score_compliers_main is the main estimate:* Unconditional treatment effects excluding non-compliers is the specification
+
+### T1_time_noncompliers — In T1, T versus C on time_spent, for Non-compliers
+
+*No estimate mapped.*
+
+### T1_score_noncompliers — In T1, T versus C on grade_gpt4, for Non-compliers
+
+*No estimate mapped.*
+
+### T1_cv_professionals — In T1, T versus C on grade_cv, for Professionals
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_cv_professionals_main | main | Table S18, panel Professionals, row Email | Coefficient of variation of task quality |  | 36.407 |  |  | 34.072 |  |  |  |  |  |  |  |  | 0.171 |  | 1.142 |  | p. 67 ✓ “\|  \| Email \| 34.072 \| 36.407 \| 1.142 \| 0.171 \| 39.7 \|” |  |
+
+*Why est_T1_cv_professionals_main is the main estimate:* Descriptive comparison of CVs
+
+### T1_cv_managers — In T1, T versus C on grade_cv, for Managers
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_cv_managers_main | main | Table S18, panel Managers, row Email | Coefficient of variation of task quality |  | 37.462 |  |  | 37.391 |  |  |  |  |  |  |  |  | 0.492 |  | 1.003 |  | p. 67 ✓ “\|  \| Email \| 37.391 \| 37.462 \| 1.003 \| 0.492 \| 27.7 \|” |  |
+
+*Why est_T1_cv_managers_main is the main estimate:* Descriptive comparison of CVs
+
+### T1_cv_clerical — In T1, T versus C on grade_cv, for Clerical & Service
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_cv_clerical_main | main | Table S18, panel Clerical & Service, row Email | Coefficient of variation of task quality |  | 39.273 |  |  | 31.771 |  |  |  |  |  |  |  |  | 0.013 |  | 1.528 |  | p. 67 ✓ “\|  \| Email \| 31.771 \| 39.273 \| 1.528 \| 0.013 \| 22.6 \|” |  |
+
+*Why est_T1_cv_clerical_main is the main estimate:* Descriptive comparison of CVs
+
+### T1_cv_manual — In T1, T versus C on grade_cv, for Manual
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_cv_manual_main | main | Table S18, panel Manual, row Email | Coefficient of variation of task quality |  | 46.716 |  |  | 60.384 |  |  |  |  |  |  |  |  | 0.1 |  | 1.671 |  | p. 67 ✓ “\|  \| Email \| 60.384 \| 46.716 \| 1.671 \| 0.100 \| 6.4 \|” |  |
+
+*Why est_T1_cv_manual_main is the main estimate:* Descriptive comparison of CVs
+
+### T1_cv_other — In T1, T versus C on grade_cv, for Other
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_T1_cv_other_main | main | Table S18, panel Other, row Email | Coefficient of variation of task quality |  | 46.81 |  |  | 25.59 |  |  |  |  |  |  |  |  | 0.009 |  | 3.346 |  | p. 67 ✓ “\|  \| Email \| 25.590 \| 46.810 \| 3.346 \| 0.009 \| 3.7 \|” |  |
+
+*Why est_T1_cv_other_main is the main estimate:* Descriptive comparison of CVs
 
 ### Estimands without a number
 
-- E34: The text states that within-treatment group performance is not affected by type of device used (except in the comprehension task), but no numbers are printed for this outcome and subgroup.
-- E35: The text states that within-treatment group performance is not affected by type of device used (except in the comprehension task), but no numbers are printed for this outcome and subgroup.
-- E73: The paper does not report completion times by device type, only performance scores and compliance rates.
-- E74: The paper does not report completion times by device type, only performance scores and compliance rates.
-- E112: Table S12 reports scores and compliance by device type but does not print completion times. The text merely notes that performance is not affected.
-- E113: Table S12 reports scores and compliance by device type but does not print completion times. The text merely notes that performance is not affected.
+- T1_time_freq: Figure 4 displays the results for frequent users in the email task, but no numbers are printed in the figure and the text only mentions the point estimates for the assessment and comprehension tasks.
+- T1_score_freq: Figure 4 displays the results for frequent users in the email task, but no numbers are printed in the figure and the text only mentions the point estimates for the assessment and comprehension tasks.
+- T1_time_female: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_female: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_male: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_male: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_u40: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_u40: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_40p: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_40p: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_degree: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_degree: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_nodegree: Figure 6 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_score_nodegree: Figure 7 plots subgroup margins but explicitly prints no numerical effect sizes.
+- T1_time_prof: Figure 6 shows point estimates for the Professional subgroup, but no numbers are printed for them in the text or tables.
+- T1_score_prof: Figure 7 shows point estimates for the Professional subgroup, but no numbers are printed for them in the text or tables.
+- T1_time_noncompliers: Figure S7 shows predicted values for non-compliers, but no effect sizes or exact numbers are printed.
+- T1_score_noncompliers: Figure S7 shows predicted values for non-compliers, but no effect sizes or exact numbers are printed.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table S2, Panel A, row 'Used AI': LATE effect of AI use on tasks for Infrequent AI users (the reference group in the interaction model)
-- Table S3, Panel A, row 'Used AI': LATE effect of AI use on tasks for Males (the reference group in the interaction model)
-- Table S4, Panel A, row 'Used AI': LATE effect of AI use on tasks for 40+ (the reference group in the interaction model)
-- Table S5, Panel A, row 'Used AI': LATE effect of AI use on tasks for No Degree (the reference group in the interaction model)
-- Table S6, Panel A, row 'Used AI': LATE effect of AI use on tasks for Non-Professional (the reference group in the interaction model)
-- Table S20, First block, row 'Treatment': ITT effect of AI use on tasks for Infrequent AI users (the reference group in the interaction model)
-- Table S21, Third block, row 'Treatment': ITT effect of AI use on tasks for Males with survey weights (the reference group in the interaction model)
-- Table S25, Panel A, row 'Used AI': LATE effect of AI use on tasks for 50+ (the reference group in the interaction model)
+- Table S10, Rows GPT-4 and R2: Treatment effect on GPT-4 and R2 scores in the inter-coder subsample
+- Table S12, Rows Mean score (SD): Treatment effect on task scores by device type
+- Table S17, Rows Sample 1 to Sample 6: Treatment effect on AI detection scores in sub-samples
+- Table S19, Panel B: ITT interaction with compliance
 
-*Pass c was asked in 3 request(s) of 40, 40, 37 estimands.*
+*Pass c was asked in 3 request(s) of 32, 32, 23 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 9 ✓) |
-| identification_strategy | "random_assignment" (p. 9 ✓) |
+| identification_strategy | "instrumental_variable" (p. 11 ✓) |
 | experimental_design | "across_person" (p. 9 ✓) |
 | unit_of_analysis | "individual" (p. 2 ✓) |
 | data_source | ["experimental_data"] (p. 9 ✓) |
@@ -2253,10 +1873,12 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | period_end_month | 7 |
 | sample_size | 1041 (p. 2 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
+| preregistration_id | "https://osf.io/dgh2u/?view_only=f30331b363c64ab883d9f76ae0565c68" (p. 8 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 9 ✓) |
 | focus_topic | "inequality" (p. 3 ✓) |
 | focus_topic_secondary | ["productivity"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -2264,31 +1886,32 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Email task" |
-| task_label | "editing_feedback" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 11 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
+| task_name | "Email" |
+| task_label | "writing_editing" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 63 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Participants edited a provided draft email." |
+| task_notes | "The email task required respondents to correct grammatical and spelling errors and improve the tone of an email about a workplace dispute." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group" |
+| arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
-| arm_description | "instructed to complete the survey without using ChatGPT" (p. 9 ✓) |
+| arm_description | "Instructed to complete the survey without using ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 9 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -2297,52 +1920,54 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group" |
+| arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
-| arm_description | "incentivized and encouraged to use ChatGPT" (p. 9 ✓) |
+| arm_description | "Incentivized or encouraged to use ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "required" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Assessment task" |
-| task_label | "evaluation_selection" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 11 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
+| task_name | "Assessment" |
+| task_label | "evaluating_classifying" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Evaluating persuasiveness of arguments." |
+| task_notes | "Respondents evaluated the persuasiveness of two texts on universal basic income." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group" |
+| arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
-| arm_description | "instructed to complete the survey without using ChatGPT" (p. 9 ✓) |
+| arm_description | "Instructed to complete the survey without using ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 9 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -2351,52 +1976,54 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group" |
+| arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
-| arm_description | "incentivized and encouraged to use ChatGPT" (p. 9 ✓) |
+| arm_description | "Incentivized or encouraged to use ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "required" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ### Task T3
 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Comprehension task" |
-| task_label | "problem_solving_reasoning" (p. 10 ✓) |
-| soc_major_group | "not_applicable" (p. 11 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
+| task_name | "Comprehension" |
+| task_label | "finding_information" (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "closed" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Adapted from LSAT practice test." |
+| task_notes | "Three short reading comprehension questions about a complex text." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group" |
+| arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 537 (p. 9 ✓) |
-| arm_description | "instructed to complete the survey without using ChatGPT" (p. 9 ✓) |
+| arm_description | "Instructed to complete the survey without using ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 9 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -2405,421 +2032,351 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group" |
+| arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
 | sample_population | "working-age UK residents with a ChatGPT account" (p. 2 ✓) |
-| sample_population_type | "general_population" (p. 10 ✓) |
+| sample_population_type | "general_population" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
 | countries | ["United Kingdom"] (p. 2 ✓) |
 | n_arm | 504 (p. 9 ✓) |
-| arm_description | "incentivized and encouraged to use ChatGPT" (p. 9 ✓) |
+| arm_description | "Incentivized or encouraged to use ChatGPT." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "required" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 324 result row(s) (111 reference-arm rows, 222 marked main). Quotes found: 638/638.
+3 task(s), 6 arm(s), 178 result row(s) (69 reference-arm rows, 138 marked main). Quotes found: 392/392.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Email time spent | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI |
-| T1 | T1 | C | Email time spent | Full sample |  | main | ✓ |  |  |  | -134.010*** | 14.548 | *** | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI |
-| T1 | T1 | C | Email time spent | Full sample |  | supporting |  |  | 182.4 |  |  |  |  | Table S11, col Control \| Treatment, row Email \| Median time |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -89.212*** | 9.79 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -116.245*** | 10.466 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -86.298*** | 9.925 | *** | Table S21, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -89.355*** | 9.892 | *** | Table S22, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -128.419*** | 14.497 | *** | Table S23, panel Panel A: Second stage, col Email Time (1), row Used AI |
-| T1 | T1 | C | Email time spent | Full sample |  | robustness |  |  |  |  | -133.717*** | 14.679 | *** | Table S24, panel Panel A: Second stage, col Email Time (1), row Used AI |
-| T1 | C |  | Email score | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI |
-| T1 | T1 | C | Email score | Full sample |  | main | ✓ |  |  |  | 1.262*** | 0.122 | *** | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI |
-| T1 | T1 | C | Email score | Full sample |  | supporting |  |  | 3.9 | 1.4 |  |  |  | Table S11, col Control \| Treatment, row Email \| Mean score (SD) |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 0.840*** | 0.081 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Email Score (4), row Treatment |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 1.061*** | 0.084 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Score (4), row Treatment |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 0.810*** | 0.082 | *** | Table S21, col Email Score (4), row Treatment |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 0.840*** | 0.081 | *** | Table S22, col Email Score (4), row Treatment |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 1.205*** | 0.123 | *** | Table S23, panel Panel A: Second stage, col Email Score (4), row Used AI |
-| T1 | T1 | C | Email score | Full sample |  | robustness |  |  |  |  | 1.257*** | 0.122 | *** | Table S24, panel Panel A: Second stage, col Email Score (4), row Used AI |
-| T1 | C |  | Email time spent | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user |
-| T1 | T1 | C | Email time spent | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 17.484 | 32.306 |  | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user |
-| T1 | T1 | C | Email time spent | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | 1.307 | 21.64 |  | Table S20, col Email Time (1), row Treatment x GPT frequent |
-| T1 | C |  | Email score | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user |
-| T1 | T1 | C | Email score | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.006 | 0.27 |  | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user |
-| T1 | T1 | C | Email score | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | 0.108 | 0.179 |  | Table S20, col Email Score (4), row Treatment x GPT frequent |
-| T1 | C |  | Email time spent | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female |
-| T1 | T1 | C | Email time spent | Female vs Male |  | main | ✓ |  |  |  | 23.157 | 30.79 |  | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female |
-| T1 | T1 | C | Email time spent | Female vs Male |  | robustness |  |  |  |  | 12.741 | 20.959 |  | Table S20, col Email Time (1), row Treatment x Female |
-| T1 | T1 | C | Email time spent | Female vs Male |  | robustness |  |  |  |  | 6.441 | 22.347 |  | Table S21, col Email Time (1), row Treatment x Female |
-| T1 | C |  | Email score | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female |
-| T1 | T1 | C | Email score | Female vs Male |  | main | ✓ |  |  |  | -0.441 | 0.26 |  | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female |
-| T1 | T1 | C | Email score | Female vs Male |  | robustness |  |  |  |  | -0.270 | 0.173 |  | Table S20, col Email Score (4), row Treatment x Female |
-| T1 | T1 | C | Email score | Female vs Male |  | robustness |  |  |  |  | -0.198 | 0.184 |  | Table S21, col Email Score (4), row Treatment x Female |
-| T1 | C |  | Email time spent | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 |
-| T1 | T1 | C | Email time spent | Under 40 vs 40+ |  | main | ✓ |  |  |  | 36.034 | 29.264 |  | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 |
-| T1 | C |  | Email score | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 |
-| T1 | T1 | C | Email score | Under 40 vs 40+ |  | main | ✓ |  |  |  | 0.079 | 0.246 |  | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 |
-| T1 | C |  | Email time spent | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree |
-| T1 | T1 | C | Email time spent | Degree vs No Degree |  | main | ✓ |  |  |  | -11.028 | 36.303 |  | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree |
-| T1 | T1 | C | Email time spent | Degree vs No Degree |  | robustness |  |  |  |  | -7.644 | 24.451 |  | Table S20, col Email Time (1), row Treatment x Uni |
-| T1 | T1 | C | Email time spent | Degree vs No Degree |  | robustness |  |  |  |  | -25.873 | 22.569 |  | Table S21, col Email Time (1), row Treatment x Uni |
-| T1 | C |  | Email score | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree |
-| T1 | T1 | C | Email score | Degree vs No Degree |  | main | ✓ |  |  |  | 0.215 | 0.303 |  | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree |
-| T1 | T1 | C | Email score | Degree vs No Degree |  | robustness |  |  |  |  | 0.146 | 0.2 |  | Table S20, col Email Score (4), row Treatment x Uni |
-| T1 | T1 | C | Email score | Degree vs No Degree |  | robustness |  |  |  |  | 0.174 | 0.184 |  | Table S21, col Email Score (4), row Treatment x Uni |
-| T1 | C |  | Email time spent | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional |
-| T1 | T1 | C | Email time spent | Professional vs Non-Professional |  | main | ✓ |  |  |  | -4.803 | 31.667 |  | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional |
-| T1 | T1 | C | Email time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | -7.522 | 20.914 |  | Table S20, col Email Time (1), row Treatment x Professional |
-| T1 | T1 | C | Email time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | -17.507 | 20.567 |  | Table S21, col Email Time (1), row Treatment x Professional |
-| T1 | C |  | Email score | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional |
-| T1 | T1 | C | Email score | Professional vs Non-Professional |  | main | ✓ |  |  |  | -0.095 | 0.266 |  | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional |
-| T1 | T1 | C | Email score | Professional vs Non-Professional |  | robustness |  |  |  |  | -0.021 | 0.172 |  | Table S20, col Email Score (4), row Treatment x Professional |
-| T1 | T1 | C | Email score | Professional vs Non-Professional |  | robustness |  |  |  |  | 0.004 | 0.169 |  | Table S21, col Email Score (4), row Treatment x Professional |
-| T1 | C |  | Email time spent | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 |
-| T1 | T1 | C | Email time spent | Under 50 vs 50+ |  | main | ✓ |  |  |  | 115.879* | 45.201 | * | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 |
-| T1 | T1 | C | Email time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | 35.910 | 24.319 |  | Table S20, col Email Time (1), row Treatment × Under 50 |
-| T1 | T1 | C | Email time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | 49.422 | 28.476 |  | Table S21, col Email Time (1), row Treatment × Under 50 |
-| T1 | C |  | Email score | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 |
-| T1 | T1 | C | Email score | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.241 | 0.379 |  | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 |
-| T1 | T1 | C | Email score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.381 | 0.201 |  | Table S20, col Email Score (4), row Treatment × Under 50 |
-| T1 | T1 | C | Email score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.372 | 0.235 |  | Table S21, col Email Score (4), row Treatment × Under 50 |
-| T1 | C |  | Email time spent | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Email Time (1), row Treatment x AI Use |
-| T1 | T1 | C | Email time spent | Complier vs Non-Complier |  | main | ✓ |  |  |  | 28.252 | 29.75 |  | Table S19, panel Panel B: Interaction treatment x compliance, col Email Time (1), row Treatment x AI Use |
-| T1 | C |  | Email score | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Email Score (4), row Treatment x AI Use |
-| T1 | T1 | C | Email score | Complier vs Non-Complier |  | main | ✓ |  |  |  | 2.027*** | 0.239 | *** | Table S19, panel Panel B: Interaction treatment x compliance, col Email Score (4), row Treatment x AI Use |
-| T1 | C |  | Email score coefficient of variation | Full sample |  | reference | ✓ |  | 38.344 |  |  |  |  | Table 2, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Full sample |  | main | ✓ |  | 36.227 |  |  |  | 0.098 | Table 2, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email score coefficient of variation | Professionals |  | reference | ✓ |  | 36.407 |  |  |  |  | Table S18, panel Professionals, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Professionals |  | main | ✓ |  | 34.072 |  |  |  | 0.171 | Table S18, panel Professionals, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email score coefficient of variation | Managers |  | reference | ✓ |  | 37.462 |  |  |  |  | Table S18, panel Managers, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Managers |  | main | ✓ |  | 37.391 |  |  |  | 0.492 | Table S18, panel Managers, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email score coefficient of variation | Clerical & Service |  | reference | ✓ |  | 39.273 |  |  |  |  | Table S18, panel Clerical & Service, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Clerical & Service |  | main | ✓ |  | 31.771 |  |  |  | 0.013 | Table S18, panel Clerical & Service, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email score coefficient of variation | Manual |  | reference | ✓ |  | 46.716 |  |  |  |  | Table S18, panel Manual, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Manual |  | main | ✓ |  | 60.384 |  |  |  | 0.1 | Table S18, panel Manual, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email score coefficient of variation | Other |  | reference | ✓ |  | 46.81 |  |  |  |  | Table S18, panel Other, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | T1 | C | Email score coefficient of variation | Other |  | main | ✓ |  | 25.59 |  |  |  | 0.009 | Table S18, panel Other, col CV Treated \| CV Control \| F-statistic \| p-value, row Email |
-| T1 | C |  | Email task compliance | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email task compliance | Full sample |  | main | ✓ |  |  |  | 0.666*** | 0.022 | *** | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email task compliance | Full sample |  | robustness |  |  |  |  | 0.672*** | 0.022 | *** | Table S23, panel Panel B: First stage, col Email Time (1), row Treatment |
-| T1 | T1 | C | Email task compliance | Full sample |  | robustness |  |  |  |  | 0.668*** | 0.022 | *** | Table S24, panel Panel B: First stage, col Email Time (1), row Treatment |
-| T1 | C |  | Email task compliance | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel B: First stage, col Email Time (1), row Treatment × Frequent AI user |
-| T1 | T1 | C | Email task compliance | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.077 | 0.047 |  | Table S2, panel Panel B: First stage, col Email Time (1), row Treatment × Frequent AI user |
-| T1 | C |  | Email task compliance | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel B: First stage, col Email Time (1), row Treatment × Female |
-| T1 | T1 | C | Email task compliance | Female vs Male |  | main | ✓ |  |  |  | 0.021 | 0.048 |  | Table S3, panel Panel B: First stage, col Email Time (1), row Treatment × Female |
-| T1 | C |  | Email task compliance | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel B: First stage, col Email Time (1), row Treatment × Under 40 |
-| T1 | T1 | C | Email task compliance | Under 40 vs 40+ |  | main | ✓ |  |  |  | 0.054 | 0.044 |  | Table S4, panel Panel B: First stage, col Email Time (1), row Treatment × Under 40 |
-| T1 | C |  | Email task compliance | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel B: First stage, col Email Time (1), row Treatment × Degree |
-| T1 | T1 | C | Email task compliance | Degree vs No Degree |  | main | ✓ |  |  |  | 0.002 | 0.055 |  | Table S5, panel Panel B: First stage, col Email Time (1), row Treatment × Degree |
-| T1 | C |  | Email task compliance | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel B: First stage, col Email Time (1), row Treatment × Professional |
-| T1 | T1 | C | Email task compliance | Professional vs Non-Professional |  | main | ✓ |  |  |  | 0.033 | 0.048 |  | Table S6, panel Panel B: First stage, col Email Time (1), row Treatment × Professional |
-| T1 | C |  | Email task compliance | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel B: First stage, col Email Time (1), row Treatment × Under 50 |
-| T1 | T1 | C | Email task compliance | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.199*** | 0.055 | *** | Table S25, panel Panel B: First stage, col Email Time (1), row Treatment × Under 50 |
-| T1 | C |  | Email task compliance | Mobile device |  | reference | ✓ |  | 5 |  |  |  |  | Table S12, panel Email, col Mobile device, row AI: Yes |
-| T1 | T1 | C | Email task compliance | Mobile device |  | main | ✓ |  | 75 |  |  |  |  | Table S12, panel Email, col Mobile device, row AI: Yes |
-| T1 | C |  | Email task compliance | Other device |  | reference | ✓ |  | 15 |  |  |  |  | Table S12, panel Email, col Other device, row AI: Yes |
-| T1 | T1 | C | Email task compliance | Other device |  | main | ✓ |  | 73 |  |  |  |  | Table S12, panel Email, col Other device, row AI: Yes |
-| T1 | C |  | Email score | Mobile device |  | reference | ✓ |  | 3.1 | 1.2 |  |  |  | Table S12, panel Email, col Mobile device, row Mean score (SD) |
-| T1 | T1 | C | Email score | Mobile device |  | main | ✓ |  | 3.9 | 1.4 |  |  |  | Table S12, panel Email, col Mobile device, row Mean score (SD) |
-| T1 | C |  | Email score | Other device |  | reference | ✓ |  | 3.1 | 1.2 |  |  |  | Table S12, panel Email, col Other device, row Mean score (SD) |
-| T1 | T1 | C | Email score | Other device |  | main | ✓ |  | 3.9 | 1.4 |  |  |  | Table S12, panel Email, col Other device, row Mean score (SD) |
-| T1 | C |  | Email task compliance | Age 15-35 |  | reference | ✓ |  | 88 |  |  |  |  | Table S16, panel Email, col Complier, row 15 - 35 |
-| T1 | T1 | C | Email task compliance | Age 15-35 |  | main | ✓ |  | 84 |  |  |  |  | Table S16, panel Email, col Complier, row 15 - 35 |
-| T1 | C |  | Email task compliance | Age 36-50 |  | reference | ✓ |  | 95 |  |  |  |  | Table S16, panel Email, col Complier, row 36 - 50 |
-| T1 | T1 | C | Email task compliance | Age 36-50 |  | main | ✓ |  | 75 |  |  |  |  | Table S16, panel Email, col Complier, row 36 - 50 |
-| T1 | C |  | Email task compliance | Age 51+ |  | reference | ✓ |  | 97 |  |  |  |  | Table S16, panel Email, col Complier, row 51+ |
-| T1 | T1 | C | Email task compliance | Age 51+ |  | main | ✓ |  | 53 |  |  |  |  | Table S16, panel Email, col Complier, row 51+ |
-| T1 | C |  | Email task Turnitin AI detection score | Full sample |  | reference | ✓ |  | 86.7 |  |  |  |  | Table S17, col Treat. \| Control, row Mean |
-| T1 | T1 | C | Email task Turnitin AI detection score | Full sample |  | main | ✓ |  | 97.8 |  |  |  |  | Table S17, col Treat. \| Control, row Mean |
-| T2 | C |  | Assessment time spent | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
-| T2 | T1 | C | Assessment time spent | Full sample |  | main | ✓ |  |  |  | -234.902*** | 18.99 | *** | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
-| T2 | T1 | C | Assessment time spent | Full sample |  | supporting |  |  | 132.4 |  |  |  |  | Table S11, col Control \| Treatment, row Assessment \| Median time |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -156.995*** | 13.084 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -211.197*** | 13.946 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -156.017*** | 13.113 | *** | Table S21, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -157.988*** | 13.135 | *** | Table S22, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -223.851*** | 18.284 | *** | Table S23, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
-| T2 | T1 | C | Assessment time spent | Full sample |  | robustness |  |  |  |  | -236.270*** | 19.151 | *** | Table S24, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
-| T2 | C |  | Assessment score | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
-| T2 | T1 | C | Assessment score | Full sample |  | main | ✓ |  |  |  | 0.645*** | 0.095 | *** | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
-| T2 | T1 | C | Assessment score | Full sample |  | supporting |  |  | 2.9 | 1.2 |  |  |  | Table S11, row Assessment Mean score (SD) |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.431*** | 0.064 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Ass. Score (5), row Treatment |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.601*** | 0.069 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Ass. Score (5), row Treatment |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.446*** | 0.064 | *** | Table S21, col Ass. Score (5), row Treatment |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.436*** | 0.064 | *** | Table S22, col Ass. Score (5), row Treatment |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.640*** | 0.092 | *** | Table S23, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
-| T2 | T1 | C | Assessment score | Full sample |  | robustness |  |  |  |  | 0.652*** | 0.095 | *** | Table S24, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
-| T2 | C |  | Assessment time spent | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user |
-| T2 | T1 | C | Assessment time spent | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | -19.931 | 42.51 |  | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user |
-| T2 | T1 | C | Assessment time spent | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | -25.266 | 28.927 |  | Table S20, col Ass. Time (2), row Treatment x GPT frequent |
-| T2 | C |  | Assessment score | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user |
-| T2 | T1 | C | Assessment score | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.623** | 0.214 | ** | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user |
-| T2 | T1 | C | Assessment score | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | 0.446*** | 0.141 | *** | Table S20, col Ass. Score (5), row Treatment x GPT frequent |
-| T2 | C |  | Assessment time spent | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female |
-| T2 | T1 | C | Assessment time spent | Female vs Male |  | main | ✓ |  |  |  | 33.796 | 41.507 |  | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female |
-| T2 | T1 | C | Assessment time spent | Female vs Male |  | robustness |  |  |  |  | 30.833 | 28.013 |  | Table S20, col Ass. Time (2), row Treatment x Female |
-| T2 | T1 | C | Assessment time spent | Female vs Male |  | robustness |  |  |  |  | 10.875 | 29.546 |  | Table S21, col Ass. Time (2), row Treatment x Female |
-| T2 | C |  | Assessment score | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female |
-| T2 | T1 | C | Assessment score | Female vs Male |  | main | ✓ |  |  |  | -0.045 | 0.208 |  | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female |
-| T2 | T1 | C | Assessment score | Female vs Male |  | robustness |  |  |  |  | -0.053 | 0.137 |  | Table S20, col Ass. Score (5), row Treatment x Female |
-| T2 | T1 | C | Assessment score | Female vs Male |  | robustness |  |  |  |  | -0.050 | 0.144 |  | Table S21, col Ass. Score (5), row Treatment x Female |
-| T2 | C |  | Assessment time spent | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 |
-| T2 | T1 | C | Assessment time spent | Under 40 vs 40+ |  | main | ✓ |  |  |  | 61.717 | 38.146 |  | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 |
-| T2 | C |  | Assessment score | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 |
-| T2 | T1 | C | Assessment score | Under 40 vs 40+ |  | main | ✓ |  |  |  | -0.010 | 0.19 |  | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 |
-| T2 | C |  | Assessment time spent | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree |
-| T2 | T1 | C | Assessment time spent | Degree vs No Degree |  | main | ✓ |  |  |  | -55.758 | 46.408 |  | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree |
-| T2 | T1 | C | Assessment time spent | Degree vs No Degree |  | robustness |  |  |  |  | -33.169 | 32.513 |  | Table S20, col Ass. Time (2), row Treatment x Uni |
-| T2 | T1 | C | Assessment time spent | Degree vs No Degree |  | robustness |  |  |  |  | -68.680** | 29.637 | ** | Table S21, col Ass. Time (2), row Treatment x Uni |
-| T2 | C |  | Assessment score | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree |
-| T2 | T1 | C | Assessment score | Degree vs No Degree |  | main | ✓ |  |  |  | 0.037 | 0.232 |  | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree |
-| T2 | T1 | C | Assessment score | Degree vs No Degree |  | robustness |  |  |  |  | 0.012 | 0.159 |  | Table S20, col Ass. Score (5), row Treatment x Uni |
-| T2 | T1 | C | Assessment score | Degree vs No Degree |  | robustness |  |  |  |  | -0.090 | 0.144 |  | Table S21, col Ass. Score (5), row Treatment x Uni |
-| T2 | C |  | Assessment time spent | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional |
-| T2 | T1 | C | Assessment time spent | Professional vs Non-Professional |  | main | ✓ |  |  |  | -43.670 | 41.413 |  | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional |
-| T2 | T1 | C | Assessment time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | -36.356 | 27.934 |  | Table S20, col Ass. Time (2), row Treatment x Professional |
-| T2 | T1 | C | Assessment time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | -63.466* | 27.122 | * | Table S21, col Ass. Time (2), row Treatment x Professional |
-| T2 | C |  | Assessment score | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional |
-| T2 | T1 | C | Assessment score | Professional vs Non-Professional |  | main | ✓ |  |  |  | 0.050 | 0.206 |  | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional |
-| T2 | T1 | C | Assessment score | Professional vs Non-Professional |  | robustness |  |  |  |  | 0.054 | 0.136 |  | Table S20, col Ass. Score (5), row Treatment x Professional |
-| T2 | T1 | C | Assessment score | Professional vs Non-Professional |  | robustness |  |  |  |  | 0.050 | 0.132 |  | Table S21, col Ass. Score (5), row Treatment x Professional |
-| T2 | C |  | Assessment time spent | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 50 |
-| T2 | T1 | C | Assessment time spent | Under 50 vs 50+ |  | main | ✓ |  |  |  | 84.392 | 52.484 |  | Table S25, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 50 |
-| T2 | T1 | C | Assessment time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | 25.498 | 32.312 |  | Table S20, col Ass. Time (2), row Treatment × Under 50 |
-| T2 | T1 | C | Assessment time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | 33.810 | 37.501 |  | Table S21, col Ass. Time (2), row Treatment × Under 50 |
-| T2 | C |  | Assessment score | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 50 |
-| T2 | T1 | C | Assessment score | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.067 | 0.263 |  | Table S25, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 50 |
-| T2 | T1 | C | Assessment score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.110 | 0.16 |  | Table S20, col Ass. Score (5), row Treatment × Under 50 |
-| T2 | T1 | C | Assessment score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.099 | 0.184 |  | Table S21, col Ass. Score (5), row Treatment × Under 50 |
-| T2 | C |  | Assessment time spent | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Time (2), row Treatment x AI Use |
-| T2 | T1 | C | Assessment time spent | Complier vs Non-Complier |  | main | ✓ |  |  |  | -17.611 | 43.225 |  | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Time (2), row Treatment x AI Use |
-| T2 | C |  | Assessment score | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Score (5), row Treatment x AI Use |
-| T2 | T1 | C | Assessment score | Complier vs Non-Complier |  | main | ✓ |  |  |  | 1.289*** | 0.214 | *** | Table S19, panel Panel B: Interaction treatment x compliance, col Ass. Score (5), row Treatment x AI Use |
-| T2 | C |  | Assessment score coefficient of variation | Full sample |  | reference | ✓ |  | 35.552 |  |  |  |  | Table 2, row Assessment |
-| T2 | T1 | C | Assessment score coefficient of variation | Full sample |  | main | ✓ |  | 41.525 |  |  |  | 0.0 | Table 2, row Assessment |
-| T2 | C |  | Assessment score coefficient of variation | Professionals |  | reference | ✓ |  | 33.423 |  |  |  |  | Table S18, panel Professionals, row Assess. |
-| T2 | T1 | C | Assessment score coefficient of variation | Professionals |  | main | ✓ |  | 40.196 |  |  |  | 0.004 | Table S18, panel Professionals, row Assess. |
-| T2 | C |  | Assessment score coefficient of variation | Managers |  | reference | ✓ |  | 37.156 |  |  |  |  | Table S18, panel Managers, row Assess. |
-| T2 | T1 | C | Assessment score coefficient of variation | Managers |  | main | ✓ |  | 40.317 |  |  |  | 0.164 | Table S18, panel Managers, row Assess. |
-| T2 | C |  | Assessment score coefficient of variation | Clerical & Service |  | reference | ✓ |  | 36.275 |  |  |  |  | Table S18, panel Clerical & Service, row Assess. |
-| T2 | T1 | C | Assessment score coefficient of variation | Clerical & Service |  | main | ✓ |  | 40.574 |  |  |  | 0.113 | Table S18, panel Clerical & Service, row Assess. |
-| T2 | C |  | Assessment score coefficient of variation | Manual |  | reference | ✓ |  | 39.038 |  |  |  |  | Table S18, panel Manual, row Assess. |
-| T2 | T1 | C | Assessment score coefficient of variation | Manual |  | main | ✓ |  | 56.921 |  |  |  | 0.03 | Table S18, panel Manual, row Assess. |
-| T2 | C |  | Assessment score coefficient of variation | Other |  | reference | ✓ |  | 32.856 |  |  |  |  | Table S18, panel Other, row Assess. |
-| T2 | T1 | C | Assessment score coefficient of variation | Other |  | main | ✓ |  | 31.18 |  |  |  | 0.421 | Table S18, panel Other, row Assess. |
-| T2 | C |  | Assessment task compliance | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment task compliance | Full sample |  | main | ✓ |  |  |  | 0.668*** | 0.022 | *** | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment task compliance | Full sample |  | robustness |  |  |  |  | 0.697*** | 0.021 | *** | Table S23, panel Panel B: First stage, col Ass. Time (2), row Treatment |
-| T2 | T1 | C | Assessment task compliance | Full sample |  | robustness |  |  |  |  | 0.669*** | 0.022 | *** | Table S24, panel Panel B: First stage, col Ass. Time (2), row Treatment |
-| T2 | C |  | Assessment task compliance | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel B: First stage, col Ass. Time (2), row Treatment × Frequent AI user |
-| T2 | T1 | C | Assessment task compliance | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.051 | 0.047 |  | Table S2, panel Panel B: First stage, col Ass. Time (2), row Treatment × Frequent AI user |
-| T2 | C |  | Assessment task compliance | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel B: First stage, col Ass. Time (2), row Treatment × Female |
-| T2 | T1 | C | Assessment task compliance | Female vs Male |  | main | ✓ |  |  |  | -0.037 | 0.047 |  | Table S3, panel Panel B: First stage, col Ass. Time (2), row Treatment × Female |
-| T2 | C |  | Assessment task compliance | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 40 |
-| T2 | T1 | C | Assessment task compliance | Under 40 vs 40+ |  | main | ✓ |  |  |  | 0.052 | 0.043 |  | Table S4, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 40 |
-| T2 | C |  | Assessment task compliance | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel B: First stage, col Ass. Time (2), row Treatment × Degree |
-| T2 | T1 | C | Assessment task compliance | Degree vs No Degree |  | main | ✓ |  |  |  | -0.020 | 0.054 |  | Table S5, panel Panel B: First stage, col Ass. Time (2), row Treatment × Degree |
-| T2 | C |  | Assessment task compliance | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel B: First stage, col Ass. Time (2), row Treatment × Professional |
-| T2 | T1 | C | Assessment task compliance | Professional vs Non-Professional |  | main | ✓ |  |  |  | 0.033 | 0.047 |  | Table S6, panel Panel B: First stage, col Ass. Time (2), row Treatment × Professional |
-| T2 | C |  | Assessment task compliance | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 50 |
-| T2 | T1 | C | Assessment task compliance | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.107* | 0.054 | * | Table S25, panel Panel B: First stage, col Ass. Time (2), row Treatment × Under 50 |
-| T2 | C |  | Assessment task compliance | Mobile device |  | reference | ✓ | 386 | 3.0 |  |  |  |  | Table S12, col Mobile device, row AI: Yes |
-| T2 | T1 | C | Assessment task compliance | Mobile device |  | main | ✓ | 346 | 70.0 |  |  |  |  | Table S12, col Mobile device, row AI: Yes |
-| T2 | C |  | Assessment task compliance | Other device |  | reference | ✓ | 151 | 13.0 |  |  |  |  | Table S12, col Other device, row AI: Yes |
-| T2 | T1 | C | Assessment task compliance | Other device |  | main | ✓ | 158 | 77.0 |  |  |  |  | Table S12, col Other device, row AI: Yes |
-| T2 | C |  | Assessment score | Mobile device |  | reference | ✓ |  | 2.4 | 0.9 |  |  |  | Table S12, col Mobile device, row Mean score (SD) |
-| T2 | T1 | C | Assessment score | Mobile device |  | main | ✓ |  | 2.8 | 1.2 |  |  |  | Table S12, col Mobile device, row Mean score (SD) |
-| T2 | C |  | Assessment score | Other device |  | reference | ✓ |  | 2.4 | 0.8 |  |  |  | Table S12, col Other device, row Mean score (SD) |
-| T2 | T1 | C | Assessment score | Other device |  | main | ✓ |  | 2.9 | 1.2 |  |  |  | Table S12, col Other device, row Mean score (SD) |
-| T2 | C |  | Assessment task compliance | Age 15-35 |  | reference | ✓ |  | 8.0 |  |  |  |  | Table S16, panel Assessment, col 15 - 35, row 15 - 35 |
-| T2 | T1 | C | Assessment task compliance | Age 15-35 |  | main | ✓ |  | 81.0 |  |  |  |  | Table S16, panel Assessment, col 15 - 35, row 15 - 35 |
-| T2 | C |  | Assessment task compliance | Age 36-50 |  | reference | ✓ |  | 4.0 |  |  |  |  | Table S16, panel Assessment, col 36 - 50, row 36 - 50 |
-| T2 | T1 | C | Assessment task compliance | Age 36-50 |  | main | ✓ |  | 71.0 |  |  |  |  | Table S16, panel Assessment, col 36 - 50, row 36 - 50 |
-| T2 | C |  | Assessment task compliance | Age 51+ |  | reference | ✓ |  | 2.0 |  |  |  |  | Table S16, panel Assessment, col 51+, row 51+ |
-| T2 | T1 | C | Assessment task compliance | Age 51+ |  | main | ✓ |  | 59.0 |  |  |  |  | Table S16, panel Assessment, col 51+, row 51+ |
-| T2 | C |  | Assessment task Turnitin AI detection score | Full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Assessment, row Mean |
-| T2 | T1 | C | Assessment task Turnitin AI detection score | Full sample |  | main | ✓ |  | 25.2 |  |  |  |  | Table S17, col Assessment, row Mean |
-| T3 | C |  | Comprehension time spent | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | main | ✓ |  |  |  | -101.230*** | 17.993 | *** | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | supporting |  |  | 212.6 |  |  |  |  | Table S11, row Comprehension Median time |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -63.840*** | 11.439 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Comp.Time (3), row Treatment |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -88.204*** | 12.315 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Comp.Time (3), row Treatment |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -65.938*** | 11.491 | *** | Table S21, col Comp.Time (3), row Treatment |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -64.704*** | 11.51 | *** | Table S22, col Comp.Time (3), row Treatment |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -99.492*** | 17.228 | *** | Table S23, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
-| T3 | T1 | C | Comprehension time spent | Full sample |  | robustness |  |  |  |  | -103.046*** | 18.236 | *** | Table S24, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
-| T3 | C |  | Comprehension score | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
-| T3 | T1 | C | Comprehension score | Full sample |  | main | ✓ |  |  |  | 2.137*** | 0.117 | *** | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
-| T3 | T1 | C | Comprehension score | Full sample |  | supporting |  |  | 3.4 | 1.6 |  |  |  | Table S11, row Comprehension Mean score (SD) |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 1.348*** | 0.081 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 1.989*** | 0.08 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 1.424*** | 0.082 | *** | Table S21, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 1.344*** | 0.081 | *** | Table S22, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 2.149*** | 0.113 | *** | Table S23, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
-| T3 | T1 | C | Comprehension score | Full sample |  | robustness |  |  |  |  | 2.141*** | 0.117 | *** | Table S24, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
-| T3 | C |  | Comprehension time spent | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user |
-| T3 | T1 | C | Comprehension time spent | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | -17.493 | 40.234 |  | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user |
-| T3 | T1 | C | Comprehension time spent | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | -16.657 | 25.34 |  | Table S20, col Comp.Time (3), row Treatment x GPT frequent |
-| T3 | C |  | Comprehension score | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user |
-| T3 | T1 | C | Comprehension score | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.596* | 0.263 |  | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user |
-| T3 | T1 | C | Comprehension score | Frequent vs Infrequent AI user |  | robustness |  |  |  |  | 0.497*** | 0.179 |  | Table S20, col Comp. Score (6), row Treatment x GPT frequent |
-| T3 | C |  | Comprehension time spent | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female |
-| T3 | T1 | C | Comprehension time spent | Female vs Male |  | main | ✓ |  |  |  | 64.484 | 38.598 |  | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female |
-| T3 | T1 | C | Comprehension time spent | Female vs Male |  | robustness |  |  |  |  | 41.309 | 24.471 |  | Table S20, col Comp.Time (3), row Treatment x Female |
-| T3 | T1 | C | Comprehension time spent | Female vs Male |  | robustness |  |  |  |  | 25.519 | 25.883 |  | Table S21, col Comp.Time (3), row Treatment x Female |
-| T3 | C |  | Comprehension score | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female |
-| T3 | T1 | C | Comprehension score | Female vs Male |  | main | ✓ |  |  |  | 0.137 | 0.25 |  | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female |
-| T3 | T1 | C | Comprehension score | Female vs Male |  | robustness |  |  |  |  | 0.069 | 0.174 |  | Table S20, col Comp. Score (6), row Treatment x Female |
-| T3 | T1 | C | Comprehension score | Female vs Male |  | robustness |  |  |  |  | 0.059 | 0.184 |  | Table S21, col Comp. Score (6), row Treatment x Female |
-| T3 | C |  | Comprehension time spent | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 |
-| T3 | T1 | C | Comprehension time spent | Under 40 vs 40+ |  | main | ✓ |  |  |  | 3.525 | 36.502 |  | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 |
-| T3 | C |  | Comprehension score | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 |
-| T3 | T1 | C | Comprehension score | Under 40 vs 40+ |  | main | ✓ |  |  |  | -0.229 | 0.236 |  | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 |
-| T3 | C |  | Comprehension time spent | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree |
-| T3 | T1 | C | Comprehension time spent | Degree vs No Degree |  | main | ✓ |  |  |  | -14.318 | 47.327 |  | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree |
-| T3 | T1 | C | Comprehension time spent | Degree vs No Degree |  | robustness |  |  |  |  | -13.461 | 28.461 |  | Table S20, col Comp.Time (3), row Treatment x Uni |
-| T3 | T1 | C | Comprehension time spent | Degree vs No Degree |  | robustness |  |  |  |  | -39.357 | 25.99 |  | Table S21, col Comp.Time (3), row Treatment x Uni |
-| T3 | C |  | Comprehension score | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree |
-| T3 | T1 | C | Comprehension score | Degree vs No Degree |  | main | ✓ |  |  |  | -0.122 | 0.305 |  | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree |
-| T3 | T1 | C | Comprehension score | Degree vs No Degree |  | robustness |  |  |  |  | 0.030 | 0.201 |  | Table S20, col Comp. Score (6), row Treatment x Uni |
-| T3 | T1 | C | Comprehension score | Degree vs No Degree |  | robustness |  |  |  |  | -0.117 | 0.183 |  | Table S21, col Comp. Score (6), row Treatment x Uni |
-| T3 | C |  | Comprehension time spent | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional |
-| T3 | T1 | C | Comprehension time spent | Professional vs Non-Professional |  | main | ✓ |  |  |  | 12.397 | 37.703 |  | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional |
-| T3 | T1 | C | Comprehension time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | 11.975 | 24.44 |  | Table S20, col Comp.Time (3), row Treatment x Professional |
-| T3 | T1 | C | Comprehension time spent | Professional vs Non-Professional |  | robustness |  |  |  |  | -10.098 | 23.829 |  | Table S21, col Comp.Time (3), row Treatment x Professional |
-| T3 | C |  | Comprehension score | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional |
-| T3 | T1 | C | Comprehension score | Professional vs Non-Professional |  | main | ✓ |  |  |  | -0.048 | 0.243 |  | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional |
-| T3 | T1 | C | Comprehension score | Professional vs Non-Professional |  | robustness |  |  |  |  | -0.115 | 0.173 |  | Table S20, col Comp. Score (6), row Treatment x Professional |
-| T3 | T1 | C | Comprehension score | Professional vs Non-Professional |  | robustness |  |  |  |  | -0.251 | 0.169 |  | Table S21, col Comp. Score (6), row Treatment x Professional |
-| T3 | C |  | Comprehension time spent | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 50 |
-| T3 | T1 | C | Comprehension time spent | Under 50 vs 50+ |  | main | ✓ |  |  |  | 33.710 | 55.443 |  | Table S25, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 50 |
-| T3 | T1 | C | Comprehension time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | -1.975 | 28.41 |  | Table S20, col Comp.Time (3), row Treatment × Under 50 |
-| T3 | T1 | C | Comprehension time spent | Under 50 vs 50+ |  | robustness |  |  |  |  | 6.741 | 33.003 |  | Table S21, col Comp.Time (3), row Treatment × Under 50 |
-| T3 | C |  | Comprehension score | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 50 |
-| T3 | T1 | C | Comprehension score | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.220 |  |  | Table S25, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 50 |
-| T3 | T1 | C | Comprehension score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.514* | 0.202 |  | Table S20, col Comp. Score (6), row Treatment × Under 50 |
-| T3 | T1 | C | Comprehension score | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.552* | 0.235 |  | Table S21, col Comp. Score (6), row Treatment × Under 50 |
-| T3 | C |  | Comprehension time spent | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Comp.Time (3), row Treatment x AI Use |
-| T3 | T1 | C | Comprehension time spent | Complier vs Non-Complier |  | main | ✓ |  |  |  | 91.493** | 38.47 |  | Table S19, panel Panel B: Interaction treatment x compliance, col Comp.Time (3), row Treatment x AI Use |
-| T3 | C |  | Comprehension score | Complier vs Non-Complier |  | reference | ✓ |  |  |  |  |  |  | Table S19, panel Panel B: Interaction treatment x compliance, col Comp. Score (6), row Treatment x AI Use |
-| T3 | T1 | C | Comprehension score | Complier vs Non-Complier |  | main | ✓ |  |  |  | 1.940*** | 0.24 |  | Table S19, panel Panel B: Interaction treatment x compliance, col Comp. Score (6), row Treatment x AI Use |
-| T3 | C |  | Comprehension score coefficient of variation | Full sample |  | reference | ✓ |  | 50.028 |  |  |  |  | Table 2, row Comprehension |
-| T3 | T1 | C | Comprehension score coefficient of variation | Full sample |  | main | ✓ |  | 46.412 |  |  |  | 0.044 | Table 2, row Comprehension |
-| T3 | C |  | Comprehension score coefficient of variation | Professionals |  | reference | ✓ |  | 48.751 |  |  |  |  | Table S18, panel Professionals, row Comp. |
-| T3 | T1 | C | Comprehension score coefficient of variation | Professionals |  | main | ✓ |  | 44.391 |  |  |  | 0.09 | Table S18, panel Professionals, row Comp. |
-| T3 | C |  | Comprehension score coefficient of variation | Managers |  | reference | ✓ |  | 51.613 |  |  |  |  | Table S18, panel Managers, row Comp. |
-| T3 | T1 | C | Comprehension score coefficient of variation | Managers |  | main | ✓ |  | 46.79 |  |  |  | 0.123 | Table S18, panel Managers, row Comp. |
-| T3 | C |  | Comprehension score coefficient of variation | Clerical & Service |  | reference | ✓ |  | 47.075 |  |  |  |  | Table S18, panel Clerical & Service, row Comp. |
-| T3 | T1 | C | Comprehension score coefficient of variation | Clerical & Service |  | main | ✓ |  | 44.325 |  |  |  | 0.263 | Table S18, panel Clerical & Service, row Comp. |
-| T3 | C |  | Comprehension score coefficient of variation | Manual |  | reference | ✓ |  | 44.183 |  |  |  |  | Table S18, panel Manual, row Comp. |
-| T3 | T1 | C | Comprehension score coefficient of variation | Manual |  | main | ✓ |  | 69.474 |  |  |  | 0.012 | Table S18, panel Manual, row Comp. |
-| T3 | C |  | Comprehension score coefficient of variation | Other |  | reference | ✓ |  | 52.98 |  |  |  |  | Table S18, panel Other, row Comp. |
-| T3 | T1 | C | Comprehension score coefficient of variation | Other |  | main | ✓ |  | 44.525 |  |  |  | 0.242 | Table S18, panel Other, row Comp. |
-| T3 | C |  | Comprehension task compliance | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, panel Panel B: First stage, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension task compliance | Full sample |  | main | ✓ |  |  |  | 0.631*** | 0.023 |  | Table S1, panel Panel B: First stage, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension task compliance | Full sample |  | robustness |  |  |  |  | 0.663*** | 0.022 |  | Table S23, panel Panel B: First stage, col Comp. Score (6), row Treatment |
-| T3 | T1 | C | Comprehension task compliance | Full sample |  | robustness |  |  |  |  | 0.628*** | 0.022 |  | Table S24, panel Panel B: First stage, col Comp. Score (6), row Treatment |
-| T3 | C |  | Comprehension task compliance | Frequent vs Infrequent AI user |  | reference | ✓ |  |  |  |  |  |  | Table S2, panel Panel B: First stage, col Comp. Score (6), row Treatment × Frequent AI user |
-| T3 | T1 | C | Comprehension task compliance | Frequent vs Infrequent AI user |  | main | ✓ |  |  |  | 0.057 | 0.048 |  | Table S2, panel Panel B: First stage, col Comp. Score (6), row Treatment × Frequent AI user |
-| T3 | C |  | Comprehension task compliance | Female vs Male |  | reference | ✓ |  |  |  |  |  |  | Table S3, panel Panel B: First stage, col Comp. Score (6), row Treatment × Female |
-| T3 | T1 | C | Comprehension task compliance | Female vs Male |  | main | ✓ |  |  |  | -0.008 | 0.048 |  | Table S3, panel Panel B: First stage, col Comp. Score (6), row Treatment × Female |
-| T3 | C |  | Comprehension task compliance | Under 40 vs 40+ |  | reference | ✓ |  |  |  |  |  |  | Table S4, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 40 |
-| T3 | T1 | C | Comprehension task compliance | Under 40 vs 40+ |  | main | ✓ |  |  |  | 0.106* | 0.044 |  | Table S4, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 40 |
-| T3 | C |  | Comprehension task compliance | Degree vs No Degree |  | reference | ✓ |  |  |  |  |  |  | Table S5, panel Panel B: First stage, col Comp. Score (6), row Treatment × Degree |
-| T3 | T1 | C | Comprehension task compliance | Degree vs No Degree |  | main | ✓ |  |  |  | 0.048 | 0.056 |  | Table S5, panel Panel B: First stage, col Comp. Score (6), row Treatment × Degree |
-| T3 | C |  | Comprehension task compliance | Professional vs Non-Professional |  | reference | ✓ |  |  |  |  |  |  | Table S6, panel Panel B: First stage, col Comp. Score (6), row Treatment × Professional |
-| T3 | T1 | C | Comprehension task compliance | Professional vs Non-Professional |  | main | ✓ |  |  |  | -0.040 | 0.048 |  | Table S6, panel Panel B: First stage, col Comp. Score (6), row Treatment × Professional |
-| T3 | C |  | Comprehension task compliance | Under 50 vs 50+ |  | reference | ✓ |  |  |  |  |  |  | Table S25, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 50 |
-| T3 | T1 | C | Comprehension task compliance | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.187*** | 0.055 |  | Table S25, panel Panel B: First stage, col Comp. Score (6), row Treatment × Under 50 |
-| T3 | C |  | Comprehension task compliance | Mobile device |  | reference | ✓ | 386 | 2 |  |  |  |  | Table S12, panel Comprehension, col Mobile device, row AI: Yes |
-| T3 | T1 | C | Comprehension task compliance | Mobile device |  | main | ✓ | 346 | 67 |  |  |  |  | Table S12, panel Comprehension, col Mobile device, row AI: Yes |
-| T3 | C |  | Comprehension task compliance | Other device |  | reference | ✓ | 151 | 14 |  |  |  |  | Table S12, panel Comprehension, col Other device, row AI: Yes |
-| T3 | T1 | C | Comprehension task compliance | Other device |  | main | ✓ | 158 | 73 |  |  |  |  | Table S12, panel Comprehension, col Other device, row AI: Yes |
-| T3 | C |  | Comprehension score | Mobile device |  | reference | ✓ | 386 | 1.9 | 1.0 |  |  |  | Table S12, panel Comprehension, col Mobile device, row Mean score (SD) |
-| T3 | T1 | C | Comprehension score | Mobile device |  | main | ✓ | 346 | 3.3 | 1.6 |  |  |  | Table S12, panel Comprehension, col Mobile device, row Mean score (SD) |
-| T3 | C |  | Comprehension score | Other device |  | reference | ✓ | 151 | 2.3 | 1.1 |  |  |  | Table S12, panel Comprehension, col Other device, row Mean score (SD) |
-| T3 | T1 | C | Comprehension score | Other device |  | main | ✓ | 158 | 3.6 | 1.5 |  |  |  | Table S12, panel Comprehension, col Other device, row Mean score (SD) |
-| T3 | C |  | Comprehension task compliance | Age 15-35 |  | reference | ✓ | 212 | 8 |  |  |  |  | Table S16, panel Comprehension, col 15 - 35, row 15 - 35 |
-| T3 | T1 | C | Comprehension task compliance | Age 15-35 |  | main | ✓ | 190 | 81 |  |  |  |  | Table S16, panel Comprehension, col 15 - 35, row 15 - 35 |
-| T3 | C |  | Comprehension task compliance | Age 36-50 |  | reference | ✓ | 231 | 5 |  |  |  |  | Table S16, panel Comprehension, col 36 - 50, row 36 - 50 |
-| T3 | T1 | C | Comprehension task compliance | Age 36-50 |  | main | ✓ | 216 | 67 |  |  |  |  | Table S16, panel Comprehension, col 36 - 50, row 36 - 50 |
-| T3 | C |  | Comprehension task compliance | Age 51+ |  | reference | ✓ | 94 | 1 |  |  |  |  | Table S16, panel Comprehension, col 51+, row 51+ |
-| T3 | T1 | C | Comprehension task compliance | Age 51+ |  | main | ✓ | 98 | 50 |  |  |  |  | Table S16, panel Comprehension, col 51+, row 51+ |
-| T3 | C |  | Comprehension task Turnitin AI detection score | Full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Comprehension, row Mean |
-| T3 | T1 | C | Comprehension task Turnitin AI detection score | Full sample |  | main | ✓ |  | 13.5 |  |  |  |  | Table S17, col Comprehension, row Mean |
+| T1 | C |  | Time to complete the task | full sample |  | reference | ✓ |  | 314.465 |  |  |  |  | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | T1 | C | Time to complete the task | full sample |  | main | ✓ |  |  |  | -134.010*** | 14.548 | *** | Table S1, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | T1 | C | Time to complete the task | full sample |  | robustness |  |  |  |  | -89.212*** | 9.79 | *** | Table S19, panel Panel A: Unconditional treatment effects, col Email Time (1), row Treatment |
+| T1 | T1 | C | Time to complete the task | full sample |  | robustness |  |  | 182.4 |  |  |  |  | Table S11, col Treatment, row Median time |
+| T1 | C |  | Answer quality (graded by GPT-4) | full sample |  | reference | ✓ |  | 2.982 |  |  |  |  | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | full sample |  | main | ✓ |  |  |  | 1.262*** | 0.122 | *** | Table S1, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | full sample |  | robustness |  |  | 3.9 | 1.4 |  |  |  | Table S11, col Treatment, row Mean score (SD) |
+| T1 | C |  | Within-task variation in grades | full sample |  | reference | ✓ |  | 38.344 |  |  |  |  | Table 2, col CV Treated, row Email |
+| T1 | T1 | C | Within-task variation in grades | full sample |  | main | ✓ |  | 36.227 |  |  |  | 0.098 | Table 2, col CV Treated, row Email |
+| T1 | C |  | Self-reported ChatGPT use | full sample |  | reference | ✓ |  | 0.076 |  |  |  |  | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment |
+| T1 | T1 | C | Self-reported ChatGPT use | full sample |  | main | ✓ |  |  |  | 0.666*** | 0.022 | *** | Table S1, panel Panel B: First stage, col Email Time (1), row Treatment |
+| T1 | C |  | Turnitin AI detection score | full sample |  | reference | ✓ |  | 86.7 |  |  |  |  | Table S17, col Treat., row Mean |
+| T1 | T1 | C | Turnitin AI detection score | full sample |  | main | ✓ |  | 97.8 |  |  |  |  | Table S17, col Treat., row Mean |
+| T1 | C |  | Answer quality (graded by human R1) | full sample |  | reference | ✓ |  | 3.1 | 1.0 |  |  |  | Table S10, col C, row R1 |
+| T1 | T1 | C | Answer quality (graded by human R1) | full sample |  | main | ✓ |  | 4.0 | 1.2 | 0.9 |  |  | Table S10, col C, row R1 |
+| T1 | C |  | Inter-coder reliability | full sample |  | reference | ✓ |  | 0.545 |  |  |  |  | Table S9, col T, row Email |
+| T1 | T1 | C | Inter-coder reliability | full sample |  | main | ✓ |  | 0.764 |  |  |  |  | Table S9, col T, row Email |
+| T1 | C |  | Time to complete the task | Frequent vs Infrequent |  | reference | ✓ |  | 316.339 |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user |
+| T1 | T1 | C | Time to complete the task | Frequent vs Infrequent |  | main | ✓ |  |  |  | 17.484 | 32.306 |  | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI × Frequent AI user |
+| T1 | T1 | C | Time to complete the task | Frequent vs Infrequent |  | robustness |  |  |  |  | 1.307 | 21.64 |  | Table S20, col Email Time (1), row Treatment x GPT frequent |
+| T1 | C |  | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | reference | ✓ |  | 3.07 |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | main | ✓ |  |  |  | 0.006 | 0.27 |  | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI × Frequent AI user |
+| T1 | C |  | Time to complete the task | Infrequent |  | reference | ✓ |  | 316.339 |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | T1 | C | Time to complete the task | Infrequent |  | main | ✓ |  |  |  | -139.413*** | 18.965 | *** | Table S2, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | C |  | Answer quality (graded by GPT-4) | Infrequent |  | reference | ✓ |  | 3.07 |  |  |  |  | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Infrequent |  | main | ✓ |  |  |  | 1.334*** | 0.158 | *** | Table S2, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | C |  | Time to complete the task | Female vs Male |  | reference | ✓ |  | 315.145 |  |  |  |  | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female |
+| T1 | T1 | C | Time to complete the task | Female vs Male |  | main | ✓ |  |  |  | 23.157 | 30.79 |  | Table S3, panel Panel A: Second stage, col Email Time (1), row Used AI × Female |
+| T1 | T1 | C | Time to complete the task | Female vs Male |  | robustness |  |  |  |  | 12.741 | 20.959 |  | Table S20, col Email Time (1), row Treatment x Female |
+| T1 | C |  | Answer quality (graded by GPT-4) | Female vs Male |  | reference | ✓ |  | 2.877 |  |  |  |  | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | main | ✓ |  |  |  | -0.441 | 0.26 |  | Table S3, panel Panel A: Second stage, col Email Score (4), row Used AI × Female |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | -0.270 | 0.173 |  | Table S20, col Email Score (4), row Treatment x Female |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | -0.198 | 0.184 |  | Table S21, col Email Score (4), row Treatment x Female |
+| T1 | C |  | Time to complete the task | Under 40 vs 40+ |  | reference | ✓ |  | 327.306 |  |  |  |  | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 |
+| T1 | T1 | C | Time to complete the task | Under 40 vs 40+ |  | main | ✓ |  |  |  | 36.034 | 29.264 |  | Table S4, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 40 |
+| T1 | C |  | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | reference | ✓ |  | 3.036 |  |  |  |  | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | main | ✓ |  |  |  | 0.079 | 0.246 |  | Table S4, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 40 |
+| T1 | C |  | Time to complete the task | Under 50 vs 50+ |  | reference | ✓ |  | 359.441 |  |  |  |  | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 |
+| T1 | T1 | C | Time to complete the task | Under 50 vs 50+ |  | main | ✓ |  |  |  | 115.879* | 45.201 |  | Table S25, panel Panel A: Second stage, col Email Time (1), row Used AI × Under 50 |
+| T1 | T1 | C | Time to complete the task | Under 50 vs 50+ |  | robustness |  |  |  |  | 35.910 | 24.319 |  | Table S20, col Email Time (1), row Treatment × Under 50 |
+| T1 | T1 | C | Time to complete the task | Under 50 vs 50+ |  | robustness |  |  |  |  | 49.422 | 28.476 |  | Table S21, col Email Time (1), row Treatment × Under 50 |
+| T1 | C |  | Answer quality (graded by GPT-4) | Under 50 vs 50+ |  | reference | ✓ |  | 3.098 |  |  |  |  | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Under 50 vs 50+ |  | main | ✓ |  |  |  | 0.241 | 0.379 |  | Table S25, panel Panel A: Second stage, col Email Score (4), row Used AI × Under 50 |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.381 | 0.201 |  | Table S20, col Email Score (4), row Treatment × Under 50 |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Under 50 vs 50+ |  | robustness |  |  |  |  | 0.372 | 0.235 |  | Table S21, col Email Score (4), row Treatment × Under 50 |
+| T1 | C |  | Time to complete the task | Degree vs No degree |  | reference | ✓ |  | 305.677 |  |  |  |  | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree |
+| T1 | T1 | C | Time to complete the task | Degree vs No degree |  | main | ✓ |  |  |  | -11.028 | 36.303 |  | Table S5, panel Panel A: Second stage, col Email Time (1), row Used AI × Degree |
+| T1 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -7.644 | 24.451 |  | Table S20, col Email Time (1), row Treatment x Uni |
+| T1 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -25.873 | 22.569 |  | Table S21, col Email Time (1), row Treatment x Uni |
+| T1 | C |  | Answer quality (graded by GPT-4) | Degree vs No degree |  | reference | ✓ |  | 2.896 |  |  |  |  | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | main | ✓ |  |  |  | 0.215 | 0.303 |  | Table S5, panel Panel A: Second stage, col Email Score (4), row Used AI × Degree |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | 0.146 | 0.2 |  | Table S20, col Email Score (4), row Treatment x Uni |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | 0.174 | 0.184 |  | Table S21, col Email Score (4), row Treatment x Uni |
+| T1 | C |  | Time to complete the task | Professional vs Non-professional |  | reference | ✓ |  | 305.279 |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional |
+| T1 | T1 | C | Time to complete the task | Professional vs Non-professional |  | main | ✓ |  |  |  | -4.803 | 31.667 |  | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI × Professional |
+| T1 | T1 | C | Time to complete the task | Professional vs Non-professional |  | robustness |  |  |  |  | -7.522 | 20.914 |  | Table S20, col Email Time (1), row Treatment x Professional |
+| T1 | T1 | C | Time to complete the task | Professional vs Non-professional |  | robustness |  |  |  |  | -17.507 | 20.567 |  | Table S21, col Email Time (1), row Treatment x Professional |
+| T1 | C |  | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | reference | ✓ |  | 2.891 |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | main | ✓ |  |  |  | -0.095 | 0.266 |  | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI × Professional |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | robustness |  |  |  |  | -0.021 | 0.172 |  | Table S20, col Email Score (4), row Treatment x Professional |
+| T1 | C |  | Time to complete the task | Non-professional |  | reference | ✓ |  | 305.279 |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | T1 | C | Time to complete the task | Non-professional |  | main | ✓ |  |  |  | -131.182*** | 26.415 | *** | Table S6, panel Panel A: Second stage, col Email Time (1), row Used AI |
+| T1 | T1 | C | Time to complete the task | Non-professional |  | robustness |  |  |  |  | -84.341*** | 17.176 | *** | Table S20, col Email Time (1), row Treatment |
+| T1 | C |  | Answer quality (graded by GPT-4) | Non-professional |  | reference | ✓ |  | 2.891 |  |  |  |  | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Non-professional |  | main | ✓ |  |  |  | 1.324*** | 0.222 | *** | Table S6, panel Panel A: Second stage, col Email Score (4), row Used AI |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Non-professional |  | robustness |  |  |  |  | 0.851*** | 0.141 | *** | Table S20, col Email Score (4), row Treatment |
+| T1 | C |  | Self-reported ChatGPT use | Mobile device |  | reference | ✓ |  | 5.0 |  |  |  |  | Table S12, col Mobile device, row AI: Yes |
+| T1 | T1 | C | Self-reported ChatGPT use | Mobile device |  | main | ✓ |  | 75.0 |  |  |  |  | Table S12, col Mobile device, row AI: Yes |
+| T1 | C |  | Self-reported ChatGPT use | Other device |  | reference | ✓ |  | 15.0 |  |  |  |  | Table S12, col Other device, row AI: Yes |
+| T1 | T1 | C | Self-reported ChatGPT use | Other device |  | main | ✓ |  | 73.0 |  |  |  |  | Table S12, col Other device, row AI: Yes |
+| T1 | C |  | Self-reported ChatGPT use | 15 - 35 |  | reference | ✓ |  | 12.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 15 - 35 |
+| T1 | T1 | C | Self-reported ChatGPT use | 15 - 35 |  | main | ✓ |  | 84.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 15 - 35 |
+| T1 | C |  | Self-reported ChatGPT use | 36 - 50 |  | reference | ✓ |  | 5.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 36 - 50 |
+| T1 | T1 | C | Self-reported ChatGPT use | 36 - 50 |  | main | ✓ |  | 75.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 36 - 50 |
+| T1 | C |  | Self-reported ChatGPT use | 51+ |  | reference | ✓ |  | 3.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 51+ |
+| T1 | T1 | C | Self-reported ChatGPT use | 51+ |  | main | ✓ |  | 53.0 |  |  |  |  | Table S16, col Control Non-complier / Treatment Complier, row 51+ |
+| T1 | C |  | Time to complete the task | Compliers |  | reference | ✓ |  | 312.072 |  |  |  |  | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Time (1), row Treatment |
+| T1 | T1 | C | Time to complete the task | Compliers |  | main | ✓ |  |  |  | -116.245*** | 10.466 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Time (1), row Treatment |
+| T1 | C |  | Answer quality (graded by GPT-4) | Compliers |  | reference | ✓ |  | 3.147 |  |  |  |  | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Score (4), row Treatment |
+| T1 | T1 | C | Answer quality (graded by GPT-4) | Compliers |  | main | ✓ |  |  |  | 1.061*** | 0.084 | *** | Table S19, panel Panel C: Unconditional treatment effects excluding non-compliers, col Email Score (4), row Treatment |
+| T1 | C |  | Within-task variation in grades | Professionals |  | reference | ✓ |  | 36.407 |  |  |  |  | Table S18, panel Professionals, row Email |
+| T1 | T1 | C | Within-task variation in grades | Professionals |  | main | ✓ |  | 34.072 |  |  |  | 0.171 | Table S18, panel Professionals, row Email |
+| T1 | C |  | Within-task variation in grades | Managers |  | reference | ✓ |  | 37.462 |  |  |  |  | Table S18, panel Managers, row Email |
+| T1 | T1 | C | Within-task variation in grades | Managers |  | main | ✓ |  | 37.391 |  |  |  | 0.492 | Table S18, panel Managers, row Email |
+| T1 | C |  | Within-task variation in grades | Clerical & Service |  | reference | ✓ |  | 39.273 |  |  |  |  | Table S18, panel Clerical & Service, row Email |
+| T1 | T1 | C | Within-task variation in grades | Clerical & Service |  | main | ✓ |  | 31.771 |  |  |  | 0.013 | Table S18, panel Clerical & Service, row Email |
+| T1 | C |  | Within-task variation in grades | Manual |  | reference | ✓ |  | 46.716 |  |  |  |  | Table S18, panel Manual, row Email |
+| T1 | T1 | C | Within-task variation in grades | Manual |  | main | ✓ |  | 60.384 |  |  |  | 0.1 | Table S18, panel Manual, row Email |
+| T1 | C |  | Within-task variation in grades | Other |  | reference | ✓ |  | 46.81 |  |  |  |  | Table S18, panel Other, row Email |
+| T1 | T1 | C | Within-task variation in grades | Other |  | main | ✓ |  | 25.59 |  |  |  | 0.009 | Table S18, panel Other, row Email |
+| T2 | C |  | Time to complete the task | full sample |  | reference | ✓ |  | 368.981 |  |  |  |  | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
+| T2 | T1 | C | Time to complete the task | full sample |  | main | ✓ |  |  |  | -234.902*** | 18.99 | *** | Table S1, panel Panel A: Second stage, col Ass. Time (2), row Used AI |
+| T2 | C |  | Answer quality (graded by GPT-4) | full sample |  | reference | ✓ |  | 2.392 |  |  |  |  | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | full sample |  | main | ✓ |  |  |  | 0.645*** | 0.095 | *** | Table S1, panel Panel A: Second stage, col Ass. Score (5), row Used AI |
+| T2 | C |  | Within-task variation in grades | full sample |  | reference | ✓ |  | 35.552 |  |  |  |  | Table 2, col CV Treated, row Assessment |
+| T2 | T1 | C | Within-task variation in grades | full sample |  | main | ✓ |  | 41.525 |  |  |  | 0.0 | Table 2, col CV Treated, row Assessment |
+| T2 | C |  | Self-reported ChatGPT use | full sample |  | reference | ✓ |  | 0.056 |  |  |  |  | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment |
+| T2 | T1 | C | Self-reported ChatGPT use | full sample |  | main | ✓ |  |  |  | 0.668*** | 0.022 | *** | Table S1, panel Panel B: First stage, col Ass. Time (2), row Treatment |
+| T2 | C |  | Turnitin AI detection score | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Treat., row Mean |
+| T2 | T1 | C | Turnitin AI detection score | full sample |  | main | ✓ |  | 25.2 |  |  |  |  | Table S17, col Treat., row Mean |
+| T2 | C |  | Answer quality (graded by human R1) | full sample |  | reference | ✓ |  | 2.8 | 1.4 |  |  |  | Table S10, col C, row R1 |
+| T2 | T1 | C | Answer quality (graded by human R1) | full sample |  | main | ✓ |  | 3.1 | 1.2 | 0.3 |  |  | Table S10, col C, row R1 |
+| T2 | C |  | Inter-coder reliability | full sample |  | reference | ✓ |  | 0.784 |  |  |  |  | Table S9, col T, row Assessment |
+| T2 | T1 | C | Inter-coder reliability | full sample |  | main | ✓ |  | 0.67 |  |  |  |  | Table S9, col T, row Assessment |
+| T2 | C |  | Time to complete the task | Frequent vs Infrequent |  | reference | ✓ |  | 365.287 |  |  |  |  | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user |
+| T2 | T1 | C | Time to complete the task | Frequent vs Infrequent |  | main | ✓ |  |  |  | -19.931 | 42.51 |  | Table S2, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Frequent AI user |
+| T2 | C |  | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | reference | ✓ |  | 2.457 |  |  |  |  | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | main | ✓ |  |  |  | 0.623** | 0.214 | ** | Table S2, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Frequent AI user |
+| T2 | C |  | Time to complete the task | Female vs Male |  | reference | ✓ |  | 375.628 |  |  |  |  | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female |
+| T2 | T1 | C | Time to complete the task | Female vs Male |  | main | ✓ |  |  |  | 33.796 | 41.507 |  | Table S3, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Female |
+| T2 | T1 | C | Time to complete the task | Female vs Male |  | robustness |  |  |  |  | 30.833 | 28.013 |  | Table S20, col Ass. Time (2), row Treatment x Female |
+| T2 | T1 | C | Time to complete the task | Female vs Male |  | robustness |  |  |  |  | 10.875 | 29.546 |  | Table S21, col Ass. Time (2), row Treatment x Female |
+| T2 | C |  | Answer quality (graded by GPT-4) | Female vs Male |  | reference | ✓ |  | 2.387 |  |  |  |  | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | main | ✓ |  |  |  | -0.045 | 0.208 |  | Table S3, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Female |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | -0.053 | 0.137 |  | Table S20, col Ass. Score (5), row Treatment x Female |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | -0.050 | 0.144 |  | Table S21, col Ass. Score (5), row Treatment x Female |
+| T2 | C |  | Time to complete the task | Under 40 vs 40+ |  | reference | ✓ |  | 391.692 |  |  |  |  | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 |
+| T2 | T1 | C | Time to complete the task | Under 40 vs 40+ |  | main | ✓ |  |  |  | 61.717 | 38.146 |  | Table S4, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Under 40 |
+| T2 | C |  | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | reference | ✓ |  | 2.319 |  |  |  |  | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | main | ✓ |  |  |  | -0.010 | 0.19 |  | Table S4, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Under 40 |
+| T2 | C |  | Time to complete the task | Degree vs No degree |  | reference | ✓ |  | 357.486 |  |  |  |  | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree |
+| T2 | T1 | C | Time to complete the task | Degree vs No degree |  | main | ✓ |  |  |  | -55.758 | 46.408 |  | Table S5, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Degree |
+| T2 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -33.169 | 32.513 |  | Table S20, col Ass. Time (2), row Treatment x Uni |
+| T2 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -68.680** | 29.637 |  | Table S21, col Ass. Time (2), row Treatment x Uni |
+| T2 | C |  | Answer quality (graded by GPT-4) | Degree vs No degree |  | reference | ✓ |  | 2.291 |  |  |  |  | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | main | ✓ |  |  |  | 0.037 | 0.232 |  | Table S5, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Degree |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | 0.012 | 0.159 |  | Table S20, col Ass. Score (5), row Treatment x Uni |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | -0.090 | 0.144 |  | Table S21, col Ass. Score (5), row Treatment x Uni |
+| T2 | C |  | Time to complete the task | Professional vs Non-professional |  | reference | ✓ |  | 356.749 |  |  |  |  | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional |
+| T2 | T1 | C | Time to complete the task | Professional vs Non-professional |  | main | ✓ |  |  |  | -43.670 | 41.413 |  | Table S6, panel Panel A: Second stage, col Ass. Time (2), row Used AI × Professional |
+| T2 | T1 | C | Time to complete the task | Professional vs Non-professional |  | robustness |  |  |  |  | -36.356 | 27.934 |  | Table S20, col Ass. Time (2), row Treatment x Professional |
+| T2 | C |  | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | reference | ✓ |  | 2.29 |  |  |  |  | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | main | ✓ |  |  |  | 0.050 | 0.206 |  | Table S6, panel Panel A: Second stage, col Ass. Score (5), row Used AI × Professional |
+| T2 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | robustness |  |  |  |  | 0.054 | 0.136 |  | Table S20, col Ass. Score (5), row Treatment x Professional |
+| T3 | C |  | Time to complete the task | full sample |  | reference | ✓ |  | 323.082 |  |  |  |  | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
+| T3 | T1 | C | Time to complete the task | full sample |  | main | ✓ |  |  |  | -101.230*** | 17.993 | *** | Table S1, panel Panel A: Second stage, col Comp. Time (3), row Used AI |
+| T3 | C |  | Answer quality (graded by GPT-4) | full sample |  | reference | ✓ |  | 1.909 |  |  |  |  | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | full sample |  | main | ✓ |  |  |  | 2.137*** | 0.117 | *** | Table S1, panel Panel A: Second stage, col Comp. Score (6), row Used AI |
+| T3 | C |  | Within-task variation in grades | full sample |  | reference | ✓ |  | 50.028 |  |  |  |  | Table 2, col CV Treated, row Comprehension |
+| T3 | T1 | C | Within-task variation in grades | full sample |  | main | ✓ |  | 46.412 |  |  |  | 0.044 | Table 2, col CV Treated, row Comprehension |
+| T3 | C |  | Self-reported ChatGPT use | full sample |  | reference | ✓ |  | 0.056 |  |  |  |  | Table S1, panel Panel B: First stage, col Comp. Time (3), row Treatment |
+| T3 | T1 | C | Self-reported ChatGPT use | full sample |  | main | ✓ |  |  |  | 0.631*** | 0.023 | *** | Table S1, panel Panel B: First stage, col Comp. Time (3), row Treatment |
+| T3 | C |  | Turnitin AI detection score | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Treat., row Mean |
+| T3 | T1 | C | Turnitin AI detection score | full sample |  | main | ✓ |  | 13.5 |  |  |  |  | Table S17, col Treat., row Mean |
+| T3 | C |  | Answer quality (graded by human R1) | full sample |  | reference | ✓ |  | 2.4 |  |  |  |  | Table S10, col C, row R1 |
+| T3 | T1 | C | Answer quality (graded by human R1) | full sample |  | main | ✓ |  | 3.5 |  | 1.1 |  |  | Table S10, col C, row R1 |
+| T3 | C |  | Inter-coder reliability | full sample |  | reference | ✓ |  | 0.883 |  |  |  |  | Table S9, col T, row Comprehension |
+| T3 | T1 | C | Inter-coder reliability | full sample |  | main | ✓ |  | 0.958 |  |  |  |  | Table S9, col T, row Comprehension |
+| T3 | C |  | Time to complete the task | Frequent vs Infrequent |  | reference | ✓ |  | 322.157 |  |  |  |  | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user |
+| T3 | T1 | C | Time to complete the task | Frequent vs Infrequent |  | main | ✓ |  |  |  | -17.493 | 40.234 |  | Table S2, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Frequent AI user |
+| T3 | C |  | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | reference | ✓ |  | 2.015 |  |  |  |  | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Frequent vs Infrequent |  | main | ✓ |  |  |  | 0.596* | 0.263 | * | Table S2, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Frequent AI user |
+| T3 | C |  | Time to complete the task | Female vs Male |  | reference | ✓ |  | 330.498 |  |  |  |  | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female |
+| T3 | T1 | C | Time to complete the task | Female vs Male |  | main | ✓ |  |  |  | 64.484 | 38.598 |  | Table S3, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Female |
+| T3 | T1 | C | Time to complete the task | Female vs Male |  | robustness |  |  |  |  | 41.309 | 24.471 |  | Table S20, col Comp. Time (3), row Treatment x Female |
+| T3 | T1 | C | Time to complete the task | Female vs Male |  | robustness |  |  |  |  | 25.519 | 25.883 |  | Table S21, col Comp. Time (3), row Treatment x Female |
+| T3 | C |  | Answer quality (graded by GPT-4) | Female vs Male |  | reference | ✓ |  | 1.884 |  |  |  |  | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | main | ✓ |  |  |  | 0.137 | 0.25 |  | Table S3, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Female |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | 0.069 | 0.174 |  | Table S20, col Comp. Score (6), row Treatment x Female |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Female vs Male |  | robustness |  |  |  |  | 0.059 | 0.184 |  | Table S21, col Comp. Score (6), row Treatment x Female |
+| T3 | C |  | Time to complete the task | Under 40 vs 40+ |  | reference | ✓ |  | 334.533 |  |  |  |  | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 |
+| T3 | T1 | C | Time to complete the task | Under 40 vs 40+ |  | main | ✓ |  |  |  | 3.525 | 36.502 |  | Table S4, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Under 40 |
+| T3 | C |  | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | reference | ✓ |  | 1.844 |  |  |  |  | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Under 40 vs 40+ |  | main | ✓ |  |  |  | -0.229 | 0.236 |  | Table S4, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Under 40 |
+| T3 | C |  | Time to complete the task | Degree vs No degree |  | reference | ✓ |  | 316.082 |  |  |  |  | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree |
+| T3 | T1 | C | Time to complete the task | Degree vs No degree |  | main | ✓ |  |  |  | -14.318 | 47.327 |  | Table S5, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Degree |
+| T3 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -13.461 | 28.461 |  | Table S20, col Comp. Time (3), row Treatment x Uni |
+| T3 | T1 | C | Time to complete the task | Degree vs No degree |  | robustness |  |  |  |  | -39.357 | 25.99 |  | Table S21, col Comp. Time (3), row Treatment x Uni |
+| T3 | C |  | Answer quality (graded by GPT-4) | Degree vs No degree |  | reference | ✓ |  | 1.758 |  |  |  |  | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | main | ✓ |  |  |  | -0.122 | 0.305 |  | Table S5, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Degree |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | 0.030 | 0.201 |  | Table S20, col Comp. Score (6), row Treatment x Uni |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Degree vs No degree |  | robustness |  |  |  |  | -0.117 | 0.183 |  | Table S21, col Comp. Score (6), row Treatment x Uni |
+| T3 | C |  | Time to complete the task | Professional vs Non-professional |  | reference | ✓ |  | 327.921 |  |  |  |  | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional |
+| T3 | T1 | C | Time to complete the task | Professional vs Non-professional |  | main | ✓ |  |  |  | 12.397 | 37.703 |  | Table S6, panel Panel A: Second stage, col Comp. Time (3), row Used AI × Professional |
+| T3 | T1 | C | Time to complete the task | Professional vs Non-professional |  | robustness |  |  |  |  | 11.975 | 24.44 |  | Table S20, col Comp. Time (3), row Treatment x Professional |
+| T3 | C |  | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | reference | ✓ |  | 1.775 |  |  |  |  | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | main | ✓ |  |  |  | -0.048 | 0.243 |  | Table S6, panel Panel A: Second stage, col Comp. Score (6), row Used AI × Professional |
+| T3 | T1 | C | Answer quality (graded by GPT-4) | Professional vs Non-professional |  | robustness |  |  |  |  | -0.115 | 0.173 |  | Table S20, col Comp. Score (6), row Treatment x Professional |
 
-### Checks: 6 failing, 639 warnings
+### Checks: 81 failing, 445 warnings
 
-- **fail** `tasks[2].results[59].effect:effect_value` number_not_in_quote: effect_value = 0.552 does not appear in its quote
-- **fail** `estimates[E1_S11]` duplicate_source_cell: 2 estimates cite the same cell (Table S11, row 0, column 2): E1_S11, E2_S11
-- **fail** `estimates[E30_S12]` duplicate_source_cell: 3 estimates cite the same cell (Table S12, row 2, column 1): E30_S12, E69_1, E108_main
-- **fail** `estimates[E31_S12]` duplicate_source_cell: 3 estimates cite the same cell (Table S12, row 2, column 2): E31_S12, E70_1, E109_main
-- **fail** `estimates[E32_S12]` duplicate_source_cell: 3 estimates cite the same cell (Table S12, row 3, column 1): E32_S12, E71_1, E110_main
-- **fail** `estimates[E33_S12]` duplicate_source_cell: 3 estimates cite the same cell (Table S12, row 3, column 2): E33_S12, E72_1, E111_main
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 314.465 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 2.982 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 38.344 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 0.076 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 86.7 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 3.1 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:sd` number_not_in_quote: sd = 1.0 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 4.0 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:sd` number_not_in_quote: sd = 1.2 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 0.545 does not appear in its quote
+- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 316.339 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 3.07 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 316.339 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 3.07 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 315.145 does not appear in its quote
+- **fail** `tasks[0].results[29].stats:mean` number_not_in_quote: mean = 2.877 does not appear in its quote
+- **fail** `tasks[0].results[33].stats:mean` number_not_in_quote: mean = 327.306 does not appear in its quote
+- **fail** `tasks[0].results[35].stats:mean` number_not_in_quote: mean = 3.036 does not appear in its quote
+- **fail** `tasks[0].results[37].stats:mean` number_not_in_quote: mean = 359.441 does not appear in its quote
+- **fail** `tasks[0].results[41].stats:mean` number_not_in_quote: mean = 3.098 does not appear in its quote
+- **fail** `tasks[0].results[45].stats:mean` number_not_in_quote: mean = 305.677 does not appear in its quote
+- **fail** `tasks[0].results[49].stats:mean` number_not_in_quote: mean = 2.896 does not appear in its quote
+- **fail** `tasks[0].results[53].stats:mean` number_not_in_quote: mean = 305.279 does not appear in its quote
+- **fail** `tasks[0].results[57].stats:mean` number_not_in_quote: mean = 2.891 does not appear in its quote
+- **fail** `tasks[0].results[60].stats:mean` number_not_in_quote: mean = 305.279 does not appear in its quote
+- **fail** `tasks[0].results[63].stats:mean` number_not_in_quote: mean = 2.891 does not appear in its quote
+- **fail** `tasks[0].results[76].stats:mean` number_not_in_quote: mean = 312.072 does not appear in its quote
+- **fail** `tasks[0].results[78].stats:mean` number_not_in_quote: mean = 3.147 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:mean` number_not_in_quote: mean = 368.981 does not appear in its quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 2.392 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:mean` number_not_in_quote: mean = 35.552 does not appear in its quote
+- **fail** `tasks[1].results[6].stats:mean` number_not_in_quote: mean = 0.056 does not appear in its quote
+- **fail** `tasks[1].results[8].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[1].results[10].stats:mean` number_not_in_quote: mean = 2.8 does not appear in its quote
+- **fail** `tasks[1].results[10].stats:sd` number_not_in_quote: sd = 1.4 does not appear in its quote
+- **fail** `tasks[1].results[11].stats:mean` number_not_in_quote: mean = 3.1 does not appear in its quote
+- **fail** `tasks[1].results[11].stats:sd` number_not_in_quote: sd = 1.2 does not appear in its quote
+- **fail** `tasks[1].results[12].stats:mean` number_not_in_quote: mean = 0.784 does not appear in its quote
+- **fail** `tasks[1].results[14].stats:mean` number_not_in_quote: mean = 365.287 does not appear in its quote
+- **fail** `tasks[1].results[16].stats:mean` number_not_in_quote: mean = 2.457 does not appear in its quote
+- **fail** `tasks[1].results[18].stats:mean` number_not_in_quote: mean = 375.628 does not appear in its quote
+- **fail** `tasks[1].results[22].stats:mean` number_not_in_quote: mean = 2.387 does not appear in its quote
+- **fail** `tasks[1].results[26].stats:mean` number_not_in_quote: mean = 391.692 does not appear in its quote
+- **fail** `tasks[1].results[28].stats:mean` number_not_in_quote: mean = 2.319 does not appear in its quote
+- **fail** `tasks[1].results[30].stats:mean` number_not_in_quote: mean = 357.486 does not appear in its quote
+- **fail** `tasks[1].results[34].stats:mean` number_not_in_quote: mean = 2.291 does not appear in its quote
+- **fail** `tasks[1].results[38].stats:mean` number_not_in_quote: mean = 356.749 does not appear in its quote
+- **fail** `tasks[1].results[41].stats:mean` number_not_in_quote: mean = 2.29 does not appear in its quote
+- **fail** `tasks[2].results[0].stats:mean` number_not_in_quote: mean = 323.082 does not appear in its quote
+- **fail** `tasks[2].results[2].stats:mean` number_not_in_quote: mean = 1.909 does not appear in its quote
+- **fail** `tasks[2].results[4].stats:mean` number_not_in_quote: mean = 50.028 does not appear in its quote
+- **fail** `tasks[2].results[6].stats:mean` number_not_in_quote: mean = 0.056 does not appear in its quote
+- **fail** `tasks[2].results[8].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[2].results[10].stats:mean` number_not_in_quote: mean = 2.4 does not appear in its quote
+- **fail** `tasks[2].results[11].stats:mean` number_not_in_quote: mean = 3.5 does not appear in its quote
+- **fail** `tasks[2].results[12].stats:mean` number_not_in_quote: mean = 0.883 does not appear in its quote
+- **fail** `tasks[2].results[14].stats:mean` number_not_in_quote: mean = 322.157 does not appear in its quote
+- **fail** `tasks[2].results[16].stats:mean` number_not_in_quote: mean = 2.015 does not appear in its quote
+- **fail** `tasks[2].results[18].stats:mean` number_not_in_quote: mean = 330.498 does not appear in its quote
+- **fail** `tasks[2].results[22].stats:mean` number_not_in_quote: mean = 1.884 does not appear in its quote
+- **fail** `tasks[2].results[26].stats:mean` number_not_in_quote: mean = 334.533 does not appear in its quote
+- **fail** `tasks[2].results[28].stats:mean` number_not_in_quote: mean = 1.844 does not appear in its quote
+- **fail** `tasks[2].results[30].stats:mean` number_not_in_quote: mean = 316.082 does not appear in its quote
+- **fail** `tasks[2].results[34].stats:mean` number_not_in_quote: mean = 1.758 does not appear in its quote
+- **fail** `tasks[2].results[38].stats:mean` number_not_in_quote: mean = 327.921 does not appear in its quote
+- **fail** `tasks[2].results[41].stats:mean` number_not_in_quote: mean = 1.775 does not appear in its quote
+- **fail** `tasks[0].results[11].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `tasks[0].results[12].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `tasks[1].results[8].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `tasks[1].results[9].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `tasks[2].results[8].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `tasks[2].results[9].outcome_class` not_in_options: 'output' is not a category of outcome_class
+- **fail** `estimates[T1_grade_r1_full_main]` source_cell_mismatch: effect 0.9 is not printed in the cited cell “3.1” (Table S10, row “R1”, column “C”)
+- **fail** `estimates[T2_grade_r1_full_main]` source_cell_mismatch: effect 0.3 is not printed in the cited cell “3.1” (Table S10, row “R1”, column “C”)
+- **fail** `estimates[T3_grade_r1_full_main]` source_cell_mismatch: effect 1.1 is not printed in the cited cell “3.1” (Table S10, row “R1”, column “C”)
+- **fail** `estimates[est_T1_time_nonprof_rob]` source_cell_mismatch: effect -84.341 is not printed in the cited cell “-85.635***” (Table S20, row “Treatment”, column “Email Time (1)”)
+- **fail** `estimates[est_T1_score_nonprof_rob]` source_cell_mismatch: effect 0.851 is not printed in the cited cell “0.819***” (Table S20, row “Treatment”, column “Email Score (4)”)
+- **fail** `estimates[T1_turnitin_full_main]` duplicate_source_cell: 3 estimates cite the same cell (Table S17, row 6, column 1): T1_turnitin_full_main, T2_turnitin_full_main, T3_turnitin_full_main
+- **fail** `estimates[T1_grade_r1_full_main]` duplicate_source_cell: 3 estimates cite the same cell (Table S10, row 2, column 1): T1_grade_r1_full_main, T2_grade_r1_full_main, T3_grade_r1_full_main
+- **fail** `estimates[est_T1_time_nonprof_rob]` se_differs_from_table: se 17.176 but the table prints “(11.717)”
+- **fail** `estimates[est_T1_score_nonprof_rob]` se_differs_from_table: se 0.141 but the table prints “(0.097)”
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 14.548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 9.79 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 870 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 10.466 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 9.79 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 9.925 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 9.892 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 14.497 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 14.679 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:p_value` number_on_page_not_in_quote: p_value = 0.098 is on the cited page but not in the quote
 - **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.081 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 870 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.081 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.123 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.022 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 32.306 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 32.306 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 21.64 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.27 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 21.64 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.27 is on the cited page but not in the quote
 - **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.179 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 18.965 is on the cited page but not in the quote
 - **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 30.79 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 20.959 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.158 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 22.347 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.26 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 30.79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 20.959 is on the cited page but not in the quote
 - **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.173 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.26 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.184 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 29.264 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.246 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 36.303 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 24.451 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 22.569 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.303 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.173 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.184 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 29.264 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.246 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 45.201 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 24.319 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 28.476 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.379 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.201 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:se` number_on_page_not_in_quote: se = 0.235 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:se` number_on_page_not_in_quote: se = 36.303 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 24.451 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 22.569 is on the cited page but not in the quote
+- **warn** `tasks[0].results[50].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[50].effect:se` number_on_page_not_in_quote: se = 0.303 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.2 is on the cited page but not in the quote
+- **warn** `tasks[0].results[52].effect:n_obs` number_on_page_not_in_quote: n_obs = 1027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[52].effect:se` number_on_page_not_in_quote: se = 0.184 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:se` number_on_page_not_in_quote: se = 31.667 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 1041 is on the cited page but not in the quote
 - …

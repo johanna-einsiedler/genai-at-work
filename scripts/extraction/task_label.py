@@ -111,7 +111,7 @@ def cards(rid):
 
 def key_of(a):
     """What two runs must agree on: the kind of entry and, for a single task, the label."""
-    return (a.get("entry_type"), (a.get("task_label") or "").strip() or None)
+    return (a.get("entry_type"), ((a.get("task_label") or "").strip() or None) if a.get("entry_type") == "single_task" else None)
 
 
 def _usage(cache, key, usage):

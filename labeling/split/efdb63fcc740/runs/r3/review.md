@@ -1,6 +1,6 @@
 # Split extraction, a trial — Metacognition and Confidence Dynamics in Advice Taking from Generative AI (efdb63fcc740)
 
-Four passes run 2026-11-17 12:04 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 51,443 input and 15,380 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:26 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 55,545 input and 16,791 output tokens, about $0.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,55 +8,87 @@ Four passes run 2026-11-17 12:04 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Event Planning Task (Study 1) | Participants formulate plans for four different events and have the choice to request or decline advice from a Generative AI system. | 200 participants recruited through Prolific | p. 5 ✓ “We designed an event planning task where participants formulated plans for different events and were offered advice from a GenAI system.” |
-| T2 | Event Planning Task (Study 2) | Participants formulate plans for four events and are randomly assigned to either receive or not receive GenAI advice on the middle two events. | 300 participants recruited through Prolific | p. 23 ✓ “we designed a new experiment where participants were randomly assigned to complete the task in isolation or receive advice from a GenAI.” |
+| T1 | Study 1: Event Planning with Requested Advice | Participants formulated plans for four distinct events (work retreat, office recruitment, camping trip, dinner party) and could choose whether to request advice from a GenAI system for each. Post-task, participants' retrospective confidence and objective performance were analyzed. | 200 participants recruited through Prolific | p. 5 ✓ “In Study 1, participants were given the choice to request or decline advice from the GenAI” |
+| T2 | Study 2: Event Planning with Assigned Advice | Participants formulated plans for four distinct events and were randomly assigned to receive or not receive advice from a GenAI system on the middle two events. Carryover effects were checked on events 1 and 4, which all participants completed unaided. | 300 participants recruited through Prolific | p. 5 ✓ “In Study 2, participants were randomly assigned to receive advice or not.” |
+| T3 | Pooled Studies 1 and 2: Forced vs. Requested Advice | A pooled analysis combining data from Study 1 (where advice exposure was voluntary) and Study 2 (where advice exposure was randomly assigned) to evaluate the impact of advice exposure mode on confidence updates. | 500 participants across Study 1 and Study 2 | p. 32 ✓ “we compared the impact of advice-taking on confidence in the current experiment, where participants were randomly assigned to receive or not receive advice, to that in Study 1” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | none | All Participants (Study 1, Baseline) | Baseline for single-arm descriptive and correlational estimates | All 200 participants in Study 1 | 200 | p. 6 ✓ “A total of 200 participants were recruited through Prolific” | p. 6 ✓ “A total of 200 participants were recruited through Prolific (www.prolific .com) (Palan and Schitter, 2018) in exchange for monetary compensation, in February and March 2024.” |
-| T1 | T1 |  |  | All Participants (Study 1) | Opportunity to obtain information from a Generative AI system | All 200 participants in Study 1 | 200 | p. 6 ✓ “A total of 200 participants were recruited through Prolific” | p. 7 ✓ “Each participant was asked to formulate plans for four events; two concerned work-related occasions, namely a team-building retreat and an office recruitment event” |
-| C2 | T1 | yes | no_ai_concurrent | Declined Advice (Study 1) | Formulated plans without requesting GenAI advice | Participants who chose not to request advice |  |  | p. 17 ✓ “words, those who declined advice had a larger increase in self-confidence after the task, compared to those who requested advice” |
-| T2 | T1 |  |  | Requested Advice (Study 1) | Requested and received advice from a GenAI system | Participants who chose to request advice |  |  | p. 16 ✓ “On trials where advice was requested, participants submitted plans that were highly similar to the GenAI output” |
-| C3 | T2 | yes | no_ai_concurrent | No Advice (Study 2) | Completed the task without receiving GenAI advice | Participants randomly assigned to the no advice condition | 154 | p. 24 ✓ “participants were randomly assigned to the advice condition (N=146) and the no advice condition (N=154).” | p. 24 ✓ “participants were randomly assigned to the advice condition (N=146) and the no advice condition (N=154).” |
-| T3 | T2 |  |  | Advice (Study 2) | Received advice from a GenAI system | Participants randomly assigned to the advice condition | 146 | p. 24 ✓ “participants were randomly assigned to the advice condition (N=146) and the no advice condition (N=154).” | p. 24 ✓ “For participants in the advice condition, advice was provided for the middle events (2 and 3) while on events 1 and 4 there was no advice” |
+| C | T1 | yes | no_ai_concurrent | Declined Advice | Declined to obtain information from the GenAI system | Participants who chose not to request advice |  |  | p. 16 ✓ “participants who declined advice” |
+| T1 | T1 |  |  | Requested Advice | Requested and received advice from the GenAI system | Participants who chose to request advice |  |  | p. 16 ✓ “participants who requested advice” |
+| C2 | T1 | yes | other | Reliance 0.0 | Requested advice but exhibited zero reliance (similarity=0) | Participants who requested advice but did not rely on it |  |  | p. 18 ✓ “CI=[0.55, 0.73]) and those who did not rely on the advice at all (reliance=0.0” |
+| T2 | T1 |  |  | Reliance 0.5 | Requested advice and exhibited partial reliance (similarity=0.5) | Participants who requested advice and relied partially on it |  |  | p. 18 ✓ “was weaker in those who relied partially on the advice (reliance=0.5” |
+| T3 | T1 |  |  | Reliance 1.0 | Requested advice and exhibited heavy reliance (similarity=1.0) | Participants who requested advice and relied heavily on it |  |  | p. 18 ✓ “participants who relied more on the advice (reliance=1.0)” |
+| C3 | T2 | yes | no_ai_concurrent | Assigned No Advice | Randomly assigned to formulate plans without receiving GenAI advice | Participants randomly assigned to the no advice condition | 154 | p. 24 ✓ “the no advice condition (N=154).” | p. 24 ✓ “the no advice condition” |
+| T4 | T2 |  |  | Assigned Advice | Randomly assigned to receive GenAI advice while formulating plans | Participants randomly assigned to the advice condition | 146 | p. 24 ✓ “the advice condition (N=146)” | p. 24 ✓ “the advice condition” |
+| C4 | T2 | yes | other | Lower Reliance | Assigned to receive GenAI advice and exhibited lower reliance | Participants in the advice condition exhibiting lower reliance |  |  | p. 28 ✗ “Analyses of reliance and confidence generally confirmed the results” |
+| T5 | T2 |  |  | Greater Reliance | Assigned to receive GenAI advice and exhibited greater reliance | Participants in the advice condition exhibiting greater reliance |  |  | p. 29 ✓ “participants who relied on the advice to a greater extent” |
+| C5 | T3 | yes | no_ai_concurrent | No Advice (Pooled) | Did not receive GenAI advice, either by choice or assignment | Participants who declined advice in Study 1 or were assigned no advice in Study 2 |  |  | p. 32 ✓ “participants who did not request or receive advice” |
+| T6 | T3 |  |  | Received Advice (Pooled) | Received GenAI advice, either by choice or assignment | Participants who requested advice in Study 1 or were assigned advice in Study 2 |  |  | p. 32 ✓ “participants who requested or received advice” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Advice Requests | % | neutral | behaviour |  | adoption_usage | worker | Recorded by the experimental software based on participant clicks | p. 12 ✓ “advice requests, namely whether participants choose to request advice from the GenAI system” |
-| O2 | Advice Reliance | 0 to 1 scale | neutral | behaviour |  | adoption_usage | worker | Cosine similarity score calculated between the text of the GenAI output and the participant's submitted plan | p. 12 ✓ “advice reliance, namely the extent to which they incorporate the output into their responses, operationalised as the cosine similarity between the GenAI output and the participants’ plan.” |
-| O3 | Retrospective Confidence in Self | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported rating on a scale from 1 (Not confident at all) to 7 (Very confident) | p. 9 ✓ “After submitting their plans, participants answered three questions probing their retrospective confidence. These mirrored the prospective confidence questions, and included confidence in themselves” |
-| O4 | Retrospective Confidence in GenAI | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported rating on a scale from 1 (Not confident at all) to 7 (Very confident) | p. 9 ✓ “After submitting their plans, participants answered three questions probing their retrospective confidence. These mirrored the prospective confidence questions, and included confidence in themselves, confidence in the GenAI” |
-| O5 | Response Verification | % | up | performance | pass_rate | productivity_quality | output | Scored via ChatGPT (model gpt-4) using chain-of-thought prompting | p. 18 ✓ “response verification, namely whether participants included in their plan a critical step that was removed from the advice of the GenAI, unbeknownst to them” |
-| O6 | Response Completeness | count | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Cumulative completeness score computed by ChatGPT based on steps represented in participants' plans | p. 13 ✓ “response completeness, namely how many steps from an ‘ideal’ response were mentioned.” |
-| O7 | Prospective Confidence in Self | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported rating on a scale from 1 (Not confident at all) to 7 (Very confident) | p. 8 ✓ “three questions probing participants’ prospective confidence, including confidence in themselves, confidence in the GenAI, and confidence in GenAI usability” |
-| O8 | Prospective Confidence in GenAI | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported rating on a scale from 1 (Not confident at all) to 7 (Very confident) | p. 8 ✓ “three questions probing participants’ prospective confidence, including confidence in themselves, confidence in the GenAI, and confidence in GenAI usability” |
+| O1 | Advice reliance | cosine similarity | neutral | behaviour |  | adoption_usage | worker | Cosine similarity between the final plan text and the GenAI output | p. 12 ✓ “advice reliance, namely the extent to which they incorporate the output into their responses, operationalised as the cosine similarity between the GenAI output and the participants’ plan.” |
+| O2 | Retrospective confidence in self | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported confidence in own planning ability after submitting the plan | p. 12 ✓ “retrospective confidence in self” |
+| O3 | Retrospective confidence in GenAI | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported confidence in GenAI's information after submitting the plan | p. 12 ✓ “retrospective confidence in GenAI” |
+| O4 | Response verification | proportion | up | performance | pass_rate | productivity_quality | output | Scored via ChatGPT detecting if the critical omitted step was explicitly mentioned | p. 13 ✓ “response verification, namely whether participants included in their plan a critical step that was removed from the advice of the GenAI” |
+| O5 | Response completeness | count | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Scored via ChatGPT checking similarity of individual steps against a model response | p. 13 ✓ “response completeness, namely how many steps from an ‘ideal’ response were mentioned” |
+| O6 | Advice reliance | cosine similarity | neutral | behaviour |  | adoption_usage | worker | Textual similarity between participants' responses and GenAI advice | p. 25 ✓ “(rather than exposure), quantified as the similarity between participants’ responses and the advice they received” |
+| O7 | Retrospective confidence in self | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported confidence in own planning ability after submitting the plan | p. 25 ✓ “retrospective confidence in self” |
+| O8 | Retrospective confidence in GenAI | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported confidence in GenAI's information after submitting the plan | p. 25 ✓ “retrospective confidence in GenAI” |
+| O9 | Response completeness | count | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | Scored via ChatGPT verifying steps against a model plan | p. 26 ✓ “response completeness, operationalized as the number of distinct steps participants mentioned in their responses, out of possible steps from a model answer” |
+| O10 | Response verification | proportion | up | performance | pass_rate | productivity_quality | output | Scored via ChatGPT tracking explicit mention of omitted details | p. 26 ✓ “response verification, namely the proportion of steps mentioned in participants’ responses out of the three critical steps that were removed from the advice of the GenAI” |
+| O11 | Retrospective confidence in self | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported confidence post-task | p. 27 ✓ “predicting retrospective confidence in self from prospective confidence in self, advice exposure, study number, and their interactions” |
+| O12 | Retrospective confidence in GenAI | 1 to 7 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported GenAI confidence post-task | p. 27 ✓ “predicting retrospective confidence in GenAI from prospective confidence in GenAI, advice exposure, study number, and their interactions” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | by prospective confidence in self |  | other |  | Figure 2 | In Event Planning Task (Study 1), All Participants (Study 1) versus All Participants (Study 1, Baseline) on Advice Requests, for by prospective confidence in self | p. 12 ✓ “a binomial regression predicting advice requests (Yes/No) from prospective confidence in self, prospective confidence in the GenAI, and their interaction” |
-| E2 | T1 | T1 vs C | O1 | by prospective confidence in GenAI |  | other |  | Figure 2 | In Event Planning Task (Study 1), All Participants (Study 1) versus All Participants (Study 1, Baseline) on Advice Requests, for by prospective confidence in GenAI | p. 12 ✓ “a binomial regression predicting advice requests (Yes/No) from prospective confidence in self, prospective confidence in the GenAI, and their interaction” |
-| E3 | T1 | T2 vs C | O2 | by prospective confidence in self |  | other |  | Figure 2 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus All Participants (Study 1, Baseline) on Advice Reliance, for by prospective confidence in self | p. 12 ✓ “a linear regression predicting advice reliance (from 0 to 1, on trials in which advice was requested) from prospective confidence in self” |
-| E4 | T1 | T2 vs C | O2 | by prospective confidence in GenAI |  | other |  | Figure 2 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus All Participants (Study 1, Baseline) on Advice Reliance, for by prospective confidence in GenAI | p. 12 ✓ “a linear regression predicting advice reliance (from 0 to 1, on trials in which advice was requested) from prospective confidence in self, prospective confidence in the GenAI” |
-| E5 | T1 | T2 vs C2 | O3 | full sample |  | association |  |  | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in Self | p. 12 ✓ “a linear regression predicting retrospective confidence in self from prospective confidence in self, advice request (Yes/No), and their interaction” |
-| E6 | T1 | T2 vs C2 | O3 | interaction with prospective confidence in self |  | interaction |  | Figure 3, Figure 6 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in Self, for interaction with prospective confidence in self | p. 12 ✓ “a linear regression predicting retrospective confidence in self from prospective confidence in self, advice request (Yes/No), and their interaction” |
-| E7 | T1 | T2 vs C2 | O4 | full sample |  | association |  |  | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in GenAI | p. 12 ✓ “a linear regression predicting retrospective confidence in GenAI from prospective confidence in GenAI, advice request (Yes/No), and their interaction” |
-| E8 | T1 | T2 vs C2 | O4 | interaction with prospective confidence in GenAI |  | interaction |  | Figure 3, Figure 6 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in GenAI, for interaction with prospective confidence in GenAI | p. 12 ✓ “a linear regression predicting retrospective confidence in GenAI from prospective confidence in GenAI, advice request (Yes/No), and their interaction” |
-| E9 | T1 | T2 vs C2 | O5 | full sample |  | association |  | Figure 4 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Response Verification | p. 13 ✓ “a binomial regression predicting the likelihood of including the omitted piece of information from prospective confidence in self, advice request (Yes/No), and their interaction” |
-| E10 | T1 | T2 vs C2 | O6 | interaction with prospective confidence in self |  | interaction |  | Figure 4 | In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Response Completeness, for interaction with prospective confidence in self | p. 13 ✓ “a regression predicting the number of steps mentioned in the response from prospective confidence in self, advice request (Yes/No), and their interaction” |
-| E11 | T2 | T3 vs C3 | O3 | full sample |  | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in Self | p. 25 ✓ “a linear regression predicting retrospective confidence in self from prospective confidence in self, advice exposure, and their interaction” |
-| E12 | T2 | T3 vs C3 | O3 | interaction with prospective confidence in self |  | interaction |  | Figure 5, Figure 6 | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in Self, for interaction with prospective confidence in self | p. 25 ✓ “a linear regression predicting retrospective confidence in self from prospective confidence in self, advice exposure, and their interaction” |
-| E13 | T2 | T3 vs C3 | O4 | full sample |  | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in GenAI | p. 25 ✓ “a linear regression predicting retrospective confidence in GenAI from prospective confidence in GenAI, advice exposure, and their interaction” |
-| E14 | T2 | T3 vs C3 | O4 | interaction with prospective confidence in GenAI |  | interaction |  | Figure 5, Figure 6 | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in GenAI, for interaction with prospective confidence in GenAI | p. 25 ✓ “a linear regression predicting retrospective confidence in GenAI from prospective confidence in GenAI, advice exposure, and their interaction” |
-| E15 | T2 | T3 vs C3 | O7 | full sample | events 1 and 4 (carryover) | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Prospective Confidence in Self, at events 1 and 4 (carryover) | p. 26 ✓ “a linear regression predicting prospective confidence in self from trial number (1 and 4, i.e. pre-task and post-task, respectively), advice exposure (on trials 2 and 3), and their interaction” |
-| E16 | T2 | T3 vs C3 | O8 | full sample | events 1 and 4 (carryover) | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Prospective Confidence in GenAI, at events 1 and 4 (carryover) | p. 26 ✓ “a linear regression predicting prospective confidence in GenAI from trial number (1 and 4, i.e. pre-task and post-task, respectively), advice exposure (on trials 2 and 3), and their interaction” |
-| E17 | T2 | T3 vs C3 | O6 | full sample |  | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Response Completeness | p. 26 ✓ “a linear regression predicting response completeness from prospective confidence in self, advice exposure, and their interaction” |
-| E18 | T2 | T3 vs C3 | O5 | full sample |  | ai_vs_no_ai |  |  | In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Response Verification | p. 26 ✓ “a linear regression predicting the proportion of omitted information included in the response from prospective confidence in self, advice exposure, and their interaction” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | association |  | Figure 2 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Advice reliance | p. 16 ✓ “53% of these responses showing greater than 80% similarity with the advice (compared to only 5% for responses where advice was declined)” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | association |  | Figure 3 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in self | p. 16 ✓ “participants who declined advice being more confident in their own abilities (main effect of advice taking on retrospective confidence in self” |
+| E3 | T1 | T1 vs C | O2 | higher vs lower prospective confidence in self |  | interaction |  | Figure 3 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 17 ✓ “those who declined advice had a larger increase in self-confidence after the task, compared to those who requested advice.” |
+| E4 | T1 | T1 vs C | O3 | full sample |  | association |  | Figure 3 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in GenAI | p. 16 ✓ “participants who requested advice being overall more confident in the GenAI” |
+| E5 | T1 | T1 vs C | O3 | higher vs lower prospective confidence in GenAI |  | interaction |  | Figure 3 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 17 ✓ “those who requested advice had a larger increase in confidence in GenAI, compared to those who declined advice.” |
+| E6 | T1 | T1 vs C | O4 | full sample |  | association |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification | p. 19 ✓ “Participants who did not request advice were more likely to verify the output” |
+| E7 | T1 | T1 vs C | O4 | higher vs lower prospective confidence in self |  | interaction |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification, for higher vs lower prospective confidence in self | p. 19 ✓ “Confidence was unrelated to response verification” |
+| E8 | T1 | T1 vs C | O4 | higher vs lower prospective confidence in GenAI |  | interaction |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification, for higher vs lower prospective confidence in GenAI | p. 19 ✓ “response verification was unrelated to confidence in the GenAI” |
+| E9 | T1 | T1 vs C | O5 | full sample |  | association |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness | p. 20 ✓ “Participants who did not request advice provided overall less detailed plans” |
+| E10 | T1 | T1 vs C | O5 | higher vs lower prospective confidence in self |  | interaction |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness, for higher vs lower prospective confidence in self | p. 20 ✓ “there was a negative relationship between self-confidence and accuracy in participants who requested advice” |
+| E11 | T1 | T1 vs C | O5 | higher vs lower prospective confidence in GenAI |  | interaction |  | Figure 4 | In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness, for higher vs lower prospective confidence in GenAI | p. 20 ✓ “Confidence in the GenAI was instead largely unrelated” |
+| E12 | T1 | T2 vs C2 | O2 | full sample |  | dose |  |  | In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in self | p. 18 ✓ “For confidence in self, there was ... no main effect of advice reliance” |
+| E13 | T1 | T3 vs C2 | O2 | full sample |  | dose |  |  | In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in self | p. 18 ✓ “no main effect of advice reliance” |
+| E14 | T1 | T2 vs C2 | O2 | higher vs lower prospective confidence in self |  | interaction |  |  | In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 18 ✓ “participants who relied more on the advice (reliance=1.0) had a strong correlation... while this relationship was weaker in those who relied partially (reliance=0.5)” |
+| E15 | T1 | T3 vs C2 | O2 | higher vs lower prospective confidence in self |  | interaction |  |  | In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 18 ✓ “but there was an interaction between these factors” |
+| E16 | T1 | T2 vs C2 | O3 | full sample |  | dose |  |  | In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in GenAI | p. 18 ✓ “For confidence in GenAI... a main effect of advice reliance” |
+| E17 | T1 | T3 vs C2 | O3 | full sample |  | dose |  |  | In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in GenAI | p. 18 ✓ “a main effect of advice reliance” |
+| E18 | T1 | T2 vs C2 | O3 | higher vs lower prospective confidence in GenAI |  | interaction |  |  | In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 18 ✓ “interaction between these factors was weak” |
+| E19 | T1 | T3 vs C2 | O3 | higher vs lower prospective confidence in GenAI |  | interaction |  |  | In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 18 ✓ “simple comparisons confirmed a numerical trend” |
+| E20 | T2 | T4 vs C3 | O6 | full sample |  | ai_vs_no_ai |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Advice reliance | p. 28 ✓ “25% of these responses showing greater than 80% similarity with the advice (compared to only 1% for responses where advice was not received).” |
+| E21 | T2 | T4 vs C3 | O7 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in self | p. 27 ✓ “no difference in self-confidence depending on the advice exposure condition (no main effect of advice exposure: p=.999)” |
+| E22 | T2 | T4 vs C3 | O7 | higher vs lower prospective confidence in self |  | interaction |  | Figure 5 | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 27 ✓ “participants who did not receive advice had a strong correlation between prospective and retrospective ratings” |
+| E23 | T2 | T4 vs C3 | O8 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in GenAI | p. 28 ✓ “participants who received advice were retrospectively more confident in the information provided by the GenAI” |
+| E24 | T2 | T4 vs C3 | O8 | higher vs lower prospective confidence in GenAI |  | interaction |  | Figure 5 | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 28 ✓ “the correlation between prospective and retrospective ratings was stronger in participants who were randomly assigned to not receive advice” |
+| E25 | T2 | T4 vs C3 | O9 | full sample |  | ai_vs_no_ai |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness | p. 29 ✓ “participants who did not receive advice provided overall less detailed plans” |
+| E26 | T2 | T4 vs C3 | O9 | higher vs lower prospective confidence in self |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness, for higher vs lower prospective confidence in self | p. 31 ✓ “no interaction between confidence in self and advice exposure on accuracy” |
+| E27 | T2 | T4 vs C3 | O9 | higher vs lower prospective confidence in GenAI |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness, for higher vs lower prospective confidence in GenAI | p. 31 ✓ “accuracy however was unrelated to confidence in GenAI” |
+| E28 | T2 | T4 vs C3 | O10 | full sample |  | ai_vs_no_ai |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification | p. 31 ✓ “Participants who were not exposed to advice were more likely to include in their plan omitted pieces of information compared to participants who were randomly assigned to receive advice” |
+| E29 | T2 | T4 vs C3 | O10 | higher vs lower prospective confidence in self |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification, for higher vs lower prospective confidence in self | p. 31 ✓ “There was no interaction between advice exposure and self-confidence” |
+| E30 | T2 | T4 vs C3 | O10 | higher vs lower prospective confidence in GenAI |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification, for higher vs lower prospective confidence in GenAI | p. 19 ✓ “confidence did not mediate this effect” |
+| E31 | T2 | T5 vs C4 | O7 | full sample |  | dose |  |  | In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in self | p. 29 ✓ “higher retrospective confidence in participants who... relied on the advice to a greater extent” |
+| E32 | T2 | T5 vs C4 | O7 | higher vs lower prospective confidence in self |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 29 ✓ “revealed no interaction between advice reliance and prospective confidence” |
+| E33 | T2 | T5 vs C4 | O8 | full sample |  | dose |  |  | In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in GenAI | p. 29 ✓ “higher retrospective confidence in participants who... relied on the advice to a greater extent” |
+| E34 | T2 | T5 vs C4 | O8 | higher vs lower prospective confidence in GenAI |  | interaction |  |  | In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 29 ✓ “revealed no interaction between advice reliance and prospective confidence” |
+| E35 | T3 | T6 vs C5 | O11 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self | p. 35 ✓ “retrospective confidence was now weaker in participants who did not receive advice” |
+| E36 | T3 | T6 vs C5 | O11 | higher vs lower prospective confidence in self |  | interaction |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self, for higher vs lower prospective confidence in self | p. 32 ✓ “interaction between advice exposure and prospective confidence” |
+| E37 | T3 | T6 vs C5 | O11 | Study 1 (Requested) vs Study 2 (Forced) |  | interaction |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self, for Study 1 (Requested) vs Study 2 (Forced) | p. 32 ✓ “retrospective confidence was highest for those who declined advice in Study 1 ... compared to those who requested ... received” |
+| E38 | T3 | T6 vs C5 | O12 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI | p. 34 ✓ “confidence in GenAI was higher in participants who requested or received advice” |
+| E39 | T3 | T6 vs C5 | O12 | higher vs lower prospective confidence in GenAI |  | interaction |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI | p. 35 ✓ “no interaction between advice exposure and prospective confidence” |
+| E40 | T3 | T6 vs C5 | O12 | Study 1 (Requested) vs Study 2 (Forced) |  | interaction |  | Figure 6 | In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI, for Study 1 (Requested) vs Study 2 (Forced) | p. 35 ✓ “no interaction between advice-taking and experiment number” |
 
 ## b. The exhibits as printed
 
@@ -283,8 +315,8 @@ Numbers found on the page: 1/1.
 - p. 27 ✓ “Importantly, there was also an interaction between these factors (B=-0.11, SE=0.05, t(531)=-2.04, p=.042; Figure 5A): participants who did not receive advice had a strong correlation between prospective and retrospective ratings (slope=0.79, SE=0.04, CI=[0.72, 0.87]), while this correlation was weaker in those who did receive advice (slope=0.68, SE=0.04, CI=[0.61, 0.76]).” — Interaction between prospective self-confidence and forced advice exposure.
 - p. 28 ✓ “Participants who were more confident in the GenAI prior to the task were also more confident after the task (main effect of prospective confidence in GenAI: B=0.74, SE=0.05, t(409)=16.02, p<.001), and participants who received advice were retrospectively more confident in the information provided by the GenAI (main effect of advice taking: B=0.24, SE=0.06, t(250)=3.83, p<.001).” — Main effects on retrospective GenAI confidence in Study 2.
 - p. 28 ✓ “Importantly, there was also an interaction between these factors (B=-0.14, SE=0.06, t(437)=-2.20, p=.028; Figure 5B): the correlation between prospective and retrospective ratings was stronger in participants who were randomly assigned to not receive advice (slope=0.74, SE=0.05, CI=[0.65, 0.83]) compared to those who did receive the advice (slope=0.60, SE=0.04, CI=[0.52, 0.69]).” — Interaction between prospective GenAI confidence and forced advice exposure.
-- p. 28 ✓ “As for advice reliance, plans submitted after receiving advice were highly similar to the GenAI output, with 25% of these responses showing greater than 80% similarity with the advice (compared to only 1% for responses where advice was not received” — Cosine similarity distribution of responses relative to GenAI output in Study 2.
-- p. 29 ✓ “erally confirmed the results of advice exposure, with higher retrospective confidence in participants who were more confident prospectively (confidence in self: B=0.72, SE=0.11, t(239)=6.54, p<.001; confidence in GenAI: B=0.68, SE=0.12, t(267)=5.94, p<.001” — Main effect of prospective confidence on retrospective confidence controlling for reliance.
+- p. 28 ✓ “On trials where advice was requested, plans submitted after receiving advice were highly similar to the GenAI output, with 25% of these responses showing greater than 80% similarity with the advice (compared to only 1% for responses where advice was not received).” — Cosine similarity distribution of responses relative to GenAI output in Study 2.
+- p. 29 ✓ “Analyses of reliance and confidence generally confirmed the results of advice exposure, with higher retrospective confidence in participants who were more confident prospectively (confidence in self: B=0.72, SE=0.11, t(239)=6.54, p<.001; confidence in GenAI: B=0.68, SE=0.12, t(267)=5.94, p<.001)...” — Main effect of prospective confidence on retrospective confidence controlling for reliance.
 - p. 29 ✓ “...and in participants who relied on the advice to a greater extent (confidence in self: B=0.36, SE=0.18, t(172)=2.01, p=.046; confidence in GenAI: B=0.86, SE=0.20, t(157)=4.37, p<.001).” — Main effect of advice reliance on retrospective confidence.
 - p. 29 ✓ “Self-confidence overall decreased over the course of the experiment (main effect of trial number: B=-0.06, SE=0.03, t(297)=-2.57, p=.011), but advice exposure did not impact self-confidence (no main effect of advice exposure, p=.641; and no interaction, p=.997).” — Carryover effect of trial number and advice exposure on prospective self-confidence.
 - p. 29 ✓ “On trials where advice exposure was manipulated (events 2 and 3), participants who did not receive advice provided overall less detailed plans (mean % points included=43.50%, SE=1.68) compared to those who did receive advice (mean score=55.50, SE=1.95).” — Response completeness scores conditional on forced advice exposure.
@@ -294,7 +326,7 @@ Numbers found on the page: 1/1.
 - p. 30 ✓ “...especially in participants who did not receive advice (slope=0.74, SE=0.05, CI=[0.65, 0.83]), compared to those who did receive advice (slope=0.59, SE=0.04, CI=[0.51, 0.68]; interaction B=-0.15, SE=0.06, t(441)=-2.33, p=.020).” — Interaction between forced advice exposure and prospective GenAI confidence.
 - p. 30 ✓ “Prospective confidence in self was related to higher accuracy (main effect of response completeness: B=0.43, SE=0.17, t(562)=2.55, p=.011) and decreased over the course of the experiment (main effect of event number: B=-0.06, SE=0.03, t(301)=-2.19, p=.029), regardless of advice exposure condition (main effect p=.731; interaction p=.842).” — Predictors of prospective self-confidence across events.
 - p. 30 ✓ “Participants who were more confident in themselves prior to the task provided more complete responses (main effect of prospective confidence in self: B=0.03, SE=0.01, t(585)=2.18, p=.030).” — Effect of prospective self-confidence on response completeness.
-- p. 31 ✓ “ingontheadviceexposurecondition(maineffectofadviceexposure: B=0.12, SE=0.02, t(295)=5.57, p<.001), with participants who received advice being more accurate than those who did not, likely due to heavy reliance on the detailed advice” — Effect of forced advice exposure on response completeness.
+- p. 31 ✓ “Completeness also differed depending on the advice exposure condition (main effect of advice exposure: B=0.12, SE=0.02, t(295)=5.57, p<.001), with participants who received advice being more accurate than those who did not, likely due to heavy reliance on the detailed advice.” — Effect of forced advice exposure on response completeness.
 - p. 31 ✓ “The analyses of confidence in GenAI revealed again a main effect of advice, with participants who received advice being more accurate (main effect of advice taking: B=0.12, SE=0.02, t(296)=5.75, p<.001); accuracy however was unrelated to confidence in GenAI (no main effect of confidence in GenAI, p=.356; no interaction, p=.241).” — Effect of advice exposure on accuracy controlling for GenAI confidence.
 - p. 31 ✓ “Participants who were not exposed to advice were more likely to include in their plan omitted pieces of information compared to participants who were randomly assigned to receive advice (24.68 vs. 17.92% of the omitted steps included in the final responses; X2(1)=11.80, p<.001).” — Comparison of response verification across forced advice exposure conditions.
 - p. 31 ✓ “Participants who were more confident in themselves were also more likely to include omitted information (B=0.05, SE=0.02, t(594)=3.07, p=.002).” — Effect of self-confidence on likelihood to include omitted information.
@@ -313,235 +345,355 @@ Numbers found on the page: 1/1.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Event Planning Task (Study 1), All Participants (Study 1) versus All Participants (Study 1, Baseline) on Advice Requests, for by prospective confidence in self
+### E1 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Advice reliance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_1 | main | text | Binomial regression predicting advice requests from prospective confidence |  |  |  |  |  |  |  | B=-1.68 | -1.68 | regression_coefficient |  | 0.32 |  | 0.001 | <.001 | z=-5.17 |  | p. 14 ✓ “Those who were more confident in their own planning abilities instead were less likely to request advice (main effect of confidence in self: B=-1.68, SE=0.32, z=-5.17, p<.001; Figure 2B, left panel)...” |  |
+| est_E1 | main | text | Comparison of proportions of plans showing >80% similarity |  | 5.0 |  |  | 53.0 |  |  |  |  | mean_difference | percentage points |  |  |  |  |  |  | p. 16 ✓ “with 53% of these responses showing greater than 80% similarity with the advice” |  |
 
-*Why E1_1 is the main estimate:* Primary result predicting advice requests in Study 1.
+*Why est_E1 is the main estimate:* The only quantitative estimate comparing the two arms on this outcome in the text.
 
-### E2 — In Event Planning Task (Study 1), All Participants (Study 1) versus All Participants (Study 1, Baseline) on Advice Requests, for by prospective confidence in GenAI
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_1 | main | text | Binomial regression predicting advice requests from prospective confidence |  |  |  |  |  |  |  | B=1.64 | 1.64 | regression_coefficient |  | 0.27 |  | 0.001 | <.001 | z=6.15 |  | p. 14 ✓ “Participants who were more confident in the GenAI were more likely to request advice (main effect of confidence in GenAI: B=1.64, SE=0.27, z=6.15, p<.001; Figure 2B, right panel).” |  |
-
-*Why E2_1 is the main estimate:* Primary result predicting advice requests in Study 1.
-
-### E3 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus All Participants (Study 1, Baseline) on Advice Reliance, for by prospective confidence in self
+### E2 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in self
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_1 | main | text | Linear regression predicting advice reliance from prospective confidence |  |  |  |  |  |  |  | B=-0.03 | -0.03 | regression_coefficient |  | 0.01 |  | 0.001 | <.001 | t(377)=-4.71 |  | p. 16 ✓ “Overall, advice reliance mirrored the results of advice requests: participants who were more confident in their own planning abilities relied on the advice to a lesser extent (main effect of confidence in self: B=-0.03, SE=0.01, t(377)=-4.71, p<.001; Figure 2D, left panel)...” |  |
+| est_E2 | main | text | Linear mixed model with z-scored confidence |  |  |  |  |  |  |  | -0.19 | -0.19 | regression_coefficient | SDs | 0.06 |  | 0.002 | .002 | t(622)=-3.04 | participant and event | p. 16 ✓ “main effect of advice taking on retrospective confidence in self: B=-0.19, SE=0.06, t(622)=-3.04, p=.002” |  |
 
-*Why E3_1 is the main estimate:* Primary result predicting advice reliance in Study 1.
+*Why est_E2 is the main estimate:* Primary estimate provided in the text for this main effect.
 
-### E4 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus All Participants (Study 1, Baseline) on Advice Reliance, for by prospective confidence in GenAI
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_1 | main | text | Linear regression predicting advice reliance from prospective confidence |  |  |  |  |  |  |  | B=0.02 | 0.02 | regression_coefficient |  | 0.01 |  | 0.008 | .008 | t(544)=2.68 |  | p. 16 ✓ “...while those who were more confident in the GenAI relied on the advice to a greater extent (main effect of confidence in GenAI: B=0.02, SE=0.01, t(544)=2.68, p=.008; Figure 2D, right panel), with no interaction between these measures of confidence (p=.112).” |  |
-
-*Why E4_1 is the main estimate:* Primary result predicting advice reliance in Study 1.
-
-### E5 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in Self
+### E3 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in self, for higher vs lower prospective confidence in self
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_1 | main | text | Linear regression predicting retrospective confidence from advice taking |  |  |  |  |  |  |  | B=-0.19 | -0.19 | regression_coefficient |  | 0.06 |  | 0.002 | .002 | t(622)=-3.04 |  | p. 16 ✓ “Retrospective confidence was also overall related to decisions to take advice, with participants who declined advice being more confident in their own abilities (main effect of advice taking on retrospective confidence in self: B=-0.19, SE=0.06, t(622)=-3.04, p=.002)...” |  |
+| est_E3 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | 0.19 | 0.19 | regression_coefficient | SDs | 0.07 |  | 0.004 | .004 | t(723)=2.87 | participant and event | p. 17 ✓ “interaction B=0.19, SE=0.07, t(723)=2.87, p=.004” |  |
 
-*Why E5_1 is the main estimate:* Primary result evaluating the main effect of advice taking on retrospective confidence.
+*Why est_E3 is the main estimate:* Primary estimate for the interaction effect in the text.
 
-### E6 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in Self, for interaction with prospective confidence in self
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_1 | main | text | Interaction between advice request and prospective confidence in self |  |  |  |  |  |  |  | B=0.19 | 0.19 | interaction |  | 0.07 |  | 0.004 | .004 | t(723)=2.87 |  | p. 17 ✓ “For confidence in self, participants who requested advice had a strong correlation between prospective and retrospective ratings (slope=0.75, SE=0.03, CI=[0.69, 0.80]), while this correlation was weaker in those who declined advice (slope=0.55, SE=0.06, CI=[0.43, 0.68]; interaction B=0.19, SE=0.07, t(723)=2.87, p=.004; Figure 3A).” |  |
-
-*Why E6_1 is the main estimate:* Primary interaction result in Study 1 for retrospective self-confidence.
-
-### E7 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in GenAI
+### E4 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in GenAI
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_1 | main | text | Linear regression predicting retrospective confidence in GenAI from advice taking |  |  |  |  |  |  |  | B=0.44 | 0.44 | regression_coefficient |  | 0.08 |  | 0.001 | <.001 | t(738)=5.86 |  | p. 16 ✓ “...and participants who requested advice being overall more confident in the GenAI (main effect of advice taking: B=0.44, SE=0.08, t(738)=5.86, p<.001).” |  |
+| est_E4 | main | text | Linear mixed model with z-scored confidence |  |  |  |  |  |  |  | 0.44 | 0.44 | regression_coefficient | SDs | 0.08 |  | 0.001 | <.001 | t(738)=5.86 | participant and event | p. 16 ✓ “main effect of advice taking: B=0.44, SE=0.08, 16” |  |
 
-*Why E7_1 is the main estimate:* Primary main effect result for GenAI confidence.
+*Why est_E4 is the main estimate:* Primary estimate for the main effect of advice taking on GenAI confidence.
 
-### E8 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Retrospective Confidence in GenAI, for interaction with prospective confidence in GenAI
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_1 | main | text | Interaction between advice request and prospective confidence in GenAI |  |  |  |  |  |  |  | B=-0.17 | -0.17 | interaction |  | 0.06 |  | 0.002 | .002 | t(791)=-3.06 |  | p. 17 ✓ “For confidence in GenAI, the correlation between prospective and retrospective ratings was stronger in participants who declined advice (slope=0.63, SE=0.05, CI=[0.53, 0.72]) compared to those who requested advice (slope=0.45, SE=0.03, CI=[0.39, 0.52]; interaction B=-0.17, SE=0.06, t(791)=-3.06, p=.002; Figure 3B).” |  |
-
-*Why E8_1 is the main estimate:* Primary interaction result in Study 1 for retrospective GenAI confidence.
-
-### E9 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Response Verification
+### E5 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_1 | supporting | text | Percentage of plans including omitted information |  | 30.46 |  |  | 15.22 |  |  |  |  |  |  |  |  | 0.001 | <.001 | X2(1)=18.16 |  | p. 19 ✓ “Participants who did not request advice were more likely to verify the output, i.e. to include in their plan the critical step compared to participants who did receive advice with the information taken out (30.46 vs. 15.22% of plans that included the information; X2(1)=18.16, p<.001).” |  |
-| E9_2 | main | text | Binomial regression predicting inclusion of omitted information |  |  |  |  |  |  |  | B=-0.78 | -0.78 | regression_coefficient |  | 0.29 |  | 0.007 | .007 | z=-2.71 |  | p. 19 ✓ “Confidence was unrelated to response verification (p=.836), and while participants who declined advice were more likely to include the omitted information (B=-0.78, SE=0.29, z=-2.71, p=.007)...” |  |
+| est_E5 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | -0.17 | -0.17 | regression_coefficient | SDs | 0.06 |  | 0.002 | .002 | t(791)=-3.06 | participant and event | p. 17 ✓ “interaction B=-0.17, SE=0.06, t(791)=-3.06, p=.002” |  |
 
-*Why E9_2 is the main estimate:* Main regression estimate accounting for advice taking.
+*Why est_E5 is the main estimate:* Primary estimate for the interaction effect in the text.
 
-### E10 — In Event Planning Task (Study 1), Requested Advice (Study 1) versus Declined Advice (Study 1) on Response Completeness, for interaction with prospective confidence in self
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_1 | main | text | Interaction between advice request and prospective confidence in self |  |  |  |  |  |  |  | B=-4.06 | -4.06 | interaction |  | 2.03 |  | 0.046 | .046 | t(759)=-2.00 |  | p. 20 ✓ “Confidence in self correlated with response completeness for participants who declined the advice: there was a main effect of advice request (B=23.95, SE=2.01, t(785)=11.90, p<.001; Figure 4B) and no main effect of confidence in self (p=.292), but importantly there was an interaction between these factors (B=-4.06, SE=2.03, t(759)=-2.00, p=.046)...” |  |
-
-*Why E10_1 is the main estimate:* Main interaction on response completeness in Study 1.
-
-### E11 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in Self
+### E6 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_1 | main | text | Linear regression predicting retrospective confidence from advice exposure |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.999 | .999 |  |  | p. 27 ✓ “Participants who were more confident in themselves prior to the task were also more confident after the task (main effect of prospective confidence in self: B=0.79, SE=0.04, t(544)=21.12, p<.001), and there was no difference in self-confidence depending on the advice exposure condition (no main effect of advice exposure: p=.999).” |  |
+| est_E6 | main | text | Binomial regression on response verification |  | 30.46 |  |  | 15.22 |  |  | -0.78 | -0.78 | regression_coefficient | logit | 0.29 |  | 0.007 | .007 | z=-2.71 | participant and event | p. 19 ✓ “while participants who declined advice were more likely to include the omitted information (B=-0.78, SE=0.29, z=-2.71, p=.007)” |  |
 
-*Why E11_1 is the main estimate:* Main null effect describing causal impact of advice on self-confidence in Study 2.
+*Why est_E6 is the main estimate:* Coefficient from the preregistered binomial regression.
 
-### E12 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in Self, for interaction with prospective confidence in self
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_1 | main | text | Interaction between advice exposure and prospective confidence in self |  |  |  |  |  |  |  | B=-0.11 | -0.11 | interaction |  | 0.05 |  | 0.042 | .042 | t(531)=-2.04 |  | p. 27 ✓ “Importantly, there was also an interaction between these factors (B=-0.11, SE=0.05, t(531)=-2.04, p=.042; Figure 5A)...” |  |
-
-*Why E12_1 is the main estimate:* Main interaction on retrospective self-confidence under forced advice exposure.
-
-### E13 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in GenAI
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | text | Linear regression predicting retrospective confidence in GenAI from advice exposure |  |  |  |  |  |  |  | B=0.24 | 0.24 | regression_coefficient |  | 0.06 |  | 0.001 | <.001 | t(250)=3.83 |  | p. 28 ✓ “...and participants who received advice were retrospectively more confident in the information provided by the GenAI (main effect of advice taking: B=0.24, SE=0.06, t(250)=3.83, p<.001).” |  |
-
-*Why E13_1 is the main estimate:* Main causal effect of advice on GenAI confidence in Study 2.
-
-### E14 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Retrospective Confidence in GenAI, for interaction with prospective confidence in GenAI
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_1 | main | text | Interaction between advice exposure and prospective confidence in GenAI |  |  |  |  |  |  |  | B=-0.14 | -0.14 | interaction |  | 0.06 |  | 0.028 | .028 | t(437)=-2.20 |  | p. 28 ✓ “Importantly, there was also an interaction between these factors (B=-0.14, SE=0.06, t(437)=-2.20, p=.028; Figure 5B)...” |  |
-
-*Why E14_1 is the main estimate:* Main interaction on retrospective GenAI confidence under forced advice exposure.
-
-### E15 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Prospective Confidence in Self, at events 1 and 4 (carryover)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_1 | main | text | Main effect of advice exposure on prospective confidence on subsequent events |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.641 | .641 |  |  | p. 29 ✓ “...but advice exposure did not impact self-confidence (no main effect of advice exposure, p=.641; and no interaction, p=.997).” |  |
-
-*Why E15_1 is the main estimate:* Main result assessing whether there are carryover effects in Study 2.
-
-### E16 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Prospective Confidence in GenAI, at events 1 and 4 (carryover)
+### E7 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification, for higher vs lower prospective confidence in self
 
 *No estimate mapped.*
 
-### E17 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Response Completeness
+### E8 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response verification, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E9 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_1 | supporting | text | Raw response completeness percentages |  | 43.5 |  |  | 55.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 29 ✓ “On trials where advice exposure was manipulated (events 2 and 3), participants who did not receive advice provided overall less detailed plans (mean % points included=43.50%, SE=1.68) compared to those who did receive advice (mean score=55.50, SE=1.95).” |  |
-| E17_2 | main | text | Linear regression predicting response completeness from advice exposure |  |  |  |  |  |  |  | B=0.12 | 0.12 | regression_coefficient |  | 0.02 |  | 0.001 | <.001 | t(295)=5.57 |  | p. 31 ✓ “ingontheadviceexposurecondition(maineffectofadviceexposure: B=0.12, SE=0.02, t(295)=5.57, p<.001), with participants who received advice being more accurate than those who did not, likely due to heavy reliance on the detailed advice” |  |
+| est_E9 | main | text | Linear regression on completeness score |  | 27.39 |  |  | 55.02 |  |  | 23.95 | 23.95 | regression_coefficient | percentage points | 2.01 |  | 0.001 | <.001 | t(785)=11.90 | participant and event | p. 20 ✓ “main effect of advice request (B=23.95, SE=2.01, t(785)=11.90, p<.001; Figure 4B)” |  |
 
-*Why E17_2 is the main estimate:* Main regression estimate for causal effect of advice exposure on completeness.
+*Why est_E9 is the main estimate:* Primary estimate of the effect on response completeness in the text.
 
-### E18 — In Event Planning Task (Study 2), Advice (Study 2) versus No Advice (Study 2) on Response Verification
+### E10 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness, for higher vs lower prospective confidence in self
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_1 | supporting | text | Percentage of plans including omitted information |  | 24.68 |  |  | 17.92 |  |  |  |  |  |  |  |  | 0.001 | <.001 | X2(1)=11.80 |  | p. 31 ✓ “Participants who were not exposed to advice were more likely to include in their plan omitted pieces of information compared to participants who were randomly assigned to receive advice (24.68 vs. 17.92% of the omitted steps included in the final responses; X2(1)=11.80, p<.001).” |  |
-| E18_2 | main | text | Regression predicting inclusion of omitted information from advice exposure |  |  |  |  |  |  |  | B=-0.07 | -0.07 | regression_coefficient |  | 0.03 |  | 0.009 | .009 | t(294)=-2.62 |  | p. 31 ✓ “Further, participants who were not exposed to advice were more likely to include the omitted information (B=-0.07, SE=0.03, t(294)=-2.62, p=.009), suggesting that participants who were exposed to the advice were not checking the output thoroughly, and thus missed key pieces of information.” |  |
+| est_E10 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | -4.06 | -4.06 | regression_coefficient | percentage points | 2.03 |  | 0.046 | .046 | t(759)=-2.00 | participant and event | p. 20 ✓ “interaction between these factors (B=-4.06, SE=2.03, t(759)=-2.00, p=.046)” |  |
 
-*Why E18_2 is the main estimate:* Regression estimating causal effect of advice exposure on omitted info.
+*Why est_E10 is the main estimate:* Primary interaction estimate reported for response completeness.
+
+### E11 — In Study 1: Event Planning with Requested Advice, Requested Advice versus Declined Advice on Response completeness, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E12 — In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in self
+
+*No estimate mapped.*
+
+### E13 — In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in self
+
+*No estimate mapped.*
+
+### E14 — In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in self, for higher vs lower prospective confidence in self
+
+*No estimate mapped.*
+
+### E15 — In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in self, for higher vs lower prospective confidence in self
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15 | main | text | Linear interaction parameter for dose of reliance |  |  |  |  |  |  |  | 0.31 | 0.31 | regression_coefficient | SDs | 0.12 |  | 0.008 | .008 | t(638)=2.68 | participant and event | p. 18 ✓ “interaction between these factors (B=0.31, SE=0.12, t(638)=2.68, p=.008)” |  |
+
+*Why est_E15 is the main estimate:* Coefficient for the continuous dose-response interaction of reliance.
+
+### E16 — In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E17 — In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17 | main | text | Linear main effect for dose of reliance |  |  |  |  |  |  |  | 0.59 | 0.59 | regression_coefficient | SDs | 0.17 |  | 0.001 | .001 | t(382)=3.49 | participant and event | p. 18 ✓ “main effect of advice reliance (B=0.59, SE=0.17, t(382)=3.49, p=.001)” |  |
+
+*Why est_E17 is the main estimate:* Main effect of advice reliance continuous dose response.
+
+### E18 — In Study 1: Event Planning with Requested Advice, Reliance 0.5 versus Reliance 0.0 on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E19 — In Study 1: Event Planning with Requested Advice, Reliance 1.0 versus Reliance 0.0 on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E19 | main | text | Linear interaction parameter for dose of reliance |  |  |  |  |  |  |  | -0.13 | -0.13 | regression_coefficient | SDs | 0.13 |  | 0.329 | .329 | t(631)=-0.98 | participant and event | p. 18 ✓ “interaction between these factors was weak (B=-0.13, SE=0.13, t(631)=-0.98, p=.329)” |  |
+
+*Why est_E19 is the main estimate:* Coefficient for continuous interaction of reliance.
+
+### E20 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Advice reliance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20 | main | text | Comparison of proportions >80% similarity |  | 1.0 |  |  | 25.0 |  |  |  |  | mean_difference | percentage points |  |  |  |  |  |  | p. 28 ✓ “with 25% of these responses showing greater than 80% similarity with the advice” |  |
+
+*Why est_E20 is the main estimate:* Only difference in outcome means given in the text.
+
+### E21 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in self
+
+*No estimate mapped.*
+
+### E22 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in self, for higher vs lower prospective confidence in self
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E22 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | -0.11 | -0.11 | regression_coefficient | SDs | 0.05 |  | 0.042 | .042 | t(531)=-2.04 | participant and event | p. 27 ✓ “interaction between these factors (B=-0.11, SE=0.05, t(531)=-2.04, p=.042; Figure 5A)” |  |
+
+*Why est_E22 is the main estimate:* Primary estimate of the interaction provided in the text.
+
+### E23 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E23 | main | text | Linear mixed model main effect |  |  |  |  |  |  |  | 0.24 | 0.24 | regression_coefficient | SDs | 0.06 |  | 0.001 | <.001 | t(250)=3.83 | participant and event | p. 28 ✓ “main effect of advice taking: B=0.24, SE=0.06, t(250)=3.83, p<.001” |  |
+
+*Why est_E23 is the main estimate:* Primary estimate of the main effect of exposure provided in the text.
+
+### E24 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E24 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | -0.14 | -0.14 | regression_coefficient | SDs | 0.06 |  | 0.028 | .028 | t(437)=-2.20 | participant and event | p. 28 ✓ “interaction between these factors (B=-0.14, SE=0.06, t(437)=-2.20, p=.028; Figure 5B)” |  |
+
+*Why est_E24 is the main estimate:* Primary estimate of the interaction provided in the text.
+
+### E25 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E25 | main | text | Linear mixed model main effect |  | 43.5 |  |  | 55.5 |  |  | 0.12 | 0.12 | regression_coefficient | proportion | 0.02 |  | 0.001 | <.001 | t(295)=5.57 | participant and event | p. 31 ✓ “main effect of advice exposure: B=0.12, SE=0.02, t(295)=5.57, p<.001” |  |
+
+*Why est_E25 is the main estimate:* Primary main effect of condition on completeness.
+
+### E26 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness, for higher vs lower prospective confidence in self
+
+*No estimate mapped.*
+
+### E27 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response completeness, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E28 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E28 | main | text | Regression predicting inclusion of omitted information |  | 24.68 |  |  | 17.92 |  |  | -0.07 | -0.07 | regression_coefficient | proportion | 0.03 |  | 0.009 | .009 | t(294)=-2.62 | participant and event | p. 31 ✓ “participants who were not exposed to advice were more likely to include the omitted information (B=-0.07, SE=0.03, t(294)=-2.62, p=.009)” |  |
+
+*Why est_E28 is the main estimate:* Linear estimate presented for exposure on response verification.
+
+### E29 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification, for higher vs lower prospective confidence in self
+
+*No estimate mapped.*
+
+### E30 — In Study 2: Event Planning with Assigned Advice, Assigned Advice versus Assigned No Advice on Response verification, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E31 — In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in self
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E31 | main | text | Linear main effect for dose of reliance |  |  |  |  |  |  |  | 0.36 | 0.36 | regression_coefficient | SDs | 0.18 |  | 0.046 | .046 | t(172)=2.01 | participant and event | p. 29 ✓ “confidence in self: B=0.36, SE=0.18, t(172)=2.01, p=.046” |  |
+
+*Why est_E31 is the main estimate:* Primary estimate of reliance dose effect on confidence in self.
+
+### E32 — In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in self, for higher vs lower prospective confidence in self
+
+*No estimate mapped.*
+
+### E33 — In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E33 | main | text | Linear main effect for dose of reliance |  |  |  |  |  |  |  | 0.86 | 0.86 | regression_coefficient | SDs | 0.2 |  | 0.001 | <.001 | t(157)=4.37 | participant and event | p. 29 ✓ “confidence in GenAI: B=0.86, SE=0.20, t(157)=4.37, p<.001” |  |
+
+*Why est_E33 is the main estimate:* Primary estimate of reliance dose effect on GenAI confidence.
+
+### E34 — In Study 2: Event Planning with Assigned Advice, Greater Reliance versus Lower Reliance on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E35 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E35 | main | text | Linear mixed model main effect |  |  |  |  |  |  |  | -0.38 | -0.38 | regression_coefficient | SDs | 0.14 |  | 0.006 | .006 | t(1197)=-2.77 | participant and event | p. 32 ✓ “main effect of advice request/exposure: B=-0.38, SE=0.14, t(1197)=-2.77, p=.006” |  |
+
+*Why est_E35 is the main estimate:* Primary pooled effect estimate presented in text.
+
+### E36 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self, for higher vs lower prospective confidence in self
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E36 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | 0.47 | 0.47 | regression_coefficient | SDs | 0.14 |  | 0.001 | .001 | t(1291)=3.31 | participant and event | p. 32 ✓ “interaction between advice exposure and prospective confidence (B=0.47, SE=0.14, t(1291)=3.31, p=.001)” |  |
+
+*Why est_E36 is the main estimate:* Primary pooled interaction effect presented in text.
+
+### E37 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in self, for Study 1 (Requested) vs Study 2 (Forced)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E37 | main | text | Linear mixed model interaction effect |  |  |  |  |  |  |  | 0.19 | 0.19 | regression_coefficient | SDs | 0.08 |  | 0.022 | .022 | t(1198)=2.30 | participant and event | p. 32 ✓ “This effect also interacted with advice exposure (B=0.19, SE=0.08, t(1198)=2.30, p=.022)” |  |
+
+*Why est_E37 is the main estimate:* Primary interaction estimate across studies.
+
+### E38 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E38 | main | text | Linear mixed model main effect |  |  |  |  |  |  |  | 0.44 | 0.44 | regression_coefficient | SDs | 0.16 |  | 0.005 | .005 | t(1243)=2.83 | participant and event | p. 34 ✓ “confidence in GenAI was higher in participants who requested or received advice (B=0.44, 34” |  |
+
+*Why est_E38 is the main estimate:* Primary pooled estimate for GenAI confidence.
+
+### E39 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI, for higher vs lower prospective confidence in GenAI
+
+*No estimate mapped.*
+
+### E40 — In Pooled Studies 1 and 2: Forced vs. Requested Advice, Received Advice (Pooled) versus No Advice (Pooled) on Retrospective confidence in GenAI, for Study 1 (Requested) vs Study 2 (Forced)
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E16: The text passage stating that GenAI confidence did not differ on events 1 and 4 based on advice exposure is missing from the provided transcription.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- text, (p. 18): Interaction of advice reliance and prospective self-confidence on retrospective confidence in self
-- text, (p. 18): Effect of advice reliance on retrospective GenAI confidence (main effect and interaction)
-- text, (p. 21): Effect of self-reported planning abilities and GenAI helpfulness on advice requests
-- text, (p. 32): Cross-study interaction between advice exposure and prospective confidence on retrospective self-confidence
-- text, (p. 33): Three-way cross-study interaction (advice exposure x prospective confidence x study) on retrospective self-confidence
-- text, (p. 34): Cross-study main effect of advice exposure on retrospective GenAI confidence
+- E7: Text reports p-value only: this was not associated with confidence in self (p=.771).
+- E8: Text reports p-value only: confidence did not mediate this effect (p=.667).
+- E11: Text reports p-value only: and no interaction (p=.713).
+- E12: Text reports p-value only: no main effect of advice reliance (p=.743).
+- E13: Text reports p-value only: no main effect of advice reliance (p=.743).
+- E14: The dose-interaction coefficient is reported as a continuous term for the full scale; discrete step for 0.5 vs 0.0 is not reported.
+- E16: Only a continuous interaction over the full scale is printed, missing an estimate for 0.5 vs 0.0.
+- E18: Only a continuous interaction over the full scale is printed, missing an estimate for 0.5 vs 0.0.
+- E21: Text reports p-value only: no difference in self-confidence depending on the advice exposure condition (no main effect of advice exposure: p=.999).
+- E26: Text reports p-value only: no interaction between confidence in self and advice exposure on accuracy, p=.154.
+- E27: Text reports p-value only: accuracy however was unrelated to confidence in GenAI... no interaction, p=.241.
+- E29: Text reports p-value only: no interaction between advice exposure and self-confidence (p=.715).
+- E30: Text reports p-value only: confidence in GenAI did not mediate this effect (p=.734).
+- E32: Text reports p-value only: no interaction between advice reliance and prospective confidence... p=.719.
+- E34: Text reports p-value only: confidence in GenAI: p=.144.
+- E39: Text reports p-value only: no interaction between advice exposure and prospective confidence, p=.249.
+- E40: Text reports p-value only: no interaction between advice-taking and experiment number (p=.291).
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 5 ✓) |
-| research_design | "online_rct" (p. 5 ✓) |
-| identification_strategy | "random_assignment" (p. 23 ✓) |
-| experimental_design | "across_person" (p. 24 ✓) |
+| scale | "micro" (p. 22 ✓) |
+| research_design | "online_rct" (p. 24 ✓) |
+| identification_strategy | "random_assignment" (p. 24 ✓) |
+| experimental_design | "across_person" (p. 25 ✓) |
 | unit_of_analysis | "individual" (p. 6 ✓) |
-| data_source | ["experimental_data"] (p. 23 ✓) |
-| period_start_year | 2024 (p. 24 ✓) |
-| period_start_month | 8 |
+| data_source | ["experimental_data"] (p. 6 ✓) |
+| period_start_year | 2024 (p. 6 ✓) |
+| period_start_month | 2 |
 | period_end_year | 2024 (p. 24 ✓) |
 | period_end_month | 10 |
 | sample_size | 300 (p. 24 ✓) |
 | preregistered | "yes" (p. 6 ✓) |
+| preregistration_id | "https://aspredicted.org/568n-9qrr.pdf" (p. 6 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 8 ✓) |
-| focus_topic | "other" [proposed: reliance on AI] (p. 3 ✓) |
-| focus_topic_secondary | [] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 35 ✓) |
-| study_notes | null |
+| focus_topic | "other" [proposed: metacognition and advice reliance] (p. 5 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "Study 1 allows participants to choose whether to request AI advice; Study 2 randomly assigns participants to receive it or not." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Event Planning Task (Study 1)" |
-| task_label | "planning_scheduling" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 20 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
+| task_name | "Study 1: Event Planning with Requested Advice" |
+| task_label | "planning" (p. 5 ✓) |
+| soc_major_group | "13" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "Participants formulated plans for four distinct events. Advice exposure was voluntary." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "All Participants (Study 1, Baseline)" |
+| arm_label | "Declined Advice" |
 | is_baseline | true |
-| control_type | "none" (p. 6 ✓) |
-| sample_population | "participants recruited through Prolific" (p. 6 ✓) |
+| control_type | "no_ai_concurrent" (p. 16 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 6 ✓) |
-| n_arm | 200 (p. 6 ✓) |
-| arm_description | "Baseline for single-arm descriptive and correlational estimates" (p. 6 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "Declined to obtain information from the GenAI system" (p. 16 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | null |
+| ai_role | "none" |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "All Participants (Study 1)" |
+| arm_label | "Requested Advice" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "participants recruited through Prolific" (p. 6 ✓) |
+| control_type | null (p. 16 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 6 ✓) |
-| n_arm | 200 (p. 6 ✓) |
-| arm_description | "Opportunity to obtain information from a Generative AI system" (p. 7 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "Requested and received advice from the GenAI system" (p. 16 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
-| ai_role | "ai_advice" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
@@ -550,162 +702,334 @@ Numbers found on the page: 1/1.
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Declined Advice (Study 1)" |
+| arm_label | "Reliance 0.0" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 17 ✓) |
-| sample_population | "participants who declined advice" (p. 16 ✓) |
+| control_type | "other" (p. 18 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 6 ✓) |
-| n_arm | null (p. 17 ✓) |
-| arm_description | "Formulated plans without requesting GenAI advice" (p. 17 ✓) |
+| n_arm | null (p. 18 ✓) |
+| arm_description | "Requested advice but exhibited zero reliance (similarity=0)" (p. 18 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 16 ✓) |
-| ai_role | "none" (p. 16 ✓) |
-| is_agentic | null (p. 16 ✓) |
-| ai_measure | null (p. 16 ✓) |
+| ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Requested Advice (Study 1)" |
+| arm_label | "Reliance 0.5" |
 | is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "participants who requested advice" (p. 16 ✓) |
+| control_type | null (p. 18 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 6 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Requested and received advice from a GenAI system" (p. 16 ✓) |
+| n_arm | null (p. 18 ✓) |
+| arm_description | "Requested advice and exhibited partial reliance (similarity=0.5)" (p. 18 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
-| ai_role | "ai_advice" (p. 16 ✓) |
-| is_agentic | false (p. 16 ✓) |
-| ai_measure | "experimental_access" (p. 16 ✓) |
-
-### Task T2
-
-| field | value |
-|---|---|
-| task_id | "T2" |
-| task_name | "Event Planning Task (Study 2)" |
-| task_label | "planning_scheduling" (p. 23 ✓) |
-| soc_major_group | "not_applicable" (p. 23 ✓) |
-| task_structure | "open_ended" (p. 20 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "No Advice (Study 2)" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 24 ✓) |
-| sample_population | "participants randomly assigned to the no advice condition" (p. 24 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
-| sample_expertise | "novice" (p. 6 ✓) |
-| sample_representativeness | "representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 6 ✓) |
-| n_arm | 154 (p. 24 ✓) |
-| arm_description | "Completed the task without receiving GenAI advice" (p. 24 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 24 ✓) |
-| ai_role | "none" (p. 24 ✓) |
-| is_agentic | null (p. 24 ✓) |
-| ai_measure | null (p. 24 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T3**
 
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "Advice (Study 2)" |
+| arm_label | "Reliance 1.0" |
+| is_baseline | false |
+| control_type | null (p. 18 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | null (p. 18 ✓) |
+| arm_description | "Requested advice and exhibited heavy reliance (similarity=1.0)" (p. 18 ✓) |
+| arm_notes | null |
+| ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "Study 2: Event Planning with Assigned Advice" |
+| task_label | "planning" (p. 5 ✓) |
+| soc_major_group | "13" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "Participants were randomly assigned to receive or not receive GenAI advice." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Assigned No Advice" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 24 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | 154 (p. 24 ✓) |
+| arm_description | "Randomly assigned to formulate plans without receiving GenAI advice" (p. 24 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
+| arm_label | "Assigned Advice" |
 | is_baseline | false |
 | control_type | null (p. 24 ✓) |
-| sample_population | "participants randomly assigned to the advice condition" (p. 24 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "representative_sample" (p. 6 ✓) |
 | countries | ["United States"] (p. 6 ✓) |
 | n_arm | 146 (p. 24 ✓) |
-| arm_description | "Received advice from a GenAI system" (p. 24 ✓) |
+| arm_description | "Randomly assigned to receive GenAI advice while formulating plans" (p. 24 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
-| ai_role | "ai_advice" (p. 23 ✓) |
-| is_agentic | false (p. 23 ✓) |
-| ai_measure | "experimental_access" (p. 23 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "Lower Reliance" |
+| is_baseline | true |
+| control_type | "other" (p. 28 ✗) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | null (p. 28 ✗) |
+| arm_description | "Assigned to receive GenAI advice and exhibited lower reliance" (p. 28 ✗) |
+| arm_notes | null |
+| ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "Greater Reliance" |
+| is_baseline | false |
+| control_type | null (p. 29 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | null (p. 29 ✓) |
+| arm_description | "Assigned to receive GenAI advice and exhibited greater reliance" (p. 29 ✓) |
+| arm_notes | null |
+| ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Pooled Studies 1 and 2: Forced vs. Requested Advice" |
+| task_label | "planning" (p. 5 ✓) |
+| soc_major_group | "13" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "A pooled analysis combining data from Study 1 and Study 2." |
+
+**Arm C5**
+
+| field | value |
+|---|---|
+| arm_id | "C5" |
+| arm_label | "No Advice (Pooled)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 32 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | null (p. 32 ✓) |
+| arm_description | "Did not receive GenAI advice, either by choice or assignment" (p. 32 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T6**
+
+| field | value |
+|---|---|
+| arm_id | "T6" |
+| arm_label | "Received Advice (Pooled)" |
+| is_baseline | false |
+| control_type | null (p. 32 ✓) |
+| sample_population | "participants were recruited through Prolific" (p. 6 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "representative_sample" (p. 6 ✓) |
+| countries | ["United States"] (p. 6 ✓) |
+| n_arm | null (p. 32 ✓) |
+| arm_description | "Received GenAI advice, either by choice or assignment" (p. 32 ✓) |
+| arm_notes | null |
+| ai_model | "gpt-4-2024-02-15-preview" (p. 7 ✓) |
+| ai_role | "ai_advice" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 6 arm(s), 37 result row(s) (17 reference-arm rows, 31 marked main). Quotes found: 159/159.
+3 task(s), 11 arm(s), 46 result row(s) (23 reference-arm rows, 46 marked main). Quotes found: 230/235.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Advice Requests | by prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Advice Requests | by prospective confidence in self |  | main | ✓ |  |  |  | B=-1.68 | 0.32 | <.001 | text |
-| T1 | C |  | Advice Requests | by prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Advice Requests | by prospective confidence in GenAI |  | main | ✓ |  |  |  | B=1.64 | 0.27 | <.001 | text |
-| T1 | C |  | Advice Reliance | by prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C | Advice Reliance | by prospective confidence in self |  | main | ✓ |  |  |  | B=-0.03 | 0.01 | <.001 | text |
-| T1 | C |  | Advice Reliance | by prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C | Advice Reliance | by prospective confidence in GenAI |  | main | ✓ |  |  |  | B=0.02 | 0.01 | 0.008 | text |
-| T1 | C2 |  | Retrospective Confidence in Self | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Retrospective Confidence in Self | full sample |  | main | ✓ |  |  |  | B=-0.19 | 0.06 | 0.002 | text |
-| T1 | C2 |  | Retrospective Confidence in Self | interaction with prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Retrospective Confidence in Self | interaction with prospective confidence in self |  | main | ✓ |  |  |  | B=0.19 | 0.07 | 0.004 | text |
-| T1 | C2 |  | Retrospective Confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Retrospective Confidence in GenAI | full sample |  | main | ✓ |  |  |  | B=0.44 | 0.08 | <.001 | text |
-| T1 | C2 |  | Retrospective Confidence in GenAI | interaction with prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Retrospective Confidence in GenAI | interaction with prospective confidence in GenAI |  | main | ✓ |  |  |  | B=-0.17 | 0.06 | 0.002 | text |
-| T1 | C2 |  | Response Verification | full sample |  | reference |  |  | 30.46 |  |  |  |  | text |
-| T1 | T2 | C2 | Response Verification | full sample |  | supporting |  |  | 15.22 |  |  |  | <.001 | text |
-| T1 | T2 | C2 | Response Verification | full sample |  | main | ✓ |  |  |  | B=-0.78 | 0.29 | 0.007 | text |
-| T1 | C2 |  | Response Completeness | interaction with prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Response Completeness | interaction with prospective confidence in self |  | main | ✓ |  |  |  | B=-4.06 | 2.03 | 0.046 | text |
-| T2 | C3 |  | Retrospective Confidence in Self | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T3 | C3 | Retrospective Confidence in Self | full sample |  | main | ✓ |  |  |  |  |  | 0.999 | text |
-| T2 | C3 |  | Retrospective Confidence in Self | interaction with prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T3 | C3 | Retrospective Confidence in Self | interaction with prospective confidence in self |  | main | ✓ |  |  |  | B=-0.11 | 0.05 | 0.042 | text |
-| T2 | C3 |  | Retrospective Confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T3 | C3 | Retrospective Confidence in GenAI | full sample |  | main | ✓ |  |  |  | B=0.24 | 0.06 | <.001 | text |
-| T2 | C3 |  | Retrospective Confidence in GenAI | interaction with prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T3 | C3 | Retrospective Confidence in GenAI | interaction with prospective confidence in GenAI |  | main | ✓ |  |  |  | B=-0.14 | 0.06 | 0.028 | text |
-| T2 | C3 |  | Prospective Confidence in Self | full sample | events 1 and 4 (carryover) | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T3 | C3 | Prospective Confidence in Self | full sample | events 1 and 4 (carryover) | main | ✓ |  |  |  |  |  | 0.641 | text |
-| T2 | C3 |  | Response Completeness | full sample |  | reference |  |  | 43.5 |  |  |  |  | text |
-| T2 | T3 | C3 | Response Completeness | full sample |  | supporting |  |  | 55.5 |  |  |  |  | text |
-| T2 | T3 | C3 | Response Completeness | full sample |  | main | ✓ |  |  |  | B=0.12 | 0.02 | <.001 | text |
-| T2 | C3 |  | Response Verification | full sample |  | reference |  |  | 24.68 |  |  |  |  | text |
-| T2 | T3 | C3 | Response Verification | full sample |  | supporting |  |  | 17.92 |  |  |  | <.001 | text |
-| T2 | T3 | C3 | Response Verification | full sample |  | main | ✓ |  |  |  | B=-0.07 | 0.03 | 0.009 | text |
+| T1 | C |  | Advice reliance | full sample |  | reference | ✓ |  | 5.0 |  |  |  |  | text |
+| T1 | T1 | C | Advice reliance | full sample |  | main | ✓ |  | 53.0 |  |  |  |  | text |
+| T1 | C |  | Retrospective confidence in self | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Retrospective confidence in self | full sample |  | main | ✓ |  |  |  | -0.19 | 0.06 | 0.002 | text |
+| T1 | C |  | Retrospective confidence in self | higher vs lower prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Retrospective confidence in self | higher vs lower prospective confidence in self |  | main | ✓ |  |  |  | 0.19 | 0.07 | 0.004 | text |
+| T1 | C |  | Retrospective confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Retrospective confidence in GenAI | full sample |  | main | ✓ |  |  |  | 0.44 | 0.08 | <.001 | text |
+| T1 | C |  | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | main | ✓ |  |  |  | -0.17 | 0.06 | 0.002 | text |
+| T1 | C |  | Response verification | full sample |  | reference | ✓ |  | 30.46 |  |  |  |  | text |
+| T1 | T1 | C | Response verification | full sample |  | main | ✓ |  | 15.22 |  | -0.78 | 0.29 | 0.007 | text |
+| T1 | C |  | Response completeness | full sample |  | reference | ✓ |  | 27.39 |  |  |  |  | text |
+| T1 | T1 | C | Response completeness | full sample |  | main | ✓ |  | 55.02 |  | 23.95 | 2.01 | <.001 | text |
+| T1 | C |  | Response completeness | higher vs lower prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Response completeness | higher vs lower prospective confidence in self |  | main | ✓ |  |  |  | -4.06 | 2.03 | 0.046 | text |
+| T1 | C2 |  | Retrospective confidence in self | higher vs lower prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T3 | C2 | Retrospective confidence in self | higher vs lower prospective confidence in self |  | main | ✓ |  |  |  | 0.31 | 0.12 | 0.008 | text |
+| T1 | C2 |  | Retrospective confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T3 | C2 | Retrospective confidence in GenAI | full sample |  | main | ✓ |  |  |  | 0.59 | 0.17 | 0.001 | text |
+| T1 | C2 |  | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T3 | C2 | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | main | ✓ |  |  |  | -0.13 | 0.13 | 0.329 | text |
+| T2 | C3 |  | Advice reliance | full sample |  | reference | ✓ |  | 1.0 |  |  |  |  | text |
+| T2 | T4 | C3 | Advice reliance | full sample |  | main | ✓ |  | 25.0 |  |  |  |  | text |
+| T2 | C3 |  | Retrospective confidence in self | higher vs lower prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T4 | C3 | Retrospective confidence in self | higher vs lower prospective confidence in self |  | main | ✓ |  |  |  | -0.11 | 0.05 | 0.042 | text |
+| T2 | C3 |  | Retrospective confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T4 | C3 | Retrospective confidence in GenAI | full sample |  | main | ✓ |  |  |  | 0.24 | 0.06 | <.001 | text |
+| T2 | C3 |  | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T4 | C3 | Retrospective confidence in GenAI | higher vs lower prospective confidence in GenAI |  | main | ✓ |  |  |  | -0.14 | 0.06 | 0.028 | text |
+| T2 | C3 |  | Response completeness | full sample |  | reference | ✓ |  | 43.5 |  |  |  |  | text |
+| T2 | T4 | C3 | Response completeness | full sample |  | main | ✓ |  | 55.5 |  | 0.12 | 0.02 | <.001 | text |
+| T2 | C3 |  | Response verification | full sample |  | reference | ✓ |  | 24.68 |  |  |  |  | text |
+| T2 | T4 | C3 | Response verification | full sample |  | main | ✓ |  | 17.92 |  | -0.07 | 0.03 | 0.009 | text |
+| T2 | C4 |  | Retrospective confidence in self | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T5 | C4 | Retrospective confidence in self | full sample |  | main | ✓ |  |  |  | 0.36 | 0.18 | 0.046 | text |
+| T2 | C4 |  | Retrospective confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T5 | C4 | Retrospective confidence in GenAI | full sample |  | main | ✓ |  |  |  | 0.86 | 0.2 | <.001 | text |
+| T3 | C5 |  | Retrospective confidence in self | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T6 | C5 | Retrospective confidence in self | full sample |  | main | ✓ |  |  |  | -0.38 | 0.14 | 0.006 | text |
+| T3 | C5 |  | Retrospective confidence in self | higher vs lower prospective confidence in self |  | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T6 | C5 | Retrospective confidence in self | higher vs lower prospective confidence in self |  | main | ✓ |  |  |  | 0.47 | 0.14 | 0.001 | text |
+| T3 | C5 |  | Retrospective confidence in self | Study 1 (Requested) vs Study 2 (Forced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T6 | C5 | Retrospective confidence in self | Study 1 (Requested) vs Study 2 (Forced) |  | main | ✓ |  |  |  | 0.19 | 0.08 | 0.022 | text |
+| T3 | C5 |  | Retrospective confidence in GenAI | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T6 | C5 | Retrospective confidence in GenAI | full sample |  | main | ✓ |  |  |  | 0.44 | 0.16 | 0.005 | text |
 
-### Checks: 0 failing, 20 warnings
+### Checks: 9 failing, 48 warnings
 
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **fail** `tasks[1].arms[2].control_type` quote_not_found: quote not found in the PDF text (p. 28): "Analyses of reliance and confidence generally confirmed the results"
+- **fail** `tasks[1].arms[2].n_arm` quote_not_found: quote not found in the PDF text (p. 28): "Analyses of reliance and confidence generally confirmed the results"
+- **fail** `tasks[1].arms[2].arm_description` quote_not_found: quote not found in the PDF text (p. 28): "Analyses of reliance and confidence generally confirmed the results"
+- **fail** `tasks[1].results[12].stats` quote_not_found: quote not found in the PDF text (p. 28): "Analyses of reliance and confidence generally confirmed the results"
+- **fail** `tasks[1].results[14].stats` quote_not_found: quote not found in the PDF text (p. 28): "Analyses of reliance and confidence generally confirmed the results"
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 15.22 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 55.02 does not appear in its quote
+- **fail** `tasks[1].results[9].stats:mean` number_not_in_quote: mean = 55.5 does not appear in its quote
+- **fail** `tasks[1].results[11].stats:mean` number_not_in_quote: mean = 17.92 does not appear in its quote
+- **warn** `tasks[2].results[7].effect:se` number_on_page_not_in_quote: se = 0.16 is on the cited page but not in the quote
+- **warn** `tasks[2].results[7].effect:p_value` number_on_page_not_in_quote: p_value = 0.005 is on the cited page but not in the quote
+- **warn** `tasks[0].arms[2].control_type` other_without_term: control_type is other without a proposed term
+- **warn** `tasks[1].arms[2].control_type` other_without_term: control_type is other without a proposed term
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
-- **warn** `estimates[E4_1]` p_se_inconsistent: p = 0.008 but effect/se implies p ≈ 0.0455
-- **warn** `estimates[E18_2]` p_se_inconsistent: p = 0.009 but effect/se implies p ≈ 0.0196
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O4
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C4 on O6
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C4 on O8
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C4 on O10
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C4 on O9
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C4 on O7
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C3 on O6
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C3 on O8
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C3 on O10
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C3 on O9
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C3 on O7
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C4 on O6
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C4 on O10
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T5 vs C4 on O9
+- **info** `estimates[est_E3]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E5]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E10]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E10]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E15]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E19]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E22]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E24]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E36]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E37]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there

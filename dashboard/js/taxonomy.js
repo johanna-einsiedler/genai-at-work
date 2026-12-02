@@ -1,4 +1,5 @@
-// taxonomy.js — the taxonomies as a tree: root → category → the terms as extracted. Pick the taxonomy
+// taxonomy.js — the taxonomies as a tree, in the last section of the Methods page (a page of their own until 2 Dec 2026):
+// root → category → the terms as extracted. Pick the taxonomy
 // with the buttons; click a category to fold or unfold its terms. Data: data/<release>/taxonomy.json.
 const d3 = window.d3;
 const $ = (s) => document.querySelector(s);
@@ -17,6 +18,15 @@ async function main() {
   const ctl = $("#tax-controls");
   ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.tax = b.dataset.tax; state.open = new Set(); ctl.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
   draw();
+  // the three mappings as tables (a large static fragment, scripts/dashboard/taxonomy_page.py): fetched when the fold is first opened
+  const fold = $("#tax-tables");
+  if (fold) fold.addEventListener("toggle", async () => {
+    if (!fold.open || fold.dataset.loaded) return;
+    fold.dataset.loaded = "1";
+    const body = fold.querySelector(".tax-tables-body");
+    try { const r = await fetch(new URL("../taxonomy_tables.html", import.meta.url), { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); body.innerHTML = await r.text(); }
+    catch (e) { body.innerHTML = `<p class="meta">The tables could not be loaded.</p>`; delete fold.dataset.loaded; }
+  });
 
   function draw() {
     $("#tax-lead").textContent = LEAD[state.tax];

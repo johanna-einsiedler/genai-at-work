@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and Idea Implementation: An Attention-Based View (fe4646de830c)
 
-Four passes run 2026-11-18 00:49 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 146,922 input and 73,328 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 123,496 input and 48,835 output tokens, about $0.83. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,41 +8,39 @@ Four passes run 2026-11-18 00:49 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Idea implementation and communication at an IT service company | Employees generated and implemented innovation ideas over a 5-month period, interacting with colleagues and being evaluated on their innovation implementation and generation performance. | 262 knowledge workers at a US-based IT service company | p. 14 ✓ “The data for this study were collected through a field experiment with a longitudinal survey design at a US-based IT service company” |
+| T1 | Innovation implementation and communication | Employees engaged in their regular work of proposing and implementing innovations across multiple domains (e.g., R&D, business models, process improvement), and communicating with colleagues to mobilize support. | 287 eligible knowledge workers at a US-based IT service company | p. 18 ✓ “the organization encouraged employees to produce innovation across multiple domains, including R&D, business models, strategy formulation, customer relations, and internal process improvement.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group | Did not use ChatGPT Enterprise | Knowledge workers in the control group | 127 | p. 17 ✓ “obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).” | p. 16 ✓ “140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.” |
-| T1 | T1 |  |  | Treatment group | Access to and use of ChatGPT Enterprise for communication purposes | Knowledge workers in the treatment group | 135 | p. 17 ✓ “obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).” | p. 16 ✓ “140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.” |
-| C2 | T1 | yes | no_ai_prior | Control group in the pre-treatment period | Baseline period with no ChatGPT Enterprise | Knowledge workers in the control group | 127 | p. 29 ✓ “For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).” | p. 17 ✓ “The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.” |
-| C3 | T1 | yes | no_ai_prior | Treatment group in the pre-treatment period | Baseline period with no ChatGPT Enterprise | Knowledge workers in the treatment group | 135 | p. 29 ✓ “the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).” | p. 17 ✓ “The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.” |
+| C | T1 | yes | no_ai_prior | Control group (pre-treatment) | Regular communication and innovation work before the pilot study started. | Knowledge workers randomly assigned to the control group | 127 | p. 17 ✓ “obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).” | p. 17 ✓ “In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees” |
+| C2 | T1 | yes | no_ai_prior | Treatment group (pre-treatment) | Regular communication and innovation work before the pilot study started. | Knowledge workers randomly assigned to the treatment group | 135 | p. 17 ✓ “obtained responses from 135 treatment-group members” | p. 16 ✓ “survey data were collected immediately before the pilot began and again after its conclusion, with a five-month interval between waves” |
+| C3 | T1 | yes | no_ai_concurrent | Control group | No access to ChatGPT Enterprise (control group). | Knowledge workers randomly assigned to the control group | 127 | p. 17 ✓ “127 control-group members (of 136). The final sample therefore consists of 262 individuals” | p. 16 ✓ “140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.” |
+| T1 | T1 |  |  | Treatment group | Access to ChatGPT Enterprise, with explicit instructions to use it to support and improve communication across multiple contexts. | Knowledge workers randomly assigned to the treatment group | 135 | p. 17 ✓ “obtained responses from 135 treatment-group members” | p. 16 ✓ “the company explicitly instructed treatment group employees to use ChatGPT Enterprise to support and improve their communication across multiple contexts” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Change in Idea Implementation Performance | 10-point scale | up | performance | rating | productivity_quality | worker | Evaluated by a review committee based on direct observations and documentation | p. 26 ✓ “we operationalized the dependent variable as the change in each employee’s idea implementation performance score, calculated as the mean score for innovations implemented during the treatment period” |
-| O2 | Change in Attention from Colleagues (AFC) | Normalized 7-point scale score | up | subjective |  | other | recipient | Average of the attention ratings the employee received from their communication partners | p. 26 ✓ “To test H2, we operationalized the mediator as the change in AFCi between the first and second survey waves.” |
-| O3 | Attention from Colleagues (AFC) | Normalized 7-point scale score | up | subjective |  | other | recipient | Average of the attention ratings the employee received from their communication partners | p. 29 ✓ “the orange bars represent the average AFC score from the second survey (capturing attention received during the five-month treatment period).” |
-| O4 | Change in Perception of Relevance (POR) | 7-point scale score | up | subjective |  | other | recipient | Average of the perceived relevance ratings each partner assigned to the employee's information | p. 35 ✓ “We used a difference-in-differences regression model, with the dependent variable as the change in the score of POR from the first to the second survey.” |
-| O5 | Change in Idea Performance | 10-point scale | up | performance | rating | productivity_quality | worker | Evaluated by a review committee as an independent measure of idea performance | p. 38 ✓ “As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.” |
+| O_IdeaImpl | Idea Implementation Performance | 10-point scale | up | performance | rating | productivity_quality | worker | Evaluated annually by a review committee based on direct observations and documentation by project leaders/team members, assessing mobilization of support, resolving bottlenecks, and coordinating effort. | p. 22 ✓ “Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period.” |
+| O_AFC | Attention from Colleagues (AFC) | 7-point Likert scale | up | subjective |  | other | recipient | Survey-based average of attention ratings received from communication partners (noticing, encoding, interpreting, focusing). | p. 23 ✓ “calculated AFC for each focal employee as the average of the attention ratings they received from their communication partners.” |
+| O_POR | Perception of Relevance (POR) | 7-point Likert scale | up | subjective |  | other | recipient | Survey-based average of perceived relevance ratings assigned to the focal employee’s information by their communication partners. | p. 35 ✓ “We then computed POR as the average of these ratings across all communication partners.” |
+| O_IdeaPerf | Idea Performance | Score | up | performance | rating | productivity_quality | worker | Independent performance evaluation score assessing the extent to which employees propose feasible solutions to innovation-related problems. | p. 37 ✓ “The company’s performance evaluation system included an independent measure of idea performance, defined as the extent to which employees propose feasible solutions” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 5, Figure 1 | In T1, T1 versus C on Change in Idea Implementation Performance, for full sample. | p. 28 ✓ “This result indicates that employees who used ChatGPT Enterprise were evaluated as making greater contributions to idea implementation than those in the control group.” |
-| E2 | T1 | T1 vs C | O1 | by network constraint |  | interaction |  | Table 5, Figure 3 | In T1, T1 versus C on Change in Idea Implementation Performance, by network constraint. | p. 32 ✓ “using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases” |
-| E3 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 5, Figure 1, Table 7 | In T1, T1 versus C on Change in Attention from Colleagues (AFC), for full sample. | p. 30 ✓ “Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.” |
-| E4 | T1 | T1 vs C3 | O3 | full sample |  | pre_vs_post |  | Figure 2 | In T1, T1 versus T1_pre on Attention from Colleagues (AFC), for full sample. | p. 29 ✓ “In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).” |
-| E5 | T1 | C vs C2 | O3 | full sample |  | pre_vs_post |  | Figure 2 | In T1, C versus C_pre on Attention from Colleagues (AFC), for full sample. | p. 29 ✓ “For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).” |
-| E6 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Change in Perception of Relevance (POR), for full sample. | p. 35 ✓ “This result indicates that employees using ChatGPT Enterprise experienced a significantly greater increase in the perceived relevance of their communications, as evaluated by their colleagues, than employees in the control group.” |
-| E7 | T1 | T1 vs C | O4 | more versus less frequent users |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Change in Perception of Relevance (POR), for more versus less frequent users. | p. 36 ✓ “These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.” |
-| E8 | T1 | T1 vs C | O2 | more versus less frequent users |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Change in Attention from Colleagues (AFC), for more versus less frequent users. | p. 36 ✓ “These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.” |
-| E9 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Change in Idea Performance, for full sample. | p. 38 ✓ “As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.” |
-| E10 | T1 | T1 vs C | O2 | other AI tool users versus non-users |  | association |  | Table 7 | In T1, T1 versus C on Change in Attention from Colleagues (AFC), for other AI tool users versus non-users. | p. 37 ✓ “As reported in Model 4 of Table 7, the coefficient on this variable is not statistically significant, indicating that the use of additional AI tools does not explain variation in employees’ ability to attract colleagues’ attention.” |
+| E1 | T1 | T1 vs C3 | O_IdeaImpl | full sample | during the treatment period | ai_vs_no_ai |  | Table 5, Figure 1 | In T1, T versus C on O_IdeaImpl, for full sample, at during the treatment period. | p. 27 ✓ “The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).” |
+| E2 | T1 | T1 vs C3 | O_AFC | full sample | during the treatment period | ai_vs_no_ai |  | Table 5, Figure 1, Table 7 | In T1, T versus C on O_AFC, for full sample, at during the treatment period. | p. 36 ✓ “in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0” |
+| E3 | T1 | T1 vs C3 | O_IdeaImpl | lower vs higher network constraint | during the treatment period | interaction |  | Table 5, Figure 3 | In T1, T versus C on O_IdeaImpl, for lower vs higher network constraint, at during the treatment period. | p. 30 ✓ “To test H3, we have included the interaction term, Treatment Group × Network Constraint, in Model 6 of Table 5.” |
+| E4 | T1 | C3 vs C | O_AFC | full sample | during the treatment period | pre_vs_post |  | Figure 2 | In T1, C versus C_pre on O_AFC, for full sample, at during the treatment period. | p. 29 ✓ “For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).” |
+| E5 | T1 | T1 vs C2 | O_AFC | full sample | during the treatment period | pre_vs_post |  | Figure 2 | In T1, T versus T_pre on O_AFC, for full sample, at during the treatment period. | p. 29 ✓ “the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).” |
+| E6 | T1 | T1 vs C3 | O_POR | full sample | during the treatment period | ai_vs_no_ai |  | Table 7 | In T1, T versus C on O_POR, for full sample, at during the treatment period. | p. 35 ✓ “As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant” |
+| E7 | T1 | T1 vs C3 | O_POR | full sample | during the treatment period | ai_vs_no_ai |  | Table 7 | In T1, T versus C on O_POR, for full sample, at during the treatment period. | p. 36 ✓ “As shown in Models 2 and 3 of Table 7, where the dependent variables are changes in POR and AFC, respectively, the coefficient on this variable is positive” |
+| E8 | T1 | T1 vs C3 | O_AFC | full sample | during the treatment period | ai_vs_no_ai |  | Table 7 | In T1, T versus C on O_AFC, for full sample, at during the treatment period. | p. 36 ✓ “These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention” |
+| E9 | T1 | T1 vs C3 | O_IdeaPerf | full sample | during the treatment period | ai_vs_no_ai |  | Table 7 | In T1, T versus C on O_IdeaPerf, for full sample, at during the treatment period. | p. 38 ✓ “As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.” |
 
 ## b. The exhibits as printed
 
@@ -305,7 +303,7 @@ Numbers found on the page: 14/14.
 - p. 4 ✓ “We also find evidence consistent with the proposed attention mechanism: employees using generative AI attracted approximately 23.5% more attention from colleagues for their communications.” — Percentage increase in attention for AI users.
 - p. 8 ✓ “Burt (2004: 393) shows that only 16% of ideas proposed by supply chain managers that were evaluated as valuable by senior managers received mobilized support from others.” — Percentage of valuable ideas that received support in prior research.
 - p. 17 ✓ “Of the 287 eligible employees (all employees who were eligible and motivated to participate in producing innovations, except those in accounting, legal, administrative support, and the top management team), 140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.” — Detailed sample breakdown and randomization assignment.
-- p. 18 ✓ “In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees to collect baseline information about their communication patterns” — Number of eligible employees distributed initial survey.
+- p. 18 ✓ “In the first survey, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees to collect baseline information about their communication patterns.” — Number of eligible employees distributed initial survey.
 - p. 18 ✓ “The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.” — Survey response counts and response rates for the first wave.
 - p. 18 ✓ “We recontacted all participants who had completed the first survey and obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).” — Second survey response counts for both groups.
 - p. 18 ✓ “The final sample therefore consists of 262 individuals observed across both waves.” — Total final sample size for the study.
@@ -319,7 +317,7 @@ Numbers found on the page: 14/14.
 - p. 28 ✓ “In our sample, employees had an average organizational tenure of 4.13 years and reported an average of 9.93 work colleagues in the second survey, of whom 5.53 were from the same department and 4.40 were from other departments.” — Average organizational tenure and network sizes in the sample.
 - p. 28 ✓ “This distribution corresponds to an average functional diversity score of 0.617.” — Average functional diversity score in the sample.
 - p. 28 ✓ “Multicollinearity does not appear to be a concern, as the variance inflation factor (VIF) is 1.35.” — Variance inflation factor measure for multicollinearity.
-- p. 29 ✓ “coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; pvalue = 0.043; CI95[0.028, 1.654” — Effect of the treatment group on idea implementation performance.
+- p. 28 ✓ “The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).” — Effect of the treatment group on idea implementation performance.
 - p. 29 ✓ “Substantively, holding all covariates constant, access to ChatGPT Enterprise is associated with an average increase of 0.841 points (on a 10-point scale) in idea implementation performance relative to the control group.” — Point estimate of improvement in idea implementation.
 - p. 29 ✓ “The direct effect of Treatment Group on the change (Δ) in idea implementation performance remained positive and significant (β = 0.198, SE = 0.079, p = 0.012, 95% CI[0.043, 0.353]).” — Direct effect path coefficient from Treatment Group to idea implementation performance.
 - p. 29 ✓ “The indirect pathway was also significant: assignment to the treatment group was positively associated with change (Δ) in AFC (β = 0.097, SE = 0.035, p = 0.006, 95% CI[0.028, 0.166]), and change (Δ) in AFC was positively associated with change (Δ) in idea implementation performance (β = 0.702, SE = 0.323, p = 0.030, 95% CI[0.069, 1.335]).” — Indirect effect path coefficients mediating through attention.
@@ -341,149 +339,188 @@ Numbers found on the page: 14/14.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on Change in Idea Implementation Performance, for full sample.
+### E1 — In T1, T versus C on O_IdeaImpl, for full sample, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_T5_M2 | main | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls. |  |  |  |  |  |  | 262 | 0.841* | 0.841 | regression_coefficient |  | 0.415 | [0.028, 1.654] | 0.043 | * |  |  | p. 52 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| \| 0.841* \| 0.328* \| \| 0.092*** \| 0.518*” | p. 29 ✓ “coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; pvalue = 0.043; CI95[0.028, 1.654” |
-| E1_T5_M3 | supporting | Table 5, col Model 3, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls and mediator. |  |  |  |  |  |  | 262 | 0.328* | 0.328 | regression_coefficient |  | 0.152 |  |  | * |  |  | p. 52 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| \| 0.841* \| 0.328* \| \| 0.092*** \| 0.518*” |  |
-| E1_F1_Direct | robustness | Figure 1, row Direct Effect (X -> Y) | Bootstrapping analysis direct effect. |  |  |  |  |  |  |  | 0.198* | 0.198 | regression_coefficient |  | 0.079 | [0.043, 0.353] | 0.012 | * |  |  | p. 29 ✓ “Direct Effect (X -> Y): 0.198*” | p. 29 ✓ “The direct effect of Treatment Group on the change (Δ) in idea implementation performance remained positive and significant (β = 0.198, SE = 0.079, p = 0.012, 95% CI[0.043, 0.353]).” |
+| est_1_1 | main | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls |  |  |  |  |  |  | 262 | 0.841* | 0.841 | difference_in_differences | outcome_units | 0.415 | [0.028, 1.654] | 0.043 |  |  | Huber-White robust standard errors | p. 52 ✓ “0.841*” | p. 27 ✓ “The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).” |
+| est_1_2 | supporting | Table 5, col Model 3, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences including change in AFC (mediator) |  |  |  |  |  |  | 262 | 0.328* | 0.328 | difference_in_differences | outcome_units | 0.152 |  |  |  |  | Huber-White robust standard errors | p. 50 ✓ “0.328*” | p. 30 ✓ “Notably, the coefficient for Treatment Group remains positive and statistically significant, although its magnitude decreases from 0.841 to 0.328 when Change in AFC is included in the same model.” |
+| est_1_3 | supporting | Figure 1, row Direct Effect (X -> Y) | Direct effect path in bootstrapped mediation analysis |  |  |  |  |  |  |  | 0.198* | 0.198 | regression_coefficient | outcome_units | 0.079 | [0.043, 0.353] | 0.012 |  |  |  | p. 55 ✓ “0.198*” | p. 28 ✓ “The direct effect of Treatment Group on the change (Δ) in idea implementation performance remained positive and significant (β = 0.198, SE = 0.079, p = 0.012, 95% CI[0.043, 0.353]).” |
+| est_1_4 | robustness | Table 5, col Model 6, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences main effect in the interaction model |  |  |  |  |  |  | 262 | 0.518* | 0.518 | difference_in_differences | outcome_units | 0.22 |  |  |  |  | Huber-White robust standard errors | p. 52 ✓ “0.518*” | p. 31 ✓ “In the same model, the use of ChatGPT Enterprise is associated with a 0.518 increase in the score compared to the control group, as indicated by the coefficient for Treatment Group.” |
 
-*Why E1_T5_M2 is the main estimate:* Main diff-in-diff specification testing H1.
+*Why est_1_1 is the main estimate:* Main difference-in-differences estimate in the primary results table.
 
-### E2 — In T1, T1 versus C on Change in Idea Implementation Performance, by network constraint.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_T5_M6 | main | Table 5, col Model 6, row Treatment Group × Network Constraint | Difference-in-differences with interaction term. |  |  |  |  |  |  | 262 | -1.135** | -1.135 | interaction |  | 0.496 | [-2.107, -0.163] | 0.022 | ** |  |  | p. 52 ✓ “Treatment Group × Network Constraint \| \| \| \| \| \| -1.135**” | p. 31 ✓ “The coefficient for this interaction term is negative and significant (b = –1.135; SE = 0.496; p-value = 0.022; CI95[–2.107, –0.163]).” |
-
-*Why E2_T5_M6 is the main estimate:* Main test of H3 interaction.
-
-### E3 — In T1, T1 versus C on Change in Attention from Colleagues (AFC), for full sample.
+### E2 — In T1, T versus C on O_AFC, for full sample, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_T5_M5 | main | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls. |  |  |  |  |  |  | 262 | 0.092*** | 0.092 | regression_coefficient |  | 0.021 |  |  | *** |  |  | p. 52 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| \| 0.841* \| 0.328* \| \| 0.092*** \| 0.518*” | p. 31 ✓ “Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.” |
-| E3_F1_Indirect | robustness | Figure 1, row Indirect Effect (X -> M) | Bootstrapping analysis. |  |  |  |  |  |  |  | 0.097** | 0.097 | regression_coefficient |  | 0.035 | [0.028, 0.166] | 0.006 | ** |  |  | p. 29 ✓ “indirect effect was 0.068 (= 0.097” | p. 29 ✓ “assignment to the treatment group was positively associated with change (Δ) in AFC (β = 0.097, SE = 0.035, p = 0.006, 95% CI[0.028, 0.166])” |
-| E3_T7_M4 | robustness | Table 7, col Model 4, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences controlling for other AI tools. |  |  |  |  |  |  | 262 | 0.090*** | 0.09 | regression_coefficient |  | 0.024 |  |  | *** |  |  | p. 54 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| 0.043*** \| \| \| 0.090*** \| 0.097” |  |
+| est_2_1 | main | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls |  | 0.381 |  |  |  |  | 262 | 0.092*** | 0.092 | difference_in_differences | outcome_units | 0.021 | [0.051, 0.133] |  | < 0.001 |  | Huber-White robust standard errors | p. 52 ✓ “0.092***” | p. 36 ✓ “in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0” |
+| est_2_2 | supporting | Figure 1, row Indirect Effect (X -> M) | Indirect effect path in bootstrapped mediation analysis |  |  |  |  |  |  |  | 0.097** | 0.097 | regression_coefficient | outcome_units | 0.035 | [0.028, 0.166] | 0.006 |  |  |  | p. 54 ✓ “0.097**” | p. 28 ✓ “assignment to the treatment group was positively associated with change (Δ) in AFC (β = 0.097, SE = 0.035, p = 0.006, 95% CI[0.028, 0.166])” |
+| est_2_3 | robustness | Table 7, col Model 4, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences controlling for other AI tool use |  |  |  |  |  |  | 262 | 0.090*** | 0.09 | difference_in_differences | outcome_units | 0.024 |  |  |  |  | Huber-White robust standard errors | p. 52 ✓ “0.090***” |  |
+| est_2_4 | supporting | text | Difference-in-differences effect expressed as percentage of pre-treatment mean |  |  |  |  |  |  |  | 23.5% | 23.5 | percent_change | percent |  |  |  |  |  |  | p. 30 ✓ “the treatment group experienced a 23.5% increase in AFC (0.092 / 0.392).” |  |
 
-*Why E3_T5_M5 is the main estimate:* Main test of the first stage of mediation.
+*Why est_2_1 is the main estimate:* Main difference-in-differences estimate for AFC in the primary results table.
 
-### E4 — In T1, T1 versus T1_pre on Attention from Colleagues (AFC), for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_text | main | text | Paired t-test. |  |  |  |  |  |  | 135 |  |  | mean_difference |  |  |  | 0.008 |  | t = 2.328 |  | p. 30 ✓ “In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).” |  |
-
-*Why E4_text is the main estimate:* T-test of pre-post difference in treatment group.
-
-### E5 — In T1, C versus C_pre on Attention from Colleagues (AFC), for full sample.
+### E3 — In T1, T versus C on O_IdeaImpl, for lower vs higher network constraint, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_text | main | text | Paired t-test. |  |  |  |  |  |  | 127 |  |  | mean_difference |  |  |  | 0.907 |  | t = 0.114 |  | p. 30 ✓ “For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).” |  |
+| est_3_1 | main | Table 5, col Model 6, row Treatment Group × Network Constraint | Difference-in-differences interaction with network constraint |  |  |  |  |  |  | 262 | -1.135** | -1.135 | interaction | outcome_units | 0.496 | [-2.107, -0.163] | 0.022 |  |  | Huber-White robust standard errors | p. 52 ✓ “-1.135**” | p. 30 ✓ “The coefficient for this interaction term is negative and significant (b = –1.135; SE = 0.496; p-value = 0.022; CI95[–2.107, –0.163]).” |
+| est_3_2 | supporting | text | Interaction effect scaled to a one SD decrease in Network Constraint |  |  |  |  |  |  |  | 0.351 | 0.351 | interaction | outcome_units |  |  |  |  |  |  | p. 31 ✓ “Specifically, a one standard deviation (SD) decrease in Network Constraint corresponds to a 0.351 (= 1.135 × 0.309) increase in the idea implementation score.” |  |
 
-*Why E5_text is the main estimate:* T-test of pre-post difference in control group.
+*Why est_3_1 is the main estimate:* Only estimate of the interaction effect
 
-### E6 — In T1, T1 versus C on Change in Perception of Relevance (POR), for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_T7_M1 | main | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls. |  |  |  |  |  |  | 262 | 0.043*** | 0.043 | regression_coefficient |  | 0.011 | [0.021, 0.065] |  | *** |  |  | p. 54 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| 0.043*** \| \| \| 0.090*** \| 0.097” | p. 36 ✓ “As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0.065]).” |
-
-*Why E6_T7_M1 is the main estimate:* Main test of treatment effect on perceived relevance.
-
-### E7 — In T1, T1 versus C on Change in Perception of Relevance (POR), for more versus less frequent users.
+### E4 — In T1, C versus C_pre on O_AFC, for full sample, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_T7_M2 | main | Table 7, col Model 2, row Frequency of Generative AI Use for Communication | Regression within treatment group. |  |  |  |  |  |  | 135 | 0.133** | 0.133 | regression_coefficient |  | 0.051 |  |  | ** |  |  | p. 54 ✓ “Frequency of Generative AI Use for Communication \| \| 0.133** \| 0.126* \| \|” |  |
+| est_4_1 | main | text | Paired t-test of pre- and treatment periods for the control group |  |  |  |  |  |  | 127 |  |  |  |  |  |  | 0.907 |  | t = 0.114 |  | p. 29 ✓ “For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).” |  |
 
-*Why E7_T7_M2 is the main estimate:* Test of frequency of use on relevance.
+*Why est_4_1 is the main estimate:* Only estimate of the pre-post change in the control group
 
-### E8 — In T1, T1 versus C on Change in Attention from Colleagues (AFC), for more versus less frequent users.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_T7_M3 | main | Table 7, col Model 3, row Frequency of Generative AI Use for Communication | Regression within treatment group. |  |  |  |  |  |  | 135 | 0.126* | 0.126 | regression_coefficient |  | 0.057 |  |  | * |  |  | p. 54 ✓ “Frequency of Generative AI Use for Communication \| \| 0.133** \| 0.126* \| \|” |  |
-
-*Why E8_T7_M3 is the main estimate:* Test of frequency of use on attention.
-
-### E9 — In T1, T1 versus C on Change in Idea Performance, for full sample.
+### E5 — In T1, T versus T_pre on O_AFC, for full sample, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_T7_M5 | main | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences with controls. |  |  |  |  |  |  | 262 | 0.097 | 0.097 | regression_coefficient |  | 0.101 |  |  |  |  |  | p. 54 ✓ “Treatment Group (1 = GenAI Adoption; 0 = No GenAI) \| 0.043*** \| \| \| 0.090*** \| 0.097” |  |
+| est_5_1 | main | text | Paired t-test of pre- and treatment periods for the treatment group |  |  |  |  |  |  | 135 |  |  |  |  |  |  | 0.008 |  | t = 2.328 |  | p. 29 ✓ “In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).” |  |
 
-*Why E9_T7_M5 is the main estimate:* Falsification test on idea generation.
+*Why est_5_1 is the main estimate:* Only estimate of the pre-post change in the treatment group
 
-### E10 — In T1, T1 versus C on Change in Attention from Colleagues (AFC), for other AI tool users versus non-users.
+### E6 — In T1, T versus C on O_POR, for full sample, at during the treatment period.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_T7_M4 | main | Table 7, col Model 4, row Other AI Tool Use | Difference-in-differences controlling for other AI tools. |  |  |  |  |  |  | 262 | 0.006 | 0.006 | regression_coefficient |  | 0.008 |  |  |  |  |  | p. 54 ✓ “Other AI Tool Use \| \| \| \| 0.006 \|” |  |
+| est_6_1 | main | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences regression on perception of relevance |  |  |  |  |  |  | 262 | 0.043*** | 0.043 | difference_in_differences | outcome_units | 0.011 | [0.021, 0.065] |  | < 0.001 |  | Huber-White robust standard errors | p. 54 ✓ “0.043***” | p. 30 ✓ “in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0” |
 
-*Why E10_T7_M4 is the main estimate:* Control check for other AI tools.
+*Why est_6_1 is the main estimate:* Main estimate for the perception of relevance outcome
+
+### E7 — In T1, T versus C on O_POR, for full sample, at during the treatment period.
+
+*No estimate mapped.*
+
+### E8 — In T1, T versus C on O_AFC, for full sample, at during the treatment period.
+
+*No estimate mapped.*
+
+### E9 — In T1, T versus C on O_IdeaPerf, for full sample, at during the treatment period.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_9_1 | main | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | Difference-in-differences regression on idea performance |  |  |  |  |  |  | 262 | 0.097 | 0.097 | difference_in_differences | outcome_units | 0.101 |  |  |  |  | Huber-White robust standard errors | p. 54 ✓ “0.097” |  |
+
+*Why est_9_1 is the main estimate:* Main estimate for the idea performance manipulation check
+
+### Estimands without a number
+
+- E7: Duplicate estimand in pass a (identical to E6).
+- E8: Duplicate estimand in pass a (identical to E2).
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Figure 1, Indirect Effect (M -> Y): 0.702*: Effect of the mediator (attention) on the outcome (idea implementation performance).
-- Table 5, Model 3, row Change in AFC (coefficient 7.125***): Effect of change in attention on change in idea implementation.
-- Table 5, Model 6, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) (coefficient 0.518*): Main effect of treatment when network constraint is zero.
-- text, p. 31: 23.5% increase in AFC: Percentage effect of treatment on attention.
+- Table 7, Model 2, row Frequency of Generative AI Use for Communication: Effect of use intensity on perception of relevance.
+- Table 7, Model 3, row Frequency of Generative AI Use for Communication: Effect of use intensity on attention from colleagues.
+- Table 5, Model 3, row Change in AFC: Association between change in attention and change in idea implementation.
+- Figure 1, M -> Y path coefficient (0.702): Association between change in attention and change in idea implementation.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
-| research_design | "field_rct" (p. 4 ✓) |
+| scale | "micro" (p. 4 ✓) |
+| research_design | "field_rct" (p. 15 ✓) |
 | identification_strategy | "difference_in_differences" (p. 4 ✓) |
-| experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 4 ✓) |
+| experimental_design | "across_person" (p. 18 ✓) |
+| unit_of_analysis | "individual" (p. 23 ✓) |
 | data_source | ["experimental_data", "worker_household_survey", "private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2024 (p. 16 ✓) |
 | period_start_month | 4 |
 | period_end_year | 2024 (p. 18 ✓) |
 | period_end_month | 9 |
 | sample_size | 262 (p. 18 ✓) |
-| preregistered | "not_stated" |
+| preregistered | "not_stated" (p. 15 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "yes" (p. 22 ✓) |
-| focus_topic | "other" [proposed: idea implementation] (p. 2 ✓) |
+| focus_topic | "productivity" (p. 4 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study evaluates a firm-wide field experiment using a difference-in-differences approach to assess whether generative AI assists in implementing innovation ideas by gaining coworkers' attention." |
+| study_notes | "A field experiment utilizing a difference-in-differences framework on randomized groups pre- and post-AI adoption." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Implementing ideas into products, services, or processes" |
-| task_label | "persuasion_negotiation" (p. 23 ✓) |
-| soc_major_group | "not_applicable" (p. 22 ✓) |
-| task_structure | "open_ended" (p. 23 ✓) |
+| task_name | "Innovation implementation and communication" |
+| task_label | null (p. 22 ✓) |
+| soc_major_group | "not_applicable" (p. 27 ✓) |
+| task_structure | "open_ended" (p. 22 ✗) |
 | task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "Employees generated and implemented innovations. The AI tool was used to help them communicate and secure buy-in for their implementation efforts." |
+| task_notes | "The task encompasses employees' general job responsibilities in innovating, communicating, and securing support from peers." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
+| arm_label | "Control group (pre-treatment)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 17 ✓) |
+| sample_population | "Knowledge workers randomly assigned to the control group" (p. 18 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
+| n_arm | 127 (p. 17 ✓) |
+| arm_description | "Regular communication and innovation work before the pilot study started." (p. 17 ✓) |
+| arm_notes | "Pre-period measurements for the control group subjects." |
+| ai_model | null |
+| ai_role | "none" (p. 18 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Treatment group (pre-treatment)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 16 ✓) |
+| sample_population | "Knowledge workers randomly assigned to the treatment group" (p. 18 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
+| n_arm | 135 (p. 17 ✓) |
+| arm_description | "Regular communication and innovation work before the pilot study started." (p. 16 ✓) |
+| arm_notes | "Pre-period measurements for the treatment group subjects." |
+| ai_model | null |
+| ai_role | "none" (p. 18 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 16 ✓) |
-| sample_population | "knowledge workers" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 17 ✓) |
-| sample_expertise | "expert" (p. 17 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| sample_population | "Knowledge workers randomly assigned to the control group" (p. 18 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
 | n_arm | 127 (p. 17 ✓) |
-| arm_description | "Did not use ChatGPT Enterprise" (p. 16 ✓) |
+| arm_description | "No access to ChatGPT Enterprise (control group)." (p. 16 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
+| ai_role | "none" (p. 24 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -495,127 +532,83 @@ Numbers found on the page: 14/14.
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 16 ✓) |
-| sample_population | "knowledge workers" (p. 4 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 17 ✓) |
-| sample_expertise | "expert" (p. 17 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
+| sample_population | "Knowledge workers randomly assigned to the treatment group" (p. 18 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["United States"] (p. 15 ✓) |
 | n_arm | 135 (p. 17 ✓) |
-| arm_description | "Access to and use of ChatGPT Enterprise for communication purposes" (p. 16 ✓) |
+| arm_description | "Access to ChatGPT Enterprise, with explicit instructions to use it to support and improve communication across multiple contexts." (p. 16 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT Enterprise" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 17 ✓) |
-| is_agentic | false (p. 17 ✓) |
-| ai_measure | "experimental_access" (p. 4 ✓) |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Control group in the pre-treatment period" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 17 ✓) |
-| sample_population | "knowledge workers" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 17 ✓) |
-| sample_expertise | "expert" (p. 17 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 127 (p. 29 ✓) |
-| arm_description | "Baseline period with no ChatGPT Enterprise" (p. 17 ✓) |
-| arm_notes | "Number matches the final observed panel members in the control group." |
-| ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "Treatment group in the pre-treatment period" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 17 ✓) |
-| sample_population | "knowledge workers" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 17 ✓) |
-| sample_expertise | "expert" (p. 17 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 135 (p. 29 ✓) |
-| arm_description | "Baseline period with no ChatGPT Enterprise" (p. 17 ✓) |
-| arm_notes | "Number matches the final observed panel members in the treatment group." |
-| ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| ai_model | "ChatGPT Enterprise" (p. 18 ✓) |
+| ai_role | "open_ended_assistance" (p. 18 ✓) |
+| ai_use_required | "required" (p. 18 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "experimental_access" (p. 18 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 24 result row(s) (10 reference-arm rows, 20 marked main). Quotes found: 97/97.
+1 task(s), 4 arm(s), 21 result row(s) (7 reference-arm rows, 14 marked main). Quotes found: 95/96.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Change in Idea Implementation Performance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Idea Implementation Performance | full sample |  | main | ✓ |  |  |  | 0.841* | 0.415 | * | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Idea Implementation Performance | full sample |  | supporting |  |  |  |  | 0.328* | 0.152 | * | Table 5, col Model 3, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Idea Implementation Performance | full sample |  | robustness |  |  |  |  | 0.198* | 0.079 | * | Figure 1, row Direct Effect (X -> Y) |
-| T1 | C |  | Change in Idea Implementation Performance | by network constraint |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 6, row Treatment Group × Network Constraint |
-| T1 | T1 | C | Change in Idea Implementation Performance | by network constraint |  | main | ✓ |  |  |  | -1.135** | 0.496 | ** | Table 5, col Model 6, row Treatment Group × Network Constraint |
-| T1 | C |  | Change in Attention from Colleagues (AFC) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Attention from Colleagues (AFC) | full sample |  | main | ✓ |  |  |  | 0.092*** | 0.021 | *** | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Attention from Colleagues (AFC) | full sample |  | robustness |  |  |  |  | 0.097** | 0.035 | ** | Figure 1, row Indirect Effect (X -> M) |
-| T1 | T1 | C | Change in Attention from Colleagues (AFC) | full sample |  | robustness |  |  |  |  | 0.090*** | 0.024 | *** | Table 7, col Model 4, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | C3 |  | Attention from Colleagues (AFC) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C3 | Attention from Colleagues (AFC) | full sample |  | main | ✓ |  |  |  |  |  | 0.008 | text |
-| T1 | C2 |  | Attention from Colleagues (AFC) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | C | C2 | Attention from Colleagues (AFC) | full sample |  | main | ✓ |  |  |  |  |  | 0.907 | text |
-| T1 | C |  | Change in Perception of Relevance (POR) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Perception of Relevance (POR) | full sample |  | main | ✓ |  |  |  | 0.043*** | 0.011 | *** | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | C |  | Change in Perception of Relevance (POR) | more versus less frequent users |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 2, row Frequency of Generative AI Use for Communication |
-| T1 | T1 | C | Change in Perception of Relevance (POR) | more versus less frequent users |  | main | ✓ |  |  |  | 0.133** | 0.051 | ** | Table 7, col Model 2, row Frequency of Generative AI Use for Communication |
-| T1 | C |  | Change in Attention from Colleagues (AFC) | more versus less frequent users |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 3, row Frequency of Generative AI Use for Communication |
-| T1 | T1 | C | Change in Attention from Colleagues (AFC) | more versus less frequent users |  | main | ✓ |  |  |  | 0.126* | 0.057 | * | Table 7, col Model 3, row Frequency of Generative AI Use for Communication |
-| T1 | C |  | Change in Idea Performance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | T1 | C | Change in Idea Performance | full sample |  | main | ✓ |  |  |  | 0.097 | 0.101 |  | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
-| T1 | C |  | Change in Attention from Colleagues (AFC) | other AI tool users versus non-users |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 4, row Other AI Tool Use |
-| T1 | T1 | C | Change in Attention from Colleagues (AFC) | other AI tool users versus non-users |  | main | ✓ |  |  |  | 0.006 | 0.008 |  | Table 7, col Model 4, row Other AI Tool Use |
+| T1 | C3 |  | Idea Implementation Performance | full sample | during the treatment period | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Idea Implementation Performance | full sample | during the treatment period | main | ✓ |  |  |  | 0.841* | 0.415 | 0.043 | Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Idea Implementation Performance | full sample | during the treatment period | supporting |  |  |  |  | 0.328* | 0.152 |  | Table 5, col Model 3, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Idea Implementation Performance | full sample | during the treatment period | supporting |  |  |  |  | 0.198* | 0.079 | 0.012 | Figure 1, row Direct Effect (X -> Y) |
+| T1 | T1 | C3 | Idea Implementation Performance | full sample | during the treatment period | robustness |  |  |  |  | 0.518* | 0.22 |  | Table 5, col Model 6, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | C3 |  | Attention from Colleagues (AFC) | full sample | during the treatment period | reference | ✓ |  | 0.381 |  |  |  |  | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Attention from Colleagues (AFC) | full sample | during the treatment period | main | ✓ |  |  |  | 0.092*** | 0.021 | < 0.001 | Table 5, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Attention from Colleagues (AFC) | full sample | during the treatment period | supporting |  |  |  |  | 0.097** | 0.035 | 0.006 | Figure 1, row Indirect Effect (X -> M) |
+| T1 | T1 | C3 | Attention from Colleagues (AFC) | full sample | during the treatment period | robustness |  |  |  |  | 0.090*** | 0.024 |  | Table 7, col Model 4, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Attention from Colleagues (AFC) | full sample | during the treatment period | supporting |  |  |  |  | 23.5% |  |  | text |
+| T1 | C3 |  | Idea Implementation Performance | lower vs higher network constraint | during the treatment period | reference | ✓ |  |  |  |  |  |  | Table 5, col Model 6, row Treatment Group × Network Constraint |
+| T1 | T1 | C3 | Idea Implementation Performance | lower vs higher network constraint | during the treatment period | main | ✓ |  |  |  | -1.135** | 0.496 | 0.022 | Table 5, col Model 6, row Treatment Group × Network Constraint |
+| T1 | T1 | C3 | Idea Implementation Performance | lower vs higher network constraint | during the treatment period | supporting |  |  |  |  | 0.351 |  |  | text |
+| T1 | C |  | Attention from Colleagues (AFC) | full sample | during the treatment period | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | C3 | C | Attention from Colleagues (AFC) | full sample | during the treatment period | main | ✓ |  |  |  |  |  | 0.907 | text |
+| T1 | C2 |  | Attention from Colleagues (AFC) | full sample | during the treatment period | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Attention from Colleagues (AFC) | full sample | during the treatment period | main | ✓ |  |  |  |  |  | 0.008 | text |
+| T1 | C3 |  | Perception of Relevance (POR) | full sample | during the treatment period | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Perception of Relevance (POR) | full sample | during the treatment period | main | ✓ |  |  |  | 0.043*** | 0.011 | < 0.001 | Table 7, col Model 1, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | C3 |  | Idea Performance | full sample | during the treatment period | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
+| T1 | T1 | C3 | Idea Performance | full sample | during the treatment period | main | ✓ |  |  |  | 0.097 | 0.101 |  | Table 7, col Model 5, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI) |
 
-### Checks: 4 failing, 59 warnings
+### Checks: 8 failing, 80 warnings
 
+- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 22): "idea implementation performance assessed the extent to which an employee mobilized support from others and coordinated c"
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
-- **fail** `tasks[0].arms[2].n_arm` number_not_in_quote: n_arm = 127 does not appear in its quote
-- **fail** `tasks[0].arms[3].n_arm` number_not_in_quote: n_arm = 135 does not appear in its quote
+- **fail** `tasks[0].results[2].effect:se` number_not_in_quote: se = 0.152 does not appear in its quote
+- **fail** `tasks[0].results[6].effect:ci_low` number_not_in_quote: ci_low = 0.051 does not appear in its quote
+- **fail** `tasks[0].results[6].effect:ci_high` number_not_in_quote: ci_high = 0.133 does not appear in its quote
+- **fail** `tasks[0].results[8].effect:se` number_not_in_quote: se = 0.024 does not appear in its quote
+- **fail** `tasks[0].results[18].effect:ci_high` number_not_in_quote: ci_high = 0.065 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 524 exceeds sample_size 262
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.152 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` n_not_in_quote: n_obs = 262 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` n_not_in_quote: n_obs = 127 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.051 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.057 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.101 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.008 is on the cited page but not in the quote
-- **warn** `estimates[E1_T5_M2]` number_not_in_source_row: ci_low = 0.028 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
-- **warn** `estimates[E1_T5_M2]` number_not_in_source_row: ci_high = 1.654 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
-- **warn** `estimates[E1_T5_M2]` number_not_in_source_row: p_value = 0.043 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
-- **warn** `estimates[E2_T5_M6]` number_not_in_source_row: ci_low = -2.107 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
-- **warn** `estimates[E2_T5_M6]` number_not_in_source_row: ci_high = -0.163 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
-- **warn** `estimates[E2_T5_M6]` number_not_in_source_row: p_value = 0.022 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
-- **warn** `estimates[E6_T7_M1]` number_not_in_source_row: ci_low = 0.021 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
-- **warn** `estimates[E6_T7_M1]` number_not_in_source_row: ci_high = 0.065 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.22 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` n_not_in_quote: n_obs = 127 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 135 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 262 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.101 is on the cited page but not in the quote
+- **warn** `estimates[est_1_1]` number_not_in_source_row: ci_low = 0.028 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_1_1]` number_not_in_source_row: ci_high = 1.654 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_1_1]` number_not_in_source_row: p_value = 0.043 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_2_1]` number_not_in_source_row: ci_low = 0.051 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_2_1]` number_not_in_source_row: ci_high = 0.133 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_2_1]` number_not_in_source_row: mean_ref = 0.381 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_3_1]` number_not_in_source_row: ci_low = -2.107 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
+- **warn** `estimates[est_3_1]` number_not_in_source_row: ci_high = -0.163 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
+- **warn** `estimates[est_3_1]` number_not_in_source_row: p_value = 0.022 is not in the cited row “Treatment Group × Network Constraint” nor its SE row
+- **warn** `estimates[est_6_1]` number_not_in_source_row: ci_low = 0.021 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
+- **warn** `estimates[est_6_1]` number_not_in_source_row: ci_high = 0.065 is not in the cited row “Treatment Group (1 = GenAI Adoption; 0 = No GenAI)” nor its SE row
 - **warn** `exhibits[Table 5].panels[0].rows[0]` exhibit_row_unreferenced: row “Alter Firm Tenure” of Table 5 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “Alter Job Ranks” of Table 5 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Alter Education Level” of Table 5 carries coefficients but no estimate cites it
@@ -637,28 +630,32 @@ Numbers found on the page: 14/14.
 - **warn** `exhibits[Table 7].panels[0].rows[12]` exhibit_row_unreferenced: row “Number of Work Colleagues” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].rows[14]` exhibit_row_unreferenced: row “Functional Diversity” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].rows[16]` exhibit_row_unreferenced: row “Network Constraint” of Table 7 carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
-- **warn** `estimates[E2_T5_M6]` stars_se_inconsistent: ** (p < 0.01) but effect/se implies p between 0.0227 and 0.0231
+- **info** `exhibits[Table 7].panels[0].rows[20]` exhibit_row_unreferenced: row “Frequency of Generative AI Use for Communication” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].rows[22]` exhibit_row_unreferenced: row “Other AI Tool Use” of Table 7 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 7].panels[0].header[2]` exhibit_column_unreferenced: column “Model 2” of Table 7 is never cited although the panel is in use
+- **warn** `exhibits[Table 7].panels[0].header[3]` exhibit_column_unreferenced: column “Model 3” of Table 7 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_IdeaImpl
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_IdeaPerf
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AFC
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_POR
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_IdeaImpl
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_IdeaPerf
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_POR
+- **warn** `estimates[est_1_2]` sign_vs_text: effect 0.328 but the sentence says it went down: “Notably, the coefficient for Treatment Group remains positive and statistically significant, althoug”
+- **warn** `estimates[est_3_1]` stars_se_inconsistent: ** (p < 0.01) but effect/se implies p between 0.0227 and 0.0231
+- **info** `estimates[est_1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_1_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_1_2]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 5 of 5
-- estimands: 10 in both runs, 0 only here, 0 only in r2
+- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 4 of 4
+- estimands: 9 in both runs, 0 only here, 0 only in r2
 - estimates: 14 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/14, tasks 3/4, arms 32/32
-- design cells over 0 runs and the primary: 47 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- design cells equal: study 13/14, tasks 4/4, arms 32/32
+- design cells over 0 runs and the primary: 49 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data', 'private_admin_data', 'worker_household_survey') (1)
-- `study.focus_topic`: 'other' by 2 of 3 readings; also productivity (1)
-- `tasks[0].soc_major_group`: '15' by 2 of 3 readings; also not_applicable (1)
+- `study.period_start_year`: 2024 by 2 of 3 readings; also 2023 (1)

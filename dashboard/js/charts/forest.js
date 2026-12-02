@@ -2,7 +2,7 @@
 // within a kind, every estimate of that study, task type and kind a dot on the line (the user, 27 Nov 2026), the lines sorted by
 // their largest estimate, the confidence interval as a line where the paper reports one, the zero rule down the plot. Nothing
 // is pooled.
-import { svgIn, widthOf, hash01, legend, block, countLine, pctText, describeEstimate, esc } from "./shared.js";
+import { svgIn, widthOf, block, pctText, describeEstimate, esc } from "./shared.js";
 
 const d3 = window.d3;
 

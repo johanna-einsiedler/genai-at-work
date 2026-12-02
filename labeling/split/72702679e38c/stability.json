@@ -11,8 +11,8 @@
   "estimands_both": 79,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 32,
-  "estimates_stable": 32,
+  "estimates_primary": 55,
+  "estimates_stable": 55,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
@@ -23,7 +23,7 @@
     14
    ],
    "tasks": [
-    11,
+    12,
     12
    ],
    "arms": [
@@ -35,8 +35,9 @@
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 69,
-   "settled": 5
+   "agree": 67,
+   "settled": 5,
+   "wording": 2
   }
  },
  "alignment": {
@@ -52,297 +53,435 @@
    "T2": "T2"
   },
   "oid_map": {
-   "O1": "O1",
-   "O2": "O2",
-   "O3": "O3",
-   "O4": "O4",
-   "O5": "O5",
-   "O6": "O6",
-   "O7": "O7",
-   "O8": "O8",
-   "O9": "O9",
-   "O10": "O10",
-   "O11": "O11",
-   "O12": "O12",
-   "O13": "O13",
-   "O14": "O14",
-   "O15": "O15"
+   "O_S1_Quantity": "O_S1_Quantity",
+   "O_S1_Quality": "O_S1_Quality",
+   "O_S1_ContentSim": "O_S1_ContentSim",
+   "O_S1_LingSim": "O_S1_LingSim",
+   "O_S2_AUT_Nov": "O_S2_AUT_Nov",
+   "O_S2_AUT_Use": "O_S2_AUT_Use",
+   "O_S2_AUT_Flex": "O_S2_AUT_Flex",
+   "O_S2_AUT_ConSim": "O_S2_AUT_ConSim",
+   "O_S2_AUT_LingSim": "O_S2_AUT_LingSim",
+   "O_S2_PS_Crea": "O_S2_PS_Crea",
+   "O_S2_PS_Qual": "O_S2_PS_Qual",
+   "O_S2_PS_Pub": "O_S2_PS_Pub",
+   "O_S2_PS_Mark": "O_S2_PS_Mark",
+   "O_S2_PS_ConSim": "O_S2_PS_ConSim",
+   "O_S2_PS_LingSim": "O_S2_PS_LingSim"
   },
   "estimands": {
-   "E40": "E40",
-   "E41": "E41",
-   "E42": "E42",
-   "E43": "E43",
-   "E44": "E44",
-   "E30": "E30",
-   "E31": "E31",
-   "E32": "E32",
-   "E33": "E33",
-   "E34": "E34",
-   "E25": "E25",
-   "E26": "E26",
-   "E27": "E27",
-   "E28": "E28",
-   "E29": "E29",
-   "E19": "E19",
-   "E20": "E20",
-   "E21": "E21",
-   "E22": "E22",
-   "E23": "E23",
-   "E24": "E24",
-   "E75": "E75",
-   "E76": "E76",
-   "E77": "E77",
-   "E78": "E78",
-   "E79": "E79",
-   "E45": "E45",
-   "E46": "E46",
-   "E47": "E47",
-   "E48": "E48",
-   "E49": "E49",
-   "E50": "E50",
-   "E51": "E51",
-   "E52": "E52",
-   "E53": "E53",
-   "E54": "E54",
-   "E70": "E70",
-   "E71": "E71",
-   "E72": "E72",
-   "E73": "E73",
-   "E74": "E74",
-   "E60": "E60",
-   "E61": "E61",
-   "E62": "E62",
-   "E63": "E63",
-   "E64": "E64",
-   "E55": "E55",
-   "E56": "E56",
-   "E57": "E57",
-   "E58": "E58",
-   "E59": "E59",
-   "E65": "E65",
-   "E66": "E66",
-   "E67": "E67",
-   "E68": "E68",
-   "E69": "E69",
-   "E1": "E1",
-   "E2": "E2",
-   "E3": "E3",
-   "E4": "E4",
-   "E5": "E5",
-   "E6": "E6",
-   "E35": "E35",
-   "E36": "E36",
-   "E37": "E37",
-   "E38": "E38",
-   "E39": "E39",
-   "E13": "E13",
-   "E14": "E14",
-   "E15": "E15",
-   "E16": "E16",
-   "E17": "E17",
-   "E18": "E18",
-   "E7": "E7",
-   "E8": "E8",
-   "E9": "E9",
-   "E10": "E10",
-   "E11": "E11",
-   "E12": "E12"
+   "E_T3_Pub_D2": "E_T3_Pub_D2",
+   "E_T3_Pub_D3": "E_T3_Pub_D3",
+   "E_T3_Pub_D4": "E_T3_Pub_D4",
+   "E_T3_Pub_D5": "E_T3_Pub_D5",
+   "E_T3_Pub_D6": "E_T3_Pub_D6",
+   "E_T2_Flex_D2": "E_T2_Flex_D2",
+   "E_T2_Flex_D3": "E_T2_Flex_D3",
+   "E_T2_Flex_D4": "E_T2_Flex_D4",
+   "E_T2_Flex_D5": "E_T2_Flex_D5",
+   "E_T2_Flex_D6": "E_T2_Flex_D6",
+   "E_T2_LingSim_D2": "E_T2_LingSim_D2",
+   "E_T2_LingSim_D3": "E_T2_LingSim_D3",
+   "E_T2_LingSim_D4": "E_T2_LingSim_D4",
+   "E_T2_LingSim_D5": "E_T2_LingSim_D5",
+   "E_T2_LingSim_D6": "E_T2_LingSim_D6",
+   "E_T3_LingSim_D2": "E_T3_LingSim_D2",
+   "E_T3_LingSim_D3": "E_T3_LingSim_D3",
+   "E_T3_LingSim_D4": "E_T3_LingSim_D4",
+   "E_T3_LingSim_D5": "E_T3_LingSim_D5",
+   "E_T3_LingSim_D6": "E_T3_LingSim_D6",
+   "E_T3_ConSim_D2": "E_T3_ConSim_D2",
+   "E_T3_ConSim_D3": "E_T3_ConSim_D3",
+   "E_T3_ConSim_D4": "E_T3_ConSim_D4",
+   "E_T3_ConSim_D5": "E_T3_ConSim_D5",
+   "E_T3_ConSim_D6": "E_T3_ConSim_D6",
+   "E_T2_ConSim_D2": "E_T2_ConSim_D2",
+   "E_T2_ConSim_D3": "E_T2_ConSim_D3",
+   "E_T2_ConSim_D4": "E_T2_ConSim_D4",
+   "E_T2_ConSim_D5": "E_T2_ConSim_D5",
+   "E_T2_ConSim_D6": "E_T2_ConSim_D6",
+   "E_T3_Mark_D2": "E_T3_Mark_D2",
+   "E_T3_Mark_D3": "E_T3_Mark_D3",
+   "E_T3_Mark_D4": "E_T3_Mark_D4",
+   "E_T3_Mark_D5": "E_T3_Mark_D5",
+   "E_T3_Mark_D6": "E_T3_Mark_D6",
+   "E_T1_Qual_Full": "E_T1_Qual_Full",
+   "E_T1_Qual_Arts": "E_T1_Qual_Arts",
+   "E_T1_Qual_Life": "E_T1_Qual_Life",
+   "E_T1_Qual_Physical": "E_T1_Qual_Physical",
+   "E_T1_Qual_Social": "E_T1_Qual_Social",
+   "E_T1_Qual_Tech": "E_T1_Qual_Tech",
+   "E_T1_ConSim_Full": "E_T1_ConSim_Full",
+   "E_T1_ConSim_Arts": "E_T1_ConSim_Arts",
+   "E_T1_ConSim_Life": "E_T1_ConSim_Life",
+   "E_T1_ConSim_Physical": "E_T1_ConSim_Physical",
+   "E_T1_ConSim_Social": "E_T1_ConSim_Social",
+   "E_T1_ConSim_Tech": "E_T1_ConSim_Tech",
+   "E_T1_LingSim_Full": "E_T1_LingSim_Full",
+   "E_T1_LingSim_Arts": "E_T1_LingSim_Arts",
+   "E_T1_LingSim_Life": "E_T1_LingSim_Life",
+   "E_T1_LingSim_Physical": "E_T1_LingSim_Physical",
+   "E_T1_LingSim_Social": "E_T1_LingSim_Social",
+   "E_T1_LingSim_Tech": "E_T1_LingSim_Tech",
+   "E_T3_Crea_D2": "E_T3_Crea_D2",
+   "E_T3_Crea_D3": "E_T3_Crea_D3",
+   "E_T3_Crea_D4": "E_T3_Crea_D4",
+   "E_T3_Crea_D5": "E_T3_Crea_D5",
+   "E_T3_Crea_D6": "E_T3_Crea_D6",
+   "E_T3_Qual_D2": "E_T3_Qual_D2",
+   "E_T3_Qual_D3": "E_T3_Qual_D3",
+   "E_T3_Qual_D4": "E_T3_Qual_D4",
+   "E_T3_Qual_D5": "E_T3_Qual_D5",
+   "E_T3_Qual_D6": "E_T3_Qual_D6",
+   "E_T2_Use_D2": "E_T2_Use_D2",
+   "E_T2_Use_D3": "E_T2_Use_D3",
+   "E_T2_Use_D4": "E_T2_Use_D4",
+   "E_T2_Use_D5": "E_T2_Use_D5",
+   "E_T2_Use_D6": "E_T2_Use_D6",
+   "E_T2_Nov_D2": "E_T2_Nov_D2",
+   "E_T2_Nov_D3": "E_T2_Nov_D3",
+   "E_T2_Nov_D4": "E_T2_Nov_D4",
+   "E_T2_Nov_D5": "E_T2_Nov_D5",
+   "E_T2_Nov_D6": "E_T2_Nov_D6",
+   "E_T1_Quant_Full": "E_T1_Quant_Full",
+   "E_T1_Quant_Arts": "E_T1_Quant_Arts",
+   "E_T1_Quant_Life": "E_T1_Quant_Life",
+   "E_T1_Quant_Physical": "E_T1_Quant_Physical",
+   "E_T1_Quant_Social": "E_T1_Quant_Social",
+   "E_T1_Quant_Tech": "E_T1_Quant_Tech"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
  },
  "estimates": {
-  "est_E1_main": {
+  "est_T1_Quant_Full": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E1_main",
+   "run_estimate": "est_T1_Quant_Full",
    "other_estimand": false
   },
-  "est_E2_main": {
+  "est_T1_Qual_Full": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E2_main",
+   "run_estimate": "est_T1_Qual_Full",
    "other_estimand": false
   },
-  "est_E3_main": {
+  "est_T1_Qual_Full_perc": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E3_main",
+   "run_estimate": "est_T1_Qual_Full_perc",
    "other_estimand": false
   },
-  "est_E3_rob": {
+  "est_T1_LingSim_Full": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E3_rob",
+   "run_estimate": "est_T1_LingSim_Full",
    "other_estimand": false
   },
-  "est_E4_main": {
+  "est_T1_LingSim_Full_perc": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E4_main",
+   "run_estimate": "est_T1_LingSim_Full_perc",
    "other_estimand": false
   },
-  "est_E5_main": {
+  "est_T1_ConSim_Full": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E5_main",
+   "run_estimate": "est_T1_ConSim_Full",
    "other_estimand": false
   },
-  "est_E6_main": {
+  "est_T1_ConSim_Full_permille": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E6_main",
+   "run_estimate": "est_T1_ConSim_Full_permille",
    "other_estimand": false
   },
-  "est_E7_main": {
+  "est_T1_Quant_Tech": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E7_main",
+   "run_estimate": "est_T1_Quant_Tech",
    "other_estimand": false
   },
-  "est_E8_main": {
+  "est_T1_Quant_Physical": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E8_main",
+   "run_estimate": "est_T1_Quant_Physical",
    "other_estimand": false
   },
-  "est_E9_rob": {
+  "est_T1_Quant_Physical_rob1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E9_rob",
+   "run_estimate": "est_T1_Quant_Physical_rob1",
    "other_estimand": false
   },
-  "est_E12_main": {
+  "est_T1_Quant_Physical_rob2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E12_main",
+   "run_estimate": "est_T1_Quant_Physical_rob2",
    "other_estimand": false
   },
-  "est_E13_main": {
+  "est_T1_Quant_Life": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E13_main",
+   "run_estimate": "est_T1_Quant_Life",
    "other_estimand": false
   },
-  "est_E15_rob": {
+  "est_T1_Quant_Arts": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E15_rob",
+   "run_estimate": "est_T1_Quant_Arts",
    "other_estimand": false
   },
-  "est_E19_main": {
+  "est_T1_Quant_Social": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E19_main",
+   "run_estimate": "est_T1_Quant_Social",
    "other_estimand": false
   },
-  "est_E20_main": {
+  "est_T1_Qual_Social": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E20_main",
+   "run_estimate": "est_T1_Qual_Social",
    "other_estimand": false
   },
-  "est_E21_main": {
+  "est_T1_Qual_Tech": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E21_main",
+   "run_estimate": "est_T1_Qual_Tech",
    "other_estimand": false
   },
-  "est_E21_rob": {
+  "est_T1_Qual_Physical_rob1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E21_rob",
+   "run_estimate": "est_T1_Qual_Physical_rob1",
    "other_estimand": false
   },
-  "est_E23_main": {
+  "est_T1_Qual_Physical_rob2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E23_main",
+   "run_estimate": "est_T1_Qual_Physical_rob2",
    "other_estimand": false
   },
-  "est_E25_main": {
+  "est_T1_LingSim_Physical": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E25_main",
+   "run_estimate": "est_T1_LingSim_Physical",
    "other_estimand": false
   },
-  "est_E29_main": {
+  "est_T1_LingSim_Arts": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E29_main",
+   "run_estimate": "est_T1_LingSim_Arts",
    "other_estimand": false
   },
-  "est_E30_main": {
+  "est_T1_LingSim_Tech": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E30_main",
+   "run_estimate": "est_T1_LingSim_Tech",
    "other_estimand": false
   },
-  "est_E34_main": {
+  "est_T1_LingSim_Physical_rob1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E34_main",
+   "run_estimate": "est_T1_LingSim_Physical_rob1",
    "other_estimand": false
   },
-  "est_E36_main": {
+  "est_T1_LingSim_Physical_rob2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E36_main",
+   "run_estimate": "est_T1_LingSim_Physical_rob2",
    "other_estimand": false
   },
-  "est_E39_main": {
+  "est_T1_ConSim_Physical_rob1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E39_main",
+   "run_estimate": "est_T1_ConSim_Physical_rob1",
    "other_estimand": false
   },
-  "est_E44_main": {
+  "est_T1_ConSim_Physical_rob2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E44_main",
+   "run_estimate": "est_T1_ConSim_Physical_rob2",
    "other_estimand": false
   },
-  "est_E45_main": {
+  "est_T2_Nov_D2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E45_main",
+   "run_estimate": "est_T2_Nov_D2_raw",
    "other_estimand": false
   },
-  "est_E49_main": {
+  "est_T2_Nov_D2_std": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E49_main",
+   "run_estimate": "est_T2_Nov_D2_std",
    "other_estimand": false
   },
-  "est_E54_main": {
+  "est_T2_Nov_D6_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E54_main",
+   "run_estimate": "est_T2_Nov_D6_raw",
    "other_estimand": false
   },
-  "est_E70_main": {
+  "est_T2_Nov_D6_std": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E70_main",
+   "run_estimate": "est_T2_Nov_D6_std",
    "other_estimand": false
   },
-  "est_E73_main": {
+  "est_T2_Use_D2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E73_main",
+   "run_estimate": "est_T2_Use_D2_raw",
    "other_estimand": false
   },
-  "est_E75_main": {
+  "est_T2_Use_D2_std": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E75_main",
+   "run_estimate": "est_T2_Use_D2_std",
    "other_estimand": false
   },
-  "est_E79_main": {
+  "est_T2_Use_D6_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E79_main",
+   "run_estimate": "est_T2_Use_D6_raw",
+   "other_estimand": false
+  },
+  "est_T2_Use_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Use_D6_std",
+   "other_estimand": false
+  },
+  "est_T2_Flex_D3_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Flex_D3_raw",
+   "other_estimand": false
+  },
+  "est_T2_Flex_D3_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Flex_D3_std",
+   "other_estimand": false
+  },
+  "est_T2_Flex_D6_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Flex_D6_raw",
+   "other_estimand": false
+  },
+  "est_T2_Flex_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Flex_D6_std",
+   "other_estimand": false
+  },
+  "est_T2_ConSim_D2_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_ConSim_D2_raw",
+   "other_estimand": false
+  },
+  "est_T2_ConSim_D2_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_ConSim_D2_std",
+   "other_estimand": false
+  },
+  "est_T2_ConSim_D6_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_ConSim_D6_raw",
+   "other_estimand": false
+  },
+  "est_T2_ConSim_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_ConSim_D6_std",
+   "other_estimand": false
+  },
+  "est_T2_LingSim_D2_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_LingSim_D2_raw",
+   "other_estimand": false
+  },
+  "est_T2_LingSim_D2_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_LingSim_D2_std",
+   "other_estimand": false
+  },
+  "est_T2_LingSim_D6_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_LingSim_D6_raw",
+   "other_estimand": false
+  },
+  "est_T2_LingSim_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_LingSim_D6_std",
+   "other_estimand": false
+  },
+  "est_T3_LingSim_D2_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_LingSim_D2_raw",
+   "other_estimand": false
+  },
+  "est_T3_LingSim_D2_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_LingSim_D2_std",
+   "other_estimand": false
+  },
+  "est_T3_LingSim_D6_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_LingSim_D6_raw",
+   "other_estimand": false
+  },
+  "est_T3_LingSim_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_LingSim_D6_std",
+   "other_estimand": false
+  },
+  "est_T3_ConSim_D2_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_ConSim_D2_raw",
+   "other_estimand": false
+  },
+  "est_T3_ConSim_D2_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_ConSim_D2_std",
+   "other_estimand": false
+  },
+  "est_T3_ConSim_D5_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_ConSim_D5_raw",
+   "other_estimand": false
+  },
+  "est_T3_ConSim_D5_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_ConSim_D5_std",
+   "other_estimand": false
+  },
+  "est_T3_Crea_D6_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Crea_D6_raw",
+   "other_estimand": false
+  },
+  "est_T3_Crea_D6_std": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Crea_D6_std",
    "other_estimand": false
   }
  },
@@ -396,16 +535,14 @@
    ],
    "incentivized": [
     "no",
-    "yes"
+    "no"
    ],
    "focus_topic": [
     "other",
     "other"
    ],
    "focus_topic_secondary": [
-    [
-     "productivity"
-    ],
+    [],
     [
      "productivity"
     ]
@@ -422,8 +559,8 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "writing",
-     "writing"
+     "writing_editing",
+     "writing_editing"
     ],
     "soc_major_group": [
      "19",
@@ -440,8 +577,8 @@
    },
    "T2": {
     "task_label": [
-     "ideation",
-     "ideation"
+     "thinking_creatively",
+     "thinking_creatively"
     ],
     "soc_major_group": [
      "not_applicable",
@@ -458,8 +595,8 @@
    },
    "T3": {
     "task_label": [
-     "ideation",
-     "problem_solving_reasoning"
+     "thinking_creatively",
+     "thinking_creatively"
     ],
     "soc_major_group": [
      "not_applicable",
@@ -490,8 +627,8 @@
      "expert"
     ],
     "sample_representativeness": [
-     "population_wide",
-     "non_representative_sample"
+     "representative_sample",
+     "representative_sample"
     ],
     "ai_model": [
      null,
@@ -524,8 +661,8 @@
      "expert"
     ],
     "sample_representativeness": [
-     "population_wide",
-     "non_representative_sample"
+     "representative_sample",
+     "representative_sample"
     ],
     "ai_model": [
      "ChatGPT-3.5",
@@ -596,7 +733,7 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "ChatGPT-4",
+     "ChatGPT- 4",
      "ChatGPT-4"
     ],
     "ai_role": [
@@ -664,7 +801,7 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "ChatGPT-4",
+     "ChatGPT- 4",
      "ChatGPT-4"
     ],
     "ai_role": [
@@ -687,7 +824,8 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 69,
-  "settled": 5
+  "agree": 67,
+  "settled": 5,
+  "wording": 2
  }
 }

@@ -60,7 +60,12 @@ usage_total = defaultdict(int)
 
 
 def call(key, system, user, schema, max_tokens=16000):
-    ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=max_tokens)
+    try:
+        ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=max_tokens)
+    except RuntimeError as e:                                     # the model's thinking counts against the cap: one more try with twice the room
+        if "truncated" not in str(e):
+            raise
+        ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=min(60000, 2 * max_tokens))
     u = (cache.get(key) or {}).get("usage") or {}
     for k in ("input_tokens", "output_tokens", "thinking_tokens"):
         usage_total[k] += u.get(k) or 0
@@ -137,8 +142,10 @@ or the authors' interpretation. For each chunk say which dimensions it informs
 
 """ + RUBRIC
 chunks_text = "\n\n".join(f"{ch['id']} (p. {ch['page']}): {ch['text']}" for ch in chunks)
-tev = call(f"task_chunks:{h8(TASK_EVIDENCE_PROMPT + chunks_text)}", TASK_EVIDENCE_PROMPT,
-           f"Title: {title}\n\n# The tasks\n\n{tasks_arms_text(es)}\n\n# The paper, in chunks\n\n{chunks_text}", TASK_EVIDENCE_SCHEMA, max_tokens=20000)
+tev_user = f"Title: {title}\n\n# The tasks\n\n{tasks_arms_text(es)}\n\n# The paper, in chunks\n\n{chunks_text}"
+# the key over the whole message: it was over the paper's chunks alone, so an answer given for an earlier list of tasks
+# would have been taken for the present one (the code audit, 30 Nov 2026; no stored file was affected)
+tev = call(f"task_chunks:{h8(TASK_EVIDENCE_PROMPT + tev_user)}", TASK_EVIDENCE_PROMPT, tev_user, TASK_EVIDENCE_SCHEMA, max_tokens=20000)
 task_evidence = {}
 for t in tev.get("tasks") or []:
     rows, seen = [], set()
@@ -153,6 +160,8 @@ print(f"body in {len(chunks)} chunks; task evidence: " + ", ".join(f"{k}: {len(v
 
 # ------------------------------------------------------------------ layer 1b: the units' attributes, the appendix
 de = json.loads((folder / "design.json").read_text())
+# an estimand may name an arm the arm list lacks (the record flags it arm_unknown / vs_arm_unknown): its id stands for its label
+arm_label = lambda a: (arms.get(a) or {}).get("label") or str(a)
 val = lambda x: x.get("value") if isinstance(x, dict) and "value" in x else x
 arm_attr = {}
 for t in de.get("tasks") or []:
@@ -220,7 +229,7 @@ for u in units.values():
                        "estimand_types": sorted({str(by_est[eid].get("estimand_type")) for eid in u["estimands"]}),
                        "contrast_types": sorted({str(by_est[eid].get("contrast_type")) for eid in u["estimands"]}),
                        "cluster_levels": sorted({str(ests[x].get("cluster_level")) for x in u["estimates"] if ests[x].get("cluster_level")}),
-                       "arms": [{"arm_id": a, "label": arms[a]["label"], "is_reference": bool(arms[a].get("is_reference")), **(arm_attr.get(a) or {})} for a in treat]}
+                       "arms": [{"arm_id": a, "label": arm_label(a), "is_reference": bool((arms.get(a) or {}).get("is_reference")), **(arm_attr.get(a) or {})} for a in treat]}
 print(f"unit attributes: " + "; ".join(f"{u['id']} {u['attributes']['level']}" + (f" ({u['attributes']['unit_size']})" if u['attributes']['unit_size'] else "") for u in units.values())
       + f" | appendix in the PDF: {appendix['in_pdf']}, pointers: {len(pointers)}", flush=True)
 
@@ -275,7 +284,7 @@ several units, each unit's statement is different and says only its own part.
 """
 units_text = "\n".join(
     f"- {u['id']}: task {u['task']} ({tasks[u['task']]['name']}), {FT_LABEL.get(u['category'], u['category'])}; arms compared: "
-    + ", ".join(f"{a} ({arms[a]['label']}) vs {b} ({arms[b]['label']})" for a, b in u["arm_pairs"]) + "; "
+    + ", ".join(f"{a} ({arm_label(a)}) vs {b} ({arm_label(b)})" for a, b in u["arm_pairs"]) + "; "
     + "measures: " + "; ".join(f"{o} {outs[o]['measure']}" + (f" [{KIND_LABEL.get(outs[o].get('measure_kind'), outs[o].get('measure_kind'))}]" if outs[o].get("measure_kind") else "") for o in u["outcomes"])
     for u in units.values())
 user2 = (f"Title: {title}\n\n# The abstract's result sentences\n\n" + "\n".join(f"{s['id']}: {s['text']}" for s in abstract_results)
@@ -366,8 +375,8 @@ for a in atomic:
         numeric_claims.append({"claim_id": a["id"], "number": a["number"], "unit_id": a["unit_id"], "from": a.get("source", "abstract"), "statement": a["statement"]})
     else:
         for s in a["intro"] + a["conclusion"]:
-            for tok, v, d in numbers_in(s["text"]):
-                numeric_claims.append({"claim_id": f"{a['id']}/{s['id']}", "number": tok, "unit_id": a["unit_id"], "from": s["id"], "statement": s["text"]})
+            for k, (tok, v, d) in enumerate(numbers_in(s["text"])):     # every number its own id: the second and later ones "#2", "#3" (all shared one id until 30 Nov 2026, so a page keyed by id showed the last only)
+                numeric_claims.append({"claim_id": f"{a['id']}/{s['id']}" + (f"#{k + 1}" if k else ""), "number": tok, "unit_id": a["unit_id"], "from": s["id"], "statement": s["text"]})
 chains = []
 if numeric_claims:
     parts = []
@@ -456,76 +465,10 @@ print(f"chains: {len(chains)}; printed {sum(1 for ch in chains if ch.get('printe
       f"verified {sum(1 for ch in chains if ch['verified'])}", flush=True)
 
 # ------------------------------------------------------------------ the rule, per unit
-decisions = []
-for u in units.values():
-    cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "abstract"]
-    prefix = ""
-    if not cs:
-        cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "discussion"]
-        prefix = "no abstract claim → the discussion's: " if cs else ""
-    numeric = [a for a in cs if a.get("number")]
-    chs = [ch for ch in chains if ch.get("unit_id") == u["id"]]
-    mains = [x for x in u["estimates"] if ests[x].get("role") == "main"]
-    d = {"unit": u["id"], "claims": [a["id"] for a in cs], "numeric_claims": [a["id"] for a in numeric], "branch": None, "main": None, "chain": None, "note": ""}
-
-    def pick(ch_list):
-        good = [ch for ch in ch_list if ch["verified"]] or ch_list
-        return good[0] if good else None
-
-    def placed(ch_list):
-        """The restatement numbers the chain call could trace to THIS unit's estimates (printed or by formula)."""
-        return [ch for ch in ch_list if (ch.get("printed_in") or ch.get("formula")) and ch.get("estimate_ids") and set(ch["estimate_ids"]) <= set(u["estimates"])]
-
-    def in_appendix(eid):
-        ex = ((ests.get(eid) or {}).get("source") or {}).get("exhibit") or ""
-        return bool(re.search(r"\b(appendix|[A-Z]\d|supplement)", ex, re.I))
-
-    if not cs:
-        d["branch"], d["main"], d["note"] = "no claim in the abstract or the discussion → results lead", mains, "no headline claim anywhere; the specification the results section leads with"
-    elif len(cs) == 1:
-        a = cs[0]
-        if a.get("number"):
-            ch = pick([ch for ch in chs if ch["claim_id"] == a["id"]])
-            d["branch"] = "one claim, numeric → " + ("printed" if ch and ch.get("printed_in") else "derived by formula" if ch and ch.get("formula") else "no chain found")
-            d["main"], d["chain"] = (ch["estimate_ids"] if ch else []), (ch["claim_id"] if ch else None)
-        else:
-            sub = placed([ch for ch in chs if ch["claim_id"].startswith(a["id"] + "/")])
-            nums = {ch["number"] for ch in sub}
-            if len(nums) == 1:
-                ch = pick(sub); d["branch"], d["main"], d["chain"] = "one claim, not numeric → intro/conclusion give one number", ch["estimate_ids"], ch["claim_id"]
-            elif not sub:
-                d["branch"], d["main"], d["note"] = "one claim, not numeric → no number about it anywhere → results lead", mains, "the restatements carry no number about this unit"
-            else:
-                d["branch"], d["main"], d["note"] = "one claim, not numeric → several numbers in the restatements → results lead", mains, "numbers: " + ", ".join(sorted(nums))
-    else:
-        if len(numeric) == 1:
-            ch = pick([ch for ch in chs if ch["claim_id"] == numeric[0]["id"]])
-            d["branch"] = "several claims, one numeric → prefer it → " + ("printed" if ch and ch.get("printed_in") else "derived" if ch and ch.get("formula") else "no chain")
-            d["main"], d["chain"] = (ch["estimate_ids"] if ch else []), (ch["claim_id"] if ch else None)
-        elif len(numeric) > 1:
-            counts = defaultdict(int)
-            for ch in chs:
-                if ch["claim_id"] in {a["id"] for a in numeric}:
-                    for x in ch["estimate_ids"]:
-                        counts[x] += 1 + sum(len(a["intro"]) + len(a["conclusion"]) for a in numeric if a["id"] == ch["claim_id"])
-            best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))
-            tie = len(best) > 1 and best[0][1] == best[1][1]
-            d["branch"] = "several numeric claims → most mentioned" + (" → tie → tie-break: main-text table first, then the first estimate id" if tie else "")
-            d["main"] = [best[0][0]] if best else mains
-            d["note"] = "mentions: " + ", ".join(f"{k} ×{n}" for k, n in best)
-        else:
-            sub = placed([ch for ch in chs if "/" in ch["claim_id"]])
-            nums = {ch["number"] for ch in sub}
-            if len(nums) == 1:
-                ch = pick(sub); d["branch"], d["main"], d["chain"] = "several claims, none numeric → one number in the restatements", ch["estimate_ids"], ch["claim_id"]
-            else:
-                d["branch"], d["main"], d["note"] = "several claims, none numeric → " + ("no" if not nums else "several") + " numbers → results lead", mains, ", ".join(sorted(nums))
-    if prefix and d["branch"]:
-        d["branch"] = prefix + d["branch"]
-    agg = [o for o in u["outcomes"] if re.search(r"composite|averag|sum of|aggregat|index|combined", (outs[o].get("how_measured") or "") + " " + (outs[o].get("measure") or ""), re.I)]
-    if agg:
-        d["aggregate"] = [f"{o}: {outs[o]['measure']} — {outs[o]['how_measured']}" for o in agg]
-    decisions.append(d)
+# scripts/extraction/headlines.decide holds it (30 Nov 2026), so that a stored plan's decisions can be recomputed from its
+# claims and chains without a call (headlines --redecide) and this script and that one cannot drift apart.
+from scripts.extraction.headlines import decide                                  # noqa: E402
+decisions = decide({"units": list(units.values()), "atomic_claims": atomic, "chains": chains, "estimates": em["estimates"], "outcomes": es["outcomes"]})
 print("decisions: " + "; ".join(f"{d['unit']}: {d['branch']}" for d in decisions), flush=True)
 
 out = {"record_id": RID, "title": title, "at": time.strftime("%Y-%m-%d %H:%M"), "model": MODEL,

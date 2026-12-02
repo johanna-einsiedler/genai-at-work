@@ -59,14 +59,19 @@ def phash():
     return hashlib.sha256((PROMPT + json.dumps(SCHEMA, sort_keys=True)).encode()).hexdigest()[:10]
 
 
+def stored_needs(rid):
+    """The needs a paper's stored answer was asked for (labeling/ref_means/<rid>.json)."""
+    f = OUT / f"{rid}.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("needs") if f.exists() else None
+
+
 def needs_of(rec):
     """The outcomes of a record whose main full-sample performance contrasts have no reference row with a mean."""
-    arms = {}
+    needs = []
     for t in rec["tasks"]:
-        for a in t.get("arms") or []:
-            arms.setdefault(V(a.get("arm_id")), a)
-    needs, seen = [], set()
-    for t in rec["tasks"]:
+        # arm ids and measure names are a task's own: a second task with an arm "C" and a "completion time" is asked for too
+        arms = {V(a.get("arm_id")): a for a in t.get("arms") or []}
+        seen = set()
         rows = t.get("results") or []
         base = {}
         for r in rows:
@@ -120,7 +125,11 @@ def run(rid, client, model, cache, max_tokens):
     raw, pages = load_text(rid)
     if raw is None:
         return {"record": rid, "needs": needs, "error": "no text"}
-    ans = cached_call(cache, client, f"ref_means:{rid}", PROMPT, raw + "\n\n" + scaffold(needs), SCHEMA, model=model, max_tokens=max_tokens)
+    # the key holds what was asked: an answer's N1, N2 … belong to this list of needs and to no other. An answer stored before
+    # the key held it is used only where the paper's list is the one it was asked for
+    asked = hashlib.sha256(scaffold(needs).encode()).hexdigest()[:10]
+    key = f"ref_means:{rid}" if (cache.get(f"ref_means:{rid}") and stored_needs(rid) == needs) else f"ref_means:{rid}:{asked}"
+    ans = cached_call(cache, client, key, PROMPT, raw + "\n\n" + scaffold(needs), SCHEMA, model=model, max_tokens=max_tokens)
     found, total = check_quotes(ans, pages)
     by = {n["need_id"]: n for n in needs}
     for x in ans.get("outcomes") or []:

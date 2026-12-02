@@ -256,7 +256,11 @@ def main():
     for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
         d = json.loads(l); pool[d["record_id"]] = d
     if a.rids_from:
-        rids = [r["record_id"] for r in csv.DictReader(open(a.rids_from))]
+        listed = list(csv.DictReader(open(a.rids_from)))
+        rids = [r["record_id"] for r in listed]
+        for r in listed:                                           # a record outside the pool brings its own title (the widened search's records, 2 Dec 2026)
+            if r.get("title") and r["record_id"] not in pool:
+                pool[r["record_id"]] = {"title": r["title"]}
     elif a.all:
         rids = [r["record_id"] for r in (json.loads(l) for l in (T1 / "fulltext_scores.jsonl").open() if l.strip()) if r.get("status") == "done"]
     else:

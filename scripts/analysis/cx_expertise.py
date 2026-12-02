@@ -1,4 +1,4 @@
-"""Task complexity against who gained more (the user, 28 Nov 2026): the dashboard's expertise comparisons (effects.js drawSubgroups,
+"""Task complexity against who gained more (the user, 28 Nov 2026): the dashboard's expertise comparisons (js/calc/who-benefits.js skillComparisons, exported by js/charts/who-benefits.js as root.__units,
 read headlessly from the page through root.__units: one per study and kind of outcome, the less and the more experienced
 subgroup's gains and the verdict) joined with the pairwise complexity positions. Takes a directory holding expertise_units.json
 (team_notes/figures/cx_expertise_units_raw.json is the 28 Nov 2026 dump) and writes cx_expertise.png and cx_expertise_units.csv there.
@@ -70,4 +70,4 @@ fig.tight_layout(); fig.savefig(f"{S}/cx_expertise.png", dpi=170); print("->", f
 for v in ("equalizing", "null", "experts"):
     xs = [r["mean"] for r in rows if r["verdict"] == v]; print(f"  {NAME[v]:<32} n={len(xs):>2} median complexity {np.median(xs):+.2f}  complex (binary) {sum(1 for r in rows if r['verdict'] == v and r['complex'] == 'yes')}")
 eq = [r for r in rows if r["verdict"] in ("equalizing", "experts")]
-print("  rank-biserial: complexity vs 'less experienced gained more':", round(stats.mannwhitneyu([r['mean'] for r in eq if r['verdict']=='equalizing'], [r['mean'] for r in eq if r['verdict']=='experts'])[1], 3), "(Mann-Whitney p)")
+print("  Mann-Whitney test, complexity of 'less experienced gained more' against 'more experienced gained more', p:", round(stats.mannwhitneyu([r['mean'] for r in eq if r['verdict']=='equalizing'], [r['mean'] for r in eq if r['verdict']=='experts'])[1], 3))

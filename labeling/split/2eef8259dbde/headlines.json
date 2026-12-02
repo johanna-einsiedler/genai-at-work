@@ -3,12 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "productivity_time",
+   "kind": "other",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 199,
-   "headline": "E1_1_OLS",
+   "candidates": 2,
+   "headline": "est_E19_T2_O10_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -18,19 +18,281 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, numeric → derived by formula",
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "O10",
+   "measure": "Share of mtgs. attended early/late (%)",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 50,
+   "headline": "est_E1_T2_O1_ITT",
+   "rule": "composite",
+   "tier": {
+    "composite": true,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": [
+    "O1",
+    "O18"
+   ],
+   "excluded": [
+    "est_E3_T2_O2_ITT",
+    "est_E4_T2_O2_LATE",
+    "est_E5_T2_O3_ITT",
+    "est_E6_T2_O3_LATE",
+    "est_E7_T2_O4_ITT",
+    "est_E8_T2_O4_LATE",
+    "est_E9_T2_O5_ITT",
+    "est_E10_T2_O5_LATE",
+    "est_E11_T2_O6_ITT",
+    "est_E12_T2_O6_LATE",
+    "est_E13_T2_O7_ITT",
+    "est_E14_T2_O7_LATE",
+    "est_E15_T2_O8_ITT",
+    "est_E16_T2_O8_LATE",
+    "est_E17_T2_O9_ITT",
+    "est_E18_T2_O9_LATE",
+    "est_E21_T2_O11_ITT",
+    "est_E22_T2_O11_LATE",
+    "est_E23_T2_O12_ITT",
+    "est_E24_T2_O12_LATE",
+    "est_E25_T2_O13_ITT",
+    "est_E26_T2_O13_LATE",
+    "est_E27_T2_O14_ITT",
+    "est_E28_T2_O14_LATE",
+    "est_E29_T2_O15_ITT",
+    "est_E30_T2_O15_LATE",
+    "est_E31_T2_O16_ITT",
+    "est_E32_T2_O16_LATE",
+    "est_E33_T2_O17_ITT",
+    "est_E34_T2_O17_LATE",
+    "E_T3_O2_Direct_1",
+    "E_T3_O2_Interaction_1",
+    "E_D2_O19_ITT_1",
+    "E_D2_O19_LATE_1",
+    "E_D2_O20_ITT_1",
+    "E_D2_O20_LATE_1"
+   ],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
     "named": 1,
     "in_record": 1,
     "in_tier": 0
    },
    "outcome": "O1",
    "measure": "Outlook total session time",
-   "horizon": "months 4-6"
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C2",
+   "candidates": 4,
+   "headline": "E_Tab1_O28_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O28",
+   "measure": "Individual average Copilot use",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 2,
+   "headline": "est_E_T3_O1_Teammate",
+   "rule": "composite",
+   "tier": {
+    "composite": true,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": "O1",
+   "excluded": [
+    "E_T3_O2_Teammate_1"
+   ],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O1",
+   "measure": "Outlook total session time",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T3",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E_D3_O1_Outlook_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": false
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O1",
+   "measure": "Outlook total session time",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E_D3_O1_Teams_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": false
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O1",
+   "measure": "Outlook total session time",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E_D3_O1_Word_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": false
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O1",
+   "measure": "Outlook total session time",
+   "horizon": "Months 4-6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T6",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E_D3_O1_Other_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": false
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → derived",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "O1",
+   "measure": "Outlook total session time",
+   "horizon": "Months 4-6"
   }
  ],
  "headlines": [
-  "E1_1_OLS"
+  "est_E19_T2_O10_ITT",
+  "est_E1_T2_O1_ITT",
+  "E_Tab1_O28_1",
+  "est_E_T3_O1_Teammate",
+  "E_D3_O1_Outlook_1",
+  "E_D3_O1_Teams_1",
+  "E_D3_O1_Word_1",
+  "E_D3_O1_Other_1"
  ],
- "excluded": [],
+ "excluded": [
+  "E_D2_O19_ITT_1",
+  "E_D2_O19_LATE_1",
+  "E_D2_O20_ITT_1",
+  "E_D2_O20_LATE_1",
+  "E_T3_O2_Direct_1",
+  "E_T3_O2_Interaction_1",
+  "E_T3_O2_Teammate_1",
+  "est_E10_T2_O5_LATE",
+  "est_E11_T2_O6_ITT",
+  "est_E12_T2_O6_LATE",
+  "est_E13_T2_O7_ITT",
+  "est_E14_T2_O7_LATE",
+  "est_E15_T2_O8_ITT",
+  "est_E16_T2_O8_LATE",
+  "est_E17_T2_O9_ITT",
+  "est_E18_T2_O9_LATE",
+  "est_E21_T2_O11_ITT",
+  "est_E22_T2_O11_LATE",
+  "est_E23_T2_O12_ITT",
+  "est_E24_T2_O12_LATE",
+  "est_E25_T2_O13_ITT",
+  "est_E26_T2_O13_LATE",
+  "est_E27_T2_O14_ITT",
+  "est_E28_T2_O14_LATE",
+  "est_E29_T2_O15_ITT",
+  "est_E30_T2_O15_LATE",
+  "est_E31_T2_O16_ITT",
+  "est_E32_T2_O16_LATE",
+  "est_E33_T2_O17_ITT",
+  "est_E34_T2_O17_LATE",
+  "est_E3_T2_O2_ITT",
+  "est_E4_T2_O2_LATE",
+  "est_E5_T2_O3_ITT",
+  "est_E6_T2_O3_LATE",
+  "est_E7_T2_O4_ITT",
+  "est_E8_T2_O4_LATE",
+  "est_E9_T2_O5_ITT"
+ ],
  "ai_alone_units": []
 }

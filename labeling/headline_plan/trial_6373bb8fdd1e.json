@@ -1,0 +1,3052 @@
+{
+ "record_id": "6373bb8fdd1e",
+ "title": "Cross-role transfer of artificial intelligence capabilities: The impact of generative artificial intelligence on Airbnb listing demand",
+ "at": "2026-11-30 23:57",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 67941,
+  "output_tokens": 3342,
+  "thinking_tokens": 13323
+ },
+ "cost": 0.335862,
+ "tasks": [
+  {
+   "quote": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Operation of Airbnb listings",
+   "description": "Hosts operating their Airbnb listings, including managing listing descriptions, updating host profiles, and responding to guest inquiries, measured over a panel of quarters.",
+   "sample": "Airbnb listings in New York City",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "leveraging the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-ChatGPT",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "The period before the unexpected launch of ChatGPT, serving as the baseline.",
+   "sample": "Airbnb listings in New York City",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Postt is a time dummy variable defined based on the launch timeline of ChatGPT: Postt = 1 for observation periods in the fourth quarter of 2022 and later",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "The period after the launch of ChatGPT, where hosts have different levels of GAI penetration (HGAIP) derived from their off-platform occupations.",
+   "sample": "Airbnb listings in New York City",
+   "n": 32773,
+   "n_quote": "the final estimation sample consists of 5840 unique listings and 32,773 listing-quarter observations.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we use the cumulative number of reviews received by listing i by time t as a proxy variable for listing demand.",
+   "page": 10,
+   "outcome_id": "O1",
+   "measure": "Listing Demand",
+   "unit": "cumulative number of reviews (log transformed)",
+   "direction": "up",
+   "how_measured": "Cumulative number of reviews received by the listing as a proxy for bookings and listing demand.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "listing demand",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "We proxy information volume by the logarithm of text length",
+   "page": 10,
+   "outcome_id": "O2",
+   "measure": "Text Length of Listing Description",
+   "unit": "words or characters (log transformed)",
+   "direction": "up",
+   "how_measured": "The logarithm of the text length of the listing description to proxy information volume.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "and measure information diversity using Shannon entropy",
+   "page": 10,
+   "outcome_id": "O3",
+   "measure": "Shannon Entropy of Listing Description",
+   "unit": "Shannon entropy score",
+   "direction": "up",
+   "how_measured": "Information diversity measured using Shannon entropy based on the text of the listing description.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Column (3) further investigates the joint effect of HGAIP × Post and the Text Length of Host's Description on Fig. 6. Parallel-trends",
+   "page": 12,
+   "outcome_id": "O4",
+   "measure": "Text Length of Host's Description",
+   "unit": "words or characters (log transformed)",
+   "direction": "up",
+   "how_measured": "The logarithm of the text length of the host's self-description.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": null,
+   "model_quote": "Column (3) further investigates the joint effect of HGAIP × Post and the Text Length of Host's Description on listing demand.",
+   "check": "snapped",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Shannon Entropy of Host's Description",
+   "unit": "Shannon entropy score",
+   "direction": "up",
+   "how_measured": "Information diversity measured using Shannon entropy based on the text of the host's description.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 reports the estimated effect of host GAI penetration on listing demand.",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Table 6",
+    "Fig. 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Table 3 reports how host's response efficiency moderates the relationship between host GAI penetration and listing demand.",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "response time within 1 h vs otherwise",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for response time within 1 h vs otherwise.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the moderating effect of Host's Response Rate on the relationship between host GAI penetration and listing demand.",
+   "page": 11,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "higher vs lower response rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for higher vs lower response rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient on HGAIP × Post in the regression for Text Length of Listing Description is 0.0201",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Text Length of Listing Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 5 shows that the coefficient on HGAIP × Post in the regression for the Shannon Entropy of Listing Description is 0.0237",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Shannon Entropy of Listing Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient of HGAIP × Post is 0.0156 ( p < 0.01), indicating that hosts' use of GAI significantly increases the information volume of their self-descriptions.",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Text Length of Host's Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Shannon Entropy of Host's Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Table 7 reports the subgroup regression results by occupational category.",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Information Processing and Technical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for Information Processing and Technical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The strongest effect is observed among hosts in social interaction and service occupations",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Social Interaction and Service Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for Social Interaction and Service Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Further, the coefficient for on-site execution and physical occupations is not statistically significant",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "On-Site Execution and Physical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for On-Site Execution and Physical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main baseline regression for the effect of host GAI penetration on listing demand.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 11
+   },
+   "specification": "Baseline fixed effects regression",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 32773,
+   "effect_reported": "0.0230***",
+   "effect_value": 0.023,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.005,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0230***",
+   "se_cell_as_printed": "(0.0050)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 2 Effect of Host GAI penetration on listing demand.",
+   "placement_page": 11,
+   "quote": "0.0230***",
+   "page": 11,
+   "text_quote": "The coefficient on HGAIP × Post is 0.0230 and statistically significant at the 1% level.",
+   "text_page": 11,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the main effect using the sample restricted to observations with valid listing description text, before adding the mediator.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(1) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression on restricted sample (valid listing descriptions) without mediator",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0178***",
+   "effect_value": 0.0178,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0178***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 12,
+   "quote": "0.0178***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the effect of GAI penetration after controlling for the volume of the listing description as a mediator.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(3) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression controlling for text length of listing description",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0153***",
+   "effect_value": 0.0153,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0153***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 12,
+   "quote": "0.0153***",
+   "page": 12,
+   "text_quote": "The coefficient is 0.0153 ( p < 0.01), suggesting that GAI penetration has a significantly positive effect on demand",
+   "text_page": 12,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Duplicate of Estimate 2 printed in Panel B.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(1) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression on restricted sample (valid listing descriptions) without mediator",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0178***",
+   "effect_value": 0.0178,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0178***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 12,
+   "quote": "0.0178***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the effect of GAI penetration after controlling for the Shannon entropy of the listing description.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(3) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression controlling for Shannon entropy of listing description",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0154***",
+   "effect_value": 0.0154,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0154***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 12,
+   "quote": "0.0154***",
+   "page": 12,
+   "text_quote": "Column (3) further examines the joint effect of HGAIP × Post and the Shannon Entropy of Listing Description that host GAI penetration continues to have a significantly positive impact on demand",
+   "text_page": 12,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the main effect using the sample restricted to observations with valid host description text.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(1) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression on restricted sample (valid host descriptions) without mediator",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0137***",
+   "effect_value": 0.0137,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0137***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 13,
+   "quote": "0.0137***",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_7",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the effect of GAI penetration after controlling for the text length of the host's description.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(3) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression controlling for text length of host description",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0122**",
+   "effect_value": 0.0122,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0122**",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 13,
+   "quote": "0.0122**",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_8",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Duplicate of Estimate 6 printed in Panel B.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(1) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression on restricted sample (valid host descriptions) without mediator",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0137***",
+   "effect_value": 0.0137,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0137***",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 13,
+   "quote": "0.0137***",
+   "page": 13,
+   "text_quote": "Both coefficients are positive and statistically significant at the 1% level",
+   "text_page": 13,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_9",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Estimates the effect of GAI penetration after controlling for the Shannon entropy of the host's description.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(3) Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression controlling for Shannon entropy of host description",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0124**",
+   "effect_value": 0.0124,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0124**",
+   "se_cell_as_printed": "(0.0048)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 13,
+   "quote": "0.0124**",
+   "page": 13,
+   "text_quote": "The estimated coefficients on both HGAIP × Post and the Shannon Entropy of Host’s Descriptions measure are positive and statistically significant at the 1% level",
+   "text_page": 13,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_10",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main regression for the moderating role of host response efficiency.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Listing Demand",
+    "row": "HGAIP × Post × Host's Response Efficiency",
+    "page": 12
+   },
+   "specification": "Moderation model with triple interaction for host's response efficiency",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 29794,
+   "effect_reported": "0.0638***",
+   "effect_value": 0.0638,
+   "effect_type": "interaction",
+   "effect_units": "log_points",
+   "se": 0.0061,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0638***",
+   "se_cell_as_printed": "(0.0061)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 3 Moderating role of Host's response efficiency.",
+   "placement_page": 12,
+   "quote": "0.0638***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_11",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main regression for the moderating role of host response rate.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Listing Demand",
+    "row": "HGAIP × Post × Host's Response Rate",
+    "page": 12
+   },
+   "specification": "Moderation model with triple interaction for host's response rate",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 29794,
+   "effect_reported": "0.1096***",
+   "effect_value": 0.1096,
+   "effect_type": "interaction",
+   "effect_units": "log_points",
+   "se": 0.0176,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1096***",
+   "se_cell_as_printed": "(0.0176)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 4 Moderating role of Host's response rate.",
+   "placement_page": 12,
+   "quote": "0.1096***",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_12",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main regression for the effect of host GAI penetration on listing description text length.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(2) Text Length of Listing Description",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression on mediator outcome",
+   "n_ref": null,
+   "mean_ref": 128.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0201***",
+   "effect_value": 0.0201,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0035,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0201***",
+   "se_cell_as_printed": "(0.0035)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Text Length of Listing Description, column Mean",
+   "mean_ref_quote": "Text Length of Listing Description | 28492 | 128.000",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 12,
+   "quote": "0.0201***",
+   "page": 12,
+   "text_quote": "Column (2) of Panel A shows that the coefficient on HGAIP × Post in the regression for Text Length of Listing Description is 0.0201 ( p < 0.01)",
+   "text_page": 12,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_13",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main regression for the effect of host GAI penetration on the Shannon entropy of listing descriptions.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(2) Shannon Entropy of Listing Description",
+    "row": "HGAIP × Post",
+    "page": 12
+   },
+   "specification": "Fixed effects regression on mediator outcome",
+   "n_ref": null,
+   "mean_ref": 6.08,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 28081,
+   "effect_reported": "0.0237***",
+   "effect_value": 0.0237,
+   "effect_type": "regression_coefficient",
+   "effect_units": "Shannon entropy score",
+   "se": 0.0041,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0237***",
+   "se_cell_as_printed": "(0.0041)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Shannon Entropy of Listing Description, column Mean",
+   "mean_ref_quote": "Shannon Entropy of Listing Description | 28492 | 6.080",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 12,
+   "quote": "0.0237***",
+   "page": 12,
+   "text_quote": "Column (2) of Panel B in Table 5 shows that the coefficient on HGAIP × Post in the regression for the Shannon Entropy of Listing Description is 0.0237 ( p < 0.01)",
+   "text_page": 12,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_14",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main regression for the effect of host GAI penetration on host self-description text length.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A Mediating role of information volume",
+    "column": "(2) Text Length of Host's Description",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression on mediator outcome",
+   "n_ref": null,
+   "mean_ref": 60.818,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0156***",
+   "effect_value": 0.0156,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0031,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0156***",
+   "se_cell_as_printed": "(0.0031)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Text Length of Host's Description, column Mean",
+   "mean_ref_quote": "Text Length of Host's Description | 26938 | 60.818",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel A Mediating role of information volume",
+   "placement_page": 13,
+   "quote": "0.0156***",
+   "page": 13,
+   "text_quote": "Column (2) of Panel A shows that the coefficient of HGAIP × Post is 0.0156 ( p < 0.01)",
+   "text_page": 12,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_15",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main regression for the effect of host GAI penetration on the Shannon entropy of host self-descriptions.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B Mediating role of informational diversity",
+    "column": "(2) Shannon Entropy of Host's Description",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression on mediator outcome",
+   "n_ref": null,
+   "mean_ref": 4.846,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 26890,
+   "effect_reported": "0.0176***",
+   "effect_value": 0.0176,
+   "effect_type": "regression_coefficient",
+   "effect_units": "Shannon entropy score",
+   "se": 0.0038,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0176***",
+   "se_cell_as_printed": "(0.0038)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Shannon Entropy of Host's Description, column Mean",
+   "mean_ref_quote": "Shannon Entropy of Host's Description | 26938 | 4.846",
+   "mean_ref_page": 11,
+   "placement_quote": "Panel B Mediating role of informational diversity",
+   "placement_page": 13,
+   "quote": "0.0176***",
+   "page": 13,
+   "text_quote": "column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions , with a coefficient of 0.0176 ( p < 0.01)",
+   "text_page": 13,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_16",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main heterogeneity analysis regression for information processing and technical occupations.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(1) Information Processing and Technical Occupations Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression for subgroup Information Processing and Technical Occupations",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 14173,
+   "effect_reported": "0.0526***",
+   "effect_value": 0.0526,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0184,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0526***",
+   "se_cell_as_printed": "(0.0184)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 7 Heterogeneity analysis by occupational characteristics.",
+   "placement_page": 13,
+   "quote": "0.0526***",
+   "page": 13,
+   "text_quote": "By contrast, information processing and technical occupations also exhibit a significantly positive effect ( β = 0.0526, p < 0.01 )",
+   "text_page": 13,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_17",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main heterogeneity analysis regression for social interaction and service occupations.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(2) Social Interaction and Service Occupations Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression for subgroup Social Interaction and Service Occupations",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7968,
+   "effect_reported": "0.0952***",
+   "effect_value": 0.0952,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0154,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0952***",
+   "se_cell_as_printed": "(0.0154)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 7 Heterogeneity analysis by occupational characteristics.",
+   "placement_page": 13,
+   "quote": "0.0952***",
+   "page": 13,
+   "text_quote": "The strongest effect is observed among hosts in social interaction and service occupations ( β = 0.0952, p < 0.01 ).",
+   "text_page": 13,
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_18",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main heterogeneity analysis regression for on-site execution and physical occupations.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(3) On-Site Execution and Physical Occupations Listing Demand",
+    "row": "HGAIP × Post",
+    "page": 13
+   },
+   "specification": "Fixed effects regression for subgroup On-Site Execution and Physical Occupations",
+   "n_ref": null,
+   "mean_ref": 51.56,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 4623,
+   "effect_reported": "0.0292",
+   "effect_value": 0.0292,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log_points",
+   "se": 0.0283,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0292",
+   "se_cell_as_printed": "(0.0283)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Listing Demand, column Mean",
+   "mean_ref_quote": "Listing Demand | 32773 | 51.56",
+   "mean_ref_page": 11,
+   "placement_quote": "Table 7 Heterogeneity analysis by occupational characteristics.",
+   "placement_page": 13,
+   "quote": "0.0292",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E6",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "estimates": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_14",
+    "est_16",
+    "est_17",
+    "est_18"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-ChatGPT",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "Airbnb listings in New York City",
+      "n_arm": 5840
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-ChatGPT",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "Airbnb listings in New York City",
+      "n_arm": 5840
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3",
+    "O5"
+   ],
+   "estimands": [
+    "E5",
+    "E7"
+   ],
+   "estimates": [
+    "est_13",
+    "est_15"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-ChatGPT",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "Airbnb listings in New York City",
+      "n_arm": 5840
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-ChatGPT",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "Airbnb listings in New York City",
+      "n_arm": 5840
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P1",
+    "page": 1,
+    "text": "Cross-role transfer of artificial intelligence capabilities: The impact of generative artificial intelligence on Airbnb listing demand Jian-Wu Bi , Fuli Qin * , Hui Li College of Tourism and Service Management, Nankai University, Tianjin, 300350, China ARTICLE INFO Keywords: Generative artificial intelligence Peer-to-peer accommodation Cross-role transfer Listing demand ABSTRACT performance. Introduction The rise of digital platforms has given birth to peer-to-peer (P2P) accommodation markets epitomized by Airbnb, which successfully match vast, dispersed idle resources with flexible demand and thereby enable a paradigm shift in consumption from “ ownership ” to “ access ” ( Fradkin & Holtz, 2023 ; Han et al., 2024; Hossain, 2020 ).",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "However, the long-run sustainability of this model — built on predominantly non-professional suppliers — faces a fundamental challenge: how can platforms systematically ensure that millions of individual hosts continuously and reliably provide high-quality, trustworthy services? The existing literature addresses this challenge along two main lines. One stream focuses on platform-level governance mechanisms, such as reputation systems, identity verification, and standardization programs (e.g., Airbnb Plus), which aim to regulate behavior and build trust through externally designed rules and signals ( Dewan et al., 2023 ; Fradkin et al., 2021 ; Shi et al., 2023 ).",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P3",
+    "page": 1,
+    "text": "The second stream examines hosts' visible attributes, including profile photos ( Banerjee et al., 2022 ; Bi et al., 2025 ), self-descriptions, and interaction patterns ( Bi et al., 2026 ; Sun et al., 2024 ; Tao et al., 2024 ), and investigates how these features shape consumers ’ decisions. While this body of work has sub stantially deepened our understanding of how platforms govern hosts and how hosts present themselves, it largely overlooks a more funda mental question: how do the social roles and capabilities that hosts develop outside the platform systematically shape their on-platform operational performance and, ultimately, the market demand for their listings?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "This form of capability reconfiguration is particularly salient among hosts who simultaneously occupy multiple social roles. According to role theory, the various roles individuals play in society (e.g., “Video engi neer” and “Airbnb host”) are not independent of one another. When the core capability requirements of different roles exhibit structural isomorphism, the knowledge, skills, and behavioral patterns internal ized in one role can be transferred to another through a process of role integration, thereby enabling cross-domain resource synergies and system-level behavioral optimization ( Biddle, 1986 ). Crucially, the generic, foundational capabilities enabled by GAI, such as efficient in formation integration, high-quality language production, and context-sensitive communication, align closely with the demands of many modern knowledge-intensive occupations as well as platform hosting.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "First, focusing on large language models as the specific operational form of GAI, we construct a host-level measure of GAI penetration by matching hosts’ off-platform occupations to the GAI Occupation Expo sure (GAIOE) index ( Felten et al., 2023 ). This measure is designed to capture the extent of GAI-related application proficiency that hosts accumulate in their primary occupations, as well as their latent pro pensity to apply GAI in platform operations, thereby providing a com parable basis for subsequent causal identification. Second, leveraging the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock across hosts with different levels of GAI penetration.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 122
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "Third, we introduce service availability as a moderating variable and examine its boundary role along two dimensions—response efficiency and response rate—to assess how it conditions the effect of GAI-enabled capabilities. Finally, to uncover the underlying mechanisms, we construct mediating variables centered on “information volume” and “information di versity”, operationalized using the length and information entropy of listing descriptions and host self-descriptions, and test their mediating roles in transmitting the effect of host GAI penetration to listing demand. Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "It also yields managerial implications for the design of AI- embedded peer-to-peer accommodation platforms and for the optimi zation of host operations in the age of artificial intelligence. Related work 2.1. Studies on the determinants of P2P accommodation demand in the sharing economy Existing research on what drives demand for P2P accommodation listings can be broadly grouped into two streams: platform-level factors and host-level factors. At the platform level, prior research examines how mechanisms such as reviews and ratings, certification programs, and information disclo sure reshape listing demand by increasing information transparency, lowering matching costs, and reducing perceived risk.",
+    "found": true,
+    "informs": [
+     "interdependence"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P16",
+    "page": 2,
+    "text": "At the host level, existing research shows that three dimensions—image and credential signals, content and information architecture, and interaction and service execution—play a critical role in boosting listing demand ( Casais et al., 2020 ; Jiang et al., 2020 ; Zhang, Friedman, et al., 2025 ). Specifically, hosts’ image and credential signals (e.g., profile photos, perceived professionalism, and identity verifica tion) help reduce adverse selection and safety concerns and enhance perceived trustworthiness ( Banerjee et al., 2022 ; Bi et al., 2025 , 2026 ; Gunter, 2018 ; Li et al., 2023 ; Zhang et al., 2022 , 2025b ).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P17",
+    "page": 2,
+    "text": "Content and information architecture (e.g., host self-descriptions) improve perceived fit and readability and sharpen the clarity of the value proposition ( Sun et al., 2024 ; Tussyadiah & Park, 2018 ; Zhang et al., 2020 ). Interaction and service execution (e.g., response efficiency and response rate) reduce matching and transaction frictions and, through reviews and ratings, help generate sustained repeat demand ( Li & Tsai, 2022 ; Qu et al., 2024 ; Sengupta et al., 2021 ; Tao et al., 2024 ). Taken together, this stream of work provides rich evidence on the linkage between hosts and demand for their listings.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P39",
+    "page": 5,
+    "text": "Task–technology fit theory posits that information technology improves performance only when its functionalities align with task requirements ( Goodhue & Thompson, 1995 ). On P2P accommodation platforms, hosts' core tasks fall into two broad categories: information production and host–guest interac tion. GAI's strengths in language understanding and text generation align closely with both categories, creating the conditions under which off-platform capabilities can be reconfigured and transferred into on-platform operations. Within this framework, we argue that host GAI penetration affects listing demand through three pathways. First, along a main effect pathway, role integration, social learning, and task–technology fit jointly enhance hosts' content production and interaction capabilities, which in turn improve market performance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P44",
+    "page": 5,
+    "text": "This is the central insight of task–technology fit theory ( Goodhue & Thompson, 1995 ). On P2P ac commodation platforms, hosts' core tasks lie in two areas: producing accurate and appealing listing and self-description content, and responding to guest inquiries in a timely, professional, and personable manner. Both are inherently language- and information-intensive ac tivities ( Dewan et al., 2023 ; Sun et al., 2024 ; Tao et al., 2024 ; Wang & Li, 2021 ). GAI's strengths in natural language understanding, content gen eration, tone control, and context-sensitive reasoning align closely with these tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P48",
+    "page": 5,
+    "text": "Prospective guests cannot directly observe whether a host uses GAI, but they can readily perceive how quickly the host responds and how willing the host is to communicate. As key dynamic signals, response efficiency and response rate convey attentiveness, reliability, and will ingness to serve, jointly shaping guests’ perceptions of service avail ability and influencing the formation of initial trust. Building on these arguments, we propose that service availability signals positively moderate the relationship between host GAI penetra tion and listing demand. The underlying mechanism operates as follows. When response efficiency and response rate are high, the high- quality content enabled by GAI is delivered to guests quickly and consistently, producing a reinforcing cycle in which superior content is efficiently communicated.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P51",
+    "page": 6,
+    "text": "In such environments, the positive impact of GAI can be attenuated or even negated. Accordingly, we propose. A host's response efficiency positively moderates the effect of GAI penetration on listing demand. A host's response rate positively moderates the effect of GAI penetration on listing demand. Mediating effect: information architecture optimization as the core mechanism Hosts' use of GAI does not merely increase the amount of information they provide; it optimizes the architecture of listing and host informa tion and, in doing so, fundamentally reshapes the platform's information environment. In P2P accommodation settings, prospective guests confront non-standardized properties and highly idiosyncratic hosts, and must evaluate options and make booking decisions under limited cognitive resources ( Sun et al., 2024 ; Tussyadiah & Park, 2018 ; Zhang et al., 2020 ).",
+    "found": true,
+    "informs": [
+     "goal_path_specification"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P53",
+    "page": 6,
+    "text": "GAI directly mitigates these shortcomings. With its strengths in language understanding, content generation, and contextual reasoning, GAI enables information-architecture optimization along two central dimensions. First, it expands information volume. Based on the core details supplied by hosts, GAI can enrich descriptions with functional specifics and usage scenarios, thereby providing denser information to support guests’ formation of experience expectations and risk assess ments. For example, beyond listing basic amenities, it can add appliance brands, typical use situations, and even the experiential value they create, offering a more complete picture of the stay.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P57",
+    "page": 6,
+    "text": "Fig. 2 summarizes the resulting conceptual framework. Methodology 4.1. Research context and data sources Airbnb, one of the world's largest peer-to-peer accommodation platforms, provides a rich empirical setting characterized by substantial heterogeneity on both the supply and demand sides, as well as a rela tively high degree of information transparency. We therefore use Airbnb as the empirical context and focus on New York City, one of its most representative core markets. New York City features active market participation, diverse listing types, and heterogeneous host back grounds, providing substantial variation for empirical analysis.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P59",
+    "page": 6,
+    "text": "This yields 13,094 listings (106,872 listing-quarter observa tions). Second, to ensure data completeness for panel estimation, we exclude observations with missing values or outliers in key variables, resulting in 6817 listings (49,162 listing-quarter observations). Third, because Host GAI Penetration is derived from hosts’ occupational back grounds, its validity depends on the relative stability of occupations over time. To mitigate potential measurement error arising from occupa tional changes, we restrict the main analysis to the period 2021Q4–2023Q4, corresponding to a symmetric window around the release of ChatGPT. This design not only improves the stability of the occupation-based measure but also limits confounding from contem poraneous macroeconomic shocks, platform policy changes, and other slowly evolving factors.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P61",
+    "page": 7,
+    "text": "same period, but an analytically selected sample constructed for causal identification. Each listing is characterized along three key dimensions. First, listing-level attributes include property type, room type, amenities, ac commodates, baths, beds, price, textual descriptions, review volume, and ratings. Second, host characteristics include the host's operating tenure, Superhost status, verification status, number of listings, accep tance rate, and self-description. Third, host's formal occupations outside the platform serve as a critical exogenous measure for identifying the capability structure of their off-platform roles. Construction of Host GAI penetration Our key independent variable is Host GAI Penetration ( HGAIP ), which measures the extent to which hosts are exposed to GAI technologies.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P62",
+    "page": 7,
+    "text": "Operationally, we proxy hosts' broader GAI exposure with exposure to large language model-based applications, as large language models directly support the communication-intensive and content-generation tasks central to P2P hosting operations, such as crafting listing de scriptions and responding to guest inquiries. Before defining this host- level measure, we first introduce its occupation-level foundations: Artificial Intelligence Occupation Exposure ( AIOE ) and Generative Artificial Intelligence Occupation Exposure ( GAIOE ). Conceptual framework. AIOE framework.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 73
+   },
+   {
+    "chunk": "P83",
+    "page": 10,
+    "text": "Identification strategy 4.3.1. Main model Since OpenAI released ChatGPT on November 30, 2022, GAI has diffused rapidly and been widely adopted across diverse organizational settings. As a flagship application of GAI, ChatGPT is accelerating the reconfiguration of how organizations process information, communi cate, and produce knowledge, and it has already begun to exert sub stantial effects on managerial and operational efficiency across multiple business functions ( Cook et al., 2024 ). Accordingly, we take the intro duction of ChatGPT as a salient event and use it to examine how hosts ’ adoption of GAI tools affects demand for their listings.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P85",
+    "page": 10,
+    "text": "Since Airbnb only allows consumers who have completed their stay through the platform to post reviews, each review corresponds to a confirmed booking. Given that the likelihood of leaving a review is relatively consistent across different listings, the total number of reviews a listing receives closely approximates its actual number of bookings. Therefore, following Bi et al. (2025) , and Zhang, Friedman, et al. (2025) , we use the cumula tive number of reviews received by listing i by time t as a proxy variable for listing demand. This measure captures longer-run demand and is less sensitive to seasonality, temporary promotions, and other transitory shocks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P86",
+    "page": 10,
+    "text": "To ac count for the mechanical effect of listing tenure on review accumulation, we include host tenure in the baseline specification. Because cumulative review counts are highly right-skewed and include zero values, we use the transformation ln ( 1 + Y it ), which preserves zero-review listings while approximating the standard logarithmic transformation for larger values. The HGAIP i × Post t is core explanatory variable. Here, HGAIP i denotes the GAI penetration rate of the host for listing i . Post t is a time dummy variable defined based on the launch timeline of ChatGPT: Post t = 1 for observation periods in the fourth quarter of 2022 and later, and Post t = 0 otherwise.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P88",
+    "page": 10,
+    "text": "Listing attributes capture features of the Airbnb unit that may affect booking outcomes, including property type, room type, booking mode, number of amenities, price, and capacity indicators such as maximum occupancy, number of bathrooms, and number of beds. Host charac teristics comprise variables related to the host, including host's oper ating tenure, Superhost status, verification status, the number of listings, and the host's acceptance rate. Finally, we control for the host's overall rating and sub-ratings along multiple dimensions, which serve as key indicators of service quality and guest satisfaction and have a direct impact on booking behavior.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 8,
+    "text": "If occupation cannot be identified from the “ My work ” field alone, we supplement the identification manually using the self-description text.",
+    "unit_ids": [],
+    "may_hold": "no appendix mentioned"
+   },
+   {
+    "id": "X2",
+    "page": 9,
+    "text": "Using Chief Ex ecutives as an example, Appendix A reports a subset of its corresponding alternative titles. (b) Embedding-based occupation matching.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "alternative titles"
+   },
+   {
+    "id": "X3",
+    "page": 10,
+    "text": "We then evaluated model performance using precision, recall, and the F1 score (see Appendix B for details).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "model performance details"
+   },
+   {
+    "id": "X4",
+    "page": 11,
+    "text": "For the empirical results, due to space constraints, the main text reports only the coefficients of the key independent variables; the full results, including all control variables, are provided in Appendix C .",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "full regression results"
+   },
+   {
+    "id": "X5",
+    "page": 13,
+    "text": "A detailed list of occupational classifications is provided in Appendix D .",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "occupational classifications"
+   },
+   {
+    "id": "X6",
+    "page": 14,
+    "text": "Table 8 summarizes the purposes of these robustness checks and their corresponding appendix locations.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "robustness checks locations"
+   },
+   {
+    "id": "X7",
+    "page": 14,
+    "text": "Detailed analyses and regression results are reported in Appendix E .",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "detailed analyses and results"
+   },
+   {
+    "id": "X8",
+    "page": 14,
+    "text": "Robustness Check Research Purpose Appendix Location Sample matching Examine whether the main-effect results remain consistent with the baseline findings after improving comparability between the high-HGAIP and low-HGAIP samples through propensity score matching.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "propensity score matching"
+   },
+   {
+    "id": "X9",
+    "page": 16,
+    "text": "Appendix A. Supplementary data Supplementary data to this article can be found online at https://doi.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "supplementary data"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 1,
+  "lines": [
+   14,
+   25
+  ],
+  "text": " Generative artificial intelligence (GAI) is reshaping digital platforms, yet little is known about how it enhances  hosts' capabilities and shapes market demand in peer-to-peer accommodation. This study examines how hosts ’  proficiency in using large language models (a prominent form of GAI), acquired through their off-platform oc cupations, affects demand for their peer-to-peer listings. Specifically, we construct a novel measure of host GAI  penetration and leverage the rollout of ChatGPT as a quasi-natural experiment. Using 32,773 listing – quarter  observations from Airbnb and a generalized difference-in-differences design, we find that host GAI penetration  significantly increases listing demand. This effect is amplified by service availability signals, including higher  response efficiency and response rate. Mediation analyses further show that GAI enhances demand by increasing  the information volume and diversity of listing and host descriptions, thereby improving information architec ture. The findings highlight cross-role technological capability transfer as a key mechanism shaping platform  performance."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Generative artificial intelligence (GAI) is reshaping digital platforms, yet little is known about how it enhances hosts' capabilities and shapes market demand in peer-to-peer accommodation.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This study examines how hosts ’ proficiency in using large language models (a prominent form of GAI), acquired through their off-platform oc cupations, affects demand for their peer-to-peer listings.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Specifically, we construct a novel measure of host GAI penetration and leverage the rollout of ChatGPT as a quasi-natural experiment.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Using 32,773 listing – quarter observations from Airbnb and a generalized difference-in-differences design, we find that host GAI penetration significantly increases listing demand.",
+   "kind": "result",
+   "numbers": [
+    "32,773"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I34",
+     "page": 2,
+     "text": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations."
+    },
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "(2) Host GAI penetration has a significant positive effect on listing demand, indicating that GAI can effectively enhance hosts' operational capabilities and translate these enhance ments into realized market demand."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_1"
+   ],
+   "coverage": "exact",
+   "why": "32773 matched as the number of observations (n_obs) in est_1",
+   "number_checks": [
+    {
+     "number": "32,773",
+     "value": 32773.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1",
+     "field": "n_obs"
+    },
+    {
+     "number": "32,773",
+     "value": 32773.0,
+     "from": "I34",
+     "found": "exact",
+     "in": "est_1",
+     "field": "n_obs"
+    },
+    {
+     "number": "quarter",
+     "value": 0.25,
+     "from": "I34",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I36",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "This effect is amplified by service availability signals, including higher response efficiency and response rate.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I37",
+     "page": 2,
+     "text": "(3) Service availability plays a positive moderating role in this process: higher response efficiency and higher response rates strengthen the demand-boosting effect of GAI."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_10",
+    "est_11"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I37",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Mediation analyses further show that GAI enhances demand by increasing the information volume and diversity of listing and host descriptions, thereby improving information architec ture.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "(4) Information volume and information diversity play significant medi ating roles in the relationship between GAI penetration and demand."
+    },
+    {
+     "id": "I40",
+     "page": 2,
+     "text": "Our results suggest that GAI primarily operates by optimizing the information architecture of listings and host profiles."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_12",
+    "est_13",
+    "est_14",
+    "est_15"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I38",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The findings highlight cross-role technological capability transfer as a key mechanism shaping platform performance.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A4_U1",
+   "sentence_id": "A4",
+   "statement": "Host GAI penetration significantly increases listing demand on the Airbnb listings operation task.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25",
+    "I36",
+    "I143"
+   ],
+   "conclusion_ids": [
+    "D25",
+    "D26",
+    "D94"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "RQ2 (Causal effect): Does host GAI penetration causally affect the demand for their listings on P2P accommodation platforms, and if so, to what extent?"
+    },
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "(2) Host GAI penetration has a significant positive effect on listing demand, indicating that GAI can effectively enhance hosts' operational capabilities and translate these enhance ments into realized market demand."
+    },
+    {
+     "id": "I143",
+     "page": 5,
+     "text": "Main effect: Host GAI penetration and listing demand The core premise of this study is that hosts’ GAI penetration in their off-platform occupational roles can, via role integration, systematically strengthen their operational capabilities on P2P accommodation plat forms and ultimately increase demand for their listings."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D25",
+     "page": 15,
+     "text": "Second, we document a significant causal effect of host's GAI penetration on listing demand."
+    },
+    {
+     "id": "D26",
+     "page": 15,
+     "text": "Holding other factors constant, a one – standard deviation increase in penetration raises listing demand by about 3.24 percentage points on average."
+    },
+    {
+     "id": "D94",
+     "page": 16,
+     "text": "Using Airbnb data and a generalized difference-in-differences design, we find that host GAI penetration in creases listing demand."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "3.24",
+    "one"
+   ]
+  },
+  {
+   "id": "A5_U1",
+   "sentence_id": "A5",
+   "statement": "The positive effect of host GAI penetration on listing demand for the Airbnb listings operation task is amplified by service availability signals.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "hosts with higher response efficiency and response rate",
+   "intro_ids": [
+    "I26",
+    "I32",
+    "I37",
+    "I140"
+   ],
+   "conclusion_ids": [
+    "D27",
+    "D28",
+    "D95"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "RQ3 (Boundary conditions): How does service availability—captured by hosts' response efficiency and response rate—moderate the impact of host GAI penetration on listing demand?"
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Third, we introduce service availability as a moderating variable and examine its boundary role along two dimensions—response efficiency and response rate—to assess how it conditions the effect of GAI-enabled capabilities."
+    },
+    {
+     "id": "I37",
+     "page": 2,
+     "text": "(3) Service availability plays a positive moderating role in this process: higher response efficiency and higher response rates strengthen the demand-boosting effect of GAI."
+    },
+    {
+     "id": "I140",
+     "page": 5,
+     "text": "Second, along a moderation pathway, hosts' service availability signals increase the visibility of these enhanced capabilities, making them more salient and easier for guests to perceive."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D27",
+     "page": 15,
+     "text": "Additional analysis shows that this effect is positively moder ated by hosts' response efficiency and response rate."
+    },
+    {
+     "id": "D28",
+     "page": 15,
+     "text": "When service availability is higher, the demand-enhancing impact of GAI is stronger, indicating that hosts' operational execution materially amplifies the returns to the technology."
+    },
+    {
+     "id": "D95",
+     "page": 16,
+     "text": "This effect is moderated by service availability signals and mediated by improvements in information architecture."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3",
+    "two"
+   ]
+  },
+  {
+   "id": "A6_U1",
+   "sentence_id": "A6",
+   "statement": "On the Airbnb listings operation task, GAI increases the information volume of listing and host descriptions, which mediates its enhancement of listing demand.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I33",
+    "I38",
+    "I141"
+   ],
+   "conclusion_ids": [
+    "D29",
+    "D30",
+    "D31",
+    "D39"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Finally, to uncover the underlying mechanisms, we construct mediating variables centered on “information volume” and “information di versity”, operationalized using the length and information entropy of listing descriptions and host self-descriptions, and test their mediating roles in transmitting the effect of host GAI penetration to listing demand."
+    },
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "(4) Information volume and information diversity play significant medi ating roles in the relationship between GAI penetration and demand."
+    },
+    {
+     "id": "I141",
+     "page": 5,
+     "text": "Third, along a mediation pathway, GAI penetration optimizes the information architecture of listing and host descriptions, thereby increasing guests’ cognitive fluency, mitigating information asymme tries, and facilitating booking decisions."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D29",
+     "page": 15,
+     "text": "Third, we identify two mediating pathways."
+    },
+    {
+     "id": "D30",
+     "page": 15,
+     "text": "On the one hand, hosts with higher GAI penetration produce listing descriptions that are richer and more diverse, thereby reducing infor mation asymmetries about quality and fit."
+    },
+    {
+     "id": "D31",
+     "page": 15,
+     "text": "On the other hand, their self- descriptions carry more information and display greater expressive va riety, which enhances the perceived professionalism and credibility of the host."
+    },
+    {
+     "id": "D39",
+     "page": 15,
+     "text": "Consistent with this view, we find that hosts' GAI penetration significantly increases the information volume and information diversity of both listing de scriptions and host self-descriptions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "4",
+    "one",
+    "two"
+   ]
+  },
+  {
+   "id": "A6_U2",
+   "sentence_id": "A6",
+   "statement": "On the Airbnb listings operation task, GAI increases the information diversity of listing and host descriptions.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I33",
+    "I38",
+    "I141"
+   ],
+   "conclusion_ids": [
+    "D29",
+    "D30",
+    "D31",
+    "D39"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Finally, to uncover the underlying mechanisms, we construct mediating variables centered on “information volume” and “information di versity”, operationalized using the length and information entropy of listing descriptions and host self-descriptions, and test their mediating roles in transmitting the effect of host GAI penetration to listing demand."
+    },
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "(4) Information volume and information diversity play significant medi ating roles in the relationship between GAI penetration and demand."
+    },
+    {
+     "id": "I141",
+     "page": 5,
+     "text": "Third, along a mediation pathway, GAI penetration optimizes the information architecture of listing and host descriptions, thereby increasing guests’ cognitive fluency, mitigating information asymme tries, and facilitating booking decisions."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D29",
+     "page": 15,
+     "text": "Third, we identify two mediating pathways."
+    },
+    {
+     "id": "D30",
+     "page": 15,
+     "text": "On the one hand, hosts with higher GAI penetration produce listing descriptions that are richer and more diverse, thereby reducing infor mation asymmetries about quality and fit."
+    },
+    {
+     "id": "D31",
+     "page": 15,
+     "text": "On the other hand, their self- descriptions carry more information and display greater expressive va riety, which enhances the perceived professionalism and credibility of the host."
+    },
+    {
+     "id": "D39",
+     "page": 15,
+     "text": "Consistent with this view, we find that hosts' GAI penetration significantly increases the information volume and information diversity of both listing de scriptions and host self-descriptions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "4",
+    "one",
+    "two"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 14,
+   "text": "Conclusions and implications 7.1."
+  },
+  {
+   "id": "D2",
+   "page": 14,
+   "text": "Key findings GAI is reshaping the operational and interaction mechanisms of digital platforms ( Shan & Qiu, 2025 )."
+  },
+  {
+   "id": "D3",
+   "page": 14,
+   "text": "As a major part of the service sector, tourism is likewise undergoing a systemic transformation driven by this technology ( Li, Xi, et al., 2025 )."
+  },
+  {
+   "id": "D4",
+   "page": 14,
+   "text": "Against this backdrop, we depart Table 8 Summary of robustness checks."
+  },
+  {
+   "id": "D5",
+   "page": 14,
+   "text": "Robustness Check Research Purpose Appendix Location Sample matching Examine whether the main-effect results remain consistent with the baseline findings after improving comparability between the high-HGAIP and low-HGAIP samples through propensity score matching."
+  },
+  {
+   "id": "D6",
+   "page": 14,
+   "text": "Section E1.1 Extended parallel trends test Examine whether the parallel-trends results remain consistent with the baseline specification after extending the pre- event window."
+  },
+  {
+   "id": "D7",
+   "page": 14,
+   "text": "Section E1.2 Anticipation-effects test Examine whether the main-effect results remain consistent with the baseline findings after accounting for potential pre-event anticipation effects."
+  },
+  {
+   "id": "D8",
+   "page": 14,
+   "text": "Section E1.3 Sample selection correction Examine whether the main-effect results remain consistent with the baseline findings after addressing potential sample selection bias."
+  },
+  {
+   "id": "D9",
+   "page": 14,
+   "text": "Section E1.4 Occupational embedding model sensitivity Examine whether the main-effect results remain consistent with the baseline findings after re-screening the sample using alternative occupational semantic matching thresholds."
+  },
+  {
+   "id": "D10",
+   "page": 14,
+   "text": "Section E1.5 Alternative measure of listing demand Examine whether the main-effect results remain consistent with the baseline findings after an alternative measure of listing demand."
+  },
+  {
+   "id": "D11",
+   "page": 14,
+   "text": "Section E1.6 Direct effects on moderators Examine whether HGAIP directly affects response efficiency and response rate, which could confound the interpretation of the moderating effects."
+  },
+  {
+   "id": "D12",
+   "page": 14,
+   "text": "Section E2.1 Pre-determined moderators and host fixed effects Examine whether the moderation results remain consistent with the baseline findings after using pre-ChatGPT response efficiency and response rate as pre-determined moderators."
+  },
+  {
+   "id": "D13",
+   "page": 14,
+   "text": "Examine whether the moderation results remain consistent with the baseline findings after using host fixed effects to control for stable unobserved heterogeneity at the host level."
+  },
+  {
+   "id": "D14",
+   "page": 14,
+   "text": "Section E2.2 Mediator validation using post-ChatGPT updated samples Examine whether the mediation results remain consistent with the baseline findings after restricting the sample to listings with actual text updates after the release of ChatGPT."
+  },
+  {
+   "id": "D15",
+   "page": 14,
+   "text": "Section E3.1 Alternative measure of information volume Examine whether the mediation results remain consistent with the baseline findings after using the Euclidean distance constructed from semantic analysis as an alternative measure of information volume."
+  },
+  {
+   "id": "D16",
+   "page": 14,
+   "text": "Section E3.2 Alternative measure of information diversity Examine whether the mediation results remain consistent with the baseline findings after using LDA-based Topic Diversity as an alternative measure of information diversity."
+  },
+  {
+   "id": "D17",
+   "page": 14,
+   "text": "Section E3.3 Listing-level clustered standard errors Examine whether the core results remain consistent with the baseline findings after re-estimating the main analyses using listing-level clustered standard errors."
+  },
+  {
+   "id": "D18",
+   "page": 14,
+   "text": "Section E4 J.-W. Bi et al.  Tourism Management 117 (2026) 105476 14"
+  },
+  {
+   "id": "D19",
+   "page": 15,
+   "text": "from prior research by shifting the focus to hosts' exposure to and use of emerging technologies in their off-platform occupations."
+  },
+  {
+   "id": "D20",
+   "page": 15,
+   "text": "We examine how, through role integration, hosts transfer GAI-enabled capabilities from their primary jobs to their platform operations and, in turn, in fluence demand for their listings."
+  },
+  {
+   "id": "D21",
+   "page": 15,
+   "text": "To test this mechanism, we construct a Host GAI Penetration index that captures the extent to which GAI affects hosts ’ core on-platform tasks."
+  },
+  {
+   "id": "D22",
+   "page": 15,
+   "text": "We then implement a generalized difference-in-differences design to identify causal effects and examine the underlying mechanisms."
+  },
+  {
+   "id": "D23",
+   "page": 15,
+   "text": "Based on this empirical analysis, our main findings are as follows: First, the HGAIP index reveals substantial heterogeneity in techno logical proficiency across hosts."
+  },
+  {
+   "id": "D24",
+   "page": 15,
+   "text": "This heterogeneity, in turn, shapes their on-platform operating performance and underscores the far-reaching implications of cross-role experience for the sustainable development of the peer-to-peer accommodation market."
+  },
+  {
+   "id": "D25",
+   "page": 15,
+   "text": "Second, we document a significant causal effect of host's GAI penetration on listing demand."
+  },
+  {
+   "id": "D26",
+   "page": 15,
+   "text": "Holding other factors constant, a one – standard deviation increase in penetration raises listing demand by about 3.24 percentage points on average."
+  },
+  {
+   "id": "D27",
+   "page": 15,
+   "text": "Additional analysis shows that this effect is positively moder ated by hosts' response efficiency and response rate."
+  },
+  {
+   "id": "D28",
+   "page": 15,
+   "text": "When service availability is higher, the demand-enhancing impact of GAI is stronger, indicating that hosts' operational execution materially amplifies the returns to the technology."
+  },
+  {
+   "id": "D29",
+   "page": 15,
+   "text": "Third, we identify two mediating pathways."
+  },
+  {
+   "id": "D30",
+   "page": 15,
+   "text": "On the one hand, hosts with higher GAI penetration produce listing descriptions that are richer and more diverse, thereby reducing infor mation asymmetries about quality and fit."
+  },
+  {
+   "id": "D31",
+   "page": 15,
+   "text": "On the other hand, their self- descriptions carry more information and display greater expressive va riety, which enhances the perceived professionalism and credibility of the host."
+  },
+  {
+   "id": "D32",
+   "page": 15,
+   "text": "Finally, the heterogeneity results reveal an important boundary condition of hosts' GAI capability transfer: its value depends on occu pational task alignment."
+  },
+  {
+   "id": "D33",
+   "page": 15,
+   "text": "The effect is strongest for hosts in communi cation- and service-intensive occupations, weaker for those in information-processing occupations, and absent for those in physically oriented occupations."
+  },
+  {
+   "id": "D34",
+   "page": 15,
+   "text": "Theoretical contributions This study makes several theoretical contributions."
+  },
+  {
+   "id": "D35",
+   "page": 15,
+   "text": "First, this study extends the literature on GAI in tourism and hospitality."
+  },
+  {
+   "id": "D36",
+   "page": 15,
+   "text": "Prior research has largely adopted a consumer-side perspective, treating GAI as an exogenous and relatively homogeneous technological tool and focusing on its consequences for information interaction ( Kim et al., 2024 ; Wang et al., 2026 ), content generation ( Xu et al., 2026 ; Zhang, Xiang, & Zach, 2025 ), marketing presentation ( Seo et al., 2025 ; Sun et al., 2026 ), and governance ( Huang et al., 2026 ; Li et al., 2025 )."
+  },
+  {
+   "id": "D37",
+   "page": 15,
+   "text": "In contrast, we shift the focus to the supply side and conceptualize GAI as a “ capa bility-enhancing component ” that can be learned, internalized, and converted into operational capabilities through sustained interaction."
+  },
+  {
+   "id": "D38",
+   "page": 15,
+   "text": "From this perspective, the value of GAI does not stem simply from the presence of the technology itself, but from whether hosts are able to transform it, through continued interaction, into operational capabil ities such as information generation and organization."
+  },
+  {
+   "id": "D39",
+   "page": 15,
+   "text": "Consistent with this view, we find that hosts' GAI penetration significantly increases the information volume and information diversity of both listing de scriptions and host self-descriptions."
+  },
+  {
+   "id": "D40",
+   "page": 15,
+   "text": "By strengthening hosts' capabilities for information generation and organization, GAI improves information presentation on the platform and, in turn, increases listing demand."
+  },
+  {
+   "id": "D41",
+   "page": 15,
+   "text": "Taken together, these findings not only provide new empirical evidence on how GAI shapes the performance of micro-level suppliers in P2P accommodation markets, but also show that its economic value depends on suppliers ’ ability to internalize the technology as operational capa bilities and translate those capabilities into platform advantages."
+  },
+  {
+   "id": "D42",
+   "page": 15,
+   "text": "Second, this study contributes to the literature on how individual hosts shape listing demand in the context of shared accommodation."
+  },
+  {
+   "id": "D43",
+   "page": 15,
+   "text": "Prior research has examined how visible cues presented by hosts on the platform affect listing demand ( Banerjee et al., 2022 ; Bi et al., 2025 ; Bi et al., 2026 ; Gunter, 2018 ; Li et al., 2023 ; Zhang et al., 2022 ; Zhang et al., 2025 ), but has paid relatively limited attention to the mecha nisms through which these visible cues are formed, particularly how hosts use GAI to reshape them."
+  },
+  {
+   "id": "D44",
+   "page": 15,
+   "text": "We show that the capabilities for collaborating with GAI that hosts develop in their occupations outside the platform can be transferred, activated, and progressively reinforced once they enter the host role."
+  },
+  {
+   "id": "D45",
+   "page": 15,
+   "text": "This cross-role capability transfer, in turn, reshapes hosts' operational capabilities, enabling them to improve the presentation of information in listing descriptions and host self-descriptions at lower cost and thereby increase listing demand."
+  },
+  {
+   "id": "D46",
+   "page": 15,
+   "text": "This implies that hosts' ability to reshape visible platform cues, such as listing descriptions and host self-descriptions, derives not only from experience accumulated on the platform or from their preexisting capability en dowments, but also from capabilities formed and activated through sustained collaboration with GAI in their occupational roles outside the platform."
+  },
+  {
+   "id": "D47",
+   "page": 15,
+   "text": "In this way, we extend the notion of hosts ’ operational capa bility from the platform-specific experience or pre-existing capability base emphasized in prior research to a dynamic capability jointly shaped by cross-role experience and collaboration with GAI."
+  },
+  {
+   "id": "D48",
+   "page": 15,
+   "text": "Third, we develop a novel Host GAI Penetration index."
+  },
+  {
+   "id": "D49",
+   "page": 15,
+   "text": "By matching hosts ’ off-platform occupations to an occupation-level GAI exposure index, we obtain a micro-level measure of the extent to which each host is affected by GAI."
+  },
+  {
+   "id": "D50",
+   "page": 15,
+   "text": "This measure overcomes a key bottleneck in prior work, namely the difficulty of quantifying technology exposure at the individual level, and provides a solid identification basis for studying its behavioral and performance implications."
+  },
+  {
+   "id": "D51",
+   "page": 15,
+   "text": "It also offers platforms a data- driven tool for identifying high-potential hosts and designing more effective technology-enablement pathways, while giving policymakers a rigorous metric for assessing the diffusion and impact of GAI."
+  },
+  {
+   "id": "D52",
+   "page": 15,
+   "text": "In addition, this study extends the explanatory reach and application scope of role theory in the context of the platform economy."
+  },
+  {
+   "id": "D53",
+   "page": 15,
+   "text": "Prior research has primarily applied role theory in sociology, organizational behavior, and services marketing to analyze issues such as role conflict in work settings and employee – customer interactions ( Anglin et al., 2022 ; Eagly et al., 2012 , pp. 123 – 174; Larivi `ere et al., 2017 ; Matta et al., 2015 )."
+  },
+  {
+   "id": "D54",
+   "page": 15,
+   "text": "By uncovering the capability-transfer mechanism be tween hosts ’ off-platform occupational roles and their on-platform operating role, we move role theory beyond its traditional empirical contexts into the emerging domain of platform markets, thereby enriching its ability to account for individual behavioral patterns in new economic forms."
+  },
+  {
+   "id": "D55",
+   "page": 15,
+   "text": "Practical implications Beyond its theoretical contributions, this study also offers important implications for both platforms and hosts."
+  },
+  {
+   "id": "D56",
+   "page": 15,
+   "text": "For platforms, there should be a strategic shift from merely “ sup plying tools ” to actively “ enabling capabilities ” , systematically trans forming the micro-level technical advantages of GAI at the individual level into structural competitiveness on the supply side as a whole."
+  },
+  {
+   "id": "D57",
+   "page": 15,
+   "text": "Our study shows that GAI has a positive effect on listing demand and that this technological impact is highly contingent on the quality of operational execution."
+  },
+  {
+   "id": "D58",
+   "page": 15,
+   "text": "If platforms only provide technical interfaces while neglect ing complementary capability support and operational enhancement, they will struggle to diffuse the benefits of GAI to the broader host base and may even widen a “ technology dividend gap ” driven by execution disparities."
+  },
+  {
+   "id": "D59",
+   "page": 15,
+   "text": "To avoid this outcome, platforms should build an enable ment backbone that integrates technology, data, and operational know- how."
+  },
+  {
+   "id": "D60",
+   "page": 15,
+   "text": "For example, they can develop AI-embedded “ intelligent response assistants ” that automatically translate content-generation capabilities into service availability, and codify top hosts ’ best practices in pricing, outreach, and conversion into reusable, system-level features — thereby upgrading idiosyncratic individual capabilities into stable, platform- level supply capabilities."
+  },
+  {
+   "id": "D61",
+   "page": 15,
+   "text": "Additionally, platforms should take the lead in establishing ecosystem-wide content standards that combine high information J.-W. Bi et al.  Tourism Management 117 (2026) 105476 15"
+  },
+  {
+   "id": "D62",
+   "page": 16,
+   "text": "quality with low cognitive load."
+  },
+  {
+   "id": "D63",
+   "page": 16,
+   "text": "This involves proactively defining structured formats and quality-certification schemes for listing de scriptions, with clear criteria for key dimensions such as informational completeness, representational authenticity, and practical usefulness."
+  },
+  {
+   "id": "D64",
+   "page": 16,
+   "text": "Listings that meet these standards can then be prioritized through algorithmic weighting and traffic incentives."
+  },
+  {
+   "id": "D65",
+   "page": 16,
+   "text": "By consolidating dispersed informational advantages at the host level into a predictable, platform- wide “trusted content” ecosystem, platforms can systematically enhance users’ processing fluency and decision efficiency, and ultimately build a sustainable competitive advantage at the ecosystem level."
+  },
+  {
+   "id": "D66",
+   "page": 16,
+   "text": "For hosts, it is crucial to develop a human–AI operating model in which GAI and human capabilities complement each other and advance in tandem."
+  },
+  {
+   "id": "D67",
+   "page": 16,
+   "text": "On the one hand, hosts’ roles should shift from “instruction followers” to “intelligent operators”, delegating standardized, repeat able information-processing tasks to GAI."
+  },
+  {
+   "id": "D68",
+   "page": 16,
+   "text": "This reallocation of work frees time and cognitive resources for higher-level strategic decision making, emotional engagement, and the design of high value-added experiences that cultivate warm, trustworthy relationships with guests."
+  },
+  {
+   "id": "D69",
+   "page": 16,
+   "text": "For example, drawing on insights from traveler profiles and stated preferences, hosts can prepare personalized welcome gestures and, during pre-stay in teractions, offer guidance that goes beyond templated replies to provide locally grounded, emotionally resonant recommendations, thereby strengthening trust, building reputation, and stimulating demand."
+  },
+  {
+   "id": "D70",
+   "page": 16,
+   "text": "On the other hand, hosts must recognize that the informational advantage created by GAI is only the baseline threshold for competition."
+  },
+  {
+   "id": "D71",
+   "page": 16,
+   "text": "The key to building durable competitive barriers lies in the ability to integrate technological tools, operational execution, and information architecture into a dynamic capability system that is difficult for rivals to imitate."
+  },
+  {
+   "id": "D72",
+   "page": 16,
+   "text": "In this system, GAI serves as a front-end engine that systemat ically produces professional, well-structured information, shaping users' initial perceptions and quality expectations, while the back end is anchored in hosts’ superior responsiveness and service quality, which ensure that AI-shaped expectations are reliably converted into satisfying real experiences and accumulate into positive word-of-mouth."
+  },
+  {
+   "id": "D73",
+   "page": 16,
+   "text": "Over time, technology enhances service execution, and the successful vali dation of service outcomes, in turn, feeds back into the refinement and deepening of technology use."
+  },
+  {
+   "id": "D74",
+   "page": 16,
+   "text": "Together, they form a continuously iter ating, self-reinforcing strategic loop that ultimately underpins a robust and sustainable basis for differentiation in dynamic market environments."
+  },
+  {
+   "id": "D75",
+   "page": 16,
+   "text": "Limitations and directions for future research This study also has several limitations that point to avenues for future research."
+  },
+  {
+   "id": "D76",
+   "page": 16,
+   "text": "First, our empirical analysis is based on quarterly panel data from Airbnb listings in New York City."
+  },
+  {
+   "id": "D77",
+   "page": 16,
+   "text": "The extent to which the findings generalize to other platforms, cultural contexts, or higher- frequency data settings remains to be established."
+  },
+  {
+   "id": "D78",
+   "page": 16,
+   "text": "Future research may strengthen external validity through comparative analyses across plat forms, geographic markets, and more fine-grained data."
+  },
+  {
+   "id": "D79",
+   "page": 16,
+   "text": "Second, the study is subject to limitations related to the measurement of hosts' oc cupations."
+  },
+  {
+   "id": "D80",
+   "page": 16,
+   "text": "On the one hand, Airbnb does not require hosts to disclose their off-platform occupations, and self-reported occupational informa tion on the platform is limited."
+  },
+  {
+   "id": "D81",
+   "page": 16,
+   "text": "As a result, some occupational infor mation may be missing or not fully identifiable, and the final sample is restricted to the subset of hosts who provide valid occupational infor mation."
+  },
+  {
+   "id": "D82",
+   "page": 16,
+   "text": "Although we test for and correct potential sample selection bias, and the main results remain robust, the influence of unobserved factors cannot be fully ruled out."
+  },
+  {
+   "id": "D83",
+   "page": 16,
+   "text": "On the other hand, although we mitigate potential interference from occupational changes and matching error through a series of procedures—including shortening the observation window, tracking occupational stability, model refinement, threshold- based screening, manual verification, and sensitivity analyses—we cannot completely exclude the possibility that a small number of ob servations still involve occupational changes or residual misclassifica tion."
+  },
+  {
+   "id": "D84",
+   "page": 16,
+   "text": "Future research may examine these issues more rigorously by drawing on richer individual background data, higher-frequency trackable occupational information, or multi-platform data."
+  },
+  {
+   "id": "D85",
+   "page": 16,
+   "text": "Third, although we take several steps to alleviate endogeneity concerns related to the moderating variables and interaction terms, we cannot completely eliminate such concerns."
+  },
+  {
+   "id": "D86",
+   "page": 16,
+   "text": "Future research may therefore seek plausibly exogenous instruments or adopt more stringent identification strategies."
+  },
+  {
+   "id": "D87",
+   "page": 16,
+   "text": "Finally, the occupation-level measure of GAI penetration constructed in this study captures hosts’ exposure to the technology and the associated capability endowments formed in formal occupational settings, rather than their actual usage behavior in platform operations."
+  },
+  {
+   "id": "D88",
+   "page": 16,
+   "text": "Future research could combine platform log data or self-reported usage data to identify actual on-platform use more directly and to distinguish more precisely between the mechanisms of capability endowment and behavioral adoption."
+  },
+  {
+   "id": "D89",
+   "page": 16,
+   "text": "CRediT authorship contribution statement Jian-Wu Bi: Writing – review & editing, Writing – original draft, Visualization, Validation, Supervision, Software, Resources, Project administration, Methodology, Investigation, Funding acquisition, Formal analysis, Data curation, Conceptualization."
+  },
+  {
+   "id": "D90",
+   "page": 16,
+   "text": "Fuli Qin: Writing – review & editing, Writing – original draft, Visualization, Validation, Supervision, Software, Resources, Methodology, Investigation, Data curation, Conceptualization."
+  },
+  {
+   "id": "D91",
+   "page": 16,
+   "text": "Hui Li: Writing – review & editing, Writing – original draft, Supervision, Software, Resources, Project administra tion, Methodology, Investigation, Funding acquisition, Formal analysis, Conceptualization."
+  },
+  {
+   "id": "D92",
+   "page": 16,
+   "text": "Impact statement This study examines how hosts' generative artificial intelligence (GAI) application proficiency—accumulated through their off-platform occupations—affects demand for peer-to-peer listings."
+  },
+  {
+   "id": "D93",
+   "page": 16,
+   "text": "We construct a measure of Host GAI Penetration and leverage ChatGPT's rollout as a quasi-natural experiment."
+  },
+  {
+   "id": "D94",
+   "page": 16,
+   "text": "Using Airbnb data and a generalized difference-in-differences design, we find that host GAI penetration in creases listing demand."
+  },
+  {
+   "id": "D95",
+   "page": 16,
+   "text": "This effect is moderated by service availability signals and mediated by improvements in information architecture."
+  },
+  {
+   "id": "D96",
+   "page": 16,
+   "text": "Practical recommendations are provided for both platforms and hosts."
+  },
+  {
+   "id": "D97",
+   "page": 16,
+   "text": "For platforms, a shift from “providing tools” to “enabling capabilities” is needed: platforms should embed workflow guidance, templates, and content standards that help hosts translate GAI into high-quality, low- friction information environments at scale."
+  },
+  {
+   "id": "D98",
+   "page": 16,
+   "text": "For hosts, we recommend building a human–AI operating model and transitioning from instruction-following execution to intelligence-driven operations."
+  },
+  {
+   "id": "D99",
+   "page": 16,
+   "text": "Hosts can delegate standardized, repetitive information-processing tasks to GAI while concentrating effort on service delivery and experience design to sustain differentiation."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A4_U1/I36",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "I36",
+   "statement": "(2) Host GAI penetration has a significant positive effect on listing demand, indicating that GAI can effectively enhance hosts' operational capabilities and translate these enhance ments into realized market demand."
+  },
+  {
+   "claim_id": "A4_U1/D26",
+   "number": "3.24",
+   "unit_id": "U1",
+   "from": "D26",
+   "statement": "Holding other factors constant, a one – standard deviation increase in penetration raises listing demand by about 3.24 percentage points on average."
+  },
+  {
+   "claim_id": "A4_U1/D26#2",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D26",
+   "statement": "Holding other factors constant, a one – standard deviation increase in penetration raises listing demand by about 3.24 percentage points on average."
+  },
+  {
+   "claim_id": "A5_U1/I32",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "Third, we introduce service availability as a moderating variable and examine its boundary role along two dimensions—response efficiency and response rate—to assess how it conditions the effect of GAI-enabled capabilities."
+  },
+  {
+   "claim_id": "A5_U1/I37",
+   "number": "3",
+   "unit_id": "U1",
+   "from": "I37",
+   "statement": "(3) Service availability plays a positive moderating role in this process: higher response efficiency and higher response rates strengthen the demand-boosting effect of GAI."
+  },
+  {
+   "claim_id": "A6_U1/I38",
+   "number": "4",
+   "unit_id": "U1",
+   "from": "I38",
+   "statement": "(4) Information volume and information diversity play significant medi ating roles in the relationship between GAI penetration and demand."
+  },
+  {
+   "claim_id": "A6_U1/D29",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "D29",
+   "statement": "Third, we identify two mediating pathways."
+  },
+  {
+   "claim_id": "A6_U1/D30",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D30",
+   "statement": "On the one hand, hosts with higher GAI penetration produce listing descriptions that are richer and more diverse, thereby reducing infor mation asymmetries about quality and fit."
+  },
+  {
+   "claim_id": "A6_U2/I38",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "I38",
+   "statement": "(4) Information volume and information diversity play significant medi ating roles in the relationship between GAI penetration and demand."
+  },
+  {
+   "claim_id": "A6_U2/D29",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D29",
+   "statement": "Third, we identify two mediating pathways."
+  },
+  {
+   "claim_id": "A6_U2/D30",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D30",
+   "statement": "On the one hand, hosts with higher GAI penetration produce listing descriptions that are richer and more diverse, thereby reducing infor mation asymmetries about quality and fit."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A4_U1/I36",
+   "number": "2",
+   "estimate_ids": [
+    "est_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is an item number in an enumeration of the findings.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D26",
+   "number": "3.24",
+   "estimate_ids": [
+    "est_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The standard deviation of penetration is not provided in the estimates to calculate the percentage point increase.",
+   "unit_id": "U1",
+   "claimed_value": 3.24,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D26#2",
+   "number": "one",
+   "estimate_ids": [
+    "est_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number one refers to a single unit of standard deviation.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U1/I32",
+   "number": "two",
+   "estimate_ids": [
+    "est_10",
+    "est_11"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two refers to the count of moderating dimensions analyzed.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U1/I37",
+   "number": "3",
+   "estimate_ids": [
+    "est_10",
+    "est_11"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 is an item number in an enumeration of the findings.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U1/I38",
+   "number": "4",
+   "estimate_ids": [
+    "est_12",
+    "est_14"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 is an item number in an enumeration of the findings.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U1/D29",
+   "number": "two",
+   "estimate_ids": [
+    "est_12",
+    "est_14"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two refers to the count of mediating pathways identified.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U1/D30",
+   "number": "one",
+   "estimate_ids": [
+    "est_12",
+    "est_14"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number one is part of the phrase 'on the one hand'.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U2/I38",
+   "number": "4",
+   "estimate_ids": [
+    "est_13",
+    "est_15"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 is an item number in an enumeration of the findings.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U2/D29",
+   "number": "two",
+   "estimate_ids": [
+    "est_13",
+    "est_15"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two refers to the count of mediating pathways identified.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U2/D30",
+   "number": "one",
+   "estimate_ids": [
+    "est_13",
+    "est_15"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number one is part of the phrase 'on the one hand'.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A4_U1",
+    "A5_U1",
+    "A6_U1"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_1",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_14",
+    "est_16",
+    "est_17",
+    "est_18"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A6_U2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_13",
+    "est_15"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

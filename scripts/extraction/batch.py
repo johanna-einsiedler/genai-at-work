@@ -46,7 +46,9 @@ class Collector:
             if k in self._seen:
                 return
             self._seen.add(k)
-            self.requests.append({"cache": str(cache.path), "key": key, "system": system, "user": user, "schema": schema, "max_tokens": max_tokens})
+            from .llm import input_hash
+            self.requests.append({"cache": str(cache.path), "key": key, "system": system, "user": user, "schema": schema, "max_tokens": max_tokens,
+                                  "input": input_hash(system, user, schema)})
 
 
 def now():
@@ -59,7 +61,18 @@ def typed_schema(js):
     `response_schema` holds (diagnostic batches of 27 Nov 2026), so batch requests carry the typed form."""
     from google.genai import types
     t = js.get("type")
-    kw = {"type": str(t).upper()} if t else {}
+    kw = {}
+    if isinstance(t, (list, tuple)):                 # ["number", "null"]: the other type, nullable (a list was passed on as an invalid type)
+        rest = [x for x in t if x != "null"]
+        if len(rest) != 1:
+            raise ValueError(f"a schema type list the batch form cannot carry: {t}")
+        if "null" in t:
+            kw["nullable"] = True
+        t = rest[0]
+    if t:
+        kw["type"] = str(t).upper()
+    if js.get("nullable"):
+        kw["nullable"] = True
     if js.get("properties"):
         kw["properties"] = {k: typed_schema(v) for k, v in js["properties"].items()}
         kw["property_ordering"] = list(js["properties"])
@@ -91,7 +104,7 @@ def submit(collector, model, name, thinking_budget=None):
     client = make_client()                          # kept in scope: a temporary client is closed before the request returns
     job = client.batches.create(model=model, src=reqs, config={"display_name": name})
     manifest = {"name": name, "job": job.name, "model": model, "thinking_budget": thinking_budget, "submitted_at": now(),
-                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"],
+                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"], "input": r.get("input"),
                                                        "items_are_objects": {k: True for k, v in (r["schema"].get("properties") or {}).items()
                                                                              if v.get("type") == "array" and (v.get("items") or {}).get("type") == "object"}}
                                                       for r in collector.requests]}
@@ -147,7 +160,8 @@ def collect(name):
         bad = [k for k, v in ans.items() if isinstance(v, list) and v and r.get("items_are_objects", {}).get(k) and not all(isinstance(x, dict) for x in v)] if isinstance(ans, dict) else ["not an object"]
         if bad or (isinstance(ans, dict) and any(isinstance(v, list) and not v for k, v in ans.items() if r.get("items_are_objects", {}).get(k))):
             errors.append((r["key"], f"malformed: {bad or 'empty list'}")); continue
-        cache.put(r["key"], {"key": r["key"], "answer": ans, "usage": u, "model": m["model"], "short": False, "at": now(), "batch": name})
+        cache.put(r["key"], {"key": r["key"], "answer": ans, "usage": u, "model": m["model"], "short": False, "at": now(), "batch": name,
+                             **({"input": r["input"]} if r.get("input") else {})})
         ok += 1
     m["collected_at"] = now(); m["state"] = state; m["errors"] = errors; m["usage"] = usage
     (MANIFESTS / f"{name}.json").write_text(json.dumps(m, indent=1), encoding="utf-8")

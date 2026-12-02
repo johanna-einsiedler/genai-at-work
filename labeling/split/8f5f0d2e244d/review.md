@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,009 input and 66,753 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 82,761 input and 58,801 output tokens, about $0.87. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,46 +8,46 @@ Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Insurance service management | Managers handled client applications and requests, concluded insurance contracts, and attracted clients over a three-month period. | 247 insurance service managers | p. 7 ✓ “The effectiveness of employees' performance was measured by recording key quantitative indicators of their activities as sales managers of insurance services” |
+| T1 | Insurance sales manager tasks | Managers processed requests, concluded insurance contracts, attracted clients, and answered inquiries over a three-month period. | insurance service managers | p. 7 ✓ “received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services, etc.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group | Continued to work as usual without the chatbot. | 123 insurance service managers | 123 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” |
-| T1 | T1 |  |  | Experimental group | Used the AI-based chatbot program "Insured Bot" to assist in their work for three months. | 124 insurance service managers | 124 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 5 ✓ “At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.” |
-| C2 | T1 | yes | no_ai_prior | Experimental group (pre-program) | Work prior to the implementation of the chatbot program (past three working months). | 124 insurance service managers | 124 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 5 ✓ “The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)” |
+| C | T1 | yes | no_ai_concurrent | Control Group | The control group continued to work as usual. | insurance service managers | 123 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 5 ✓ “The control group continued to work as usual.” |
+| C2 | T1 | yes | no_ai_prior | Experimental Group (Pre-program) | The data from the past three working months were taken into account. | insurance service managers | 124 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 4 ✓ “The data from the past three working months were taken into account.” |
+| T1 | T1 |  |  | Experimental Group (Post-program) | the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers. | insurance service managers | 124 | p. 5 ✓ “The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).” | p. 5 ✓ “At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_k1 | Total number of processed requests | requests | up | performance | output_count | productivity_time | worker | Extracted from internal KPI evaluation practices over a 3-month period. | p. 7 ✓ “A total number of processed requests within a given time unit (k1) – received calls/online or offline meetings with clients” |
-| O_k2 | Total number of successfully concluded insurance contracts | contracts | up | performance | output_count | productivity_time | worker | Extracted from internal KPI evaluation practices over a 3-month period. | p. 7 ✓ “A total number of successfully concluded insurance contracts within a given time unit (k2) – signed agreements between the company and the client” |
-| O_k3 | Total number of successfully attracted clients | clients | up | performance | output_count | productivity_time | worker | Extracted from internal KPI evaluation practices over a 3-month period. | p. 8 ✓ “A total number of successfully attracted clients within a given time unit (k3) – individuals (both natural and legal) who entered into an insurance agreement again” |
-| O_k4 | Average duration of processing one insurance request | seconds | down | performance | duration | productivity_time | worker | Calculated as total communication duration divided by total processed requests. | p. 8 ✓ “The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request” |
-| O_tp | Task Performance (IWPQ) | score | up | subjective |  | secondary_outcome | worker | Self-assessment on a 0-4 Likert scale. | p. 9 ✓ “The primary scale for comparing work productivity was the Individual Work Performance Questionnaire (IWPQ) methodology.” |
-| O_cp | Contextual Performance (IWPQ) | score | up | subjective |  | secondary_outcome | worker | Self-assessment on a 0-4 Likert scale. | p. 9 ✓ “The scale was developed in the Netherlands and includes three dimensions of job performance: task performance (5 questions), contextual performance (8 questions)” |
-| O_cwb | Counterproductive Work Behavior (IWPQ) | score | down | subjective |  | secondary_outcome | worker | Self-assessment on a 0-4 Likert scale. | p. 9 ✓ “Questions #14–18 (counterproductive work behavior) (0 – Never; 1 – Rarely; 2 – Sometimes; 3 – Regularly; 4 – Often).” |
+| O1 | Total number of processed requests | requests | up | performance | output_count | productivity_time | worker | Recording of key quantitative indicators from the company's internal KPI evaluation practices. | p. 7 ✓ “1. A total number of processed requests within a given time unit (k1) – received calls/online or offline meetings with clients from the cold and/or hot client base” |
+| O2 | Total number of successfully concluded insurance contracts | contracts | up | performance | output_count | productivity_time | worker | Recording of key quantitative indicators from the company's internal KPI evaluation practices. | p. 7 ✓ “2. A total number of successfully concluded insurance contracts within a given time unit (k2) – signed agreements between the company and the client regarding the provision of any insurance services” |
+| O3 | Total number of successfully attracted clients | clients | up | performance | output_count | productivity_time | worker | Recording of key quantitative indicators from the company's internal KPI evaluation practices. | p. 8 ✓ “3. A total number of successfully attracted clients within a given time unit (k3) – individuals (both natural and legal) who entered into an insurance agreement again” |
+| O4 | Average duration of processing one insurance request | seconds | down | performance | duration | productivity_time | worker | Recording of key quantitative indicators from the company's internal KPI evaluation practices. | p. 8 ✓ “4. The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request” |
+| O5 | Task Performance | 0-4 scale | up | subjective |  | other | worker | Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format. | p. 9 ✓ “Questions #1–13 (task performance and contextual performance) (0 – Rarely; 1 – Sometimes; 2 – Regularly; 3 – Often; 4 – Always)” |
+| O6 | Contextual Performance | 0-4 scale | up | subjective |  | other | worker | Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format. | p. 9 ✓ “The primary scale for comparing work productivity was the Individual Work Performance Questionnaire (IWPQ) methodology.” |
+| O7 | Counterproductive Work Behavior | 0-4 scale | down | subjective |  | other | worker | Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format. | p. 9 ✓ “Questions #14–18 (counterproductive work behavior) (0 – Never; 1 – Rarely; 2 – Sometimes; 3 – Regularly; 4 – Often).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E_k1_between | T1 | T1 vs C | O_k1 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In Insurance service management, Experimental group versus Control group on Total number of processed requests, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k1_within | T1 | T1 vs C2 | O_k1 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of processed requests, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k2_between | T1 | T1 vs C | O_k2 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In Insurance service management, Experimental group versus Control group on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k2_within | T1 | T1 vs C2 | O_k2 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k3_between | T1 | T1 vs C | O_k3 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In Insurance service management, Experimental group versus Control group on Total number of successfully attracted clients, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k3_within | T1 | T1 vs C2 | O_k3 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully attracted clients, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k4_between | T1 | T1 vs C | O_k4 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In Insurance service management, Experimental group versus Control group on Average duration of processing one insurance request, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_k4_within | T1 | T1 vs C2 | O_k4 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Average duration of processing one insurance request, for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_tp_between | T1 | T1 vs C | O_tp | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In Insurance service management, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_tp_within | T1 | T1 vs C2 | O_tp | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Task Performance (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_cp_between | T1 | T1 vs C | O_cp | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In Insurance service management, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_cp_within | T1 | T1 vs C2 | O_cp | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Contextual Performance (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_cwb_between | T1 | T1 vs C | O_cwb | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In Insurance service management, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
-| E_cwb_within | T1 | T1 vs C2 | O_cwb | full sample | post-program implementation | pre_vs_post |  | Table 5 | In Insurance service management, Experimental group versus Experimental group (pre-program) on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation. | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
+| E1 | T1 | T1 vs C | O1 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In T1, EG versus CG on Total number of processed requests, at post-program implementation | p. 15 ✓ “This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).” |
+| E2 | T1 | T1 vs C2 | O1 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Total number of processed requests, at post-program implementation | p. 12 ✓ “As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).” |
+| E3 | T1 | T1 vs C | O2 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In T1, EG versus CG on Total number of successfully concluded insurance contracts, at post-program implementation | p. 12 ✓ “k2 Between groups 197.93 69.381 6.156 110 0.001 0.892” |
+| E4 | T1 | T1 vs C2 | O2 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Total number of successfully concluded insurance contracts, at post-program implementation | p. 12 ✓ “Within the group 10.527 54 0.000 0.879” |
+| E5 | T1 | T1 vs C | O3 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In T1, EG versus CG on Total number of successfully attracted clients, at post-program implementation | p. 15 ✓ “The highest effect, as measured by Cohen’s d, was observed in k3, which refers to the number of effectively engaged customers who recommended the services of the brands.” |
+| E6 | T1 | T1 vs C2 | O3 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Total number of successfully attracted clients, at post-program implementation | p. 15 ✓ “This number significantly increased due to the EG's interaction with the chatbot (p =0.000), while the values in the CG, conversely, decreased.” |
+| E7 | T1 | T1 vs C | O4 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5 | In T1, EG versus CG on Average duration of processing one insurance request, at post-program implementation | p. 12 ✓ “k4 Between groups 234.12 500.45 −5.517 110 0.000 0.899” |
+| E8 | T1 | T1 vs C2 | O4 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Average duration of processing one insurance request, at post-program implementation | p. 15 ✓ “The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).” |
+| E9 | T1 | T1 vs C | O5 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In T1, EG versus CG on Task Performance, at post-program implementation | p. 12 ✓ “Task Performance (IWPQ) Between groups 3.6008 2.482 4.989 110 0.004 0.777” |
+| E10 | T1 | T1 vs C2 | O5 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Task Performance, at post-program implementation | p. 16 ✓ “The subscale "Task Performance" showed a significant internal improvement in the EG, reaching 3.6008 (out of a possible 4) ( p =0.002).” |
+| E11 | T1 | T1 vs C | O6 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In T1, EG versus CG on Contextual Performance, at post-program implementation | p. 12 ✓ “Contextual Performance (IWPQ) Between groups 3.44175 2.500875 6.468 110 0.003 0.689” |
+| E12 | T1 | T1 vs C2 | O6 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Contextual Performance, at post-program implementation | p. 16 ✓ “A high score was also achieved in the subscale "Contextual Productivity" (EG: after (3.44175), p =0.003)” |
+| E13 | T1 | T1 vs C | O7 | full sample | post-program implementation | ai_vs_no_ai |  | Table 5, Table 6 | In T1, EG versus CG on Counterproductive Work Behavior, at post-program implementation | p. 12 ✓ “Counterproductive Work Behavior (IWPQ) Between groups 0.75 3.478 −7.255 110 0.003 0.808” |
+| E14 | T1 | T1 vs C2 | O7 | full sample | post-program implementation | pre_vs_post |  | Table 5 | In T1, EG versus EG_pre on Counterproductive Work Behavior, at post-program implementation | p. 16 ✓ “and a reduction in counterproductive behavior was noted among managers using the "Insured Bot" program (EG: (0.75), p =0.002).” |
 
 ## b. The exhibits as printed
 
@@ -184,121 +184,121 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 
 ## c. The estimates mapped to the estimands
 
-### E_k1_between — In Insurance service management, Experimental group versus Control group on Total number of processed requests, for full sample, at post-program implementation.
+### E1 — In T1, EG versus CG on Total number of processed requests, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k1_between_main | main | Table 5, col d Cohen, row k1 Between groups | Difference in means (between groups) |  | 292.28 |  |  | 481.03 |  |  | 0.818 | 0.818 | standardized_difference |  |  |  | 0.001 | 0.001 | 6.622 |  | p. 12 ✓ “k1 Between groups \| 481.03 \| 292.28 \| 6.622 \| 110 \| 0.001 \| 0.818” | p. 15 ✓ “This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).” |
+| est_E1 | main | Table 5, col d Cohen, row k1 Between groups | Difference in means (Cohen's d) |  | 292.28 |  |  | 481.03 |  |  | 0.818 | 0.818 | standardized_difference | SDs |  |  | 0.001 |  | 6.622 |  | p. 12 ✓ “0.818” | p. 15 ✓ “This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).” |
 
-*Why Est_k1_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E1 is the main estimate:* Main table of results without controls.
 
-### E_k1_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of processed requests, for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k1_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.829 | 0.829 | standardized_difference |  |  |  | 0.001 | 0.001 | 9.638 |  | p. 12 ✓ “Within the group \|  \|  \| 9.638 \| 54 \| 0.001 \| 0.829” | p. 12 ✓ “As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).” |
-
-*Why Est_k1_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_k2_between — In Insurance service management, Experimental group versus Control group on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation.
+### E2 — In T1, EG versus EG_pre on Total number of processed requests, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k2_between_main | main | Table 5, col d Cohen, row k2 Between groups | Difference in means (between groups) |  | 69.381 |  |  | 197.93 |  |  | 0.892 | 0.892 | standardized_difference |  |  |  | 0.001 | 0.001 | 6.156 |  | p. 12 ✓ “k2 Between groups \| 197.93 \| 69.381 \| 6.156 \| 110 \| 0.001 \| 0.892” |  |
+| est_E2 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 234.77 |  |  | 481.03 |  |  | 0.829 | 0.829 | standardized_difference | SDs |  |  | 0.001 |  | 9.638 |  | p. 12 ✓ “0.829” | p. 12 ✓ “an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).” |
 
-*Why Est_k2_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E2 is the main estimate:* Main table of results for within-group comparison.
 
-### E_k2_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully concluded insurance contracts, for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k2_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.879 | 0.879 | standardized_difference |  |  |  | 0.0 | 0.000 | 10.527 |  | p. 12 ✓ “Within the group \|  \|  \| 10.527 \| 54 \| 0.000 \| 0.879” |  |
-
-*Why Est_k2_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_k3_between — In Insurance service management, Experimental group versus Control group on Total number of successfully attracted clients, for full sample, at post-program implementation.
+### E3 — In T1, EG versus CG on Total number of successfully concluded insurance contracts, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k3_between_main | main | Table 5, col d Cohen, row k3 Between groups | Difference in means (between groups) |  | 29.83 |  |  | 71.05 |  |  | 0.933 | 0.933 | standardized_difference |  |  |  | 0.0 | 0.000 | 7.18 |  | p. 12 ✓ “k3 Between groups \| 71.05 \| 29.83 \| 7.18 \| 110 \| 0.000 \| 0.933” |  |
+| est_E3 | main | Table 5, col d Cohen, row k2 Between groups | Difference in means (Cohen's d) |  | 69.381 |  |  | 197.93 |  |  | 0.892 | 0.892 | standardized_difference | SDs |  |  | 0.001 |  | 6.156 |  | p. 12 ✓ “0.892” |  |
 
-*Why Est_k3_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E3 is the main estimate:* Main table of results without controls.
 
-### E_k3_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Total number of successfully attracted clients, for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k3_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.958 | 0.958 | standardized_difference |  |  |  | 0.0 | 0.000 | 11.772 |  | p. 12 ✓ “Within the group \|  \|  \| 11.772 \| 54 \| 0.000 \| 0.958” |  |
-
-*Why Est_k3_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_k4_between — In Insurance service management, Experimental group versus Control group on Average duration of processing one insurance request, for full sample, at post-program implementation.
+### E4 — In T1, EG versus EG_pre on Total number of successfully concluded insurance contracts, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k4_between_main | main | Table 5, col d Cohen, row k4 Between groups | Difference in means (between groups) |  | 500.45 |  |  | 234.12 |  |  | 0.899 | 0.899 | standardized_difference |  |  |  | 0.0 | 0.000 | -5.517 |  | p. 12 ✓ “k4 Between groups \| 234.12 \| 500.45 \| −5.517 \| 110 \| 0.000 \| 0.899” |  |
+| est_E4 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 81.3 |  |  | 197.93 |  |  | 0.879 | 0.879 | standardized_difference | SDs |  |  | 0.0 |  | 10.527 |  | p. 12 ✓ “0.879” |  |
 
-*Why Est_k4_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E4 is the main estimate:* Main table of results for within-group comparison.
 
-### E_k4_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Average duration of processing one insurance request, for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_k4_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.964 | 0.964 | standardized_difference |  |  |  | 0.0 | 0.000 | -7.119 |  | p. 12 ✓ “Within the group \|  \|  \| −7.119 \| 54 \| 0.000 \| 0.964” |  |
-| Est_k4_within_text | supporting | text | Difference in means (raw text) |  | 489.01 |  |  | 234.12 |  |  | 4.25 | 4.25 | mean_difference | minutes |  |  | 0.003 | 0.003 |  |  | p. 15 ✓ “The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).” |  |
-
-*Why Est_k4_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_tp_between — In Insurance service management, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at post-program implementation.
+### E5 — In T1, EG versus CG on Total number of successfully attracted clients, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_tp_between_main | main | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups | Difference in means (between groups) |  | 2.482 |  |  | 3.6008 |  |  | 0.777 | 0.777 | standardized_difference |  |  |  | 0.004 | 0.004 | 4.989 |  | p. 12 ✓ “Task Performance (IWPQ) Between groups \| 3.6008 \| 2.482 \| 4.989 \| 110 \| 0.004 \| 0.777” |  |
-| Est_tp_between_rob | robustness | Table 6, col B, row Program | Multiple regression with external factor controls |  |  |  |  |  |  |  | 0.409 | 0.409 | regression_coefficient |  | 0.122 |  | 0.0 | 0.000 | 4.638 |  | p. 13 ✓ “Program \| 0.409 \| 0.122 \| 0.458 \| 4.638 \| 0.000” |  |
+| est_E5 | main | Table 5, col d Cohen, row k3 Between groups | Difference in means (Cohen's d) |  | 29.83 |  |  | 71.05 |  |  | 0.933 | 0.933 | standardized_difference | SDs |  |  | 0.0 |  | 7.18 |  | p. 12 ✓ “0.933” |  |
 
-*Why Est_tp_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E5 is the main estimate:* Main table of results without controls.
 
-### E_tp_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Task Performance (IWPQ), for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_tp_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.741 | 0.741 | standardized_difference |  |  |  | 0.002 | 0.002 | 5.234 |  | p. 12 ✓ “Within the group \|  \|  \| 5.234 \| 54 \| 0.002 \| 0.741” | p. 12 ✓ “The subscale "Task Performance" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.” |
-
-*Why Est_tp_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_cp_between — In Insurance service management, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at post-program implementation.
+### E6 — In T1, EG versus EG_pre on Total number of successfully attracted clients, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_cp_between_main | main | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups | Difference in means (between groups) |  | 2.500875 |  |  | 3.44175 |  |  | 0.689 | 0.689 | standardized_difference |  |  |  | 0.003 | 0.003 | 6.468 |  | p. 12 ✓ “Contextual Performance (IWPQ) Between groups \| 3.44175 \| 2.500875 \| 6.468 \| 110 \| 0.003 \| 0.689” |  |
-| Est_cp_between_rob | robustness | Table 6, col B, row Program | Multiple regression with external factor controls |  |  |  |  |  |  |  | 0.551 | 0.551 | regression_coefficient |  | 0.167 |  | 0.0 | 0.000 | 4.926 |  | p. 13 ✓ “Program \| 0.551 \| 0.167 \| 0.58 \| 4.926 \| 0.000” |  |
+| est_E6 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 12.37 |  |  | 71.05 |  |  | 0.958 | 0.958 | standardized_difference | SDs |  |  | 0.0 |  | 11.772 |  | p. 12 ✓ “0.958” |  |
 
-*Why Est_cp_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E6 is the main estimate:* Main table of results for within-group comparison.
 
-### E_cp_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Contextual Performance (IWPQ), for full sample, at post-program implementation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_cp_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.718 | 0.718 | standardized_difference |  |  |  | 0.003 | 0.003 | 5.619 |  | p. 12 ✓ “Within the group \|  \|  \| 5.619 \| 54 \| 0.003 \| 0.718” | p. 12 ✓ “The subscale "Contextual Performance" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.” |
-
-*Why Est_cp_within_main is the main estimate:* Main table for within-group comparisons
-
-### E_cwb_between — In Insurance service management, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation.
+### E7 — In T1, EG versus CG on Average duration of processing one insurance request, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_cwb_between_main | main | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups | Difference in means (between groups) |  | 3.478 |  |  | 0.75 |  |  | 0.808 | 0.808 | standardized_difference |  |  |  | 0.003 | 0.003 | -7.255 |  | p. 12 ✓ “Counterproductive Work Behavior (IWPQ) Between groups \| 0.75 \| 3.478 \| −7.255 \| 110 \| 0.003 \| 0.808” |  |
-| Est_cwb_between_rob | robustness | Table 6, col B, row Program | Multiple regression with external factor controls |  |  |  |  |  |  |  | -0.597 | -0.597 | regression_coefficient |  | 0.092 |  | 0.0 | 0.000 | -5.522 |  | p. 13 ✓ “Program \| −0.597 \| 0.092 \| −0.586 \| −5.522 \| 0.000” |  |
+| est_E7 | main | Table 5, col d Cohen, row k4 Between groups | Difference in means (Cohen's d) |  | 500.45 |  |  | 234.12 |  |  | 0.899 | 0.899 | standardized_difference | SDs |  |  | 0.0 |  | -5.517 |  | p. 12 ✓ “0.899” |  |
 
-*Why Est_cwb_between_main is the main estimate:* Main table comparing experimental and control groups post-program
+*Why est_E7 is the main estimate:* Main table of results without controls.
 
-### E_cwb_within — In Insurance service management, Experimental group versus Experimental group (pre-program) on Counterproductive Work Behavior (IWPQ), for full sample, at post-program implementation.
+### E8 — In T1, EG versus EG_pre on Average duration of processing one insurance request, at post-program implementation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Est_cwb_within_main | main | Table 5, col d Cohen, row Within the group | Difference in means (within group pre/post) |  |  |  |  |  |  |  | 0.796 | 0.796 | standardized_difference |  |  |  | 0.002 | 0.002 | -6.117 |  | p. 12 ✓ “Within the group \|  \|  \| −6.117 \| 54 \| 0.002 \| 0.796” | p. 12 ✓ “A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.” |
+| est_E8_T5 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 489.01 |  |  | 234.12 |  |  | 0.964 | 0.964 | standardized_difference | SDs |  |  | 0.0 |  | -7.119 |  | p. 12 ✓ “0.964” |  |
+| est_E8_text | supporting | text | Difference in means, reported in minutes while means are in seconds. |  | 489.01 |  |  | 234.12 |  |  | 4.25 | 4.25 | mean_difference | minutes |  |  | 0.003 |  |  |  | p. 15 ✓ “The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).” |  |
 
-*Why Est_cwb_within_main is the main estimate:* Main table for within-group comparisons
+*Why est_E8_T5 is the main estimate:* Main table of results for within-group comparison.
+
+### E9 — In T1, EG versus CG on Task Performance, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E9_T5 | main | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups | Difference in means (Cohen's d) |  | 2.482 |  |  | 3.6008 |  |  | 0.777 | 0.777 | standardized_difference | SDs |  |  | 0.004 |  | 4.989 |  | p. 12 ✓ “0.777” |  |
+| est_E9_T6 | robustness | Table 6, panel CONSTANT (Task Performance (IWPQ)), col B, row Program | Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation. |  | 2.482 |  |  |  |  |  | 0.409 | 0.409 | regression_coefficient | points | 0.122 |  | 0.0 |  | 4.638 |  | p. 13 ✓ “0.409” |  |
+
+*Why est_E9_T5 is the main estimate:* Main table of results without controls.
+
+### E10 — In T1, EG versus EG_pre on Task Performance, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E10 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 2.508 |  |  | 3.6008 |  |  | 0.741 | 0.741 | standardized_difference | SDs |  |  | 0.002 |  | 5.234 |  | p. 12 ✓ “0.741” | p. 12 ✓ “The subscale "Task Performance" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)” |
+
+*Why est_E10 is the main estimate:* Main table of results for within-group comparison.
+
+### E11 — In T1, EG versus CG on Contextual Performance, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E11_T5 | main | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups | Difference in means (Cohen's d) |  | 2.500875 |  |  | 3.44175 |  |  | 0.689 | 0.689 | standardized_difference | SDs |  |  | 0.003 |  | 6.468 |  | p. 12 ✓ “0.689” |  |
+| est_E11_T6 | robustness | Table 6, panel CONSTANT (Contextual Performance (IWPQ)), col B, row Program | Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation. |  | 2.500875 |  |  |  |  |  | 0.551 | 0.551 | regression_coefficient | points | 0.167 |  | 0.0 |  | 4.926 |  | p. 13 ✓ “0.551” |  |
+
+*Why est_E11_T5 is the main estimate:* Main table of results without controls.
+
+### E12 — In T1, EG versus EG_pre on Contextual Performance, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E12 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 1.8825 |  |  | 3.44175 |  |  | 0.718 | 0.718 | standardized_difference | SDs |  |  | 0.003 |  | 5.619 |  | p. 12 ✓ “0.718” | p. 12 ✓ “The subscale "Contextual Performance" also reached high values (3.44175, p = 0.003, within-group)” |
+
+*Why est_E12 is the main estimate:* Main table of results for within-group comparison.
+
+### E13 — In T1, EG versus CG on Counterproductive Work Behavior, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E13_T5 | main | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups | Difference in means (Cohen's d) |  | 3.478 |  |  | 0.75 |  |  | 0.808 | 0.808 | standardized_difference | SDs |  |  | 0.003 |  | -7.255 |  | p. 12 ✓ “0.808” |  |
+| est_E13_T6 | robustness | Table 6, panel CONSTANT (Counterproductive Work Behavior (IWPQ)), col B, row Program | Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation. |  | 3.478 |  |  |  |  |  | -0.597 | -0.597 | regression_coefficient | points | 0.092 |  | 0.0 |  | -5.522 |  | p. 13 ✓ “-0.597” |  |
+
+*Why est_E13_T5 is the main estimate:* Main table of results without controls.
+
+### E14 — In T1, EG versus EG_pre on Counterproductive Work Behavior, at post-program implementation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E14 | main | Table 5, col d Cohen, row Within the group | Difference in means (Cohen's d), within-group |  | 2.908 |  |  | 0.75 |  |  | 0.796 | 0.796 | standardized_difference | SDs |  |  | 0.002 |  | -6.117 |  | p. 12 ✓ “0.796” | p. 12 ✓ “A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)” |
+
+*Why est_E14 is the main estimate:* Main table of results for within-group comparison.
 
 ## d. Study, task and arm variables
 
@@ -309,49 +309,74 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 4 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 247 (p. 5 ✓) |
-| preregistered | "not_stated" |
+| preregistered | "not_stated" (p. 18 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "no" (p. 10 ✓) |
 | focus_topic | "productivity" (p. 4 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study conducts both a between-subjects comparison (experimental vs. control group) and a within-subjects comparison (experimental group before vs. after intervention)." |
+| study_notes | "Field RCT evaluating the impact of an AI chatbot on insurance sales managers' performance using internal KPIs and survey data. Features both within-person and across-person comparisons." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Insurance service management" |
-| task_label | "customer_interaction" (p. 7 ✓) |
+| task_name | "insurance sales manager tasks" |
+| task_label | null (p. 7 ✓) |
 | soc_major_group | "41" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "co_present" (p. 7 ✓) |
-| task_notes | "The task encompasses the full day-to-day role of insurance sales managers over a 3-month period." |
+| task_notes | "The task represents the managers' general day-to-day work activities over a three-month period." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group" |
+| arm_label | "Control Group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Europe"] (p. 5 ✓) |
 | n_arm | 123 (p. 5 ✓) |
-| arm_description | "Continued to work as usual without the chatbot." (p. 5 ✓) |
+| arm_description | "The control group continued to work as usual." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Experimental Group (Pre-program)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 4 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["Europe"] (p. 5 ✓) |
+| n_arm | 124 (p. 5 ✓) |
+| arm_description | "The data from the past three working months were taken into account." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -360,46 +385,26 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Experimental group" |
+| arm_label | "Experimental Group (Post-program)" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
+| sample_population | "insurance service managers from three multinational networked insurance companies" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Europe"] (p. 5 ✓) |
 | n_arm | 124 (p. 5 ✓) |
-| arm_description | "Used the AI-based chatbot program \"Insured Bot\" to assist in their work for three months." (p. 5 ✓) |
+| arm_description | "the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "Insured Bot" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Experimental group (pre-program)" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 5 ✓) |
-| sample_population | "insurance service managers" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Europe"] (p. 5 ✓) |
-| n_arm | 124 (p. 5 ✓) |
-| arm_description | "Work prior to the implementation of the chatbot program (past three working months)." (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
-
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 32 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 96/96.
+1 task(s), 3 arm(s), 32 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 100/100.
 
 ### Result rows
 
@@ -407,55 +412,114 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Total number of processed requests | full sample | post-program implementation | reference | ✓ |  | 292.28 |  |  |  |  | Table 5, col d Cohen, row k1 Between groups |
 | T1 | T1 | C | Total number of processed requests | full sample | post-program implementation | main | ✓ |  | 481.03 |  | 0.818 |  | 0.001 | Table 5, col d Cohen, row k1 Between groups |
-| T1 | C2 |  | Total number of processed requests | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Total number of processed requests | full sample | post-program implementation | main | ✓ |  |  |  | 0.829 |  | 0.001 | Table 5, col d Cohen, row Within the group |
+| T1 | C2 |  | Total number of processed requests | full sample | post-program implementation | reference | ✓ |  | 234.77 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Total number of processed requests | full sample | post-program implementation | main | ✓ |  | 481.03 |  | 0.829 |  | 0.001 | Table 5, col d Cohen, row Within the group |
 | T1 | C |  | Total number of successfully concluded insurance contracts | full sample | post-program implementation | reference | ✓ |  | 69.381 |  |  |  |  | Table 5, col d Cohen, row k2 Between groups |
 | T1 | T1 | C | Total number of successfully concluded insurance contracts | full sample | post-program implementation | main | ✓ |  | 197.93 |  | 0.892 |  | 0.001 | Table 5, col d Cohen, row k2 Between groups |
-| T1 | C2 |  | Total number of successfully concluded insurance contracts | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Total number of successfully concluded insurance contracts | full sample | post-program implementation | main | ✓ |  |  |  | 0.879 |  | 0.0 | Table 5, col d Cohen, row Within the group |
+| T1 | C2 |  | Total number of successfully concluded insurance contracts | full sample | post-program implementation | reference | ✓ |  | 81.3 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Total number of successfully concluded insurance contracts | full sample | post-program implementation | main | ✓ |  | 197.93 |  | 0.879 |  | 0.0 | Table 5, col d Cohen, row Within the group |
 | T1 | C |  | Total number of successfully attracted clients | full sample | post-program implementation | reference | ✓ |  | 29.83 |  |  |  |  | Table 5, col d Cohen, row k3 Between groups |
 | T1 | T1 | C | Total number of successfully attracted clients | full sample | post-program implementation | main | ✓ |  | 71.05 |  | 0.933 |  | 0.0 | Table 5, col d Cohen, row k3 Between groups |
-| T1 | C2 |  | Total number of successfully attracted clients | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Total number of successfully attracted clients | full sample | post-program implementation | main | ✓ |  |  |  | 0.958 |  | 0.0 | Table 5, col d Cohen, row Within the group |
+| T1 | C2 |  | Total number of successfully attracted clients | full sample | post-program implementation | reference | ✓ |  | 12.37 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Total number of successfully attracted clients | full sample | post-program implementation | main | ✓ |  | 71.05 |  | 0.958 |  | 0.0 | Table 5, col d Cohen, row Within the group |
 | T1 | C |  | Average duration of processing one insurance request | full sample | post-program implementation | reference | ✓ |  | 500.45 |  |  |  |  | Table 5, col d Cohen, row k4 Between groups |
 | T1 | T1 | C | Average duration of processing one insurance request | full sample | post-program implementation | main | ✓ |  | 234.12 |  | 0.899 |  | 0.0 | Table 5, col d Cohen, row k4 Between groups |
-| T1 | C2 |  | Average duration of processing one insurance request | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Average duration of processing one insurance request | full sample | post-program implementation | main | ✓ |  |  |  | 0.964 |  | 0.0 | Table 5, col d Cohen, row Within the group |
+| T1 | C2 |  | Average duration of processing one insurance request | full sample | post-program implementation | reference | ✓ |  | 489.01 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Average duration of processing one insurance request | full sample | post-program implementation | main | ✓ |  | 234.12 |  | 0.964 |  | 0.0 | Table 5, col d Cohen, row Within the group |
 | T1 | T1 | C2 | Average duration of processing one insurance request | full sample | post-program implementation | supporting |  |  | 234.12 |  | 4.25 |  | 0.003 | text |
-| T1 | C |  | Task Performance (IWPQ) | full sample | post-program implementation | reference | ✓ |  | 2.482 |  |  |  |  | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups |
-| T1 | T1 | C | Task Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  | 3.6008 |  | 0.777 |  | 0.004 | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups |
-| T1 | T1 | C | Task Performance (IWPQ) | full sample | post-program implementation | robustness |  |  |  |  | 0.409 | 0.122 | 0.0 | Table 6, col B, row Program |
-| T1 | C2 |  | Task Performance (IWPQ) | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Task Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.741 |  | 0.002 | Table 5, col d Cohen, row Within the group |
-| T1 | C |  | Contextual Performance (IWPQ) | full sample | post-program implementation | reference | ✓ |  | 2.500875 |  |  |  |  | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups |
-| T1 | T1 | C | Contextual Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  | 3.44175 |  | 0.689 |  | 0.003 | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups |
-| T1 | T1 | C | Contextual Performance (IWPQ) | full sample | post-program implementation | robustness |  |  |  |  | 0.551 | 0.167 | 0.0 | Table 6, col B, row Program |
-| T1 | C2 |  | Contextual Performance (IWPQ) | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Contextual Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.718 |  | 0.003 | Table 5, col d Cohen, row Within the group |
-| T1 | C |  | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | reference | ✓ |  | 3.478 |  |  |  |  | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups |
-| T1 | T1 | C | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | main | ✓ |  | 0.75 |  | 0.808 |  | 0.003 | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups |
-| T1 | T1 | C | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | robustness |  |  |  |  | -0.597 | 0.092 | 0.0 | Table 6, col B, row Program |
-| T1 | C2 |  | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
-| T1 | T1 | C2 | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.796 |  | 0.002 | Table 5, col d Cohen, row Within the group |
+| T1 | C |  | Task Performance | full sample | post-program implementation | reference | ✓ |  | 2.482 |  |  |  |  | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups |
+| T1 | T1 | C | Task Performance | full sample | post-program implementation | main | ✓ |  | 3.6008 |  | 0.777 |  | 0.004 | Table 5, col d Cohen, row Task Performance (IWPQ) Between groups |
+| T1 | T1 | C | Task Performance | full sample | post-program implementation | robustness |  |  |  |  | 0.409 | 0.122 | 0.0 | Table 6, panel CONSTANT (Task Performance (IWPQ)), col B, row Program |
+| T1 | C2 |  | Task Performance | full sample | post-program implementation | reference | ✓ |  | 2.508 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Task Performance | full sample | post-program implementation | main | ✓ |  | 3.6008 |  | 0.741 |  | 0.002 | Table 5, col d Cohen, row Within the group |
+| T1 | C |  | Contextual Performance | full sample | post-program implementation | reference | ✓ |  | 2.500875 |  |  |  |  | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups |
+| T1 | T1 | C | Contextual Performance | full sample | post-program implementation | main | ✓ |  | 3.44175 |  | 0.689 |  | 0.003 | Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups |
+| T1 | T1 | C | Contextual Performance | full sample | post-program implementation | robustness |  |  |  |  | 0.551 | 0.167 | 0.0 | Table 6, panel CONSTANT (Contextual Performance (IWPQ)), col B, row Program |
+| T1 | C2 |  | Contextual Performance | full sample | post-program implementation | reference | ✓ |  | 1.8825 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Contextual Performance | full sample | post-program implementation | main | ✓ |  | 3.44175 |  | 0.718 |  | 0.003 | Table 5, col d Cohen, row Within the group |
+| T1 | C |  | Counterproductive Work Behavior | full sample | post-program implementation | reference | ✓ |  | 3.478 |  |  |  |  | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups |
+| T1 | T1 | C | Counterproductive Work Behavior | full sample | post-program implementation | main | ✓ |  | 0.75 |  | 0.808 |  | 0.003 | Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups |
+| T1 | T1 | C | Counterproductive Work Behavior | full sample | post-program implementation | robustness |  |  |  |  | -0.597 | 0.092 | 0.0 | Table 6, panel CONSTANT (Counterproductive Work Behavior (IWPQ)), col B, row Program |
+| T1 | C2 |  | Counterproductive Work Behavior | full sample | post-program implementation | reference | ✓ |  | 2.908 |  |  |  |  | Table 5, col d Cohen, row Within the group |
+| T1 | T1 | C2 | Counterproductive Work Behavior | full sample | post-program implementation | main | ✓ |  | 0.75 |  | 0.796 |  | 0.002 | Table 5, col d Cohen, row Within the group |
 
-### Checks: 11 failing, 36 warnings
+### Checks: 34 failing, 91 warnings
 
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 234.77 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 69.381 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 197.93 does not appear in its quote
+- **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 81.3 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 197.93 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 29.83 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 71.05 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 12.37 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 71.05 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 500.45 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 234.12 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 489.01 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 234.12 does not appear in its quote
+- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 2.482 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 3.6008 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 2.508 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 2.500875 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 3.44175 does not appear in its quote
+- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 1.8825 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 3.478 does not appear in its quote
+- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 0.75 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 2.908 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 371 exceeds sample_size 247
-- **fail** `estimates[Est_k2_within_main]` source_cell_mismatch: effect 0.879 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_k3_within_main]` source_cell_mismatch: effect 0.958 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_k4_within_main]` source_cell_mismatch: effect 0.964 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_tp_within_main]` source_cell_mismatch: effect 0.741 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_cp_between_rob]` source_cell_mismatch: effect 0.551 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
-- **fail** `estimates[Est_cp_within_main]` source_cell_mismatch: effect 0.718 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_cwb_between_rob]` source_cell_mismatch: effect -0.597 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
-- **fail** `estimates[Est_cwb_within_main]` source_cell_mismatch: effect 0.796 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
-- **fail** `estimates[Est_k1_within_main]` duplicate_source_cell: 7 estimates cite the same cell (Table 5, row 1, column 6): Est_k1_within_main, Est_k2_within_main, Est_k3_within_main, Est_k4_within_main, Est_tp_within_main, Est_cp_within_main, Est_cwb_within_main
-- **fail** `estimates[Est_tp_between_rob]` duplicate_source_cell: 3 estimates cite the same cell (Table 6, row 1, column 1): Est_tp_between_rob, Est_cp_between_rob, Est_cwb_between_rob
-- **warn** `estimates[Est_tp_within_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
-- **warn** `estimates[Est_cp_between_rob]` number_not_in_source_row: se = 0.167 is not in the cited row “Program” nor its SE row
-- **warn** `estimates[Est_cp_within_main]` number_not_in_source_row: p_value = 0.003 is not in the cited row “Within the group” nor its SE row
-- **warn** `estimates[Est_cwb_between_rob]` number_not_in_source_row: se = 0.092 is not in the cited row “Program” nor its SE row
-- **warn** `estimates[Est_cwb_within_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
+- **fail** `tasks[0].results[16]` sign_disagrees: effect_value 4.25 has the opposite sign of mean difference -254.89
+- **fail** `estimates[est_E4]` source_cell_mismatch: effect 0.879 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E6]` source_cell_mismatch: effect 0.958 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E8_T5]` source_cell_mismatch: effect 0.964 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E10]` source_cell_mismatch: effect 0.741 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E11_T6]` source_cell_mismatch: effect 0.551 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
+- **fail** `estimates[est_E12]` source_cell_mismatch: effect 0.718 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E13_T6]` source_cell_mismatch: effect -0.597 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)
+- **fail** `estimates[est_E14]` source_cell_mismatch: effect 0.796 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
+- **fail** `estimates[est_E2]` duplicate_source_cell: 7 estimates cite the same cell (Table 5, row 1, column 6): est_E2, est_E4, est_E6, est_E8_T5, est_E10, est_E12, est_E14
+- **fail** `estimates[est_E9_T6]` duplicate_source_cell: 3 estimates cite the same cell (Table 6, row 1, column 1): est_E9_T6, est_E11_T6, est_E13_T6
+- **warn** `tasks[0].results[5].effect:p_value` number_on_page_not_in_quote: p_value = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:p_value` number_on_page_not_in_quote: p_value = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.167 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.092 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect_value` effect_vs_means: a raw difference of 4.25 but the means 234.12 vs 489.01 differ by -254.89
+- **warn** `estimates[est_E2]` number_not_in_source_row: mean_ref = 234.77 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E2]` number_not_in_source_row: mean_treat = 481.03 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E4]` number_not_in_source_row: p_value = 0.0 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E4]` number_not_in_source_row: mean_ref = 81.3 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E4]` number_not_in_source_row: mean_treat = 197.93 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E6]` number_not_in_source_row: p_value = 0.0 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E6]` number_not_in_source_row: mean_ref = 12.37 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E6]` number_not_in_source_row: mean_treat = 71.05 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E8_T5]` number_not_in_source_row: p_value = 0.0 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E8_T5]` number_not_in_source_row: mean_ref = 489.01 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E8_T5]` number_not_in_source_row: mean_treat = 234.12 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E9_T6]` number_not_in_source_row: mean_ref = 2.482 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_E10]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E10]` number_not_in_source_row: mean_ref = 2.508 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E10]` number_not_in_source_row: mean_treat = 3.6008 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E11_T6]` number_not_in_source_row: se = 0.167 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_E11_T6]` number_not_in_source_row: mean_ref = 2.500875 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_E12]` number_not_in_source_row: p_value = 0.003 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E12]` number_not_in_source_row: mean_ref = 1.8825 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E12]` number_not_in_source_row: mean_treat = 3.44175 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E13_T6]` number_not_in_source_row: se = 0.092 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_E13_T6]` number_not_in_source_row: mean_ref = 3.478 is not in the cited row “Program” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: mean_ref = 2.908 is not in the cited row “Within the group” nor its SE row
+- **warn** `estimates[est_E14]` number_not_in_source_row: mean_treat = 0.75 is not in the cited row “Within the group” nor its SE row
 - **warn** `exhibits[Table 5].panels[0].rows[3]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].rows[5]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].rows[7]` exhibit_row_unreferenced: row “Within the group” of Table 5 carries coefficients but no estimate cites it
@@ -475,28 +539,17 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 - **warn** `exhibits[Table 6].panels[0].rows[12]` exhibit_row_unreferenced: row “Job Environment Dissatisfaction” of Table 6 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 6].panels[0].rows[13]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 6].panels[0].rows[14]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Beta” of Table 6 is never cited although the panel is in use
-- **warn** `estimates[Est_tp_between_rob]` t_se_inconsistent: statistic '4.638' but effect/se = 3.35
-- **warn** `estimates[Est_cp_between_rob]` t_se_inconsistent: statistic '4.926' but effect/se = 3.30
-- **warn** `estimates[Est_cwb_between_rob]` t_se_inconsistent: statistic '-5.522' but effect/se = 6.49
-- **warn** `estimates[3]` cell_text_mismatch: cell_as_printed '0.879' differs from the transcribed cell '0.829'
-- **warn** `estimates[5]` cell_text_mismatch: cell_as_printed '0.958' differs from the transcribed cell '0.829'
-- **warn** `estimates[7]` cell_text_mismatch: cell_as_printed '0.964' differs from the transcribed cell '0.829'
-- **warn** `estimates[11]` cell_text_mismatch: cell_as_printed '0.741' differs from the transcribed cell '0.829'
-- **warn** `estimates[13]` cell_text_mismatch: cell_as_printed '0.551' differs from the transcribed cell '0.409'
-- **warn** `estimates[14]` cell_text_mismatch: cell_as_printed '0.718' differs from the transcribed cell '0.829'
-- **warn** `estimates[16]` cell_text_mismatch: cell_as_printed '−0.597' differs from the transcribed cell '0.409'
-- **warn** `estimates[17]` cell_text_mismatch: cell_as_printed '0.796' differs from the transcribed cell '0.829'
+- …
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 7 of 7
 - estimands: 14 in both runs, 0 only here, 0 only in r2
-- estimates: 17 stable, 0 with a differing field, 1 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 3/4, arms 24/24
+- estimates: 18 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 3/4, arms 24/24
 - design cells over 0 runs and the primary: 40 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('private_admin_data', 'worker_household_survey') (1)
-- `tasks[0].task_embodiment`: 'remote' by 2 of 3 readings; also co_present (1)
+- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data',) (1)
+- `tasks[0].task_label`: 'customer_interaction' by 2 of 3 readings; also None (1)

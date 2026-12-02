@@ -4,38 +4,39 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "db533ee319",
  "run": null,
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-18 00:46",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-11-30 20:08",
  "rescored": true,
  "abstract_withheld": true,
- "n_tasks": 1,
- "n_arms": 2,
- "n_results": 4,
- "quotes_total": 46,
+ "n_tasks": 3,
+ "n_arms": 11,
+ "n_results": 26,
+ "quotes_total": 192,
  "quotes_failed": 0,
- "issues_fail": 0,
- "issues_warn": 0,
+ "issues_fail": 2,
+ "issues_warn": 2,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
  "unmatched_reasons": {
-  "figure_no_numbers": 3,
-  "text_without_number": 1
+  "transcription_gap": 2,
+  "text_without_number": 8,
+  "figure_no_numbers": 48
  },
  "usage": {
-  "input_tokens": 67127,
-  "output_tokens": 10065,
-  "thinking_tokens": 41102
+  "input_tokens": 69452,
+  "output_tokens": 43110,
+  "thinking_tokens": 42881
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction.",
+    "quote": "we collected data for predicted and actual completion times for both independent and AI-assisted work",
     "page": 1,
     "_check": "page"
    },
@@ -61,7 +62,7 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "A within-subject design would provide more direct insights into calibration patterns at an individual level",
+    "quote": "A between-subject design, on the other hand, minimizes downstream biases on the variables and provides insights about average differences.",
     "page": 2,
     "proposed": null,
     "_check": "page"
@@ -78,68 +79,78 @@
    "period_start_year": {
     "value": null,
     "quote": "",
-    "page": 1
+    "page": 0
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
     "quote": "",
-    "page": 1
+    "page": 0
    },
    "period_end_month": null,
    "sample_size": {
-    "value": 836,
+    "value": 1237,
     "quote": "Our sample size was N=1237 in total: 401 in the prediction sample and 836 in the completion sample.",
     "page": 2,
     "_check": "page"
    },
    "preregistered": {
     "value": "yes",
-    "quote": "We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction.",
+    "quote": "pre-registered at OSF.",
     "page": 1,
     "_check": "page"
    },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
    "incentivized": {
     "value": "not_stated",
-    "quote": "our experiment did not directly control for participant motivation or incentives.",
+    "quote": "Our experiment did not directly control for participant motivation or incentives.",
     "page": 6,
     "_check": "page"
    },
    "focus_topic": {
     "value": "productivity",
-    "quote": "Are people well-calibrated about how much time using AI can save? More specifically, can people identify that AI assistance does not necessarily save time on simple cognitive tasks, or do they overestimate the extent to which AI assistance leads to an efficiency gain?",
+    "quote": "While AI assistance offers efficiency gain on complex tasks... it is unclear whether using AI can save time on simpler problems.",
     "page": 1,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "focus_topic_secondary": {
     "value": [],
     "quote": "",
-    "page": 1,
+    "page": 0,
     "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "Are people well-calibrated about how much time using AI can save?",
+    "quote": "we collected data for predicted and actual completion times for both independent and AI-assisted work",
     "page": 1,
     "_check": "page"
    },
-   "study_notes": "The paper includes a prediction sample (N=401) and a completion sample (N=836). The sample size is coded as 836 because the prediction sample did not use AI and only predicted times, while the completion sample is where the actual effect of AI on task completion was assessed.",
+   "study_notes": "The paper investigates the 'speedup illusion' regarding AI assistance across a variety of cognitive tasks.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of the experimental design, platform (Prolific), sample sizes, and main comparison."
+     "notes": "Experimental design and sample details are clearly stated."
     }
    },
    "_runs": {
     "found": 2,
     "of": 3,
     "alt": {
-     "data_source": [
+     "sample_size": [
       [
-       "('experimental_data', 'worker_household_survey')",
+       "836",
        1
       ]
      ]
@@ -149,26 +160,28 @@
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Completion of cognitive tasks",
+    "task_name": "Prediction of completion times",
     "task_label": {
      "value": null,
-     "quote": "We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills",
+     "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
      "page": 2,
      "proposed": null,
      "_check": "page",
+     "settled_by": "r2",
      "source": "task card"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills",
+     "quote": "a participant was asked to predict how long it would take to complete the task independently",
      "page": 2,
      "_check": "page"
     },
     "task_structure": {
-     "value": "open_ended",
-     "quote": "we annotated all final answers and excluded ones that were incorrect (for questions with verifiable answers), low-effort, or failed to address the prompts",
+     "value": null,
+     "quote": "a participant was asked to predict how long it would take to complete the task",
      "page": 2,
-     "_check": "page"
+     "_check": "page",
+     "settled_by": "r2"
     },
     "task_embodiment": {
      "value": "remote",
@@ -177,60 +190,60 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Everyday general knowledge and basic reading and writing skills typical for US adults.",
-     "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+     "value": "Participants were only required to read task descriptions and provide predictions of the time needed to complete them, requiring no specialized education.",
+     "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
      "page": 2,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Tasks had clear instructions and objectives varying by difficulty (e.g., name an Olympic medalist vs. naming ten), meaning the path to completion was direct and obvious.",
-     "quote": "The tasks spanned two difficulty levels, differing in the amount of cognitive effort required (e.g., “Name one Olympic medalist.” vs. “Name ten Olympic medalists.”).",
+     "value": "The participants needed to generate subjective time estimates based on reading descriptions of cognitive tasks.",
+     "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
      "page": 2,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Tasks were small, independent assignments that participants completed one by one without complex internal coupling.",
-     "quote": "Each task was completed by around 68 participants for each condition.",
+     "value": "Predictions were standalone judgements independent of actual task execution.",
+     "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
      "page": 2,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Participants were not permitted to use external tools, searching, or other aids beyond their own knowledge and the provided interface.",
+     "value": "No additional resources needed. Participants were instructed not to use AI and were not completing the tasks.",
      "quote": "Participants were instructed to not use any form of AI, and copying and pasting was disabled.",
      "page": 2,
      "_check": "page"
     },
-    "task_notes": "A set of 24 cognitive tasks grouped into 4 categories, split into easy and hard.",
+    "task_notes": "Participants estimated times without doing the tasks.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Tasks are well outlined across 4 categories."
+      "notes": "Task correctly identifies the prediction part of the study."
      },
      "complexity": {
       "level": "high",
-      "notes": "The requirements to complete the cognitive tasks are apparent from the methodology."
+      "notes": "Complexity is low as they merely estimate time."
      }
     },
     "outcomes": [
      {
-      "outcome_id": "O1",
-      "outcome_name": "Actual completion time",
-      "how_measured": "Hidden timer recording the completion time for each task.",
+      "outcome_id": "out_t1_time",
+      "outcome_name": "Predicted completion time",
+      "how_measured": "Self-reported prediction of how long tasks would take",
       "outcome_unit": "seconds",
       "outcome_direction": "down",
-      "outcome_type": "performance",
+      "outcome_type": "subjective",
       "outcome_finding": "productivity_time",
-      "outcome_measure_kind": "duration",
+      "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O2",
-      "outcome_name": "Subjective mental effort",
-      "how_measured": "5-question version of the NASA-TLX",
-      "outcome_unit": "points on a 7-point scale",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_id": "out_t1_pref",
+      "outcome_name": "Assistance preference",
+      "how_measured": "Self-reported choice of assistance type",
+      "outcome_unit": "choice share",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      }
@@ -238,18 +251,18 @@
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Independent completion",
+      "arm_label": "Predict independent completion",
       "is_baseline": true,
       "control_type": {
        "value": "no_ai_concurrent",
-       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "quote": "a participant was asked to predict how long it would take to complete the task independently",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "representative sample of the US adult population",
-       "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+       "value": "prediction sample",
+       "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
        "page": 2,
        "_check": "page"
       },
@@ -274,21 +287,21 @@
       },
       "countries": {
        "value": [
-        "United States"
+        "US"
        ],
        "quote": "comprising a representative sample of the US adult population.",
        "page": 2,
        "_check": "page"
       },
       "n_arm": {
-       "value": null,
-       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "value": 401,
+       "quote": "401 in the prediction sample",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Completed tasks independently without AI assistance.",
-       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "value": "Predict how long it would take to complete the task independently",
+       "quote": "a participant was asked to predict how long it would take to complete the task independently",
        "page": 2,
        "_check": "page"
       },
@@ -296,51 +309,166 @@
       "ai_model": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "quote": "predict how long it would take to complete the task independently",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
       "is_agentic": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 0
       },
       "ai_measure": {
        "value": null,
        "quote": "",
-       "page": 1
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear description of the control condition setup."
+        "notes": "Clearly described in methods."
        }
       },
       "_runs": {
-       "found": 3,
+       "found": 2,
        "of": 3,
-       "alt": {}
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Predict human assistance",
+      "is_baseline": true,
+      "control_type": {
+       "value": "placebo_tool",
+       "quote": "or with assistance from another human participant.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "prediction sample",
+       "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "or with assistance from another human participant.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Predict how long it would take to complete the task with assistance from another human participant",
+       "quote": "or with assistance from another human participant.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "predict how long it would take to complete the task... with assistance from another human participant.",
+       "page": 2,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Well documented alternative."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "AI assistance",
+      "arm_label": "Predict AI assistance",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "quote": "and with AI assistance",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "representative sample of the US adult population",
-       "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+       "value": "prediction sample",
+       "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
        "page": 2,
        "_check": "page"
       },
@@ -365,7 +493,7 @@
       },
       "countries": {
        "value": [
-        "United States"
+        "US"
        ],
        "quote": "comprising a representative sample of the US adult population.",
        "page": 2,
@@ -373,80 +501,110 @@
       },
       "n_arm": {
        "value": null,
-       "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "quote": "and with AI assistance",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Completed tasks with an embedded chat interface with GPT-4o.",
-       "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "value": "Predict how long it would take to complete the task with AI assistance",
+       "quote": "and with AI assistance",
        "page": 2,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Predictions for an AI-assisted environment.",
       "ai_model": {
-       "value": "GPT-4o",
-       "quote": "embedded chat interface with GPT-4o",
-       "page": 2,
-       "_check": "page"
+       "value": null,
+       "quote": "",
+       "page": 0
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "quote": "predict how long it would take to complete the task independently and with AI assistance",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
-      "is_agentic": {
-       "value": false,
-       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+      "ai_use_required": {
+       "value": "required",
+       "quote": "predict how long it would take to complete the task independently and with AI assistance",
        "page": 2,
        "_check": "page"
       },
+      "is_agentic": {
+       "value": null,
+       "quote": "predict how long it would take to complete the task independently and with AI assistance",
+       "page": 2,
+       "_check": "page",
+       "settled_by": "r2"
+      },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page",
+       "quote": "predict how long it would take to complete the task independently and with AI assistance",
        "page": 2,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Treatment arm precisely defined with AI model."
+        "level": "medium",
+        "notes": "Participants estimate for AI without actually using it in this stage."
        }
       },
       "_runs": {
-       "found": 3,
+       "found": 2,
        "of": 3,
-       "alt": {}
-      },
-      "ai_use_required": "required"
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ]
+        ],
+        "is_agentic": [
+         [
+          "False",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "other",
+          1
+         ]
+        ]
+       }
+      }
      }
     ],
     "results": [
      {
-      "measure": "Actual completion time",
+      "measure": "Predicted completion time",
       "measure_unit": "seconds",
-      "outcome_class": "performance",
+      "outcome_class": "subjective",
       "finding_type": {
        "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": "duration",
+       "value": null,
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "difficult tasks",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O1",
-      "estimate": "est_E2_1",
-      "estimand_id": "E2",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_ai_time_main",
+      "estimand_id": "est_t1_ai_time",
       "confidence": {
        "results": {
         "level": "medium",
@@ -478,11 +636,1264 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+      "stats_quote": "a participant was asked to predict how long it would take to complete the task independently",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E2_1",
+      "estimate_id": "est_t1_ai_time_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_ai_time_main",
+      "estimand_id": "est_t1_ai_time",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "68.5",
+      "effect_value": 68.5,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 3.37,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for the predicted completion time with AI versus independent.",
+      "stats_quote": "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+      "stats_page": 2,
+      "effect_quote": "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+      "effect_page": 2,
+      "estimate_id": "est_t1_ai_time_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+        2
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Assistance preference",
+      "measure_unit": "choice share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_pref",
+      "estimate": "est_t1_ai_human_pref_main",
+      "estimand_id": "est_t1_ai_human_pref",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "or with assistance from another human participant.",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t1_ai_human_pref_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Assistance preference",
+      "measure_unit": "choice share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_pref",
+      "estimate": "est_t1_ai_human_pref_main",
+      "estimand_id": "est_t1_ai_human_pref",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "ai_vs_human_aid"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "1.37",
+      "effect_value": 1.37,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "coefficient",
+      "se": 0.26,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for assistance preference.",
+      "stats_quote": "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+      "stats_page": 3,
+      "effect_quote": "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+      "effect_page": 3,
+      "estimate_id": "est_t1_ai_human_pref_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "low NFC item 3 vs high NFC item 3",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_nfc3_main",
+      "estimand_id": "est_t1_nfc3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a participant was asked to predict how long it would take to complete the task independently",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t1_nfc3_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "low NFC item 3 vs high NFC item 3",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_nfc3_main",
+      "estimand_id": "est_t1_nfc3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−6.55",
+      "effect_value": -6.55,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 3.14,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: regression interaction coefficient — Main text result for interaction with NFC item 3. — regressor: interaction",
+      "stats_quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+      "stats_page": 4,
+      "effect_quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+      "effect_page": 4,
+      "estimate_id": "est_t1_nfc3_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "low NFC item 4 vs high NFC item 4",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_nfc4_main",
+      "estimand_id": "est_t1_nfc4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a participant was asked to predict how long it would take to complete the task independently",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t1_nfc4_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "low NFC item 4 vs high NFC item 4",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_nfc4_main",
+      "estimand_id": "est_t1_nfc4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−6.66",
+      "effect_value": -6.66,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 3.19,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: regression interaction coefficient — Main text result for interaction with NFC item 4. — regressor: interaction",
+      "stats_quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+      "stats_page": 4,
+      "effect_quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+      "effect_page": 4,
+      "estimate_id": "est_t1_nfc4_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Logic problem",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_logic_main",
+      "estimand_id": "est_t1_logic",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a participant was asked to predict how long it would take to complete the task independently",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t1_logic_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Predicted completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Logic problem",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t1_time",
+      "estimate": "est_t1_logic_main",
+      "estimand_id": "est_t1_logic",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "136.31",
+      "effect_value": 136.31,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 14.2,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for the logic problem prediction.",
+      "stats_quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+      "stats_page": 4,
+      "effect_quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+      "effect_page": 4,
+      "estimate_id": "est_t1_logic_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "evaluating_classifying",
+        1
+       ]
+      ],
+      "task_structure": [
+       [
+        "open_ended",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": null,
+    "entry_type": {
+     "value": "survey_or_test",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
+    }
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Completion of cognitive tasks",
+    "task_label": {
+     "value": null,
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "proposed": null,
+     "_check": "fragments",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "Participants were recruited through the Prolific platform",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Participants needed general knowledge across a mix of easy and difficult tasks covering information retrieval and content creation.",
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "goal_path_specification": {
+     "value": "Participants were given explicit instructions and had to produce answers depending on the nature of each task in the bundle.",
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "interdependence": {
+     "value": "Bundle of multiple independent short cognitive tasks.",
+     "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "resources_context": {
+     "value": "Completed in a web interface, with the AI condition providing an embedded chat interface.",
+     "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": "A bundle of 24 tasks including Information Seeking, Information Processing & Synthesis, Procedural Guidance & Execution, and Content Creation & Transformation.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task correctly identifies the bundle of completion tasks."
+     },
+     "complexity": {
+      "level": "medium",
+      "notes": "Complexity varies per specific sub-task in the bundle."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "out_t2_time",
+      "outcome_name": "Actual completion time",
+      "how_measured": "Hidden timer recording completion time",
+      "outcome_unit": "seconds",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "out_t2_effort",
+      "outcome_name": "Subjective mental effort (NASA-TLX)",
+      "how_measured": "5-question version of the NASA-TLX scale answered after task completion",
+      "outcome_unit": "7-point scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "arm_label": "Independent completion",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "participants were randomly assigned to complete tasks either independently",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "participants were randomly assigned to complete tasks either independently",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Complete tasks independently without assistance",
+       "quote": "participants were randomly assigned to complete tasks either independently",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Standard control group design."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "AI assistance",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Complete tasks with an embedded chat interface with GPT-4o",
+       "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment group properties well specified."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C4",
+      "arm_label": "Prompts not copied",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other",
+       "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Prompts to the AI that were not directly copied from the instructions",
+       "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": "Subgroup behavioral analysis within the AI arm.",
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Emergent observational subgroups within the assigned AI access group."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "observed_usage",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Prompts copied",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Prompts directly copied and pasted from the instructions",
+       "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": "Subgroup behavioral analysis within the AI arm.",
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Emergent observational subgroups within the assigned AI access group."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "observed_usage",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Actual completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Difficult",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t2_time",
+      "estimate": "est_t2_ai_diff_main",
+      "estimand_id": "est_t2_ai_diff",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "participants were randomly assigned to complete tasks either independently",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t2_ai_diff_main",
       "role": "reference",
       "_quote_parts": []
      },
@@ -499,24 +1910,24 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "difficult tasks",
+      "subgroup": "Difficult",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O1",
-      "estimate": "est_E2_1",
-      "estimand_id": "E2",
+      "outcome": "out_t2_time",
+      "estimate": "est_t2_ai_diff_main",
+      "estimand_id": "est_t2_ai_diff",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
-      "vs_arm": "C",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -541,16 +1952,18 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Linear mixed-effect model for difficult tasks — The only reported estimate for the effect of AI assistance on completion time for difficult tasks.",
-      "stats_quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: mean difference — Main text result for actual completion time difference on difficult tasks.",
+      "stats_quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
       "stats_page": 3,
-      "effect_quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
+      "effect_quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
       "effect_page": 3,
-      "estimate_id": "est_E2_1",
+      "estimate_id": "est_t2_ai_diff_main",
       "role": "main",
       "_quote_parts": [
        [
-        "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
+        "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
         3
        ]
       ],
@@ -561,35 +1974,35 @@
       }
      },
      {
-      "measure": "Subjective mental effort",
-      "measure_unit": "points on a 7-point scale",
-      "outcome_class": "subjective",
+      "measure": "Actual completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "secondary_outcome",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "duration",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "full sample",
+      "subgroup": "Logic problem",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
-      "estimate": "est_E5_1",
-      "estimand_id": "E5",
+      "outcome": "out_t2_time",
+      "estimate": "est_t2_logic_main",
+      "estimand_id": "est_t2_logic",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "C",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -614,17 +2027,93 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+      "stats_quote": "participants were randomly assigned to complete tasks either independently",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E5_1",
+      "estimate_id": "est_t2_logic_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Subjective mental effort",
-      "measure_unit": "points on a 7-point scale",
+      "measure": "Actual completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Logic problem",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t2_time",
+      "estimate": "est_t2_logic_main",
+      "estimand_id": "est_t2_logic",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−110.66",
+      "effect_value": -110.66,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 35.1,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for actual completion time on the logic problem.",
+      "stats_quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+      "stats_page": 4,
+      "effect_quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+      "effect_page": 4,
+      "estimate_id": "est_t2_logic_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Subjective mental effort (NASA-TLX)",
+      "measure_unit": "7-point scale",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -642,17 +2131,79 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
-      "estimate": "est_E5_1",
-      "estimand_id": "E5",
+      "outcome": "out_t2_effort",
+      "estimate": "est_t2_effort_main",
+      "estimand_id": "est_t2_effort",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
-      "vs_arm": "C",
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "participants were randomly assigned to complete tasks either independently",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t2_effort_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Subjective mental effort (NASA-TLX)",
+      "measure_unit": "7-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t2_effort",
+      "estimate": "est_t2_effort_main",
+      "estimand_id": "est_t2_effort",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -677,16 +2228,156 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of NASA-TLX scores — The only reported estimate for the effect of AI assistance on subjective mental effort across all tasks.",
-      "stats_quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: mean difference — Main text result for the overall subjective mental effort reduction.",
+      "stats_quote": "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
       "stats_page": 4,
-      "effect_quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
+      "effect_quote": "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
       "effect_page": 4,
-      "estimate_id": "est_E5_1",
+      "estimate_id": "est_t2_effort_main",
       "role": "main",
       "_quote_parts": [
        [
-        "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
+        "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Subjective mental effort (NASA-TLX)",
+      "measure_unit": "7-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t2_effort",
+      "estimate": "est_t2_copy_effort_main",
+      "estimand_id": "est_t2_copy_effort",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t2_copy_effort_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Subjective mental effort (NASA-TLX)",
+      "measure_unit": "7-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t2_effort",
+      "estimate": "est_t2_copy_effort_main",
+      "estimand_id": "est_t2_copy_effort",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.14",
+      "effect_value": 0.14,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.058,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: mean difference — Main text result for observational comparison of effort by prompt copying.",
+      "stats_quote": "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
+      "stats_page": 4,
+      "effect_quote": "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
+      "effect_page": 4,
+      "estimate_id": "est_t2_copy_effort_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
         4
        ]
       ],
@@ -698,11 +2389,26 @@
      }
     ],
     "_runs": {
-     "found": 3,
+     "found": 1,
      "of": 3,
-     "alt": {}
+     "alt": {
+      "task_structure": [
+       [
+        "open_ended",
+        1
+       ],
+       [
+        "closed",
+        1
+       ],
+       [
+        "None",
+        1
+       ]
+      ]
+     }
     },
-    "task_label_d": "other",
+    "task_label_d": null,
     "entry_type": {
      "value": "bundle",
      "source": "task card",
@@ -720,20 +2426,1112 @@
       "task_label": []
      },
      "settled_by": "two runs",
-     "confidence": 0.75
+     "confidence": 0.78
+    }
+   },
+   {
+    "task_id": "T3",
+    "task_name": "Comparison of predicted and actual times",
+    "task_label": {
+     "value": null,
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": null,
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page",
+     "settled_by": "r2"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "Participants were recruited through the Prolific platform",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "This is a pooled analysis combining the prediction and completion samples.",
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Combines the goals of the previous samples to compare differences.",
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Meta-analysis task pooling data from other defined tasks.",
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "N/A",
+     "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "Pooled analysis comparing predicted versus actual completion times across the entire sample.",
+    "confidence": {
+     "task": {
+      "level": "medium",
+      "notes": "This describes the pooled analysis across the two sets of participants."
+     },
+     "complexity": {
+      "level": "low",
+      "notes": "It pools data across multiple different tasks and prediction modes."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "out_t3_time",
+      "outcome_name": "Completion time (predicted or actual)",
+      "how_measured": "Self-reported predictions or hidden timer measurements pooled together",
+      "outcome_unit": "seconds",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "arm_label": "Predicted independent time",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "predicted and actual completion times for the independent completion condition",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "prediction sample",
+       "quote": "In the prediction sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "predicted and actual completion times for the independent completion condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Prediction of independent completion time",
+       "quote": "predicted and actual completion times for the independent completion condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "predict how long it would take to complete the task independently",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Arm corresponds to the predicted component for independent mode."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C6",
+      "arm_label": "Predicted AI time",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other",
+       "quote": "predicted time for the AI condition",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "prediction sample",
+       "quote": "In the prediction sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "predicted time for the AI condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Prediction of AI-assisted completion time",
+       "quote": "predicted time for the AI condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "predict how long it would take to complete the task independently and with AI assistance",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Arm corresponds to the predicted component for AI mode."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T4",
+      "arm_label": "Actual independent time",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Actual completion times in the independent completion condition",
+       "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "complete tasks either independently",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Arm corresponds to the completion component for independent mode."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T5",
+      "arm_label": "Actual AI time",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "completion sample",
+       "quote": "In the completion sample, participants were randomly assigned",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "Participants were recruited through the Prolific platform",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "representative_sample",
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "US"
+       ],
+       "quote": "comprising a representative sample of the US adult population.",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Actual completion time in the AI assistance condition",
+       "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "embedded chat interface with GPT-4o on the task page",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Arm corresponds to the completion component for AI mode."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "non_representative_sample",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_ai_actual_pred_main",
+      "estimand_id": "est_t3_ai_actual_pred",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C6",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "predicted time for the AI condition",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t3_ai_actual_pred_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_ai_actual_pred_main",
+      "estimand_id": "est_t3_ai_actual_pred",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T5",
+      "vs_arm": "C6",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "actual_vs_predicted"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "57.8",
+      "effect_value": 57.8,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 8.79,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result comparing actual to predicted AI time.",
+      "stats_quote": "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+      "stats_page": 3,
+      "effect_quote": "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+      "effect_page": 3,
+      "estimate_id": "est_t3_ai_actual_pred_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_main",
+      "estimand_id": "est_t3_indep_actual_pred",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C5",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "predicted and actual completion times for the independent completion condition",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t3_indep_actual_pred_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_main",
+      "estimand_id": "est_t3_indep_actual_pred",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C5",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "actual_vs_predicted"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−2.52",
+      "effect_value": -2.52,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 8.83,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.775,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result comparing actual to predicted independent time.",
+      "stats_quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+      "stats_page": 3,
+      "effect_quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+      "effect_page": 3,
+      "estimate_id": "est_t3_indep_actual_pred_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "C2",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_C2_main",
+      "estimand_id": "est_t3_indep_actual_pred_C2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C5",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "predicted and actual completion times for the independent completion condition",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t3_indep_actual_pred_C2_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "C2",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_C2_main",
+      "estimand_id": "est_t3_indep_actual_pred_C2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C5",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "actual_vs_predicted"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "29.2",
+      "effect_value": 29.2,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 11.7,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for actual vs predicted independent time on C2 tasks.",
+      "stats_quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+      "stats_page": 3,
+      "effect_quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+      "effect_page": 3,
+      "estimate_id": "est_t3_indep_actual_pred_C2_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "C4",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_C4_main",
+      "estimand_id": "est_t3_indep_actual_pred_C4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C5",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "predicted and actual completion times for the independent completion condition",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_t3_indep_actual_pred_C4_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Completion time (predicted or actual)",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "C4",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "out_t3_time",
+      "estimate": "est_t3_indep_actual_pred_C4_main",
+      "estimand_id": "est_t3_indep_actual_pred_C4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C5",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "actual_vs_predicted"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−24.25",
+      "effect_value": -24.25,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 11.7,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: linear mixed-effects model — Main text result for actual vs predicted independent time on C4 tasks.",
+      "stats_quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+      "stats_page": 3,
+      "effect_quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+      "effect_page": 3,
+      "estimate_id": "est_t3_indep_actual_pred_C4_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "task_structure": [
+       [
+        "open_ended",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": null,
+    "entry_type": {
+     "value": "pooled",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
     }
    }
   ],
   "_runs": {
    "found": 2,
    "of": 2,
-   "alt": {}
+   "alt": {
+    "sample_size": [
+     [
+      836,
+      1
+     ]
+    ]
+   }
   }
  },
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction.",
+   "quote": "we collected data for predicted and actual completion times for both independent and AI-assisted work",
    "page": 1,
    "check": "page"
   },
@@ -757,7 +3555,7 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "A within-subject design would provide more direct insights into calibration patterns at an individual level",
+   "quote": "A between-subject design, on the other hand, minimizes downstream biases on the variables and provides insights about average differences.",
    "page": 2,
    "check": "page"
   },
@@ -775,43 +3573,43 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction.",
+   "quote": "pre-registered at OSF.",
    "page": 1,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "our experiment did not directly control for participant motivation or incentives.",
+   "quote": "Our experiment did not directly control for participant motivation or incentives.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Are people well-calibrated about how much time using AI can save? More specifically, can people identify that AI assistance does not necessarily save time on simple cognitive tasks, or do they overestimate the extent to which AI assistance leads to an efficiency gain?",
+   "quote": "While AI assistance offers efficiency gain on complex tasks... it is unclear whether using AI can save time on simpler problems.",
    "page": 1,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "Are people well-calibrated about how much time using AI can save?",
+   "quote": "we collected data for predicted and actual completion times for both independent and AI-assisted work",
    "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills",
+   "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "we annotated all final answers and excluded ones that were incorrect (for questions with verifiable answers), low-effort, or failed to address the prompts",
+   "quote": "a participant was asked to predict how long it would take to complete the task",
    "page": 2,
    "check": "page"
   },
@@ -823,19 +3621,19 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+   "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "The tasks spanned two difficulty levels, differing in the amount of cognitive effort required (e.g., “Name one Olympic medalist.” vs. “Name ten Olympic medalists.”).",
+   "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "Each task was completed by around 68 participants for each condition.",
+   "quote": "Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take",
    "page": 2,
    "check": "page"
   },
@@ -847,13 +3645,13 @@
   },
   {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+   "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
    "page": 2,
    "check": "page"
   },
@@ -883,31 +3681,31 @@
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "401 in the prediction sample",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "predict how long it would take to complete the task independently",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "quote": "or with assistance from another human participant.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+   "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
    "page": 2,
    "check": "page"
   },
@@ -937,99 +3735,1263 @@
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "quote": "or with assistance from another human participant.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
-   "page": 2,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_model",
-   "quote": "embedded chat interface with GPT-4o",
+   "quote": "or with assistance from another human participant.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
+   "quote": "predict how long it would take to complete the task... with assistance from another human participant.",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "predict how long it would take to complete the task independently and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "predict how long it would take to complete the task independently and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "predict how long it would take to complete the task independently and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "predict how long it would take to complete the task independently and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "We constructed a total of 24 tasks... capturing four broad categories of cognitive skills",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].resources_context",
    "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].is_agentic",
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
    "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].ai_measure",
-   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page",
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].control_type",
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].n_arm",
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].arm_description",
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].ai_model",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].ai_role",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].ai_use_required",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].is_agentic",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].ai_measure",
+   "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].control_type",
+   "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].n_arm",
+   "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].arm_description",
+   "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].ai_model",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].ai_role",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].ai_use_required",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].is_agentic",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].ai_measure",
+   "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_label",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].soc_major_group",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_structure",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_embodiment",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].knowledge_education",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].goal_path_specification",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].interdependence",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].resources_context",
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].control_type",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population",
+   "quote": "In the prediction sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].n_arm",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].arm_description",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_role",
+   "quote": "predict how long it would take to complete the task independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].control_type",
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population",
+   "quote": "In the prediction sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].n_arm",
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].arm_description",
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_role",
+   "quote": "predict how long it would take to complete the task independently and with AI assistance",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].control_type",
+   "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].n_arm",
+   "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].arm_description",
+   "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[2].ai_role",
+   "quote": "complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].control_type",
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].sample_population",
+   "quote": "In the completion sample, participants were randomly assigned",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].sample_population_type",
+   "quote": "Participants were recruited through the Prolific platform",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].sample_expertise",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].sample_representativeness",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].countries",
+   "quote": "comprising a representative sample of the US adult population.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].n_arm",
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].arm_description",
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].ai_model",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].ai_role",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].ai_use_required",
+   "quote": "embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].is_agentic",
+   "quote": "embedded chat interface with GPT-4o on the task page",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[3].ai_measure",
+   "quote": "randomly assigned to complete tasks either independently or with AI assistance.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
-   "page": 3,
+   "quote": "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
-   "page": 3,
+   "quote": "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "or with assistance from another human participant.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
-   "page": 4,
+   "quote": "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
+   "quote": "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
    "page": 4,
    "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[2].stats",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[3].stats",
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[3].effect",
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[4].stats",
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[5].stats",
+   "quote": "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[5].effect",
+   "quote": "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[6].stats",
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[7].stats",
+   "quote": "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[7].effect",
+   "quote": "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[0].stats",
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[1].stats",
+   "quote": "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[1].effect",
+   "quote": "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[2].stats",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[3].stats",
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[3].effect",
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[4].stats",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[5].stats",
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[2].results[5].effect",
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[2].results[6].stats",
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[7].stats",
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[2].results[7].effect",
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "check": "table_cells"
   }
  ],
  "issues": [
   {
+   "path": "tasks[1].arms[2].control_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "control_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[2].arms[1].control_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "control_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[2].confidence.complexity",
+   "code": "low_confidence",
+   "severity": "fail",
+   "message": "It pools data across multiple different tasks and prediction modes."
+  },
+  {
    "severity": "info",
-   "path": "study.data_source",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on out_t1_pref"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_t2_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_t2_effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_t2_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_t2_effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T3]",
+   "code": "grid_gap",
+   "message": "task T3: no estimand for T4 vs C6 on out_t3_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T3]",
+   "code": "grid_gap",
+   "message": "task T3: no estimand for T5 vs C5 on out_t3_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_ai_time_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_ai_human_pref_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_nfc3_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_nfc4_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_logic_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t1_logic_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_ai_diff_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_ai_diff_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_logic_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_logic_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_effort_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t2_copy_effort_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_ai_actual_pred_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_indep_actual_pred_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_indep_actual_pred_C2_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_indep_actual_pred_C2_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_indep_actual_pred_C4_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_t3_indep_actual_pred_C4_main]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "study.sample_size",
    "code": "runs_settled",
-   "message": "('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'worker_household_survey') (1)"
+   "message": "1237 by 2 of 3 readings; also 836 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].task_structure",
+   "code": "runs_settled",
+   "message": "None by 2 of 3 readings; also open_ended (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].ai_role",
+   "code": "runs_settled",
+   "message": "'open_ended_assistance' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].is_agentic",
+   "code": "runs_settled",
+   "message": "None by 2 of 3 readings; also False (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].task_structure",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: open_ended (1), closed (1), None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[2].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[2].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also observed_usage (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[3].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[3].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also observed_usage (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].task_structure",
+   "code": "runs_settled",
+   "message": "None by 2 of 3 readings; also open_ended (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_role",
+   "code": "runs_settled",
+   "message": "'none' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[2].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[3].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'representative_sample' by 2 of 3 readings; also non_representative_sample (1)"
   }
  ],
  "stability": {
   "run": "r2",
-  "tasks_primary": 1,
-  "tasks_run": 1,
-  "tasks_matched": 1,
-  "arms_primary": 2,
-  "arms_matched": 2,
-  "outcomes_primary": 2,
-  "outcomes_matched": 2,
-  "estimands_both": 6,
+  "tasks_primary": 3,
+  "tasks_run": 3,
+  "tasks_matched": 3,
+  "arms_primary": 11,
+  "arms_matched": 11,
+  "outcomes_primary": 5,
+  "outcomes_matched": 5,
+  "estimands_both": 71,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 2,
-  "estimates_stable": 2,
+  "estimates_primary": 13,
+  "estimates_stable": 13,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
@@ -1039,16 +5001,16 @@
   "estimands_run_only_missed": 0,
   "design_agreement": {
    "study": [
-    14,
+    13,
     14
    ],
    "tasks": [
-    4,
-    4
+    8,
+    12
    ],
    "arms": [
-    16,
-    16
+    73,
+    88
    ]
   },
   "design_majority": {
@@ -1056,8 +5018,9 @@
     "r2",
     "r3"
    ],
-   "agree": 33,
-   "settled": 1
+   "agree": 92,
+   "settled": 21,
+   "unsettled": 1
   }
  }
 }

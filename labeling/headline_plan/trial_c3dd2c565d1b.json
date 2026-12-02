@@ -1,21 +1,21 @@
 {
  "record_id": "c3dd2c565d1b",
  "title": "Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts",
- "at": "2026-11-01 20:16",
+ "at": "2026-11-30 23:58",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 90461,
-  "output_tokens": 4742,
-  "thinking_tokens": 11274
+  "input_tokens": 155979,
+  "output_tokens": 7662,
+  "thinking_tokens": 14437
  },
- "cost": 0.373114,
+ "cost": 0.577146,
  "tasks": [
   {
    "quote": "In each session, participants completed two academic writing tasks focused on education policy topics such as standardized testing, school choice, technology in education, and higher education funding.",
    "page": 7,
    "task_id": "T1",
    "name": "Academic writing tasks",
-   "description": "Participants completed academic writing tasks focused on education policy topics.",
+   "description": "Participants completed two academic writing tasks per session focused on education policy under counterbalanced conditions (with and without ChatGPT). Includes an error detection assessment during the AI condition and a delayed post-test without AI to measure learning transfer.",
    "sample": "240 university students from eight countries",
    "check": "page"
   }
@@ -28,13 +28,13 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Without AI assistance",
+   "label": "Without AI",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.",
-   "sample": "University students from eight countries",
+   "treatment": "Standard word-processing software with basic spell-check tools but without access to generative AI.",
+   "sample": "240 university students",
    "n": 240,
-   "n_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries",
+   "n_quote": "A total of 240 students participated in the study",
    "n_page": 5,
    "check": "page",
    "n_check": "page"
@@ -46,13 +46,31 @@
    "task_ids": [
     "T1"
    ],
-   "label": "With ChatGPT access",
+   "label": "With ChatGPT-4",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Unrestricted access to ChatGPT-4 through a custom interface.",
-   "sample": "University students from eight countries",
+   "treatment": "Unrestricted access to ChatGPT-4 for idea generation, drafting, editing, or grammar checking.",
+   "sample": "240 university students",
    "n": 240,
-   "n_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries",
+   "n_quote": "A total of 240 students participated in the study",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Error detection was assessed during the AI condition by introducing controlled grammatical and factual errors in AI-generated text",
+   "page": 9,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive (No comparison)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison condition; metrics recorded only within the AI condition.",
+   "sample": "240 university students",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study",
    "n_page": 5,
    "check": "page",
    "n_check": "page"
@@ -60,31 +78,35 @@
  ],
  "outcomes": [
   {
-   "quote": "Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions. Essays were scored on a validated rubric... using a 10-point scale.",
+   "quote": "Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions.",
    "page": 8,
    "outcome_id": "O1",
    "measure": "Writing quality",
-   "unit": "10-point scale",
+   "unit": "points",
    "direction": "up",
-   "how_measured": "Evaluated by two independent expert raters on a validated rubric assessing argumentation, organization, evidence use, and mechanics.",
+   "how_measured": "scored on a validated rubric assessing argumentation, organization, evidence use, and mechanics using a 10-point scale",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
-   "check": "fragments"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
   },
   {
    "quote": "Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software.",
    "page": 9,
    "outcome_id": "O2",
    "measure": "Time on task",
-   "unit": "Minutes",
+   "unit": "minutes",
    "direction": "down",
-   "how_measured": "Total time taken from task presentation to final submission, recorded automatically.",
+   "how_measured": "total time taken from task presentation to final submission, recorded automatically",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
@@ -92,14 +114,80 @@
    "page": 9,
    "outcome_id": "O3",
    "measure": "Self-efficacy",
-   "unit": "7-point Likert scale",
+   "unit": "score",
    "direction": "up",
-   "how_measured": "Three 7-point Likert scale items assessing confidence, averaged to produce a composite score.",
+   "how_measured": "three 7-point Likert scale items assessing participants' confidence",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
+  },
+  {
+   "quote": "Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.",
+   "page": 9,
+   "outcome_id": "O4",
+   "measure": "Error detection rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of seeded errors corrected by participants in their final submission",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The number of uncorrected errors in final submissions followed a similar pattern",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Uncorrected errors",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "number of uncorrected errors in final submissions",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accessibility barriers were assessed using a 5-item scale developed for this study measuring perceived barriers in using the AI interface.",
+   "page": 9,
+   "outcome_id": "O6",
+   "measure": "Accessibility barriers",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "5-item scale developed for this study measuring perceived barriers",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "accessibility_barriers",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.",
+   "page": 17,
+   "outcome_id": "O7",
+   "measure": "Acceptance of AI suggestions without modification",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "percentage of time AI suggestions were accepted without modification",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
   }
  ],
  "estimands": [
@@ -112,538 +200,728 @@
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "full sample",
-   "horizon": "experimental session",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for full sample, at experimental session.",
-   "check": "page"
-  },
-  {
-   "quote": "Time on task decreased slightly but significantly",
-   "page": 11,
-   "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for full sample, at experimental session.",
-   "check": "page"
-  },
-  {
-   "quote": "Self-efficacy increased from pre- to post-task",
-   "page": 11,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for full sample, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality for the full sample.",
    "check": "page"
   },
   {
    "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0)",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low-SES",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Low-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1)",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Middle-SES",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Middle-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
    "page": 12,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "low-SES students",
-   "horizon": "experimental session",
+   "subgroup": "High-SES",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Fig. 1"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for High-SES.",
    "check": "page"
   },
   {
-   "quote": "followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1)",
+   "quote": "accounting for 56% of the differential gain between low- and high-SES students.",
    "page": 12,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "middle-SES students",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 1"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for middle-SES students, at experimental session.",
+   "subgroup": "low-SES vs high-SES",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES vs high-SES.",
    "check": "page"
   },
   {
-   "quote": "while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
-   "page": 12,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)",
+   "page": 13,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "high-SES students",
-   "horizon": "experimental session",
+   "subgroup": "Non-native developing",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 1"
+    "Fig. 2"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for high-SES students, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native developing.",
    "check": "page"
   },
   {
-   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average",
-   "page": 12,
+   "quote": "followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)",
+   "page": 13,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "low-SES students with above-median digital literacy",
-   "horizon": "experimental session",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students with above-median digital literacy, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native proficient.",
    "check": "page"
   },
   {
-   "quote": "whereas those with below-median digital literacy gained only + 2.1 points.",
-   "page": 12,
+   "quote": "while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "low-SES students with below-median digital literacy",
-   "horizon": "experimental session",
+   "subgroup": "Native English",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students with below-median digital literacy, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Native English.",
    "check": "page"
   },
   {
-   "quote": "while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "quote": "With AI access, non-native developing speakers nearly closed the gap with native speakers",
    "page": 13,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "native speakers",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 2"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for native speakers, at experimental session.",
+   "subgroup": "non-native developing vs native English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for non-native developing vs native English.",
    "check": "page"
   },
   {
-   "quote": "followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)",
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2)",
    "page": 13,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "non-native proficient speakers",
-   "horizon": "experimental session",
+   "subgroup": "With disability",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Fig. 3"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native proficient speakers, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for With disability.",
    "check": "page"
   },
   {
-   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)",
+   "quote": "than students without disabilities (+ 2.0 points, from 6.4 to 8.4)",
    "page": 13,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "non-native developing speakers",
-   "horizon": "experimental session",
+   "subgroup": "Without disability",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Fig. 3"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native developing speakers, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Without disability.",
    "check": "page"
   },
   {
-   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2)",
+   "quote": "students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities",
    "page": 13,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "students with disabilities",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 3"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with disabilities, at experimental session.",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for with disability vs without disability.",
    "check": "page"
   },
   {
-   "quote": "than students without disabilities (+ 2.0 points, from 6.4 to 8.4)",
-   "page": 13,
+   "quote": "whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "students without disabilities",
-   "horizon": "experimental session",
+   "subgroup": "low-SES with below-median digital literacy",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 3"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students without disabilities, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with below-median digital literacy.",
    "check": "page"
   },
   {
-   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9)",
-   "page": 14,
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points",
+   "page": 12,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "students with disabilities",
-   "horizon": "experimental session",
+   "outcome_id": "O1",
+   "subgroup": "low-SES with above-median digital literacy",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with disabilities, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with above-median digital literacy.",
    "check": "page"
   },
   {
-   "quote": "than students without disabilities (+ 0.9, from 5.2 to 6.1).",
-   "page": 14,
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains",
+   "page": 15,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "students without disabilities",
-   "horizon": "experimental session",
+   "outcome_id": "O1",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students without disabilities, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for multiple disadvantaged statuses.",
    "check": "page"
   },
   {
-   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4)",
-   "page": 14,
+   "quote": "Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).",
+   "page": 11,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "students with dyslexia",
-   "horizon": "experimental session",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with dyslexia, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task for the full sample.",
    "check": "page"
   },
   {
-   "quote": "and ADHD (+ 2.2)",
+   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
    "page": 14,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "students with ADHD",
-   "horizon": "experimental session",
+   "outcome_id": "O2",
+   "subgroup": "With disability",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with ADHD, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for With disability.",
    "check": "page"
   },
   {
-   "quote": "and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "quote": "students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
    "page": 14,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "students with autism spectrum disorder",
-   "horizon": "experimental session",
+   "outcome_id": "O2",
+   "subgroup": "Without disability",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Self-efficacy, for students with autism spectrum disorder, at experimental session.",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for Without disability.",
    "check": "page"
   },
   {
-   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
+   "quote": "The condition × disability status interaction was significant (F(1,238) = 18.4, p < 0.001, η² = 0.07, 95% CI [0.04, 0.10]).",
    "page": 14,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "students with disabilities",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for students with disabilities, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for with disability vs without disability.",
    "check": "page"
   },
   {
-   "quote": "In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
-   "page": 14,
+   "quote": "Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).",
+   "page": 11,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "students without disabilities",
-   "horizon": "experimental session",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Time on task, for students without disabilities, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy for the full sample.",
    "check": "page"
   },
   {
-   "quote": "Low-SES students retained 57% of their AI-assisted gain when writing without AI at post-test (gain of + 2.8 with AI, retained + 1.6 at post-test).",
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9)",
    "page": 14,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "low-SES students",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "outcome_id": "O3",
+   "subgroup": "With disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 4"
+    "Fig. 3"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for low-SES students, at delayed post-test.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for With disability.",
    "check": "page"
   },
   {
-   "quote": "Middle-SES students retained 59% (+ 1.7 gain, retained + 1.0).",
+   "quote": "than students without disabilities (+ 0.9, from 5.2 to 6.1).",
    "page": 14,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "middle-SES students",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "outcome_id": "O3",
+   "subgroup": "Without disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 4"
+    "Fig. 3"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for middle-SES students, at delayed post-test.",
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Without disability.",
    "check": "page"
   },
   {
-   "quote": "High-SES students retained only 42% of their gain (+ 1.2 gain, retained + 0.5).",
+   "quote": "The condition × disability status interaction was significant (F(1,238) = 24.6, p < 0.001, η² = 0.09, 95% CI [0.05, 0.13]).",
    "page": 14,
    "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "high-SES students",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 4"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for high-SES students, at delayed post-test.",
+   "outcome_id": "O3",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for with disability vs without disability.",
    "check": "page"
   },
   {
-   "quote": "Non-native developing speakers retained only 38% of their AI-assisted gain (+ 3.4 gain, retained + 1.3).",
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4)",
    "page": 14,
    "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "non-native developing speakers",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 4"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native developing speakers, at delayed post-test.",
+   "outcome_id": "O3",
+   "subgroup": "Dyslexia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Dyslexia.",
    "check": "page"
   },
   {
-   "quote": "Non-native proficient speakers retained 55% (+ 2.0 gain, retained + 1.1).",
+   "quote": "and ADHD (+ 2.2),",
    "page": 14,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "non-native proficient speakers",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 4"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for non-native proficient speakers, at delayed post-test.",
+   "outcome_id": "O3",
+   "subgroup": "ADHD",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for ADHD.",
    "check": "page"
   },
   {
-   "quote": "Native speakers retained 57% (+ 1.4 gain, retained + 0.8).",
+   "quote": "and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
    "page": 14,
    "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "native speakers",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 4"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for native speakers, at delayed post-test.",
-   "check": "not_found"
+   "outcome_id": "O3",
+   "subgroup": "Autism spectrum disorder",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Autism spectrum disorder.",
+   "check": "page"
   },
   {
-   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3)",
-   "page": 15,
+   "quote": "Native speakers detected 78% (SD = 14%) of seeded errors",
+   "page": 13,
    "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "students with disabilities",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
    "exhibits": [
-    "Fig. 4"
+    "Fig. 2"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with disabilities, at delayed post-test.",
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Native English.",
    "check": "page"
   },
   {
-   "quote": "compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
-   "page": 15,
+   "quote": "non-native proficient speakers detected 62% (SD = 18%);",
+   "page": 13,
    "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "students without disabilities",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
    "exhibits": [
-    "Fig. 4"
+    "Fig. 2"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students without disabilities, at delayed post-test.",
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native proficient.",
    "check": "page"
   },
   {
-   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4)",
-   "page": 15,
+   "quote": "and non-native developing speakers detected only 41% (SD = 16%).",
+   "page": 13,
    "estimand_id": "E29",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "students with multiple disadvantaged statuses",
-   "horizon": "experimental session",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
    "exhibits": [
-    "Fig. 5"
+    "Fig. 2"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with multiple disadvantaged statuses, at experimental session.",
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native developing.",
    "check": "page"
   },
   {
-   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
-   "page": 15,
+   "quote": "native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62%",
+   "page": 13,
    "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "students with multiple disadvantaged statuses",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Fig. 5"
-   ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with multiple disadvantaged statuses, at delayed post-test.",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "native English vs non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native proficient.",
    "check": "page"
   },
   {
-   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
-   "page": 15,
+   "quote": "native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors",
+   "page": 13,
    "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "students with no disadvantaged statuses",
-   "horizon": "delayed post-test",
-   "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "native English vs non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41%",
+   "page": 13,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "non-native proficient vs non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for non-native proficient vs non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "their error detection rates were lowest (32%,",
+   "page": 15,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
    "exhibits": [
     "Fig. 5"
    ],
-   "statement": "In Academic writing tasks, With ChatGPT access versus Without AI assistance on Writing quality, for students with no disadvantaged statuses, at delayed post-test.",
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for multiple disadvantaged statuses.",
    "check": "page"
+  },
+  {
+   "quote": "compared to 68% for students with no disadvantaged statuses)",
+   "page": 15,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "no disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for no disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers left 0.7 errors (SD = 0.8)",
+   "page": 13,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers left 1.1 errors (SD = 1.0)",
+   "page": 13,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native proficient.",
+   "check": "page"
+  },
+  {
+   "quote": "and non-native developing speakers left 2.3 errors (SD = 1.2)",
+   "page": 13,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "their uncorrected errors highest (3.1,",
+   "page": 15,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for multiple disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 0.6)",
+   "page": 15,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "no disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for no disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "Path a (Disability status → Accessibility barriers): β = 1.35, p < 0.001",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Accessibility barriers, for with disability vs without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.",
+   "page": 17,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Non-native developing.",
+   "check": "not_found"
+  },
+  {
+   "quote": "31% for native speakers",
+   "page": 17,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)",
+   "page": 17,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "non-native developing vs native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for non-native developing vs native English.",
+   "check": "not_found"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_1",
+   "estimate_id": "est_E1_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "This is the primary result summarizing the overall effect on writing quality.",
+   "why_role": "Reports the overall main effect of ChatGPT access on writing quality.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -651,14 +929,14 @@
     "row": null,
     "page": 11
    },
-   "specification": "Overall main effect.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
+   "n_obs": 240,
    "effect_reported": "+ 1.8",
    "effect_value": 1.8,
    "effect_type": "mean_difference",
@@ -668,8 +946,21 @@
    "ci_high": 2.1,
    "p_value": null,
    "p_reported": "< 0.001",
-   "statistic": "d = 1.2",
+   "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).",
    "page": 11,
    "text_quote": null,
@@ -677,10 +968,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_2",
-   "estimand_id": "E2",
-   "role": "main",
-   "why_role": "This is the primary result summarizing the overall effect on time on task.",
+   "estimate_id": "est_E1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Standardized effect size reported alongside the raw difference.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -688,73 +979,49 @@
     "row": null,
     "page": 11
    },
-   "specification": "Overall main effect.",
+   "specification": "Standardized difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "− 3.2",
-   "effect_value": -3.2,
-   "effect_type": "mean_difference",
-   "effect_units": "min",
+   "n_obs": 240,
+   "effect_reported": "1.2",
+   "effect_value": 1.2,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
    "se": null,
-   "ci_low": -6.1,
-   "ci_high": -0.3,
-   "p_value": 0.04,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).",
    "page": 11,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_3",
-   "estimand_id": "E3",
+   "estimate_id": "est_E2_1",
+   "estimand_id": "E2",
    "role": "main",
-   "why_role": "This is the primary result summarizing the overall effect on self-efficacy.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 11
-   },
-   "specification": "Overall main effect.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 1.1",
-   "effect_value": 1.1,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": 0.9,
-   "ci_high": 1.3,
-   "p_value": null,
-   "p_reported": "< 0.001",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_4",
-   "estimand_id": "E4",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Low-SES.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -762,7 +1029,7 @@
     "row": null,
     "page": 12
    },
-   "specification": "Low-SES students subgroup.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 5.2,
    "sd_ref": null,
@@ -781,6 +1048,19 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
    "page": 12,
    "text_quote": null,
@@ -788,10 +1068,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_5",
-   "estimand_id": "E5",
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Middle-SES.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -799,7 +1079,7 @@
     "row": null,
     "page": 12
    },
-   "specification": "Middle-SES students subgroup.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 6.4,
    "sd_ref": null,
@@ -818,6 +1098,19 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
    "page": 12,
    "text_quote": null,
@@ -825,10 +1118,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_6",
-   "estimand_id": "E6",
+   "estimate_id": "est_E4_1",
+   "estimand_id": "E4",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for High-SES.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -836,7 +1129,7 @@
     "row": null,
     "page": 12
    },
-   "specification": "High-SES students subgroup.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 7.6,
    "sd_ref": null,
@@ -855,6 +1148,19 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
    "page": 12,
    "text_quote": null,
@@ -862,84 +1168,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_7",
-   "estimand_id": "E7",
+   "estimate_id": "est_E6_1",
+   "estimand_id": "E6",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 12
-   },
-   "specification": "Low-SES students with above-median digital literacy subgroup.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 3.2",
-   "effect_value": 3.2,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
-   "page": 12,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_8",
-   "estimand_id": "E8",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 12
-   },
-   "specification": "Low-SES students with below-median digital literacy subgroup.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.1",
-   "effect_value": 2.1,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
-   "page": 12,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_9",
-   "estimand_id": "E9",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Non-native developing speakers.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -947,81 +1179,7 @@
     "row": null,
     "page": 13
    },
-   "specification": "Native speakers subgroup.",
-   "n_ref": null,
-   "mean_ref": 7.2,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 8.6,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 1.4",
-   "effect_value": 1.4,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
-   "page": 13,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_10",
-   "estimand_id": "E10",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 13
-   },
-   "specification": "Non-native proficient speakers subgroup.",
-   "n_ref": null,
-   "mean_ref": 6.4,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 8.4,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.0",
-   "effect_value": 2.0,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
-   "page": 13,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_11",
-   "estimand_id": "E11",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 13
-   },
-   "specification": "Non-native developing speakers subgroup.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 5.1,
    "sd_ref": null,
@@ -1040,6 +1198,19 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
    "page": 13,
    "text_quote": null,
@@ -1047,10 +1218,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_12",
-   "estimand_id": "E12",
+   "estimate_id": "est_E7_1",
+   "estimand_id": "E7",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Non-native proficient speakers.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1058,44 +1229,7 @@
     "row": null,
     "page": 13
    },
-   "specification": "Students with disabilities subgroup.",
-   "n_ref": null,
-   "mean_ref": 5.8,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 8.2,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.4",
-   "effect_value": 2.4,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
-   "page": 13,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_13",
-   "estimand_id": "E13",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 13
-   },
-   "specification": "Students without disabilities subgroup.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 6.4,
    "sd_ref": null,
@@ -1114,178 +1248,43 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
    "page": 13,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_14",
-   "estimand_id": "E14",
+   "estimate_id": "est_E8_1",
+   "estimand_id": "E8",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Native English speakers.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 14
+    "page": 13
    },
-   "specification": "Students with disabilities subgroup effect on self-efficacy.",
+   "specification": "Raw difference",
    "n_ref": null,
-   "mean_ref": 3.8,
+   "mean_ref": 7.2,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": 5.9,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.1",
-   "effect_value": 2.1,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_15",
-   "estimand_id": "E15",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Students without disabilities subgroup effect on self-efficacy.",
-   "n_ref": null,
-   "mean_ref": 5.2,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": 6.1,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 0.9",
-   "effect_value": 0.9,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_16",
-   "estimand_id": "E16",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Students with dyslexia subgroup effect on self-efficacy.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.4",
-   "effect_value": 2.4,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_17",
-   "estimand_id": "E17",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Students with ADHD subgroup effect on self-efficacy.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 2.2",
-   "effect_value": 2.2,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_18",
-   "estimand_id": "E18",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Students with autism spectrum disorder subgroup effect on self-efficacy.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 8.6,
    "sd_treat": null,
    "n_obs": null,
    "effect_reported": "+ 1.4",
@@ -1299,108 +1298,47 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2), and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
-   "page": 14,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_19",
-   "estimand_id": "E19",
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for students with disabilities.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 14
+    "page": 13
    },
-   "specification": "Students with disabilities subgroup effect on time on task.",
+   "specification": "Raw difference",
    "n_ref": null,
-   "mean_ref": 52.0,
-   "sd_ref": 12.0,
-   "n_treat": null,
-   "mean_treat": 58.0,
-   "sd_treat": 14.0,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": null,
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_20",
-   "estimand_id": "E20",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Students without disabilities subgroup effect on time on task.",
-   "n_ref": null,
-   "mean_ref": 45.0,
-   "sd_ref": 12.0,
-   "n_treat": null,
-   "mean_treat": 42.0,
-   "sd_treat": 11.0,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": null,
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_21",
-   "estimand_id": "E21",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 14
-   },
-   "specification": "Low-SES students retention of gain.",
-   "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 5.8,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 8.2,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "+ 1.6",
-   "effect_value": 1.6,
+   "effect_reported": "+ 2.4",
+   "effect_value": 2.4,
    "effect_type": "mean_difference",
    "effect_units": "points",
    "se": null,
@@ -1410,34 +1348,47 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Low-SES students retained 57% of their AI-assisted gain when writing without AI at post-test (gain of + 2.8 with AI, retained + 1.6 at post-test).",
-   "page": 14,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
+   "page": 13,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_23",
-   "estimand_id": "E23",
+   "estimate_id": "est_E11_1",
+   "estimand_id": "E11",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for students without disabilities.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 14
+    "page": 13
    },
-   "specification": "High-SES students retention of gain.",
+   "specification": "Raw difference",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 6.4,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 8.4,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "+ 0.5",
-   "effect_value": 0.5,
+   "effect_reported": "+ 2.0",
+   "effect_value": 2.0,
    "effect_type": "mean_difference",
    "effect_units": "points",
    "se": null,
@@ -1447,25 +1398,38 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "High-SES students retained only 42% of their gain (+ 1.2 gain, retained + 0.5).",
-   "page": 14,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...",
+   "page": 13,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_24",
-   "estimand_id": "E24",
+   "estimate_id": "est_E13_1",
+   "estimand_id": "E13",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Low-SES students with below-median digital literacy.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 14
+    "page": 12
    },
-   "specification": "Non-native developing speakers retention of gain.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1473,8 +1437,8 @@
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "+ 1.3",
-   "effect_value": 1.3,
+   "effect_reported": "+ 2.1",
+   "effect_value": 2.1,
    "effect_type": "mean_difference",
    "effect_units": "points",
    "se": null,
@@ -1484,25 +1448,38 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Non-native developing speakers retained only 38% of their AI-assisted gain (+ 3.4 gain, retained + 1.3).",
-   "page": 14,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_25",
-   "estimand_id": "E25",
+   "estimate_id": "est_E14_1",
+   "estimand_id": "E14",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup effect for Low-SES students with above-median digital literacy.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 14
+    "page": 12
    },
-   "specification": "Non-native proficient speakers retention of gain.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1510,8 +1487,8 @@
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "+ 1.1",
-   "effect_value": 1.1,
+   "effect_reported": "+ 3.2",
+   "effect_value": 3.2,
    "effect_type": "mean_difference",
    "effect_units": "points",
    "se": null,
@@ -1521,17 +1498,30 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Non-native proficient speakers retained 55% (+ 2.0 gain, retained + 1.1).",
-   "page": 14,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_27",
-   "estimand_id": "E27",
+   "estimate_id": "est_E15_1",
+   "estimand_id": "E15",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the intersectional subgroup effect for multiple disadvantaged statuses.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1539,81 +1529,7 @@
     "row": null,
     "page": 15
    },
-   "specification": "Students with disabilities retention of gain.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 1.3",
-   "effect_value": 1.3,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3), compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
-   "page": 15,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_28",
-   "estimand_id": "E28",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 15
-   },
-   "specification": "Students without disabilities retention of gain.",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "+ 1.2",
-   "effect_value": 1.2,
-   "effect_type": "mean_difference",
-   "effect_units": "points",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Students with disabilities retained 54% of their gain (+ 2.4 gain, retained + 1.3), compared to 60% retention for students without disabilities (+ 2.0 gain, retained + 1.2).",
-   "page": 15,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_29",
-   "estimand_id": "E29",
-   "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 15
-   },
-   "specification": "Students with multiple disadvantaged statuses immediate gain.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": 4.8,
    "sd_ref": null,
@@ -1632,25 +1548,38 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4) but also faced the greatest risks.",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4)...",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_30",
-   "estimand_id": "E30",
+   "estimate_id": "est_E16_1",
+   "estimand_id": "E16",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the overall main effect on time on task.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 15
+    "page": 11
    },
-   "specification": "Students with multiple disadvantaged statuses retention of gain.",
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1658,10 +1587,60 @@
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "31%",
-   "effect_value": 31,
-   "effect_type": "other",
-   "effect_units": "percent",
+   "effect_reported": "- 3.2",
+   "effect_value": -3.2,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": -6.1,
+   "ci_high": -0.3,
+   "p_value": 0.04,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Reports the subgroup means for students with disabilities on time on task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Subgroup means",
+   "n_ref": null,
+   "mean_ref": 52,
+   "sd_ref": 12,
+   "n_treat": null,
+   "mean_treat": 58,
+   "sd_treat": 14,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -1669,25 +1648,88 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
-   "page": 15,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
+   "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_31",
-   "estimand_id": "E31",
+   "estimate_id": "est_E18_1",
+   "estimand_id": "E18",
    "role": "main",
-   "why_role": "Only estimate of this subgroup effect reported.",
+   "why_role": "Reports the subgroup means for students without disabilities on time on task.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 15
+    "page": 14
    },
-   "specification": "Students with no disadvantaged statuses retention of gain.",
+   "specification": "Subgroup means",
+   "n_ref": null,
+   "mean_ref": 45,
+   "sd_ref": 12,
+   "n_treat": null,
+   "mean_treat": 42,
+   "sd_treat": 11,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Reports the overall main effect on self-efficacy.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Raw difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1695,10 +1737,60 @@
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "61%",
-   "effect_value": 61,
-   "effect_type": "other",
-   "effect_units": "percent",
+   "effect_reported": "+ 1.1",
+   "effect_value": 1.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": 0.9,
+   "ci_high": 1.3,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Reports the subgroup effect for students with disabilities on self-efficacy.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 3.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 5.9,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 2.1",
+   "effect_value": 2.1,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -1706,11 +1798,674 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Reports the subgroup effect for students without disabilities on self-efficacy.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 5.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 6.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+ 0.9",
+   "effect_value": 0.9,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E27_1",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Native English subgroup on error detection.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 78,
+   "sd_treat": 14,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Native speakers detected 78% (SD = 14%) of seeded errors;",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E28_1",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Non-native proficient subgroup on error detection.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 62,
+   "sd_treat": 18,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "non-native proficient speakers detected 62% (SD = 18%);",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E29_1",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Non-native developing subgroup on error detection.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 41,
+   "sd_treat": 16,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and non-native developing speakers detected only 41% (SD = 16%).",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E33_1",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for students with multiple disadvantaged statuses.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 32,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
+  },
+  {
+   "estimate_id": "est_E34_1",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for students with no disadvantaged statuses.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 68,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E35_1",
+   "estimand_id": "E35",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Native English subgroup on uncorrected errors.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.7,
+   "sd_treat": 0.8,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "native speakers left 0.7 errors (SD = 0.8),",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E36_1",
+   "estimand_id": "E36",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Non-native proficient subgroup on uncorrected errors.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.1,
+   "sd_treat": 1.0,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "non-native proficient speakers left 1.1 errors (SD = 1.0),",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E37_1",
+   "estimand_id": "E37",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Non-native developing subgroup on uncorrected errors.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.3,
+   "sd_treat": 1.2,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and non-native developing speakers left 2.3 errors (SD = 1.2),",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E38_1",
+   "estimand_id": "E38",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for students with multiple disadvantaged statuses on uncorrected errors.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "their uncorrected errors highest (3.1, compared to 0.6),",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E39_1",
+   "estimand_id": "E39",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for students with no disadvantaged statuses on uncorrected errors.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "their uncorrected errors highest (3.1, compared to 0.6),",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E41_1",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Non-native developing subgroup on acceptance of AI suggestions.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 67,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
+  },
+  {
+   "estimate_id": "est_E42_1",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Reports the descriptive mean for the Native English subgroup on acceptance of AI suggestions.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Descriptive mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 31,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "not_found"
   }
  ],
  "units": [
@@ -1722,13 +2477,21 @@
     [
      "T1",
      "C"
+    ],
+    [
+     "T1",
+     "C2"
     ]
    ],
    "outcomes": [
-    "O1"
+    "O1",
+    "O4",
+    "O5"
    ],
    "estimands": [
     "E1",
+    "E2",
+    "E3",
     "E4",
     "E5",
     "E6",
@@ -1739,62 +2502,71 @@
     "E11",
     "E12",
     "E13",
-    "E21",
-    "E22",
-    "E23",
-    "E24",
-    "E25",
-    "E26",
+    "E14",
+    "E15",
     "E27",
     "E28",
     "E29",
     "E30",
-    "E31"
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39"
    ],
    "estimates": [
-    "est_1",
-    "est_4",
-    "est_5",
-    "est_6",
-    "est_7",
-    "est_8",
-    "est_9",
-    "est_10",
-    "est_11",
-    "est_12",
-    "est_13",
-    "est_21",
-    "est_23",
-    "est_24",
-    "est_25",
-    "est_27",
-    "est_28",
-    "est_29",
-    "est_30",
-    "est_31"
+    "est_E1_1",
+    "est_E1_2",
+    "est_E2_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E6_1",
+    "est_E7_1",
+    "est_E8_1",
+    "est_E10_1",
+    "est_E11_1",
+    "est_E13_1",
+    "est_E14_1",
+    "est_E15_1",
+    "est_E27_1",
+    "est_E28_1",
+    "est_E29_1",
+    "est_E33_1",
+    "est_E34_1",
+    "est_E35_1",
+    "est_E36_1",
+    "est_E37_1",
+    "est_E38_1",
+    "est_E39_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia.",
     "level_page": 5,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output"
+     "output",
+     "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
-     "pre_vs_post"
+     "interaction",
+     "other"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Without AI assistance",
+      "label": "Without AI",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1806,8 +2578,21 @@
       "n_arm": 240
      },
      {
+      "arm_id": "C2",
+      "label": "Descriptive (No comparison)",
+      "is_reference": true,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
       "arm_id": "T1",
-      "label": "With ChatGPT access",
+      "label": "With ChatGPT-4",
       "is_reference": false,
       "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
       "ai_role": "open_ended_assistance",
@@ -1835,19 +2620,20 @@
     "O2"
    ],
    "estimands": [
-    "E2",
-    "E19",
-    "E20"
+    "E16",
+    "E17",
+    "E18",
+    "E19"
    ],
    "estimates": [
-    "est_2",
-    "est_19",
-    "est_20"
+    "est_E16_1",
+    "est_E17_1",
+    "est_E18_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia.",
     "level_page": 5,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1855,16 +2641,17 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Without AI assistance",
+      "label": "Without AI",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1877,7 +2664,7 @@
      },
      {
       "arm_id": "T1",
-      "label": "With ChatGPT access",
+      "label": "With ChatGPT-4",
       "is_reference": false,
       "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
       "ai_role": "open_ended_assistance",
@@ -1905,25 +2692,23 @@
     "O3"
    ],
    "estimands": [
-    "E3",
-    "E14",
-    "E15",
-    "E16",
-    "E17",
-    "E18"
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26"
    ],
    "estimates": [
-    "est_3",
-    "est_14",
-    "est_15",
-    "est_16",
-    "est_17",
-    "est_18"
+    "est_E20_1",
+    "est_E21_1",
+    "est_E22_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations.",
+    "level_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia.",
     "level_page": 5,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1931,16 +2716,17 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Without AI assistance",
+      "label": "Without AI",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1953,7 +2739,140 @@
      },
      {
       "arm_id": "T1",
-      "label": "With ChatGPT access",
+      "label": "With ChatGPT-4",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O6"
+   ],
+   "estimands": [
+    "E40"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Descriptive (No comparison)",
+      "is_reference": true,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T1",
+      "label": "With ChatGPT-4",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O7"
+   ],
+   "estimands": [
+    "E41",
+    "E42",
+    "E43"
+   ],
+   "estimates": [
+    "est_E41_1",
+    "est_E42_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Descriptive (No comparison)",
+      "is_reference": true,
+      "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "university students",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T1",
+      "label": "With ChatGPT-4",
       "is_reference": false,
       "ai_model": "ChatGPT-4 (GPT-4 model, version as of October 2024)",
       "ai_role": "open_ended_assistance",
@@ -1971,6 +2890,16 @@
  "task_evidence": {
   "T1": [
    {
+    "chunk": "P1",
+    "page": 1,
+    "text": "RESEARCH | Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 This Article in Press is shared early to give you faster access to new research. It is citable and carries a permanent DOI. The final edited version will replace it automatically. Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts Mayadhar Sethy Received: 22 March 2026 / Accepted: 3 September 2026 © The Author(s) 2026 Abstract Background Generative artificial intelligence tools in education offer significant potential to advance equitable Methods A multigroup field experiment was conducted with 240 university students from eight countries.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
     "chunk": "P20",
     "page": 5,
     "text": "2 Methods 2.1 Design overview This study employed a multigroup experimental design to examine how access to generative AI influences aca demic outcomes across equity-relevant student populations. Participants were stratified along three key dimen sions: socioeconomic status (SES; low, middle, high), English language status (native English speakers, non-native proficient, and non-native developing), and disability status (present vs. absent). This structure allowed the study to examine whether AI-assisted learning produces differential outcomes for students with varied educational resources and backgrounds. Participants completed academic writing tasks under two experimental conditions: with ChatGPT access and without AI assistance.",
@@ -1981,13 +2910,12 @@
     "words": 95
    },
    {
-    "chunk": "P28",
-    "page": 7,
-    "text": "Data collection occurred in two waves: Wave 1 (September–November 2024) and Wave 2 (December 2024–February 2025). Recruitment sites included university disability support offices, English language learning centers, and student affairs departments at participating institutions. Response rates varied by site, ranging from 32 to 58%, with an overall response rate of 41%. Attrition across the two sessions was 4.2% ( n = 10), with no significant differences in attrition by subgroup. The mean participant age was 21.8 years (SD = 2.4), with ages ranging from 18 to 29. All participants were enrolled in accredited undergraduate or graduate programs.",
+    "chunk": "P22",
+    "page": 5,
+    "text": "The study design was preregistered to enhance transparency and methodological rigor. Preregistration details, including hypotheses, measures, and analytical strategy, were recorded on the Open Science Framework (OSF) prior to data collection (OSF Registration: https://osf.io/q7km3/). Clinical trial number: not applicable. 2.2 Participants A total of 240 students participated in the study (120 female and 120 male) from universities across eight countries: South Africa, Mexico, Norway, India, Qatar, the United States, the United Kingdom, and Australia. Recruitment targeted diverse student populations through university disability support services, English language learning centers, and student support programs serving first-generation and low-income students.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education"
+     "what_was_done"
     ],
     "words": 97
    },
@@ -1997,7 +2925,8 @@
     "text": "Participants provided informed consent and received compensation equivalent to USD $50, adjusted for local purchasing power. Ethical approval was obtained from the institutional review boards at the participating universities as detailed in the Declarations section. 2.3 Procedure Participants completed two experimental sessions, each lasting approximately 90 min, scheduled one week apart. The order of conditions was counterbalanced so that half of the participants completed the AI-assisted session first, while the other half began with the no-AI session. Topic order was also counterbalanced using a Latinsquare design to control for topic effects.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "resources_context"
     ],
     "words": 91
    },
@@ -2008,7 +2937,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "knowledge_education"
+     "knowledge_education",
+     "goal_path_specification"
     ],
     "words": 95
    },
@@ -2019,8 +2949,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context",
      "goal_path_specification",
+     "resources_context",
      "interdependence"
     ],
     "words": 100
@@ -2032,8 +2962,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context",
-     "knowledge_education"
+     "resources_context"
     ],
     "words": 32
    },
@@ -2043,7 +2972,9 @@
     "text": "Video conferencing monitoring ensured compliance with experimental conditions— participants were required to keep their cameras on throughout sessions to confirm they were working indepen dently and not using unauthorized resources. One week after completing both sessions, participants returned for a post-test session lasting approximately 30 min. During this session, they completed a new writing task without AI access, allowing researchers to assess whether skills gained during AI-assisted writing transferred to independent performance. Following the post-test, participants completed a brief debriefing questionnaire to assess their perceptions of the AI tool and any technical issues encountered.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "resources_context",
+     "interdependence"
     ],
     "words": 94
    },
@@ -2059,12 +2990,23 @@
     "words": 121
    },
    {
+    "chunk": "P39",
+    "page": 9,
+    "text": "a set of 20 calibration essays, achieving inter-rater agreement of 0.85 before independent scoring began. Interrater reliability for the full dataset was high (ICC = 0.91, 95% CI [0.88, 0.93]). Time on task Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software. Self-efficacy Self-efficacy was measured using three 7-point Likert scale items assessing participants’ confi dence in their writing, organization of ideas, and grammatical accuracy. Items were adapted from the Writing Self-Efficacy Scale [30]: (a) “I am confident in my ability to write clearly and effectively,” (b) “I am confident in my ability to organize my ideas in writing,” and (c) “I am confident in my ability to use correct grammar in my writing.”",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 125
+   },
+   {
     "chunk": "P40",
     "page": 9,
     "text": "These items were averaged to produce a composite self-efficacy score. Internal consistency was good (Cronbach’s α = 0.82). Error detection Error detection was assessed during the AI condition by introducing controlled grammatical and factual errors in AI-generated text and measuring whether participants corrected them. Specifically, 10 errors were seeded in each AI-generated essay draft: 5 grammatical errors (e.g., subject-verb agreement, tense inconsistencies, article errors) and 5 factual errors (e.g., incorrect dates, misattributed quotes, inaccurate statistics). Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.",
     "found": true,
     "informs": [
      "what_was_done",
+     "goal_path_specification",
      "interdependence"
     ],
     "words": 93
@@ -2216,16 +3158,10 @@
    "intro_has_number": false,
    "note": "The introduction states the research questions but does not restate the paper's findings.",
    "estimate_ids": [
-    "est_4",
-    "est_6",
-    "est_9",
-    "est_11",
-    "est_12",
-    "est_13",
-    "est_14",
-    "est_15",
-    "est_19",
-    "est_20"
+    "est_E2_1",
+    "est_E4_1",
+    "est_E6_1",
+    "est_E8_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2246,10 +3182,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_4",
-    "est_6",
-    "est_7",
-    "est_8"
+    "est_E2_1",
+    "est_E4_1",
+    "est_E13_1",
+    "est_E14_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2270,14 +3206,15 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_9",
-    "est_10",
-    "est_11",
-    "est_24",
-    "est_25"
+    "est_E6_1",
+    "est_E7_1",
+    "est_E8_1",
+    "est_E27_1",
+    "est_E28_1",
+    "est_E29_1"
    ],
    "coverage": "partial",
-   "why": "The record lacks an outcome for error detection.",
+   "why": "The record contains estimates showing the highest performance improvements and lowest error detection rates for non-native developing speakers, but lacks estimates for reduced retention (e.g., from the delayed post-test).",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -2295,10 +3232,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_14",
-    "est_15",
-    "est_19",
-    "est_20"
+    "est_E17_1",
+    "est_E18_1",
+    "est_E21_1",
+    "est_E22_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2319,12 +3256,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_29",
-    "est_30",
-    "est_31"
+    "est_E15_1"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record shows the largest immediate benefits in writing quality for students with multiple disadvantages, but lacks estimates measuring long-term learning outcomes.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -2381,13 +3316,14 @@
   {
    "id": "C1",
    "sentence_id": "A8",
-   "statement": "The study found significant differential effects of AI access across different student groups.",
+   "statement": "The use of AI across different student populations resulted in significant differential effects.",
    "unit_id": null,
    "number": null,
    "direction": "mixed",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I4",
+    "I14",
     "I54",
     "I63"
    ],
@@ -2401,6 +3337,11 @@
      "id": "I4",
      "page": 2,
      "text": "The rapid emergence of generative artificial intelligence (AI), particularly large language models such as ChatGPT, raises critical questions about whether these technologies will reduce educational inequalities or unintentionally deepen existing gaps across different student populations [1, 18]."
+    },
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "These patterns suggest that generative AI may simultaneously function as a powerful educational support tool and a potential amplifier of existing inequalities."
     },
     {
      "id": "I54",
@@ -2442,7 +3383,7 @@
   {
    "id": "C2",
    "sentence_id": "A9",
-   "statement": "Improvements in academic writing quality were greater for low-SES students than for high-SES students, with digital literacy acting as a significant mediator of these gains.",
+   "statement": "Low-SES students experienced greater improvements in writing quality on academic tasks with AI compared to high-SES students, an effect substantially mediated by digital literacy.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -2497,7 +3438,7 @@
   {
    "id": "C3",
    "sentence_id": "A10",
-   "statement": "Non-native developing speakers achieved the highest improvements in academic writing performance.",
+   "statement": "Non-native developing speakers achieved the highest performance improvements in output quality on academic writing tasks when using AI.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -2542,15 +3483,14 @@
   {
    "id": "C4",
    "sentence_id": "A10",
-   "statement": "Non-native developing speakers experienced lower error detection and reduced learning retention when using AI.",
-   "unit_id": null,
+   "statement": "Non-native developing speakers demonstrated lower error detection rates and reduced long-term retention on academic writing tasks with AI assistance.",
+   "unit_id": "U1",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": "Non-native developing speakers",
    "intro_ids": [
     "I30",
-    "I46",
-    "I62"
+    "I46"
    ],
    "conclusion_ids": [
     "D10",
@@ -2568,11 +3508,6 @@
      "id": "I46",
      "page": 3,
      "text": "However, reliance on AI-generated language could also prevent learners from developing their own linguistic skills or lead to the incorporation of undetected errors into their writing [19]."
-    },
-    {
-     "id": "I62",
-     "page": 4,
-     "text": "This study addresses this gap by investigating mediating pathways: digital literacy for SES effects, error detection capacity for language effects, and interface accessibility for disability effects."
     }
    ],
    "conclusion": [
@@ -2604,7 +3539,7 @@
   {
    "id": "C5",
    "sentence_id": "A11",
-   "statement": "Students with disabilities reported higher gains in self-efficacy from AI assistance.",
+   "statement": "Students with disabilities experienced higher gains in self-efficacy when using AI for academic writing tasks.",
    "unit_id": "U3",
    "number": null,
    "direction": "better",
@@ -2644,38 +3579,31 @@
   {
    "id": "C6",
    "sentence_id": "A11",
-   "statement": "Students with disabilities required more time to complete their academic writing tasks.",
+   "statement": "Students with disabilities required more time to complete academic writing tasks when using AI.",
    "unit_id": "U2",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": "Students with disabilities",
    "intro_ids": [
-    "I37",
-    "I52",
-    "I62"
+    "I36",
+    "I52"
    ],
    "conclusion_ids": [
     "D18",
-    "D45",
     "D46",
     "D109"
    ],
    "source": "abstract",
    "intro": [
     {
-     "id": "I37",
+     "id": "I36",
      "page": 3,
-     "text": "For students with dyslexia, for instance, AI-generated text may require additional cognitive processing to verify accuracy, while students with attention disorders may struggle with the extended cognitive load of evaluating AI output."
+     "text": "At the same time, many digital interfaces are not designed with accessibility in mind, potentially creating new challenges for students who rely on assistive tech nologies or require alternative modes of interaction [23]."
     },
     {
      "id": "I52",
      "page": 4,
      "text": "Nevertheless, poorly designed interfaces or cognitively demanding AI outputs may create additional barriers for some users, particularly those who require specialized accessibility features [9]."
-    },
-    {
-     "id": "I62",
-     "page": 4,
-     "text": "This study addresses this gap by investigating mediating pathways: digital literacy for SES effects, error detection capacity for language effects, and interface accessibility for disability effects."
     }
    ],
    "conclusion": [
@@ -2683,11 +3611,6 @@
      "id": "D18",
      "page": 17,
      "text": "However, they required 28% longer to complete tasks with AI, suggesting that accessibility barriers partially offset AI’s potential efficiency benefits."
-    },
-    {
-     "id": "D45",
-     "page": 18,
-     "text": "Interface accessibility as mechanism for disability effects Interface accessibility mediated 38% of the disability status × condition interaction for time on task."
     },
     {
      "id": "D46",
@@ -2701,8 +3624,8 @@
     }
    ],
    "numbers_in_restatements": [
+    "23",
     "28%",
-    "38%",
     "9",
     "one",
     "two"
@@ -2711,14 +3634,13 @@
   {
    "id": "C7",
    "sentence_id": "A12",
-   "statement": "Students facing multiple disadvantages experienced the largest immediate benefits in their academic writing performance.",
+   "statement": "Students with multiple disadvantages experienced the largest immediate benefits in academic writing quality when using AI.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": "Students with multiple disadvantages",
    "intro_ids": [
-    "I64",
-    "I65"
+    "I64"
    ],
    "conclusion_ids": [
     "D24",
@@ -2730,11 +3652,6 @@
      "id": "I64",
      "page": 4,
      "text": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
-    },
-    {
-     "id": "I65",
-     "page": 4,
-     "text": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
     }
    ],
    "conclusion": [
@@ -2760,14 +3677,13 @@
   {
    "id": "C8",
    "sentence_id": "A12",
-   "statement": "Students facing multiple disadvantages were subject to increased risks to their long-term learning outcomes.",
-   "unit_id": null,
+   "statement": "Students with multiple disadvantages faced increased risks to long-term learning outcomes and error detection when using AI for academic tasks.",
+   "unit_id": "U1",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": "Students with multiple disadvantages",
    "intro_ids": [
-    "I64",
-    "I65"
+    "I64"
    ],
    "conclusion_ids": [
     "D24",
@@ -2780,11 +3696,6 @@
      "id": "I64",
      "page": 4,
      "text": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
-    },
-    {
-     "id": "I65",
-     "page": 4,
-     "text": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
     }
    ],
    "conclusion": [
@@ -2811,6 +3722,138 @@
     "32%",
     "four",
     "triple"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D19",
+   "statement": "Two-thirds reported at least one accessibility barrier, and time spent addressing these barriers correlated with longer completion times.",
+   "unit_id": "U4",
+   "number": "Two-thirds",
+   "direction": "worse",
+   "subgroup_or_horizon": "Students with disabilities",
+   "intro_ids": [
+    "I36",
+    "I38",
+    "I52"
+   ],
+   "conclusion_ids": [
+    "D20",
+    "D21",
+    "D46",
+    "D47",
+    "D109"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "At the same time, many digital interfaces are not designed with accessibility in mind, potentially creating new challenges for students who rely on assistive tech nologies or require alternative modes of interaction [23]."
+    },
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "Students with visual impairments may encounter interface barriers if AI tools are not compatible with screen readers or other assistive technologies."
+    },
+    {
+     "id": "I52",
+     "page": 4,
+     "text": "Nevertheless, poorly designed interfaces or cognitively demanding AI outputs may create additional barriers for some users, particularly those who require specialized accessibility features [9]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D20",
+     "page": 17,
+     "text": "This finding echoes broader research on technology accessibility [ 9, 23]: tools designed for “typical” users often create barriers for those with disabilities, and these barriers have real costs in time, effort, and learning."
+    },
+    {
+     "id": "D21",
+     "page": 17,
+     "text": "Interview participants with disabilities described specific interface barriers (e.g., inability to adjust font size, cognitive overload from multi-step verification processes) and strategies to work around them (e.g., copying text into accessible software)."
+    },
+    {
+     "id": "D46",
+     "page": 18,
+     "text": "Students with disabilities spent extra time navigating interfaces not designed for their needs, partially offsetting AI’s potential efficiency gains."
+    },
+    {
+     "id": "D47",
+     "page": 18,
+     "text": "These finding echoes broader research on technology accessibility [ 9, 23]: tools designed for “typical” users often create barriers for those with dis abilities, and these barriers have real costs."
+    },
+    {
+     "id": "D109",
+     "page": 20,
+     "text": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
+    }
+   ],
+   "numbers_in_restatements": [
+    "23",
+    "28%",
+    "9",
+    "9,",
+    "one",
+    "two"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D12",
+   "statement": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.",
+   "unit_id": "U5",
+   "number": "67%",
+   "direction": "worse",
+   "subgroup_or_horizon": "Non-native developing speakers",
+   "intro_ids": [
+    "I31"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D13",
+    "D15",
+    "D16",
+    "D107"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I31",
+     "page": 3,
+     "text": "For example, a non-native developing speaker using AI for grammar correction may accept grammatically incorrect suggestions due to limited ability to detect the errors, potentially incorporating those errors into their writing and learning."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 16,
+     "text": "They accepted AI suggestions"
+    },
+    {
+     "id": "D13",
+     "page": 17,
+     "text": "This pattern suggests that their gains came partly from uncritical acceptance of AI output rather than from learning that transferred to independent performance."
+    },
+    {
+     "id": "D15",
+     "page": 17,
+     "text": "The interview data revealed that non-native developing speakers often lacked the linguistic knowledge to evaluate AI output, accepting suggestions that “sounded correct” even when they contained subtle errors."
+    },
+    {
+     "id": "D16",
+     "page": 17,
+     "text": "This uncritical acceptance, while producing immediate performance improvements, may inhibit language develop ment by reducing opportunities for noticing and self-correction [34, 41]."
+    },
+    {
+     "id": "D107",
+     "page": 20,
+     "text": "Their gains came partly from uncritical acceptance of AI output rather than learning that transferred to independent performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "34,",
+    "41"
    ]
   }
  ],
@@ -3576,7 +4619,10 @@
    "text": "The preregistration, study materials, analysis code, and aggregated data are available on the Open Science Framework at https://osf.io/[identifier]."
   }
  ],
- "uncovered_units": [],
+ "uncovered_units": [
+  "U4",
+  "U5"
+ ],
  "numeric_claims": [
   {
    "claim_id": "C2/D2",
@@ -3586,7 +4632,7 @@
    "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), narrowing but not closing the achievement gap."
   },
   {
-   "claim_id": "C2/D2",
+   "claim_id": "C2/D2#2",
    "number": "1.2",
    "unit_id": "U1",
    "from": "D2",
@@ -3600,14 +4646,14 @@
    "statement": "Digital literacy as mechanism for SES effects Digital literacy mediated 56% of the SES × condition interaction, confirming that the “second-level digital divide”—differences in skills to use technology effectively—operates for generative AI just as it has for previous technologies [ 2, 16]."
   },
   {
-   "claim_id": "C2/D28",
+   "claim_id": "C2/D28#2",
    "number": "2,",
    "unit_id": "U1",
    "from": "D28",
    "statement": "Digital literacy as mechanism for SES effects Digital literacy mediated 56% of the SES × condition interaction, confirming that the “second-level digital divide”—differences in skills to use technology effectively—operates for generative AI just as it has for previous technologies [ 2, 16]."
   },
   {
-   "claim_id": "C2/D28",
+   "claim_id": "C2/D28#3",
    "number": "16",
    "unit_id": "U1",
    "from": "D28",
@@ -3621,14 +4667,14 @@
    "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
   },
   {
-   "claim_id": "C2/D102",
+   "claim_id": "C2/D102#2",
    "number": "1.2",
    "unit_id": "U1",
    "from": "D102",
    "statement": "Low-SES students gained most in writing quality (+ 2.8 points vs. +1.2 for high-SES), but this advantage was mediated by digital literacy, which accounted for 56% of the differential effect."
   },
   {
-   "claim_id": "C2/D102",
+   "claim_id": "C2/D102#3",
    "number": "56%",
    "unit_id": "U1",
    "from": "D102",
@@ -3649,6 +4695,76 @@
    "statement": "Non-native developing English speakers gained most in quality (+ 3.4 points), nearly closing the gap with native speakers when AI was available."
   },
   {
+   "claim_id": "C4/I30",
+   "number": "28",
+   "unit_id": "U1",
+   "from": "I30",
+   "statement": "However, non-native speakers may also face challenges in evaluating the accuracy of AI-generated content, particularly when identifying subtle grammatical errors or contextual inaccuracies [28]."
+  },
+  {
+   "claim_id": "C4/I46",
+   "number": "19",
+   "unit_id": "U1",
+   "from": "I46",
+   "statement": "However, reliance on AI-generated language could also prevent learners from developing their own linguistic skills or lead to the incorporation of undetected errors into their writing [19]."
+  },
+  {
+   "claim_id": "C4/D10",
+   "number": "41%",
+   "unit_id": "U1",
+   "from": "D10",
+   "statement": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D10#2",
+   "number": "78%",
+   "unit_id": "U1",
+   "from": "D10",
+   "statement": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D10#3",
+   "number": "38%",
+   "unit_id": "U1",
+   "from": "D10",
+   "statement": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D10#4",
+   "number": "57%",
+   "unit_id": "U1",
+   "from": "D10",
+   "statement": "However, they detected only 41% of errors (vs. 78% for native speakers) and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D106",
+   "number": "41%",
+   "unit_id": "U1",
+   "from": "D106",
+   "statement": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D106#2",
+   "number": "78%",
+   "unit_id": "U1",
+   "from": "D106",
+   "statement": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D106#3",
+   "number": "38%",
+   "unit_id": "U1",
+   "from": "D106",
+   "statement": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
+   "claim_id": "C4/D106#4",
+   "number": "57%",
+   "unit_id": "U1",
+   "from": "D106",
+   "statement": "However, they detected only 41% of seeded errors (vs. 78% for native speakers), left significantly more errors uncorrected, and retained only 38% of their gains when AI was removed (vs. 57% for native speakers)."
+  },
+  {
    "claim_id": "C5/D17",
    "number": "2.1",
    "unit_id": "U3",
@@ -3656,7 +4772,7 @@
    "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
   },
   {
-   "claim_id": "C5/D17",
+   "claim_id": "C5/D17#2",
    "number": "0.9",
    "unit_id": "U3",
    "from": "D17",
@@ -3670,11 +4786,18 @@
    "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
   },
   {
-   "claim_id": "C5/D108",
+   "claim_id": "C5/D108#2",
    "number": "0.9",
    "unit_id": "U3",
    "from": "D108",
    "statement": "Students with disabilities gained most in self-efficacy (+ 2.1 vs. +0.9) and showed comparable quality gains to students without disabilities."
+  },
+  {
+   "claim_id": "C6/I36",
+   "number": "23",
+   "unit_id": "U2",
+   "from": "I36",
+   "statement": "At the same time, many digital interfaces are not designed with accessibility in mind, potentially creating new challenges for students who rely on assistive tech nologies or require alternative modes of interaction [23]."
   },
   {
    "claim_id": "C6/I52",
@@ -3691,13 +4814,6 @@
    "statement": "However, they required 28% longer to complete tasks with AI, suggesting that accessibility barriers partially offset AI’s potential efficiency benefits."
   },
   {
-   "claim_id": "C6/D45",
-   "number": "38%",
-   "unit_id": "U2",
-   "from": "D45",
-   "statement": "Interface accessibility as mechanism for disability effects Interface accessibility mediated 38% of the disability status × condition interaction for time on task."
-  },
-  {
    "claim_id": "C6/D109",
    "number": "28%",
    "unit_id": "U2",
@@ -3705,14 +4821,14 @@
    "statement": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
   },
   {
-   "claim_id": "C6/D109",
+   "claim_id": "C6/D109#2",
    "number": "two",
    "unit_id": "U2",
    "from": "D109",
    "statement": "However, they required 28% longer to complete tasks with AI, and two-thirds reported at least one accessibility barrier."
   },
   {
-   "claim_id": "C6/D109",
+   "claim_id": "C6/D109#3",
    "number": "one",
    "unit_id": "U2",
    "from": "D109",
@@ -3726,67 +4842,144 @@
    "statement": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
   },
   {
-   "claim_id": "C7/I65",
+   "claim_id": "C7/D24",
+   "number": "3.6",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24#2",
+   "number": "32%",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24#3",
+   "number": "3.1",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D24#4",
+   "number": "31%",
+   "unit_id": "U1",
+   "from": "D24",
+   "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.6",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111#2",
+   "number": "32%",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111#3",
+   "number": "3.1",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C7/D111#4",
+   "number": "31%",
+   "unit_id": "U1",
+   "from": "D111",
+   "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "C8/I64",
    "number": "four",
    "unit_id": "U1",
-   "from": "I65",
-   "statement": "By providing empirical evidence on these issues, the study contributes to ongoing debates about the role of generative AI in education in four specific ways: (a) by providing causal estimates of AI effects on writing quality using a counterbalanced within-subjects design; (b) by testing mediating mechanisms (digital literacy, error detection, accessibility) that explain differential outcomes; (c) by examining learning transfer through a delayed post-test design that distinguishes performance gains from learning gains; and (d) by investigating intersectional patterns that reveal compounded advantages and disadvantages across multiple student characteristics."
+   "from": "I64",
+   "statement": "Specifically, it investigates four research questions: ● RQ1: Does ChatGPT access improve academic writing outcomes overall, and does this effect vary by SES, language background, and disability status? ● RQ2: Do digital literacy, error detection capacity, and accessibility barriers mediate the relationships between student characteristics and AI-assisted outcomes? ● RQ3: Does AI-assisted writing transfer to independent performance, and does learning retention vary across student subgroups? ● RQ4: How do multiple disadvantaged statuses combine to shape AI outcomes, and do these effects operate additively or multiplicatively?"
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24",
    "number": "3.6",
    "unit_id": "U1",
    "from": "D24",
    "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24#2",
    "number": "32%",
    "unit_id": "U1",
    "from": "D24",
    "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24#3",
    "number": "3.1",
    "unit_id": "U1",
    "from": "D24",
    "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24#4",
    "number": "31%",
    "unit_id": "U1",
    "from": "D24",
    "statement": "Students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the lowest error detection (32%), the most uncorrected errors (3.1), and the poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D25",
+   "number": "triple",
+   "unit_id": "U1",
+   "from": "D25",
+   "statement": "These students face a triple bind: they need AI most, they gain most in the moment, but they learn least from the interaction and face the greatest risk of incorporating errors into their developing knowledge."
+  },
+  {
+   "claim_id": "C8/D111",
    "number": "3.6",
    "unit_id": "U1",
    "from": "D111",
    "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D111#2",
    "number": "32%",
    "unit_id": "U1",
    "from": "D111",
    "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D111#3",
    "number": "3.1",
    "unit_id": "U1",
    "from": "D111",
    "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D111#4",
    "number": "31%",
    "unit_id": "U1",
    "from": "D111",
    "statement": "Intersectional analysis revealed that these effects compound multiplicatively: students with multiple disadvantaged statuses showed the largest immediate gains (+ 3.6 points) but also the greatest risks—lowest error detec tion (32%), most uncorrected errors (3.1), and poorest learning retention (31%)."
+  },
+  {
+   "claim_id": "d1",
+   "number": "Two-thirds",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "Two-thirds reported at least one accessibility barrier, and time spent addressing these barriers correlated with longer completion times."
+  },
+  {
+   "claim_id": "d2",
+   "number": "67%",
+   "unit_id": "U5",
+   "from": "discussion",
+   "statement": "Article in Press Discover Sustainability https://doi.org/10.1007/s43621-026-04645-0 without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions."
   }
  ],
  "chains": [
@@ -3794,12 +4987,12 @@
    "claim_id": "C2/D2",
    "number": "2.8",
    "estimate_ids": [
-    "est_4"
+    "est_E2_1"
    ],
-   "printed_in": "est_4.effect_value",
+   "printed_in": "est_E2_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the low-SES students subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for Low-SES students.",
    "unit_id": "U1",
    "claimed_value": 2.8,
    "verified": true,
@@ -3807,7 +5000,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_4",
+     "estimate_id": "est_E2_1",
      "field": "effect_value",
      "value": 2.8,
      "source": "text",
@@ -3816,15 +5009,15 @@
    ]
   },
   {
-   "claim_id": "C2/D2",
+   "claim_id": "C2/D2#2",
    "number": "1.2",
    "estimate_ids": [
-    "est_6"
+    "est_E4_1"
    ],
-   "printed_in": "est_6.effect_value",
+   "printed_in": "est_E4_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the high-SES students subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for High-SES students.",
    "unit_id": "U1",
    "claimed_value": 1.2,
    "verified": true,
@@ -3832,7 +5025,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_6",
+     "estimate_id": "est_E4_1",
      "field": "effect_value",
      "value": 1.2,
      "source": "text",
@@ -3847,7 +5040,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The mediation percentage of digital literacy on the SES × condition interaction is not provided in the given estimates.",
+   "why": "This mediation percentage is not provided in the list of estimates.",
    "unit_id": "U1",
    "claimed_value": 56.0,
    "verified": null,
@@ -3855,13 +5048,13 @@
    "cells": []
   },
   {
-   "claim_id": "C2/D28",
+   "claim_id": "C2/D28#2",
    "number": "2,",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a reference citation number, not an estimate derived from the provided data.",
+   "why": "This is a reference citation number, not a data value from the estimates.",
    "unit_id": "U1",
    "claimed_value": 2.0,
    "verified": null,
@@ -3869,13 +5062,13 @@
    "cells": []
   },
   {
-   "claim_id": "C2/D28",
+   "claim_id": "C2/D28#3",
    "number": "16",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a reference citation number, not an estimate derived from the provided data.",
+   "why": "This is a reference citation number, not a data value from the estimates.",
    "unit_id": "U1",
    "claimed_value": 16.0,
    "verified": null,
@@ -3886,12 +5079,12 @@
    "claim_id": "C2/D102",
    "number": "2.8",
    "estimate_ids": [
-    "est_4"
+    "est_E2_1"
    ],
-   "printed_in": "est_4.effect_value",
+   "printed_in": "est_E2_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the low-SES students subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for Low-SES students.",
    "unit_id": "U1",
    "claimed_value": 2.8,
    "verified": true,
@@ -3899,7 +5092,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_4",
+     "estimate_id": "est_E2_1",
      "field": "effect_value",
      "value": 2.8,
      "source": "text",
@@ -3908,15 +5101,15 @@
    ]
   },
   {
-   "claim_id": "C2/D102",
+   "claim_id": "C2/D102#2",
    "number": "1.2",
    "estimate_ids": [
-    "est_6"
+    "est_E4_1"
    ],
-   "printed_in": "est_6.effect_value",
+   "printed_in": "est_E4_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the high-SES students subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for High-SES students.",
    "unit_id": "U1",
    "claimed_value": 1.2,
    "verified": true,
@@ -3924,7 +5117,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_6",
+     "estimate_id": "est_E4_1",
      "field": "effect_value",
      "value": 1.2,
      "source": "text",
@@ -3933,13 +5126,13 @@
    ]
   },
   {
-   "claim_id": "C2/D102",
+   "claim_id": "C2/D102#3",
    "number": "56%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The mediation percentage is not provided in the given estimates.",
+   "why": "This mediation percentage is not provided in the list of estimates.",
    "unit_id": "U1",
    "claimed_value": 56.0,
    "verified": null,
@@ -3950,12 +5143,12 @@
    "claim_id": "C3/D9",
    "number": "3.4",
    "estimate_ids": [
-    "est_11"
+    "est_E6_1"
    ],
-   "printed_in": "est_11.effect_value",
+   "printed_in": "est_E6_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the non-native developing speakers subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for non-native developing English speakers.",
    "unit_id": "U1",
    "claimed_value": 3.4,
    "verified": true,
@@ -3963,7 +5156,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_11",
+     "estimate_id": "est_E6_1",
      "field": "effect_value",
      "value": 3.4,
      "source": "text",
@@ -3975,12 +5168,12 @@
    "claim_id": "C3/D105",
    "number": "3.4",
    "estimate_ids": [
-    "est_11"
+    "est_E6_1"
    ],
-   "printed_in": "est_11.effect_value",
+   "printed_in": "est_E6_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the effect value for the non-native developing speakers subgroup.",
+   "why": "The number is printed directly as the effect value for writing quality for non-native developing English speakers.",
    "unit_id": "U1",
    "claimed_value": 3.4,
    "verified": true,
@@ -3988,7 +5181,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_11",
+     "estimate_id": "est_E6_1",
      "field": "effect_value",
      "value": 3.4,
      "source": "text",
@@ -3997,15 +5190,199 @@
    ]
   },
   {
+   "claim_id": "C4/I30",
+   "number": "28",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a reference citation number, not a data value from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/I46",
+   "number": "19",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a reference citation number, not a data value from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 19.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D10",
+   "number": "41%",
+   "estimate_ids": [
+    "est_E29_1"
+   ],
+   "printed_in": "est_E29_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for non-native developing English speakers.",
+   "unit_id": "U1",
+   "claimed_value": 41.0,
+   "verified": true,
+   "computed": 41.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E29_1",
+     "field": "mean_treat",
+     "value": 41,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D10#2",
+   "number": "78%",
+   "estimate_ids": [
+    "est_E27_1"
+   ],
+   "printed_in": "est_E27_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for native English speakers.",
+   "unit_id": "U1",
+   "claimed_value": 78.0,
+   "verified": true,
+   "computed": 78.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E27_1",
+     "field": "mean_treat",
+     "value": 78,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D10#3",
+   "number": "38%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 38.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D10#4",
+   "number": "57%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 57.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D106",
+   "number": "41%",
+   "estimate_ids": [
+    "est_E29_1"
+   ],
+   "printed_in": "est_E29_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for non-native developing English speakers.",
+   "unit_id": "U1",
+   "claimed_value": 41.0,
+   "verified": true,
+   "computed": 41.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E29_1",
+     "field": "mean_treat",
+     "value": 41,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D106#2",
+   "number": "78%",
+   "estimate_ids": [
+    "est_E27_1"
+   ],
+   "printed_in": "est_E27_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for native English speakers.",
+   "unit_id": "U1",
+   "claimed_value": 78.0,
+   "verified": true,
+   "computed": 78.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E27_1",
+     "field": "mean_treat",
+     "value": 78,
+     "source": "text",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D106#3",
+   "number": "38%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 38.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D106#4",
+   "number": "57%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 57.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
    "claim_id": "C5/D17",
    "number": "2.1",
    "estimate_ids": [
-    "est_14"
+    "est_E21_1"
    ],
-   "printed_in": "est_14.effect_value",
+   "printed_in": "est_E21_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the self-efficacy effect value for the students with disabilities subgroup.",
+   "why": "The number is printed directly as the effect value for self-efficacy for students with a disability.",
    "unit_id": "U3",
    "claimed_value": 2.1,
    "verified": true,
@@ -4013,7 +5390,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_14",
+     "estimate_id": "est_E21_1",
      "field": "effect_value",
      "value": 2.1,
      "source": "text",
@@ -4022,15 +5399,15 @@
    ]
   },
   {
-   "claim_id": "C5/D17",
+   "claim_id": "C5/D17#2",
    "number": "0.9",
    "estimate_ids": [
-    "est_15"
+    "est_E22_1"
    ],
-   "printed_in": "est_15.effect_value",
+   "printed_in": "est_E22_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the self-efficacy effect value for the students without disabilities subgroup.",
+   "why": "The number is printed directly as the effect value for self-efficacy for students without a disability.",
    "unit_id": "U3",
    "claimed_value": 0.9,
    "verified": true,
@@ -4038,7 +5415,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_15",
+     "estimate_id": "est_E22_1",
      "field": "effect_value",
      "value": 0.9,
      "source": "text",
@@ -4050,12 +5427,12 @@
    "claim_id": "C5/D108",
    "number": "2.1",
    "estimate_ids": [
-    "est_14"
+    "est_E21_1"
    ],
-   "printed_in": "est_14.effect_value",
+   "printed_in": "est_E21_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the self-efficacy effect value for the students with disabilities subgroup.",
+   "why": "The number is printed directly as the effect value for self-efficacy for students with a disability.",
    "unit_id": "U3",
    "claimed_value": 2.1,
    "verified": true,
@@ -4063,7 +5440,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_14",
+     "estimate_id": "est_E21_1",
      "field": "effect_value",
      "value": 2.1,
      "source": "text",
@@ -4072,15 +5449,15 @@
    ]
   },
   {
-   "claim_id": "C5/D108",
+   "claim_id": "C5/D108#2",
    "number": "0.9",
    "estimate_ids": [
-    "est_15"
+    "est_E22_1"
    ],
-   "printed_in": "est_15.effect_value",
+   "printed_in": "est_E22_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the self-efficacy effect value for the students without disabilities subgroup.",
+   "why": "The number is printed directly as the effect value for self-efficacy for students without a disability.",
    "unit_id": "U3",
    "claimed_value": 0.9,
    "verified": true,
@@ -4088,13 +5465,27 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_15",
+     "estimate_id": "est_E22_1",
      "field": "effect_value",
      "value": 0.9,
      "source": "text",
      "page": 14
     }
    ]
+  },
+  {
+   "claim_id": "C6/I36",
+   "number": "23",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a reference citation number, not a data value from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 23.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
   },
   {
    "claim_id": "C6/I52",
@@ -4103,7 +5494,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a reference citation number, not an estimate derived from the provided data.",
+   "why": "This is a reference citation number, not a data value from the estimates.",
    "unit_id": "U2",
    "claimed_value": 9.0,
    "verified": null,
@@ -4117,23 +5508,9 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The reported 28% longer completion time is not directly derivable from the provided summary means in the estimates.",
+   "why": "This percentage increase in time taken cannot be straightforwardly derived from the given means without ambiguity.",
    "unit_id": "U2",
    "claimed_value": 28.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C6/D45",
-   "number": "38%",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The mediation percentage is a statistic that is not provided or derivable from the given estimates.",
-   "unit_id": "U2",
-   "claimed_value": 38.0,
    "verified": null,
    "computed": null,
    "cells": []
@@ -4145,7 +5522,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The reported 28% longer completion time is not directly derivable from the provided summary means in the estimates.",
+   "why": "This percentage increase in time taken cannot be straightforwardly derived from the given means without ambiguity.",
    "unit_id": "U2",
    "claimed_value": 28.0,
    "verified": null,
@@ -4153,13 +5530,13 @@
    "cells": []
   },
   {
-   "claim_id": "C6/D109",
+   "claim_id": "C6/D109#2",
    "number": "two",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This refers to the fraction 'two-thirds' which is a count/share of responses not derived from the provided estimates.",
+   "why": "This is part of the text fraction 'two-thirds' representing a proportion of participants, not present in the quantitative estimates.",
    "unit_id": "U2",
    "claimed_value": 2.0,
    "verified": null,
@@ -4167,13 +5544,13 @@
    "cells": []
   },
   {
-   "claim_id": "C6/D109",
+   "claim_id": "C6/D109#3",
    "number": "one",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a simple count ('at least one') used in prose, unrelated to the provided quantitative estimates.",
+   "why": "This is a count of barriers mentioned in text, not a measured quantity from the estimates.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -4187,7 +5564,7 @@
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a simple count of research questions, not derived from the estimates.",
+   "why": "This is a count of the number of research questions, not a data estimate.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -4195,13 +5572,191 @@
    "cells": []
   },
   {
-   "claim_id": "C7/I65",
+   "claim_id": "C7/D24",
+   "number": "3.6",
+   "estimate_ids": [
+    "est_E15_1"
+   ],
+   "printed_in": "est_E15_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value in writing quality for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.6,
+   "verified": true,
+   "computed": 3.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E15_1",
+     "field": "effect_value",
+     "value": 3.6,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D24#2",
+   "number": "32%",
+   "estimate_ids": [
+    "est_E33_1"
+   ],
+   "printed_in": "est_E33_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 32.0,
+   "verified": true,
+   "computed": 32.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E33_1",
+     "field": "mean_treat",
+     "value": 32,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D24#3",
+   "number": "3.1",
+   "estimate_ids": [
+    "est_E38_1"
+   ],
+   "printed_in": "est_E38_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean number of uncorrected errors for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": true,
+   "computed": 3.1,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E38_1",
+     "field": "mean_treat",
+     "value": 3.1,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D24#4",
+   "number": "31%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C7/D111",
+   "number": "3.6",
+   "estimate_ids": [
+    "est_E15_1"
+   ],
+   "printed_in": "est_E15_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value in writing quality for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.6,
+   "verified": true,
+   "computed": 3.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E15_1",
+     "field": "effect_value",
+     "value": 3.6,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D111#2",
+   "number": "32%",
+   "estimate_ids": [
+    "est_E33_1"
+   ],
+   "printed_in": "est_E33_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean error detection rate for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 32.0,
+   "verified": true,
+   "computed": 32.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E33_1",
+     "field": "mean_treat",
+     "value": 32,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D111#3",
+   "number": "3.1",
+   "estimate_ids": [
+    "est_E38_1"
+   ],
+   "printed_in": "est_E38_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean number of uncorrected errors for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": true,
+   "computed": 3.1,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E38_1",
+     "field": "mean_treat",
+     "value": 3.1,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C7/D111#4",
+   "number": "31%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C8/I64",
    "number": "four",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "This is a simple count of contributions, not derived from the estimates.",
+   "why": "This is a count of the number of research questions, not a data estimate.",
    "unit_id": "U1",
    "claimed_value": 4.0,
    "verified": null,
@@ -4209,15 +5764,15 @@
    "cells": []
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24",
    "number": "3.6",
    "estimate_ids": [
-    "est_29"
+    "est_E15_1"
    ],
-   "printed_in": "est_29.effect_value",
+   "printed_in": "est_E15_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the immediate gain effect value for students with multiple disadvantaged statuses.",
+   "why": "The number is printed directly as the effect value in writing quality for students with multiple disadvantaged statuses.",
    "unit_id": "U1",
    "claimed_value": 3.6,
    "verified": true,
@@ -4225,7 +5780,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_29",
+     "estimate_id": "est_E15_1",
      "field": "effect_value",
      "value": 3.6,
      "source": "text",
@@ -4234,68 +5789,93 @@
    ]
   },
   {
-   "claim_id": "C7/D24",
+   "claim_id": "C8/D24#2",
    "number": "32%",
-   "estimate_ids": [],
-   "printed_in": null,
+   "estimate_ids": [
+    "est_E33_1"
+   ],
+   "printed_in": "est_E33_1.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The error detection rate is not included in the provided estimates.",
+   "why": "The number is printed directly as the mean error detection rate for students with multiple disadvantaged statuses.",
    "unit_id": "U1",
    "claimed_value": 32.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C7/D24",
-   "number": "3.1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number of uncorrected errors is not included in the provided estimates.",
-   "unit_id": "U1",
-   "claimed_value": 3.1,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "C7/D24",
-   "number": "31%",
-   "estimate_ids": [
-    "est_30"
-   ],
-   "printed_in": "est_30.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The number is directly printed in the estimates as the retention of gain effect value for students with multiple disadvantaged statuses.",
-   "unit_id": "U1",
-   "claimed_value": 31.0,
    "verified": true,
-   "computed": 31.0,
+   "computed": 32.0,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_30",
-     "field": "effect_value",
-     "value": 31,
+     "name": "mean_treat",
+     "estimate_id": "est_E33_1",
+     "field": "mean_treat",
+     "value": 32,
      "source": "text",
      "page": 15
     }
    ]
   },
   {
-   "claim_id": "C7/D111",
-   "number": "3.6",
+   "claim_id": "C8/D24#3",
+   "number": "3.1",
    "estimate_ids": [
-    "est_29"
+    "est_E38_1"
    ],
-   "printed_in": "est_29.effect_value",
+   "printed_in": "est_E38_1.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the immediate gain effect value for students with multiple disadvantaged statuses.",
+   "why": "The number is printed directly as the mean number of uncorrected errors for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": true,
+   "computed": 3.1,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E38_1",
+     "field": "mean_treat",
+     "value": 3.1,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C8/D24#4",
+   "number": "31%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The learning retention rate is not present in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 31.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C8/D25",
+   "number": "triple",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a descriptive word describing the number of negative conditions faced, not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C8/D111",
+   "number": "3.6",
+   "estimate_ids": [
+    "est_E15_1"
+   ],
+   "printed_in": "est_E15_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the effect value in writing quality for students with multiple disadvantaged statuses.",
    "unit_id": "U1",
    "claimed_value": 3.6,
    "verified": true,
@@ -4303,7 +5883,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_29",
+     "estimate_id": "est_E15_1",
      "field": "effect_value",
      "value": 3.6,
      "source": "text",
@@ -4312,55 +5892,105 @@
    ]
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D111#2",
    "number": "32%",
-   "estimate_ids": [],
-   "printed_in": null,
+   "estimate_ids": [
+    "est_E33_1"
+   ],
+   "printed_in": "est_E33_1.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The error detection rate is not included in the provided estimates.",
+   "why": "The number is printed directly as the mean error detection rate for students with multiple disadvantaged statuses.",
    "unit_id": "U1",
    "claimed_value": 32.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
+   "verified": true,
+   "computed": 32.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E33_1",
+     "field": "mean_treat",
+     "value": 32,
+     "source": "text",
+     "page": 15
+    }
+   ]
   },
   {
-   "claim_id": "C7/D111",
+   "claim_id": "C8/D111#3",
    "number": "3.1",
+   "estimate_ids": [
+    "est_E38_1"
+   ],
+   "printed_in": "est_E38_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean number of uncorrected errors for students with multiple disadvantaged statuses.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": true,
+   "computed": 3.1,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E38_1",
+     "field": "mean_treat",
+     "value": 3.1,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "C8/D111#4",
+   "number": "31%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number of uncorrected errors is not included in the provided estimates.",
+   "why": "The learning retention rate is not present in the provided estimates.",
    "unit_id": "U1",
-   "claimed_value": 3.1,
+   "claimed_value": 31.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "C7/D111",
-   "number": "31%",
-   "estimate_ids": [
-    "est_30"
-   ],
-   "printed_in": "est_30.effect_value",
+   "claim_id": "d1",
+   "number": "Two-thirds",
+   "estimate_ids": [],
+   "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number is directly printed in the estimates as the retention of gain effect value for students with multiple disadvantaged statuses.",
-   "unit_id": "U1",
-   "claimed_value": 31.0,
+   "why": "This proportion is noted in the text but is not present as a reported value in the provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2",
+   "number": "67%",
+   "estimate_ids": [
+    "est_E41_1"
+   ],
+   "printed_in": "est_E41_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is printed directly as the mean acceptance rate of AI suggestions for non-native developing speakers.",
+   "unit_id": "U5",
+   "claimed_value": 67.0,
    "verified": true,
-   "computed": 31.0,
+   "computed": 67.0,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_30",
-     "field": "effect_value",
-     "value": 31,
+     "name": "mean_treat",
+     "estimate_id": "est_E41_1",
+     "field": "mean_treat",
+     "value": 67,
      "source": "text",
-     "page": 15
+     "page": 17
     }
    ]
   }
@@ -4371,34 +6001,38 @@
    "claims": [
     "C2",
     "C3",
-    "C7"
+    "C4",
+    "C7",
+    "C8"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → several numbers → results lead",
    "main": [
-    "est_1",
-    "est_4",
-    "est_5",
-    "est_6",
-    "est_7",
-    "est_8",
-    "est_9",
-    "est_10",
-    "est_11",
-    "est_12",
-    "est_13",
-    "est_21",
-    "est_23",
-    "est_24",
-    "est_25",
-    "est_27",
-    "est_28",
-    "est_29",
-    "est_30",
-    "est_31"
+    "est_E1_1",
+    "est_E2_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E6_1",
+    "est_E7_1",
+    "est_E8_1",
+    "est_E10_1",
+    "est_E11_1",
+    "est_E13_1",
+    "est_E14_1",
+    "est_E15_1",
+    "est_E27_1",
+    "est_E28_1",
+    "est_E29_1",
+    "est_E33_1",
+    "est_E34_1",
+    "est_E35_1",
+    "est_E36_1",
+    "est_E37_1",
+    "est_E38_1",
+    "est_E39_1"
    ],
    "chain": null,
-   "note": "1.2, 2.8, 3.4, 3.6, 31%"
+   "note": "numbers: 1.2, 2.8, 3.1, 3.4, 3.6, 32%, 41%, 78%"
   },
   {
    "unit": "U2",
@@ -4408,9 +6042,9 @@
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_2",
-    "est_19",
-    "est_20"
+    "est_E16_1",
+    "est_E17_1",
+    "est_E18_1"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -4423,18 +6057,40 @@
    "numeric_claims": [],
    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
    "main": [
-    "est_3",
-    "est_14",
-    "est_15",
-    "est_16",
-    "est_17",
-    "est_18"
+    "est_E20_1",
+    "est_E21_1",
+    "est_E22_1"
    ],
    "chain": null,
-   "note": "numbers: 0.9, 2.1",
-   "aggregate": [
-    "O3: Self-efficacy — Three 7-point Likert scale items assessing confidence, averaged to produce a composite score."
-   ]
+   "note": "numbers: 0.9, 2.1"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [
+    "d1"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d2"
+   ],
+   "numeric_claims": [
+    "d2"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est_E41_1"
+   ],
+   "chain": "d2",
+   "note": ""
   }
  ]
 }

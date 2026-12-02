@@ -16,8 +16,8 @@
 //
 // Quotes in a release are cut to 200 characters around the extracted value (release.json →
 // evidence_policy): the snippet length publishers' text-and-data-mining terms allow for published
-// output; the full passages are kept with the dataset on Metalens. (The pinned evidence no longer says so: the
-// user, 26 Nov 2026.)
+// output. The pinned evidence says so and links the dataset's page on Metalens, where the full
+// passages are kept with the dataset.
 const d3 = window.d3;
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -88,58 +88,47 @@ export function createTips({ release, panel }) {
   // A quote that supports several of them (one table row) appears once, SAYS which ones, and only
   // THEIR numbers are highlighted in it, so "56" in the AI-alone row is never read as the team's score.
   function quotes(desc, max) {
-    const len = (release.meta.evidence_policy || {}).max_chars || 200, found = new Set();
-    const cols = (desc.columns || []).map((c) => (typeof c === "string" ? { column: c, label: c } : c));
-    // rows that name their study (r.study) are listed study by study: the study's name, then its quotes (the user, 26 Nov 2026)
-    const groups = new Map();
-    for (const r of desc.rows || []) { const g = r.study || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); }
-    const out = [];
-    let left = max;
-    for (const [study, rows] of groups) {
-      if (left <= 0) break;
-      const seen = new Map();
-      const add = (ev, col) => {
-        if (!ev) return;
-        if (ev.kind === "derived") { ev.inputs.forEach((i) => add(i, { column: i.column, label: i.label })); return; }
-        for (const it of (ev.items || []).slice(0, 1)) {
-          const key = `${ev.kind}|${it.page}|${it.source}|${it.snippet}`;
-          if (!seen.has(key)) seen.set(key, { ev, it, cols: [] });
-          if (!seen.get(key).cols.some((c) => c.column === col.column)) seen.get(key).cols.push(col);
-        }
-      };
-      for (const r of rows) for (const c of cols) add(release.evidenceOf(r.unit || release.unitDefault, r.row, c.column), c);
-      if (!seen.size) continue;
-      if (study) out.push(`<div class="ml-study${out.length ? "" : " first"}">${esc(study)}</div>`);
-      // A quote is named after the values that are actually IN it. A row-level quote is stored for every
-      // value of its row, but if it only holds the AI's score it must not pass as the source of the team's.
-      for (const { ev, it, cols: cs } of [...seen.values()].slice(0, left)) {
-        left -= 1;
-        const inIt = cs.filter((c) => hasNumber(it.snippet, c.value)); inIt.forEach((c) => found.add(c.column));
-        const names = (inIt.length ? inIt : cs.filter((c) => typeof c.value !== "number")).map((c) => c.label);
-        out.push(`<div class="ml-ev"><span class="ml-where">${names.length ? `<b>${esc(names.join(", "))}</b> · ` : ""}${esc(whereText(ev.kind, it))}</span>`
-          + `<div class="ml-quote">“${markNumbers((it.snippet || "").slice(0, len), inIt.map((c) => c.value))}${(it.snippet || "").length > len ? "…" : ""}”</div></div>`);
+    const seen = new Map();
+    const add = (ev, col) => {
+      if (!ev) return;
+      if (ev.kind === "derived") { ev.inputs.forEach((i) => add(i, { column: i.column, label: i.label })); return; }
+      for (const it of (ev.items || []).slice(0, 1)) {
+        const key = `${ev.kind}|${it.page}|${it.source}|${it.snippet}`;
+        if (!seen.has(key)) seen.set(key, { ev, it, cols: [] });
+        if (!seen.get(key).cols.some((c) => c.column === col.column)) seen.get(key).cols.push(col);
       }
-    }
+    };
+    const cols = (desc.columns || []).map((c) => (typeof c === "string" ? { column: c, label: c } : c));
+    for (const r of desc.rows || []) for (const c of cols) add(release.evidenceOf(r.unit || release.unitDefault, r.row, c.column), c);
+    const len = (release.meta.evidence_policy || {}).max_chars || 200, found = new Set();
+    // A quote is named after the values that are actually IN it. A row-level quote is stored for every
+    // value of its row, but if it only holds the AI's score it must not pass as the source of the team's.
+    const out = [...seen.values()].slice(0, max).map(({ ev, it, cols: cs }) => {
+      const inIt = cs.filter((c) => hasNumber(it.snippet, c.value)); inIt.forEach((c) => found.add(c.column));
+      const names = (inIt.length ? inIt : cs.filter((c) => typeof c.value !== "number")).map((c) => c.label);
+      return `<div class="ml-ev"><span class="ml-where">${names.length ? `<b>${esc(names.join(", "))}</b> · ` : ""}${esc(whereText(ev.kind, it))}</span>`
+        + `<div class="ml-quote">“${markNumbers((it.snippet || "").slice(0, len), inIt.map((c) => c.value))}${(it.snippet || "").length > len ? "…" : ""}”</div></div>`;
+    });
     const missing = cols.filter((c) => typeof c.value === "number" && !found.has(c.column));
-    if (missing.length && out.length) out.push(`<div class="ml-where">Not in the quoted passages: ${esc(missing.map((c) => `${c.label} ${fmt(c.value)}`).join(", "))}</div>`);
+    if (missing.length && seen.size) out.push(`<div class="ml-where">Not in the quoted passages: ${esc(missing.map((c) => `${c.label} ${fmt(c.value)}`).join(", "))}</div>`);
     return out.join("");
   }
+  // the 200-character rule, stated where evidence is pinned
+  const policyHtml = () => {
+    const p = release.meta.evidence_policy || {}, url = p.dataset_url || (release.meta.dataset || {}).url;
+    return `<div class="ml-where ml-policy">Quotes are cut to ${p.max_chars || 200} characters (publishers' text-mining terms).`
+      + `${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">The dataset on Metalens</a>` : ""}</div>`;
+  };
   function html(desc, full) {
-    const q = full && desc.rows && desc.rows.length ? quotes(desc, desc.maxQuotes || 12) : "";
-    const hasAudit = desc.formula || (desc.rows && desc.rows.length);
-    const auditHtml = full && hasAudit
-      ? `<details class="table" style="margin-top:10px"><summary>Audit trail &amp; source quotes</summary>`
-        + (desc.formula ? `<div class="ml-where" style="margin-top:6px">Computed: ${esc(desc.formula)}</div>` : "")
-        + (q || (desc.rows && desc.rows.length ? `<div class="ml-where">No source quotes recorded for these values.</div>` : ""))
-        + `</details>`
-      : "";
+    const q = desc.rows && desc.rows.length ? quotes(desc, full ? 12 : 3) : "";
     return `<div class="ml-vals">${(desc.values || []).map((v) => `<span class="ml-val"><span class="ml-slot">${esc(v.label)}</span> ${esc(v.text ?? fmt(v.value))}</span>`).join("")}</div>`
       + `<div class="ml-title">${esc(desc.title || "")}</div>${desc.subtitle ? `<div class="ml-sub">${esc(desc.subtitle)}</div>` : ""}`
-      + (desc.compare && desc.compare.length ? `<div class="ml-cmp">${desc.compare.map((c) => `<div><span class="ml-slot">${esc(c.side)}</span> ${esc(c.text)}</div>`).join("")}</div>` : "")
-      + (desc.note ? `<div class="ml-note" style="margin-top:6px">${esc(desc.note)}</div>` : "")
-      + (desc.status ? `<div class="ml-meta" style="margin-top:6px"><span class="ml-pill ml-${esc(desc.status)}">${esc(STATUS[desc.status] || desc.status)}</span>${desc.detail ? ` · ${esc(desc.detail)}` : ""}</div>` : desc.detail ? `<div class="ml-meta" style="margin-top:6px">${esc(desc.detail)}</div>` : "")
-      + auditHtml
-      + (!full && hasAudit ? `<div class="ml-hint">click to pin &amp; view source quotes</div>` : "");
+      + (desc.status ? `<div class="ml-meta"><span class="ml-pill ml-${esc(desc.status)}">${esc(STATUS[desc.status] || desc.status)}</span>${desc.detail ? ` · ${esc(desc.detail)}` : ""}</div>` : desc.detail ? `<div class="ml-meta">${esc(desc.detail)}</div>` : "")
+      + (desc.formula ? `<div class="ml-where">Computed: ${esc(desc.formula)}</div>` : "")
+      + (q || (desc.rows && desc.rows.length ? `<div class="ml-where">No evidence recorded for these values.</div>` : ""))
+      + (full && q && release.meta.evidence_policy ? policyHtml() : "")
+      + (desc.note ? `<div class="ml-note">${esc(desc.note)}</div>` : "")
+      + (!full && desc.rows && desc.rows.length ? `<div class="ml-hint">click to pin the evidence</div>` : "");
   }
   const show = (desc, x, y) => { tip.innerHTML = html(desc, false); place(x, y); };
   const hide = () => { tip.hidden = true; };

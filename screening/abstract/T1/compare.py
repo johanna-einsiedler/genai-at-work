@@ -386,7 +386,7 @@ def gold_table(batch1, dec, summary):
     for r in rows:
         g = kept(r, "ref_")
         for side in ("a", "b"):
-            if any(r.get(f"{side}_{c}") for c in C):
+            if labelled({c: r.get(f"{side}_{c}", "") for c in C}):          # a criterion false or all four set; a row left with a blank (one of coder1's) is not a decision and was counted as a keep until 30 Nov 2026
                 pairs.setdefault(r.get(f"coder_{side}") or side, []).append((g, kept(r, f"{side}_")))
     def kap(x, y):
         n = len(x); po = sum(a == b for a, b in zip(x, y)) / n

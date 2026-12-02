@@ -1,21 +1,21 @@
 {
  "tasks": [
   {
-   "quote": "The first experiment (n = 390) measured the impact of GenAI on performance gaps between U.S. and South African workers across professional tasks.",
-   "page": 6,
+   "quote": "In Experiment 1, participants completed three sequential tasks representing core components of professional knowledge work",
+   "page": 7,
    "task_id": "T1",
-   "name": "Professional Tasks Experiment",
-   "description": "Participants completed three sequential professional tasks: client communication, creative development, and data analysis.",
-   "sample": "390 participants from the United States and South Africa",
+   "name": "Experiment 1 tasks",
+   "description": "Participants completed a client communication task, a creative development task, and a data analysis task, scored individually and as a composite.",
+   "sample": "English-speaking adults from the US and South Africa",
    "check": "page"
   },
   {
-   "quote": "The second experiment (n = 393) tested AI’s effect on cultural and administrative comprehension.",
-   "page": 6,
+   "quote": "Participants analyzed an excerpt from Belgian financial regulations and answered specific questions about compliance requirements.",
+   "page": 8,
    "task_id": "T2",
-   "name": "Cross-Border Comprehension Experiment",
+   "name": "Experiment 2 tasks",
    "description": "Participants completed a regulatory interpretation task and a cultural communication task to assess cross-border comprehension.",
-   "sample": "393 participants from the United States and South Africa",
+   "sample": "English-speaking adults from the US and South Africa",
    "check": "page"
   }
  ],
@@ -25,13 +25,14 @@
    "page": 8,
    "arm_id": "C",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2"
    ],
-   "label": "Control (Exp 1)",
+   "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "completed tasks without technological assistance but had access to standard office productivity tools",
-   "sample": "Participants from the US and South Africa in Experiment 1",
+   "treatment": "Standard office productivity tools without AI",
+   "sample": "Participants assigned to the control group",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -42,47 +43,14 @@
    "page": 8,
    "arm_id": "T1",
    "task_ids": [
-    "T1"
-   ],
-   "label": "GenAI (Exp 1)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "received access to an LLM of their choice (GPT-4, Claude, Gemini, or DeepSeek) via public web interfaces",
-   "sample": "Participants from the US and South Africa in Experiment 1",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "Control group participants completed tasks without technological assistance but had access to standard office productivity tools",
-   "page": 8,
-   "arm_id": "C2",
-   "task_ids": [
+    "T1",
     "T2"
    ],
-   "label": "Control (Exp 2)",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "completed tasks without technological assistance but had access to standard office productivity tools",
-   "sample": "Participants from the US and South Africa in Experiment 2",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "Treatment group participants received access to an LLM of their choice (GPT-4, Claude, Gemini, or DeepSeek) via public web interfaces.",
-   "page": 8,
-   "arm_id": "T2",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "GenAI (Exp 2)",
+   "label": "GenAI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "received access to an LLM of their choice (GPT-4, Claude, Gemini, or DeepSeek) via public web interfaces",
-   "sample": "Participants from the US and South Africa in Experiment 2",
+   "treatment": "Access to a generative AI language model via public web interfaces",
+   "sample": "Participants assigned to the treatment group",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -97,7 +65,7 @@
    "measure": "Composite score",
    "unit": "0-100 scale",
    "direction": "up",
-   "how_measured": "scored by blinded human raters and a calibrated NLP model",
+   "how_measured": "Human evaluators and a calibrated NLP model scored responses using standardized rubrics",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -107,13 +75,13 @@
    "check": "page"
   },
   {
-   "quote": "Table 2: Main Treatment Effects of GenAI on Task Performance",
-   "page": 12,
+   "quote": "Client Communication Task: Participants composed a response to a client inquiry about product specifications, requiring clear explanation of technical details.",
+   "page": 7,
    "outcome_id": "O2",
    "measure": "Email task score",
-   "unit": "score",
+   "unit": "0-100 scale",
    "direction": "up",
-   "how_measured": "evaluated by human raters and NLP model",
+   "how_measured": "Evaluated using standardized rubrics for quality",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -123,13 +91,13 @@
    "check": "page"
   },
   {
-   "quote": "Table 2: Main Treatment Effects of GenAI on Task Performance",
-   "page": 12,
+   "quote": "Creative Development Task: Participants generated a marketing concept for a new product launch, emphasizing originality and market relevance.",
+   "page": 7,
    "outcome_id": "O3",
    "measure": "Creative task score",
-   "unit": "score",
+   "unit": "0-100 scale",
    "direction": "up",
-   "how_measured": "evaluated by human raters and NLP model",
+   "how_measured": "Evaluated using standardized rubrics for quality",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -139,13 +107,13 @@
    "check": "page"
   },
   {
-   "quote": "Table 2: Main Treatment Effects of GenAI on Task Performance",
-   "page": 12,
+   "quote": "Data Analysis Task: Participants interpreted sales performance data and provided recommendations, testing quantitative reasoning.",
+   "page": 7,
    "outcome_id": "O4",
    "measure": "Data analysis score",
-   "unit": "score",
+   "unit": "0-100 scale",
    "direction": "up",
-   "how_measured": "evaluated by human raters and NLP model",
+   "how_measured": "Evaluated using standardized rubrics for quality",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -155,13 +123,13 @@
    "check": "page"
   },
   {
-   "quote": "GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes with GenAI assistance",
+   "quote": "Beyond quality improvements, GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes",
    "page": 11,
    "outcome_id": "O5",
    "measure": "Task completion time",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "time tracked during task completion",
+   "how_measured": "Time taken to complete the task",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -171,13 +139,13 @@
    "check": "page"
   },
   {
-   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30) and perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged",
+   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30)",
    "page": 11,
    "outcome_id": "O6",
    "measure": "Confidence rating",
    "unit": "1-7 scale",
    "direction": "up",
-   "how_measured": "self-reported by participants",
+   "how_measured": "Self-reported assessment by the worker",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -187,13 +155,13 @@
    "check": "page"
   },
   {
-   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30) and perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged",
+   "quote": "perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged between treatment and control conditions.",
    "page": 11,
    "outcome_id": "O7",
    "measure": "Perceived difficulty",
    "unit": "1-7 scale",
    "direction": "down",
-   "how_measured": "self-reported by participants",
+   "how_measured": "Self-reported assessment by the worker",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -203,29 +171,29 @@
    "check": "page"
   },
   {
-   "quote": "When analyzing quality improvements normalized by wage costs, GenAI-assisted South African labor achieves a quality-per-dollar index",
+   "quote": "When analyzing quality improvements normalized by wage costs, GenAI-assisted South African labor achieves a quality-per-dollar index 50% higher",
    "page": 3,
    "outcome_id": "O8",
    "measure": "Quality per Dollar Index (QDI)",
    "unit": "index",
    "direction": "up",
-   "how_measured": "quality improvements normalized by wage costs",
-   "finding_type": "productivity_quality",
+   "how_measured": "Quality improvements normalized by wage costs",
+   "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": "quality per dollar index",
+   "finding_type_proposed": "efficiency",
+   "measure_kind_proposed": "quality per dollar",
    "check": "page"
   },
   {
-   "quote": "In the regulatory comprehension task, 44.0% of GenAI-assisted participants provided fully correct answers",
+   "quote": "In the regulatory comprehension task, 44.0% of GenAI-assisted participants provided fully correct answers, compared to 23.0% of control participants",
    "page": 13,
    "outcome_id": "O9",
    "measure": "Administrative task – Correct",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "up",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of fully correct answers",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -235,13 +203,13 @@
    "check": "page"
   },
   {
-   "quote": "Table 5: Friction Reduction Effects of GenAI",
-   "page": 14,
+   "quote": "The second experiment (n = 393) tested AI’s effect on cultural and administrative comprehension.",
+   "page": 6,
    "outcome_id": "O10",
    "measure": "Administrative task – Partially",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "up",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of partially correct answers",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -255,9 +223,9 @@
    "page": 13,
    "outcome_id": "O11",
    "measure": "Administrative task – Incorrect",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "down",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of incorrect answers",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
@@ -271,9 +239,9 @@
    "page": 13,
    "outcome_id": "O12",
    "measure": "Cultural task – High comprehension",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "up",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of responses showing high comprehension",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -283,13 +251,13 @@
    "check": "page"
   },
   {
-   "quote": "Table 5: Friction Reduction Effects of GenAI",
-   "page": 14,
+   "quote": "Both experiments employed a 2 × 2 factorial design crossing country of origin (US vs. South Africa) with AI access",
+   "page": 6,
    "outcome_id": "O13",
    "measure": "Cultural task – Moderate",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "up",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of responses showing moderate comprehension",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -299,47 +267,15 @@
    "check": "page"
   },
   {
-   "quote": "while low or incorrect interpretations fell from 80.0% to 64.5% (p < 0.001).",
-   "page": 13,
+   "quote": "Tasks were designed to capture realistic professional demands while remaining accessible to participants without specialized domain knowledge.",
+   "page": 8,
    "outcome_id": "O14",
    "measure": "Cultural task – Low comprehension",
-   "unit": "percentage",
+   "unit": "%",
    "direction": "down",
-   "how_measured": "accuracy evaluated on task responses",
+   "how_measured": "Share of responses showing low comprehension",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "not_found"
-  },
-  {
-   "quote": "The correlation between objective performance and self-assessed confidence was r = 0.41 in the control condition but fell to r = 0.22",
-   "page": 15,
-   "outcome_id": "O15",
-   "measure": "Correlation between performance and confidence",
-   "unit": "Pearson's r",
-   "direction": "neutral",
-   "how_measured": "correlation statistic",
-   "finding_type": "performance_dispersion",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The reduction in output variance (standard deviations falling from 11.3 to 8.9 for South African participants)",
-   "page": 17,
-   "outcome_id": "O16",
-   "measure": "Standard deviation of output quality",
-   "unit": "points",
-   "direction": "down",
-   "how_measured": "calculated from composite scores",
-   "finding_type": "performance_dispersion",
-   "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
@@ -349,7 +285,7 @@
  ],
  "estimands": [
   {
-   "quote": "Table 2 presents the primary treatment effects of GenAI access across all outcome measures.",
+   "quote": "The composite score increased by 14.6 points (95% CI: [11.9, 17.4]; p < 0.001) from a control mean of 66.9 to a treatment mean of 81.5 on our 0–100 scale.",
    "page": 10,
    "estimand_id": "E1",
    "task_id": "T1",
@@ -363,12 +299,12 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for full sample",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for full sample",
    "check": "page"
   },
   {
-   "quote": "Table 2: Main Treatment Effects of GenAI on Task Performance",
-   "page": 12,
+   "quote": "The largest gains appeared in the creative development task... followed by client communication (+14.5 points, 95% CI: [11.3, 17.7]; p < 0.001)",
+   "page": 10,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
@@ -381,8 +317,8 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Email task score, for full sample",
-   "check": "page"
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Email task score, for full sample",
+   "check": "not_found"
   },
   {
    "quote": "The largest gains appeared in the creative development task (+20.6 points, 95% CI: [17.2, 24.0]; p < 0.001)",
@@ -399,12 +335,12 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Creative task score, for full sample",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Creative task score, for full sample",
    "check": "page"
   },
   {
-   "quote": "followed by client communication (+14.5 points, 95% CI: [11.3, 17.7]; p < 0.001) and data analysis",
-   "page": 10,
+   "quote": "and data analysis (+8.7 points, 95% CI: [5.0, 12.4]; p < 0.001).",
+   "page": 11,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
@@ -417,11 +353,11 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Data analysis score, for full sample",
-   "check": "not_found"
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Data analysis score, for full sample",
+   "check": "page"
   },
   {
-   "quote": "GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes with GenAI assistance",
+   "quote": "Beyond quality improvements, GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes",
    "page": 11,
    "estimand_id": "E5",
    "task_id": "T1",
@@ -436,11 +372,11 @@
     "Table 2",
     "Figure 1"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Task completion time, for full sample",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Task completion time, for full sample",
    "check": "page"
   },
   {
-   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30) and perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged",
+   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30)",
    "page": 11,
    "estimand_id": "E6",
    "task_id": "T1",
@@ -455,11 +391,11 @@
     "Table 2",
     "Figure 7"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Confidence rating, for full sample",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Confidence rating, for full sample",
    "check": "page"
   },
   {
-   "quote": "Self-reported confidence ratings (4.9 vs. 4.7 on a 7-point scale, p = 0.30) and perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged",
+   "quote": "perceived difficulty (4.4 vs. 4.5, p = 0.45) remained statistically unchanged between treatment and control conditions.",
    "page": 11,
    "estimand_id": "E7",
    "task_id": "T1",
@@ -474,11 +410,11 @@
     "Table 2",
     "Figure 7"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Perceived difficulty, for full sample",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Perceived difficulty, for full sample",
    "check": "page"
   },
   {
-   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "quote": "Table 3 reports heterogeneous treatment effects by country. In the control condition, U.S. participants outperformed South African participants across all tasks.",
    "page": 11,
    "estimand_id": "E8",
    "task_id": "T1",
@@ -493,104 +429,13 @@
     "Table 3",
     "Figure 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for US Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for US Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
+   "quote": "With GenAI access, scores improved for both groups but disproportionately for South African participants. Their mean rose to 78.6",
    "page": 12,
    "estimand_id": "E9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "US Participants",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Email task score, for US Participants",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "US Participants",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Creative task score, for US Participants",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "US Participants",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Data analysis score, for US Participants",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "US Participants",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Task completion time, for US Participants",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "US Participants",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Quality per Dollar Index (QDI), for US Participants",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 reports heterogeneous treatment effects by country.",
-   "page": 11,
-   "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -603,13 +448,49 @@
     "Table 3",
     "Figure 2"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
+   "quote": "The differential treatment effect for South African participants was 5.5 points (95% CI: [1.2, 9.8]; p = 0.012), indicating significant convergence in output quality.",
    "page": 12,
-   "estimand_id": "E15",
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "SA vs US Participants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "US Participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Email task score, for US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -621,13 +502,49 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Email task score, for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Email task score, for SA Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E16",
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "SA vs US Participants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Email task score, for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "US Participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Creative task score, for US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -639,13 +556,49 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Creative task score, for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Creative task score, for SA Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "SA vs US Participants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Creative task score, for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
    "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "US Participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Data analysis score, for US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -657,13 +610,49 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Data analysis score, for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Data analysis score, for SA Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E18",
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "SA vs US Participants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Data analysis score, for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "US Participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Task completion time, for US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -675,13 +664,50 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Task completion time, for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Task completion time, for SA Participants",
    "check": "page"
   },
   {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E19",
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "SA vs US Participants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Task completion time, for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "US Participants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Quality per Dollar Index (QDI), for US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 reports heterogeneous treatment effects by country.",
+   "page": 11,
+   "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -694,121 +720,103 @@
     "Table 3",
     "Figure 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Quality per Dollar Index (QDI), for SA Participants",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Quality per Dollar Index (QDI), for SA Participants",
    "check": "page"
   },
   {
    "quote": "Table 3 reports heterogeneous treatment effects by country.",
    "page": 11,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction (Country)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for Interaction (Country)",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction (Country)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Email task score, for Interaction (Country)",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Interaction (Country)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Creative task score, for Interaction (Country)",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Interaction (Country)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Data analysis score, for Interaction (Country)",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Interaction (Country)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Task completion time, for Interaction (Country)",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3: Heterogeneous Treatment Effects by Country",
-   "page": 12,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O8",
-   "subgroup": "Interaction (Country)",
+   "subgroup": "SA vs US Participants",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Quality per Dollar Index (QDI), for Interaction (Country)",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Quality per Dollar Index (QDI), for SA vs US Participants",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: GenAI Effect Size by Performance Quartile",
+   "page": 14,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Q1 (Lowest)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for Q1 (Lowest)",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: GenAI Effect Size by Performance Quartile",
+   "page": 14,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for Q2",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: GenAI Effect Size by Performance Quartile",
+   "page": 14,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for Q3",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: GenAI Effect Size by Performance Quartile",
+   "page": 14,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Q4 (Highest)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for Q4 (Highest)",
    "check": "page"
   },
   {
    "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
    "page": 12,
-   "estimand_id": "E26",
+   "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -820,67 +828,13 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for US Participants Q1",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for US Participants Q1",
    "check": "page"
   },
   {
    "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
    "page": 12,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "US Participants Q2",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for US Participants Q2",
-   "check": "page"
-  },
-  {
-   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
-   "page": 12,
-   "estimand_id": "E28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "US Participants Q3",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for US Participants Q3",
-   "check": "page"
-  },
-  {
-   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
-   "page": 12,
-   "estimand_id": "E29",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "US Participants Q4",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for US Participants Q4",
-   "check": "page"
-  },
-  {
-   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
-   "page": 12,
-   "estimand_id": "E30",
+   "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -892,13 +846,31 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for SA Participants Q1",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA Participants Q1",
    "check": "page"
   },
   {
    "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
    "page": 12,
-   "estimand_id": "E31",
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "US Participants Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for US Participants Q2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
+   "page": 12,
+   "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -910,13 +882,31 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for SA Participants Q2",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA Participants Q2",
    "check": "page"
   },
   {
    "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
    "page": 12,
-   "estimand_id": "E32",
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "US Participants Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for US Participants Q3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
+   "page": 12,
+   "estimand_id": "E35",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -928,13 +918,31 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for SA Participants Q3",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA Participants Q3",
    "check": "page"
   },
   {
    "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
    "page": 12,
-   "estimand_id": "E33",
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "US Participants Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for US Participants Q4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
+   "page": 12,
+   "estimand_id": "E37",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -946,84 +954,32 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for SA Participants Q4",
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Composite score, for SA Participants Q4",
    "check": "page"
   },
   {
-   "quote": "Participants in the lowest baseline performance quartile gain 18.5 points from AI assistance",
-   "page": 2,
-   "estimand_id": "E36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Q1 (overall)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for Q1 (overall)",
-   "check": "page"
-  },
-  {
-   "quote": "compared to only 8.2 points for those in the highest quartile.",
-   "page": 2,
-   "estimand_id": "E37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Q4 (overall)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for Q4 (overall)",
-   "check": "page"
-  },
-  {
-   "quote": "Participants in the lowest baseline performance quartile gain 18.5 points from AI assistance, compared to only 8.2 points for those in the highest quartile.",
-   "page": 2,
+   "quote": "The metacognitive disconnect was particularly pronounced for South African participants... (∆ = +0.3, p = 0.27)",
+   "page": 15,
    "estimand_id": "E38",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction (Q1 vs Q4)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Composite score, for Interaction (Q1 vs Q4)",
-   "check": "page"
-  },
-  {
-   "quote": "The correlation between objective performance and self-assessed confidence was r = 0.41 in the control condition but fell to r = 0.22",
-   "page": 15,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "full sample",
+   "outcome_id": "O6",
+   "subgroup": "SA Participants",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Correlation between performance and confidence, for full sample",
-   "check": "page"
+   "statement": "In Experiment 1 tasks, GenAI versus Control on Confidence rating, for SA Participants",
+   "check": "near_page"
   },
   {
-   "quote": "In the regulatory comprehension task, 44.0% of GenAI-assisted participants provided fully correct answers",
+   "quote": "In the regulatory comprehension task, 44.0% of GenAI-assisted participants provided fully correct answers, compared to 23.0% of control participants",
    "page": 13,
-   "estimand_id": "E40",
+   "estimand_id": "E39",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O9",
    "subgroup": "full sample",
    "horizon": null,
@@ -1033,16 +989,16 @@
     "Table 5",
     "Figure 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Administrative task – Correct, for full sample",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Administrative task – Correct, for full sample",
    "check": "page"
   },
   {
    "quote": "Table 5 presents results from our second experiment testing GenAI’s impact on cross-border coordination frictions.",
    "page": 13,
-   "estimand_id": "E41",
+   "estimand_id": "E40",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O10",
    "subgroup": "full sample",
    "horizon": null,
@@ -1051,16 +1007,16 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Administrative task – Partially, for full sample",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Administrative task – Partially, for full sample",
    "check": "page"
   },
   {
-   "quote": "The proportion of entirely incorrect responses fell from 36.0% to 17.0% (p < 0.001).",
+   "quote": "Table 5 presents results from our second experiment testing GenAI’s impact on cross-border coordination frictions.",
    "page": 13,
-   "estimand_id": "E42",
+   "estimand_id": "E41",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O11",
    "subgroup": "full sample",
    "horizon": null,
@@ -1069,16 +1025,16 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Administrative task – Incorrect, for full sample",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Administrative task – Incorrect, for full sample",
    "check": "page"
   },
   {
-   "quote": "In the cultural interpretation task, high comprehension increased from 2.8% to 11.5%",
+   "quote": "Table 5 presents results from our second experiment testing GenAI’s impact on cross-border coordination frictions.",
    "page": 13,
-   "estimand_id": "E43",
+   "estimand_id": "E42",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O12",
    "subgroup": "full sample",
    "horizon": null,
@@ -1088,16 +1044,16 @@
     "Table 5",
     "Figure 6"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Cultural task – High comprehension, for full sample",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Cultural task – High comprehension, for full sample",
    "check": "page"
   },
   {
-   "quote": "Table 5: Friction Reduction Effects of GenAI",
-   "page": 14,
-   "estimand_id": "E44",
+   "quote": "Table 5 presents results from our second experiment testing GenAI’s impact on cross-border coordination frictions.",
+   "page": 13,
+   "estimand_id": "E43",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O13",
    "subgroup": "full sample",
    "horizon": null,
@@ -1106,16 +1062,16 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Cultural task – Moderate, for full sample",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Cultural task – Moderate, for full sample",
    "check": "page"
   },
   {
-   "quote": "while low or incorrect interpretations fell from 80.0% to 64.5% (p < 0.001).",
+   "quote": "Table 5 presents results from our second experiment testing GenAI’s impact on cross-border coordination frictions.",
    "page": 13,
-   "estimand_id": "E45",
+   "estimand_id": "E44",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O14",
    "subgroup": "full sample",
    "horizon": null,
@@ -1124,42 +1080,231 @@
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Cultural task – Low comprehension, for full sample",
-   "check": "not_found"
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Cultural task – Low comprehension, for full sample",
+   "check": "page"
   },
   {
-   "quote": "These improvements were consistent across participants from both countries, with no significant interaction between country and treatment",
+   "quote": "These improvements were consistent across participants from both countries, with no significant interaction between country and treatment (p = 0.31)",
    "page": 14,
-   "estimand_id": "E46",
+   "estimand_id": "E45",
    "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O9",
-   "subgroup": "Interaction (Country)",
+   "subgroup": "SA vs US Participants",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Cross-Border Comprehension Experiment, GenAI (Exp 2) versus Control (Exp 2) on Administrative task – Correct, for Interaction (Country)",
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Administrative task – Correct, for SA vs US Participants",
    "check": "page"
   },
   {
-   "quote": "The reduction in output variance (standard deviations falling from 11.3 to 8.9 for South African participants)",
-   "page": 17,
-   "estimand_id": "E47",
-   "task_id": "T1",
+   "quote": "These improvements were consistent across participants from both countries, with no significant interaction between country and treatment (p = 0.31)",
+   "page": 14,
+   "estimand_id": "E46",
+   "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "SA Participants",
+   "outcome_id": "O12",
+   "subgroup": "SA vs US Participants",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Professional Tasks Experiment, GenAI (Exp 1) versus Control (Exp 1) on Standard deviation of output quality, for SA Participants",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Experiment 2 tasks, GenAI versus Control on Cultural task – High comprehension, for SA vs US Participants",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "In the control condition, U.S. participants outperformed South African participants across all tasks.",
+   "page": 11,
+   "label": "US Participants",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Participants originating from the United States",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "With GenAI access, scores improved for both groups but disproportionately for South African participants.",
+   "page": 12,
+   "label": "SA Participants",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Participants originating from South Africa",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The differential treatment effect for South African participants was 5.5 points",
+   "page": 12,
+   "label": "SA vs US Participants",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "South African participants compared to United States participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the lowest baseline performance quartile gain 18.5 points from AI assistance",
+   "page": 2,
+   "label": "Q1 (Lowest)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants in the lowest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents treatment effects by baseline performance quartile, defined using control group performance distribution.",
+   "page": 12,
+   "label": "Q2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants in the second quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "The pattern shows consistent evidence that GenAI provides larger benefits to initially lower-performing participants.",
+   "page": 12,
+   "label": "Q3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants in the third quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "compared to only 8.2 points for those in the highest quartile.",
+   "page": 2,
+   "label": "Q4 (Highest)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants in the highest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Heterogeneous Treatment Effects by Baseline Performance Quartile",
+   "page": 13,
+   "label": "US Participants Q1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "United States participants in the lowest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: GenAI Effect Size by Performance Quartile",
+   "page": 14,
+   "label": "SA Participants Q1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "South African participants in the lowest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "The disproportionate improvement for lower-performing participants implies α ≈ 0.47",
+   "page": 17,
+   "label": "US Participants Q2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "United States participants in the second quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "This pattern contrasts with traditional skill-biased technological change narratives",
+   "page": 16,
+   "label": "SA Participants Q2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "South African participants in the second quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "By raising the floor more than the ceiling, it potentially reduces rather than amplifies productivity inequality",
+   "page": 20,
+   "label": "US Participants Q3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "United States participants in the third quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI compresses the productivity distribution by delivering larger gains to workers in the lowest performance quartiles",
+   "page": 20,
+   "label": "SA Participants Q3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "South African participants in the third quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "Unlike earlier waves of automation that primarily benefited high-skill workers, GenAI appears",
+   "page": 20,
+   "label": "US Participants Q4",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "United States participants in the highest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "high",
+   "model_quote": "Unlike earlier waves of automation that primarily benefited high-skill workers, GenAI appears to have equalizing effects",
+   "check": "snapped"
+  },
+  {
+   "quote": "This pattern suggests that AI may reshape global labor competition not by amplifying top talent",
+   "page": 21,
+   "label": "SA Participants Q4",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "South African participants in the highest quartile of baseline task performance",
+   "ordered_by": "baseline performance",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

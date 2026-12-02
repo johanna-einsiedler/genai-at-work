@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who Needs What Explanation? How User Traits Affect Explanation Effectiveness in AI-Assisted Decision-Making (3357dbbc74ac)
 
-Four passes run 2026-11-17 11:25 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 39,554 input and 19,088 output tokens, about $0.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:25 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 43,158 input and 15,551 output tokens, about $0.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,134 +8,183 @@ Four passes run 2026-11-17 11:25 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Sentiment Analysis Task | Participants judge the sentiment of movie reviews, predicting whether the reviewer's rating is high or low over 20 rounds. | 400 U.S. workers from Prolific | p. 2 ✓ “In the frst experiment, we examined a standard sentiment analysis task [1, 40, 53]. We recruited 400 participants from Prolifc to judge the sentiment of movie reviews” |
-| T2 | Geography Guessing Task | Participants guess the continent where a Google Street View photo was taken over 20 rounds. | 400 U.S. workers from Prolific | p. 2 ✓ “In our second experiment, we developed a geography-guessing task adapted from the popular game Geoguessr1 , in which participants guessed the continent where a photo was taken” |
+| T1 | Sentiment Analysis | Participants judge whether the sentiment of movie reviews is positive or negative. | 400 participants from Prolific | p. 2 ✓ “In the frst experiment, we examined a standard sentiment analysis task.” |
+| T2 | Geography Guessing | Participants guess the continent from which a given photo originates. | 400 participants from Prolific | p. 2 ✓ “In our second experiment, we developed a geography-guessing task adapted from the popular game Geoguessr, in which participants guessed the continent where a photo was taken.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | No AI (Control Group) | Participants received no AI assistance. | U.S. workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “Participants were randomly assigned to one of four conditions: • No AI (Control Group): Participants received no AI assistance.” |
-| T1 | T1 |  |  | Unexplained AI | Participants received AI recommendations without explanations. | U.S. workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “• Unexplained AI: Participants received AI recommendations without explanations.” |
-| C2 | T1 | yes | other_ai | Sparse Explanation | Participants received AI recommendations with sparse feature-based explanations. | U.S. workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “• Sparse Explanation: Participants received AI recommendations with sparse explanations.” |
-| T2 | T1 |  |  | Dense Explanation | Participants received AI recommendations with dense feature-based explanations. | U.S. workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “• Dense Explanation: Participants received AI recommendations with dense explanations.” |
-| C3 | T2 | yes | no_ai_concurrent | No AI (Control Group) | Participants received no AI assistance. | U.S. workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “Participants were randomly assigned to one of four conditions: • No AI (Control Group): Participants received no AI assistance.” |
-| C4 | T2 | yes | other_ai | Unexplained AI | Participants received AI recommendations without explanations. | U.S. workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “• Unexplained AI: Participants received AI recommendations without explanations.” |
-| T3 | T2 |  |  | Text-Based Explanation | Participants received AI recommendations with text-based explanations. | U.S. workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “• Text-Based Explanation: Participants received AI recommendations with text-based explanations.” |
-| C5 | T2 | yes | other_ai | Visual-Based Explanation | Participants received AI recommendations with visual-based explanations. | U.S. workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “• Visual-Based Explanation: Participants received AI recommendations with visual-based explanations.” |
-| C6 | T2 | yes | ai_alone | AI Alone | The AI model predicting without a human. | AI output |  |  | p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance” |
+| C | T1 | yes | no_ai_concurrent | No AI | No AI assistance | US workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “No AI (Control Group): Participants received no AI assistance.” |
+| C2 | T1 | yes | other_ai | Unexplained AI | AI recommendations without explanations | US workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “Unexplained AI: Participants received AI recommendations without explanations.” |
+| T1 | T1 |  |  | Sparse Explanation | AI recommendations with sparse LIME explanations | US workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “Sparse Explanation: Participants received AI recommendations with sparse explanations.” |
+| T2 | T1 |  |  | Dense Explanation | AI recommendations with dense LIME explanations | US workers on Prolific | 100 | p. 4 ✓ “We rounded this number up and recruited 100 participants per group.” | p. 3 ✓ “Dense Explanation: Participants received AI recommendations with dense explanations.” |
+| C3 | T2 | yes | no_ai_concurrent | No AI | No AI assistance | US workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “No AI (Control Group): Participants received no AI assistance.” |
+| C4 | T2 | yes | other_ai | Unexplained AI | AI recommendations without explanations | US workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “Unexplained AI: Participants received AI recommendations without explanations.” |
+| T3 | T2 |  |  | Text-Based Explanation | AI recommendations with textual explanations | US workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “Text-Based Explanation: Participants received AI recommendations with text-based explanations.” |
+| T4 | T2 |  |  | Visual-Based Explanation | AI recommendations with visual explanations (blue circles) | US workers on Prolific | 100 | p. 8 ✓ “with 100 participants assigned to each of the four groups.” | p. 7 ✓ “Visual-Based Explanation: Participants received AI recommendations with visual-based explanations.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_Acc1 | Task Accuracy | percentage | up | performance | pass_rate | productivity_quality | worker | compared to ground truth | p. 5 ✓ “examine whether user characteristics moderate the efectiveness of AI explanations on task performance” |
-| O_Acc2 | Task Accuracy | percentage | up | performance | pass_rate | productivity_quality | worker | compared to ground truth | p. 8 ✓ “we conduct a multiple linear regression for each participant characteristic that includes explanation type, characteristic score, an interaction term” |
-| O_Trust | Subjective Trust | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | self-report questionnaire | p. 17 ✓ “For subjective trust, we asked participants at the end of the experiment to rate their trust in the AI using a 5-point Likert scale” |
-| O_Reliance | Reliance | ratio | neutral | behaviour |  | adoption_usage | worker | ratio of participant answers aligning with the AI assistance | p. 17 ✓ “For reliance, we measured the ratio of participant answers aligning with the AI assistance.” |
+| out1 | Accuracy | proportion | up | performance | pass_rate | productivity_quality | output | Predicting positive or negative sentiment correctly | p. 3 ✓ “predict whether the associated rating is positive or negative” |
+| out2 | Accuracy | proportion | up | performance | pass_rate | productivity_quality | output | Guessing the correct continent | p. 7 ✓ “asked to guess what continent the photo was taken in.” |
+| out3 | Reliance | proportion | neutral | behaviour |  | adoption_usage | worker | Ratio of answers matching the AI prediction | p. 17 ✓ “measured the ratio of participant answers aligning with the AI assistance.” |
+| out4 | Subjective trust | 5-point scale | up | subjective |  | secondary_outcome | worker | Self-reported trust on a 1 to 5 scale | p. 17 ✓ “rate their trust in the AI using a 5-point Likert scale” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_Acc1 | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Unexplained AI versus No AI on Task Accuracy, for Full sample | p. 5 ✓ “We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level” |
-| E2 | T1 | C2 vs C | O_Acc1 | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Sparse Explanation versus No AI on Task Accuracy, for Full sample | p. 5 ✓ “We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level” |
-| E3 | T1 | T2 vs C | O_Acc1 | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Dense Explanation versus No AI on Task Accuracy, for Full sample | p. 5 ✓ “We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level” |
-| E4 | T1 | T2 vs C2 | O_Acc1 | Full sample |  | ai_variant |  | Figure 3 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Full sample | p. 5 ✓ “We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level” |
-| E5 | T1 | T2 vs C2 | O_Acc1 | Openness (Continuous) |  | interaction |  | Table 1, Table 7 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Openness (Continuous) | p. 5 ✓ “Table 1: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy” |
-| E6 | T1 | T2 vs C2 | O_Acc1 | Low Openness |  | ai_variant |  | Figure 4, Figure 9 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Openness | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E7 | T1 | T2 vs C2 | O_Acc1 | Medium Openness |  | ai_variant |  | Figure 4, Figure 9 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Openness | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E8 | T1 | T2 vs C2 | O_Acc1 | High Openness |  | ai_variant |  | Figure 4, Figure 9 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Openness | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E9 | T1 | T2 vs C2 | O_Acc1 | NFC (Continuous) |  | interaction |  | Table 2, Table 8 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for NFC (Continuous) | p. 5 ✓ “Table 2: H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy” |
-| E10 | T1 | T2 vs C2 | O_Acc1 | Low NFC |  | ai_variant |  | Figure 4, Figure 10 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low NFC | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E11 | T1 | T2 vs C2 | O_Acc1 | Medium NFC |  | ai_variant |  | Figure 4, Figure 10 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium NFC | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E12 | T1 | T2 vs C2 | O_Acc1 | High NFC |  | ai_variant |  | Figure 4, Figure 10 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High NFC | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E13 | T1 | T2 vs C2 | O_Acc1 | Experience (Continuous) |  | interaction |  | Table 3, Table 9 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Experience (Continuous) | p. 5 ✓ “Table 3: H1C: Experience and AI Explanation Modalities’ Efect on Accuracy” |
-| E14 | T1 | T2 vs C2 | O_Acc1 | High vs Not High Experience |  | interaction |  | Table 10 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High vs Not High Experience | p. 6 ✓ “we conducted an exploratory analysis treating experience as a binary variable. When grouping participants into two categories” |
-| E15 | T1 | T2 vs C2 | O_Acc1 | Low Experience |  | ai_variant |  | Figure 4, Figure 11 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Experience | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E16 | T1 | T2 vs C2 | O_Acc1 | Medium Experience |  | ai_variant |  | Figure 4, Figure 11 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Experience | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E17 | T1 | T2 vs C2 | O_Acc1 | High Experience |  | ai_variant |  | Figure 4, Figure 11 | In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Experience | p. 5 ✓ “To more efectively visualize our data, we also group participants into low, medium, and high "score groups" based on score tercile” |
-| E18 | T2 | C4 vs C3 | O_Acc2 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Task 2, Unexplained AI versus No AI on Task Accuracy, for Full sample | p. 8 ✓ “We examine the overall performance across the four experimental conditions. As shown in Figure 7” |
-| E19 | T2 | T3 vs C3 | O_Acc2 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Task 2, Text-Based Explanation versus No AI on Task Accuracy, for Full sample | p. 8 ✓ “We examine the overall performance across the four experimental conditions. As shown in Figure 7” |
-| E20 | T2 | C5 vs C3 | O_Acc2 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Task 2, Visual-Based Explanation versus No AI on Task Accuracy, for Full sample | p. 8 ✓ “We examine the overall performance across the four experimental conditions. As shown in Figure 7” |
-| E21 | T2 | T3 vs C5 | O_Acc2 | Full sample |  | ai_variant |  | Figure 7 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Full sample | p. 8 ✓ “We examine the overall performance across the four experimental conditions. As shown in Figure 7” |
-| E22 | T2 | C3 vs C6 | O_Acc2 | Full sample |  | human_ai_vs_ai |  | Figure 7 | In Task 2, No AI versus AI Alone on Task Accuracy, for Full sample | p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance” |
-| E23 | T2 | C4 vs C6 | O_Acc2 | Full sample |  | human_ai_vs_ai |  | Figure 7 | In Task 2, Unexplained AI versus AI Alone on Task Accuracy, for Full sample | p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance” |
-| E24 | T2 | T3 vs C6 | O_Acc2 | Full sample |  | human_ai_vs_ai |  | Figure 7 | In Task 2, Text-Based Explanation versus AI Alone on Task Accuracy, for Full sample | p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance” |
-| E25 | T2 | C5 vs C6 | O_Acc2 | Full sample |  | human_ai_vs_ai |  | Figure 7 | In Task 2, Visual-Based Explanation versus AI Alone on Task Accuracy, for Full sample | p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance” |
-| E26 | T2 | T3 vs C5 | O_Acc2 | Openness (Continuous) |  | interaction |  | Table 4, Table 11 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Openness (Continuous) | p. 9 ✓ “Table 4: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy” |
-| E27 | T2 | T3 vs C5 | O_Acc2 | Low Openness |  | ai_variant |  | Figure 8, Figure 12 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Openness | p. 16 ✓ “Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness” |
-| E28 | T2 | T3 vs C5 | O_Acc2 | Medium Openness |  | ai_variant |  | Figure 8, Figure 12 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Openness | p. 16 ✓ “Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness” |
-| E29 | T2 | T3 vs C5 | O_Acc2 | High Openness |  | ai_variant |  | Figure 8, Figure 12 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Openness | p. 16 ✓ “Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness” |
-| E30 | T2 | T3 vs C5 | O_Acc2 | NFC (Continuous) |  | interaction |  | Table 5, Table 12 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for NFC (Continuous) | p. 9 ✓ “Table 5: H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy” |
-| E31 | T2 | T3 vs C5 | O_Acc2 | Low NFC |  | ai_variant |  | Figure 8, Figure 13 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low NFC | p. 16 ✓ “Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score” |
-| E32 | T2 | T3 vs C5 | O_Acc2 | Medium NFC |  | ai_variant |  | Figure 8, Figure 13 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium NFC | p. 16 ✓ “Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score” |
-| E33 | T2 | T3 vs C5 | O_Acc2 | High NFC |  | ai_variant |  | Figure 8, Figure 13 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High NFC | p. 16 ✓ “Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score” |
-| E34 | T2 | T3 vs C5 | O_Acc2 | Experience (Continuous) |  | interaction |  | Table 6, Table 13 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Experience (Continuous) | p. 9 ✓ “Table 4: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy” |
-| E35 | T2 | T3 vs C5 | O_Acc2 | High vs Not High Experience |  | interaction |  | Table 14 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High vs Not High Experience | p. 9 ✓ “we conducted an exploratory analysis, similar to Experiment 1, by dividing users into high-experience (top tercile) and not-high-experience groups” |
-| E36 | T2 | T3 vs C5 | O_Acc2 | Low Experience |  | ai_variant |  | Figure 8, Figure 14 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Experience | p. 16 ✓ “Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score” |
-| E37 | T2 | T3 vs C5 | O_Acc2 | Medium Experience |  | ai_variant |  | Figure 8, Figure 14 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Experience | p. 16 ✓ “Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score” |
-| E38 | T2 | T3 vs C5 | O_Acc2 | High Experience |  | ai_variant |  | Figure 8, Figure 14 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Experience | p. 16 ✓ “Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score” |
-| E39 | T2 | T3 vs C4 | O_Trust | Full sample |  | ai_variant |  | Figure 17 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type” |
-| E40 | T2 | C5 vs C4 | O_Trust | Full sample |  | ai_variant |  | Figure 17 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type” |
-| E41 | T2 | T3 vs C5 | O_Trust | Full sample |  | ai_variant |  | Figure 17 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Full sample | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type” |
-| E42 | T2 | T3 vs C4 | O_Trust | Low Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E43 | T2 | C5 vs C4 | O_Trust | Low Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E44 | T2 | T3 vs C5 | O_Trust | Low Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E45 | T2 | T3 vs C4 | O_Trust | Medium Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E46 | T2 | C5 vs C4 | O_Trust | Medium Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E47 | T2 | T3 vs C5 | O_Trust | Medium Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E48 | T2 | T3 vs C4 | O_Trust | High Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E49 | T2 | C5 vs C4 | O_Trust | High Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E50 | T2 | T3 vs C5 | O_Trust | High Openness |  | ai_variant |  | Figure 16, Figure 18 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Openness | p. 18 ✓ “Figure 18: Subjective trust in the AI by explanation type and Openness level” |
-| E51 | T2 | T3 vs C4 | O_Trust | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E52 | T2 | C5 vs C4 | O_Trust | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E53 | T2 | T3 vs C5 | O_Trust | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E54 | T2 | T3 vs C4 | O_Trust | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E55 | T2 | C5 vs C4 | O_Trust | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E56 | T2 | T3 vs C5 | O_Trust | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E57 | T2 | T3 vs C4 | O_Trust | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E58 | T2 | C5 vs C4 | O_Trust | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E59 | T2 | T3 vs C5 | O_Trust | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High NFC | p. 18 ✓ “Figure 20: Subjective trust in the AI by explanation type and NFC level” |
-| E60 | T2 | T3 vs C4 | O_Trust | Low Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E61 | T2 | C5 vs C4 | O_Trust | Low Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E62 | T2 | T3 vs C5 | O_Trust | Low Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E63 | T2 | T3 vs C4 | O_Trust | Medium Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E64 | T2 | C5 vs C4 | O_Trust | Medium Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E65 | T2 | T3 vs C5 | O_Trust | Medium Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E66 | T2 | T3 vs C4 | O_Trust | High Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E67 | T2 | C5 vs C4 | O_Trust | High Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E68 | T2 | T3 vs C5 | O_Trust | High Experience |  | ai_variant |  | Figure 16, Figure 19 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Experience | p. 18 ✓ “Figure 19: Subjective trust in the AI by explanation type and Experience level” |
-| E69 | T2 | T3 vs C4 | O_Reliance | Full sample |  | ai_variant |  | Figure 15, Figure 21 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Full sample | p. 19 ✓ “Figure 21: Reliance in the AI by explanation type” |
-| E70 | T2 | C5 vs C4 | O_Reliance | Full sample |  | ai_variant |  | Figure 15, Figure 21 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Full sample | p. 19 ✓ “Figure 21: Reliance in the AI by explanation type” |
-| E71 | T2 | T3 vs C5 | O_Reliance | Full sample |  | ai_variant |  | Figure 15, Figure 21 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Full sample | p. 19 ✓ “Figure 21: Reliance in the AI by explanation type” |
-| E72 | T2 | T3 vs C4 | O_Reliance | Low Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E73 | T2 | C5 vs C4 | O_Reliance | Low Openness |  | ai_variant |  | Figure 22 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E74 | T2 | T3 vs C5 | O_Reliance | Low Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E75 | T2 | T3 vs C4 | O_Reliance | Medium Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E76 | T2 | C5 vs C4 | O_Reliance | Medium Openness |  | ai_variant |  | Figure 22 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E77 | T2 | T3 vs C5 | O_Reliance | Medium Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E78 | T2 | T3 vs C4 | O_Reliance | High Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E79 | T2 | C5 vs C4 | O_Reliance | High Openness |  | ai_variant |  | Figure 22 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E80 | T2 | T3 vs C5 | O_Reliance | High Openness |  | ai_variant |  | Figure 22 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Openness | p. 19 ✓ “Figure 22: Reliance in the AI by explanation type and Openals given unexplained” |
-| E81 | T2 | T3 vs C4 | O_Reliance | Low NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E82 | T2 | C5 vs C4 | O_Reliance | Low NFC |  | ai_variant |  | Figure 24 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E83 | T2 | T3 vs C5 | O_Reliance | Low NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E84 | T2 | T3 vs C4 | O_Reliance | Medium NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E85 | T2 | C5 vs C4 | O_Reliance | Medium NFC |  | ai_variant |  | Figure 24 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E86 | T2 | T3 vs C5 | O_Reliance | Medium NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E87 | T2 | T3 vs C4 | O_Reliance | High NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E88 | T2 | C5 vs C4 | O_Reliance | High NFC |  | ai_variant |  | Figure 24 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E89 | T2 | T3 vs C5 | O_Reliance | High NFC |  | ai_variant |  | Figure 24 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High NFC | p. 19 ✓ “Figure 24: Reliance in the AI by explanation type and NFC level” |
-| E90 | T2 | T3 vs C4 | O_Reliance | Low Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E91 | T2 | C5 vs C4 | O_Reliance | Low Experience |  | ai_variant |  | Figure 23 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E92 | T2 | T3 vs C5 | O_Reliance | Low Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E93 | T2 | T3 vs C4 | O_Reliance | Medium Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E94 | T2 | C5 vs C4 | O_Reliance | Medium Experience |  | ai_variant |  | Figure 23 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E95 | T2 | T3 vs C5 | O_Reliance | Medium Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E96 | T2 | T3 vs C4 | O_Reliance | High Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E97 | T2 | C5 vs C4 | O_Reliance | High Experience |  | ai_variant |  | Figure 23 | In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
-| E98 | T2 | T3 vs C5 | O_Reliance | High Experience |  | ai_variant |  | Figure 23 | In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Experience | p. 19 ✓ “Figure 23: Reliance in the AI by explanation type and Experience level” |
+| est1 | T1 | C2 vs C | out1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy. | p. 5 ✓ “Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.” |
+| est2 | T1 | T1 vs C | out1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy. | p. 5 ✓ “Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.” |
+| est3 | T1 | T2 vs C | out1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy. | p. 5 ✓ “Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.” |
+| est4 | T1 | T2 vs T1 | out1 | full sample |  | ai_variant |  | Figure 3 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy. | p. 5 ✓ “Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.” |
+| est5 | T1 | C2 vs C | out1 | Low openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est6 | T1 | T1 vs C | out1 | Low openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est7 | T1 | T2 vs C | out1 | Low openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est8 | T1 | T2 vs T1 | out1 | Low openness |  | ai_variant |  | Figure 4, Figure 9 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est9 | T1 | C2 vs C | out1 | Medium openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est10 | T1 | T1 vs C | out1 | Medium openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est11 | T1 | T2 vs C | out1 | Medium openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est12 | T1 | T2 vs T1 | out1 | Medium openness |  | ai_variant |  | Figure 4, Figure 9 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est13 | T1 | C2 vs C | out1 | High openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est14 | T1 | T1 vs C | out1 | High openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est15 | T1 | T2 vs C | out1 | High openness |  | ai_vs_no_ai |  | Figure 9 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est16 | T1 | T2 vs T1 | out1 | High openness |  | ai_variant |  | Figure 4, Figure 9 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High openness. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Openness.” |
+| est17 | T1 | C2 vs C | out1 | Low NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est18 | T1 | T1 vs C | out1 | Low NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est19 | T1 | T2 vs C | out1 | Low NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est20 | T1 | T2 vs T1 | out1 | Low NFC |  | ai_variant |  | Figure 4, Figure 10 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est21 | T1 | C2 vs C | out1 | Medium NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est22 | T1 | T1 vs C | out1 | Medium NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est23 | T1 | T2 vs C | out1 | Medium NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est24 | T1 | T2 vs T1 | out1 | Medium NFC |  | ai_variant |  | Figure 4, Figure 10 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est25 | T1 | C2 vs C | out1 | High NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est26 | T1 | T1 vs C | out1 | High NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est27 | T1 | T2 vs C | out1 | High NFC |  | ai_vs_no_ai |  | Figure 10 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est28 | T1 | T2 vs T1 | out1 | High NFC |  | ai_variant |  | Figure 4, Figure 10 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High NFC. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.” |
+| est29 | T1 | C2 vs C | out1 | Low experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est30 | T1 | T1 vs C | out1 | Low experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est31 | T1 | T2 vs C | out1 | Low experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est32 | T1 | T2 vs T1 | out1 | Low experience |  | ai_variant |  | Figure 4, Figure 11 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est33 | T1 | C2 vs C | out1 | Medium experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est34 | T1 | T1 vs C | out1 | Medium experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est35 | T1 | T2 vs C | out1 | Medium experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est36 | T1 | T2 vs T1 | out1 | Medium experience |  | ai_variant |  | Figure 4, Figure 11 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est37 | T1 | C2 vs C | out1 | High experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est38 | T1 | T1 vs C | out1 | High experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est39 | T1 | T2 vs C | out1 | High experience |  | ai_vs_no_ai |  | Figure 11 | In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est40 | T1 | T2 vs T1 | out1 | High experience |  | ai_variant |  | Figure 4, Figure 11 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience. | p. 15 ✓ “Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.” |
+| est41 | T1 | T2 vs T1 | out1 | by Openness score |  | interaction |  | Table 1, Table 7 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Openness score. | p. 14 ✓ “Multiple Linear Regression Extended Results for Openness (m3) in the sentiment analysis task.” |
+| est42 | T1 | T2 vs T1 | out1 | by NFC score |  | interaction |  | Table 2, Table 8 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by NFC score. | p. 14 ✓ “Multiple Linear Regression Extended Results for NFC (1003) in the sentiment analysis task.” |
+| est43 | T1 | T2 vs T1 | out1 | by Experience score |  | interaction |  | Table 3, Table 9 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Experience score. | p. 14 ✓ “Multiple Linear Regression Extended Results for Experience (m1) in the sentiment analysis task.” |
+| est44 | T1 | T2 vs T1 | out1 | High experience vs not-high experience |  | interaction |  | Table 10 | In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience vs not-high experience. | p. 14 ✓ “Multiple Linear Regression Extended Results for Experience (m1_high) in the sentiment analysis task” |
+| est45 | T2 | C4 vs C3 | out2 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Geography Guessing, Unexplained AI versus No AI on Accuracy. | p. 8 ✓ “Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.” |
+| est46 | T2 | T3 vs C3 | out2 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy. | p. 8 ✓ “Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.” |
+| est47 | T2 | T4 vs C3 | out2 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy. | p. 8 ✓ “Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.” |
+| est48 | T2 | T4 vs T3 | out2 | full sample |  | ai_variant |  | Figure 7 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy. | p. 8 ✓ “Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.” |
+| est49 | T2 | C4 vs C3 | out2 | Low openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est50 | T2 | T3 vs C3 | out2 | Low openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est51 | T2 | T4 vs C3 | out2 | Low openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est52 | T2 | T4 vs T3 | out2 | Low openness |  | ai_variant |  | Figure 8, Figure 12 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est53 | T2 | C4 vs C3 | out2 | Medium openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est54 | T2 | T3 vs C3 | out2 | Medium openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est55 | T2 | T4 vs C3 | out2 | Medium openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est56 | T2 | T4 vs T3 | out2 | Medium openness |  | ai_variant |  | Figure 8, Figure 12 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est57 | T2 | C4 vs C3 | out2 | High openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est58 | T2 | T3 vs C3 | out2 | High openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est59 | T2 | T4 vs C3 | out2 | High openness |  | ai_vs_no_ai |  | Figure 12 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est60 | T2 | T4 vs T3 | out2 | High openness |  | ai_variant |  | Figure 8, Figure 12 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High openness. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Openness.” |
+| est61 | T2 | C4 vs C3 | out2 | Low NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est62 | T2 | T3 vs C3 | out2 | Low NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est63 | T2 | T4 vs C3 | out2 | Low NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est64 | T2 | T4 vs T3 | out2 | Low NFC |  | ai_variant |  | Figure 8, Figure 13 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est65 | T2 | C4 vs C3 | out2 | Medium NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est66 | T2 | T3 vs C3 | out2 | Medium NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est67 | T2 | T4 vs C3 | out2 | Medium NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est68 | T2 | T4 vs T3 | out2 | Medium NFC |  | ai_variant |  | Figure 8, Figure 13 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est69 | T2 | C4 vs C3 | out2 | High NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est70 | T2 | T3 vs C3 | out2 | High NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est71 | T2 | T4 vs C3 | out2 | High NFC |  | ai_vs_no_ai |  | Figure 13 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est72 | T2 | T4 vs T3 | out2 | High NFC |  | ai_variant |  | Figure 8, Figure 13 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High NFC. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by NFC score.” |
+| est73 | T2 | C4 vs C3 | out2 | Low experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est74 | T2 | T3 vs C3 | out2 | Low experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est75 | T2 | T4 vs C3 | out2 | Low experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est76 | T2 | T4 vs T3 | out2 | Low experience |  | ai_variant |  | Figure 8, Figure 14 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est77 | T2 | C4 vs C3 | out2 | Medium experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est78 | T2 | T3 vs C3 | out2 | Medium experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est79 | T2 | T4 vs C3 | out2 | Medium experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est80 | T2 | T4 vs T3 | out2 | Medium experience |  | ai_variant |  | Figure 8, Figure 14 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est81 | T2 | C4 vs C3 | out2 | High experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est82 | T2 | T3 vs C3 | out2 | High experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est83 | T2 | T4 vs C3 | out2 | High experience |  | ai_vs_no_ai |  | Figure 14 | In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est84 | T2 | T4 vs T3 | out2 | High experience |  | ai_variant |  | Figure 8, Figure 14 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience. | p. 16 ✓ “Results for all four experimental groups in the geography-guessing task, broken down by Experience score.” |
+| est85 | T2 | T4 vs T3 | out2 | by Openness score |  | interaction |  | Table 4, Table 11 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Openness score. | p. 14 ✓ “Multiple Linear Regression Extended Results for Openness in the geography-guessing task.” |
+| est86 | T2 | T4 vs T3 | out2 | by NFC score |  | interaction |  | Table 5, Table 12 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by NFC score. | p. 14 ✓ “Multiple Linear Regression Extended Results for NFC in the geography-guessing task.” |
+| est87 | T2 | T4 vs T3 | out2 | by Experience score |  | interaction |  | Table 6, Table 13 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Experience score. | p. 14 ✓ “Multiple Linear Regression Extended Results for Experience in the geography-guessing task.” |
+| est88 | T2 | T4 vs T3 | out2 | High experience vs not-high experience |  | interaction |  | Table 14 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience vs not-high experience. | p. 15 ✓ “Multiple Linear Regression Extended Results for Experience in the geography-guessing task with thresholding” |
+| est89 | T2 | T3 vs C4 | out3 | full sample |  | ai_variant |  | Figure 15, Figure 21 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance. | p. 17 ✓ “Participant reliance by AI explanation type.” |
+| est90 | T2 | T4 vs C4 | out3 | full sample |  | ai_variant |  | Figure 15, Figure 21 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance. | p. 17 ✓ “Participant reliance by AI explanation type.” |
+| est91 | T2 | T4 vs T3 | out3 | full sample |  | ai_variant |  | Figure 15, Figure 21 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance. | p. 17 ✓ “Participant reliance by AI explanation type.” |
+| est92 | T2 | T3 vs C4 | out3 | Low openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est93 | T2 | T4 vs C4 | out3 | Low openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est94 | T2 | T4 vs T3 | out3 | Low openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est95 | T2 | T3 vs C4 | out3 | Medium openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est96 | T2 | T4 vs C4 | out3 | Medium openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est97 | T2 | T4 vs T3 | out3 | Medium openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est98 | T2 | T3 vs C4 | out3 | High openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est99 | T2 | T4 vs C4 | out3 | High openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est100 | T2 | T4 vs T3 | out3 | High openness |  | ai_variant |  | Figure 22 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High openness. | p. 19 ✓ “Reliance in the AI by explanation type and Openals given unexplained” |
+| est101 | T2 | T3 vs C4 | out3 | Low NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est102 | T2 | T4 vs C4 | out3 | Low NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est103 | T2 | T4 vs T3 | out3 | Low NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est104 | T2 | T3 vs C4 | out3 | Medium NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est105 | T2 | T4 vs C4 | out3 | Medium NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est106 | T2 | T4 vs T3 | out3 | Medium NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est107 | T2 | T3 vs C4 | out3 | High NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est108 | T2 | T4 vs C4 | out3 | High NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est109 | T2 | T4 vs T3 | out3 | High NFC |  | ai_variant |  | Figure 24 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High NFC. | p. 19 ✓ “Reliance in the AI by explanation type and NFC level.” |
+| est110 | T2 | T3 vs C4 | out3 | Low experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est111 | T2 | T4 vs C4 | out3 | Low experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est112 | T2 | T4 vs T3 | out3 | Low experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est113 | T2 | T3 vs C4 | out3 | Medium experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est114 | T2 | T4 vs C4 | out3 | Medium experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est115 | T2 | T4 vs T3 | out3 | Medium experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est116 | T2 | T3 vs C4 | out3 | High experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est117 | T2 | T4 vs C4 | out3 | High experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est118 | T2 | T4 vs T3 | out3 | High experience |  | ai_variant |  | Figure 23 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High experience. | p. 19 ✓ “Reliance in the AI by explanation type and Experience level.” |
+| est119 | T2 | T3 vs C4 | out4 | full sample |  | ai_variant |  | Figure 17 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust. | p. 18 ✓ “Subjective trust in the AI by explanation type.” |
+| est120 | T2 | T4 vs C4 | out4 | full sample |  | ai_variant |  | Figure 17 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust. | p. 18 ✓ “Subjective trust in the AI by explanation type.” |
+| est121 | T2 | T4 vs T3 | out4 | full sample |  | ai_variant |  | Figure 17 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust. | p. 18 ✓ “Subjective trust in the AI by explanation type.” |
+| est122 | T2 | T3 vs C4 | out4 | Low openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est123 | T2 | T4 vs C4 | out4 | Low openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est124 | T2 | T4 vs T3 | out4 | Low openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est125 | T2 | T3 vs C4 | out4 | Medium openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est126 | T2 | T4 vs C4 | out4 | Medium openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est127 | T2 | T4 vs T3 | out4 | Medium openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est128 | T2 | T3 vs C4 | out4 | High openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est129 | T2 | T4 vs C4 | out4 | High openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est130 | T2 | T4 vs T3 | out4 | High openness |  | ai_variant |  | Figure 16, Figure 18 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High openness. | p. 18 ✓ “Subjective trust in the AI by explanation type and Openness level.” |
+| est131 | T2 | T3 vs C4 | out4 | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est132 | T2 | T4 vs C4 | out4 | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est133 | T2 | T4 vs T3 | out4 | Low NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est134 | T2 | T3 vs C4 | out4 | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est135 | T2 | T4 vs C4 | out4 | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est136 | T2 | T4 vs T3 | out4 | Medium NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est137 | T2 | T3 vs C4 | out4 | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est138 | T2 | T4 vs C4 | out4 | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est139 | T2 | T4 vs T3 | out4 | High NFC |  | ai_variant |  | Figure 16, Figure 20 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High NFC. | p. 18 ✓ “Subjective trust in the AI by explanation type and NFC level.” |
+| est140 | T2 | T3 vs C4 | out4 | Low experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est141 | T2 | T4 vs C4 | out4 | Low experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est142 | T2 | T4 vs T3 | out4 | Low experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est143 | T2 | T3 vs C4 | out4 | Medium experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est144 | T2 | T4 vs C4 | out4 | Medium experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est145 | T2 | T4 vs T3 | out4 | Medium experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est146 | T2 | T3 vs C4 | out4 | High experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est147 | T2 | T4 vs C4 | out4 | High experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
+| est148 | T2 | T4 vs T3 | out4 | High experience |  | ai_variant |  | Figure 16, Figure 19 | In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High experience. | p. 18 ✓ “Subjective trust in the AI by explanation type and Experience level.” |
 
 ## b. The exhibits as printed
 
@@ -419,581 +468,821 @@ Bar chart showing reliance grouped by NFC.
 - p. 9 ✓ “Among the three sets of participants receiving AI assistance, those receiving unexplained AI assistance achieved 71.0% accuracy, those given visual-based explanations achieved 70.5% accuracy, and those given text-based explanations achieved 73.7% accuracy.” — Average accuracy achieved by each AI-assisted group
 - p. 9 ✓ “The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance, meaning that the baseline for complementarity was 70%.” — Baseline AI accuracy without assistance
 - p. 9 ✓ “Overall, users given explanations achieved 72.1% accuracy, which is statistically signifcantly higher than the baseline (? = .0017).” — Overall accuracy of users receiving explanations
-- p. 17 ✓ “in the control. in Figure 15, we found that participants given visual-based explanations had signifcantly higher reliance on the AI as a whole compared to participants not given explanations at all (? = .0232 after correction for multiple comparisons” — Statistical significance of reliance for visual-based explanations
+- p. 17 ✓ “First, as shown in Figure 15, we found that participants given visual-based explanations had signifcantly higher reliance on the AI as a whole compared to participants not given explanations at all (? = .0232 after correction for multiple comparisons).” — Statistical significance of reliance for visual-based explanations
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Task 1, Unexplained AI versus No AI on Task Accuracy, for Full sample
+### est1 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E2 — In Task 1, Sparse Explanation versus No AI on Task Accuracy, for Full sample
+### est2 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E3 — In Task 1, Dense Explanation versus No AI on Task Accuracy, for Full sample
+### est3 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E4 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Full sample
+### est4 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy.
 
 *No estimate mapped.*
 
-### E5 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Openness (Continuous)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_1 | main | Table 1, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | -0.0040 | -0.004 | interaction |  | 0.008 |  | 0.694 | 0.694 | -0.509 |  | p. 14 ✓ “Interaction −0.004 0.008 −0.020 0.012 .612” |  |
-| E5_2 | robustness | Table 7, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | −0.004 | -0.004 | interaction |  | 0.008 | [-0.02, 0.012] | 0.612 | .612 |  |  | p. 14 ✓ “Interaction \| −0.004 \| 0.008 \| −0.020 \| 0.012 \| .612” |  |
-
-*Why E5_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
-
-### E6 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Openness
+### est5 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E7 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Openness
+### est6 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E8 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Openness
+### est7 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E9 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for NFC (Continuous)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_1 | main | Table 2, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | -0.0316 | -0.0316 | interaction |  | 0.015 |  | 0.017 | 0.017 | -2.141 |  | p. 5 ✓ “Interaction \| -0.0316 \| 0.015 \| -2.141 \| 0.017” |  |
-| E9_2 | robustness | Table 8, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | −0.032 | -0.032 | interaction |  | 0.015 | [-0.061, -0.002] | 0.034 | .034 |  |  | p. 14 ✓ “Interaction \| −0.032 \| 0.015 \| −0.061 \| −0.002 \| .034” |  |
-
-*Why E9_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
-
-### E10 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low NFC
+### est8 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E11 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium NFC
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_1 | main | text | Raw difference in accuracy |  |  |  |  |  |  |  | 1.8 | 1.8 | mean_difference | percentage points |  |  |  |  |  |  | p. 5 ✓ “Medium-NFC participants only perform 1.8 percentage points better with denser explanations compared to sparser ones” | p. 5 ✓ “Medium-NFC participants only perform 1.8 percentage points better with denser explanations compared to sparser ones” |
-
-*Why E11_1 is the main estimate:* The main text explicitly quantifies this effect for the subgroup, identifying it as the main finding here.
-
-### E12 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High NFC
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_1 | main | text | Raw difference in accuracy |  |  |  |  |  |  |  | 4 | -4 | mean_difference | percentage points |  |  |  |  |  |  | p. 5 ✓ “and this efect fips to a gap of 4 percentage point for high NFC users in favor of sparser explanations.” | p. 5 ✓ “and this efect fips to a gap of 4 percentage point for high NFC users in favor of sparser explanations.” |
-
-*Why E12_1 is the main estimate:* The main text explicitly quantifies this effect for the subgroup, identifying it as the main finding here.
-
-### E13 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Experience (Continuous)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | Table 3, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | -0.0116 | -0.0116 | interaction |  | 0.009 |  | 0.103 | 0.103 | -1.272 |  | p. 5 ✓ “Interaction \| -0.0116 \| 0.009 \| -1.272 \| 0.103” |  |
-| E13_2 | robustness | Table 9, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | −0.012 | -0.012 | interaction |  | 0.009 | [-0.03, 0.006] | 0.205 | .205 |  |  | p. 14 ✓ “Interaction \| −0.012 \| 0.009 \| −0.030 \| 0.006 \| .205” |  |
-
-*Why E13_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
-
-### E14 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High vs Not High Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_1 | main | Table 10, col Estimate, row Interaction | Exploratory linear regression with binned thresholding |  |  |  |  |  |  |  | −0.060 | -0.06 | interaction |  | 0.028 | [-0.116, -0.004] | 0.036 | .036 |  |  | p. 14 ✓ “Interaction \| −0.060 \| 0.028 \| −0.116 \| −0.004 \| .036” |  |
-
-*Why E14_1 is the main estimate:* The only table presenting this specific exploratory thresholding analysis.
-
-### E15 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Experience
+### est9 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E16 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Experience
+### est10 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E17 — In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Experience
+### est11 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E18 — In Task 2, Unexplained AI versus No AI on Task Accuracy, for Full sample
+### est12 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E19 — In Task 2, Text-Based Explanation versus No AI on Task Accuracy, for Full sample
+### est13 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E20 — In Task 2, Visual-Based Explanation versus No AI on Task Accuracy, for Full sample
+### est14 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E21 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Full sample
+### est15 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E22 — In Task 2, No AI versus AI Alone on Task Accuracy, for Full sample
+### est16 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E23 — In Task 2, Unexplained AI versus AI Alone on Task Accuracy, for Full sample
+### est17 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low NFC.
+
+*No estimate mapped.*
+
+### est18 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low NFC.
+
+*No estimate mapped.*
+
+### est19 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low NFC.
+
+*No estimate mapped.*
+
+### est20 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low NFC.
+
+*No estimate mapped.*
+
+### est21 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium NFC.
+
+*No estimate mapped.*
+
+### est22 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium NFC.
+
+*No estimate mapped.*
+
+### est23 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium NFC.
+
+*No estimate mapped.*
+
+### est24 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium NFC.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_1 | main | text | Unadjusted sample means |  | 70.0 |  |  | 71.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Among the three sets of participants receiving AI assistance, those receiving unexplained AI assistance achieved 71.0% accuracy... The AI alone achieved 70% accuracy” | p. 9 ✓ “Among the three sets of participants receiving AI assistance, those receiving unexplained AI assistance achieved 71.0% accuracy... The AI alone achieved 70% accuracy” |
+| est24_text | main | text | Difference in means |  |  |  |  |  |  |  | 1.8 | 1.8 | mean_difference | percentage points |  |  |  |  |  |  | p. 5 ✓ “Medium-NFC participants only perform 1.8 percentage points better with denser explanations compared to sparser ones” |  |
 
-*Why E23_1 is the main estimate:* Reported in text as the main descriptive performance means to measure complementarity against.
+*Why est24_text is the main estimate:* Only estimate available
 
-### E24 — In Task 2, Text-Based Explanation versus AI Alone on Task Accuracy, for Full sample
+### est25 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High NFC.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_1 | main | text | Unadjusted sample means |  | 70.0 |  |  | 73.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “...those given text-based explanations achieved 73.7% accuracy. The AI alone achieved 70% accuracy...” | p. 9 ✓ “...those given text-based explanations achieved 73.7% accuracy. The AI alone achieved 70% accuracy...” |
+*No estimate mapped.*
 
-*Why E24_1 is the main estimate:* Reported in text as the main descriptive performance means to measure complementarity against.
+### est26 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High NFC.
 
-### E25 — In Task 2, Visual-Based Explanation versus AI Alone on Task Accuracy, for Full sample
+*No estimate mapped.*
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_1 | main | text | Unadjusted sample means |  | 70.0 |  |  | 70.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “...those given visual-based explanations achieved 70.5% accuracy... The AI alone achieved 70% accuracy...” | p. 9 ✓ “...those given visual-based explanations achieved 70.5% accuracy... The AI alone achieved 70% accuracy...” |
+### est27 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High NFC.
 
-*Why E25_1 is the main estimate:* Reported in text as the main descriptive performance means to measure complementarity against.
+*No estimate mapped.*
 
-### E26 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Openness (Continuous)
+### est28 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High NFC.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_1 | main | Table 4, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | -0.0346 | -0.0346 | interaction |  | 0.019 |  | 0.0313 | 0.0313 | -1.863 |  | p. 9 ✓ “Interaction \| -0.0346 \| 0.019 \| -1.863 \| 0.0313” |  |
-| E26_2 | robustness | Table 11, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | −0.035 | -0.035 | interaction |  | 0.019 | [-0.071, 0.002] | 0.063 | .063 |  |  | p. 14 ✓ “Interaction \| −0.035 \| 0.019 \| −0.071 \| 0.002 \| .063” |  |
+| est28_text | main | text | Difference in means |  |  |  |  |  |  |  | 4 | 4 | mean_difference | percentage points |  |  |  |  |  |  | p. 5 ✓ “Medium-NFC participants only perform 1.8 percentage points better with denser explanations compared to sparser ones, and this efect fips to a gap of 4 percentage point for high NFC users in favor of sparser explanations.” |  |
 
-*Why E26_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
+*Why est28_text is the main estimate:* Only estimate available
 
-### E27 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Openness
-
-*No estimate mapped.*
-
-### E28 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Openness
+### est29 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low experience.
 
 *No estimate mapped.*
 
-### E29 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Openness
+### est30 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low experience.
 
 *No estimate mapped.*
 
-### E30 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for NFC (Continuous)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_1 | main | Table 5, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | 0.0006 | 0.0006 | interaction |  | 0.02 |  | 0.4892 | 0.4892 | 0.027 |  | p. 9 ✓ “Interaction \| 0.0006 \| 0.020 \| 0.027 \| 0.4892” |  |
-| E30_2 | robustness | Table 12, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | 0.001 | 0.001 | interaction |  | 0.02 | [-0.039, 0.041] | 0.978 | .978 |  |  | p. 14 ✓ “Interaction \| 0.001 \| 0.020 \| −0.039 \| 0.041 \| .978” |  |
-
-*Why E30_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
-
-### E31 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low NFC
+### est31 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low experience.
 
 *No estimate mapped.*
 
-### E32 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium NFC
+### est32 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low experience.
 
 *No estimate mapped.*
 
-### E33 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High NFC
+### est33 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium experience.
 
 *No estimate mapped.*
 
-### E34 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Experience (Continuous)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_1 | main | Table 6, col Coef., row Interaction | Linear regression with interaction term |  |  |  |  |  |  |  | 0.0208 | 0.0208 | interaction |  | 0.014 |  | 0.0693 | 0.0693 | 1.481 |  | p. 9 ✓ “Interaction \| 0.0208 \| 0.014 \| 1.481 \| 0.0693” |  |
-| E34_2 | robustness | Table 13, col Estimate, row Interaction | Linear regression with interaction term (extended results) |  |  |  |  |  |  |  | 0.021 | 0.021 | interaction |  | 0.014 | [-0.007, 0.048] | 0.139 | .139 |  |  | p. 14 ✓ “Interaction \| 0.021 \| 0.014 \| −0.007 \| 0.048 \| .139” |  |
-
-*Why E34_1 is the main estimate:* This is the primary regression table in the main text evaluating the interaction effect.
-
-### E35 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High vs Not High Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_1 | main | Table 14, col Estimate, row Interaction | Exploratory linear regression with binned thresholding |  |  |  |  |  |  |  | 0.084 | 0.084 | interaction |  | 0.037 | [0.01, 0.157] | 0.026 | .026 |  |  | p. 15 ✓ “Interaction \| 0.084 \| 0.037 \| 0.010 \| 0.157 \| .026” |  |
-
-*Why E35_1 is the main estimate:* The only table presenting this specific exploratory thresholding analysis.
-
-### E36 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Experience
+### est34 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium experience.
 
 *No estimate mapped.*
 
-### E37 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Experience
+### est35 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium experience.
 
 *No estimate mapped.*
 
-### E38 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Experience
+### est36 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium experience.
 
 *No estimate mapped.*
 
-### E39 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample
+### est37 — In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High experience.
 
 *No estimate mapped.*
 
-### E40 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample
+### est38 — In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High experience.
 
 *No estimate mapped.*
 
-### E41 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Full sample
+### est39 — In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High experience.
 
 *No estimate mapped.*
 
-### E42 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness
+### est40 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience.
 
 *No estimate mapped.*
 
-### E43 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness
-
-*No estimate mapped.*
-
-### E44 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Openness
-
-*No estimate mapped.*
-
-### E45 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness
-
-*No estimate mapped.*
-
-### E46 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness
-
-*No estimate mapped.*
-
-### E47 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Openness
-
-*No estimate mapped.*
-
-### E48 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness
-
-*No estimate mapped.*
-
-### E49 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness
-
-*No estimate mapped.*
-
-### E50 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Openness
-
-*No estimate mapped.*
-
-### E51 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC
+### est41 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Openness score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E51_1 | main | Figure 20 | Two-sided t-test with Bonferroni correction |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.0144 | .0144 |  |  | p. 18 ✓ “Low-NFC individuals receiving text-based explanations subjectively trusted AI more when explanations were provided, particularly text-based explanations (? = .0144)” | p. 18 ✓ “Low-NFC individuals receiving text-based explanations subjectively trusted AI more when explanations were provided, particularly text-based explanations (? = .0144)” |
+| est41_tab1 | main | Table 1, col Coef., row Interaction | Linear regression of accuracy on openness score, explanation type, and their interaction |  |  |  |  |  |  |  | -0.0040 | -0.004 | interaction | outcome_units | 0.008 |  | 0.694 |  | -0.509 |  | p. 14 ✓ “Interaction −0.004 0.008 −0.020 0.012 .612” | p. 5 ✓ “which show no signifcant interaction efect between openness and explanation density on performance (? = .694).” |
+| est41_tab7 | robustness | Table 7, col Estimate, row Interaction | Linear regression of accuracy on openness score, explanation type, and their interaction (extended results) |  |  |  |  |  |  | 186 | −0.004 | -0.004 | interaction | outcome_units | 0.008 | [-0.02, 0.012] | 0.612 | .612 |  |  | p. 14 ✓ “Interaction \| −0.004 \| 0.008 \| −0.020 \| 0.012 \| .612” |  |
 
-*Why E51_1 is the main estimate:* Listed in the caption of the figure that visualizes this comparison.
+*Why est41_tab1 is the main estimate:* Main text table presenting the primary regression for this hypothesis.
 
-### E52 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC
-
-*No estimate mapped.*
-
-### E53 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low NFC
-
-*No estimate mapped.*
-
-### E54 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC
-
-*No estimate mapped.*
-
-### E55 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC
-
-*No estimate mapped.*
-
-### E56 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium NFC
-
-*No estimate mapped.*
-
-### E57 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC
-
-*No estimate mapped.*
-
-### E58 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC
-
-*No estimate mapped.*
-
-### E59 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High NFC
-
-*No estimate mapped.*
-
-### E60 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience
-
-*No estimate mapped.*
-
-### E61 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience
-
-*No estimate mapped.*
-
-### E62 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Experience
-
-*No estimate mapped.*
-
-### E63 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience
-
-*No estimate mapped.*
-
-### E64 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience
-
-*No estimate mapped.*
-
-### E65 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Experience
-
-*No estimate mapped.*
-
-### E66 — In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience
+### est42 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by NFC score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E66_1 | main | Figure 19 | Two-sided t-test with Bonferroni correction |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.02268 | 0.02268 |  |  | p. 18 ✓ “High-experience individuals receiving text-based explanations subjectively trusted AI more when explanations were provided, particularly text-based explanations (? = 0.02268)” | p. 18 ✓ “High-experience individuals receiving text-based explanations subjectively trusted AI more when explanations were provided, particularly text-based explanations (? = 0.02268)” |
+| est42_tab2 | main | Table 2, col Coef., row Interaction | Linear regression of accuracy on NFC score, explanation type, and their interaction |  |  |  |  |  |  |  | -0.0316 | -0.0316 | interaction | outcome_units | 0.015 |  | 0.017 | 0.017 | -2.141 |  | p. 5 ✓ “Interaction \| -0.0316 \| 0.015 \| -2.141 \| 0.017” | p. 5 ✓ “there is a statistical signifcant interaction between need for cognition and explanation (? = 0.017).” |
+| est42_tab8 | robustness | Table 8, col Estimate, row Interaction | Linear regression of accuracy on NFC score, explanation type, and their interaction (extended results) |  |  |  |  |  |  | 186 | −0.032 | -0.032 | interaction | outcome_units | 0.015 | [-0.061, -0.002] | 0.034 | .034 |  |  | p. 14 ✓ “Interaction \| −0.032 \| 0.015 \| −0.061 \| −0.002 \| .034” |  |
 
-*Why E66_1 is the main estimate:* Listed in the caption of the figure that visualizes this comparison.
+*Why est42_tab2 is the main estimate:* Main text table presenting the primary regression for this hypothesis.
 
-### E67 — In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience
-
-*No estimate mapped.*
-
-### E68 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Experience
-
-*No estimate mapped.*
-
-### E69 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Full sample
-
-*No estimate mapped.*
-
-### E70 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Full sample
+### est43 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Experience score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E70_1 | main | text | Two-sided t-test with Bonferroni correction |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.0232 | .0232 |  |  | p. 17 ✓ “in Figure 15, we found that participants given visual-based explanations had signifcantly higher reliance on the AI as a whole compared to participants not given explanations at all (? = .0232 after correction for multiple comparisons” | p. 17 ✓ “in Figure 15, we found that participants given visual-based explanations had signifcantly higher reliance on the AI as a whole compared to participants not given explanations at all (? = .0232 after correction for multiple comparisons” |
+| est43_tab3 | main | Table 3, col Coef., row Interaction | Linear regression of accuracy on experience score, explanation type, and their interaction |  |  |  |  |  |  |  | -0.0116 | -0.0116 | interaction | outcome_units | 0.009 |  | 0.103 | 0.103 | -1.272 |  | p. 5 ✓ “Interaction \| -0.0116 \| 0.009 \| -1.272 \| 0.103” | p. 5 ✓ “our test shown in Table 3 does not reveal a statistically signifcant efect for the interaction terms between experience and explanation types (? = 0.103).” |
+| est43_tab9 | robustness | Table 9, col Estimate, row Interaction | Linear regression of accuracy on experience score, explanation type, and their interaction (extended results) |  |  |  |  |  |  | 186 | −0.012 | -0.012 | interaction | outcome_units | 0.009 | [-0.03, 0.006] | 0.205 | .205 |  |  | p. 14 ✓ “Interaction \| −0.012 \| 0.009 \| −0.030 \| 0.006 \| .205” |  |
 
-*Why E70_1 is the main estimate:* Listed in the text explicitly quantifying the significance of the visual-based explanation effect.
+*Why est43_tab3 is the main estimate:* Main text table presenting the primary regression for this hypothesis.
 
-### E71 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Full sample
+### est44 — In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience vs not-high experience.
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est44_tab10 | main | Table 10, col Estimate, row Interaction | Exploratory linear regression of accuracy on binary thresholded experience, explanation type, and their interaction |  |  |  |  |  |  | 186 | −0.060 | -0.06 | interaction | outcome_units | 0.028 | [-0.116, -0.004] | 0.036 | .036 |  |  | p. 14 ✓ “Interaction \| −0.060 \| 0.028 \| −0.116 \| −0.004 \| .036” | p. 6 ✓ “When grouping participants into two categories—high-experience (top tercile) and not-high-experience—we observed a statistically signifcant interaction efect (? = 0.018).” |
 
-### E72 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Openness
+*Why est44_tab10 is the main estimate:* The only table presenting the regression for this exploratory estimand.
 
-*No estimate mapped.*
-
-### E73 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Openness
-
-*No estimate mapped.*
-
-### E74 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Openness
+### est45 — In Geography Guessing, Unexplained AI versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E75 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Openness
+### est46 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E76 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Openness
+### est47 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy.
 
 *No estimate mapped.*
 
-### E77 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Openness
+### est48 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est48_text | main | text | Per-arm mean accuracy |  | 73.7 |  |  | 70.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “those given visual-based explanations achieved 70.5% accuracy, and those given text-based explanations achieved 73.7% accuracy.” |  |
+
+*Why est48_text is the main estimate:* The only estimate for this estimand, derived from per-arm levels reported in the text.
+
+### est49 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E78 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Openness
+### est50 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E79 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Openness
+### est51 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E80 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Openness
+### est52 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low openness.
 
 *No estimate mapped.*
 
-### E81 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC
+### est53 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E82 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC
+### est54 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E83 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low NFC
+### est55 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E84 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC
+### est56 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium openness.
 
 *No estimate mapped.*
 
-### E85 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC
+### est57 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E86 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium NFC
+### est58 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E87 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC
+### est59 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E88 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC
+### est60 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High openness.
 
 *No estimate mapped.*
 
-### E89 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High NFC
+### est61 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low NFC.
 
 *No estimate mapped.*
 
-### E90 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Experience
+### est62 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low NFC.
 
 *No estimate mapped.*
 
-### E91 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Experience
+### est63 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low NFC.
 
 *No estimate mapped.*
 
-### E92 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Experience
+### est64 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low NFC.
 
 *No estimate mapped.*
 
-### E93 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Experience
+### est65 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium NFC.
 
 *No estimate mapped.*
 
-### E94 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Experience
+### est66 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium NFC.
 
 *No estimate mapped.*
 
-### E95 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Experience
+### est67 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium NFC.
 
 *No estimate mapped.*
 
-### E96 — In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Experience
+### est68 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium NFC.
 
 *No estimate mapped.*
 
-### E97 — In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Experience
+### est69 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High NFC.
 
 *No estimate mapped.*
 
-### E98 — In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Experience
+### est70 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High NFC.
+
+*No estimate mapped.*
+
+### est71 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High NFC.
+
+*No estimate mapped.*
+
+### est72 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High NFC.
+
+*No estimate mapped.*
+
+### est73 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low experience.
+
+*No estimate mapped.*
+
+### est74 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low experience.
+
+*No estimate mapped.*
+
+### est75 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low experience.
+
+*No estimate mapped.*
+
+### est76 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low experience.
+
+*No estimate mapped.*
+
+### est77 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium experience.
+
+*No estimate mapped.*
+
+### est78 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium experience.
+
+*No estimate mapped.*
+
+### est79 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium experience.
+
+*No estimate mapped.*
+
+### est80 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium experience.
+
+*No estimate mapped.*
+
+### est81 — In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High experience.
+
+*No estimate mapped.*
+
+### est82 — In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High experience.
+
+*No estimate mapped.*
+
+### est83 — In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High experience.
+
+*No estimate mapped.*
+
+### est84 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience.
+
+*No estimate mapped.*
+
+### est85 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Openness score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est85_tab4 | main | Table 4, col Coef., row Interaction | Multiple linear regression with interaction |  | 0.6674 |  |  |  |  |  | -0.0346 | -0.0346 | interaction | proportion | 0.019 |  | 0.0313 | 0.0313 | -1.863 |  | p. 9 ✓ “Interaction \| -0.0346 \| 0.019 \| -1.863 \| 0.0313” | p. 9 ✓ “This observation is confrmed by a linear regression analysis as show in Table 4, which reveals a signifcant interaction efect between openness and explanation type on performance (? = .0313).” |
+| est85_tab11 | robustness | Table 11, col Estimate, row Interaction | Multiple linear regression extended results |  | 0.667 |  |  |  |  | 3448 | −0.035 | -0.035 | interaction | proportion | 0.019 | [-0.071, 0.002] | 0.063 | .063 |  |  | p. 14 ✓ “Interaction \| −0.035 \| 0.019 \| −0.071 \| 0.002 \| .063” |  |
+
+*Why est85_tab4 is the main estimate:* Main results table reported in the text for this interaction.
+
+### est86 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by NFC score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est86_tab5 | main | Table 5, col Coef., row Interaction | Multiple linear regression with interaction |  | 0.7005 |  |  |  |  |  | 0.0006 | 0.0006 | interaction | proportion | 0.02 |  | 0.4892 | 0.4892 | 0.027 |  | p. 9 ✓ “Interaction \| 0.0006 \| 0.020 \| 0.027 \| 0.4892” | p. 10 ✓ “the interaction term in our multiple linear regression shown in Table 5 is not statistically signifcant (? = 0.4892).” |
+| est86_tab12 | robustness | Table 12, col Estimate, row Interaction | Multiple linear regression extended results |  | 0.701 |  |  |  |  | 3448 | 0.001 | 0.001 | interaction | proportion | 0.02 | [-0.039, 0.041] | 0.978 | .978 |  |  | p. 14 ✓ “Interaction \| 0.001 \| 0.020 \| −0.039 \| 0.041 \| .978” |  |
+
+*Why est86_tab5 is the main estimate:* Main results table reported in the text for this interaction.
+
+### est87 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Experience score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est87_tab6 | main | Table 6, col Coef., row Interaction | Multiple linear regression with interaction |  | 0.7884 |  |  |  |  |  | 0.0208 | 0.0208 | interaction | proportion | 0.014 |  | 0.0693 | 0.0693 | 1.481 |  | p. 9 ✓ “Interaction \| 0.0208 \| 0.014 \| 1.481 \| 0.0693” | p. 10 ✓ “our test shown in Table 6 does not reveal a statistically signifcant efect for the interaction terms between experience and explanation types (? = 0.0693).” |
+| est87_tab13 | robustness | Table 13, col Estimate, row Interaction | Multiple linear regression extended results |  | 0.788 |  |  |  |  | 3448 | 0.021 | 0.021 | interaction | proportion | 0.014 | [-0.007, 0.048] | 0.139 | .139 |  |  | p. 14 ✓ “Interaction \| 0.021 \| 0.014 \| −0.007 \| 0.048 \| .139” |  |
+
+*Why est87_tab6 is the main estimate:* Main results table reported in the text for this interaction.
+
+### est88 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience vs not-high experience.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est88_tab14 | main | Table 14, col Estimate, row Interaction | Multiple linear regression with thresholding into experience bins |  | 0.748 |  |  |  |  | 3448 | 0.084 | 0.084 | interaction | proportion | 0.037 | [0.01, 0.157] | 0.026 | .026 |  |  | p. 15 ✓ “Interaction \| 0.084 \| 0.037 \| 0.010 \| 0.157 \| .026” | p. 10 ✓ “We found a statistically signifcant interaction efect in this regression ( ? = 0.0128).” |
+
+*Why est88_tab14 is the main estimate:* Only estimate reported for the thresholded analysis.
+
+### est89 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance.
+
+*No estimate mapped.*
+
+### est90 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est90_text | main | text | Difference in means (post hoc test) |  |  |  |  |  |  |  |  |  | mean_difference | proportion |  |  | 0.0232 | .0232 |  |  | p. 17 ✓ “First, as shown in Figure 15, we found that participants given visual-based explanations had signifcantly higher reliance on the AI as a whole compared to participants not given explanations at all (? = .0232 after correction for multiple comparisons).” |  |
+
+*Why est90_text is the main estimate:* Only statistical estimate reported for this comparison.
+
+### est91 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance.
+
+*No estimate mapped.*
+
+### est92 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low openness.
+
+*No estimate mapped.*
+
+### est93 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low openness.
+
+*No estimate mapped.*
+
+### est94 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low openness.
+
+*No estimate mapped.*
+
+### est95 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium openness.
+
+*No estimate mapped.*
+
+### est96 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium openness.
+
+*No estimate mapped.*
+
+### est97 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium openness.
+
+*No estimate mapped.*
+
+### est98 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High openness.
+
+*No estimate mapped.*
+
+### est99 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High openness.
+
+*No estimate mapped.*
+
+### est100 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High openness.
+
+*No estimate mapped.*
+
+### est101 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC.
+
+*No estimate mapped.*
+
+### est102 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC.
+
+*No estimate mapped.*
+
+### est103 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low NFC.
+
+*No estimate mapped.*
+
+### est104 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC.
+
+*No estimate mapped.*
+
+### est105 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC.
+
+*No estimate mapped.*
+
+### est106 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium NFC.
+
+*No estimate mapped.*
+
+### est107 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC.
+
+*No estimate mapped.*
+
+### est108 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC.
+
+*No estimate mapped.*
+
+### est109 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High NFC.
+
+*No estimate mapped.*
+
+### est110 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low experience.
+
+*No estimate mapped.*
+
+### est111 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low experience.
+
+*No estimate mapped.*
+
+### est112 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low experience.
+
+*No estimate mapped.*
+
+### est113 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium experience.
+
+*No estimate mapped.*
+
+### est114 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium experience.
+
+*No estimate mapped.*
+
+### est115 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium experience.
+
+*No estimate mapped.*
+
+### est116 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High experience.
+
+*No estimate mapped.*
+
+### est117 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High experience.
+
+*No estimate mapped.*
+
+### est118 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High experience.
+
+*No estimate mapped.*
+
+### est119 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust.
+
+*No estimate mapped.*
+
+### est120 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust.
+
+*No estimate mapped.*
+
+### est121 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust.
+
+*No estimate mapped.*
+
+### est122 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low openness.
+
+*No estimate mapped.*
+
+### est123 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low openness.
+
+*No estimate mapped.*
+
+### est124 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low openness.
+
+*No estimate mapped.*
+
+### est125 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness.
+
+*No estimate mapped.*
+
+### est126 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness.
+
+*No estimate mapped.*
+
+### est127 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium openness.
+
+*No estimate mapped.*
+
+### est128 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High openness.
+
+*No estimate mapped.*
+
+### est129 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High openness.
+
+*No estimate mapped.*
+
+### est130 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High openness.
+
+*No estimate mapped.*
+
+### est131 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC.
+
+*No estimate mapped.*
+
+### est132 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC.
+
+*No estimate mapped.*
+
+### est133 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low NFC.
+
+*No estimate mapped.*
+
+### est134 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC.
+
+*No estimate mapped.*
+
+### est135 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC.
+
+*No estimate mapped.*
+
+### est136 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium NFC.
+
+*No estimate mapped.*
+
+### est137 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High NFC.
+
+*No estimate mapped.*
+
+### est138 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High NFC.
+
+*No estimate mapped.*
+
+### est139 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High NFC.
+
+*No estimate mapped.*
+
+### est140 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low experience.
+
+*No estimate mapped.*
+
+### est141 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low experience.
+
+*No estimate mapped.*
+
+### est142 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low experience.
+
+*No estimate mapped.*
+
+### est143 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience.
+
+*No estimate mapped.*
+
+### est144 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience.
+
+*No estimate mapped.*
+
+### est145 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium experience.
+
+*No estimate mapped.*
+
+### est146 — In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High experience.
+
+*No estimate mapped.*
+
+### est147 — In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High experience.
+
+*No estimate mapped.*
+
+### est148 — In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High experience.
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- E1: Results are presented strictly visually in a bar chart without printed values.
-- E2: Results are presented strictly visually in a bar chart without printed values.
-- E3: Results are presented strictly visually in a bar chart without printed values.
-- E4: Results are presented strictly visually in a bar chart without printed values.
-- E6: Results are presented strictly visually in a bar chart without printed values.
-- E7: Results are presented strictly visually in a bar chart without printed values.
-- E8: Results are presented strictly visually in a bar chart without printed values.
-- E10: Results are presented strictly visually in a bar chart without printed values.
-- E15: Results are presented strictly visually in a bar chart without printed values.
-- E16: Results are presented strictly visually in a bar chart without printed values.
-- E17: Results are presented strictly visually in a bar chart without printed values.
-- E18: The text lists mean performance of the Unexplained AI group but provides no comparison against the C2 baseline in the text or numbers in the corresponding figure.
-- E19: The text lists mean performance of the Text-based explanation group but provides no comparison against the C2 baseline.
-- E20: The text lists mean performance of the Visual-based explanation group but provides no comparison against the C2 baseline.
-- E21: Results are presented strictly visually in a bar chart without printed values.
-- E22: Results are presented strictly visually in a bar chart without printed values.
-- E27: Results are presented strictly visually in a bar chart without printed values.
-- E28: Results are presented strictly visually in a bar chart without printed values.
-- E29: Results are presented strictly visually in a bar chart without printed values.
-- E31: Results are presented strictly visually in a bar chart without printed values.
-- E32: Results are presented strictly visually in a bar chart without printed values.
-- E33: Results are presented strictly visually in a bar chart without printed values.
-- E36: Results are presented strictly visually in a bar chart without printed values.
-- E37: Results are presented strictly visually in a bar chart without printed values.
-- E38: Results are presented strictly visually in a bar chart without printed values.
-- E39: Results are presented strictly visually in a bar chart without printed values.
-- E40: Results are presented strictly visually in a bar chart without printed values.
-- E41: Results are presented strictly visually in a bar chart without printed values.
-- E42: Results are presented strictly visually in a bar chart without printed values.
-- E43: Results are presented strictly visually in a bar chart without printed values.
-- E44: Results are presented strictly visually in a bar chart without printed values.
-- E45: Results are presented strictly visually in a bar chart without printed values.
-- E46: Results are presented strictly visually in a bar chart without printed values.
-- E47: Results are presented strictly visually in a bar chart without printed values.
-- E48: Results are presented strictly visually in a bar chart without printed values.
-- E49: Results are presented strictly visually in a bar chart without printed values.
-- E50: Results are presented strictly visually in a bar chart without printed values.
-- E52: Results are presented strictly visually in a bar chart without printed values.
-- E53: Results are presented strictly visually in a bar chart without printed values.
-- E54: Results are presented strictly visually in a bar chart without printed values.
-- E55: Results are presented strictly visually in a bar chart without printed values.
-- E56: Results are presented strictly visually in a bar chart without printed values.
-- E57: Results are presented strictly visually in a bar chart without printed values.
-- E58: Results are presented strictly visually in a bar chart without printed values.
-- E59: Results are presented strictly visually in a bar chart without printed values.
-- E60: Results are presented strictly visually in a bar chart without printed values.
-- E61: Results are presented strictly visually in a bar chart without printed values.
-- E62: Results are presented strictly visually in a bar chart without printed values.
-- E63: Results are presented strictly visually in a bar chart without printed values.
-- E64: Results are presented strictly visually in a bar chart without printed values.
-- E65: Results are presented strictly visually in a bar chart without printed values.
-- E67: Results are presented strictly visually in a bar chart without printed values.
-- E68: Results are presented strictly visually in a bar chart without printed values.
-- E69: Results are presented strictly visually in a bar chart without printed values.
-- E71: Results are presented strictly visually in a bar chart without printed values.
-- E72: Results are presented strictly visually in a bar chart without printed values.
-- E73: Results are presented strictly visually in a bar chart without printed values.
-- E74: Results are presented strictly visually in a bar chart without printed values.
-- E75: Results are presented strictly visually in a bar chart without printed values.
-- E76: Results are presented strictly visually in a bar chart without printed values.
-- E77: Results are presented strictly visually in a bar chart without printed values.
-- E78: Results are presented strictly visually in a bar chart without printed values.
-- E79: Results are presented strictly visually in a bar chart without printed values.
-- E80: Results are presented strictly visually in a bar chart without printed values.
-- E81: Results are presented strictly visually in a bar chart without printed values.
-- E82: Results are presented strictly visually in a bar chart without printed values.
-- E83: Results are presented strictly visually in a bar chart without printed values.
-- E84: Results are presented strictly visually in a bar chart without printed values.
-- E85: Results are presented strictly visually in a bar chart without printed values.
-- E86: Results are presented strictly visually in a bar chart without printed values.
-- E87: Results are presented strictly visually in a bar chart without printed values.
-- E88: Results are presented strictly visually in a bar chart without printed values.
-- E89: Results are presented strictly visually in a bar chart without printed values.
-- E90: Results are presented strictly visually in a bar chart without printed values.
-- E91: Results are presented strictly visually in a bar chart without printed values.
-- E92: Results are presented strictly visually in a bar chart without printed values.
-- E93: Results are presented strictly visually in a bar chart without printed values.
-- E94: Results are presented strictly visually in a bar chart without printed values.
-- E95: Results are presented strictly visually in a bar chart without printed values.
-- E96: Results are presented strictly visually in a bar chart without printed values.
-- E97: Results are presented strictly visually in a bar chart without printed values.
-- E98: Results are presented strictly visually in a bar chart without printed values.
+- est1: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est2: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est3: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est4: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est5: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est6: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est7: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est8: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est9: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est10: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est11: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est12: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est13: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est14: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est15: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est16: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est17: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est18: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est19: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est20: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est21: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est22: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est23: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est25: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est26: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est27: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est29: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est30: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est31: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est32: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est33: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est34: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est35: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est36: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est37: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est38: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est39: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est40: The exhibit is a bar chart with no numbers printed and the text provides no exact estimates.
+- est45: Figure 7 is a bar chart with no printed numbers, and the text does not supply the No AI reference arm accuracy needed to form an estimate.
+- est46: Figure 7 is a bar chart with no printed numbers, and the text does not supply the No AI reference arm accuracy needed to form an estimate.
+- est47: Figure 7 is a bar chart with no printed numbers, and the text does not supply the No AI reference arm accuracy needed to form an estimate.
+- est49: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est50: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est51: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est52: Figures 8 and 12 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est53: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est54: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est55: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est56: Figures 8 and 12 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est57: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est58: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est59: Figure 12 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est60: Figures 8 and 12 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est61: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est62: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est63: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est64: Figures 8 and 13 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est65: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est66: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est67: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est68: Figures 8 and 13 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est69: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est70: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est71: Figure 13 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est72: Figures 8 and 13 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est73: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est74: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est75: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est76: Figures 8 and 14 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est77: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est78: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est79: Figure 14 is a bar chart with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est80: Figures 8 and 14 are bar charts with no printed numbers, and the text provides no numerical estimates for this subgroup.
+- est81: Figure 14 is a bar chart without printed numbers.
+- est82: Figure 14 is a bar chart without printed numbers.
+- est83: Figure 14 is a bar chart without printed numbers.
+- est84: Figure 14 and Figure 8 are bar charts without printed numbers.
+- est89: Figure 15 and Figure 21 are bar charts without printed numbers.
+- est91: Figure 15 and Figure 21 are bar charts without printed numbers.
+- est92: Figure 22 is a bar chart without printed numbers.
+- est93: Figure 22 is a bar chart without printed numbers.
+- est94: Figure 22 is a bar chart without printed numbers.
+- est95: Figure 22 is a bar chart without printed numbers.
+- est96: Figure 22 is a bar chart without printed numbers.
+- est97: Figure 22 is a bar chart without printed numbers.
+- est98: Figure 22 is a bar chart without printed numbers.
+- est99: Figure 22 is a bar chart without printed numbers.
+- est100: Figure 22 is a bar chart without printed numbers.
+- est101: Figure 24 is a bar chart without printed numbers.
+- est102: Figure 24 is a bar chart without printed numbers.
+- est103: Figure 24 is a bar chart without printed numbers.
+- est104: Figure 24 is a bar chart without printed numbers.
+- est105: Figure 24 is a bar chart without printed numbers.
+- est106: Figure 24 is a bar chart without printed numbers.
+- est107: Figure 24 is a bar chart without printed numbers.
+- est108: Figure 24 is a bar chart without printed numbers.
+- est109: Figure 24 is a bar chart without printed numbers.
+- est110: Figure 23 is a bar chart without printed numbers.
+- est111: Figure 23 is a bar chart without printed numbers.
+- est112: Figure 23 is a bar chart without printed numbers.
+- est113: Figure 23 is a bar chart without printed numbers.
+- est114: Figure 23 is a bar chart without printed numbers.
+- est115: Figure 23 is a bar chart without printed numbers.
+- est116: Figure 23 is a bar chart without printed numbers.
+- est117: Figure 23 is a bar chart without printed numbers.
+- est118: Figure 23 is a bar chart without printed numbers.
+- est119: Figure 17 is a bar chart without printed numbers.
+- est120: Figure 17 is a bar chart without printed numbers.
+- est121: Figure 17 is a bar chart with no numbers printed.
+- est122: Figures 16 and 18 are bar charts with no numbers printed.
+- est123: Figures 16 and 18 are bar charts with no numbers printed.
+- est124: Figures 16 and 18 are bar charts with no numbers printed.
+- est125: Figures 16 and 18 are bar charts with no numbers printed.
+- est126: Figures 16 and 18 are bar charts with no numbers printed.
+- est127: Figures 16 and 18 are bar charts with no numbers printed.
+- est128: Figures 16 and 18 are bar charts with no numbers printed.
+- est129: Figures 16 and 18 are bar charts with no numbers printed.
+- est130: Figures 16 and 18 are bar charts with no numbers printed.
+- est131: The text reports a p-value for the comparison but no effect size or means.
+- est132: Figures 16 and 20 are bar charts with no numbers printed.
+- est133: Figures 16 and 20 are bar charts with no numbers printed.
+- est134: Figures 16 and 20 are bar charts with no numbers printed.
+- est135: Figures 16 and 20 are bar charts with no numbers printed.
+- est136: Figures 16 and 20 are bar charts with no numbers printed.
+- est137: Figures 16 and 20 are bar charts with no numbers printed.
+- est138: Figures 16 and 20 are bar charts with no numbers printed.
+- est139: Figures 16 and 20 are bar charts with no numbers printed.
+- est140: Figures 16 and 19 are bar charts with no numbers printed.
+- est141: Figures 16 and 19 are bar charts with no numbers printed.
+- est142: Figures 16 and 19 are bar charts with no numbers printed.
+- est143: Figures 16 and 19 are bar charts with no numbers printed.
+- est144: Figures 16 and 19 are bar charts with no numbers printed.
+- est145: Figures 16 and 19 are bar charts with no numbers printed.
+- est146: The text reports a p-value for the comparison but no effect size or means.
+- est147: The text describes the comparison but reports no numbers for it.
+- est148: Figures 16 and 19 are bar charts with no numbers printed.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 1, row Exp. Type: Treatment effect of Dense Explanation vs Sparse Explanation when Openness score is zero.
-- Table 2, row Exp. Type: Treatment effect of Dense Explanation vs Sparse Explanation when NFC score is zero.
-- Table 3, row Exp. Type: Treatment effect of Dense Explanation vs Sparse Explanation when Experience score is zero.
-- Table 4, row Exp. Type: Treatment effect of Text-based Explanation vs Visual-based Explanation when Openness score is zero.
-- Table 5, row Exp. Type: Treatment effect of Text-based Explanation vs Visual-based Explanation when NFC score is zero.
-- Table 6, row Exp. Type: Treatment effect of Text-based Explanation vs Visual-based Explanation when Experience score is zero.
-- Table 7, row Long Explanation: Treatment effect of Dense Explanation vs Sparse Explanation when Openness score is zero.
-- Table 8, row Long Explanation: Treatment effect of Dense Explanation vs Sparse Explanation when NFC score is zero.
-- Table 9, row Long Explanation: Treatment effect of Dense Explanation vs Sparse Explanation when Experience score is zero.
-- Table 10, row Long Explanation: Treatment effect of Dense Explanation vs Sparse Explanation when Experience threshold variable is zero.
-- Table 11, row Treatment: Treatment effect of Text-based Explanation vs Visual-based Explanation when Openness score is zero.
-- Table 12, row Treatment: Treatment effect of Text-based Explanation vs Visual-based Explanation when NFC score is zero.
-- Table 13, row Treatment: Treatment effect of Text-based Explanation vs Visual-based Explanation when Experience score is zero.
-- Table 14, row Treatment: Treatment effect of Text-based Explanation vs Visual-based Explanation when Experience threshold variable is zero.
-- text, page 9: Pooled effect of any explanation vs AI Alone on Task 2 accuracy.
+- Table 1, row Exp. Type, column Coef.: effect of dense vs sparse explanation for openness=0
+- Table 2, row Exp. Type, column Coef.: effect of dense vs sparse explanation for NFC=0
+- Table 3, row Exp. Type, column Coef.: effect of dense vs sparse explanation for experience=0
+- Table 4, row Exp. Type, column Coef.: effect of visual vs text explanation for openness=0
+- Table 5, row Exp. Type, column Coef.: effect of visual vs text explanation for NFC=0
+- Table 6, row Exp. Type, column Coef.: effect of visual vs text explanation for experience=0
+- Table 7, row Long Explanation, column Estimate: effect of dense vs sparse explanation for openness=0
+- Table 8, row Long Explanation, column Estimate: effect of dense vs sparse explanation for NFC=0
+- Table 9, row Long Explanation, column Estimate: effect of dense vs sparse explanation for experience=0
+- Table 10, row Long Explanation, column Estimate: effect of dense vs sparse explanation for not-high experience
+- Table 11, row Treatment, column Estimate: effect of visual vs text explanation for openness=0
+- Table 12, row Treatment, column Estimate: effect of visual vs text explanation for NFC=0
+- Table 13, row Treatment, column Estimate: effect of visual vs text explanation for experience=0
+- Table 14, row Treatment, column Estimate: effect of visual vs text explanation for not-high experience
+- text, page 9: effect of any explanation vs no AI on geography guessing accuracy
+
+*Pass c was asked in 4 request(s) of 40, 40, 40, 28 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 1 ✓) |
-| research_design | "online_rct" (p. 3 ✓) |
+| research_design | "online_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 3 ✓) |
 | experimental_design | "across_person" (p. 3 ✓) |
 | unit_of_analysis | "individual" (p. 1 ✓) |
@@ -1004,6 +1293,8 @@ Bar chart showing reliance grouped by NFC.
 | period_end_month | null |
 | sample_size | 400 (p. 4 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
+| preregistration_id | "https://osf.io/4j5cd/?view_only=55e3c35e986b483caf8421c4dad8b1b3" (p. 3 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 5 ✓) |
 | focus_topic | "substitute_complement" (p. 1 ✓) |
 | focus_topic_secondary | [] |
@@ -1015,11 +1306,11 @@ Bar chart showing reliance grouped by NFC.
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Sentiment Analysis Task" |
-| task_label | "classification_detection" (p. 2 ✓) |
+| task_name | "Sentiment Analysis" |
+| task_label | "evaluating_classifying" (p. 2 ✓) |
 | soc_major_group | "not_applicable" (p. 2 ✓) |
-| task_structure | "closed" (p. 3 ✓) |
-| task_embodiment | "remote" (p. 2 ✓) |
+| task_structure | "closed" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 4 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -1027,62 +1318,65 @@ Bar chart showing reliance grouped by NFC.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "No AI (Control Group)" |
+| arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 4 ✓) |
+| sample_population | "participants from Prolifc" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 100 (p. 4 ✓) |
-| arm_description | "Participants received no AI assistance." (p. 3 ✓) |
+| arm_description | "No AI assistance" (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "Unexplained AI" |
-| is_baseline | false |
-| control_type | null (p. 3 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 4 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["United States"] (p. 4 ✓) |
-| n_arm | 100 (p. 4 ✓) |
-| arm_description | "Participants received AI recommendations without explanations." (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | "BERT" (p. 4 ✓) |
-| ai_role | "ai_advice" (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Sparse Explanation" |
+| arm_label | "Unexplained AI" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 3 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 4 ✓) |
+| sample_population | "participants from Prolifc" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 100 (p. 4 ✓) |
-| arm_description | "Participants received AI recommendations with sparse feature-based explanations." (p. 3 ✓) |
+| arm_description | "AI recommendations without explanations" (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "BERT" (p. 4 ✓) |
 | ai_role | "ai_advice" (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_use_required | "not_stated" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 3 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Sparse Explanation" |
+| is_baseline | false |
+| control_type | null (p. 3 ✓) |
+| sample_population | "participants from Prolifc" (p. 4 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
+| sample_expertise | "novice" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["United States"] (p. 4 ✓) |
+| n_arm | 100 (p. 4 ✓) |
+| arm_description | "AI recommendations with sparse LIME explanations" (p. 3 ✓) |
+| arm_notes | null |
+| ai_model | "BERT" (p. 4 ✓) |
+| ai_role | "ai_advice" (p. 3 ✓) |
+| ai_use_required | "not_stated" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
 **Arm T2**
@@ -1093,17 +1387,18 @@ Bar chart showing reliance grouped by NFC.
 | arm_label | "Dense Explanation" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 4 ✓) |
+| sample_population | "participants from Prolifc" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
 | sample_expertise | "novice" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United States"] (p. 4 ✓) |
 | n_arm | 100 (p. 4 ✓) |
-| arm_description | "Participants received AI recommendations with dense feature-based explanations." (p. 3 ✓) |
+| arm_description | "AI recommendations with dense LIME explanations" (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "BERT" (p. 4 ✓) |
 | ai_role | "ai_advice" (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_use_required | "not_stated" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
 ### Task T2
@@ -1111,8 +1406,8 @@ Bar chart showing reliance grouped by NFC.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Geography Guessing Task" |
-| task_label | "classification_detection" (p. 6 ✓) |
+| task_name | "Geography Guessing" |
+| task_label | "evaluating_classifying" (p. 6 ✓) |
 | soc_major_group | "not_applicable" (p. 6 ✓) |
 | task_structure | "closed" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
@@ -1123,19 +1418,20 @@ Bar chart showing reliance grouped by NFC.
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "No AI (Control Group)" |
+| arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 8 ✓) |
+| sample_population | "participants from Prolifc" (p. 8 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 100 (p. 8 ✓) |
-| arm_description | "Participants received no AI assistance." (p. 7 ✓) |
+| arm_description | "No AI assistance" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1147,16 +1443,17 @@ Bar chart showing reliance grouped by NFC.
 | arm_label | "Unexplained AI" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 7 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 8 ✓) |
+| sample_population | "participants from Prolifc" (p. 8 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 100 (p. 8 ✓) |
-| arm_description | "Participants received AI recommendations without explanations." (p. 7 ✓) |
+| arm_description | "AI recommendations without explanations" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT 4o" (p. 7 ✓) |
 | ai_role | "ai_advice" (p. 7 ✓) |
+| ai_use_required | "not_stated" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
@@ -1168,109 +1465,104 @@ Bar chart showing reliance grouped by NFC.
 | arm_label | "Text-Based Explanation" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 8 ✓) |
+| sample_population | "participants from Prolifc" (p. 8 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 100 (p. 8 ✓) |
-| arm_description | "Participants received AI recommendations with text-based explanations." (p. 7 ✓) |
+| arm_description | "AI recommendations with textual explanations" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT 4o" (p. 7 ✓) |
 | ai_role | "ai_advice" (p. 7 ✓) |
+| ai_use_required | "not_stated" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
-**Arm C5**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "C5" |
+| arm_id | "T4" |
 | arm_label | "Visual-Based Explanation" |
-| is_baseline | true |
-| control_type | "other_ai" (p. 7 ✓) |
-| sample_population | "U.S. workers from Prolific" (p. 8 ✓) |
+| is_baseline | false |
+| control_type | null (p. 7 ✓) |
+| sample_population | "participants from Prolifc" (p. 8 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 100 (p. 8 ✓) |
-| arm_description | "Participants received AI recommendations with visual-based explanations." (p. 7 ✓) |
+| arm_description | "AI recommendations with visual explanations (blue circles)" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT 4o" (p. 7 ✓) |
 | ai_role | "ai_advice" (p. 7 ✓) |
+| ai_use_required | "not_stated" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
-
-**Arm C6**
-
-| field | value |
-|---|---|
-| arm_id | "C6" |
-| arm_label | "AI Alone" |
-| is_baseline | true |
-| control_type | "ai_alone" (p. 9 ✓) |
-| sample_population | "AI output" (p. 9 ✓) |
-| sample_population_type | "other" [proposed: AI] (p. 9 ✓) |
-| sample_expertise | "not_applicable" (p. 9 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["online, unspecified"] (p. 9 ✓) |
-| n_arm | null (p. 9 ✓) |
-| arm_description | "The AI model predicting without a human." (p. 9 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 4o" (p. 7 ✓) |
-| ai_role | "ai_only" (p. 9 ✓) |
-| is_agentic | false (p. 7 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 9 arm(s), 36 result row(s) (14 reference-arm rows, 30 marked main). Quotes found: 187/187.
+2 task(s), 8 arm(s), 30 result row(s) (12 reference-arm rows, 24 marked main). Quotes found: 164/164.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C2 |  | Task Accuracy | Openness (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 1, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | Openness (Continuous) |  | main | ✓ |  |  |  | -0.0040 | 0.008 | 0.694 | Table 1, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | Openness (Continuous) |  | robustness |  |  |  |  | −0.004 | 0.008 | 0.612 | Table 7, col Estimate, row Interaction |
-| T1 | C2 |  | Task Accuracy | NFC (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | NFC (Continuous) |  | main | ✓ |  |  |  | -0.0316 | 0.015 | 0.017 | Table 2, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | NFC (Continuous) |  | robustness |  |  |  |  | −0.032 | 0.015 | 0.034 | Table 8, col Estimate, row Interaction |
-| T1 | C2 |  | Task Accuracy | Medium NFC |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Task Accuracy | Medium NFC |  | main | ✓ |  |  |  | 1.8 |  |  | text |
-| T1 | C2 |  | Task Accuracy | High NFC |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Task Accuracy | High NFC |  | main | ✓ |  |  |  | 4 |  |  | text |
-| T1 | C2 |  | Task Accuracy | Experience (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | Experience (Continuous) |  | main | ✓ |  |  |  | -0.0116 | 0.009 | 0.103 | Table 3, col Coef., row Interaction |
-| T1 | T2 | C2 | Task Accuracy | Experience (Continuous) |  | robustness |  |  |  |  | −0.012 | 0.009 | 0.205 | Table 9, col Estimate, row Interaction |
-| T1 | C2 |  | Task Accuracy | High vs Not High Experience |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Estimate, row Interaction |
-| T1 | T2 | C2 | Task Accuracy | High vs Not High Experience |  | main | ✓ |  |  |  | −0.060 | 0.028 | 0.036 | Table 10, col Estimate, row Interaction |
-| T2 | C6 |  | Task Accuracy | Full sample |  | reference | ✓ |  | 70.0 |  |  |  |  | text |
-| T2 | C4 | C6 | Task Accuracy | Full sample |  | main | ✓ |  | 71.0 |  |  |  |  | text |
-| T2 | T3 | C6 | Task Accuracy | Full sample |  | main | ✓ |  | 73.7 |  |  |  |  | text |
-| T2 | C5 | C6 | Task Accuracy | Full sample |  | main | ✓ |  | 70.5 |  |  |  |  | text |
-| T2 | C5 |  | Task Accuracy | Openness (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | Openness (Continuous) |  | main | ✓ |  |  |  | -0.0346 | 0.019 | 0.0313 | Table 4, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | Openness (Continuous) |  | robustness |  |  |  |  | −0.035 | 0.019 | 0.063 | Table 11, col Estimate, row Interaction |
-| T2 | C5 |  | Task Accuracy | NFC (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | NFC (Continuous) |  | main | ✓ |  |  |  | 0.0006 | 0.02 | 0.4892 | Table 5, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | NFC (Continuous) |  | robustness |  |  |  |  | 0.001 | 0.02 | 0.978 | Table 12, col Estimate, row Interaction |
-| T2 | C5 |  | Task Accuracy | Experience (Continuous) |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | Experience (Continuous) |  | main | ✓ |  |  |  | 0.0208 | 0.014 | 0.0693 | Table 6, col Coef., row Interaction |
-| T2 | T3 | C5 | Task Accuracy | Experience (Continuous) |  | robustness |  |  |  |  | 0.021 | 0.014 | 0.139 | Table 13, col Estimate, row Interaction |
-| T2 | C5 |  | Task Accuracy | High vs Not High Experience |  | reference | ✓ |  |  |  |  |  |  | Table 14, col Estimate, row Interaction |
-| T2 | T3 | C5 | Task Accuracy | High vs Not High Experience |  | main | ✓ |  |  |  | 0.084 | 0.037 | 0.026 | Table 14, col Estimate, row Interaction |
-| T2 | C4 |  | Subjective Trust | Low NFC |  | reference | ✓ |  |  |  |  |  |  | Figure 20 |
-| T2 | T3 | C4 | Subjective Trust | Low NFC |  | main | ✓ |  |  |  |  |  | 0.0144 | Figure 20 |
-| T2 | C4 |  | Subjective Trust | High Experience |  | reference | ✓ |  |  |  |  |  |  | Figure 19 |
-| T2 | T3 | C4 | Subjective Trust | High Experience |  | main | ✓ |  |  |  |  |  | 0.02268 | Figure 19 |
-| T2 | C4 |  | Reliance | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | C5 | C4 | Reliance | Full sample |  | main | ✓ |  |  |  |  |  | 0.0232 | text |
+| T1 | T1 |  | Accuracy | Medium NFC |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | T1 | Accuracy | Medium NFC |  | main | ✓ |  |  |  | 1.8 |  |  | text |
+| T1 | T1 |  | Accuracy | High NFC |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | T1 | Accuracy | High NFC |  | main | ✓ |  |  |  | 4 |  |  | text |
+| T1 | T1 |  | Accuracy | by Openness score |  | reference | ✓ |  |  |  |  |  |  | Table 1, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by Openness score |  | main | ✓ |  |  |  | -0.0040 | 0.008 | 0.694 | Table 1, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by Openness score |  | robustness |  |  |  |  | −0.004 | 0.008 | 0.612 | Table 7, col Estimate, row Interaction |
+| T1 | T1 |  | Accuracy | by NFC score |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by NFC score |  | main | ✓ |  |  |  | -0.0316 | 0.015 | 0.017 | Table 2, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by NFC score |  | robustness |  |  |  |  | −0.032 | 0.015 | 0.034 | Table 8, col Estimate, row Interaction |
+| T1 | T1 |  | Accuracy | by Experience score |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by Experience score |  | main | ✓ |  |  |  | -0.0116 | 0.009 | 0.103 | Table 3, col Coef., row Interaction |
+| T1 | T2 | T1 | Accuracy | by Experience score |  | robustness |  |  |  |  | −0.012 | 0.009 | 0.205 | Table 9, col Estimate, row Interaction |
+| T1 | T1 |  | Accuracy | High experience vs not-high experience |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Estimate, row Interaction |
+| T1 | T2 | T1 | Accuracy | High experience vs not-high experience |  | main | ✓ |  |  |  | −0.060 | 0.028 | 0.036 | Table 10, col Estimate, row Interaction |
+| T2 | T3 |  | Accuracy | full sample |  | reference | ✓ |  | 73.7 |  |  |  |  | text |
+| T2 | T4 | T3 | Accuracy | full sample |  | main | ✓ |  | 70.5 |  |  |  |  | text |
+| T2 | T3 |  | Accuracy | by Openness score |  | reference | ✓ |  | 0.6674 |  |  |  |  | Table 4, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by Openness score |  | main | ✓ |  |  |  | -0.0346 | 0.019 | 0.0313 | Table 4, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by Openness score |  | robustness |  |  |  |  | −0.035 | 0.019 | 0.063 | Table 11, col Estimate, row Interaction |
+| T2 | T3 |  | Accuracy | by NFC score |  | reference | ✓ |  | 0.7005 |  |  |  |  | Table 5, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by NFC score |  | main | ✓ |  |  |  | 0.0006 | 0.02 | 0.4892 | Table 5, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by NFC score |  | robustness |  |  |  |  | 0.001 | 0.02 | 0.978 | Table 12, col Estimate, row Interaction |
+| T2 | T3 |  | Accuracy | by Experience score |  | reference | ✓ |  | 0.7884 |  |  |  |  | Table 6, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by Experience score |  | main | ✓ |  |  |  | 0.0208 | 0.014 | 0.0693 | Table 6, col Coef., row Interaction |
+| T2 | T4 | T3 | Accuracy | by Experience score |  | robustness |  |  |  |  | 0.021 | 0.014 | 0.139 | Table 13, col Estimate, row Interaction |
+| T2 | T3 |  | Accuracy | High experience vs not-high experience |  | reference | ✓ |  | 0.748 |  |  |  |  | Table 14, col Estimate, row Interaction |
+| T2 | T4 | T3 | Accuracy | High experience vs not-high experience |  | main | ✓ |  |  |  | 0.084 | 0.037 | 0.026 | Table 14, col Estimate, row Interaction |
+| T2 | C4 |  | Reliance | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T4 | C4 | Reliance | full sample |  | main | ✓ |  |  |  |  |  | 0.0232 | text |
 
-### Checks: 0 failing, 52 warnings
+### Checks: 4 failing, 79 warnings
 
-- **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.694 is on the cited page but not in the quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 0.6674 does not appear in its quote
+- **fail** `tasks[1].results[5].stats:mean` number_not_in_quote: mean = 0.7005 does not appear in its quote
+- **fail** `tasks[1].results[8].stats:mean` number_not_in_quote: mean = 0.7884 does not appear in its quote
+- **fail** `tasks[1].results[11].stats:mean` number_not_in_quote: mean = 0.748 does not appear in its quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 186 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 186 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 186 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 186 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 3448 is on the cited page but not in the quote
+- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 3448 is on the cited page but not in the quote
+- **warn** `tasks[1].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 3448 is on the cited page but not in the quote
+- **warn** `tasks[1].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 3448 is on the cited page but not in the quote
+- **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T1']
+- **warn** `tasks[1].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T3']
+- **warn** `estimates[est85_tab4]` number_not_in_source_row: mean_ref = 0.6674 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est85_tab11]` number_not_in_source_row: mean_ref = 0.667 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est86_tab5]` number_not_in_source_row: mean_ref = 0.7005 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est86_tab12]` number_not_in_source_row: mean_ref = 0.701 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est87_tab6]` number_not_in_source_row: mean_ref = 0.7884 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est87_tab13]` number_not_in_source_row: mean_ref = 0.788 is not in the cited row “Interaction” nor its SE row
+- **warn** `estimates[est88_tab14]` number_not_in_source_row: mean_ref = 0.748 is not in the cited row “Interaction” nor its SE row
 - **warn** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Open. Score” of Table 1 carries coefficients but no estimate cites it
 - **info** `exhibits[Table 1].panels[0].rows[2]` exhibit_row_unreferenced: row “Exp. Type” of Table 1 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].rows[1]` exhibit_row_unreferenced: row “NFC Score” of Table 2 carries coefficients but no estimate cites it
@@ -1314,11 +1606,4 @@ Bar chart showing reliance grouped by NFC.
 - **warn** `exhibits[Table 14].panels[0].rows[1]` exhibit_row_unreferenced: row “Experience (Binned)” of Table 14 carries coefficients but no estimate cites it
 - **info** `exhibits[Table 14].panels[0].rows[2]` exhibit_row_unreferenced: row “Treatment” of Table 14 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 14].panels[0].header[3]` exhibit_column_unreferenced: column “LL” of Table 14 is never cited although the panel is in use
-- **warn** `exhibits[Table 14].panels[0].header[4]` exhibit_column_unreferenced: column “UL” of Table 14 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Acc1
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Trust
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Reliance
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on O_Acc2
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Trust
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Reliance
-- **warn** `estimates[E34_1]` p_se_inconsistent: p = 0.0693 but effect/se implies p ≈ 0.137
+- …

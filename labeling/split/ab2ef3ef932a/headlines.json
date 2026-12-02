@@ -3,31 +3,6 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "other",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 8,
-   "headline": "est_5",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 8,
-    "in_tier": 8
-   },
-   "outcome": "O5",
-   "measure": "Time allocated to Data Entry",
-   "horizon": null
-  },
-  {
    "kind": "productivity_time",
    "task": "T1",
    "arm": "T1",
@@ -53,13 +28,13 @@
    "horizon": null
   },
   {
-   "kind": "other",
-   "task": "T2",
-   "arm": "T2",
-   "vs_arm": "C2",
-   "candidates": 2,
-   "headline": "est_16",
-   "rule": "claim",
+   "kind": "task_shift",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 8,
+   "headline": "est_5",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -68,13 +43,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: one claim, not numeric → intro/conclusion give one number",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 8,
+    "in_record": 8,
+    "in_tier": 8
    },
-   "outcome": "O14",
-   "measure": "Auto-Categorization Time Allocation",
+   "outcome": "O5",
+   "measure": "Data Entry",
    "horizon": null
   },
   {
@@ -83,8 +58,8 @@
    "arm": "T2",
    "vs_arm": "C2",
    "candidates": 2,
-   "headline": "est_14",
-   "rule": "claim",
+   "headline": "est_13",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -99,7 +74,32 @@
     "in_tier": 1
    },
    "outcome": "O13",
-   "measure": "Weekly Clients (Field Data)",
+   "measure": "Weekly Clients (Field)",
+   "horizon": null
+  },
+  {
+   "kind": "task_shift",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_15",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O14",
+   "measure": "Auto-Categorization Time Allocation",
    "horizon": null
   },
   {
@@ -124,8 +124,8 @@
     "in_tier": 1
    },
    "outcome": "O15",
-   "measure": "Number of Unique Accounts",
-   "horizon": "Average post-adoption"
+   "measure": "# Unique Accounts",
+   "horizon": null
   },
   {
    "kind": "productivity_time",
@@ -150,16 +150,16 @@
    },
    "outcome": "O16",
    "measure": "Average Days to Record Transactions",
-   "horizon": "Average post-adoption"
+   "horizon": null
   },
   {
-   "kind": "adoption_usage",
+   "kind": "other",
    "task": "T4",
    "arm": "T4",
    "vs_arm": "C4",
    "candidates": 6,
-   "headline": "est_33",
-   "rule": "claim",
+   "headline": "est_31",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -182,108 +182,8 @@
    "task": "T5",
    "arm": "T5",
    "vs_arm": "C5",
-   "candidates": 2,
-   "headline": "est_38",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 10,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "O19",
-   "measure": "Software Utilization (Bank Transaction)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T5",
-   "arm": "T5",
-   "vs_arm": "C5",
-   "candidates": 1,
-   "headline": "est_37",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 2,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O18",
-   "measure": "Auto-Categorization Overall Accuracy",
-   "horizon": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T5",
-   "arm": "T6",
-   "vs_arm": "C6",
-   "candidates": 2,
-   "headline": "est_41",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 10,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "O19",
-   "measure": "Software Utilization (Bank Transaction)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T5",
-   "arm": "T6",
-   "vs_arm": "C6",
-   "candidates": 1,
-   "headline": "est_40",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 2,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O18",
-   "measure": "Auto-Categorization Overall Accuracy",
-   "horizon": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T5",
-   "arm": "T7",
-   "vs_arm": "C7",
    "candidates": 8,
-   "headline": "est_43",
+   "headline": "est_37",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -294,22 +194,22 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 10,
+    "named": 6,
     "in_record": 6,
     "in_tier": 2
    },
-   "outcome": "O20",
-   "measure": "Prepaid Expense Utilization",
+   "outcome": "O18",
+   "measure": "Prepaid-Expense Utilization",
    "horizon": null
   },
   {
    "kind": "productivity_quality",
    "task": "T6",
-   "arm": "T8",
-   "vs_arm": "C8",
+   "arm": "T6",
+   "vs_arm": "C6",
    "candidates": 1,
-   "headline": "est_51",
-   "rule": "claim",
+   "headline": "est_45",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -323,17 +223,17 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O22",
+   "outcome": "O20",
    "measure": "Accuracy",
    "horizon": null
   },
   {
    "kind": "productivity_time",
    "task": "T6",
-   "arm": "T8",
-   "vs_arm": "C8",
+   "arm": "T6",
+   "vs_arm": "C6",
    "candidates": 3,
-   "headline": "est_52",
+   "headline": "est_46",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -348,18 +248,18 @@
     "in_record": 3,
     "in_tier": 3
    },
-   "outcome": "O23",
+   "outcome": "O21",
    "measure": "Duration",
    "horizon": null
   },
   {
-   "kind": "adoption_usage",
+   "kind": "other",
    "task": "T6",
-   "arm": "T9",
-   "vs_arm": "C9",
+   "arm": "T7",
+   "vs_arm": "C7",
    "candidates": 2,
-   "headline": "est_56",
-   "rule": "claim",
+   "headline": "est_49",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -373,27 +273,23 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O26",
+   "outcome": "O24",
    "measure": "Minority Chosen",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_5",
   "est_2",
-  "est_16",
-  "est_14",
+  "est_5",
+  "est_13",
+  "est_15",
   "est_17",
   "est_22",
-  "est_33",
-  "est_38",
+  "est_31",
   "est_37",
-  "est_41",
-  "est_40",
-  "est_43",
-  "est_51",
-  "est_52",
-  "est_56"
+  "est_45",
+  "est_46",
+  "est_49"
  ],
  "excluded": [],
  "ai_alone_units": []

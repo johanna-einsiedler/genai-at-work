@@ -2,15 +2,15 @@
  "record_id": "eac6d9001211",
  "title": "Not Faster, but Better: Generative AI and Teacher Skill in Peru",
  "status": "done",
- "at": "2026-11-17 15:30",
+ "at": "2026-11-30 23:32",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 36413,
-  "output_tokens": 1003,
-  "thinking_tokens": 6718
+  "input_tokens": 38492,
+  "output_tokens": 1095,
+  "thinking_tokens": 10964
  },
- "cost": 0.165478,
+ "cost": 0.221692,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -167,25 +167,25 @@
    "intro_has_number": true,
    "note": "Sentence mixes method and result; method numbers ('one-day', 'eight') are omitted per instructions.",
    "estimate_ids": [
-    "est_e8",
-    "est_e29",
-    "est_e99",
-    "est_e106",
-    "est_e113",
-    "est_e120",
-    "est_e127",
-    "est_e134",
-    "est_e141"
+    "E6_1",
+    "E21_1",
+    "E37_1",
+    "E37_2",
+    "E37_3",
+    "E37_4",
+    "E37_5",
+    "E37_6",
+    "E37_7"
    ],
    "coverage": "exact",
-   "why": "The numbers 20.4 p.p. (over 2.8 percent) and 29.3 p.p. (over 9.6 percent) match exactly the reported effects and reference means for active users (est_e8) and Copilot as the most used AI (est_e29). The null effects on time spent across the seven core tasks are matched by the series of non-significant estimates (est_e99, est_e106, est_e113, est_e120, est_e127, est_e134, est_e141).",
+   "why": "The record perfectly matches the 20.4 percentage point effect over a 2.8% control mean in E6_1 and the 29.3 percentage point effect over a 9.6% control mean in E21_1. Estimates E37_1 through E37_7 confirm the null effects on time saved across all seven tasks.",
    "number_checks": [
     {
      "number": "20.4",
      "value": 20.4,
      "from": "I23",
      "found": "exact",
-     "in": "est_e8",
+     "in": "E6_1",
      "field": "text_quote"
     },
     {
@@ -201,7 +201,7 @@
      "value": 29.3,
      "from": "I23",
      "found": "exact",
-     "in": "est_e29",
+     "in": "E21_1",
      "field": "text_quote"
     },
     {
@@ -209,7 +209,7 @@
      "value": 9.6,
      "from": "I23",
      "found": "exact",
-     "in": "est_e29",
+     "in": "E21_1",
      "field": "text_quote"
     },
     {
@@ -217,7 +217,7 @@
      "value": 7.0,
      "from": "I25",
      "found": "rounded",
-     "in": "est_e127",
+     "in": "E37_5",
      "field": "se"
     }
    ],
@@ -247,55 +247,60 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record does not include outcomes or estimates for prompt quality or evaluation skills, explicitly stating under task T4 that no outcomes or estimands are listed for these measures.",
+   "estimate_ids": [
+    "E46_1",
+    "E47_1",
+    "E56_2",
+    "E56_3"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the rubric score effects as 0.293 and 0.375 rather than exactly 0.29 and 0.38, though it does print the exact 9.9 p.p. and 6.7 p.p. decreases for misjudging AI outputs in E56_2 and E56_3.",
    "number_checks": [
     {
      "number": "0.29",
      "value": 0.29,
      "from": "I28",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E46_1",
+     "field": "effect_reported"
     },
     {
      "number": "5",
      "value": 5.0,
      "from": "I28",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E56_2",
+     "field": "text_quote"
     },
     {
      "number": "0.38",
      "value": 0.38,
      "from": "I28",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E46_1",
+     "field": "text_quote"
     },
     {
      "number": "9.9",
      "value": 9.9,
      "from": "I29",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E56_2",
+     "field": "text_quote"
     },
     {
      "number": "6.7",
      "value": 6.7,
      "from": "I29",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E56_3",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/5",
-   "flag": null
+   "numbers_found": "5/5",
+   "flag": "every stated number printed, but not called exact"
   },
   {
    "id": "A10",
@@ -318,9 +323,16 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record lacks the prompt quality outcomes and any age-based subgroup estimates needed to support this claim.",
+   "estimate_ids": [
+    "E66_1",
+    "E67_1",
+    "E68_1",
+    "E69_1",
+    "E70_1",
+    "E71_1"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms that the above-median age subgroup had lower control means and larger interaction effects, narrowing the gap, but it does not print the specific median age of 54.",
    "number_checks": [
     {
      "number": "54",
@@ -593,215 +605,149 @@
   }
  ],
  "estimates_claimed": {
-  "est_e8": [
+  "E6_1": [
    "A8"
   ],
-  "est_e29": [
+  "E21_1": [
    "A8"
   ],
-  "est_e99": [
+  "E37_1": [
    "A8"
   ],
-  "est_e106": [
+  "E37_2": [
    "A8"
   ],
-  "est_e113": [
+  "E37_3": [
    "A8"
   ],
-  "est_e120": [
+  "E37_4": [
    "A8"
   ],
-  "est_e127": [
+  "E37_5": [
    "A8"
   ],
-  "est_e134": [
+  "E37_6": [
    "A8"
   ],
-  "est_e141": [
+  "E37_7": [
    "A8"
+  ],
+  "E46_1": [
+   "A9"
+  ],
+  "E47_1": [
+   "A9"
+  ],
+  "E56_2": [
+   "A9"
+  ],
+  "E56_3": [
+   "A9"
+  ],
+  "E66_1": [
+   "A10"
+  ],
+  "E67_1": [
+   "A10"
+  ],
+  "E68_1": [
+   "A10"
+  ],
+  "E69_1": [
+   "A10"
+  ],
+  "E70_1": [
+   "A10"
+  ],
+  "E71_1": [
+   "A10"
   ]
  },
  "main_unclaimed": [
-  "est_e1",
-  "est_e2",
-  "est_e3",
-  "est_e4",
-  "est_e5",
-  "est_e6",
-  "est_e7",
-  "est_e9",
-  "est_e10",
-  "est_e11",
-  "est_e12",
-  "est_e13",
-  "est_e14",
-  "est_e15",
-  "est_e16",
-  "est_e17",
-  "est_e18",
-  "est_e19",
-  "est_e20",
-  "est_e21",
-  "est_e22",
-  "est_e23",
-  "est_e24",
-  "est_e25",
-  "est_e26",
-  "est_e27",
-  "est_e28",
-  "est_e30",
-  "est_e31",
-  "est_e32",
-  "est_e33",
-  "est_e34",
-  "est_e35",
-  "est_e36",
-  "est_e37",
-  "est_e38",
-  "est_e39",
-  "est_e40",
-  "est_e41",
-  "est_e42",
-  "est_e43",
-  "est_e44",
-  "est_e45",
-  "est_e46",
-  "est_e47",
-  "est_e48",
-  "est_e49",
-  "est_e50",
-  "est_e51",
-  "est_e52",
-  "est_e53",
-  "est_e54",
-  "est_e55",
-  "est_e56",
-  "est_e57",
-  "est_e58",
-  "est_e59",
-  "est_e60",
-  "est_e61",
-  "est_e62",
-  "est_e63",
-  "est_e64",
-  "est_e65",
-  "est_e66",
-  "est_e67",
-  "est_e68",
-  "est_e69",
-  "est_e70",
-  "est_e71",
-  "est_e72",
-  "est_e73",
-  "est_e74",
-  "est_e75",
-  "est_e76",
-  "est_e77",
-  "est_e78",
-  "est_e79",
-  "est_e80",
-  "est_e81",
-  "est_e82",
-  "est_e83",
-  "est_e84",
-  "est_e85",
-  "est_e86",
-  "est_e87",
-  "est_e88",
-  "est_e89",
-  "est_e90",
-  "est_e91",
-  "est_e92",
-  "est_e93",
-  "est_e94",
-  "est_e95",
-  "est_e96",
-  "est_e97",
-  "est_e98",
-  "est_e100",
-  "est_e101",
-  "est_e102",
-  "est_e103",
-  "est_e104",
-  "est_e105",
-  "est_e107",
-  "est_e108",
-  "est_e109",
-  "est_e110",
-  "est_e111",
-  "est_e112",
-  "est_e114",
-  "est_e115",
-  "est_e116",
-  "est_e117",
-  "est_e118",
-  "est_e119",
-  "est_e121",
-  "est_e122",
-  "est_e123",
-  "est_e124",
-  "est_e125",
-  "est_e126",
-  "est_e128",
-  "est_e129",
-  "est_e130",
-  "est_e131",
-  "est_e132",
-  "est_e133",
-  "est_e135",
-  "est_e136",
-  "est_e137",
-  "est_e138",
-  "est_e139",
-  "est_e140",
-  "est_e142",
-  "est_e143",
-  "est_e144",
-  "est_e145",
-  "est_e146",
-  "est_e147",
-  "est_e148",
-  "est_e149",
-  "est_e150",
-  "est_e151",
-  "est_e152",
-  "est_e153",
-  "est_e154",
-  "est_e155",
-  "est_e156",
-  "est_e157",
-  "est_e158",
-  "est_e159",
-  "est_e160",
-  "e161_1",
-  "e162_1",
-  "e163_1",
-  "e164_1",
-  "e165_1",
-  "e166_1",
-  "e167_1",
-  "e168_1",
-  "e169_1",
-  "e170_1",
-  "e171_1",
-  "e172_1",
-  "e173_1",
-  "e174_1",
-  "e175_1",
-  "e176_1",
-  "e177_1",
-  "e178_1",
-  "e179_1",
-  "e180_1",
-  "e181_1",
-  "e182_1",
-  "e183_1",
-  "e184_1",
-  "e185_1",
-  "e186_1",
-  "e187_1",
-  "e188_1",
-  "e189_1"
+  "E1_1",
+  "E11_1",
+  "E16_1",
+  "E26_1",
+  "E31_1",
+  "E2_1",
+  "E7_1",
+  "E12_1",
+  "E17_1",
+  "E22_1",
+  "E27_1",
+  "E32_1",
+  "E3_1",
+  "E8_1",
+  "E13_1",
+  "E18_1",
+  "E23_1",
+  "E28_1",
+  "E33_1",
+  "E4_1",
+  "E9_1",
+  "E14_1",
+  "E19_1",
+  "E24_1",
+  "E29_1",
+  "E34_1",
+  "E5_1",
+  "E10_1",
+  "E15_1",
+  "E20_1",
+  "E25_1",
+  "E30_1",
+  "E35_1",
+  "E36_1",
+  "E36_2",
+  "E36_3",
+  "E36_4",
+  "E36_5",
+  "E36_6",
+  "E36_7",
+  "E38_1",
+  "E38_2",
+  "E38_3",
+  "E38_4",
+  "E38_5",
+  "E38_6",
+  "E38_7",
+  "E39_1",
+  "E39_2",
+  "E39_3",
+  "E39_4",
+  "E39_5",
+  "E39_6",
+  "E39_7",
+  "E40_1",
+  "E40_2",
+  "E40_3",
+  "E40_4",
+  "E40_5",
+  "E40_6",
+  "E40_7",
+  "E41_1",
+  "E42_1",
+  "E43_1",
+  "E44_1",
+  "E45_1",
+  "E48_1",
+  "E49_1",
+  "E50_1",
+  "E51_1",
+  "E52_1",
+  "E53_1",
+  "E54_1",
+  "E55_1",
+  "E56_1",
+  "E57_1",
+  "E58_1",
+  "E59_1",
+  "E60_1",
+  "E61_1",
+  "E62_1",
+  "E63_1",
+  "E64_1",
+  "E65_1"
  ],
  "counts": {
   "sentences": 11,
@@ -812,9 +758,9 @@
   "restated": 3,
   "exact": 1,
   "consistent": 0,
-  "partial": 0,
-  "none": 2,
+  "partial": 2,
+  "none": 0,
   "numbers_stated": 12,
-  "numbers_found": 4
+  "numbers_found": 9
  }
 }

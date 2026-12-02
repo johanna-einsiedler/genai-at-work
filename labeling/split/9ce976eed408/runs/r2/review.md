@@ -1,6 +1,6 @@
 # Split extraction, a trial — A Pragmatic Randomized Trial of an EHR-Integrated Generative AI Chart Summarization Tool for Ambulatory Clinicians (9ce976eed408)
 
-Four passes run 2026-11-17 11:54 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 34,071 input and 9,543 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:34 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 37,780 input and 12,999 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,69 +8,85 @@ Four passes run 2026-11-17 11:54 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Ambulatory clinical practice and pre-charting | Outpatient clinicians conducted their usual ambulatory clinical practice and pre-charting over a 90-day period, with the intervention group receiving access to an AI chart summarization tool. | 284 outpatient clinicians across forty-two specialties | p. 3 ✓ “284 outpatient clinicians across forty-8 two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days” |
+| T1 | EHR-Integrated Generative AI Chart Summarization | Ambulatory clinicians used Epic's outpatient chart summarization tool or usual care over a 90-day period. | Ambulatory physicians and advanced practice providers | p. 3 ✓ “In this pragmatic RCT at a single academic health system, 284 outpatient clinicians across forty-two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care control arm” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Usual care control | Usual clinical practice without the chart summarization tool | Outpatient clinicians | 142 | p. 23 ✓ “Intervention (N=142) \| Control (N=142)” | p. 3 ✓ “were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days” |
-| C2 | T1 | yes | none | Descriptive reference | No comparison (single arm descriptive statistic) | Intervention arm clinicians |  |  | p. 3 ✓ “Descriptive statistics included interaction and usage of the tool.” |
-| T1 | T1 |  |  | Generative AI chart summarization tool | Optional access to an EHR-integrated AI chart summarization tool (Outpatient Insights) that automatically generates summaries of recent clinical notes. | Outpatient clinicians | 142 | p. 23 ✓ “Intervention (N=142) \| Control (N=142)” | p. 7 ✓ “Intervention arm participants continued usual clinical practice with optional access to the tool, 9 presented in an easily accessible sidebar in the patient’s chart” |
+| C | T1 | yes | no_ai_concurrent | Control | usual-care control arm | ambulatory physicians and advanced practice providers | 142 | p. 23 ✓ “Control (N=142)” | p. 6 ✓ “Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group over a 90-day period from midnight of February 23 to May 23, 2026.” |
+| T1 | T1 |  |  | Intervention | Epic's outpatient chart summarization tool | ambulatory physicians and advanced practice providers | 142 | p. 23 ✓ “Intervention (N=142)” | p. 7 ✓ “Intervention arm participants continued usual clinical practice with optional access to the tool, presented in an easily accessible sidebar in the patient’s chart.” |
+| C2 | T1 | yes | none | No comparison | No comparison group, descriptive of the intervention arm. | ambulatory physicians and advanced practice providers |  |  | p. 3 ✓ “Descriptive statistics included interaction and usage of the tool. Of 74,474 AI chart summaries generated, 14.2% were interacted with by a clinician” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Physician task load (PTL) | 0-400 scale | down | subjective |  | other | worker | survey | p. 8 ✓ “The prespecified primary outcome was physician task load (PTL), adapted from the validated 4 NASA Task Load Index and administered with items framed to the pre-charting context” |
-| O2 | Modified total chart time per encounter | seconds/encounter | down | performance | duration | productivity_time | worker | EHR data | p. 8 ✓ “Modified total chart time per encounter, 18 derived from the User Action Log (UAL) within Caboodle (Epic's enterprise data warehouse), 19 quantified the time clinicians spent reviewing patient charts” |
-| O3 | Time outside scheduled hours | minutes/day | down | performance | duration | productivity_time | worker | EHR data | p. 9 ✓ “Signal metric “time outside scheduled hours” was captured to account for pre-charting that 1 occurs outside of a clinician’s clinical hours” |
-| O4 | PFI: professional fulfillment | 0-4 scale | up | subjective |  | secondary_outcome | worker | survey | p. 8 ✓ “The Professional Fulfilment Index (PFI) assesses professional fulfillment and overall burnout (0-13 4 scale” |
-| O5 | PFI: work exhaustion | 0-4 scale | down | subjective |  | secondary_outcome | worker | survey | p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02” |
-| O6 | PFI: interpersonal disengagement | 0-4 scale | down | subjective |  | secondary_outcome | worker | survey | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero” |
-| O7 | PFI: overall burnout | 0-4 scale | down | subjective |  | secondary_outcome | worker | survey | p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01” |
-| O8 | Feel that pre-charting was efficient and effective | 5-point scale | up | subjective |  | secondary_outcome | worker | survey | p. 8 ✓ “Three additional post-study novel survey 15 items, each rated on a five-point Likert scale, assessed clinicians' perceptions of their pre-16 charting effectiveness” |
-| O9 | Feel well-prepared for visits | 5-point scale | up | subjective |  | secondary_outcome | worker | survey | p. 8 ✓ “Three additional post-study novel survey 15 items, each rated on a five-point Likert scale, assessed clinicians' perceptions of their pre-16 charting effectiveness” |
-| O10 | Pre-charting prevents lookup | 5-point scale | up | subjective |  | secondary_outcome | worker | survey | p. 8 ✓ “Three additional post-study novel survey 15 items, each rated on a five-point Likert scale, assessed clinicians' perceptions of their pre-16 charting effectiveness” |
-| O11 | Proportion of generated summaries interacted with | percentage | up | behaviour |  | adoption_usage | worker | EHR logs | p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3” |
-| O12 | Proportion of clinicians using the tool at least once per month | percentage | up | behaviour |  | adoption_usage | worker | EHR logs | p. 11 ✓ “The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined” |
-| O13 | Copy rate among interacted-with summaries | percentage | up | behaviour |  | adoption_usage | worker | EHR logs | p. 11 ✓ “The copy rate among interacted-with 13 summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 14 3” |
-| O14 | System usability scale (SUS) | 0-100 score | up | subjective |  | secondary_outcome | worker | survey | p. 9 ✓ “The SUS’s 10-item questionnaire evaluated how comfortable clinicians 5 were using the tool” |
-| O15 | Net promoter score (NPS) | score (-100 to 100) | up | subjective |  | secondary_outcome | worker | survey | p. 9 ✓ “The NPS 6 summarizes consumer satisfaction using a single question asking respondents how likely they are 7 to recommend the tool” |
-| O16 | Perceived frequency of bias | 5-point scale | down | subjective |  | secondary_outcome | worker | survey | p. 9 ✓ “The post-study survey also assessed prespecified safety-related topics using five-point Likert 11 items, including clinician-perceived frequency of clinically significant inaccuracies and biases” |
-| O17 | Perceived frequency of clinically significant inaccuracy | 5-point scale | down | subjective |  | secondary_outcome | worker | survey | p. 9 ✓ “The post-study survey also assessed prespecified safety-related topics using five-point Likert 11 items, including clinician-perceived frequency of clinically significant inaccuracies and biases” |
-| O18 | Frequency of needing to verify summary contents | percentage / 5-point scale | down | subjective |  | secondary_outcome | worker | survey | p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) 11 reported needing to verify summary contents never or rarely” |
+| O1 | Physician task load (PTL) | 0-400 scale | down | subjective |  | secondary_outcome | worker | adapted from the validated NASA Task Load Index and administered with items framed to the pre-charting context | p. 8 ✓ “The prespecified primary outcome was physician task load (PTL), adapted from the validated NASA Task Load Index and administered with items framed to the pre-charting context” |
+| O2 | Modified total chart time per encounter | seconds | down | performance | duration | productivity_time | worker | derived from the User Action Log (UAL) within Caboodle (Epic's enterprise data warehouse), quantified the time clinicians spent reviewing patient charts prior to the end of an encounter | p. 8 ✓ “Modified total chart time per encounter, derived from the User Action Log (UAL) within Caboodle (Epic's enterprise data warehouse), quantified the time clinicians spent reviewing patient charts” |
+| O3 | Time outside scheduled hours | minutes/day | down | performance | duration | productivity_time | worker | Epic Signal metric “time outside scheduled hours” was captured to account for pre-charting that occurs outside of a clinician’s clinical hours | p. 8 ✓ “The Epic Signal metric “time outside scheduled hours” was captured to account for pre-charting that occurs outside of a clinician’s clinical hours.” |
+| O4 | PFI: professional fulfillment | 0-4 scale | up | subjective |  | secondary_outcome | worker | The Professional Fulfilment Index (PFI) assesses professional fulfillment and overall burnout | p. 8 ✓ “The Professional Fulfilment Index (PFI) assesses professional fulfillment and overall burnout (0-4 scale, where higher scores for professional fulfillment indicate higher professional fulfilment” |
+| O5 | PFI: work exhaustion | 0-4 scale | down | subjective |  | secondary_outcome | worker | work exhaustion subscale of the PFI | p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” |
+| O6 | PFI: interpersonal disengagement | 0-4 scale | down | subjective |  | secondary_outcome | worker | interpersonal disengagement subscale of the PFI | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, but the CI included zero (-0.15; 95% CI, -0.34 to 0.05).” |
+| O7 | PFI: overall burnout | 0-4 scale | down | subjective |  | secondary_outcome | worker | overall burnout measured by PFI | p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” |
+| O8 | Feel that pre-charting was efficient and effective | 5-point scale | up | subjective |  | secondary_outcome | worker | agreement that pre-charting was efficient and effective | p. 12 ✓ “and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 0.51).” |
+| O9 | Feel well-prepared for visits | 5-point scale | up | subjective |  | secondary_outcome | worker | feeling well-prepared for visits | p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the null, with adjusted differences of -0.04 for feeling well-prepared for visits” |
+| O10 | Pre-charting prevents lookup | 5-point scale | up | subjective |  | secondary_outcome | worker | agreement that pre-charting prevents lookup during visits | p. 12 ✓ “-0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 0.08)” |
+| O11 | Summaries interacted with | % | up | behaviour |  | adoption_usage | worker | defined as manual generation or an auto-generated summary with recorded clinician interaction | p. 11 ✓ “A total of 74,474 summaries were generated across the trial, of which 10,591 (14.2%) were interacted with by a clinician” |
+| O12 | Clinicians using tool at least once | % | up | behaviour |  | adoption_usage | worker | proportion of intervention-arm clinicians who used the tool at least once during each month | p. 11 ✓ “The proportion of intervention-arm clinicians who used the tool at least once during each month declined from 88.7% (95% CI, 82.5 to 92.9) in month 1” |
+| O13 | Copy rate among summaries interacted with | % | up | behaviour |  | adoption_usage | worker | interacted-with summaries that had content copied into the clinical note | p. 11 ✓ “Of the 10,591 interacted-with summaries, 2,376 (22.4%) had content copied into the clinical note.” |
+| O14 | Manually generated summaries | % | neutral | behaviour |  | adoption_usage | worker | manually generated summaries | p. 11 ✓ “Interacted-with summaries comprised 7,120 manually generated summaries (9.6% of generated) and 3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” |
+| O15 | Auto-generated summaries with recorded clinician interaction | % | neutral | behaviour |  | adoption_usage | worker | auto-generated summaries with recorded clinician interaction | p. 11 ✓ “3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” |
+| O16 | System Usability Scale (SUS) | 0-100 scale | up | subjective |  | secondary_outcome | worker | The SUS’s 10-item questionnaire evaluated how comfortable clinicians were using the tool | p. 9 ✓ “The SUS’s 10-item questionnaire evaluated how comfortable clinicians were using the tool (0-100 scale, score less than 50 suggests poor usability).” |
+| O17 | Net Promoter Score (NPS) | -100 to 100 | up | subjective |  | secondary_outcome | worker | percentage of promoters minus percentage of detractors | p. 9 ✓ “The NPS summarizes consumer satisfaction using a single question asking respondents how likely they are to recommend the tool, classifying them as detractors” |
+| O18 | Clinician-perceived frequency of bias | 1-5 scale | down | subjective |  | secondary_outcome | worker | five-point Likert items, including clinician-perceived frequency of clinically significant inaccuracies and biases | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6%” |
+| O19 | Clinician-perceived frequency of clinically significant inaccuracy | 1-5 scale | down | subjective |  | secondary_outcome | worker | clinician-perceived frequency of clinically significant inaccuracies | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6%” |
+| O20 | Frequency of needing to verify summary contents | 1-5 scale | down | subjective |  | secondary_outcome | worker | verification frequency item | p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) reported needing to verify summary contents never or rarely, 51 (43.2%) reported sometimes” |
+| O21 | Contexts in which the tool was most useful | count of selections | neutral | subjective |  | secondary_outcome | worker | ask to identify the contexts in which the summarization tool was most useful (up to two selections permitted) | p. 13 ✓ “clinicians most frequently selected medically complex patients (63 selections) and visits with new patients (61), with fewer selections for visits with established patients (28)” |
+| O22 | Qualitative Categories of Concerns | count of clinicians | neutral | subjective |  | secondary_outcome | worker | open-response post-study survey item... categorized into mutually exclusive content categories | p. 13 ✓ “In the post-intervention survey free-text item, 52 of 91 interpretable responses (57.1%) reported at least one concern (Table 3).” |
+| O23 | In-tool feedback submissions | count of submissions | neutral | subjective |  | secondary_outcome | worker | unsolicited feedback submitted through the tool's embedded feedback mechanism | p. 13 ✓ “In-tool feedback submissions entered by clinicians at the time of encounter (n=72) most commonly cited inaccurate information (30 of 72 [41.7%])” |
+| O24 | Adverse patient safety events or near-misses | count | down | performance | error_count | productivity_quality | output | occurrence of adverse events or near misses | p. 14 ✓ “Flagged omissions included clinically significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses or new hilar masses) and recent hospital admissions. No adverse patient safety events or near-misses were reported.” |
+| O25 | System Usability Scale (SUS) item-level distributions | Likert | neutral | subjective |  | secondary_outcome | worker | Diverging stacked bars of intervention-arm clinician responses to tool-specific frequency items | p. 12 ✓ “Item-level distributions for the SUS, tool-specific frequency items, and NPS are shown in Figure 3.” |
+| O26 | Proportion of clinicians meeting the criterion for burnout | % | down | subjective |  | secondary_outcome | worker | proportion of clinicians meeting the criterion for burnout (overall burnout ≥ 1.33) | p. 12 ✓ “The proportion of clinicians meeting the criterion for burnout (overall burnout ≥ 1.33) rose from 41.5% to 55.6% in the control arm” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Physician task load (PTL), for full sample, at Follow-up | p. 11 ✓ “The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2” |
-| E2 | T1 | T1 vs C | O2 | full sample | Learning curve (month 1) | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Modified total chart time per encounter, for full sample, at Learning curve (month 1) | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6” |
-| E3 | T1 | T1 vs C | O2 | full sample | Steady state (months 2 to 3) | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Modified total chart time per encounter, for full sample, at Steady state (months 2 to 3) | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6” |
-| E4 | T1 | T1 vs C | O3 | full sample | Learning curve (month 1) | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Time outside scheduled hours, for full sample, at Learning curve (month 1) | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2” |
-| E5 | T1 | T1 vs C | O3 | full sample | Steady state (months 2 to 3) | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Time outside scheduled hours, for full sample, at Steady state (months 2 to 3) | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2” |
-| E6 | T1 | T1 vs C | O4 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on PFI: professional fulfillment, for full sample, at Follow-up | p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25” |
-| E7 | T1 | T1 vs C | O5 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on PFI: work exhaustion, for full sample, at Follow-up | p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02” |
-| E8 | T1 | T1 vs C | O6 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on PFI: interpersonal disengagement, for full sample, at Follow-up | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05” |
-| E9 | T1 | T1 vs C | O7 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on PFI: overall burnout, for full sample, at Follow-up | p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02” |
-| E10 | T1 | T1 vs C | O8 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Feel that pre-charting was efficient and effective, for full sample, at Follow-up | p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the null, with adjusted differences of ... +0.20 for agreement that pre-charting was efficient and effective” |
-| E11 | T1 | T1 vs C | O9 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Feel well-prepared for visits, for full sample, at Follow-up | p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the 9 null, with adjusted differences of -0.04 for feeling well-prepared for visits” |
-| E12 | T1 | T1 vs C | O10 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Pre-charting prevents lookup, for full sample, at Follow-up | p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the null, with adjusted differences of ... -0.13 for agreement that pre-charting prevents lookup during visits” |
-| E13 | T1 | T1 vs C2 | O11 | full sample | Month 1 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 1 | p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3” |
-| E14 | T1 | T1 vs C2 | O11 | full sample | Month 2 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 2 | p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3” |
-| E15 | T1 | T1 vs C2 | O11 | full sample | Month 3 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 3 | p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3” |
-| E16 | T1 | T1 vs C2 | O12 | full sample | Month 1 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 1 | p. 11 ✓ “The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined from 10 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5% (95% CI, 69.9 to 83.6) in month 2 and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3” |
-| E17 | T1 | T1 vs C2 | O12 | full sample | Month 2 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 2 | p. 11 ✓ “The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined from 10 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5% (95% CI, 69.9 to 83.6) in month 2 and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3” |
-| E18 | T1 | T1 vs C2 | O12 | full sample | Month 3 | other |  | Figure 2 | In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 3 | p. 11 ✓ “The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined from 10 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5% (95% CI, 69.9 to 83.6) in month 2 and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3” |
-| E19 | T1 | T1 vs C2 | O13 | full sample | Month 1 | other |  | Figure 2 | In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 1 | p. 11 ✓ “The copy rate among interacted-with 13 summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 14 3” |
-| E20 | T1 | T1 vs C2 | O13 | full sample | Month 2 | other |  | Figure 2 | In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 2 | p. 11 ✓ “The copy rate among interacted-with 13 summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 14 3” |
-| E21 | T1 | T1 vs C2 | O13 | full sample | Month 3 | other |  | Figure 2 | In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 3 | p. 11 ✓ “The copy rate among interacted-with 13 summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 14 3” |
-| E22 | T1 | T1 vs C2 | O14 | full sample |  | other |  | Figure 3 | In T1, T1 versus C2 on System usability scale (SUS), for full sample | p. 12 ✓ “The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).” |
-| E23 | T1 | T1 vs C2 | O15 | full sample |  | other |  | Figure 3 | In T1, T1 versus C2 on Net promoter score (NPS), for full sample | p. 13 ✓ “For NPS, 118 clinicians responded ... yielding an NPS of -22.” |
-| E24 | T1 | T1 vs C2 | O16 | full sample |  | other |  | Figure 3 | In T1, T1 versus C2 on Perceived frequency of bias, for full sample | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always” |
-| E25 | T1 | T1 vs C2 | O17 | full sample |  | other |  | Figure 3 | In T1, T1 versus C2 on Perceived frequency of clinically significant inaccuracy, for full sample | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians... and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 2 to 3]).” |
-| E26 | T1 | T1 vs C2 | O18 | full sample |  | other |  | Figure 3 | In T1, T1 versus C2 on Frequency of needing to verify summary contents, for full sample | p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) 11 reported needing to verify summary contents never or rarely” |
+| E1 | T1 | T1 vs C | O1 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Physician task load (PTL), at Follow-up. | p. 11 ✓ “The adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) (Table 2).” |
+| E2 | T1 | T1 vs C | O2 | full sample | Learning curve (month 1) | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Modified total chart time per encounter, at Learning curve (month 1). | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -19.0 to 16.6).” |
+| E3 | T1 | T1 vs C | O2 | full sample | Steady state (months 2 to 3) | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Modified total chart time per encounter, at Steady state (months 2 to 3). | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -19.0 to 16.6).” |
+| E4 | T1 | T1 vs C | O3 | full sample | Learning curve (month 1) | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Time outside scheduled hours, at Learning curve (month 1). | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady state (95% CI, -7.6 to 7.2).” |
+| E5 | T1 | T1 vs C | O3 | full sample | Steady state (months 2 to 3) | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Time outside scheduled hours, at Steady state (months 2 to 3). | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady state (95% CI, -7.6 to 7.2).” |
+| E6 | T1 | T1 vs C | O4 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: professional fulfillment, at Follow-up. | p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted difference, +0.04; 95% CI, -0.16 to 0.25).” |
+| E7 | T1 | T1 vs C | O5 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: work exhaustion, at Follow-up. | p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” |
+| E8 | T1 | T1 vs C | O6 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: interpersonal disengagement, at Follow-up. | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, but the CI included zero (-0.15; 95% CI, -0.34 to 0.05).” |
+| E9 | T1 | T1 vs C | O7 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: overall burnout, at Follow-up. | p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” |
+| E10 | T1 | T1 vs C | O8 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Feel that pre-charting was efficient and effective, at Follow-up. | p. 12 ✓ “and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 0.51).” |
+| E11 | T1 | T1 vs C | O9 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Feel well-prepared for visits, at Follow-up. | p. 12 ✓ “-0.04 for feeling well-prepared for visits (95% CI, -0.33 to 0.25)” |
+| E12 | T1 | T1 vs C | O10 | full sample | Follow-up | ai_vs_no_ai |  | Table 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Pre-charting prevents lookup, at Follow-up. | p. 12 ✓ “-0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 0.08)” |
+| E13 | T1 | T1 vs C2 | O11 | full sample | month 1 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 1. | p. 11 ✓ “The proportion of generated summaries interacted with declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3.” |
+| E14 | T1 | T1 vs C2 | O11 | full sample | month 2 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 2. | p. 11 ✓ “The proportion of generated summaries interacted with declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3.” |
+| E15 | T1 | T1 vs C2 | O11 | full sample | month 3 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 3. | p. 11 ✓ “The proportion of generated summaries interacted with declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3.” |
+| E16 | T1 | T1 vs C2 | O12 | full sample | month 1 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 1. | p. 11 ✓ “The proportion of intervention-arm clinicians who used the tool at least once during each month declined from 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5%” |
+| E17 | T1 | T1 vs C2 | O12 | full sample | month 2 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 2. | p. 11 ✓ “The proportion of intervention-arm clinicians who used the tool at least once during each month declined from 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5%” |
+| E18 | T1 | T1 vs C2 | O12 | full sample | month 3 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 3. | p. 11 ✓ “The proportion of intervention-arm clinicians who used the tool at least once during each month declined from 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5%” |
+| E19 | T1 | T1 vs C2 | O13 | full sample | month 1 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 1. | p. 11 ✓ “The copy rate among interacted-with summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 3 (Figure 2C).” |
+| E20 | T1 | T1 vs C2 | O13 | full sample | month 2 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 2. | p. 11 ✓ “The copy rate among interacted-with summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 3 (Figure 2C).” |
+| E21 | T1 | T1 vs C2 | O13 | full sample | month 3 | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 3. | p. 11 ✓ “The copy rate among interacted-with summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 3 (Figure 2C).” |
+| E22 | T1 | T1 vs C2 | O14 | full sample |  | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Manually generated summaries. | p. 11 ✓ “Interacted-with summaries comprised 7,120 manually generated summaries (9.6% of generated) and 3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” |
+| E23 | T1 | T1 vs C2 | O15 | full sample |  | other |  | Figure 2 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Auto-generated summaries with recorded clinician interaction. | p. 11 ✓ “Interacted-with summaries comprised 7,120 manually generated summaries (9.6% of generated) and 3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” |
+| E24 | T1 | T1 vs C2 | O16 | full sample | Follow-up | other |  |  | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on System Usability Scale (SUS), at Follow-up. | p. 12 ✓ “The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).” |
+| E25 | T1 | T1 vs C2 | O17 | full sample | Follow-up | other |  | Figure 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Net Promoter Score (NPS), at Follow-up. | p. 13 ✓ “118 clinicians responded: 57 (48.3%) were classified as detractors (score 0 to 6), 30 (25.4%) as passives (7 to 8), and 31 (26.3%) as promoters (9 to 10), yielding an NPS of -22.” |
+| E26 | T1 | T1 vs C2 | O18 | full sample | Follow-up | other |  | Figure 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinician-perceived frequency of bias, at Follow-up. | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6%” |
+| E27 | T1 | T1 vs C2 | O19 | full sample | Follow-up | other |  | Figure 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinician-perceived frequency of clinically significant inaccuracy, at Follow-up. | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6%” |
+| E28 | T1 | T1 vs C2 | O20 | full sample | Follow-up | other |  | Figure 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Frequency of needing to verify summary contents, at Follow-up. | p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) reported needing to verify summary contents never or rarely, 51 (43.2%) reported sometimes” |
+| E29 | T1 | T1 vs C2 | O21 | full sample | Follow-up | other |  | Figure S1 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Contexts in which the tool was most useful, at Follow-up. | p. 13 ✓ “clinicians most frequently selected medically complex patients (63 selections) and visits with new patients (61), with fewer selections for visits with established patients (28)” |
+| E30 | T1 | T1 vs C2 | O22 | full sample | Follow-up | other |  | Table 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Qualitative Categories of Concerns, at Follow-up. | p. 13 ✓ “The most frequently coded category was tool limitations (18 of 52), most often referring to the inability to summarize discrete data such as laboratory or imaging results” |
+| E31 | T1 | T1 vs C2 | O23 | full sample |  | other |  |  | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on In-tool feedback submissions. | p. 13 ✓ “In-tool feedback submissions entered by clinicians at the time of encounter (n=72) most commonly cited inaccurate information (30 of 72 [41.7%]) and tool limitations” |
+| E32 | T1 | T1 vs C2 | O24 | full sample |  | other |  |  | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Adverse patient safety events or near-misses. | p. 14 ✓ “Flagged omissions included clinically significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses or new hilar masses) and recent hospital admissions. No adverse patient safety events or near-misses were reported.” |
+| E33 | T1 | T1 vs C2 | O25 | full sample | Follow-up | other |  | Figure 3 | In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on System Usability Scale (SUS) item-level distributions, at Follow-up. | p. 12 ✓ “Item-level distributions for the SUS, tool-specific frequency items, and NPS are shown in Figure 3.” |
+| E34 | T1 | T1 vs C | O26 | full sample | Follow-up | ai_vs_no_ai |  |  | In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Proportion of clinicians meeting the criterion for burnout, at Follow-up. | p. 12 ✓ “The proportion of clinicians meeting the criterion for burnout (overall burnout ≥ 1.33) rose from 41.5% to 55.6% in the control arm and from 42.3% to 44.9% in the intervention arm.” |
 
 ## b. The exhibits as printed
 
@@ -241,267 +257,323 @@ Numbers found on the page: 5/5.
 
 ### Numbers stated in the text
 
-- p. 6 ✓ “Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group 7 over a 90-day period from midnight of February 23 to May 23, 2026” — Sample size and study duration
-- p. 6 ✓ “The intervention window was 15 divided into three monthly periods for utilization analyses: month 1 (February 23 to March 21, 16 2026), month 2 (March 22 to April 18, 2026), and month 3 (April 19 to May 23, 2026” — Study period divisions
-- p. 7 ✓ “Of 404 clinicians who expressed interest, 120 were excluded because they already had access to 6 the tool (n=8), did not complete the baseline survey (n=105), or were ineligible (n=7) (Figure 1” — Participant exclusion reasons
+- p. 6 ✓ “Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group over a 90-day period from midnight of February 23 to May 23, 2026.” — Sample size and study duration
+- p. 6 ✓ “The intervention window was divided into three monthly periods for utilization analyses: month 1 (February 23 to March 21, 2026), month 2 (March 22 to April 18, 2026), and month 3 (April 19 to May 23, 2026).” — Study period divisions
+- p. 7 ✓ “Of 404 clinicians who expressed interest, 120 were excluded because they already had access to the tool (n=8), did not complete the baseline survey (n=105), or were ineligible (n=7) (Figure 1).” — Participant exclusion reasons
 - p. 10 ✓ “A total of 284 clinicians were enrolled (Table 1).” — Total enrolled clinicians
-- p. 10 ✓ “Approximately half of clinicians in both arms 18 were 35 to 44 years old (46.5% intervention, 50.7% control), and 83.1% of the intervention arm 19 and 83.2% of the control arm held an active ambient AI scribe license” — Clinician demographics and AI scribe access
-- p. 10 ✓ “The post-study survey 20 was completed by 119 of 142 (83.8%) intervention-arm clinicians and 118 of 142 (83.1%) 21 control-arm clinicians” — Survey completion rates
-- p. 11 ✓ “A total of 74,474 summaries were generated across the trial, of which 10,591 (14.2%) were 4 interacted with by a clinician (defined as manual generation or an auto-generated summary with 5 recorded clinician interaction; Figure 2A” — Total summaries generated and interacted with
-- p. 11 ✓ “Interacted-with summaries comprised 7,120 manually 6 generated summaries (9.6% of generated) and 3,471 auto-generated summaries with recorded 7 clinician interaction (4.7% of generated” — Breakdown of interacted-with summaries
-- p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3” — Decline in summary interactions over time
-- p. 11 ✓ “The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined from 10 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5% (95% CI, 69.9 to 83.6) in month 2 and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3 (Figure 2B” — Decline in tool usage among clinicians
-- p. 11 ✓ “Of the 10,591 interacted-with summaries, 2,376 12 (22.4%) had content copied into the clinical note” — Content copy rate from summaries
-- p. 11 ✓ “The copy rate among interacted-with 13 summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 14 3 (Figure 2C” — Increase in copy rate over time
-- p. 11 ✓ “Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm” — Physician task load changes
-- p. 11 ✓ “The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2” — Adjusted difference in physician task load
-- p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25” — Professional fulfillment outcome
-- p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02” — Burnout and work exhaustion outcomes
-- p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05” — Interpersonal disengagement outcome
-- p. 12 ✓ “The proportion of clinicians meeting the 5 criterion for burnout (overall burnout ≥ 1.33) rose from 41.5% to 55.6% in the control arm and 6 from 42.3% to 44.9% in the intervention arm” — Proportion of clinicians meeting burnout criterion
-- p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the 9 null, with adjusted differences of -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25), -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08), and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0” — Pre-charting perceptions outcomes
-- p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6” — Modified total chart time outcome
-- p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2” — Time outside scheduled hours outcome
+- p. 10 ✓ “Approximately half of clinicians in both arms were 35 to 44 years old (46.5% intervention, 50.7% control), and 83.1% of the intervention arm and 83.2% of the control arm held an active ambient AI scribe license.” — Clinician demographics and AI scribe access
+- p. 10 ✓ “The post-study survey was completed by 119 of 142 (83.8%) intervention-arm clinicians and 118 of 142 (83.1%) control-arm clinicians.” — Survey completion rates
+- p. 11 ✓ “A total of 74,474 summaries were generated across the trial, of which 10,591 (14.2%) were interacted with by a clinician (defined as manual generation or an auto-generated summary with recorded clinician interaction; Figure 2A).” — Total summaries generated and interacted with
+- p. 11 ✓ “Interacted-with summaries comprised 7,120 manually generated summaries (9.6% of generated) and 3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” — Breakdown of interacted-with summaries
+- p. 11 ✓ “The proportion of generated summaries interacted with declined from 21.5% in month 1 to 12.0% in month 2 and 10.5% in month 3.” — Decline in summary interactions over time
+- p. 11 ✓ “The proportion of intervention-arm clinicians who used the tool at least once during each month declined from 88.7% (95% CI, 82.5 to 92.9) in month 1 to 77.5% (95% CI, 69.9 to 83.6) in month 2 and 66.2% (95% CI, 58.1 to 73.5) in month 3 (Figure 2B).” — Decline in tool usage among clinicians
+- p. 11 ✓ “Of the 10,591 interacted-with summaries, 2,376 (22.4%) had content copied into the clinical note.” — Content copy rate from summaries
+- p. 11 ✓ “The copy rate among interacted-with summaries rose across months, from 17.7% in month 1 to 24.9% in month 2 and 27.3% in month 3 (Figure 2C).” — Increase in copy rate over time
+- p. 11 ✓ “Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm.” — Physician task load changes
+- p. 11 ✓ “The adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) (Table 2).” — Adjusted difference in physician task load
+- p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted difference, +0.04; 95% CI, -0.16 to 0.25).” — Professional fulfillment outcome
+- p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01), as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” — Burnout and work exhaustion outcomes
+- p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, but the CI included zero (-0.15; 95% CI, -0.34 to 0.05).” — Interpersonal disengagement outcome
+- p. 12 ✓ “The proportion of clinicians meeting the criterion for burnout (overall burnout ≥ 1.33) rose from 41.5% to 55.6% in the control arm and from 42.3% to 44.9% in the intervention arm.” — Proportion of clinicians meeting burnout criterion
+- p. 12 ✓ “Between-arm differences on the three pre-charting perception items were small and crossed the null, with adjusted differences of -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 0.25), -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 0.08), and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 0.51).” — Pre-charting perceptions outcomes
+- p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 seconds during month 1 (95% CI, -24.1 to 11.6) and -1.2 seconds during steady state (95% CI, -19.0 to 16.6).” — Modified total chart time outcome
+- p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 minutes per day during month 1 (95% CI, -5.9 to 9.0) and -0.2 minutes per day during steady state (95% CI, -7.6 to 7.2).” — Time outside scheduled hours outcome
 - p. 12 ✓ “The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).” — System Usability Scale score
-- p. 13 ✓ “13 responded: 57 (48.3%) were classified as detractors (score 0 to 6), 30 (25.4%) as passives (7 to 1 8), and 31 (26.3%) as promoters (9 to 10), yielding an NPS of -22” — Net Promoter Score calculation
-- p. 13 ✓ “When asked to identify the contexts in which the summarization tool was most useful (up to two 3 selections permitted), clinicians most frequently selected medically complex patients (63 4 selections) and visits with new patients (61), with fewer selections for visits with established 5 patients (28), less medically complex patients (25), and socially complex patients (11) (Figure 6 S1” — Contexts of tool usefulness
-- p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3” — Reports of bias and inaccuracy
-- p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) 11 reported needing to verify summary contents never or rarely, 51 (43.2%) reported sometimes, 12 and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4” — Frequency of verifying summary contents
-- p. 13 ✓ “In the post-intervention survey free-text item, 52 of 91 interpretable responses (57.1%) reported 14 at least one concern (Table 3” — Concerns reported in survey
-- p. 13 ✓ “The most frequently coded category was tool limitations (18 of 15 52), most often referring to the inability to summarize discrete data such as laboratory or imaging 16 results, followed by inaccurate information (16 of 52” — Most frequent concern categories
-- p. 14 ✓ “Omissions were more prominent in this unsolicited feedback (15 of 72 1 [20.8%]) than in the post-intervention survey (2 of 52” — Omissions in unsolicited feedback vs survey
+- p. 13 ✓ “For NPS, 118 clinicians responded: 57 (48.3%) were classified as detractors (score 0 to 6), 30 (25.4%) as passives (7 to 8), and 31 (26.3%) as promoters (9 to 10), yielding an NPS of -22.” — Net Promoter Score calculation
+- p. 13 ✓ “When asked to identify the contexts in which the summarization tool was most useful (up to two selections permitted), clinicians most frequently selected medically complex patients (63 selections) and visits with new patients (61), with fewer selections for visits with established patients (28), less medically complex patients (25), and socially complex patients (11) (Figure S1).” — Contexts of tool usefulness
+- p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always), and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 2 to 3]).” — Reports of bias and inaccuracy
+- p. 13 ✓ “On the corresponding verification frequency item (n=118), 19 clinicians (16.1%) reported needing to verify summary contents never or rarely, 51 (43.2%) reported sometimes, and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4]).” — Frequency of verifying summary contents
+- p. 13 ✓ “In the post-intervention survey free-text item, 52 of 91 interpretable responses (57.1%) reported at least one concern (Table 3).” — Concerns reported in survey
+- p. 13 ✓ “The most frequently coded category was tool limitations (18 of 52), most often referring to the inability to summarize discrete data such as laboratory or imaging results, followed by inaccurate information (16 of 52).” — Most frequent concern categories
+- p. 14 ✓ “Omissions were more prominent in this unsolicited feedback (15 of 72 [20.8%]) than in the post-intervention survey (2 of 52).” — Omissions in unsolicited feedback vs survey
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on Physician task load (PTL), for full sample, at Follow-up
+### E1 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Physician task load (PTL), at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | −27.4 | -27.4 | mean_difference | points |  | [-49.4, -5.3] | 0.02 | P=0.02 |  |  | p. 25 ✓ “Physician task load/i1 \| Follow-up \| −27.4 \| −49.4 to −5.3” | p. 11 ✓ “The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2” |
-| est_2 | supporting | text | Unadjusted means at follow-up |  | 218.2 | 86.7 |  | 193.4 | 91.7 |  |  |  |  |  |  |  |  |  |  |  | p. 11 ✓ “Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm” |  |
+| E1_main | main | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 | Linear mixed model adjusting for baseline covariates |  | 218.2 | 86.7 |  | 193.4 | 91.7 |  | −27.4 | -27.4 | regression_coefficient | points |  | [-49.4, -5.3] | 0.02 | P=0.02 |  |  | p. 25 ✓ “Physician task load/i1 \| Follow-up \| −27.4 \| −49.4 to −5.3” | p. 11 ✓ “The adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) (Table 2).” |
 
-*Why est_1 is the main estimate:* Primary outcome presented in the main table.
+*Why E1_main is the main estimate:* Primary outcome evaluated in the main text and Table 2.
 
-### E2 — In T1, T1 versus C on Modified total chart time per encounter, for full sample, at Learning curve (month 1)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -6.2 | -6.2 | mean_difference | seconds |  | [-24.1, 11.6] |  |  |  |  | p. 25 ✓ “Modified total chart time, sec/encounter \| Learning curve (month 1) \| -6.2 \| -24.1 to 11.6” | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)” |
-
-*Why est_3 is the main estimate:* Main table result for learning curve horizon.
-
-### E3 — In T1, T1 versus C on Modified total chart time per encounter, for full sample, at Steady state (months 2 to 3)
+### E2 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Modified total chart time per encounter, at Learning curve (month 1).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -1.2 | -1.2 | mean_difference | seconds |  | [-19.0, 16.6] |  |  |  |  | p. 25 ✓ “Modified total chart time, sec/encounter \| Steady state (months 2 to 3) \| -1.2 \| -19.0 to 16.6” | p. 12 ✓ “and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6” |
+| E2_main | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter | Linear mixed model adjusting for baseline covariates |  | 178.9 |  |  |  |  |  | -6.2 | -6.2 | regression_coefficient | seconds |  | [-24.1, 11.6] |  |  |  |  | p. 25 ✓ “Modified total chart time, sec/encounter \| Learning curve (month 1) \| -6.2 \| -24.1 to 11.6” | p. 12 ✓ “Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 seconds during month 1 (95% CI, -24.1 to 11.6)” |
 
-*Why est_4 is the main estimate:* Main table result for steady state horizon.
+*Why E2_main is the main estimate:* Main table result for month 1.
 
-### E4 — In T1, T1 versus C on Time outside scheduled hours, for full sample, at Learning curve (month 1)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +1.5 | 1.5 | mean_difference | minutes |  | [-5.9, 9.0] |  |  |  |  | p. 25 ✓ “Time outside scheduled hours, min/day \| Learning curve (month 1) \| +1.5 \| -5.9 to 9.0” | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)” |
-
-*Why est_5 is the main estimate:* Main table result for learning curve horizon.
-
-### E5 — In T1, T1 versus C on Time outside scheduled hours, for full sample, at Steady state (months 2 to 3)
+### E3 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Modified total chart time per encounter, at Steady state (months 2 to 3).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.2 | -0.2 | mean_difference | minutes |  | [-7.6, 7.2] |  |  |  |  | p. 25 ✓ “Time outside scheduled hours, min/day \| Steady state (months 2 to 3) \| -0.2 \| -7.6 to 7.2” | p. 12 ✓ “and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2” |
+| E3_main | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter | Linear mixed model adjusting for baseline covariates |  | 178.9 |  |  |  |  |  | -1.2 | -1.2 | regression_coefficient | seconds |  | [-19.0, 16.6] |  |  |  |  | p. 25 ✓ “Modified total chart time, sec/encounter \| Steady state (months 2 to 3) \| -1.2 \| -19.0 to 16.6” | p. 12 ✓ “and -1.2 seconds during steady state (95% CI, -19.0 to 16.6).” |
 
-*Why est_6 is the main estimate:* Main table result for steady state horizon.
+*Why E3_main is the main estimate:* Main table result for steady state.
 
-### E6 — In T1, T1 versus C on PFI: professional fulfillment, for full sample, at Follow-up
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: professional fulfillment/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +0.04 | 0.04 | mean_difference | points |  | [-0.16, 0.25] |  |  |  |  | p. 25 ✓ “PFI: professional fulfillment/i1 \| Follow-up \| +0.04 \| -0.16 to 0.25” | p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25” |
-
-*Why est_7 is the main estimate:* Main table result for professional fulfillment.
-
-### E7 — In T1, T1 versus C on PFI: work exhaustion, for full sample, at Follow-up
+### E4 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Time outside scheduled hours, at Learning curve (month 1).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: work exhaustion/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.24 | -0.24 | mean_difference | points |  | [-0.47, -0.02] |  |  |  |  | p. 25 ✓ “PFI: work exhaustion/i1 \| Follow-up \| -0.24 \| -0.47 to -0.02” | p. 12 ✓ “as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02” |
+| E4_main | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +1.5 | 1.5 | regression_coefficient | min/day |  | [-5.9, 9.0] |  |  |  |  | p. 25 ✓ “Time outside scheduled hours, min/day \| Learning curve (month 1) \| +1.5 \| -5.9 to 9.0” | p. 12 ✓ “Time outside scheduled hours showed adjusted between-arm differences of +1.5 minutes per day during month 1 (95% CI, -5.9 to 9.0)” |
 
-*Why est_8 is the main estimate:* Main table result for work exhaustion.
+*Why E4_main is the main estimate:* Main table result for month 1.
 
-### E8 — In T1, T1 versus C on PFI: interpersonal disengagement, for full sample, at Follow-up
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: interpersonal disengagement/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.15 | -0.15 | mean_difference | points |  | [-0.34, 0.05] |  |  |  |  | p. 25 ✓ “PFI: interpersonal disengagement/i1 \| Follow-up \| -0.15 \| -0.34 to 0.05” | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05” |
-
-*Why est_9 is the main estimate:* Main table result for interpersonal disengagement.
-
-### E9 — In T1, T1 versus C on PFI: overall burnout, for full sample, at Follow-up
+### E5 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Time outside scheduled hours, at Steady state (months 2 to 3).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: overall burnout/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.20 | -0.2 | mean_difference | points |  | [-0.38, -0.01] |  |  |  |  | p. 25 ✓ “PFI: overall burnout/i1 \| Follow-up \| -0.20 \| -0.38 to -0.01” | p. 12 ✓ “Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)” |
+| E5_main | main | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.2 | -0.2 | regression_coefficient | min/day |  | [-7.6, 7.2] |  |  |  |  | p. 25 ✓ “Time outside scheduled hours, min/day \| Steady state (months 2 to 3) \| -0.2 \| -7.6 to 7.2” | p. 12 ✓ “and -0.2 minutes per day during steady state (95% CI, -7.6 to 7.2).” |
 
-*Why est_10 is the main estimate:* Main table result for overall burnout.
+*Why E5_main is the main estimate:* Main table result for steady state.
 
-### E10 — In T1, T1 versus C on Feel that pre-charting was efficient and effective, for full sample, at Follow-up
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel that pre-charting was efficient and effective/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +0.20 | 0.2 | mean_difference | points |  | [-0.1, 0.51] |  |  |  |  | p. 25 ✓ “Feel that pre-charting was efficient and effective/i1 \| Follow-up \| +0.20 \| -0.10 to 0.51” | p. 12 ✓ “and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0” |
-
-*Why est_11 is the main estimate:* Main table result for efficiency perception.
-
-### E11 — In T1, T1 versus C on Feel well-prepared for visits, for full sample, at Follow-up
+### E6 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: professional fulfillment, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel well-prepared for visits/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.04 | -0.04 | mean_difference | points |  | [-0.33, 0.25] |  |  |  |  | p. 25 ✓ “Feel well-prepared for visits/i1 \| Follow-up \| -0.04 \| -0.33 to 0.25” | p. 12 ✓ “-0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)” |
+| E6_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: professional fulfillment/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +0.04 | 0.04 | regression_coefficient | points |  | [-0.16, 0.25] |  |  |  |  | p. 25 ✓ “PFI: professional fulfillment/i1 \| Follow-up \| +0.04 \| -0.16 to 0.25” | p. 12 ✓ “Overall professional fulfillment showed little between-arm difference at follow-up (adjusted difference, +0.04; 95% CI, -0.16 to 0.25).” |
 
-*Why est_12 is the main estimate:* Main table result for preparedness perception.
+*Why E6_main is the main estimate:* Main table result.
 
-### E12 — In T1, T1 versus C on Pre-charting prevents lookup, for full sample, at Follow-up
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.13 | -0.13 | mean_difference | points |  | [-0.33, 0.08] |  |  |  |  | p. 25 ✓ “Pre-charting prevents lookup/i1 \| Follow-up \| -0.13 \| -0.33 to 0.08” | p. 12 ✓ “-0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)” |
-
-*Why est_13 is the main estimate:* Main table result for lookup prevention perception.
-
-### E13 — In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 1
+### E7 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: work exhaustion, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14 | main | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 1 | Proportion of generated summaries interacted with |  |  |  |  |  |  |  | 21.5% | 21.5 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 1: 21.5%” | p. 11 ✓ “The proportion of generated summaries interacted with 8 declined from 21.5% in month 1” |
+| E7_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: work exhaustion/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.24 | -0.24 | regression_coefficient | points |  | [-0.47, -0.02] |  |  |  |  | p. 25 ✓ “PFI: work exhaustion/i1 \| Follow-up \| -0.24 \| -0.47 to -0.02” | p. 12 ✓ “as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -0.02).” |
 
-*Why est_14 is the main estimate:* Primary summary descriptive statistic for month 1.
+*Why E7_main is the main estimate:* Main table result.
 
-### E14 — In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 2
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 2 | Proportion of generated summaries interacted with |  |  |  |  |  |  |  | 12.0% | 12.0 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 2: 12.0%” | p. 11 ✓ “to 12.0% in month 2” |
-
-*Why est_15 is the main estimate:* Primary summary descriptive statistic for month 2.
-
-### E15 — In T1, T1 versus C2 on Proportion of generated summaries interacted with, for full sample, at Month 3
+### E8 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: interpersonal disengagement, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16 | main | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 3 | Proportion of generated summaries interacted with |  |  |  |  |  |  |  | 10.5% | 10.5 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 3: 10.5%” | p. 11 ✓ “and 10.5% in month 3” |
+| E8_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: interpersonal disengagement/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.15 | -0.15 | regression_coefficient | points |  | [-0.34, 0.05] |  |  |  |  | p. 25 ✓ “PFI: interpersonal disengagement/i1 \| Follow-up \| -0.15 \| -0.34 to 0.05” | p. 12 ✓ “The between-arm difference for interpersonal disengagement was the same directionally, but the CI included zero (-0.15; 95% CI, -0.34 to 0.05).” |
 
-*Why est_16 is the main estimate:* Primary summary descriptive statistic for month 3.
+*Why E8_main is the main estimate:* Main table result.
 
-### E16 — In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 1
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 1 | Proportion of clinicians using tool |  |  |  |  |  |  |  | 88.7% | 88.7 | other | percent |  | [82.5, 92.9] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 1: 88.7%” | p. 11 ✓ “88.7% (95% CI, 82.5 to 92.9) in month 1” |
-
-*Why est_17 is the main estimate:* Primary clinician usage descriptive statistic for month 1.
-
-### E17 — In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 2
+### E9 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on PFI: overall burnout, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18 | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 2 | Proportion of clinicians using tool |  |  |  |  |  |  |  | 77.5% | 77.5 | other | percent |  | [69.9, 83.6] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 2: 77.5%” | p. 11 ✓ “to 77.5% (95% CI, 69.9 to 83.6) in month 2” |
+| E9_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: overall burnout/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.20 | -0.2 | regression_coefficient | points |  | [-0.38, -0.01] |  |  |  |  | p. 25 ✓ “PFI: overall burnout/i1 \| Follow-up \| -0.20 \| -0.38 to -0.01” | p. 12 ✓ “Overall burnout was lower in the intervention arm (-0.20; 95% CI, -0.38 to -0.01)” |
 
-*Why est_18 is the main estimate:* Primary clinician usage descriptive statistic for month 2.
+*Why E9_main is the main estimate:* Main table result.
 
-### E18 — In T1, T1 versus C2 on Proportion of clinicians using the tool at least once per month, for full sample, at Month 3
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 3 | Proportion of clinicians using tool |  |  |  |  |  |  |  | 66.2% | 66.2 | other | percent |  | [58.1, 73.5] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 3: 66.2%” | p. 11 ✓ “and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3” |
-
-*Why est_19 is the main estimate:* Primary clinician usage descriptive statistic for month 3.
-
-### E19 — In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 1
+### E10 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Feel that pre-charting was efficient and effective, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20 | main | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 1 | Copy rate among interacted summaries |  |  |  |  |  |  |  | 17.7% | 17.7 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with 17.7” | p. 11 ✓ “from 17.7% in month 1” |
+| E10_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel that pre-charting was efficient and effective/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | +0.20 | 0.2 | regression_coefficient | points |  | [-0.1, 0.51] |  |  |  |  | p. 25 ✓ “Feel that pre-charting was efficient and effective/i1 \| Follow-up \| +0.20 \| -0.10 to 0.51” | p. 12 ✓ “and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 0.51).” |
 
-*Why est_20 is the main estimate:* Primary copy rate descriptive statistic for month 1.
+*Why E10_main is the main estimate:* Main table result.
 
-### E20 — In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 2
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21 | main | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 2 | Copy rate among interacted summaries |  |  |  |  |  |  |  | 24.9% | 24.9 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with 17.7% 24.9” | p. 11 ✓ “to 24.9% in month 2” |
-
-*Why est_21 is the main estimate:* Primary copy rate descriptive statistic for month 2.
-
-### E21 — In T1, T1 versus C2 on Copy rate among interacted-with summaries, for full sample, at Month 3
+### E11 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Feel well-prepared for visits, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22 | main | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 3 | Copy rate among interacted summaries |  |  |  |  |  |  |  | 27.3% | 27.3 | other | percent |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with 17.7% 24.9% 27.3” | p. 11 ✓ “and 27.3% in month 14 3 (Figure 2C” |
+| E11_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel well-prepared for visits/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.04 | -0.04 | regression_coefficient | points |  | [-0.33, 0.25] |  |  |  |  | p. 25 ✓ “Feel well-prepared for visits/i1 \| Follow-up \| -0.04 \| -0.33 to 0.25” | p. 12 ✓ “with adjusted differences of -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 0.25)” |
 
-*Why est_22 is the main estimate:* Primary copy rate descriptive statistic for month 3.
+*Why E11_main is the main estimate:* Main table result.
 
-### E22 — In T1, T1 versus C2 on System usability scale (SUS), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_23 | main | text | Mean system usability scale score |  |  |  | 116 | 74.1 | 16.3 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).” |  |
-
-*Why est_23 is the main estimate:* Mean SUS score reported in the text.
-
-### E23 — In T1, T1 versus C2 on Net promoter score (NPS), for full sample
+### E12 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Pre-charting prevents lookup, at Follow-up.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_24 | main | Figure 3, panel Net Promoter Score (NPS) (n = 118) | Net promoter score derived from likelihood to recommend |  |  |  |  |  |  |  | -22 | -22 | other | points |  |  |  |  |  |  | p. 33 ✗ “NPS: -22” | p. 13 ✓ “yielding an NPS of -22” |
+| E12_main | main | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1 | Linear mixed model adjusting for baseline covariates |  |  |  |  |  |  |  | -0.13 | -0.13 | regression_coefficient | points |  | [-0.33, 0.08] |  |  |  |  | p. 25 ✓ “Pre-charting prevents lookup/i1 \| Follow-up \| -0.13 \| -0.33 to 0.08” | p. 12 ✓ “-0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 0.08)” |
 
-*Why est_24 is the main estimate:* NPS value from the survey results.
+*Why E12_main is the main estimate:* Main table result.
 
-### E24 — In T1, T1 versus C2 on Perceived frequency of bias, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_25 | main | text | Percentage of respondents reporting bias never or rarely |  |  |  | 118 |  |  |  | 79.7% | 79.7 | other | percent |  |  |  |  |  |  | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)” |  |
-
-*Why est_25 is the main estimate:* Percentage reporting bias never or rarely, presented in text.
-
-### E25 — In T1, T1 versus C2 on Perceived frequency of clinically significant inaccuracy, for full sample
+### E13 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 1.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_26 | main | text | Percentage of respondents reporting clinically significant inaccuracy never or rarely |  |  |  |  |  |  |  | 68.6% | 68.6 | other | percent |  |  |  |  |  |  | p. 13 ✓ “and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3” |  |
+| E13_main | main | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) | Descriptive proportion |  |  |  |  | 21.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 1: 21.5%” | p. 11 ✓ “The proportion of generated summaries interacted with declined from 21.5% in month 1...” |
 
-*Why est_26 is the main estimate:* Percentage reporting inaccuracy never or rarely, presented in text.
+*Why E13_main is the main estimate:* Main utilization result for month 1.
 
-### E26 — In T1, T1 versus C2 on Frequency of needing to verify summary contents, for full sample
+### E14 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 2.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_27 | main | text | Percentage of respondents needing to verify often or always |  |  |  | 118 |  |  |  | 3 | 3 | other | points |  |  |  |  |  |  | p. 13 ✓ “and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4” |  |
+| E14_main | main | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) | Descriptive proportion |  |  |  |  | 12.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 2: 12.0%” | p. 11 ✓ “to 12.0% in month 2” |
 
-*Why est_27 is the main estimate:* Percentage reporting often or always verifying summary contents, presented in text.
+*Why E14_main is the main estimate:* Main utilization result for month 2.
+
+### E15 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Summaries interacted with, at month 3.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_main | main | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) | Descriptive proportion |  |  |  |  | 10.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Summaries interacted with (total) Period 3: 10.5%” | p. 11 ✓ “and 10.5% in month 3.” |
+
+*Why E15_main is the main estimate:* Main utilization result for month 3.
+
+### E16 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 1.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_main | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once | Descriptive proportion |  |  |  |  | 88.7 |  |  |  |  |  |  |  | [82.5, 92.9] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 1: 88.7%” | p. 11 ✓ “from 88.7% (95% CI, 82.5 to 92.9) in month 1” |
+
+*Why E16_main is the main estimate:* Main usage result for month 1.
+
+### E17 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 2.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_main | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once | Descriptive proportion |  |  |  |  | 77.5 |  |  |  |  |  |  |  | [69.9, 83.6] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 2: 77.5%” | p. 11 ✓ “to 77.5% (95% CI, 69.9 to 83.6) in month 2” |
+
+*Why E17_main is the main estimate:* Main usage result for month 2.
+
+### E18 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinicians using tool at least once, at month 3.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_main | main | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once | Descriptive proportion |  |  |  |  | 66.2 |  |  |  |  |  |  |  | [58.1, 73.5] |  |  |  |  | p. 32 ✓ “Clinicians using tool at least once Period 3: 66.2%” | p. 11 ✓ “and 66.2% (95% CI, 58.1 to 73.5) in month 3” |
+
+*Why E18_main is the main estimate:* Main usage result for month 3.
+
+### E19 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 1.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_main | main | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with | Descriptive proportion |  |  |  |  | 17.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with Period 1: 17.7%” | p. 11 ✓ “from 17.7% in month 1” |
+
+*Why E19_main is the main estimate:* Main behavior outcome for month 1.
+
+### E20 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 2.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_main | main | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with | Descriptive proportion |  |  |  |  | 24.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with Period 2: 24.9%” | p. 11 ✓ “to 24.9% in month 2” |
+
+*Why E20_main is the main estimate:* Main behavior outcome for month 2.
+
+### E21 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Copy rate among summaries interacted with, at month 3.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_main | main | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with | Descriptive proportion |  |  |  |  | 27.3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 32 ✓ “Copied summaries as % of summaries interacted with 17.7% 24.9% 27.3” | p. 11 ✓ “and 27.3% in month 3” |
+
+*Why E21_main is the main estimate:* Main behavior outcome for month 3.
+
+### E22 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Manually generated summaries.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_main | main | text | Descriptive proportion |  |  |  |  | 9.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 11 ✓ “Interacted-with summaries comprised 7,120 manually generated summaries (9.6% of generated)” |  |
+
+*Why E22_main is the main estimate:* Text provides the overall pooled proportion matching the 'None' horizon.
+
+### E23 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Auto-generated summaries with recorded clinician interaction.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_main | main | text | Descriptive proportion |  |  |  |  | 4.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 11 ✓ “and 3,471 auto-generated summaries with recorded clinician interaction (4.7% of generated).” |  |
+
+*Why E23_main is the main estimate:* Text provides the overall pooled proportion.
+
+### E24 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on System Usability Scale (SUS), at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_main | main | text | Descriptive score |  |  |  | 116 | 74.1 | 16.3 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).” |  |
+
+*Why E24_main is the main estimate:* Text alone reports the aggregate SUS score.
+
+### E25 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Net Promoter Score (NPS), at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_main | main | Figure 3, panel Net Promoter Score (NPS) (n = 118), row NPS | Descriptive score |  |  |  |  | -22 |  |  |  |  |  |  |  |  |  |  |  |  | p. 33 ✓ “NPS: -22” | p. 13 ✓ “For NPS, 118 clinicians responded: ... yielding an NPS of -22.” |
+
+*Why E25_main is the main estimate:* The only printed NPS score.
+
+### E26 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinician-perceived frequency of bias, at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_main | main | text | Descriptive median level |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 2]; scale, 1=never to 5=always)” |  |
+
+*Why E26_main is the main estimate:* Text states the exact median for the subjective item.
+
+### E27 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Clinician-perceived frequency of clinically significant inaccuracy, at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_main | main | text | Descriptive median level |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 2 to 3]).” |  |
+
+*Why E27_main is the main estimate:* Text states the exact median for the subjective item.
+
+### E28 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Frequency of needing to verify summary contents, at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_main | main | text | Descriptive median level |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4]).” |  |
+
+*Why E28_main is the main estimate:* Text states the exact median for the subjective item.
+
+### E29 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Contexts in which the tool was most useful, at Follow-up.
+
+*No estimate mapped.*
+
+### E30 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Qualitative Categories of Concerns, at Follow-up.
+
+*No estimate mapped.*
+
+### E31 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on In-tool feedback submissions.
+
+*No estimate mapped.*
+
+### E32 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on Adverse patient safety events or near-misses.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_main | main | text | Count outcome |  |  |  |  | 0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “No adverse patient safety events or near-misses were reported.” |  |
+
+*Why E32_main is the main estimate:* Text states the count of events.
+
+### E33 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus No comparison on System Usability Scale (SUS) item-level distributions, at Follow-up.
+
+*No estimate mapped.*
+
+### E34 — In EHR-Integrated Generative AI Chart Summarization, Intervention versus Control on Proportion of clinicians meeting the criterion for burnout, at Follow-up.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_main | main | text | Descriptive per-arm proportions |  | 55.6 |  |  | 44.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “The proportion of clinicians meeting the criterion for burnout (overall burnout ≥ 1.33) rose from 41.5% to 55.6% in the control arm and from 42.3% to 44.9% in the intervention arm.” |  |
+
+*Why E34_main is the main estimate:* Descriptive per-arm levels printed in text without a formal test.
+
+### Estimands without a number
+
+- E29: Outcome is reported as a distribution of counts across multiple categories, not a single summary number.
+- E30: Outcome is reported as counts across multiple qualitative categories.
+- E31: Outcome is reported as frequencies across multiple thematic categories.
+- E33: The figure presents diverging stacked bars for multiple items without printing numerical summary values.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "field_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 6 ✓) |
-| experimental_design | "across_person" (p. 3 ✓) |
+| experimental_design | "across_person" (p. 6 ✓) |
 | unit_of_analysis | "individual" (p. 9 ✓) |
-| data_source | ["experimental_data", "worker_household_survey", "private_admin_data"] (p. 7 ✓) |
-| period_start_year | 2026 (p. 3 ✓) |
+| data_source | ["experimental_data", "private_admin_data"] (p. 7 ✓) |
+| period_start_year | 2026 (p. 6 ✓) |
 | period_start_month | 2 |
-| period_end_year | 2026 (p. 3 ✓) |
+| period_end_year | 2026 (p. 6 ✓) |
 | period_end_month | 5 |
-| sample_size | 284 (p. 3 ✓) |
+| sample_size | 284 (p. 6 ✓) |
 | preregistered | "yes" (p. 6 ✓) |
-| incentivized | "not_stated" (p. 21 ✓) |
+| preregistration_id | "NCT07438743" (p. 6 ✓) |
+| also_reported_in | "medRxiv 2026:2026.02.20.26346503" (p. 21 ✓) |
+| incentivized | "not_stated" |
 | focus_topic | "productivity" (p. 6 ✓) |
-| focus_topic_secondary | [] (p. 6 ✓) |
-| focus_dimension | ["supply"] (p. 4 ✓) |
+| focus_topic_secondary | ["other"] [proposed: burnout] (p. 15 ✓) |
+| focus_dimension | ["supply"] (p. 6 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -509,90 +581,92 @@ Numbers found on the page: 5/5.
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "ambulatory clinical practice and pre-charting" |
-| task_label | "other" [proposed: clinical care] (p. 7 ✓) |
+| task_name | "Ambulatory chart review" |
+| task_label | "finding_information" (p. 7 ✓) |
 | soc_major_group | "29" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "co_present" (p. 7 ✓) |
-| task_notes | "The task encompasses standard outpatient clinical workflow, with a specific focus on the pre-charting process." |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Clinicians performed pre-charting and chart review to prepare for patient visits." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Usual care control" |
+| arm_label | "Control" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "ambulatory physicians and advanced practice providers" (p. 7 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 7 ✓) |
 | sample_expertise | "expert" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 1 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["USA"] (p. 3 ✓) |
 | n_arm | 142 (p. 23 ✓) |
-| arm_description | "Usual clinical practice without the chart summarization tool" (p. 3 ✓) |
+| arm_description | "usual-care control arm" (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 3 ✓) |
+| ai_role | "none" (p. 3 ✗) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Descriptive reference" |
-| is_baseline | true |
-| control_type | "none" (p. 3 ✓) |
-| sample_population | "intervention-arm clinicians" (p. 10 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
-| sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 1 ✓) |
-| n_arm | null (p. 3 ✓) |
-| arm_description | "No comparison (single arm descriptive statistic)" (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | "Epic’s ambulatory chart summarization tool (Outpatient Insights)" (p. 6 ✓) |
-| ai_role | "other" [proposed: chart summarization] (p. 3 ✓) |
-| is_agentic | false (p. 7 ✓) |
-| ai_measure | "observed_usage" (p. 7 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Generative AI chart summarization tool" |
+| arm_label | "Intervention" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "ambulatory physicians and advanced practice providers" (p. 7 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 7 ✓) |
 | sample_expertise | "expert" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 1 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["USA"] (p. 3 ✓) |
 | n_arm | 142 (p. 23 ✓) |
-| arm_description | "Optional access to an EHR-integrated AI chart summarization tool (Outpatient Insights) that automatically generates summaries of recent clinical notes." (p. 7 ✓) |
+| arm_description | "Epic's outpatient chart summarization tool" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "Epic’s ambulatory chart summarization tool (Outpatient Insights)" (p. 6 ✓) |
-| ai_role | "other" [proposed: chart summarization] (p. 7 ✓) |
+| ai_model | "Epic's ambulatory chart summarization tool (Outpatient Insights)" (p. 6 ✓) |
+| ai_role | "ai_prepares_inputs" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 3 ✓) |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "No comparison" |
+| is_baseline | true |
+| control_type | "none" (p. 3 ✓) |
+| sample_population | "ambulatory physicians and advanced practice providers" (p. 7 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
+| sample_expertise | "expert" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["USA"] (p. 3 ✓) |
+| n_arm | null (p. 3 ✓) |
+| arm_description | "No comparison group, descriptive of the intervention arm." (p. 3 ✓) |
+| arm_notes | "Descriptive arm of the intervention group's usage." |
+| ai_model | "Epic's ambulatory chart summarization tool (Outpatient Insights)" (p. 6 ✓) |
+| ai_role | "ai_prepares_inputs" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 53 result row(s) (26 reference-arm rows, 52 marked main). Quotes found: 117/135.
+1 task(s), 3 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 141/148.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Physician task load (PTL) | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 |
-| T1 | T1 | C | Physician task load (PTL) | full sample | Follow-up | main | ✓ |  |  |  | −27.4 |  | 0.02 | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 |
-| T1 | T1 | C | Physician task load (PTL) | full sample | Follow-up | supporting |  |  | 193.4 | 91.7 |  |  |  | text |
-| T1 | C |  | Modified total chart time per encounter | full sample | Learning curve (month 1) | reference | ✓ |  |  |  |  |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
+| T1 | C |  | Physician task load (PTL) | full sample | Follow-up | reference | ✓ |  | 218.2 | 86.7 |  |  |  | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 |
+| T1 | T1 | C | Physician task load (PTL) | full sample | Follow-up | main | ✓ |  | 193.4 | 91.7 | −27.4 |  | 0.02 | Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1 |
+| T1 | C |  | Modified total chart time per encounter | full sample | Learning curve (month 1) | reference | ✓ |  | 178.9 |  |  |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
 | T1 | T1 | C | Modified total chart time per encounter | full sample | Learning curve (month 1) | main | ✓ |  |  |  | -6.2 |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
-| T1 | C |  | Modified total chart time per encounter | full sample | Steady state (months 2 to 3) | reference | ✓ |  |  |  |  |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
+| T1 | C |  | Modified total chart time per encounter | full sample | Steady state (months 2 to 3) | reference | ✓ |  | 178.9 |  |  |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
 | T1 | T1 | C | Modified total chart time per encounter | full sample | Steady state (months 2 to 3) | main | ✓ |  |  |  | -1.2 |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter |
 | T1 | C |  | Time outside scheduled hours | full sample | Learning curve (month 1) | reference | ✓ |  |  |  |  |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day |
 | T1 | T1 | C | Time outside scheduled hours | full sample | Learning curve (month 1) | main | ✓ |  |  |  | +1.5 |  |  | Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day |
@@ -612,85 +686,117 @@ Numbers found on the page: 5/5.
 | T1 | T1 | C | Feel well-prepared for visits | full sample | Follow-up | main | ✓ |  |  |  | -0.04 |  |  | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel well-prepared for visits/i1 |
 | T1 | C |  | Pre-charting prevents lookup | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1 |
 | T1 | T1 | C | Pre-charting prevents lookup | full sample | Follow-up | main | ✓ |  |  |  | -0.13 |  |  | Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1 |
-| T1 | C2 |  | Proportion of generated summaries interacted with | full sample | Month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 1 |
-| T1 | T1 | C2 | Proportion of generated summaries interacted with | full sample | Month 1 | main | ✓ |  |  |  | 21.5% |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 1 |
-| T1 | C2 |  | Proportion of generated summaries interacted with | full sample | Month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 2 |
-| T1 | T1 | C2 | Proportion of generated summaries interacted with | full sample | Month 2 | main | ✓ |  |  |  | 12.0% |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 2 |
-| T1 | C2 |  | Proportion of generated summaries interacted with | full sample | Month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 3 |
-| T1 | T1 | C2 | Proportion of generated summaries interacted with | full sample | Month 3 | main | ✓ |  |  |  | 10.5% |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 3 |
-| T1 | C2 |  | Proportion of clinicians using the tool at least once per month | full sample | Month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 1 |
-| T1 | T1 | C2 | Proportion of clinicians using the tool at least once per month | full sample | Month 1 | main | ✓ |  |  |  | 88.7% |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 1 |
-| T1 | C2 |  | Proportion of clinicians using the tool at least once per month | full sample | Month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 2 |
-| T1 | T1 | C2 | Proportion of clinicians using the tool at least once per month | full sample | Month 2 | main | ✓ |  |  |  | 77.5% |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 2 |
-| T1 | C2 |  | Proportion of clinicians using the tool at least once per month | full sample | Month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 3 |
-| T1 | T1 | C2 | Proportion of clinicians using the tool at least once per month | full sample | Month 3 | main | ✓ |  |  |  | 66.2% |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 3 |
-| T1 | C2 |  | Copy rate among interacted-with summaries | full sample | Month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 1 |
-| T1 | T1 | C2 | Copy rate among interacted-with summaries | full sample | Month 1 | main | ✓ |  |  |  | 17.7% |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 1 |
-| T1 | C2 |  | Copy rate among interacted-with summaries | full sample | Month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 2 |
-| T1 | T1 | C2 | Copy rate among interacted-with summaries | full sample | Month 2 | main | ✓ |  |  |  | 24.9% |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 2 |
-| T1 | C2 |  | Copy rate among interacted-with summaries | full sample | Month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 3 |
-| T1 | T1 | C2 | Copy rate among interacted-with summaries | full sample | Month 3 | main | ✓ |  |  |  | 27.3% |  |  | Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 3 |
-| T1 | C2 |  | System usability scale (SUS) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | System usability scale (SUS) | full sample |  | main | ✓ | 116 | 74.1 | 16.3 |  |  |  | text |
-| T1 | C2 |  | Net promoter score (NPS) | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Net Promoter Score (NPS) (n = 118) |
-| T1 | T1 | C2 | Net promoter score (NPS) | full sample |  | main | ✓ |  |  |  | -22 |  |  | Figure 3, panel Net Promoter Score (NPS) (n = 118) |
-| T1 | C2 |  | Perceived frequency of bias | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Perceived frequency of bias | full sample |  | main | ✓ | 118 |  |  | 79.7% |  |  | text |
-| T1 | C2 |  | Perceived frequency of clinically significant inaccuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Perceived frequency of clinically significant inaccuracy | full sample |  | main | ✓ |  |  |  | 68.6% |  |  | text |
-| T1 | C2 |  | Frequency of needing to verify summary contents | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Frequency of needing to verify summary contents | full sample |  | main | ✓ | 118 |  |  | 3 |  |  | text |
+| T1 | C2 |  | Summaries interacted with | full sample | month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | T1 | C2 | Summaries interacted with | full sample | month 1 | main | ✓ |  | 21.5 |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | C2 |  | Summaries interacted with | full sample | month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | T1 | C2 | Summaries interacted with | full sample | month 2 | main | ✓ |  | 12.0 |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | C2 |  | Summaries interacted with | full sample | month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | T1 | C2 | Summaries interacted with | full sample | month 3 | main | ✓ |  | 10.5 |  |  |  |  | Figure 2, panel A. Summary interaction, as % of summaries generated, row Summaries interacted with (total) |
+| T1 | C2 |  | Clinicians using tool at least once | full sample | month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | T1 | C2 | Clinicians using tool at least once | full sample | month 1 | main | ✓ |  | 88.7 |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | C2 |  | Clinicians using tool at least once | full sample | month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | T1 | C2 | Clinicians using tool at least once | full sample | month 2 | main | ✓ |  | 77.5 |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | C2 |  | Clinicians using tool at least once | full sample | month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | T1 | C2 | Clinicians using tool at least once | full sample | month 3 | main | ✓ |  | 66.2 |  |  |  |  | Figure 2, panel B. Percentage of clinicians using the tool at least once, row Clinicians using tool at least once |
+| T1 | C2 |  | Copy rate among summaries interacted with | full sample | month 1 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | T1 | C2 | Copy rate among summaries interacted with | full sample | month 1 | main | ✓ |  | 17.7 |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | C2 |  | Copy rate among summaries interacted with | full sample | month 2 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | T1 | C2 | Copy rate among summaries interacted with | full sample | month 2 | main | ✓ |  | 24.9 |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | C2 |  | Copy rate among summaries interacted with | full sample | month 3 | reference | ✓ |  |  |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | T1 | C2 | Copy rate among summaries interacted with | full sample | month 3 | main | ✓ |  | 27.3 |  |  |  |  | Figure 2, panel C. Copy rate among summaries interacted with, row Copied summaries as % of summaries interacted with |
+| T1 | C2 |  | Manually generated summaries | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Manually generated summaries | full sample |  | main | ✓ |  | 9.6 |  |  |  |  | text |
+| T1 | C2 |  | Auto-generated summaries with recorded clinician interaction | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Auto-generated summaries with recorded clinician interaction | full sample |  | main | ✓ |  | 4.7 |  |  |  |  | text |
+| T1 | C2 |  | System Usability Scale (SUS) | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | System Usability Scale (SUS) | full sample | Follow-up | main | ✓ | 116 | 74.1 | 16.3 |  |  |  | text |
+| T1 | C2 |  | Net Promoter Score (NPS) | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Net Promoter Score (NPS) (n = 118), row NPS |
+| T1 | T1 | C2 | Net Promoter Score (NPS) | full sample | Follow-up | main | ✓ |  | -22 |  |  |  |  | Figure 3, panel Net Promoter Score (NPS) (n = 118), row NPS |
+| T1 | C2 |  | Clinician-perceived frequency of bias | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Clinician-perceived frequency of bias | full sample | Follow-up | main | ✓ |  | 2 |  |  |  |  | text |
+| T1 | C2 |  | Clinician-perceived frequency of clinically significant inaccuracy | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Clinician-perceived frequency of clinically significant inaccuracy | full sample | Follow-up | main | ✓ |  | 2 |  |  |  |  | text |
+| T1 | C2 |  | Frequency of needing to verify summary contents | full sample | Follow-up | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Frequency of needing to verify summary contents | full sample | Follow-up | main | ✓ |  | 3 |  |  |  |  | text |
+| T1 | C2 |  | Adverse patient safety events or near-misses | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Adverse patient safety events or near-misses | full sample |  | main | ✓ |  | 0 |  |  |  |  | text |
+| T1 | C |  | Proportion of clinicians meeting the criterion for burnout | full sample | Follow-up | reference | ✓ |  | 55.6 |  |  |  |  | text |
+| T1 | T1 | C | Proportion of clinicians meeting the criterion for burnout | full sample | Follow-up | main | ✓ |  | 44.9 |  |  |  |  | text |
 
-### Checks: 22 failing, 29 warnings
+### Checks: 14 failing, 67 warnings
 
-- **fail** `tasks[0].results[26].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[26].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[28].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[28].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[30].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `tasks[0].results[30].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `tasks[0].results[32].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[32].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[34].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[34].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[36].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `tasks[0].results[36].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `tasks[0].results[38].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[38].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate"
-- **fail** `tasks[0].results[40].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[40].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated"
-- **fail** `tasks[0].results[42].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `tasks[0].results[42].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated"
-- **fail** `estimates[est_4]` source_cell_mismatch: effect -1.2 is not printed in the cited cell “-6.2” (Table 2, row “Modified total chart time, sec/encounter”, column “Effect estimate”)
-- **fail** `estimates[est_6]` source_cell_mismatch: effect -0.2 is not printed in the cited cell “+1.5” (Table 2, row “Time outside scheduled hours, min/day”, column “Effect estimate”)
-- **fail** `estimates[est_3]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 3, column 2): est_3, est_4
-- **fail** `estimates[est_5]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 5, column 2): est_5, est_6
-- **warn** `tasks[0].results[52].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
+- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 3): "usual-care control arm"
+- **fail** `tasks[0].results[31].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[31].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[33].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[33].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[35].stats` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[35].effect` quote_not_found: quote not found in the PDF text (p. 32): "Figure 2: Clinicians using tool at least once Period 1: 88.7%; Clinicians using tool at least once Period 2: 77.5%; Clin"
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 193.4 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 91.7 does not appear in its quote
+- **fail** `tasks[0].results[57].stats:mean` number_not_in_quote: mean = 0 does not appear in its quote
+- **fail** `estimates[E3_main]` source_cell_mismatch: effect -1.2 is not printed in the cited cell “-6.2” (Table 2, row “Modified total chart time, sec/encounter”, column “Effect estimate”)
+- **fail** `estimates[E5_main]` source_cell_mismatch: effect -0.2 is not printed in the cited cell “+1.5” (Table 2, row “Time outside scheduled hours, min/day”, column “Effect estimate”)
+- **fail** `estimates[E2_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 3, column 2): E2_main, E3_main
+- **fail** `estimates[E4_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 5, column 2): E4_main, E5_main
 - **warn** `tasks[0].arms` baseline_ai_role: a no-AI reference arm has an AI role
-- **warn** `estimates[est_1]` number_not_in_source_row: p_value = 0.02 is not in the cited row “Physician task load/i1” nor its SE row
-- **warn** `estimates[est_4]` number_not_in_source_row: ci_low = -19.0 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
-- **warn** `estimates[est_4]` number_not_in_source_row: ci_high = 16.6 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
-- **warn** `estimates[est_6]` number_not_in_source_row: ci_low = -7.6 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row
-- **warn** `estimates[est_6]` number_not_in_source_row: ci_high = 7.2 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row
+- **warn** `estimates[E1_main]` number_not_in_source_row: p_value = 0.02 is not in the cited row “Physician task load/i1” nor its SE row
+- **warn** `estimates[E1_main]` number_not_in_source_row: mean_ref = 218.2 is not in the cited row “Physician task load/i1” nor its SE row
+- **warn** `estimates[E1_main]` number_not_in_source_row: mean_treat = 193.4 is not in the cited row “Physician task load/i1” nor its SE row
+- **warn** `estimates[E1_main]` number_not_in_source_row: sd_ref = 86.7 is not in the cited row “Physician task load/i1” nor its SE row
+- **warn** `estimates[E1_main]` number_not_in_source_row: sd_treat = 91.7 is not in the cited row “Physician task load/i1” nor its SE row
+- **warn** `estimates[E2_main]` number_not_in_source_row: mean_ref = 178.9 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
+- **warn** `estimates[E3_main]` number_not_in_source_row: ci_low = -19.0 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
+- **warn** `estimates[E3_main]` number_not_in_source_row: ci_high = 16.6 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
+- **warn** `estimates[E3_main]` number_not_in_source_row: mean_ref = 178.9 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row
+- **warn** `estimates[E5_main]` number_not_in_source_row: ci_low = -7.6 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row
+- **warn** `estimates[E5_main]` number_not_in_source_row: ci_high = 7.2 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[6]` exhibit_row_unreferenced: row “Time outside scheduled hours, min/day” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Time Point” of Table 2 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O25
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O19
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O26
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **warn** `estimates[3]` cell_text_mismatch: cell_as_printed '-1.2' differs from the transcribed cell '-6.2'
-- **warn** `estimates[5]` cell_text_mismatch: cell_as_printed '-0.2' differs from the transcribed cell '+1.5'
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimates[E1_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E2_main]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[E3_main]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[E4_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E5_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E6_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E6_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E7_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E7_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E8_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E8_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E9_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E9_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E10_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E10_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E11_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E11_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E12_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E12_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E24_main]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- …

@@ -1,6 +1,6 @@
 # Split extraction, a trial — How AI assistance enhances work adaptability in the public sector: A mixed-methods study from Southwest China (499174a73572)
 
-Four passes run 2026-11-17 11:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 43,477 input and 6,542 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:27 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 47,413 input and 14,116 output tokens, about $0.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,37 +8,47 @@ Four passes run 2026-11-17 11:42 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Traffic management task | Participants completed either a simple task (processing traffic violations) or a complex task (adjudicating traffic accidents), with or without AI assistance, within a fixed time frame. A subset of 20 participants also completed semi-structured interviews. | 408 frontline employees from the traffic management division of a municipal public security bureau in southwestern China | p. 5 ✓ “A total of 408 employees from the same traffic management bureau were recruited for the study. To ensure heterogeneity and representativeness in employee capabilities, participants were stratified” |
+| T1 | Simple Task | Traffic violation processing. | 204 frontline employees | p. 5 ✓ “simple tasks involved routine processing of traffic violations.” |
+| T2 | Complex Task | Traffic accident adjudication. | 204 frontline employees | p. 5 ✓ “Complex tasks involved the adjudication of traffic accidents.” |
+| T3 | Pooled Tasks | pooled over T1, T2. The full experimental sample performing either the simple or complex task. | 408 frontline employees | p. 4 ✓ “A 2 (AI-assisted vs. non-AI-assisted) × 2 (complex task vs. simple task) between-subjects field experiment was conducted to systematically test the impact of AI intervention on public employees’ work adaptability.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Non-AI-assisted | Employees completed all tasks manually without any system support. | Frontline employees in the traffic management division |  |  | p. 5 ✓ “In the non-AI-assisted condition, employees completed all tasks manually without any system support. All participants were instructed to complete the tasks independently within a fixed time frame.” |
-| T1 | T1 |  |  | AI-assisted | Access to an intelligent case-handling system that provided tailored functionality based on task type. | Frontline employees in the traffic management division |  |  | p. 5 ✓ “AI assistance was operationalized by providing access to an intelligent case-handling system in the treatment condition, while withholding it in the control condition” |
+| C | T1 | yes | no_ai_concurrent | Simple Task, non-AI | Manual processing without any system support | 102 frontline employees | 102 | p. 6 ✓ “non-AI-assisted simple task group” | p. 5 ✓ “In the non-AI-assisted condition, employees completed all tasks manually without any system support.” |
+| T1 | T1 |  |  | Simple Task, AI | AI system supporting information recognition and workflow automation | 102 frontline employees | 102 | p. 6 ✓ “AI-assisted simple task group” | p. 5 ✓ “in the simple task condition, the AI system supported information recognition and workflow automation” |
+| C2 | T2 | yes | no_ai_concurrent | Complex Task, non-AI | Manual processing without any system support | 102 frontline employees | 102 | p. 6 ✓ “non-AI-assisted complex task group” | p. 5 ✓ “The control group performed all tasks using traditional, manual processes without AI support.” |
+| T2 | T2 |  |  | Complex Task, AI | AI system offering decision-support and structured analysis tools | 102 frontline employees | 102 | p. 6 ✓ “AI-assisted complex task group” | p. 5 ✓ “In the complex task condition, the AI system offered decision-support and structured analysis tools” |
+| C3 | T3 | yes | no_ai_concurrent | Pooled Tasks, non-AI | Manual processing without any AI system support across both task types | 204 frontline employees |  |  | p. 5 ✓ “AI assistance was operationalized as a binary condition (1 = AI-assisted group; 0 = non-AI-assisted group)” |
+| T3 | T3 |  |  | Pooled Tasks, AI | Access to an intelligent case-handling system across both task types | 204 frontline employees |  |  | p. 5 ✓ “AI assistance was operationalized by providing access to an intelligent case-handling system in the treatment condition” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Work adaptability | 5-point Likert scale | up | subjective |  | other | worker | Self-assessment survey measured using four items adapted from established scales. | p. 5 ✓ “The main dependent variable, work adaptability, refers to an employee’s capacity to adjust behaviorally, cognitively, and emotionally in response to dynamic or ambiguous task demands.” |
-| O2 | Employee creativity | 5-point Likert scale | up | subjective |  | other | worker | Self-assessment survey assessed using three items. | p. 5 ✓ “The mediating variable, employee creativity, was assessed using three items derived from Amabile’s (1996) Componential Theory of Creativity, which emphasizes the importance of domain-relevant knowledge” |
+| O1 | Work Adaptability | scale | up | subjective |  | other | worker | self-assessment survey using a 5-point Likert scale | p. 5 ✓ “The main dependent variable, work adaptability, refers to an employee’s capacity to adjust behaviorally, cognitively, and emotionally in response to dynamic or ambiguous task demands.” |
+| O2 | Employee Creativity | scale | up | subjective |  | other | worker | self-assessment survey using a 5-point Likert scale | p. 5 ✓ “The mediating variable, employee creativity, was assessed using three items derived from Amabile’s (1996) Componential Theory of Creativity” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 3, Table 4, Table 5, Fig. 2, Fig. 7 | In T1, T1 versus C on O1, for Full sample | p. 6 ✓ “Across both task conditions, employees in the AI-assisted group reported significantly higher levels of adaptability ( M_AI = 4.065) than those in the non-assisted group ( M_noAI = 3.172)” |
-| E2 | T1 | T1 vs C | O1 | Simple Task |  | ai_vs_no_ai |  | Table 3, Table 4, Table 5, Fig. 3, Fig. 7 | In T1, T1 versus C on O1, for Simple Task | p. 8 ✓ “We further conducted subgroup regressions to estimate the effect of AI separately within simple and complex tasks. As shown in Table 3 (Models 5 and 6), AI significantly enhanced adaptability in both contexts” |
-| E3 | T1 | T1 vs C | O1 | Complex Task |  | ai_vs_no_ai |  | Table 3, Table 4, Table 5, Fig. 3, Fig. 7 | In T1, T1 versus C on O1, for Complex Task | p. 8 ✓ “We further conducted subgroup regressions to estimate the effect of AI separately within simple and complex tasks. As shown in Table 3 (Models 5 and 6), AI significantly enhanced adaptability in both contexts” |
-| E4 | T1 | T1 vs C | O1 | Complex vs Simple Task |  | interaction |  | Table 3, Fig. 4 | In T1, T1 versus C on O1, for Complex vs Simple Task | p. 7 ✓ “To statistically test this moderation effect, we added an interaction term between AI assistance and task complexity in Model 4 of Table 3.” |
-| E5 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 4, Fig. 5, Fig. 7 | In T1, T1 versus C on O2, for Full sample | p. 8 ✓ “Results show that employees in the AI-assisted group reported significantly higher levels of creativity (M = 3.993) compared to those in the non-assisted group (M = 3.354), with a mean difference of 0.639” |
-| E6 | T1 | T1 vs C | O2 | Simple Task |  | ai_vs_no_ai |  | Table 4, Fig. 6, Fig. 7 | In T1, T1 versus C on O2, for Simple Task | p. 8 ✓ “To assess whether the strength of the mediation path varies by task complexity, we repeated the analysis within each task condition. In simple tasks (Models 8 and 11), AI positively affected creativity” |
-| E7 | T1 | T1 vs C | O2 | Complex Task |  | ai_vs_no_ai |  | Table 4, Fig. 6, Fig. 7 | In T1, T1 versus C on O2, for Complex Task | p. 8 ✓ “The mediation effect was even stronger under complex task conditions: AI significantly enhanced creativity ( β = 0.799, p < 0.01), which then exerted a larger effect on adaptability” |
-| E8 | T1 | T1 vs C | O1 | Low Skill |  | ai_vs_no_ai |  | Table 6, Fig. 8 | In T1, T1 versus C on O1, for Low Skill | p. 8 ✓ “Accordingly, we re-estimated the main effect and interaction models (Models 13 – 16) within these two subgroups. The results remained consistent with our primary hypotheses” |
-| E9 | T1 | T1 vs C | O1 | High Skill |  | ai_vs_no_ai |  | Table 6, Fig. 8 | In T1, T1 versus C on O1, for High Skill | p. 8 ✓ “Accordingly, we re-estimated the main effect and interaction models (Models 13 – 16) within these two subgroups. The results remained consistent with our primary hypotheses” |
-| E10 | T1 | T1 vs C | O1 | Low Skill, Complex vs Simple Task |  | interaction |  | Table 6 | In T1, T1 versus C on O1, for Low Skill, Complex vs Simple Task | p. 9 ✓ “The interaction term between AI assistance and task complexity was significantly positive in both groups, but was larger in the low-skill group” |
-| E11 | T1 | T1 vs C | O1 | High Skill, Complex vs Simple Task |  | interaction |  | Table 6 | In T1, T1 versus C on O1, for High Skill, Complex vs Simple Task | p. 9 ✓ “The interaction term between AI assistance and task complexity was significantly positive in both groups, but was larger in the low-skill group” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 1, Table 3, Table 4, Table 5, Fig. 3 | In Task 1, T1_AI versus T1_C on Work Adaptability, for full sample. | p. 8 ✓ “AI significantly enhanced adaptability in both contexts, but the effect was substantially larger in the complex task condition” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 1, Table 4, Table 5, Fig. 6 | In Task 1, T1_AI versus T1_C on Employee Creativity, for full sample. | p. 8 ✓ “In simple tasks (Models 8 and 11), AI positively affected creativity” |
+| E3 | T1 | T1 vs C | O1 | Low Skill |  | ai_vs_no_ai |  | Fig. 8 | In Task 1, T1_AI versus T1_C on Work Adaptability, for Low Skill. | p. 8 ✓ “As shown in Fig. 8 , AI assistance had a more pronounced effect on the work adaptability of low-skill employees” |
+| E4 | T1 | T1 vs C | O1 | High Skill |  | ai_vs_no_ai |  | Fig. 8 | In Task 1, T1_AI versus T1_C on Work Adaptability, for High Skill. | p. 8 ✓ “To further examine whether this difference is statistically significant across groups, we constructed a group-wise interaction regression Fig. 3. Comparison” |
+| E5 | T2 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 1, Table 3, Table 4, Table 5, Fig. 3 | In Task 2, T2_AI versus T2_C on Work Adaptability, for full sample. | p. 6 ✓ “Model 6 (AI assistance predicting work adaptability): Work Adaptability it = α 6 + β 61 * AI Assistance it + β 62 * Controls it + ε 6” |
+| E6 | T2 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Table 1, Table 4, Table 5, Fig. 6 | In Task 2, T2_AI versus T2_C on Employee Creativity, for full sample. | p. 8 ✓ “The mediation effect was even stronger under complex task conditions: AI significantly enhanced creativity” |
+| E7 | T2 | T2 vs C2 | O1 | Low Skill |  | ai_vs_no_ai |  | Fig. 8 | In Task 2, T2_AI versus T2_C on Work Adaptability, for Low Skill. | p. 8 ✓ “particularly under complex task conditions ( Δ 9 = 1.681 for low-skill vs. Δ 7 = 0.966 for high-skill).” |
+| E8 | T2 | T2 vs C2 | O1 | High Skill |  | ai_vs_no_ai |  | Fig. 8 | In Task 2, T2_AI versus T2_C on Work Adaptability, for High Skill. | p. 9 ✓ “The interaction term between AI assistance and task complexity was significantly positive in both groups, but was larger in the low-skill group” |
+| E9 | T3 | T3 vs C3 | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 4, Table 5, Fig. 2, Fig. 7 | In Task 3, T3_AI versus T3_C on Work Adaptability, for full sample. | p. 6 ✓ “Across both task conditions, employees in the AI-assisted group reported significantly higher levels of adaptability” |
+| E10 | T3 | T3 vs C3 | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4, Table 5, Fig. 5, Fig. 7 | In Task 3, T3_AI versus T3_C on Employee Creativity, for full sample. | p. 8 ✓ “employees in the AI-assisted group reported significantly higher levels of creativity (M = 3.993) compared to those in the non-assisted group” |
+| E11 | T3 | T3 vs C3 | O1 | Complex Task vs Simple Task |  | interaction |  | Table 3, Fig. 4 | In Task 3, T3_AI versus T3_C on Work Adaptability, for Complex Task vs Simple Task. | p. 7 ✓ “The coefficient of the interaction term was positive and significant ( β = 0.892, p < 0.01), indicating that the effect of AI becomes stronger as task complexity increases.” |
+| E12 | T3 | T3 vs C3 | O1 | Low Skill |  | ai_vs_no_ai |  | Table 6 | In Task 3, T3_AI versus T3_C on Work Adaptability, for Low Skill. | p. 6 ✓ “Model 13 (Main effects only): Work Adaptability it = α 13 + β 131 * AI Assistance it + β 132 * Task Complexity it” |
+| E13 | T3 | T3 vs C3 | O1 | High Skill |  | ai_vs_no_ai |  | Table 6 | In Task 3, T3_AI versus T3_C on Work Adaptability, for High Skill. | p. 6 ✓ “Model 15 (Main effects only): Work Adaptability it = α 15 + β 151 * AI Assistance it + β 152 * Task Complexity it” |
+| E14 | T3 | T3 vs C3 | O1 | Low Skill, Complex Task vs Simple Task |  | interaction |  | Table 6 | In Task 3, T3_AI versus T3_C on Work Adaptability, for Low Skill, Complex Task vs Simple Task. | p. 9 ✓ “Low skill: β = 1.005, p < 0.01; High skill: β = 0.769, p < 0.01” |
+| E15 | T3 | T3 vs C3 | O1 | High Skill, Complex Task vs Simple Task |  | interaction |  | Table 6 | In Task 3, T3_AI versus T3_C on Work Adaptability, for High Skill, Complex Task vs Simple Task. | p. 9 ✓ “Table 6 presents the estimation results. The interaction term between AI assistance and task complexity was significantly positive in both groups” |
 
 ## b. The exhibits as printed
 
@@ -293,7 +303,7 @@ Theoretical diagram modeling the mechanisms by which AI influences work adaptabi
 - p. 6 ✓ “AI assistance was significantly and positively correlated with both employee creativity ( r = 0.347, p < 0.01) and work adaptability ( r = 0.436, p < 0.01).” — correlation between AI assistance and outcomes
 - p. 6 ✓ “Moreover, creativity and work adaptability were also positively correlated ( r = 0.417, p < 0.01).” — correlation between creativity and work adaptability
 - p. 6 ✓ “Across both task conditions, employees in the AI-assisted group reported significantly higher levels of adaptability ( M_AI = 4.065) than those in the non-assisted group ( M_noAI = 3.172), with a mean difference of 0.893 that was statistically significant at the 1 % level ( p < 0.01).” — main effect of AI assistance on work adaptability
-- p. 7 ✓ “after accounting for individual characteristics, the effect of AI assistance on work adaptability remained significant ( β = 0.883, p < 0.01), and the effect size was highly consistent with the observed mean difference” — regression coefficient for AI assistance on work adaptability
+- p. 7 ✓ “As shown in Table 3 (Model 2), even after accounting for individual characteristics, the effect of AI assistance on work adaptability remained significant ( β = 0.883, p < 0.01), and the effect size was highly consistent with the observed mean difference.” — regression coefficient for AI assistance on work adaptability
 - p. 7 ✓ “However, when AI assistance was provided, adaptability scores increased across both conditions-with a notably greater improvement in the complex task condition ( Δ 3 = 1.324) compared to the simple task condition ( Δ 2 = 0.463).” — improvement scores across task complexity conditions
 - p. 7 ✓ “The coefficient of the interaction term was positive and significant ( β = 0.892, p < 0.01), indicating that the effect of AI becomes stronger as task complexity increases.” — interaction effect of AI assistance and task complexity
 - p. 7 ✓ “The results indicated a power of 0.9997, suggesting that the current sample size is sufficient to reliably detect the moder ating role of task complexity in the relationship between AI assistance Table 2 Results of correlation” — statistical power for detecting moderation effect
@@ -313,127 +323,159 @@ Theoretical diagram modeling the mechanisms by which AI influences work adaptabi
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on O1, for Full sample
+### E1 — In Task 1, T1_AI versus T1_C on Work Adaptability, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_raw | supporting | text | Raw difference of means |  | 3.172 |  |  | 4.065 |  |  | 0.893 | 0.893 | mean_difference | points |  |  |  | p < 0.01 |  |  | p. 6 ✓ “Across both task conditions, employees in the AI-assisted group reported significantly higher levels of adaptability ( M_AI = 4.065) than those in the non-assisted group ( M_noAI = 3.172), with a mean difference of 0.893 that was statistically significant at the 1 % level ( p < 0.01).” |  |
-| est_1_ols_m2 | main | Table 3, col Model 2 All, row AI Assistance | OLS regression with controls |  |  |  |  |  |  | 408 | 0.883*** | 0.883 | regression_coefficient | points | 0.087 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 7 ✗ “0.883***” | p. 7 ✓ “after accounting for individual characteristics, the effect of AI assistance on work adaptability remained significant ( β = 0.883, p < 0.01)” |
-| est_1_ols_m3 | robustness | Table 3, col Model 3 All, row AI Assistance | OLS regression with controls and task complexity |  |  |  |  |  |  | 408 | 0.882*** | 0.882 | regression_coefficient | points | 0.086 |  |  |  |  | Huber-White robust standard errors | p. 7 ✗ “0.882***” |  |
-| est_1_ols_m10 | robustness | Table 4, panel Work Adaptability, col Model 10 All, row AI Assistance | OLS regression with controls and mediator |  |  |  |  |  |  | 408 | 0.711*** | 0.711 | regression_coefficient | points | 0.086 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 9 ✗ “0.711***” | p. 8 ✓ “When creativity was added to the model predicting adaptability (Model 10), the coefficient for AI assistance decreased to β = 0.711 ( p < 0.01)” |
-| est_1_boot_total | robustness | Table 5, col Obs. Coeff., row Total Effect | Bootstrap analysis for total effect |  |  |  |  |  |  |  | 0.883 | 0.883 | regression_coefficient | points | 0.088 | [0.719, 1.064] |  |  |  |  | p. 10 ✗ “0.883” | p. 8 ✓ “The total effect of AI on work adaptability was 0.883” |
-| est_1_boot_indirect | robustness | Table 5, col Obs. Coeff., row Indirect effects | Bootstrap analysis for indirect effect |  |  |  |  |  |  |  | 0.171 | 0.171 | regression_coefficient | points | 0.042 | [0.096, 0.256] |  |  |  |  | p. 10 ✗ “0.171” | p. 8 ✓ “and the indirect effect via creativity contributing 19.43 % (0.171).” |
-| est_1_boot_direct | robustness | Table 5, col Obs. Coeff., row Direct Effect | Bootstrap analysis for direct effect |  |  |  |  |  |  |  | 0.711 | 0.711 | regression_coefficient | points | 0.087 | [0.543, 0.885] |  |  |  |  | p. 10 ✗ “0.711” | p. 8 ✓ “with the direct effect accounting for 80.57 % (0.711)” |
+| E1_tab1 | robustness | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group | Descriptive means | 102 | 3.42 | 1.0 | 102 | 3.88 | 0.79 | 204 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted simple task group ... 3.42 ... AI-assisted simple task group ... 3.88” |  |
+| E1_text | supporting | text | Raw difference in means |  | 3.42 |  |  |  |  |  | 0.463 | 0.463 | mean_difference | points |  |  |  |  |  |  | p. 7 ✓ “compared to the simple task condition ( Δ 2 = 0.463)” |  |
+| E1_mod4 | supporting | Table 3, col Model 4 All, row AI Assistance | OLS with controls and task complexity interaction |  | 3.42 |  |  |  |  | 408 | 0.437*** | 0.437 | regression_coefficient | points | 0.118 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “0.437*** (0.118)” |  |
+| E1_mod5 | main | Table 3, col Model 5 Simple Task, row AI Assistance | OLS with controls, simple task sample |  | 3.42 |  |  |  |  | 204 | 0.436*** | 0.436 | regression_coefficient | points | 0.119 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “0.436*** (0.119)” | p. 8 ✓ “As shown in Table 3 (Models 5 and 6), AI significantly enhanced adaptability in both contexts, but the effect was substantially larger in the complex task condition ( β = 1.337, p < 0.01) than in the simple task condition ( β = 0.436, p < 0.01).” |
+| E1_mod11 | supporting | Table 4, panel Work Adaptability, col Model 11 Simple Task, row AI Assistance | OLS with controls and mediator |  | 3.42 |  |  |  |  | 204 | 0.346*** | 0.346 | regression_coefficient | points | 0.117 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “0.346*** (0.117)” |  |
+| E1_boot_total | robustness | Table 5, panel Simple Task, col Obs. Coeff., row Total Effect | Bootstrap total effect |  | 3.42 |  |  |  |  |  | 0.436 | 0.436 | simulated | points | 0.113 | [0.225, 0.671] |  |  |  | Bootstrapped | p. 10 ✓ “Total Effect ... 0.436 ... 0.113 ... 0.225 ... 0.671” |  |
+| E1_boot_direct | robustness | Table 5, panel Simple Task, col Obs. Coeff., row Direct Effect | Bootstrap direct effect |  | 3.42 |  |  |  |  |  | 0.346 | 0.346 | simulated | points | 0.117 | [0.128, 0.587] |  |  |  | Bootstrapped | p. 10 ✓ “Direct Effect ... 0.346 ... 0.117 ... 0.128 ... 0.587” |  |
 
-*Why est_1_ols_m2 is the main estimate:* Main regression model with preferred controls quoted in the text.
+*Why E1_mod5 is the main estimate:* Main specification restricting sample to simple tasks.
 
-### E2 — In T1, T1 versus C on O1, for Simple Task
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_desc | supporting | Table 1, panel Work Adaptability, row Simple Task | Descriptive statistics | 102 | 3.42 | 1.0 | 102 | 3.88 | 0.79 | 204 |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted simple task group 102 3.42 1.00” |  |
-| est_2_raw | supporting | text | Raw difference |  |  |  |  |  |  |  | 0.463 | 0.463 | mean_difference | points |  |  |  |  |  |  | p. 7 ✓ “with a notably greater improvement in the complex task condition ( Δ 3 = 1.324) compared to the simple task condition ( Δ 2 = 0.463).” |  |
-| est_2_ols_m5 | main | Table 3, col Model 5 Simple Task, row AI Assistance | OLS regression with controls (Simple Task) |  |  |  |  |  |  | 204 | 0.436*** | 0.436 | regression_coefficient | points | 0.119 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 7 ✗ “0.436***” | p. 8 ✓ “than in the simple task condition ( β = 0.436, p < 0.01)” |
-| est_2_ols_m4 | robustness | Table 3, col Model 4 All, row AI Assistance | OLS regression with interaction term (main effect of AI when Task Complexity=0) |  |  |  |  |  |  | 408 | 0.437*** | 0.437 | regression_coefficient | points | 0.118 |  |  |  |  | Huber-White robust standard errors | p. 7 ✗ “0.437***” |  |
-| est_2_ols_m11 | robustness | Table 4, panel Work Adaptability, col Model 11 Simple Task, row AI Assistance | OLS regression with controls and creativity mediator (Simple Task) |  |  |  |  |  |  | 204 | 0.346*** | 0.346 | regression_coefficient | points | 0.117 |  |  |  |  | Huber-White robust standard errors | p. 9 ✗ “0.346***” |  |
-| est_2_boot_total | robustness | Table 5, panel Simple Task, col Obs. Coeff., row Total Effect | Bootstrap analysis for total effect |  |  |  |  |  |  |  | 0.436 | 0.436 | regression_coefficient | points | 0.113 | [0.225, 0.671] |  |  |  |  | p. 10 ✗ “0.436” |  |
-| est_2_boot_indirect | robustness | Table 5, panel Simple Task, col Obs. Coeff., row Indirect effects | Bootstrap analysis for indirect effect |  |  |  |  |  |  |  | 0.090 | 0.09 | regression_coefficient | points | 0.041 | [0.026, 0.185] |  |  |  |  | p. 10 ✗ “0.090” |  |
-| est_2_boot_direct | robustness | Table 5, panel Simple Task, col Obs. Coeff., row Direct Effect | Bootstrap analysis for direct effect |  |  |  |  |  |  |  | 0.346 | 0.346 | regression_coefficient | points | 0.117 | [0.128, 0.587] |  |  |  |  | p. 10 ✗ “0.346” |  |
-
-*Why est_2_ols_m5 is the main estimate:* Subgroup regression model for Simple Task quoted in the text.
-
-### E3 — In T1, T1 versus C on O1, for Complex Task
+### E2 — In Task 1, T1_AI versus T1_C on Employee Creativity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_desc | supporting | Table 1, panel Work Adaptability, row Complex Task | Descriptive statistics | 102 | 2.92 | 1.05 | 102 | 4.25 | 0.71 | 204 |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted complex task group 102 2.92 1.05” |  |
-| est_3_raw | supporting | text | Raw difference |  |  |  |  |  |  |  | 1.324 | 1.324 | mean_difference | points |  |  |  |  |  |  | p. 7 ✓ “in the complex task condition ( Δ 3 = 1.324)” |  |
-| est_3_ols_m6 | main | Table 3, col Model 6 Complex Task, row AI Assistance | OLS regression with controls (Complex Task) |  |  |  |  |  |  | 204 | 1.337*** | 1.337 | regression_coefficient | points | 0.118 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 7 ✗ “1.337***” | p. 8 ✓ “effect was substantially larger in the complex task condition ( β = 1.337, p < 0.01)” |
-| est_3_ols_m12 | robustness | Table 4, panel Work Adaptability, col Model 12 Complex Task, row AI Assistance | OLS regression with controls and creativity mediator (Complex Task) |  |  |  |  |  |  | 204 | 1.091*** | 1.091 | regression_coefficient | points | 0.125 |  |  |  |  | Huber-White robust standard errors | p. 9 ✗ “1.091***” |  |
-| est_3_boot_total | robustness | Table 5, panel Complex Task, col Obs. Coeff., row Total Effect | Bootstrap analysis for total effect |  |  |  |  |  |  |  | 1.337 | 1.337 | regression_coefficient | points | 0.117 | [1.133, 1.589] |  |  |  |  | p. 10 ✗ “1.337” |  |
-| est_3_boot_indirect | robustness | Table 5, panel Complex Task, col Obs. Coeff., row Indirect effects | Bootstrap analysis for indirect effect |  |  |  |  |  |  |  | 0.245 | 0.245 | regression_coefficient | points | 0.075 | [0.104, 0.4] |  |  |  |  | p. 10 ✗ “0.245” |  |
-| est_3_boot_direct | robustness | Table 5, panel Complex Task, col Obs. Coeff., row Direct Effect | Bootstrap analysis for direct effect |  |  |  |  |  |  |  | 1.091 | 1.091 | regression_coefficient | points | 0.124 | [0.841, 1.325] |  |  |  |  | p. 10 ✗ “1.091” |  |
+| E2_tab1 | robustness | Table 1, panel Creativity, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group | Descriptive means | 102 | 3.48 | 1.02 | 102 | 3.96 | 0.74 | 204 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted simple task group ... 3.48 ... AI-assisted simple task group ... 3.96” |  |
+| E2_mod8 | main | Table 4, panel Creativity, col Model 8 Simple Task, row AI Assistance | OLS with controls, simple task sample |  | 3.48 |  |  |  |  | 204 | 0.476*** | 0.476 | regression_coefficient | points | 0.123 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “0.476*** (0.123)” | p. 8 ✓ “In simple tasks (Models 8 and 11), AI positively affected creativity ( β = 0.476, p < 0.01)” |
 
-*Why est_3_ols_m6 is the main estimate:* Subgroup regression model for Complex Task quoted in the text.
+*Why E2_mod8 is the main estimate:* Main specification restricting sample to simple tasks.
 
-### E4 — In T1, T1 versus C on O1, for Complex vs Simple Task
+### E3 — In Task 1, T1_AI versus T1_C on Work Adaptability, for Low Skill.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_ols_m4 | main | Table 3, col Model 4 All, row AI Assistance * Task Complexity | OLS regression interaction term |  |  |  |  |  |  | 408 | 0.892*** | 0.892 | interaction | points | 0.166 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 7 ✗ “0.892***” | p. 7 ✓ “The coefficient of the interaction term was positive and significant ( β = 0.892, p < 0.01), indicating that the effect of AI becomes stronger as task complexity increases.” |
+| E3_mod14 | main | Table 6, col Model 14 Low Skill, row AI Assistance | OLS with controls and interaction |  |  |  |  |  |  | 204 | 0.660*** | 0.66 | regression_coefficient | points | 0.163 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “0.660*** (0.163)” |  |
 
-*Why est_4_ols_m4 is the main estimate:* Main interaction regression model quoted in the text.
+*Why E3_mod14 is the main estimate:* Main effect of AI in low-skill interaction model evaluates to effect for simple tasks.
 
-### E5 — In T1, T1 versus C on O2, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_raw | supporting | text | Raw difference of means |  | 3.354 |  |  | 3.993 |  |  | 0.639 | 0.639 | mean_difference | points |  |  |  | p < 0.01 |  |  | p. 8 ✓ “Results show that employees in the AI-assisted group reported significantly higher levels of creativity (M = 3.993) compared to those in the non-assisted group (M = 3.354), with a mean difference of 0.639 ( p < 0.01).” |  |
-| est_5_ols_m7 | main | Table 4, panel Creativity, col Model 7 All, row AI Assistance | OLS regression with controls |  |  |  |  |  |  | 408 | 0.641*** | 0.641 | regression_coefficient | points | 0.084 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 9 ✗ “0.641***” | p. 8 ✓ “As shown in Model 7 of Table 4 , AI assistance also significantly enhanced employee creativity ( β = 0.641, p < 0.01).” |
-
-*Why est_5_ols_m7 is the main estimate:* Main regression model with controls quoted in the text.
-
-### E6 — In T1, T1 versus C on O2, for Simple Task
+### E4 — In Task 1, T1_AI versus T1_C on Work Adaptability, for High Skill.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_desc | supporting | Table 1, panel Creativity, row Simple Task | Descriptive statistics | 102 | 3.48 | 1.02 | 102 | 3.96 | 0.74 | 204 |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted simple task group 102 3.48 1.02” |  |
-| est_6_ols_m8 | main | Table 4, panel Creativity, col Model 8 Simple Task, row AI Assistance | OLS regression with controls (Simple Task) |  |  |  |  |  |  | 204 | 0.476*** | 0.476 | regression_coefficient | points | 0.123 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 9 ✗ “0.476***” | p. 8 ✓ “In simple tasks (Models 8 and 11), AI positively affected creativity ( β = 0.476, p < 0.01)” |
+| E4_mod16 | main | Table 6, col Model 16 High Skill, row AI Assistance | OLS with controls and interaction |  |  |  |  |  |  | 204 | 0.220 | 0.22 | regression_coefficient | points | 0.17 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “0.220 (0.170)” |  |
 
-*Why est_6_ols_m8 is the main estimate:* Subgroup regression model quoted in the text.
+*Why E4_mod16 is the main estimate:* Main effect of AI in high-skill interaction model evaluates to effect for simple tasks.
 
-### E7 — In T1, T1 versus C on O2, for Complex Task
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_desc | supporting | Table 1, panel Creativity, row Complex Task | Descriptive statistics | 102 | 3.23 | 0.92 | 102 | 4.03 | 0.74 | 204 |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted complex task group 102 3.23 0.92” |  |
-| est_7_ols_m9 | main | Table 4, panel Creativity, col Model 9 Complex Task, row AI Assistance | OLS regression with controls (Complex Task) |  |  |  |  |  |  | 204 | 0.799*** | 0.799 | regression_coefficient | points | 0.114 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 9 ✗ “0.799***” | p. 8 ✓ “AI significantly enhanced creativity ( β = 0.799, p < 0.01)” |
-
-*Why est_7_ols_m9 is the main estimate:* Subgroup regression model quoted in the text.
-
-### E8 — In T1, T1 versus C on O1, for Low Skill
+### E5 — In Task 2, T2_AI versus T2_C on Work Adaptability, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_ols_m13 | main | Table 6, col Model 13 Low Skill, row AI Assistance | OLS regression with controls (Low Skill) |  |  |  |  |  |  | 204 | 1.158*** | 1.158 | regression_coefficient | points | 0.127 |  |  |  |  | Huber-White robust standard errors | p. 12 ✗ “1.158***” |  |
-| est_8_ols_m14 | robustness | Table 6, col Model 14 Low Skill, row AI Assistance | OLS regression with interaction term (Low Skill) |  |  |  |  |  |  | 204 | 0.660*** | 0.66 | regression_coefficient | points | 0.163 |  |  |  |  | Huber-White robust standard errors | p. 12 ✗ “0.660***” |  |
+| E5_tab1 | robustness | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group | Descriptive means | 102 | 2.92 | 1.05 | 102 | 4.25 | 0.71 | 204 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted complex task group ... 2.92 ... AI-assisted complex task group ... 4.25” |  |
+| E5_text | supporting | text | Raw difference in means |  | 2.92 |  |  |  |  |  | 1.324 | 1.324 | mean_difference | points |  |  |  |  |  |  | p. 7 ✓ “greater improvement in the complex task condition ( Δ 3 = 1.324)” |  |
+| E5_mod6 | main | Table 3, col Model 6 Complex Task, row AI Assistance | OLS with controls, complex task sample |  | 2.92 |  |  |  |  | 204 | 1.337*** | 1.337 | regression_coefficient | points | 0.118 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “1.337*** (0.118)” | p. 8 ✓ “substantially larger in the complex task condition ( β = 1.337, p < 0.01)” |
+| E5_mod12 | supporting | Table 4, panel Work Adaptability, col Model 12 Complex Task, row AI Assistance | OLS with controls and mediator |  | 2.92 |  |  |  |  | 204 | 1.091*** | 1.091 | regression_coefficient | points | 0.125 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “1.091*** (0.125)” |  |
+| E5_boot_total | robustness | Table 5, panel Complex Task, col Obs. Coeff., row Total Effect | Bootstrap total effect |  | 2.92 |  |  |  |  |  | 1.337 | 1.337 | simulated | points | 0.117 | [1.133, 1.589] |  |  |  | Bootstrapped | p. 10 ✓ “Total Effect ... 1.337 ... 0.117 ... 1.133 ... 1.589” |  |
+| E5_boot_direct | robustness | Table 5, panel Complex Task, col Obs. Coeff., row Direct Effect | Bootstrap direct effect |  | 2.92 |  |  |  |  |  | 1.091 | 1.091 | simulated | points | 0.124 | [0.841, 1.325] |  |  |  | Bootstrapped | p. 10 ✓ “Direct Effect ... 1.091 ... 0.124 ... 0.841 ... 1.325” |  |
 
-*Why est_8_ols_m13 is the main estimate:* Subgroup regression model for Low Skill.
+*Why E5_mod6 is the main estimate:* Main specification restricting sample to complex tasks.
 
-### E9 — In T1, T1 versus C on O1, for High Skill
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_ols_m15 | main | Table 6, col Model 15 High Skill, row AI Assistance | OLS regression with controls (High Skill) |  |  |  |  |  |  | 204 | 0.603*** | 0.603 | regression_coefficient | points | 0.115 |  |  |  |  | Huber-White robust standard errors | p. 12 ✗ “0.603***” |  |
-| est_9_ols_m16 | robustness | Table 6, col Model 16 High Skill, row AI Assistance | OLS regression with interaction term (High Skill) |  |  |  |  |  |  | 204 | 0.220 | 0.22 | regression_coefficient | points | 0.17 |  |  |  |  | Huber-White robust standard errors | p. 12 ✗ “0.220” |  |
-
-*Why est_9_ols_m15 is the main estimate:* Subgroup regression model for High Skill.
-
-### E10 — In T1, T1 versus C on O1, for Low Skill, Complex vs Simple Task
+### E6 — In Task 2, T2_AI versus T2_C on Employee Creativity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10_ols_m14 | main | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity | OLS regression interaction term (Low Skill) |  |  |  |  |  |  | 204 | 1.005*** | 1.005 | interaction | points | 0.232 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 12 ✗ “1.005***” | p. 9 ✓ “The interaction term between AI assistance and task complexity was significantly positive in both groups, but was larger in the low-skill group (Low skill: β = 1.005, p < 0.01” |
+| E6_tab1 | robustness | Table 1, panel Creativity, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group | Descriptive means | 102 | 3.23 | 0.92 | 102 | 4.03 | 0.74 | 204 |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “non-AI-assisted complex task group ... 3.23 ... AI-assisted complex task group ... 4.03” |  |
+| E6_mod9 | main | Table 4, panel Creativity, col Model 9 Complex Task, row AI Assistance | OLS with controls, complex task sample |  | 3.23 |  |  |  |  | 204 | 0.799*** | 0.799 | regression_coefficient | points | 0.114 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “0.799*** (0.114)” |  |
 
-*Why est_10_ols_m14 is the main estimate:* Interaction regression model for Low Skill quoted in the text.
+*Why E6_mod9 is the main estimate:* Main specification restricting sample to complex tasks.
 
-### E11 — In T1, T1 versus C on O1, for High Skill, Complex vs Simple Task
+### E7 — In Task 2, T2_AI versus T2_C on Work Adaptability, for Low Skill.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11_ols_m16 | main | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity | OLS regression interaction term (High Skill) |  |  |  |  |  |  | 204 | 0.769*** | 0.769 | interaction | points | 0.223 |  |  | p < 0.01 |  | Huber-White robust standard errors | p. 12 ✗ “0.769***” | p. 9 ✓ “High skill: β = 0.769, p < 0.01).” |
+| E7_text | main | text | Difference in means or marginal effect |  |  |  |  |  |  |  | 1.681 | 1.681 | mean_difference | points |  |  |  |  |  |  | p. 8 ✓ “Δ 9 = 1.681 for low-skill” |  |
 
-*Why est_11_ols_m16 is the main estimate:* Interaction regression model for High Skill quoted in the text.
+*Why E7_text is the main estimate:* The only numeric estimate provided for this condition directly reported in text.
+
+### E8 — In Task 2, T2_AI versus T2_C on Work Adaptability, for High Skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8_text | main | text | Difference in means or marginal effect |  |  |  |  |  |  |  | 0.966 | 0.966 | mean_difference | points |  |  |  |  |  |  | p. 8 ✓ “vs. Δ 7 = 0.966 for high-skill” |  |
+
+*Why E8_text is the main estimate:* The only numeric estimate provided for this condition directly reported in text.
+
+### E9 — In Task 3, T3_AI versus T3_C on Work Adaptability, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E9_text | supporting | text | Raw difference in means |  | 3.172 |  |  | 4.065 |  |  | 0.893 | 0.893 | mean_difference | points |  |  |  | < 0.01 |  |  | p. 6 ✓ “Across both task conditions, employees in the AI-assisted group reported significantly higher levels of adaptability ( M_AI = 4.065) than those in the non-assisted group ( M_noAI = 3.172), with a mean difference of 0.893 that was statistically significant at the 1 % level ( p < 0.01).” |  |
+| E9_mod2 | main | Table 3, col Model 2 All, row AI Assistance | OLS with controls |  | 3.172 |  |  |  |  | 408 | 0.883*** | 0.883 | regression_coefficient | points | 0.087 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “0.883*** (0.087)” | p. 7 ✓ “after accounting for individual characteristics, the effect of AI assistance on work adaptability remained significant ( β = 0.883, p < 0.01” |
+| E9_mod3 | supporting | Table 3, col Model 3 All, row AI Assistance | OLS with controls and task complexity |  | 3.172 |  |  |  |  | 408 | 0.882*** | 0.882 | regression_coefficient | points | 0.086 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “0.882*** (0.086)” |  |
+| E9_mod10 | supporting | Table 4, panel Work Adaptability, col Model 10 All, row AI Assistance | OLS with controls and mediator |  | 3.172 |  |  |  |  | 408 | 0.711*** | 0.711 | regression_coefficient | points | 0.086 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “0.711*** (0.086)” | p. 8 ✓ “When creativity was added to the model predicting adaptability (Model 10), the coefficient for AI assistance decreased to β = 0.711 ( p < 0.01)” |
+| E9_boot_total | robustness | Table 5, col Obs. Coeff., row Total Effect | Bootstrap total effect |  | 3.172 |  |  |  |  |  | 0.883 | 0.883 | simulated | points | 0.088 | [0.719, 1.064] |  |  |  | Bootstrapped | p. 10 ✓ “Total Effect ... 0.883 ... 0.088 ... 0.719 ... 1.064” |  |
+| E9_boot_direct | robustness | Table 5, col Obs. Coeff., row Direct Effect | Bootstrap direct effect |  | 3.172 |  |  |  |  |  | 0.711 | 0.711 | simulated | points | 0.087 | [0.543, 0.885] |  |  |  | Bootstrapped | p. 10 ✓ “Direct Effect ... 0.711 ... 0.087 ... 0.543 ... 0.885” |  |
+
+*Why E9_mod2 is the main estimate:* The main specification adjusting for covariates.
+
+### E10 — In Task 3, T3_AI versus T3_C on Employee Creativity, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E10_text | supporting | text | Raw difference in means |  | 3.354 |  |  | 3.993 |  |  | 0.639 | 0.639 | mean_difference | points |  |  |  |  |  |  | p. 8 ✓ “Results show that employees in the AI-assisted group reported significantly higher levels of creativity (M = 3.993) compared to those in the non-assisted group (M = 3.354), with a mean difference of 0.639 ( p < 0.01).” |  |
+| E10_mod7 | main | Table 4, panel Creativity, col Model 7 All, row AI Assistance | OLS with controls |  | 3.354 |  |  |  |  | 408 | 0.641*** | 0.641 | regression_coefficient | points | 0.084 |  |  |  |  | Huber-White robust standard errors | p. 9 ✓ “0.641*** (0.084)” | p. 8 ✓ “As shown in Model 7 of Table 4 , AI assistance also significantly enhanced employee creativity ( β = 0.641, p < 0.01).” |
+
+*Why E10_mod7 is the main estimate:* Main specification adjusting for covariates.
+
+### E11 — In Task 3, T3_AI versus T3_C on Work Adaptability, for Complex Task vs Simple Task.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_mod4 | main | Table 3, col Model 4 All, row AI Assistance * Task Complexity | OLS with interaction |  | 3.42 |  |  |  |  | 408 | 0.892*** | 0.892 | regression_coefficient | points | 0.166 |  |  |  |  | Huber-White robust standard errors | p. 7 ✓ “0.892*** (0.166)” | p. 7 ✓ “The coefficient of the interaction term was positive and significant ( β = 0.892, p < 0.01), indicating that the effect of AI becomes stronger as task complexity increases.” |
+
+*Why E11_mod4 is the main estimate:* Main interaction specification in the text.
+
+### E12 — In Task 3, T3_AI versus T3_C on Work Adaptability, for Low Skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_mod13 | main | Table 6, col Model 13 Low Skill, row AI Assistance | OLS with controls, low-skill sample |  |  |  |  |  |  | 204 | 1.158*** | 1.158 | regression_coefficient | points | 0.127 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “1.158*** (0.127)” |  |
+
+*Why E12_mod13 is the main estimate:* Main specification for low-skill group.
+
+### E13 — In Task 3, T3_AI versus T3_C on Work Adaptability, for High Skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_mod15 | main | Table 6, col Model 15 High Skill, row AI Assistance | OLS with controls, high-skill sample |  |  |  |  |  |  | 204 | 0.603*** | 0.603 | regression_coefficient | points | 0.115 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “0.603*** (0.115)” |  |
+
+*Why E13_mod15 is the main estimate:* Main specification for high-skill group.
+
+### E14 — In Task 3, T3_AI versus T3_C on Work Adaptability, for Low Skill, Complex Task vs Simple Task.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_mod14 | main | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity | OLS with interaction, low-skill sample |  |  |  |  |  |  | 204 | 1.005*** | 1.005 | regression_coefficient | points | 0.232 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “1.005*** (0.232)” | p. 9 ✓ “The interaction term between AI assistance and task complexity was significantly positive in both groups, but was larger in the low-skill group (Low skill: β = 1.005, p < 0.01” |
+
+*Why E14_mod14 is the main estimate:* Main interaction specification for low-skill group.
+
+### E15 — In Task 3, T3_AI versus T3_C on Work Adaptability, for High Skill, Complex Task vs Simple Task.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_mod16 | main | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity | OLS with interaction, high-skill sample |  |  |  |  |  |  | 204 | 0.769*** | 0.769 | regression_coefficient | points | 0.223 |  |  |  |  | Huber-White robust standard errors | p. 12 ✓ “0.769*** (0.223)” | p. 9 ✓ “High skill: β = 0.769, p < 0.01)” |
+
+*Why E15_mod16 is the main estimate:* Main interaction specification for high-skill group.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- text, page 8: Effect of AI vs No AI on work adaptability for low-skill employees in complex tasks (Δ 9 = 1.681) and for high-skill employees in complex tasks (Δ 7 = 0.966).
+- Table 5, row Indirect effects, column All: Indirect effect of AI assistance on work adaptability through creativity
+- Table 5, row Indirect effects, column Simple Task: Indirect effect of AI assistance on work adaptability through creativity for simple tasks
+- Table 5, row Indirect effects, column Complex Task: Indirect effect of AI assistance on work adaptability through creativity for complex tasks
+- Table 4, row Creativity, column Model 10 All: Effect of creativity on work adaptability
+- Table 3, row Task Complexity, column Model 4 All: Effect of task complexity on work adaptability
+- Table 6, row Task Complexity, column Model 14 Low Skill: Effect of task complexity on work adaptability for the low-skill group
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "field_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
@@ -445,42 +487,45 @@ Theoretical diagram modeling the mechanisms by which AI influences work adaptabi
 | period_end_month | null |
 | sample_size | 408 (p. 5 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
-| focus_topic | "other" [proposed: work adaptability] (p. 1 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study employs a 2x2 design (AI vs no AI) x (Simple vs Complex tasks) but evaluates adaptability across tasks. Both sub-tasks are grouped into one overall task T1 for extraction purposes as specified by the user prompt." |
+| focus_topic | "other" [proposed: work adaptability] (p. 2 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "Mixed-methods study: field experiment plus semi-structured interviews. Participants were randomly assigned to simple/complex and AI/non-AI groups." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Traffic management task" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
+| task_name | "traffic violation processing" |
+| task_label | "other" [proposed: administrative processing] (p. 5 ✓) |
 | soc_major_group | "33" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| task_structure | "closed" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "The task spans two sub-conditions (simple violation processing vs. complex accident adjudication)." |
+| task_notes | "Simple task variant of the experiment." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Non-AI-assisted" |
+| arm_label | "Simple Task, non-AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "frontline employees in the traffic management division" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["China"] (p. 4 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Employees completed all tasks manually without any system support." (p. 5 ✓) |
-| arm_notes | "Sum of participants in the simple non-AI and complex non-AI groups." |
+| n_arm | 102 (p. 6 ✓) |
+| arm_description | "Manual processing without any system support" (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -489,145 +534,265 @@ Theoretical diagram modeling the mechanisms by which AI influences work adaptabi
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI-assisted" |
+| arm_label | "Simple Task, AI" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "frontline employees in the traffic management division" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | 102 (p. 6 ✓) |
+| arm_description | "AI system supporting information recognition and workflow automation" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "ai_advice" (p. 5 ✓) |
+| ai_use_required | "not_stated" (p. 5 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "traffic accident adjudication" |
+| task_label | "analytical_problem_solving" (p. 5 ✓) |
+| soc_major_group | "33" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 5 ✓) |
+| task_embodiment | "remote" (p. 5 ✓) |
+| task_notes | "Complex task variant of the experiment." |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Complex Task, non-AI" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | 102 (p. 6 ✓) |
+| arm_description | "Manual processing without any system support" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "Complex Task, AI" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | 102 (p. 6 ✓) |
+| arm_description | "AI system offering decision-support and structured analysis tools" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "ai_advice" (p. 5 ✓) |
+| ai_use_required | "not_stated" (p. 5 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Pooled Tasks" |
+| task_label | null |
+| soc_major_group | null |
+| task_structure | null |
+| task_embodiment | null |
+| task_notes | "Pooled analysis of simple and complex tasks." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Pooled Tasks, non-AI" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | null (p. 5 ✓) |
-| arm_description | "Access to an intelligent case-handling system that provided tailored functionality based on task type." (p. 5 ✓) |
-| arm_notes | "Sum of participants in the simple AI and complex AI groups." |
-| ai_model | "intelligent case-handling system" (p. 5 ✓) |
+| arm_description | "Manual processing without any AI system support across both task types" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Pooled Tasks, AI" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "frontline employees" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
+| sample_expertise | "expert" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Access to an intelligent case-handling system across both task types" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
 | ai_role | "ai_advice" (p. 5 ✓) |
+| ai_use_required | "not_stated" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 46 result row(s) (11 reference-arm rows, 16 marked main). Quotes found: 119/119.
+3 task(s), 6 arm(s), 49 result row(s) (15 reference-arm rows, 24 marked main). Quotes found: 175/175.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Work adaptability | Full sample |  | reference |  |  | 3.172 |  |  |  |  | text |
-| T1 | T1 | C | Work adaptability | Full sample |  | supporting |  |  | 4.065 |  | 0.893 |  | p < 0.01 | text |
-| T1 | T1 | C | Work adaptability | Full sample |  | main | ✓ |  |  |  | 0.883*** | 0.087 | p < 0.01 | Table 3, col Model 2 All, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Full sample |  | robustness |  |  |  |  | 0.882*** | 0.086 |  | Table 3, col Model 3 All, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Full sample |  | robustness |  |  |  |  | 0.711*** | 0.086 | p < 0.01 | Table 4, panel Work Adaptability, col Model 10 All, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Full sample |  | robustness |  |  |  |  | 0.883 | 0.088 |  | Table 5, col Obs. Coeff., row Total Effect |
-| T1 | T1 | C | Work adaptability | Full sample |  | robustness |  |  |  |  | 0.171 | 0.042 |  | Table 5, col Obs. Coeff., row Indirect effects |
-| T1 | T1 | C | Work adaptability | Full sample |  | robustness |  |  |  |  | 0.711 | 0.087 |  | Table 5, col Obs. Coeff., row Direct Effect |
-| T1 | C |  | Work adaptability | Simple Task |  | reference |  | 102 | 3.42 | 1.0 |  |  |  | Table 1, panel Work Adaptability, row Simple Task |
-| T1 | T1 | C | Work adaptability | Simple Task |  | supporting |  | 102 | 3.88 | 0.79 |  |  |  | Table 1, panel Work Adaptability, row Simple Task |
-| T1 | T1 | C | Work adaptability | Simple Task |  | supporting |  |  |  |  | 0.463 |  |  | text |
-| T1 | T1 | C | Work adaptability | Simple Task |  | main | ✓ |  |  |  | 0.436*** | 0.119 | p < 0.01 | Table 3, col Model 5 Simple Task, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Simple Task |  | robustness |  |  |  |  | 0.437*** | 0.118 |  | Table 3, col Model 4 All, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Simple Task |  | robustness |  |  |  |  | 0.346*** | 0.117 |  | Table 4, panel Work Adaptability, col Model 11 Simple Task, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Simple Task |  | robustness |  |  |  |  | 0.436 | 0.113 |  | Table 5, panel Simple Task, col Obs. Coeff., row Total Effect |
-| T1 | T1 | C | Work adaptability | Simple Task |  | robustness |  |  |  |  | 0.090 | 0.041 |  | Table 5, panel Simple Task, col Obs. Coeff., row Indirect effects |
-| T1 | T1 | C | Work adaptability | Simple Task |  | robustness |  |  |  |  | 0.346 | 0.117 |  | Table 5, panel Simple Task, col Obs. Coeff., row Direct Effect |
-| T1 | C |  | Work adaptability | Complex Task |  | reference |  | 102 | 2.92 | 1.05 |  |  |  | Table 1, panel Work Adaptability, row Complex Task |
-| T1 | T1 | C | Work adaptability | Complex Task |  | supporting |  | 102 | 4.25 | 0.71 |  |  |  | Table 1, panel Work Adaptability, row Complex Task |
-| T1 | T1 | C | Work adaptability | Complex Task |  | supporting |  |  |  |  | 1.324 |  |  | text |
-| T1 | T1 | C | Work adaptability | Complex Task |  | main | ✓ |  |  |  | 1.337*** | 0.118 | p < 0.01 | Table 3, col Model 6 Complex Task, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Complex Task |  | robustness |  |  |  |  | 1.091*** | 0.125 |  | Table 4, panel Work Adaptability, col Model 12 Complex Task, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Complex Task |  | robustness |  |  |  |  | 1.337 | 0.117 |  | Table 5, panel Complex Task, col Obs. Coeff., row Total Effect |
-| T1 | T1 | C | Work adaptability | Complex Task |  | robustness |  |  |  |  | 0.245 | 0.075 |  | Table 5, panel Complex Task, col Obs. Coeff., row Indirect effects |
-| T1 | T1 | C | Work adaptability | Complex Task |  | robustness |  |  |  |  | 1.091 | 0.124 |  | Table 5, panel Complex Task, col Obs. Coeff., row Direct Effect |
-| T1 | C |  | Work adaptability | Complex vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
-| T1 | T1 | C | Work adaptability | Complex vs Simple Task |  | main | ✓ |  |  |  | 0.892*** | 0.166 | p < 0.01 | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
-| T1 | C |  | Employee creativity | Full sample |  | reference |  |  | 3.354 |  |  |  |  | text |
-| T1 | T1 | C | Employee creativity | Full sample |  | supporting |  |  | 3.993 |  | 0.639 |  | p < 0.01 | text |
-| T1 | T1 | C | Employee creativity | Full sample |  | main | ✓ |  |  |  | 0.641*** | 0.084 | p < 0.01 | Table 4, panel Creativity, col Model 7 All, row AI Assistance |
-| T1 | C |  | Employee creativity | Simple Task |  | reference |  | 102 | 3.48 | 1.02 |  |  |  | Table 1, panel Creativity, row Simple Task |
-| T1 | T1 | C | Employee creativity | Simple Task |  | supporting |  | 102 | 3.96 | 0.74 |  |  |  | Table 1, panel Creativity, row Simple Task |
-| T1 | T1 | C | Employee creativity | Simple Task |  | main | ✓ |  |  |  | 0.476*** | 0.123 | p < 0.01 | Table 4, panel Creativity, col Model 8 Simple Task, row AI Assistance |
-| T1 | C |  | Employee creativity | Complex Task |  | reference |  | 102 | 3.23 | 0.92 |  |  |  | Table 1, panel Creativity, row Complex Task |
-| T1 | T1 | C | Employee creativity | Complex Task |  | supporting |  | 102 | 4.03 | 0.74 |  |  |  | Table 1, panel Creativity, row Complex Task |
-| T1 | T1 | C | Employee creativity | Complex Task |  | main | ✓ |  |  |  | 0.799*** | 0.114 | p < 0.01 | Table 4, panel Creativity, col Model 9 Complex Task, row AI Assistance |
-| T1 | C |  | Work adaptability | Low Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 13 Low Skill, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Low Skill |  | main | ✓ |  |  |  | 1.158*** | 0.127 |  | Table 6, col Model 13 Low Skill, row AI Assistance |
-| T1 | T1 | C | Work adaptability | Low Skill |  | robustness |  |  |  |  | 0.660*** | 0.163 |  | Table 6, col Model 14 Low Skill, row AI Assistance |
-| T1 | C |  | Work adaptability | High Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 15 High Skill, row AI Assistance |
-| T1 | T1 | C | Work adaptability | High Skill |  | main | ✓ |  |  |  | 0.603*** | 0.115 |  | Table 6, col Model 15 High Skill, row AI Assistance |
-| T1 | T1 | C | Work adaptability | High Skill |  | robustness |  |  |  |  | 0.220 | 0.17 |  | Table 6, col Model 16 High Skill, row AI Assistance |
-| T1 | C |  | Work adaptability | Low Skill, Complex vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity |
-| T1 | T1 | C | Work adaptability | Low Skill, Complex vs Simple Task |  | main | ✓ |  |  |  | 1.005*** | 0.232 | p < 0.01 | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity |
-| T1 | C |  | Work adaptability | High Skill, Complex vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
-| T1 | T1 | C | Work adaptability | High Skill, Complex vs Simple Task |  | main | ✓ |  |  |  | 0.769*** | 0.223 | p < 0.01 | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
+| T1 | C |  | Work Adaptability | full sample |  | reference |  | 102 | 3.42 | 1.0 |  |  |  | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group |
+| T1 | T1 | C | Work Adaptability | full sample |  | robustness |  | 102 | 3.88 | 0.79 |  |  |  | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group |
+| T1 | T1 | C | Work Adaptability | full sample |  | supporting |  |  |  |  | 0.463 |  |  | text |
+| T1 | T1 | C | Work Adaptability | full sample |  | supporting |  |  |  |  | 0.437*** | 0.118 |  | Table 3, col Model 4 All, row AI Assistance |
+| T1 | T1 | C | Work Adaptability | full sample |  | main | ✓ |  |  |  | 0.436*** | 0.119 |  | Table 3, col Model 5 Simple Task, row AI Assistance |
+| T1 | T1 | C | Work Adaptability | full sample |  | supporting |  |  |  |  | 0.346*** | 0.117 |  | Table 4, panel Work Adaptability, col Model 11 Simple Task, row AI Assistance |
+| T1 | T1 | C | Work Adaptability | full sample |  | robustness |  |  |  |  | 0.436 | 0.113 |  | Table 5, panel Simple Task, col Obs. Coeff., row Total Effect |
+| T1 | T1 | C | Work Adaptability | full sample |  | robustness |  |  |  |  | 0.346 | 0.117 |  | Table 5, panel Simple Task, col Obs. Coeff., row Direct Effect |
+| T1 | C |  | Employee Creativity | full sample |  | reference |  | 102 | 3.48 | 1.02 |  |  |  | Table 1, panel Creativity, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group |
+| T1 | T1 | C | Employee Creativity | full sample |  | robustness |  | 102 | 3.96 | 0.74 |  |  |  | Table 1, panel Creativity, col Mean, row non-AI-assisted simple task group / AI-assisted simple task group |
+| T1 | T1 | C | Employee Creativity | full sample |  | main | ✓ |  |  |  | 0.476*** | 0.123 |  | Table 4, panel Creativity, col Model 8 Simple Task, row AI Assistance |
+| T1 | C |  | Work Adaptability | Low Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 14 Low Skill, row AI Assistance |
+| T1 | T1 | C | Work Adaptability | Low Skill |  | main | ✓ |  |  |  | 0.660*** | 0.163 |  | Table 6, col Model 14 Low Skill, row AI Assistance |
+| T1 | C |  | Work Adaptability | High Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 16 High Skill, row AI Assistance |
+| T1 | T1 | C | Work Adaptability | High Skill |  | main | ✓ |  |  |  | 0.220 | 0.17 |  | Table 6, col Model 16 High Skill, row AI Assistance |
+| T2 | C2 |  | Work Adaptability | full sample |  | reference |  | 102 | 2.92 | 1.05 |  |  |  | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | robustness |  | 102 | 4.25 | 0.71 |  |  |  | Table 1, panel Work Adaptability, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | supporting |  |  |  |  | 1.324 |  |  | text |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | main | ✓ |  |  |  | 1.337*** | 0.118 |  | Table 3, col Model 6 Complex Task, row AI Assistance |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | supporting |  |  |  |  | 1.091*** | 0.125 |  | Table 4, panel Work Adaptability, col Model 12 Complex Task, row AI Assistance |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | robustness |  |  |  |  | 1.337 | 0.117 |  | Table 5, panel Complex Task, col Obs. Coeff., row Total Effect |
+| T2 | T2 | C2 | Work Adaptability | full sample |  | robustness |  |  |  |  | 1.091 | 0.124 |  | Table 5, panel Complex Task, col Obs. Coeff., row Direct Effect |
+| T2 | C2 |  | Employee Creativity | full sample |  | reference |  | 102 | 3.23 | 0.92 |  |  |  | Table 1, panel Creativity, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group |
+| T2 | T2 | C2 | Employee Creativity | full sample |  | robustness |  | 102 | 4.03 | 0.74 |  |  |  | Table 1, panel Creativity, col Mean, row non-AI-assisted complex task group / AI-assisted complex task group |
+| T2 | T2 | C2 | Employee Creativity | full sample |  | main | ✓ |  |  |  | 0.799*** | 0.114 |  | Table 4, panel Creativity, col Model 9 Complex Task, row AI Assistance |
+| T2 | C2 |  | Work Adaptability | Low Skill |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Work Adaptability | Low Skill |  | main | ✓ |  |  |  | 1.681 |  |  | text |
+| T2 | C2 |  | Work Adaptability | High Skill |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Work Adaptability | High Skill |  | main | ✓ |  |  |  | 0.966 |  |  | text |
+| T3 | C3 |  | Work Adaptability | full sample |  | reference |  |  | 3.172 |  |  |  |  | text |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | supporting |  |  | 4.065 |  | 0.893 |  | < 0.01 | text |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | main | ✓ |  |  |  | 0.883*** | 0.087 |  | Table 3, col Model 2 All, row AI Assistance |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | supporting |  |  |  |  | 0.882*** | 0.086 |  | Table 3, col Model 3 All, row AI Assistance |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | supporting |  |  |  |  | 0.711*** | 0.086 |  | Table 4, panel Work Adaptability, col Model 10 All, row AI Assistance |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | robustness |  |  |  |  | 0.883 | 0.088 |  | Table 5, col Obs. Coeff., row Total Effect |
+| T3 | T3 | C3 | Work Adaptability | full sample |  | robustness |  |  |  |  | 0.711 | 0.087 |  | Table 5, col Obs. Coeff., row Direct Effect |
+| T3 | C3 |  | Employee Creativity | full sample |  | reference |  |  | 3.354 |  |  |  |  | text |
+| T3 | T3 | C3 | Employee Creativity | full sample |  | supporting |  |  | 3.993 |  | 0.639 |  |  | text |
+| T3 | T3 | C3 | Employee Creativity | full sample |  | main | ✓ |  |  |  | 0.641*** | 0.084 |  | Table 4, panel Creativity, col Model 7 All, row AI Assistance |
+| T3 | C3 |  | Work Adaptability | Complex Task vs Simple Task |  | reference | ✓ |  | 3.42 |  |  |  |  | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
+| T3 | T3 | C3 | Work Adaptability | Complex Task vs Simple Task |  | main | ✓ |  |  |  | 0.892*** | 0.166 |  | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
+| T3 | C3 |  | Work Adaptability | Low Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 13 Low Skill, row AI Assistance |
+| T3 | T3 | C3 | Work Adaptability | Low Skill |  | main | ✓ |  |  |  | 1.158*** | 0.127 |  | Table 6, col Model 13 Low Skill, row AI Assistance |
+| T3 | C3 |  | Work Adaptability | High Skill |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 15 High Skill, row AI Assistance |
+| T3 | T3 | C3 | Work Adaptability | High Skill |  | main | ✓ |  |  |  | 0.603*** | 0.115 |  | Table 6, col Model 15 High Skill, row AI Assistance |
+| T3 | C3 |  | Work Adaptability | Low Skill, Complex Task vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity |
+| T3 | T3 | C3 | Work Adaptability | Low Skill, Complex Task vs Simple Task |  | main | ✓ |  |  |  | 1.005*** | 0.232 |  | Table 6, col Model 14 Low Skill, row AI Assistance* Task Complexity |
+| T3 | C3 |  | Work Adaptability | High Skill, Complex Task vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
+| T3 | T3 | C3 | Work Adaptability | High Skill, Complex Task vs Simple Task |  | main | ✓ |  |  |  | 0.769*** | 0.223 |  | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
 
-### Checks: 8 failing, 127 warnings
+### Checks: 12 failing, 125 warnings
 
-- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 3.88 does not appear in its quote
-- **fail** `tasks[0].results[9].stats:sd` number_not_in_quote: sd = 0.79 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 4.25 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:sd` number_not_in_quote: sd = 0.71 does not appear in its quote
-- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 3.96 does not appear in its quote
-- **fail** `tasks[0].results[31].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 4.03 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.087 is on the cited page but not in the quote
+- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 102 does not appear in its quote
+- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 102 does not appear in its quote
+- **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 102 does not appear in its quote
+- **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 102 does not appear in its quote
+- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 1.0 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 0.79 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 1.02 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:sd` number_not_in_quote: sd = 1.05 does not appear in its quote
+- **fail** `tasks[1].results[1].stats:sd` number_not_in_quote: sd = 0.71 does not appear in its quote
+- **fail** `tasks[1].results[7].stats:sd` number_not_in_quote: sd = 0.92 does not appear in its quote
+- **fail** `tasks[1].results[8].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
+- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.086 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.086 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.088 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.719 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.064 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.042 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.096 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.256 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.087 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.543 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.885 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.119 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.118 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.117 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.113 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.671 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.026 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.185 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.117 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.128 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.587 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.118 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.125 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.117 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:ci_low` number_on_page_not_in_quote: ci_low = 1.133 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.589 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.075 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.104 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.4 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.124 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.841 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.325 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.166 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.123 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.114 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.127 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.163 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[0].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[7].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[1].results[8].stats:n` number_on_page_not_in_quote: n = 102 is on the cited page but not in the quote
+- **warn** `tasks[1].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[2].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[2].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[2].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[2].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `estimates[E1_tab1]` number_not_in_source_row: mean_treat = 3.88 is not in the cited row “non-AI-assisted simple task group” nor its SE row
+- **warn** `estimates[E1_tab1]` number_not_in_source_row: sd_treat = 0.79 is not in the cited row “non-AI-assisted simple task group” nor its SE row
+- **warn** `estimates[E1_mod4]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E1_mod5]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E1_mod11]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E1_boot_total]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “Total Effect” nor its SE row
+- **warn** `estimates[E1_boot_direct]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “Direct Effect” nor its SE row
+- **warn** `estimates[E2_tab1]` number_not_in_source_row: mean_treat = 3.96 is not in the cited row “non-AI-assisted simple task group” nor its SE row
+- **warn** `estimates[E2_tab1]` number_not_in_source_row: sd_treat = 0.74 is not in the cited row “non-AI-assisted simple task group” nor its SE row
+- **warn** `estimates[E2_mod8]` number_not_in_source_row: mean_ref = 3.48 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E5_tab1]` number_not_in_source_row: mean_treat = 4.25 is not in the cited row “non-AI-assisted complex task group” nor its SE row
+- **warn** `estimates[E5_tab1]` number_not_in_source_row: sd_treat = 0.71 is not in the cited row “non-AI-assisted complex task group” nor its SE row
+- **warn** `estimates[E5_mod6]` number_not_in_source_row: mean_ref = 2.92 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E5_mod12]` number_not_in_source_row: mean_ref = 2.92 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E5_boot_total]` number_not_in_source_row: mean_ref = 2.92 is not in the cited row “Total Effect” nor its SE row
+- **warn** `estimates[E5_boot_direct]` number_not_in_source_row: mean_ref = 2.92 is not in the cited row “Direct Effect” nor its SE row
+- **warn** `estimates[E6_tab1]` number_not_in_source_row: mean_treat = 4.03 is not in the cited row “non-AI-assisted complex task group” nor its SE row
+- **warn** `estimates[E6_tab1]` number_not_in_source_row: sd_treat = 0.74 is not in the cited row “non-AI-assisted complex task group” nor its SE row
+- **warn** `estimates[E6_mod9]` number_not_in_source_row: mean_ref = 3.23 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E9_mod2]` number_not_in_source_row: mean_ref = 3.172 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E9_mod3]` number_not_in_source_row: mean_ref = 3.172 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E9_mod10]` number_not_in_source_row: mean_ref = 3.172 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E9_boot_total]` number_not_in_source_row: mean_ref = 3.172 is not in the cited row “Total Effect” nor its SE row
+- **warn** `estimates[E9_boot_direct]` number_not_in_source_row: mean_ref = 3.172 is not in the cited row “Direct Effect” nor its SE row
+- **warn** `estimates[E10_mod7]` number_not_in_source_row: mean_ref = 3.354 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[E11_mod4]` number_not_in_source_row: mean_ref = 3.42 is not in the cited row “AI Assistance * Task Complexity” nor its SE row
+- **warn** `exhibits[Table 1].panels[1].rows[1]` exhibit_row_unreferenced: row “AI-assisted simple task group” of Table 1 Work Adaptability carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[1].rows[3]` exhibit_row_unreferenced: row “AI-assisted complex task group” of Table 1 Work Adaptability carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[1].header[4]` exhibit_column_unreferenced: column “Min” of Table 1 Work Adaptability is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[1].header[5]` exhibit_column_unreferenced: column “Max” of Table 1 Work Adaptability is never cited although the panel is in use
 - …

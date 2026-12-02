@@ -2,15 +2,15 @@
  "record_id": "97ec52b42321",
  "title": "Generative AI as a Global Productivity Equalizer: Evidence from Cross-Country Experiments",
  "status": "done",
- "at": "2026-11-17 12:56",
+ "at": "2026-11-30 23:28",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 9999,
-  "output_tokens": 753,
-  "thinking_tokens": 6131
+  "input_tokens": 9707,
+  "output_tokens": 757,
+  "thinking_tokens": 7667
  },
- "cost": 0.102606,
+ "cost": 0.120502,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -98,19 +98,20 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_E1_main",
-    "est_E8_main",
-    "est_E14_main"
+    "E1_main",
+    "E8_main",
+    "E9_main",
+    "E10_main"
    ],
    "coverage": "partial",
-   "why": "The record provides the estimates for the performance improvements across all participants (+14.6), South African workers (+17.4), and US workers (+11.9), but it lacks direct estimates for the pre-existing 11.3-point gap and the narrowed 5.8-point gap mentioned in the text, which must be computed from the reported means and effects.",
+   "why": "The record provides the treatment effects of +14.6 (E1_main), +11.9 (E8_main), and +17.4 (E9_main), but the baseline 11.3-point gap and the narrowed 5.8-point gap are computed quantities derived from subgroup means, not printed as standalone estimates.",
    "number_checks": [
     {
      "number": "14.6",
      "value": 14.6,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_main",
+     "in": "E1_main",
      "field": "effect_reported"
     },
     {
@@ -118,7 +119,7 @@
      "value": 17.4,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_main",
+     "in": "E1_main",
      "field": "ci_high"
     },
     {
@@ -126,31 +127,31 @@
      "value": 11.9,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_main",
+     "in": "E1_main",
      "field": "ci_low"
     },
     {
      "number": "11.3",
      "value": 11.3,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E9_main",
+     "field": "sd_ref"
     },
     {
      "number": "11.3",
      "value": 11.3,
      "from": "I11",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E9_main",
+     "field": "sd_ref"
     },
     {
      "number": "100",
      "value": 100.0,
      "from": "I11",
      "found": "exact",
-     "in": "est_E1_main",
+     "in": "E1_main",
      "field": "quote"
     },
     {
@@ -164,7 +165,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "4/7",
+   "numbers_found": "6/7",
    "flag": null
   },
   {
@@ -192,18 +193,18 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_E36_main",
-    "est_E37_main"
+    "E26_text",
+    "E29_text"
    ],
    "coverage": "exact",
-   "why": "+18.5 in est_E36_main and 8.2 in est_E37_main",
+   "why": "The stated numbers exactly match the treatment effects on the composite score for the lowest quartile (+18.5 in E26_text) and the highest quartile (+8.2 in E29_text).",
    "number_checks": [
     {
      "number": "18.5",
      "value": 18.5,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E36_main",
+     "in": "E26_text",
      "field": "effect_reported"
     },
     {
@@ -211,15 +212,15 @@
      "value": 8.2,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E37_main",
-     "field": "effect_reported"
+     "in": "E26_text",
+     "field": "quote"
     },
     {
      "number": "18.5",
      "value": 18.5,
      "from": "I14",
      "found": "exact",
-     "in": "est_E36_main",
+     "in": "E26_text",
      "field": "effect_reported"
     },
     {
@@ -227,8 +228,8 @@
      "value": 8.2,
      "from": "I14",
      "found": "exact",
-     "in": "est_E37_main",
-     "field": "effect_reported"
+     "in": "E26_text",
+     "field": "quote"
     }
    ],
    "unknown_estimate_ids": [],
@@ -253,9 +254,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E6_main",
-    "est_E7_main",
-    "est_E39_main"
+    "E1_main",
+    "E6_main",
+    "E7_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -489,68 +490,69 @@
   }
  ],
  "estimates_claimed": {
-  "est_E1_main": [
-   "A3"
-  ],
-  "est_E8_main": [
-   "A3"
-  ],
-  "est_E14_main": [
-   "A3"
-  ],
-  "est_E36_main": [
-   "A4"
-  ],
-  "est_E37_main": [
-   "A4"
-  ],
-  "est_E6_main": [
+  "E1_main": [
+   "A3",
    "A5"
   ],
-  "est_E7_main": [
+  "E8_main": [
+   "A3"
+  ],
+  "E9_main": [
+   "A3"
+  ],
+  "E10_main": [
+   "A3"
+  ],
+  "E26_text": [
+   "A4"
+  ],
+  "E29_text": [
+   "A4"
+  ],
+  "E6_main": [
    "A5"
   ],
-  "est_E39_main": [
+  "E7_main": [
    "A5"
   ]
  },
  "main_unclaimed": [
-  "est_E2_main",
-  "est_E3_main",
-  "est_E4_main",
-  "est_E5_main",
-  "est_E9_main",
-  "est_E10_main",
-  "est_E11_main",
-  "est_E12_main",
-  "est_E13_main",
-  "est_E15_main",
-  "est_E16_main",
-  "est_E17_main",
-  "est_E18_main",
-  "est_E19_main",
-  "est_E20_main",
-  "est_E21_main",
-  "est_E22_main",
-  "est_E23_main",
-  "est_E24_main",
-  "est_E25_main",
-  "est_E26_main",
-  "est_E27_main",
-  "est_E28_main",
-  "est_E29_main",
-  "est_E30_main",
-  "est_E31_main",
-  "est_E32_main",
-  "est_E33_main",
-  "est_E40_main",
-  "est_E41_main",
-  "est_E42_main",
-  "est_E43_main",
-  "est_E44_main",
-  "est_E45_main",
-  "est_E46_main",
-  "est_E47_main"
+  "E2_main",
+  "E3_main",
+  "E4_main",
+  "E5_main",
+  "E11_main",
+  "E12_main",
+  "E13_main",
+  "E14_main",
+  "E15_main",
+  "E16_main",
+  "E17_main",
+  "E18_main",
+  "E19_main",
+  "E20_main",
+  "E21_main",
+  "E22_main",
+  "E23_main",
+  "E24_main",
+  "E25_main",
+  "E30_main",
+  "E31_main",
+  "E32_main",
+  "E33_main",
+  "E34_main",
+  "E35_main",
+  "E36_main",
+  "E37_main",
+  "E38_text",
+  "E39_main",
+  "E40_main",
+  "E41_main",
+  "E42_main",
+  "E43_main",
+  "E44_main",
+  "E45_main",
+  "E46_main"
  ],
  "counts": {
   "sentences": 7,
@@ -564,6 +566,6 @@
   "partial": 1,
   "none": 0,
   "numbers_stated": 11,
-  "numbers_found": 8
+  "numbers_found": 10
  }
 }

@@ -17,13 +17,25 @@ text fall on the same side of 200 in 96% of 400 records.
 
 | Stage | In | Out | Kept |
 |---|---:|---:|---:|
-| Records found by the searches | 8,920 | | |
-| Unique records; removed once the abstract was filled in (failed the search terms, or a late duplicate), or no abstract retrievable | 3,993 | 588 | 3,405 |
-| **1. Abstract** (model, criteria 1–4) | 3,405 | 2,730 | 675 |
-| No PDF found | 675 | 76 | 599 |
-| **2. Full text: sample-size gate** (more than 200 people in one study, counted at the work unit) | 599 | 388 | 211 (147 passed, 64 routed to a reader) |
-| **3. Full text: other criteria** (AI as the treatment, a work outcome, the design) | 211 | 94: the judge's 62 less the 3 the audit passed on; 33 routed papers the reader excluded; 2 after reading in full | 117 reports |
-| Other versions of an included study set aside | 117 | 2 | **115 studies** |
+| Records found by the searches (8,920) and by the citation search of 24 Nov 2026 (32) | 8,952 | | |
+| Unique records; removed once the abstract was filled in (failed the search terms, or a late duplicate), or no abstract retrievable | 4,020 | 588 | 3,432 |
+| **1. Abstract** (model, criteria 1–4) | 3,432 | 2,750 | 682 |
+| No PDF found | 682 | 81 | 601 |
+| **2. Full text: sample-size gate** (more than 200 people in one study, counted at the work unit) | 601 | 388 | 213 (149 passed, 64 routed to a reader) |
+| **3. Full text: other criteria** (AI as the treatment, a work outcome, the design) | 213 | 97: the judge's 62 less the 3 the audit passed on; 33 routed papers the reader excluded; 5 after reading in full | 116 reports |
+| Other versions of an included study set aside | 116 | 7 | **109 studies** |
+
+The citation search (update 1, 24 Nov 2026) is in these counts since 30 Nov 2026: of its 32 records that match the search
+terms, 27 were new to the pool; 20 were excluded at the abstract and 7 kept; 2 of the 7 had an open PDF, and both pass
+the sample-size gate (564 developers; 673 apprentices) and the judge (0.998 on every criterion), so they are included
+reports, extracted on 30 Nov 2026 under the current prompt (`2fc52b42c59c`, `d1205a48b31d`); the other 5 are on `pdf_missing.csv`.
+
+Not yet in these counts (2 Dec 2026): 13 kept records whose PDF was found by hand on 1 and 2 Dec went through both
+full-text passes. 8 are excluded at the sample-size gate, 1 by the judge (the design), and 4 are included reports that
+are not extracted yet (`152b48e9f627`, `1fd911f05b37`, `beb1302beb6c`, `df9c612f13d8`); 68 kept records remain without
+a PDF (`missing_pdfs_20261202.csv`). The files below hold these results, so the next rebuild of the tables moves the
+counts. The records the widened search kept (`scopes/no_design/`, 1,264 at the abstract) are not in the pool or in this
+flow; their full-text passes are `scripts/screening/no_design_fulltext.py`.
 
 These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
 rebuilds Figure 1 and the screening tables from them.
@@ -88,7 +100,7 @@ Scripts: `build_pool.py`, `llm_screen.py`, `evaluate.py` (decisions and queues),
 | File | What it holds |
 |---|---|
 | `fulltext_set.csv` | the records the abstract stage sent on (written by `evaluate.py`) |
-| `pdf_missing.csv` | the kept records with no PDF (76) |
+| `pdf_missing.csv` | the kept records with no PDF (81) |
 | `fulltext_scores.*`, `prompts/fulltext_t1v0.md` | the first, single-pass full-text judge (criteria t1v2) over the 599 papers. The two passes below replaced it. The first sample-size draw used its numbers, and the extraction scripts still list papers from it |
 
 ## 2. Full text: the sample-size gate (`fulltext/T1/sample_size/`)
@@ -102,15 +114,19 @@ recipient only, exclude; no count, runs that disagree or mixed units go to a rea
 |---|---|
 | `llm/n_first_<model>/` | the two runs per paper |
 | `n_first.csv` | the model's answer per paper and run: studies, sizes, unit, quote and page, certainty |
-| `n_first_routing_v2.csv` | the decision per paper under the rule above (pass 147, exclude 388, route 64). `n_first_routing.csv` is the first rule's routing, which the gate table still reads for the two runs' answers |
+| `n_first_routing_v2.csv` | the decision per paper under the rule above (pass 149, exclude 388, route 64). `n_first_routing.csv` is the first rule's routing, which the gate table still reads for the two runs' answers |
 | `labels_sample.csv` | the three drawn sets (column `set`). 1: the pilot, 30 papers stratified by size. 2: 60 automatic exclusions, with 15 passes the reader never saw. 3: 30 exclusions of the second rule, 15 passes mixed in unmarked, and the 38 routed papers the second pass keeps |
 | `coder_labels/` | the reader's three exports (`labels_pilot.json`, `labels_set2.json`, `labels_set3.json`) |
 | `labels_reference.csv` | every human read with its outcome (188 reads of 176 papers): agreement with the rule, exclusion confirmed or wrong, pass confirmed or wrong, the decision on a routed paper |
 
 The reader sees every sentence of the paper with an integer in it and nothing of the model's numbers. **Validation:**
-a stratified sample of 90 of the 388 automatic exclusions (60 under the strict form of the rule, 30 under its
-extension) holds no paper with more than 200 people. The one-sided 95% bound on wrong exclusions is 0.059, at most 23
-papers. A "cannot tell" after reading the PDF counts as an exclusion as unclear. Of the 64 routed papers, 26 fail the
+a stratified sample of 90 of the 388 automatic exclusions holds no paper with more than 200 people: 60 under the strict
+form of the rule, drawn by the largest size the gate read (30 of the 78 papers at 100 to 200, 15 of the 94 at 50 to 99,
+15 of the 122 under 50), and 30 of the 84 under its extension. Ten more exclusions of the strict form were read in the
+pilot and are outside that frame: nine confirmed, one not read. The one-sided 95% bound on wrong exclusions, taken over
+the strata jointly (`n_sample.joint_bound`: the largest number wrong under which finding none in the samples still has
+probability 0.05; the unread pilot paper counted as wrong), is at most 23 papers, 5.9% of the 388. Until 30 Nov 2026 the
+60 were bounded as one simple random sample of the 304, which they are not; the joint bound happens to give the same 23. A "cannot tell" after reading the PDF counts as an exclusion as unclear. Of the 64 routed papers, 26 fail the
 next pass anyway; the reader settled the other 38: 5 kept, 33 excluded.
 
 Scripts: `n_first.py` (the runs, the rule, `--score`), `n_sample.py` (the drawn sets, the pages, `--score-set3`,
@@ -119,7 +135,7 @@ Scripts: `n_first.py` (the runs, the rule, `--score`), `n_sample.py` (the drawn 
 ## 3. Full text: the other criteria (`fulltext/T1/other_criteria/`)
 
 The full-text judge decides criteria 1 (AI as the treatment, against no AI), 2 (a work outcome) and 4 (an experimental
-or quasi-experimental design) on the 211 gate survivors. Run it with `FULLTEXT_PASS=2 python3 -m
+or quasi-experimental design) on the 213 gate survivors. Run it with `FULLTEXT_PASS=2 python3 -m
 scripts.screening.fulltext_judge --ids survivor_ids.txt`. It is Gemini 3.1 Pro with prompt
 `prompts/fulltext_t1v3_pass2.md` (hash bfeb69ba1e), five judge runs. A paper's score is the lowest, over the three
 criteria, of the mean probability that the criterion is met. Below 0.05 the paper is excluded.

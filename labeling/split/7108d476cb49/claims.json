@@ -2,15 +2,15 @@
  "record_id": "7108d476cb49",
  "title": "Effectiveness of DeepSeek-Integrated Case-Based Collaborative Learning in Oncology Clerkship: A Mixed-Methods, Nonrandomized Quasi-Experimental Study (Preprint)",
  "status": "done",
- "at": "2026-11-17 12:47",
+ "at": "2026-11-30 23:26",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 6495,
-  "output_tokens": 1849,
-  "thinking_tokens": 4342
+  "input_tokens": 8258,
+  "output_tokens": 1951,
+  "thinking_tokens": 5516
  },
- "cost": 0.087282,
+ "cost": 0.10612,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -227,7 +227,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record does not include baseline pre-clerkship educational measures.",
+   "why": "Baseline (pre-clerkship) educational measures like the pre-clerkship T-TAQ scores are not extracted in the record's estimates.",
    "number_checks": [
     {
      "number": "19.04",
@@ -290,7 +290,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "Summative theoretical examinations and OSCE clinical skills were explicitly excluded from the record's outcomes.",
+   "why": "Theoretical examination scores and Objective Structured Clinical Examination scores were taken without AI and thus excluded from the record's outcomes.",
    "number_checks": [
     {
      "number": "87.6",
@@ -406,7 +406,7 @@
     "E14_main"
    ],
    "coverage": "exact",
-   "why": "The stated means, SDs, and p-values perfectly match the values recorded in E1_main, E2_main, E3_main, E9_main (with a minor 0.93 vs 0.94 SD typo), and E14_main.",
+   "why": "Matches the group means, SDs, and p-values across E1_main, E2_main, E3_main, E9_main, and E14_main (with a minor 0.01 discrepancy in the control group SD for T-TAQ in E9_main).",
    "number_checks": [
     {
      "number": "89.1",
@@ -585,11 +585,11 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E1_robust",
-    "E2_robust",
-    "E3_robust",
-    "E9_robust",
-    "E14_robust"
+    "E1_rob",
+    "E2_rob",
+    "E3_rob",
+    "E9_rob",
+    "E14_rob"
    ],
    "coverage": "consistent",
    "why": null,
@@ -615,9 +615,15 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "DeepSeek perception score outcomes were not extracted in the record.",
+   "estimate_ids": [
+    "E15_main",
+    "E16_main",
+    "E17_main",
+    "E18_main",
+    "E19_main"
+   ],
+   "coverage": "exact",
+   "why": "Matches the aggregated score mean and SD in E19_main, and domain means in E15_main through E18_main confirm they all exceed 4.0.",
    "number_checks": [
     {
      "number": "4.0",
@@ -631,38 +637,38 @@
      "number": "5.0",
      "value": 5.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E15_main",
+     "field": "quote"
     },
     {
      "number": "20",
      "value": 20.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E19_main",
+     "field": "quote"
     },
     {
      "number": "16.93",
      "value": 16.93,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E19_main",
+     "field": "mean_treat"
     },
     {
      "number": "1.34",
      "value": 1.34,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E19_main",
+     "field": "sd_treat"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/5",
+   "numbers_found": "4/5",
    "flag": null
   },
   {
@@ -679,7 +685,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The claim rests on qualitative analysis which is not included in the record.",
+   "why": "The record only extracts quantitative tasks and outcomes, so qualitative analysis themes are absent.",
    "number_checks": [
     {
      "number": "4",
@@ -713,7 +719,7 @@
     "E14_main"
    ],
    "coverage": "partial",
-   "why": "The record confirms the improvements in collaborative learning outcomes, teamwork attitudes, and teaching satisfaction, but it lacks data on foundational examination performance which was excluded from the extraction.",
+   "why": "The record supports the claimed improvements in collaborative learning outcomes, teamwork attitudes, and teaching satisfaction, but lacks foundational examination performance results, which were excluded from the record.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -799,20 +805,35 @@
    "A14",
    "A18"
   ],
-  "E1_robust": [
+  "E1_rob": [
    "A15"
   ],
-  "E2_robust": [
+  "E2_rob": [
    "A15"
   ],
-  "E3_robust": [
+  "E3_rob": [
    "A15"
   ],
-  "E9_robust": [
+  "E9_rob": [
    "A15"
   ],
-  "E14_robust": [
+  "E14_rob": [
    "A15"
+  ],
+  "E15_main": [
+   "A16"
+  ],
+  "E16_main": [
+   "A16"
+  ],
+  "E17_main": [
+   "A16"
+  ],
+  "E18_main": [
+   "A16"
+  ],
+  "E19_main": [
+   "A16"
   ]
  },
  "main_unclaimed": [
@@ -833,11 +854,11 @@
   "without_number": 2,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 1,
+  "exact": 2,
   "consistent": 1,
   "partial": 1,
-  "none": 4,
+  "none": 3,
   "numbers_stated": 38,
-  "numbers_found": 19
+  "numbers_found": 23
  }
 }

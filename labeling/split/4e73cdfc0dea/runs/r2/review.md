@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Impact of a GenAI Integration on First-Year Engineering Students' Programming Outcomes (4e73cdfc0dea)
 
-Four passes run 2026-11-17 11:28 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 25,072 input and 9,215 output tokens, about $0.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:28 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 28,800 input and 11,281 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,32 +8,32 @@ Four passes run 2026-11-17 11:28 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Vector Project | A final team programming project where students developed a Python program with a menu loop to perform geographic coordinate conversion and vector distance calculations. | Teams of first-year engineering students enrolled in an introductory course in Fall 2022 and Fall 2023 | p. 3 ✓ “In both 2022 and 2023, the final project was about vectors, and one phase of the project was to develop a Python program that could perform various distance calculations.” |
+| T1 | Vector Project | Develop a Python program that could perform various distance calculations based on geographic coordinates. | First-year engineering students enrolled in Engineering Methods, Tools, and Practice I (in teams of 3-5). | p. 3 ✓ “In both 2022 and 2023, the final project was about vectors, and one phase of the project was to develop a Python program that could perform various distance calculations.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | other | 2022 cohort (Without GenAI) | Completed the final programming project without any GenAI support. | Teams of first-year engineering students in Fall 2022 | 107 | p. 2 ✓ “Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.” | p. 3 ✓ “In 2022, students completed the vector project without GenAI support.” |
-| T1 | T1 |  |  | 2023 cohort (With GenAI) | Completed the final programming project instructed to use GenAI (ChatGPT) with guided instructions on planning, prompting, and testing. | Teams of first-year engineering students in Fall 2023 | 110 | p. 2 ✓ “Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.” | p. 3 ✓ “In 2023, the same project was assigned, but students were instructed to use GenAI, with guidance.” |
+| C | T1 | yes | no_ai_prior | 2022 (without GenAI) | Completed the vector project without GenAI support. | Teams of students in Fall 2022 | 107 | p. 2 ✓ “Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.” | p. 3 ✓ “In 2022, students completed the vector project without GenAI support.” |
+| T1 | T1 |  |  | 2023 (with guided GenAI) | Instructed to use GenAI, with guidance in worksheet form requiring teams to plan the code, iterate on prompts, and test code outputs. | Teams of students in Fall 2023 | 110 | p. 2 ✓ “Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.” | p. 3 ✓ “In 2023, the same project was assigned, but students were instructed to use GenAI, with guidance.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Functionality score | scale score (0 to 1) | up | performance | pass_rate | productivity_quality | output | Calculated by averaging individual binary item scores measuring successful execution of code functions. | p. 4 ✓ “Functionality (4 items, Cronbach’s α = 0.83) measured whether the code successfully executed the required loop, branching, and functions.” |
-| O2 | Communication score | scale score (0 to 1) | up | performance | pass_rate | productivity_quality | output | Calculated by averaging individual binary item scores measuring clear input instructions and accurate output units. | p. 4 ✓ “Communication (4 items, Cronbach’s α = 0.75) measured the clarity and correctness of the input and output messages.” |
-| O3 | Accuracy score | scale score (0 to 1) | up | performance | pass_rate | productivity_quality | output | Calculated by averaging individual binary item scores for correctness of calculations under test cases. | p. 4 ✓ “Accuracy (4 items, Cronbach’s α = 0.79) was the correctness of a program’s computational results based on predefined test cases” |
-| O4 | Overall programming performance | scale score (0 to 1) | up | performance | pass_rate | productivity_quality | output | The combined mean of functionality, communication, and accuracy scores analyzed as a main effect. | p. 5 ✓ “The mixed-factorial ANOVA revealed a significant main effect of year... with overall student performance significantly higher in 2023” |
+| O1 | Functionality score | scale score (0 to 1) | up | performance | rating | productivity_quality | output | Scored on binary items evaluating if the code successfully executed the required loop, branching, and functions, averaged into a scale score. | p. 4 ✓ “Functionality (4 items, Cronbach’s α = 0.83) measured whether the code successfully executed the required loop, branching, and functions.” |
+| O2 | Communication score | scale score (0 to 1) | up | performance | rating | productivity_quality | output | Scored on binary items evaluating the clarity and correctness of the input and output messages, averaged into a scale score. | p. 4 ✓ “Communication (4 items, Cronbach’s α = 0.75) measured the clarity and correctness of the input and output messages.” |
+| O3 | Accuracy score | scale score (0 to 1) | up | performance | rating | productivity_quality | output | Scored on binary items evaluating the correctness of a program’s computational results based on predefined test cases, averaged into a scale score. | p. 4 ✓ “Accuracy (4 items, Cronbach’s α = 0.79) was the correctness of a program’s computational results based on predefined test cases (e.g., did the program calculate the correct distance for a given test case?).” |
+| O4 | Overall student performance | scale score (0 to 1) | up | performance | rating | productivity_quality | output | The average of Functionality, Communication, and Accuracy scores, evaluated via a mixed-factorial ANOVA main effect. | p. 5 ✓ “The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023 (M = 0.89, SD = 0.16) than in 2022 (M = 0.79, SD = 0.28).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Functionality score. | p. 5 ✓ “Mean differences in Functionality were not significant (p = 0.449).” |
-| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Communication score. | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).” |
-| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Accuracy score. | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016)” |
-| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on overall programming performance. | p. 5 ✓ “The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Functionality score. | p. 5 ✓ “Mean differences in Functionality were not significant (p = 0.449).” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Communication score. | p. 5 ✓ “In 2023, teams demonstrated significantly higher accuracy from their code calculations as well as significantly better communication of inputs and outputs compared to teams in 2022.” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Fig. 1, Fig. 2 | In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Accuracy score. | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Overall student performance. | p. 5 ✓ “These results show that the inclusion of GenAI in 2023 improved student performance outcomes overall.” |
 
 ## b. The exhibits as printed
 
@@ -94,59 +94,61 @@ Bar chart comparing Functionality, Communication, and Accuracy means between 202
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Functionality score.
+### E1 — In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Functionality score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1 | main | text | Mean comparison | 107 | 0.91 |  | 110 | 0.97 |  | 217 |  |  |  |  |  |  | 0.449 | 0.449 |  |  | p. 5 ✓ “impacted by the GenAI integration was Functionality. We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022. In 2023, almost all teams achieved full marks on functionality (M = 0.97” |  |
+| E1_main | main | text | Difference in means | 107 | 0.91 |  | 110 | 0.97 |  |  |  |  |  |  |  |  | 0.449 | 0.449 |  |  | p. 5 ✓ “Mean differences in Functionality were not significant (p = 0.449). [...] resulting in a mean Functionality score of 0.91 in 2022. [...] In 2023, almost all teams achieved full marks on functionality (M = 0.97).” |  |
 
-*Why est_E1 is the main estimate:* The text presents the mean comparison for this outcome, addressing the primary research question.
+*Why E1_main is the main estimate:* Reported as the primary result for functionality in the text.
 
-### E2 — In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Communication score.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2 | main | text | Post-hoc comparison | 107 | 0.78 | 0.33 | 110 | 0.9 | 0.2 | 217 |  |  |  |  |  |  | 0.011 | 0.011 |  |  | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).” |  |
-
-*Why est_E2 is the main estimate:* The text states this is a planned post-hoc comparison directly addressing the primary research question.
-
-### E3 — In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Accuracy score.
+### E2 — In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Communication score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3 | main | text | Post-hoc comparison | 107 | 0.67 | 0.39 | 110 | 0.79 | 0.3 | 217 |  |  |  |  |  |  | 0.016 | 0.016 |  |  | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).” |  |
+| E2_main | main | text | Difference in means | 107 | 0.78 | 0.33 | 110 | 0.9 | 0.2 |  |  |  |  |  |  |  | 0.011 | 0.011 |  |  | p. 5 ✓ “Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).” |  |
 
-*Why est_E3 is the main estimate:* The text states this is a planned post-hoc comparison directly addressing the primary research question.
+*Why E2_main is the main estimate:* Reported as the primary result for communication in the text.
 
-### E4 — In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on overall programming performance.
+### E3 — In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Accuracy score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | text | Mixed-factorial ANOVA main effect | 107 | 0.79 | 0.28 | 110 | 0.89 | 0.16 | 217 | 0.047 | 0.047 | other |  |  |  | 0.001 | 0.001 | F(1, 215) = 10.50 |  | p. 5 ✓ “The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023 (M = 0.89, SD = 0.16) than in 2022 ( M = 0.79, SD = 0.28).” |  |
+| E3_main | main | text | Difference in means | 107 | 0.67 | 0.39 | 110 | 0.79 | 0.3 |  |  |  |  |  |  |  | 0.016 | 0.016 |  |  | p. 5 ✓ “Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016)” |  |
 
-*Why est_E4 is the main estimate:* The text states this is the main effect of year from the mixed-factorial ANOVA.
+*Why E3_main is the main estimate:* Reported as the primary result for accuracy in the text.
+
+### E4 — In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Overall student performance.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_main | main | text | Mixed-factorial ANOVA main effect of year | 107 | 0.79 | 0.28 | 110 | 0.89 | 0.16 |  | 0.047 | 0.047 | other | partial eta squared |  |  | 0.001 | 0.001 | F(1, 215) = 10.50 |  | p. 5 ✓ “The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023 (M = 0.89, SD = 0.16) than in 2022 ( M = 0.79, SD = 0.28).” |  |
+
+*Why E4_main is the main estimate:* Reported as the primary overall performance result in the text.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 1 ✓) |
-| research_design | "other" [proposed: quasi-experimental design] (p. 1 ✓) |
-| identification_strategy | "pre_post" (p. 1 ✓) |
+| research_design | "quasi_experiment" (p. 1 ✓) |
+| identification_strategy | "none" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "team" (p. 2 ✓) |
-| data_source | ["other"] [proposed: course submissions] (p. 3 ✓) |
+| data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | 2022 (p. 2 ✓) |
 | period_start_month | null |
 | period_end_year | 2023 (p. 2 ✓) |
 | period_end_month | null |
 | sample_size | 952 (p. 2 ✓) |
-| preregistered | "not_stated" (p. 2 ✓) |
+| preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "yes" (p. 3 ✓) |
-| focus_topic | "other" [proposed: educational outcomes] (p. 2 ✓) |
-| focus_topic_secondary | [] (p. 2 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Evaluates outcomes of students working in teams across two consecutive years (one cohort with AI, one without)." |
+| study_notes | "Quasi-experiment comparing fall 2022 and fall 2023 student cohorts working in teams." |
 
 ### Task T1
 
@@ -158,53 +160,55 @@ Bar chart comparing Functionality, Communication, and Accuracy means between 202
 | soc_major_group | "15" (p. 3 ✓) |
 | task_structure | "closed" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | null |
+| task_notes | "Students completed the assignment in teams of 3-5." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "2022 cohort (Without GenAI)" |
+| arm_label | "2022 (without GenAI)" |
 | is_baseline | true |
-| control_type | "other" (p. 3 ✓) |
-| sample_population | "students enrolled in the first-semester introductory engineering course" (p. 2 ✓) |
+| control_type | "no_ai_prior" (p. 3 ✓) |
+| sample_population | "students enrolled in the first-semester introductory engineering course Engineering Methods, Tools, and Practice I" (p. 2 ✓) |
 | sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
+| sample_expertise | "intermediate" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["United States"] (p. 1 ✓) |
+| countries | ["USA"] (p. 1 ✓) |
 | n_arm | 107 (p. 2 ✓) |
-| arm_description | "Completed the final programming project without any GenAI support." (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 3 ✓) |
+| arm_description | "Completed the vector project without GenAI support." (p. 3 ✓) |
+| arm_notes | "In 2022, students were asked to include an additional function, the Haversine function, to calculate distance. The vector angle calculation was extra credit." |
+| ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
-| is_agentic | null (p. 3 ✓) |
-| ai_measure | null (p. 3 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "2023 cohort (With GenAI)" |
+| arm_label | "2023 (with guided GenAI)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "students enrolled in the first-semester introductory engineering course" (p. 2 ✓) |
+| sample_population | "students enrolled in the first-semester introductory engineering course Engineering Methods, Tools, and Practice I" (p. 2 ✓) |
 | sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
+| sample_expertise | "intermediate" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["United States"] (p. 1 ✓) |
+| countries | ["USA"] (p. 1 ✓) |
 | n_arm | 110 (p. 2 ✓) |
-| arm_description | "Completed the final programming project instructed to use GenAI (ChatGPT) with guided instructions on planning, prompting, and testing." (p. 3 ✓) |
-| arm_notes | null |
+| arm_description | "Instructed to use GenAI, with guidance in worksheet form requiring teams to plan the code, iterate on prompts, and test code outputs." (p. 3 ✓) |
+| arm_notes | "Guidance included instructions to: (a) plan the code before prompting, (b) iterate on prompts, and (c) test code outputs." |
 | ai_model | "ChatGPT-3.5" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "required" (p. 3 ✓) |
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 8 result row(s) (4 reference-arm rows, 8 marked main). Quotes found: 58/58.
+1 task(s), 2 arm(s), 8 result row(s) (4 reference-arm rows, 8 marked main). Quotes found: 54/54.
 
 ### Result rows
 
@@ -216,23 +220,17 @@ Bar chart comparing Functionality, Communication, and Accuracy means between 202
 | T1 | T1 | C | Communication score | full sample |  | main | ✓ | 110 | 0.9 | 0.2 |  |  | 0.011 | text |
 | T1 | C |  | Accuracy score | full sample |  | reference | ✓ | 107 | 0.67 | 0.39 |  |  |  | text |
 | T1 | T1 | C | Accuracy score | full sample |  | main | ✓ | 110 | 0.79 | 0.3 |  |  | 0.016 | text |
-| T1 | C |  | Overall programming performance | full sample |  | reference | ✓ | 107 | 0.79 | 0.28 |  |  |  | text |
-| T1 | T1 | C | Overall programming performance | full sample |  | main | ✓ | 110 | 0.89 | 0.16 | 0.047 |  | 0.001 | text |
+| T1 | C |  | Overall student performance | full sample |  | reference | ✓ | 107 | 0.79 | 0.28 |  |  |  | text |
+| T1 | T1 | C | Overall student performance | full sample |  | main | ✓ | 110 | 0.89 | 0.16 | 0.047 |  | 0.001 | text |
 
-### Checks: 1 failing, 14 warnings
+### Checks: 1 failing, 8 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 952 does not appear in its quote
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 107 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 110 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 217 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.449 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 107 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 110 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` n_not_in_quote: n_obs = 217 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[4].stats:n` number_on_page_not_in_quote: n = 107 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 110 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` n_not_in_quote: n_obs = 217 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 107 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].stats:n` number_on_page_not_in_quote: n = 110 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 217 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].arms[0].control_type` other_without_term: control_type is other without a proposed term
+- **warn** `tasks[0].results[0].stats:n` n_not_in_quote: n = 107 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[1].stats:n` n_not_in_quote: n = 110 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[2].stats:n` n_not_in_quote: n = 107 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[3].stats:n` n_not_in_quote: n = 110 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[4].stats:n` n_not_in_quote: n = 107 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[5].stats:n` n_not_in_quote: n = 110 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[6].stats:n` n_not_in_quote: n = 107 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[7].stats:n` n_not_in_quote: n = 110 is not in the quote (counts are often stated elsewhere)

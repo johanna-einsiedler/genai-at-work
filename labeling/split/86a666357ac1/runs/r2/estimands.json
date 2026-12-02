@@ -4,25 +4,25 @@
    "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools (e.g., document, spreadsheet, and presentation applications) before and after AI adoption.",
    "page": 3,
    "task_id": "T1",
-   "name": "Workplace application use",
-   "description": "Employees performed their normal duties using Microsoft 365 applications (productivity tools like Word, Excel, PowerPoint, and communication tools like Outlook, Teams). Action counts and specific behaviors were tracked via digital trace data before and after Copilot enablement.",
-   "sample": "Knowledge workers across 11 international companies",
+   "name": "Regular knowledge work in Microsoft M365",
+   "description": "Users performed their regular daily work activities using Microsoft 365 communication and productivity applications.",
+   "sample": "Employees at 11 international companies",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
-   "page": 10,
+   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
+   "page": 4,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control (Later Adopters)",
+   "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Did not have Copilot enabled during the 30-week observation window; enabled it later.",
-   "sample": "Matched knowledge workers",
+   "treatment": "Normal work without Copilot enabled during the observation window.",
+   "sample": "Users who enabled Copilot after the observation window",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -35,95 +35,27 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Copilot (>=100 uses)",
+   "label": "Copilot enabled",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Copilot enabled and used at least 100 times in the first 20 weeks",
-   "sample": "Knowledge workers",
-   "n": 7831,
-   "n_quote": "7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+   "treatment": "Microsoft Copilot enabled and used.",
+   "sample": "Users who enabled Copilot",
+   "n": 40164,
+   "n_quote": "In total, we have 40,164 users who are enabled during this time",
    "n_page": 10,
    "check": "page",
    "n_check": "page"
-  },
-  {
-   "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
-   "page": 17,
-   "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Copilot (>=200 uses)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Copilot enabled and used at least 200 times",
-   "sample": "Knowledge workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
-   "page": 17,
-   "arm_id": "T3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Copilot (>=300 uses)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Copilot enabled and used at least 300 times",
-   "sample": "Knowledge workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
-   "page": 18,
-   "arm_id": "T4",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Copilot (>=400 uses)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Copilot enabled and used at least 400 times",
-   "sample": "Knowledge workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
-   "page": 18,
-   "arm_id": "T5",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Copilot (>=500 uses)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Copilot enabled and used at least 500 times",
-   "sample": "Knowledge workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "productivity application actions significantly rise from Week 0 to Week 20 (compared to the control group) when treatment group users first adopt Copilot.",
-   "page": 4,
+   "quote": "using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 16,
    "outcome_id": "O1",
    "measure": "Productivity application action count",
-   "unit": "actions",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "internal action count data from productivity applications including Word, PowerPoint, Excel, Loop, and OneNote",
+   "how_measured": "Digital trace data of human actions in productivity applications (Word, Excel, PowerPoint, etc.).",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -133,13 +65,13 @@
    "check": "page"
   },
   {
-   "quote": "To quantify work-related action outcomes, we use internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams",
-   "page": 10,
+   "quote": "using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 19,
    "outcome_id": "O2",
    "measure": "Communication application action count",
-   "unit": "actions",
-   "direction": "up",
-   "how_measured": "internal action count data from communication applications including Outlook, Teams, and Streams",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Digital trace data of human actions in communication applications (Outlook, Teams, etc.).",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -149,13 +81,13 @@
    "check": "page"
   },
   {
-   "quote": "we compute the productivity application use ratio (mean = 22.8%, sd = 20.1%, max = 1, min = 0), which simply divides productivity application action count by the total action count",
-   "page": 4,
+   "quote": "using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 21,
    "outcome_id": "O3",
-   "measure": "Productivity application use ratio",
-   "unit": "percentage",
-   "direction": "up",
-   "how_measured": "calculated as the number of human actions in productivity apps divided by the total number of human actions in both productivity and communication apps",
+   "measure": "Productivity application action count ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Number of human actions in productivity apps divided by the total number of human actions in both productivity and communication apps.",
    "finding_type": "task_shift",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -165,29 +97,13 @@
    "check": "page"
   },
   {
-   "quote": "in Figure 3(A), we observe that the counts of nearly all specific actions increase in Word.",
-   "page": 6,
+   "quote": "Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.",
+   "page": 7,
    "outcome_id": "O4",
-   "measure": "Specific actions in Word (e.g., Paste, Open App)",
-   "unit": "actions",
-   "direction": "up",
-   "how_measured": "top 10 specific actions extracted from the internal action data",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information",
-   "page": 6,
-   "outcome_id": "O5",
-   "measure": "Specific actions in Outlook (e.g., Organize, Read, Move)",
-   "unit": "actions",
+   "measure": "Specific weekly actions in Word",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "top 10 specific actions extracted from the internal action data for Outlook",
+   "how_measured": "Counts of specific human actions in Word, such as Paste and Open App.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -197,13 +113,29 @@
    "check": "page"
   },
   {
-   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+   "quote": "Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Specific weekly actions in Outlook",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Counts of specific human actions in Outlook, such as organizing and reading email.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
    "page": 6,
    "outcome_id": "O6",
-   "measure": "Small group emails sent",
-   "unit": "emails",
+   "measure": "Number of small group emails sent",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+   "how_measured": "Digital trace data of emails sent with fewer than 10 recipients.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -213,80 +145,48 @@
    "check": "page"
   },
   {
-   "quote": "1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users",
    "page": 6,
    "outcome_id": "O7",
-   "measure": "Unique users (recipients)",
-   "unit": "users",
+   "measure": "Number of unique users contacted",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+   "how_measured": "Digital trace data counting the unique individuals contacted via email.",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "network_size",
-   "measure_kind_proposed": null,
+   "finding_type_proposed": "collaboration_network",
+   "measure_kind_proposed": "recipient_count",
    "check": "page"
   },
   {
-   "quote": "1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
+   "quote": "and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
    "page": 6,
    "outcome_id": "O8",
    "measure": "Rounds of email conversation",
-   "unit": "rounds",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+   "how_measured": "Digital trace data counting the rounds of email exchanges for small group emails.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, we conduct a correlation study to assess how the frequency of specific AI actions in Outlook (e.g., Summarize) relates to changes in specific Outlook behaviors",
-   "page": 6,
-   "outcome_id": "O9",
-   "measure": "Relative increase in specific communication actions associated with Summarization prompt usage",
-   "unit": "percentage",
-   "direction": "neutral",
-   "how_measured": "relative increase in specific communication actions compared to the increase observed in a control group, correlated with AI inputs",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "action_association",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "(B) Association between suggested-reply prompt usage counts and the top five Outlook actions. Error bars represent 95% confidence intervals.",
-   "page": 8,
-   "outcome_id": "O10",
-   "measure": "Relative increase in specific communication actions associated with Suggested Replies prompt usage",
-   "unit": "percentage",
-   "direction": "neutral",
-   "how_measured": "relative increase in specific communication actions compared to the increase observed in a control group, correlated with AI inputs",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "action_association",
    "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
-   "page": 4,
+   "quote": "Table S1: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable",
+   "page": 16,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -295,18 +195,18 @@
     "Figure 1",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Productivity application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively",
-   "page": 5,
+   "quote": "Table S2: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable",
+   "page": 17,
    "estimand_id": "E2",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": ">= 200 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -314,18 +214,18 @@
     "Table S2",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=200 uses) versus Control (Later Adopters) on Productivity application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count, for >= 200 AI uses",
    "check": "page"
   },
   {
-   "quote": "(A) Percentage increase in human actions within productivity applications, conditional on users who used AI at least 100, 200, 300, 400, and 500 times.",
-   "page": 5,
+   "quote": "Table S3: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable",
+   "page": 17,
    "estimand_id": "E3",
    "task_id": "T1",
-   "arm_id": "T3",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": ">= 300 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -333,7 +233,7 @@
     "Table S3",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=300 uses) versus Control (Later Adopters) on Productivity application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count, for >= 300 AI uses",
    "check": "page"
   },
   {
@@ -341,10 +241,10 @@
    "page": 18,
    "estimand_id": "E4",
    "task_id": "T1",
-   "arm_id": "T4",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": ">= 400 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -352,7 +252,7 @@
     "Table S4",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=400 uses) versus Control (Later Adopters) on Productivity application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count, for >= 400 AI uses",
    "check": "page"
   },
   {
@@ -360,10 +260,10 @@
    "page": 18,
    "estimand_id": "E5",
    "task_id": "T1",
-   "arm_id": "T5",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": ">= 500 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -371,18 +271,18 @@
     "Table S5",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=500 uses) versus Control (Later Adopters) on Productivity application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count, for >= 500 AI uses",
    "check": "page"
   },
   {
-   "quote": "we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
-   "page": 4,
+   "quote": "Table S6: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable",
+   "page": 19,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -391,18 +291,18 @@
     "Figure 1",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Communication application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Communication application action count, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
-   "page": 5,
+   "quote": "Table S7: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable",
+   "page": 19,
    "estimand_id": "E7",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": ">= 200 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -410,18 +310,18 @@
     "Table S7",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=200 uses) versus Control (Later Adopters) on Communication application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Communication application action count, for >= 200 AI uses",
    "check": "page"
   },
   {
-   "quote": "(C) Percentage increase in human actions within communication applications, conditional on users who used AI at least 100, 200, 300, 400, and 500 times.",
-   "page": 5,
+   "quote": "Table S8: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable",
+   "page": 20,
    "estimand_id": "E8",
    "task_id": "T1",
-   "arm_id": "T3",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": ">= 300 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -429,7 +329,7 @@
     "Table S8",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=300 uses) versus Control (Later Adopters) on Communication application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Communication application action count, for >= 300 AI uses",
    "check": "page"
   },
   {
@@ -437,10 +337,10 @@
    "page": 20,
    "estimand_id": "E9",
    "task_id": "T1",
-   "arm_id": "T4",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": ">= 400 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -448,7 +348,7 @@
     "Table S9",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=400 uses) versus Control (Later Adopters) on Communication application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Communication application action count, for >= 400 AI uses",
    "check": "page"
   },
   {
@@ -456,10 +356,10 @@
    "page": 21,
    "estimand_id": "E10",
    "task_id": "T1",
-   "arm_id": "T5",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": ">= 500 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -467,18 +367,18 @@
     "Table S10",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=500 uses) versus Control (Later Adopters) on Communication application action count, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Communication application action count, for >= 500 AI uses",
    "check": "page"
   },
   {
-   "quote": "In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
-   "page": 5,
+   "quote": "Table S11: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable",
+   "page": 21,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -487,18 +387,18 @@
     "Figure 1",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Productivity application use ratio, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count ratio, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
-   "page": 5,
+   "quote": "Table S12: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable",
+   "page": 22,
    "estimand_id": "E12",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": ">= 200 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -506,18 +406,18 @@
     "Table S12",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=200 uses) versus Control (Later Adopters) on Productivity application use ratio, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count ratio, for >= 200 AI uses",
    "check": "page"
   },
   {
-   "quote": "(B) Percentage increase in the Productivity App Use Ratio ... conditional on users who used AI at least 100, 200, 300, 400, and 500 times.",
-   "page": 5,
+   "quote": "Table S13: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable",
+   "page": 22,
    "estimand_id": "E13",
    "task_id": "T1",
-   "arm_id": "T3",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": ">= 300 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -525,18 +425,18 @@
     "Table S13",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=300 uses) versus Control (Later Adopters) on Productivity application use ratio, for full sample.",
-   "check": "fragments"
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count ratio, for >= 300 AI uses",
+   "check": "page"
   },
   {
    "quote": "Table S14: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable",
    "page": 23,
    "estimand_id": "E14",
    "task_id": "T1",
-   "arm_id": "T4",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": ">= 400 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -544,7 +444,7 @@
     "Table S14",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=400 uses) versus Control (Later Adopters) on Productivity application use ratio, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count ratio, for >= 400 AI uses",
    "check": "page"
   },
   {
@@ -552,10 +452,10 @@
    "page": 23,
    "estimand_id": "E15",
    "task_id": "T1",
-   "arm_id": "T5",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": ">= 500 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -563,97 +463,97 @@
     "Table S15",
     "Figure 2"
    ],
-   "statement": "In Workplace application use, Copilot (>=500 uses) versus Control (Later Adopters) on Productivity application use ratio, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Productivity application action count ratio, for >= 500 AI uses",
    "check": "page"
   },
   {
-   "quote": "(A) Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications. Error bars indicate 95% confidence intervals.",
+   "quote": "(A) Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.",
    "page": 7,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O4",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Specific actions in Word (e.g., Paste, Open App), for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Specific weekly actions in Word, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "(B) Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications. Error bars indicate 95% confidence intervals.",
+   "quote": "(B) Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.",
    "page": 7,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O5",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Specific actions in Outlook (e.g., Organize, Read, Move), for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Specific weekly actions in Outlook, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "Percentage increase in weekly small-group email actions in Outlook, representing changes in human activity within communication applications.",
+   "quote": "(C) Percentage increase in weekly small-group email actions in Outlook, representing changes in human activity within communication applications.",
    "page": 7,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Small group emails sent, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Number of small group emails sent, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "We observe a significant decrease in small, group email activity, including the number of emails, recipients, and communication rounds–as well as a substantial reduction",
-   "page": 7,
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users",
+   "page": 6,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O7",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Unique users (recipients), for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Number of unique users contacted, for >= 100 AI uses",
    "check": "page"
   },
   {
-   "quote": "Figure 3: Case study on how specific human actions change after AI enablement. We observe a significant decrease in small, group email activity",
-   "page": 7,
+   "quote": "and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
+   "page": 6,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O8",
-   "subgroup": "full sample",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Rounds of email conversation, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Rounds of email conversation, for >= 100 AI uses",
    "check": "page"
   },
   {
@@ -663,34 +563,99 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
+   "outcome_id": "O5",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
-   "contrast_type": "association",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 4"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Relative increase in specific communication actions associated with Summarization prompt usage, for full sample.",
-   "check": "page"
+   "statement": "In Task1, Copilot enabled versus Control group on Specific weekly actions in Outlook, for >= 100 AI uses",
+   "check": "page",
+   "contrast_type_model": "dose"
   },
   {
-   "quote": "We examine two main AI functionalities: (1) automatically generated replies, which assist users in creating new information, and (2) summarization, which condenses existing information.",
+   "quote": "(B) Association between suggested-reply prompt usage counts and the top five Outlook actions. Error bars represent 95% confidence intervals.",
    "page": 8,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "full sample",
+   "outcome_id": "O5",
+   "subgroup": ">= 100 AI uses",
    "horizon": null,
-   "contrast_type": "association",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 4"
    ],
-   "statement": "In Workplace application use, Copilot (>=100 uses) versus Control (Later Adopters) on Relative increase in specific communication actions associated with Suggested Replies prompt usage, for full sample.",
+   "statement": "In Task1, Copilot enabled versus Control group on Specific weekly actions in Outlook, for >= 100 AI uses",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "treatment group defined as users who generated at least 100 Gen-AI inputs within the first 20 weeks",
+   "page": 16,
+   "label": ">= 100 AI uses",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Users who generated at least 100 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "ordered_by": "AI usage",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks",
+   "page": 17,
+   "label": ">= 200 AI uses",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "ordered_by": "AI usage",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks",
+   "page": 17,
+   "label": ">= 300 AI uses",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "ordered_by": "AI usage",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks",
+   "page": 18,
+   "label": ">= 400 AI uses",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "ordered_by": "AI usage",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks",
+   "page": 18,
+   "label": ">= 500 AI uses",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "ordered_by": "AI usage",
+   "position": "high",
    "check": "page"
   }
- ]
+ ],
+ "horizons": []
 }

@@ -336,7 +336,7 @@ def nums_of(text):
 def check(ans, input_text, scope, prev_sentences):
     """Returns (sentences, changes, dropped, fails): every number in the inputs, every sentence cited within scope, every
     change pointing at real sentences and quoting their numbers."""
-    seen = {v for _, v, _ in numbers_in(input_text, years=True)}
+    seen = {v for _, v, _ in numbers_in(input_text.split("\n## 4. ")[0], years=True)}     # sections 1 to 3: the figures and the study summaries
     fails, sents = [], []
     for k, s in enumerate(ans.get("sentences") or [], 1):
         text = (s.get("text") or "").strip()

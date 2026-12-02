@@ -3,16 +3,16 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "employment_hiring",
+   "kind": "performance_dispersion",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E55_text",
+   "headline": "e16_text_1",
    "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": false,
+    "full_sample": true,
     "itt": true
    },
    "composite": null,
@@ -20,11 +20,11 @@
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O_Attrition",
-   "measure": "Attrition likelihood",
+   "outcome": "o16",
+   "measure": "Text Similarity Between High and Low Skill",
    "horizon": null
   },
   {
@@ -32,8 +32,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 6,
-   "headline": "est_E10_Tab3_8",
+   "candidates": 4,
+   "headline": "e7_t3_3",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -44,12 +44,12 @@
    "excluded": [],
    "plan": {
     "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
-    "named": 2,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 3,
+    "in_record": 3,
+    "in_tier": 3
    },
-   "outcome": "O_LogNPS",
-   "measure": "Log(Customer satisfaction (NPS))",
+   "outcome": "o7",
+   "measure": "Resolution Rate",
    "horizon": null
   },
   {
@@ -57,9 +57,9 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 21,
-   "headline": "est_E3_Tab3_1",
-   "rule": "order",
+   "candidates": 23,
+   "headline": "e1_t2_3_pct",
+   "rule": "claim",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -68,13 +68,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several numeric claims → most mentioned",
+    "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O_AHT",
-   "measure": "Average handle time",
+   "outcome": "o1",
+   "measure": "Resolutions Per Hour",
    "horizon": null
   },
   {
@@ -82,8 +82,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 2,
-   "headline": "est_E12_Tab4_2",
+   "candidates": 5,
+   "headline": "e9_t3_4",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -94,20 +94,20 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 2,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 4
    },
-   "outcome": "O_AgentSentiment",
-   "measure": "Mean agent sentiment",
+   "outcome": "o9",
+   "measure": "Customer Satisfaction (NPS)",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E55_text",
-  "est_E10_Tab3_8",
-  "est_E3_Tab3_1",
-  "est_E12_Tab4_2"
+  "e16_text_1",
+  "e7_t3_3",
+  "e1_t2_3_pct",
+  "e9_t3_4"
  ],
  "excluded": [],
  "ai_alone_units": []

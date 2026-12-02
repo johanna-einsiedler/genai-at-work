@@ -1,6 +1,6 @@
 # Split extraction, a trial — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 103,086 input and 64,532 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 92,310 input and 61,604 output tokens, about $0.92. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,59 +8,97 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Daily work activities and network interactions | Employees engaged in their usual work over three months, which involves collaboration, knowledge sharing, and managing customer projects. Their network ties, project output, and satisfaction were measured. | 316 employees across 42 teams | p. 10 ✓ “The participants in the field experiment consisted of employees in three key roles: generalists... specialists... and managers” |
+| T1 | Regular work in a tech services firm | Employees perform their regular customer-facing and technical support work over three months, with or without a customized generative AI assistant, and self-report their intra-organizational collaboration and knowledge networks as well as project output. | 316 employees across 42 teams | p. 9 ✓ “For example, sales team members used the assistant to prepare for customer meetings by generating summaries of each customer’s history” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | business as usual without access to the GenAI tool | 17 teams (121 employees) | 121 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 11 ✓ “The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources” |
-| T1 | T1 |  |  | GenAI Treatment | access to a grounded GenAI assistant customized with organization-specific knowledge | 25 teams (197 employees) | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 11 ✓ “The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.” |
-| C2 | T1 | yes | no_ai_prior | GenAI Treatment (pre-treatment) | baseline output before the implementation | 25 teams (197 employees) prior to GenAI intervention | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group” | p. 18 ✓ “The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI... compared to the baseline output before the implementation” |
+| C | T1 | yes | no_ai_concurrent | Control | business as usual without access to the AI tool | control teams | 121 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 11 ✓ “The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources and traditional methods for the same tasks” |
+| T1 | T1 |  |  | GenAI | a grounded GenAI assistant | experimental teams | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 11 ✓ “The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Knowledge network degree centrality | ties | up | behaviour |  | other | worker | survey data... number of direct ties an actor maintains | p. 12 ✓ “For measuring the knowledge network, we asked: “To whom did you reach out during the last 3 months for expert advice regarding your core product / service?” |
-| O2 | Knowledge network in-degree centrality | ties | up | behaviour |  | other | worker | survey data... number of incoming ties | p. 13 ✓ “In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor” |
-| O3 | Knowledge network out-degree centrality | ties | up | behaviour |  | other | worker | survey data... number of outgoing ties | p. 13 ✓ “Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates” |
-| O4 | Collaboration network degree centrality | ties | up | behaviour |  | other | worker | survey data... number of direct ties | p. 12 ✓ “For our measures of collaboration networks, we assessed social interactions related to work: “With whom did you work closely during the last 3 months to achieve your objectives?” |
-| O5 | Collaboration network in-degree centrality | ties | up | behaviour |  | other | worker | survey data... number of incoming ties | p. 13 ✓ “In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor” |
-| O6 | Collaboration network out-degree centrality | ties | up | behaviour |  | other | worker | survey data... number of outgoing ties | p. 13 ✓ “Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates” |
-| O7 | Satisfaction with knowledge access | scale | up | subjective |  | secondary_outcome | worker | survey self-report | p. 17 ✓ “we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.” |
-| O8 | Number of projects managed | projects | up | performance | output_count | productivity_time | worker | self-report based on CRM records | p. 17 ✓ “We measured employee output by asking participants to report... the number of projects they had worked on during the past three months” |
+| O1 | Collaboration networks - Degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 12 ✓ “With whom did you work closely during the last 3 months to achieve your objectives?” |
+| O2 | Collaboration networks - In-degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 13 ✓ “In-degree measures the number of incoming ties to an actor.” |
+| O3 | Collaboration networks - Out-degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 13 ✓ “Out-degree measures the number of outgoing ties from an individual .” |
+| O4 | Knowledge networks - Degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 12 ✓ “To whom did you reach out during the last 3 months for expert advice regarding your core product / service?” |
+| O5 | Knowledge networks - In-degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 13 ✓ “It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network” |
+| O6 | Knowledge networks - Out-degree | ties | up | behaviour |  | other | worker | calculated from the survey data following standard network analysis definitions | p. 13 ✓ “It shows how many connections an actor initiates, indicating their influence or activity within the network” |
+| O7 | Satisfaction with perceived knowledge access | score | up | subjective |  | secondary_outcome | worker | subjective survey question | p. 17 ✓ “As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.” |
+| O8 | Number of projects managed | projects | up | performance | output_count | productivity_time | worker | self-reported from CRM | p. 17 ✓ “On how many customer projects did you work / have you actively supported during the last 3 months based on your current CRM reporting?” |
+| O9 | Female | proportion | neutral | subjective |  | other | worker | demographic data collection | p. 11 ✓ “Basic demographics (e.g., gender composition) were recorded: Overall, about 37% of participants were female.” |
+| O10 | Generalist role | proportion | neutral | subjective |  | other | worker | organizational role designation | p. 3 ✓ “Some of these employees were generalists (sales team members), whereas others were specialists (technical support).” |
+| O11 | Team size | count | neutral | subjective |  | other | worker | organizational data | p. 10 ✓ “The decision to randomize at the team level (cluster randomization) was made to avoid cross-contamination” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Full sample, at post-pre difference | p. 14 ✓ “For knowledge networks, degree centrality increased by 5.21 in the treatment group compared to” |
-| E2 | T1 | T1 vs C | O2 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Full sample, at post-pre difference | p. 15 ✓ “In-degree and out-degree centrality exhibit similar patterns, as illustrated in Table 2a and Figure 2.” |
-| E3 | T1 | T1 vs C | O3 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Full sample, at post-pre difference | p. 15 ✓ “In-degree and out-degree centrality exhibit similar patterns, as illustrated in Table 2a and Figure 2.” |
-| E4 | T1 | T1 vs C | O4 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Full sample, at post-pre difference | p. 14 ✓ “For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group” |
-| E5 | T1 | T1 vs C | O5 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Full sample, at post-pre difference | p. 14 ✓ “Similar patterns are observed for in-degree and out-degree centrality, as shown in Table 2a and Figure 2.” |
-| E6 | T1 | T1 vs C | O6 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Full sample, at post-pre difference | p. 14 ✓ “Similar patterns are observed for in-degree and out-degree centrality, as shown in Table 2a and Figure 2.” |
-| E7 | T1 | T1 vs C | O7 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Full sample, at post-pre difference | p. 14 ✓ “For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions” |
-| E8 | T1 | T1 vs C | O8 | Full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, GenAI Treatment versus Control on Number of projects managed, for Full sample, at post-pre difference | p. 14 ✓ “For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions” |
-| E9 | T1 | T1 vs C | O1 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Generalists vs Specialists, at post-pre difference | p. 14 ✓ “The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.” |
-| E10 | T1 | T1 vs C | O2 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
-| E11 | T1 | T1 vs C | O3 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Generalists vs Specialists, at post-pre difference | p. 14 ✓ “The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.” |
-| E12 | T1 | T1 vs C | O4 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Generalists vs Specialists, at post-pre difference | p. 15 ✓ “As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality” |
-| E13 | T1 | T1 vs C | O5 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Generalists vs Specialists, at post-pre difference | p. 15 ✓ “the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for... in-degree centrality” |
-| E14 | T1 | T1 vs C | O6 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Generalists vs Specialists, at post-pre difference | p. 15 ✓ “the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for... out-degree centrality” |
-| E15 | T1 | T1 vs C | O7 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Generalists vs Specialists, at post-pre difference | p. 14 ✓ “The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.” |
-| E16 | T1 | T1 vs C | O8 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, GenAI Treatment versus Control on Number of projects managed, for Generalists vs Specialists, at post-pre difference | p. 18 ✓ “As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant” |
-| E17 | T1 | T1 vs C | O1 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E18 | T1 | T1 vs C | O2 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E19 | T1 | T1 vs C | O3 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E20 | T1 | T1 vs C | O4 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E21 | T1 | T1 vs C | O5 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E22 | T1 | T1 vs C | O6 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E23 | T1 | T1 vs C | O7 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E24 | T1 | T1 vs C | O8 | Team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, GenAI Treatment versus Control on Number of projects managed, for Team level, at post-pre difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E25 | T1 | T1 vs C2 | O8 | Generalists |  | pre_vs_post |  |  | In T1, GenAI Treatment versus GenAI Treatment (pre-treatment) on Number of projects managed, for Generalists | p. 18 ✓ “The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI... compared to the baseline output before the implementation” |
-| E26 | T1 | T1 vs C2 | O8 | Specialists |  | pre_vs_post |  |  | In T1, GenAI Treatment versus GenAI Treatment (pre-treatment) on Number of projects managed, for Specialists | p. 18 ✓ “The results for specialists show similar significant patterns after the implementation of grounded GenAI... compared to the baseline output before the implementation” |
+| E1 | T1 | T1 vs C | O1 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E2 | T1 | T1 vs C | O2 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E3 | T1 | T1 vs C | O3 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E4 | T1 | T1 vs C | O4 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E5 | T1 | T1 vs C | O5 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E6 | T1 | T1 vs C | O6 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E7 | T1 | T1 vs C | O7 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E8 | T1 | T1 vs C | O8 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Number of projects managed, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E9 | T1 | T1 vs C | O9 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Female, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E10 | T1 | T1 vs C | O10 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Generalist role, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E11 | T1 | T1 vs C | O11 | full sample | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Team size, for full sample, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E12 | T1 | T1 vs C | O1 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E13 | T1 | T1 vs C | O2 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E14 | T1 | T1 vs C | O3 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E15 | T1 | T1 vs C | O4 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E16 | T1 | T1 vs C | O5 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E17 | T1 | T1 vs C | O6 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E18 | T1 | T1 vs C | O7 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E19 | T1 | T1 vs C | O8 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Number of projects managed, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E20 | T1 | T1 vs C | O9 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Female, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E21 | T1 | T1 vs C | O10 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Generalist role, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E22 | T1 | T1 vs C | O11 | team level | pre-treatment | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C1 on Team size, for team level, at pre-treatment | p. 11 ✓ “There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention” |
+| E23 | T1 | T1 vs C | O1 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E24 | T1 | T1 vs C | O2 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E25 | T1 | T1 vs C | O3 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E26 | T1 | T1 vs C | O4 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E27 | T1 | T1 vs C | O5 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E28 | T1 | T1 vs C | O6 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E29 | T1 | T1 vs C | O7 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E30 | T1 | T1 vs C | O8 | full sample | post-pre difference | ai_vs_no_ai |  | Table 4a, Figure 2 | In T1, T1 versus C1 on Number of projects managed, for full sample, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E31 | T1 | T1 vs C | O1 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E32 | T1 | T1 vs C | O2 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E33 | T1 | T1 vs C | O3 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E34 | T1 | T1 vs C | O4 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E35 | T1 | T1 vs C | O5 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E36 | T1 | T1 vs C | O6 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E37 | T1 | T1 vs C | O7 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E38 | T1 | T1 vs C | O8 | team level | post-pre difference | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Number of projects managed, for team level, at post-pre difference | p. 14 ✓ “We then estimated a series of linear regressions using these difference scores as the outcome variables.” |
+| E39 | T1 | T1 vs C | O1 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E40 | T1 | T1 vs C | O2 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E41 | T1 | T1 vs C | O3 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E42 | T1 | T1 vs C | O4 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E43 | T1 | T1 vs C | O5 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E44 | T1 | T1 vs C | O6 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E45 | T1 | T1 vs C | O7 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E46 | T1 | T1 vs C | O8 | Generalists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Number of projects managed, for Generalists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E47 | T1 | T1 vs C | O1 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E48 | T1 | T1 vs C | O2 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - In-degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E49 | T1 | T1 vs C | O3 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Out-degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E50 | T1 | T1 vs C | O4 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E51 | T1 | T1 vs C | O5 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - In-degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E52 | T1 | T1 vs C | O6 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Out-degree, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E53 | T1 | T1 vs C | O7 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E54 | T1 | T1 vs C | O8 | Specialists | post-pre difference | ai_vs_no_ai |  | Table 4b | In T1, T1 versus C1 on Number of projects managed, for Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E55 | T1 | T1 vs C | O1 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E56 | T1 | T1 vs C | O2 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E57 | T1 | T1 vs C | O3 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E58 | T1 | T1 vs C | O4 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E59 | T1 | T1 vs C | O5 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E60 | T1 | T1 vs C | O6 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E61 | T1 | T1 vs C | O7 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
+| E62 | T1 | T1 vs C | O8 | Generalists vs Specialists | post-pre difference | interaction |  | Table 4b | In T1, T1 versus C1 on Number of projects managed, for Generalists vs Specialists, at post-pre difference | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant” |
 
 ## b. The exhibits as printed
 
@@ -282,172 +320,360 @@ Numbers found on the page: 20/20.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E2 — In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E3 — In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E4 — In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Full sample, at post-pre difference
+### E1 — In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | text | Difference in differences (post-pre) |  | 1.12 |  |  | 7.77 |  |  | 6.65 | 6.65 | difference_in_differences |  |  |  |  | < .001 |  | team level | p. 14 ✓ “For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).” |  |
+| est_E1_tbl2a | main | Table 2a, panel Collaboration networks, row Degree | Pre-treatment levels |  | 9.571 | 5.518 |  | 10.655 | 6.875 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “9.571” |  |
 
-*Why est_E4 is the main estimate:* Main result for Hypothesis 1 reported in the text.
+*Why est_E1_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E5 — In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E6 — In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E7 — In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E8 — In T1, GenAI Treatment versus Control on Number of projects managed, for Full sample, at post-pre difference
-
-*No estimate mapped.*
-
-### E9 — In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Generalists vs Specialists, at post-pre difference
-
-*No estimate mapped.*
-
-### E10 — In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Generalists vs Specialists, at post-pre difference
+### E2 — In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | text | Interaction between GenAI adoption and generalist status |  |  |  |  |  |  |  | -3.954 | -3.954 | interaction |  |  |  |  | < .05 |  | team level | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05), indicating that generalists experienced a smaller gain.” |  |
+| est_E2_tbl2a | main | Table 2a, panel Collaboration networks, row In-degree | Pre-treatment levels |  | 4.815 | 4.029 |  | 5.289 | 4.759 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “4.815” |  |
 
-*Why est_E10 is the main estimate:* Main test of Hypothesis 2b reported in the text.
+*Why est_E2_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E11 — In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Generalists vs Specialists, at post-pre difference
-
-*No estimate mapped.*
-
-### E12 — In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Generalists vs Specialists, at post-pre difference
+### E3 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12 | main | text | Interaction between GenAI adoption and generalist status |  |  |  |  |  |  |  | -0.151 | -0.151 | interaction |  |  |  |  | > .10 |  | team level | p. 15 ✓ “As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).” |  |
+| est_E3_tbl2a | main | Table 2a, panel Collaboration networks, row Out-degree | Pre-treatment levels |  | 4.756 | 3.064 |  | 5.365 | 3.372 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “4.756” |  |
 
-*Why est_E12 is the main estimate:* Main test of Hypothesis 2a reported in the text.
+*Why est_E3_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E13 — In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Generalists vs Specialists, at post-pre difference
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13 | main | text | Interaction between GenAI adoption and generalist status |  |  |  |  |  |  |  | 0.204 | 0.204 | interaction |  |  |  |  | > .10 |  | team level | p. 15 ✓ “As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).” |  |
-
-*Why est_E13 is the main estimate:* Main test of Hypothesis 2a reported in the text.
-
-### E14 — In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Generalists vs Specialists, at post-pre difference
+### E4 — In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14 | main | text | Interaction between GenAI adoption and generalist status |  |  |  |  |  |  |  | -0.506 | -0.506 | interaction |  |  |  |  | > .10 |  | team level | p. 15 ✓ “As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).” |  |
+| est_E4_tbl2a | main | Table 2a, panel Knowledge networks, row Degree | Pre-treatment levels |  | 3.824 | 2.874 |  | 4.178 | 3.473 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “3.824” |  |
 
-*Why est_E14 is the main estimate:* Main test of Hypothesis 2a reported in the text.
+*Why est_E4_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E15 — In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Generalists vs Specialists, at post-pre difference
-
-*No estimate mapped.*
-
-### E16 — In T1, GenAI Treatment versus Control on Number of projects managed, for Generalists vs Specialists, at post-pre difference
+### E5 — In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16 | main | text | Interaction between GenAI adoption and generalist status |  |  |  |  |  |  |  | 2.48 | 2.48 | interaction |  |  |  |  | < .01 |  | team level | p. 18 ✓ “As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01), indicating that generalists experience a substantially higher absolute increase in output than specialists.” |  |
+| est_E5_tbl2a | main | Table 2a, panel Knowledge networks, row In-degree | Pre-treatment levels |  | 1.941 | 2.92 |  | 2.076 | 3.425 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “1.941” |  |
 
-*Why est_E16 is the main estimate:* Secondary outcome interaction analysis reported in the text.
+*Why est_E5_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E17 — In T1, GenAI Treatment versus Control on Knowledge network degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E18 — In T1, GenAI Treatment versus Control on Knowledge network in-degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E19 — In T1, GenAI Treatment versus Control on Knowledge network out-degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E20 — In T1, GenAI Treatment versus Control on Collaboration network degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E21 — In T1, GenAI Treatment versus Control on Collaboration network in-degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E22 — In T1, GenAI Treatment versus Control on Collaboration network out-degree centrality, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E23 — In T1, GenAI Treatment versus Control on Satisfaction with knowledge access, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E24 — In T1, GenAI Treatment versus Control on Number of projects managed, for Team level, at post-pre difference
-
-*No estimate mapped.*
-
-### E25 — In T1, GenAI Treatment versus GenAI Treatment (pre-treatment) on Number of projects managed, for Generalists
+### E6 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E25 | main | text | Pre-post comparison for generalists |  | 12.7 | 4.63 |  | 16.3 | 4.63 |  |  |  | mean_difference |  |  |  |  | < .001 | t = 13.17 |  | p. 18 ✓ “The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation (MAI.pre = 12.7; SDAI.pre = 4.63; t = 13.17; p < .001).” |  |
+| est_E6_tbl2a | main | Table 2a, panel Knowledge networks, row Out-degree | Pre-treatment levels |  | 1.882 | 1.276 |  | 2.102 | 1.203 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “1.882” |  |
 
-*Why est_E25 is the main estimate:* Main result for output comparison of generalists over time.
+*Why est_E6_tbl2a is the main estimate:* Pre-treatment summary statistics.
 
-### E26 — In T1, GenAI Treatment versus GenAI Treatment (pre-treatment) on Number of projects managed, for Specialists
+### E7 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at pre-treatment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26 | main | text | Pre-post comparison for specialists |  | 4.29 | 3.08 |  | 5.42 | 3.58 |  |  |  | mean_difference |  |  |  |  | < .001 | t = 6.39 |  | p. 18 ✓ “The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation (MAI.pre = 4.29; SDAI.pre = 3.08; t = 6.39; p < .001).” |  |
+| est_E7_tbl2a | main | Table 2a, panel Collaboration networks, row Satisfaction | Pre-treatment levels |  | 3.303 | 1.537 |  | 3.244 | 1.515 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “3.303” |  |
 
-*Why est_E26 is the main estimate:* Main result for output comparison of specialists over time.
+*Why est_E7_tbl2a is the main estimate:* Pre-treatment summary statistics.
+
+### E8 — In T1, T1 versus C1 on Number of projects managed, for full sample, at pre-treatment
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E8_tbl2a | main | Table 2a, panel Collaboration networks, row Projects | Pre-treatment levels |  | 8.731 | 5.478 |  | 9.934 | 5.881 | 316 |  |  |  |  |  |  |  |  |  |  | p. 36 ✓ “8.731” |  |
+
+*Why est_E8_tbl2a is the main estimate:* Pre-treatment summary statistics.
+
+### E9 — In T1, T1 versus C1 on Female, for full sample, at pre-treatment
+
+*No estimate mapped.*
+
+### E10 — In T1, T1 versus C1 on Generalist role, for full sample, at pre-treatment
+
+*No estimate mapped.*
+
+### E11 — In T1, T1 versus C1 on Team size, for full sample, at pre-treatment
+
+*No estimate mapped.*
+
+### E12 — In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E13 — In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E14 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E15 — In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E16 — In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E17 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E18 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E19 — In T1, T1 versus C1 on Number of projects managed, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E20 — In T1, T1 versus C1 on Female, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E21 — In T1, T1 versus C1 on Generalist role, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E22 — In T1, T1 versus C1 on Team size, for team level, at pre-treatment
+
+*No estimate mapped.*
+
+### E23 — In T1, T1 versus C1 on Collaboration networks - Degree, for full sample, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E23_text | main | text | Difference-in-differences |  | 1.12 |  |  | 7.77 |  | 316 | 6.65 | 6.65 | difference_in_differences | ties |  |  |  | < .001 |  | team | p. 14 ✓ “For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).” |  |
+
+*Why est_E23_text is the main estimate:* Main text result for collaboration networks.
+
+### E24 — In T1, T1 versus C1 on Collaboration networks - In-degree, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E25 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E26 — In T1, T1 versus C1 on Knowledge networks - Degree, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E27 — In T1, T1 versus C1 on Knowledge networks - In-degree, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E28 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E29 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E30 — In T1, T1 versus C1 on Number of projects managed, for full sample, at post-pre difference
+
+*No estimate mapped.*
+
+### E31 — In T1, T1 versus C1 on Collaboration networks - Degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E32 — In T1, T1 versus C1 on Collaboration networks - In-degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E33 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E34 — In T1, T1 versus C1 on Knowledge networks - Degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E35 — In T1, T1 versus C1 on Knowledge networks - In-degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E36 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E37 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E38 — In T1, T1 versus C1 on Number of projects managed, for team level, at post-pre difference
+
+*No estimate mapped.*
+
+### E39 — In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E40 — In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E41 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E42 — In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E43 — In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E44 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E45 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E46 — In T1, T1 versus C1 on Number of projects managed, for Generalists, at post-pre difference
+
+*No estimate mapped.*
+
+### E47 — In T1, T1 versus C1 on Collaboration networks - Degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E48 — In T1, T1 versus C1 on Collaboration networks - In-degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E49 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E50 — In T1, T1 versus C1 on Knowledge networks - Degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E51 — In T1, T1 versus C1 on Knowledge networks - In-degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E52 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E53 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E54 — In T1, T1 versus C1 on Number of projects managed, for Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E55 — In T1, T1 versus C1 on Collaboration networks - Degree, for Generalists vs Specialists, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E55_text | main | text | OLS with interaction |  |  |  |  |  |  | 282 | -0.151 | -0.151 | interaction | ties |  |  |  | > .10 |  | team | p. 15 ✓ “As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10)” |  |
+
+*Why est_E55_text is the main estimate:* Main text result for interaction effect.
+
+### E56 — In T1, T1 versus C1 on Collaboration networks - In-degree, for Generalists vs Specialists, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E56_text | main | text | OLS with interaction |  |  |  |  |  |  | 282 | 0.204 | 0.204 | interaction | ties |  |  |  | > .10 |  | team | p. 15 ✓ “in-degree centrality (b = 0.204; p > .10)” |  |
+
+*Why est_E56_text is the main estimate:* Main text result for interaction effect.
+
+### E57 — In T1, T1 versus C1 on Collaboration networks - Out-degree, for Generalists vs Specialists, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E57_text | main | text | OLS with interaction |  |  |  |  |  |  | 282 | -0.506 | -0.506 | interaction | ties |  |  |  | > .10 |  | team | p. 15 ✓ “or out-degree centrality (b = -0.506; p > .10).” |  |
+
+*Why est_E57_text is the main estimate:* Main text result for interaction effect.
+
+### E58 — In T1, T1 versus C1 on Knowledge networks - Degree, for Generalists vs Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E59 — In T1, T1 versus C1 on Knowledge networks - In-degree, for Generalists vs Specialists, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E59_text | main | text | OLS with interaction |  |  |  |  |  |  | 282 | -3.954 | -3.954 | interaction | ties |  |  |  | < .05 |  | team | p. 16 ✓ “As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05)” |  |
+
+*Why est_E59_text is the main estimate:* Main text result for interaction effect.
+
+### E60 — In T1, T1 versus C1 on Knowledge networks - Out-degree, for Generalists vs Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E61 — In T1, T1 versus C1 on Satisfaction with perceived knowledge access, for Generalists vs Specialists, at post-pre difference
+
+*No estimate mapped.*
+
+### E62 — In T1, T1 versus C1 on Number of projects managed, for Generalists vs Specialists, at post-pre difference
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E62_text | main | text | OLS with interaction |  |  |  |  |  |  | 282 | 2.48 | 2.48 | interaction | projects |  |  |  | < .01 |  | team | p. 18 ✓ “As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01)” |  |
+
+*Why est_E62_text is the main estimate:* Main text result for interaction effect.
 
 ### Estimands without a number
 
-- E1: Table 4a is empty in the transcript and the partial text quote lacks the effect value.
-- E2: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E3: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E5: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E6: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E7: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E8: Table 4a is empty in the transcript and no text quotes provide the numbers.
-- E9: Table 4b is empty in the transcript and no text quotes provide the numbers.
-- E11: Table 4b is empty in the transcript and no text quotes provide the numbers.
-- E15: Table 4b is empty in the transcript and no text quotes provide the numbers.
-- E17: Figure 2 is a bar chart with no numbers printed.
-- E18: Figure 2 is a bar chart with no numbers printed.
-- E19: Figure 2 is a bar chart with no numbers printed.
-- E20: Figure 2 is a bar chart with no numbers printed.
-- E21: Figure 2 is a bar chart with no numbers printed.
-- E22: Figure 2 is a bar chart with no numbers printed.
-- E23: Figure 2 is a bar chart with no numbers printed.
-- E24: Figure 2 is a bar chart with no numbers printed.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- text, page 15: Pre-post difference in collaboration network centrality (degree, in-degree, out-degree) for the GenAI arm, separated by generalists and specialists.
-- text, page 16: Pre-post difference in knowledge network in-degree centrality for the GenAI arm, separated by generalists and specialists.
-- text, page 16: Pre-post difference in knowledge network degree and out-degree centrality for the GenAI arm, separated by generalists and specialists.
-- text, page 18: Percentage increase in output (projects managed) pre-post for the GenAI arm, separated by generalists and specialists.
-- Table 2a, entire table: Pre and post treatment levels for control and AI arms on all outcomes, without statistical tests of the treatment effect.
-- Table 2b, entire table: Pre and post treatment levels for generalists in control and AI arms on all outcomes, without statistical tests.
-- Table 2c, entire table: Pre and post treatment levels for specialists in control and AI arms on all outcomes, without statistical tests.
+- E9: Baseline covariate balance check only.
+- E10: Baseline covariate balance check only.
+- E11: Baseline covariate balance check only.
+- E12: Baseline covariate balance check only.
+- E13: Baseline covariate balance check only.
+- E14: Baseline covariate balance check only.
+- E15: Baseline covariate balance check only.
+- E16: Baseline covariate balance check only.
+- E17: Baseline covariate balance check only.
+- E18: Baseline covariate balance check only.
+- E19: Baseline covariate balance check only.
+- E20: Baseline covariate balance check only.
+- E21: Baseline covariate balance check only.
+- E22: Baseline covariate balance check only.
+- E24: Table 4a is empty in transcription.
+- E25: Table 4a is empty in transcription.
+- E26: Table 4a is empty in transcription and text quote is cut off.
+- E27: Table 4a is empty in transcription.
+- E28: Table 4a is empty in transcription.
+- E29: Table 4a is empty in transcription.
+- E30: Table 4a is empty in transcription.
+- E31: Figure 2 has no printed numbers in transcription.
+- E32: Figure 2 has no printed numbers in transcription.
+- E33: Figure 2 has no printed numbers in transcription.
+- E34: Figure 2 has no printed numbers in transcription.
+- E35: Figure 2 has no printed numbers in transcription.
+- E36: Figure 2 has no printed numbers in transcription.
+- E37: Figure 2 has no printed numbers in transcription.
+- E38: Figure 2 has no printed numbers in transcription.
+- E39: Table 4b is empty in transcription.
+- E40: Table 4b is empty in transcription.
+- E41: Table 4b is empty in transcription.
+- E42: Table 4b is empty in transcription.
+- E43: Table 4b is empty in transcription.
+- E44: Table 4b is empty in transcription.
+- E45: Table 4b is empty in transcription.
+- E46: Table 4b is empty in transcription.
+- E47: Table 4b is empty in transcription.
+- E48: Table 4b is empty in transcription.
+- E49: Table 4b is empty in transcription.
+- E50: Table 4b is empty in transcription.
+- E51: Table 4b is empty in transcription.
+- E52: Table 4b is empty in transcription.
+- E53: Table 4b is empty in transcription.
+- E54: Table 4b is empty in transcription.
+- E58: Table 4b is empty in transcription and text does not print these numbers.
+- E60: Table 4b is empty in transcription and text does not print these numbers.
+- E61: Table 4b is empty in transcription and text does not print these numbers.
 
 ## d. Study, task and arm variables
 
@@ -456,32 +682,34 @@ Numbers found on the page: 20/20.
 | scale | "micro" (p. 14 ✓) |
 | research_design | "field_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 10 ✓) |
-| experimental_design | "across_person" (p. 1 ✓) |
+| experimental_design | "across_person" (p. 10 ✓) |
 | unit_of_analysis | "individual" (p. 14 ✓) |
-| data_source | ["experimental_data"] (p. 11 ✓) |
+| data_source | ["experimental_data"] (p. 8 ✓) |
 | period_start_year | 2024 (p. 11 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2024 (p. 11 ✓) |
 | period_end_month | 12 |
 | sample_size | 316 (p. 12 ✓) |
-| preregistered | "not_stated" (p. 9 ✓) |
-| incentivized | "not_stated" (p. 12 ✓) |
-| focus_topic | "other" [proposed: organizational networks] (p. 1 ✓) |
-| focus_topic_secondary | ["productivity"] (p. 1 ✓) |
+| preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "other" [proposed: organizational networks] (p. 3 ✓) |
+| focus_topic_secondary | ["productivity", "substitute_complement"] (p. 22 ✗) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study evaluates GenAI adoption's effect on organizational networks (collaboration and knowledge sharing) and output (projects managed) in a field experiment." |
+| study_notes | "The study randomizes AI access at the team level, tracking network changes and outputs over three months in a regular work setting." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Daily work activities and network interactions" |
-| task_label | "other" [proposed: daily knowledge work] (p. 9 ✓) |
-| soc_major_group | "41" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 18 ✓) |
+| task_name | "Regular customer-facing and technical support work" |
+| task_label | null (p. 10 ✓) |
+| soc_major_group | "not_applicable" (p. 10 ✓) |
+| task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Employees performed their regular job duties; the study measured changes in their collaboration and knowledge networks, as well as the number of projects completed, via self-reported surveys." |
+| task_notes | "The study observes employees performing their regular jobs, categorized as generalists, specialists, and managers. General work over a three month period." |
 
 **Arm C**
 
@@ -491,16 +719,17 @@ Numbers found on the page: 20/20.
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "employees in three key roles: generalists - customer-facing sales personnel... specialists - technical product and service experts... and managers" (p. 10 ✓) |
+| sample_population | "teams in the control group" (p. 10 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 10 ✓) |
 | sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["Central Europe"] (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 121 (p. 10 ✓) |
-| arm_description | "business as usual without access to the GenAI tool" (p. 11 ✓) |
+| arm_description | "business as usual without access to the AI tool" (p. 11 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -509,92 +738,131 @@ Numbers found on the page: 20/20.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "GenAI Treatment" |
+| arm_label | "GenAI" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
-| sample_population | "employees in three key roles: generalists - customer-facing sales personnel... specialists - technical product and service experts... and managers" (p. 10 ✓) |
+| sample_population | "experimental teams" (p. 10 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 10 ✓) |
 | sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["Central Europe"] (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["Central Europe"] (p. 9 ✓) |
 | n_arm | 197 (p. 10 ✓) |
-| arm_description | "access to a grounded GenAI assistant customized with organization-specific knowledge" (p. 11 ✓) |
+| arm_description | "a grounded GenAI assistant" (p. 11 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4 and eventually GPT-4o" (p. 9 ✓) |
+| ai_model | "grounded models building on GPT-4 and eventually GPT-4o" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
-| is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "GenAI Treatment (pre-treatment)" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 18 ✓) |
-| sample_population | "employees in three key roles: generalists - customer-facing sales personnel... specialists - technical product and service experts... and managers" (p. 10 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
-| sample_expertise | "expert" (p. 10 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["Central Europe"] (p. 3 ✓) |
-| n_arm | 197 (p. 10 ✓) |
-| arm_description | "baseline output before the implementation" (p. 18 ✓) |
-| arm_notes | "Measures the treatment group prior to receiving the GenAI intervention." |
-| ai_model | null |
-| ai_role | "none" (p. 11 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| ai_use_required | "not_stated" (p. 11 ✓) |
+| is_agentic | false (p. 9 ✗) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 16 result row(s) (8 reference-arm rows, 16 marked main). Quotes found: 75/76.
+1 task(s), 2 arm(s), 28 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 82/84.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Collaboration network degree centrality | Full sample | post-pre difference | reference | ✓ |  | 1.12 |  |  |  |  | text |
-| T1 | T1 | C | Collaboration network degree centrality | Full sample | post-pre difference | main | ✓ |  | 7.77 |  | 6.65 |  | < .001 | text |
-| T1 | C |  | Knowledge network in-degree centrality | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Knowledge network in-degree centrality | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -3.954 |  | < .05 | text |
-| T1 | C |  | Collaboration network degree centrality | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Collaboration network degree centrality | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -0.151 |  | > .10 | text |
-| T1 | C |  | Collaboration network in-degree centrality | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Collaboration network in-degree centrality | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | 0.204 |  | > .10 | text |
-| T1 | C |  | Collaboration network out-degree centrality | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Collaboration network out-degree centrality | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -0.506 |  | > .10 | text |
+| T1 | C |  | Collaboration networks - Degree | full sample | pre-treatment | reference | ✓ |  | 9.571 | 5.518 |  |  |  | Table 2a, panel Collaboration networks, row Degree |
+| T1 | T1 | C | Collaboration networks - Degree | full sample | pre-treatment | main | ✓ |  | 10.655 | 6.875 |  |  |  | Table 2a, panel Collaboration networks, row Degree |
+| T1 | C |  | Collaboration networks - In-degree | full sample | pre-treatment | reference | ✓ |  | 4.815 | 4.029 |  |  |  | Table 2a, panel Collaboration networks, row In-degree |
+| T1 | T1 | C | Collaboration networks - In-degree | full sample | pre-treatment | main | ✓ |  | 5.289 | 4.759 |  |  |  | Table 2a, panel Collaboration networks, row In-degree |
+| T1 | C |  | Collaboration networks - Out-degree | full sample | pre-treatment | reference | ✓ |  | 4.756 | 3.064 |  |  |  | Table 2a, panel Collaboration networks, row Out-degree |
+| T1 | T1 | C | Collaboration networks - Out-degree | full sample | pre-treatment | main | ✓ |  | 5.365 | 3.372 |  |  |  | Table 2a, panel Collaboration networks, row Out-degree |
+| T1 | C |  | Knowledge networks - Degree | full sample | pre-treatment | reference | ✓ |  | 3.824 | 2.874 |  |  |  | Table 2a, panel Knowledge networks, row Degree |
+| T1 | T1 | C | Knowledge networks - Degree | full sample | pre-treatment | main | ✓ |  | 4.178 | 3.473 |  |  |  | Table 2a, panel Knowledge networks, row Degree |
+| T1 | C |  | Knowledge networks - In-degree | full sample | pre-treatment | reference | ✓ |  | 1.941 | 2.92 |  |  |  | Table 2a, panel Knowledge networks, row In-degree |
+| T1 | T1 | C | Knowledge networks - In-degree | full sample | pre-treatment | main | ✓ |  | 2.076 | 3.425 |  |  |  | Table 2a, panel Knowledge networks, row In-degree |
+| T1 | C |  | Knowledge networks - Out-degree | full sample | pre-treatment | reference | ✓ |  | 1.882 | 1.276 |  |  |  | Table 2a, panel Knowledge networks, row Out-degree |
+| T1 | T1 | C | Knowledge networks - Out-degree | full sample | pre-treatment | main | ✓ |  | 2.102 | 1.203 |  |  |  | Table 2a, panel Knowledge networks, row Out-degree |
+| T1 | C |  | Satisfaction with perceived knowledge access | full sample | pre-treatment | reference | ✓ |  | 3.303 | 1.537 |  |  |  | Table 2a, panel Collaboration networks, row Satisfaction |
+| T1 | T1 | C | Satisfaction with perceived knowledge access | full sample | pre-treatment | main | ✓ |  | 3.244 | 1.515 |  |  |  | Table 2a, panel Collaboration networks, row Satisfaction |
+| T1 | C |  | Number of projects managed | full sample | pre-treatment | reference | ✓ |  | 8.731 | 5.478 |  |  |  | Table 2a, panel Collaboration networks, row Projects |
+| T1 | T1 | C | Number of projects managed | full sample | pre-treatment | main | ✓ |  | 9.934 | 5.881 |  |  |  | Table 2a, panel Collaboration networks, row Projects |
+| T1 | C |  | Collaboration networks - Degree | full sample | post-pre difference | reference | ✓ |  | 1.12 |  |  |  |  | text |
+| T1 | T1 | C | Collaboration networks - Degree | full sample | post-pre difference | main | ✓ |  | 7.77 |  | 6.65 |  | < .001 | text |
+| T1 | C |  | Collaboration networks - Degree | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Collaboration networks - Degree | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -0.151 |  | > .10 | text |
+| T1 | C |  | Collaboration networks - In-degree | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Collaboration networks - In-degree | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | 0.204 |  | > .10 | text |
+| T1 | C |  | Collaboration networks - Out-degree | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Collaboration networks - Out-degree | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -0.506 |  | > .10 | text |
+| T1 | C |  | Knowledge networks - In-degree | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Knowledge networks - In-degree | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | -3.954 |  | < .05 | text |
 | T1 | C |  | Number of projects managed | Generalists vs Specialists | post-pre difference | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Number of projects managed | Generalists vs Specialists | post-pre difference | main | ✓ |  |  |  | 2.48 |  | < .01 | text |
-| T1 | C2 |  | Number of projects managed | Generalists |  | reference | ✓ |  | 12.7 | 4.63 |  |  |  | text |
-| T1 | T1 | C2 | Number of projects managed | Generalists |  | main | ✓ |  | 16.3 | 4.63 |  |  | < .001 | text |
-| T1 | C2 |  | Number of projects managed | Specialists |  | reference | ✓ |  | 4.29 | 3.08 |  |  |  | text |
-| T1 | T1 | C2 | Number of projects managed | Specialists |  | main | ✓ |  | 5.42 | 3.58 |  |  | < .001 | text |
 
-### Checks: 3 failing, 7 warnings
+### Checks: 27 failing, 31 warnings
 
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 1): "Their network ties, project output, and satisfaction were measured."
+- **fail** `study.focus_topic_secondary` quote_not_found: quote not found in the PDF text (p. 22): "We observed a predominantly augmentation-oriented effect in our context: The AI did not replace human interaction or wor"
+- **fail** `tasks[0].arms[1].is_agentic` quote_not_found: quote not found in the PDF text (p. 9): "The AI assistant was capable of quickly searching and summarizing large volumes of internal documents... provided releva"
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 515 exceeds sample_size 316
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 5.518 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 10.655 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 6.875 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:sd` number_not_in_quote: sd = 4.029 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 5.289 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 4.759 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 3.064 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 5.365 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 3.372 does not appear in its quote
+- **fail** `tasks[0].results[6].stats:sd` number_not_in_quote: sd = 2.874 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 4.178 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:sd` number_not_in_quote: sd = 3.473 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 2.92 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 2.076 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:sd` number_not_in_quote: sd = 3.425 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:sd` number_not_in_quote: sd = 1.276 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 2.102 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:sd` number_not_in_quote: sd = 1.203 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:sd` number_not_in_quote: sd = 1.537 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 3.244 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:sd` number_not_in_quote: sd = 1.515 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:sd` number_not_in_quote: sd = 5.478 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 9.934 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:sd` number_not_in_quote: sd = 5.881 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[3].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[5].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[9].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[11].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[13].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[15].effect:n_obs` n_not_in_quote: n_obs = 316 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 316 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[21].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[23].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[25].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[27].effect:n_obs` n_not_in_quote: n_obs = 282 is not in the quote (counts are often stated elsewhere)
+- **warn** `exhibits[Table 2a].panels[0].header[1]` exhibit_column_unreferenced: column “Mcontrol.pre (SDcontrol.pre)” of Table 2a Knowledge networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[0].header[2]` exhibit_column_unreferenced: column “MAI.pre (SDAI.pre)” of Table 2a Knowledge networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[0].header[3]` exhibit_column_unreferenced: column “Mcontrol.post (SDcontrol.post)” of Table 2a Knowledge networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[0].header[4]` exhibit_column_unreferenced: column “MAI.post (SDAI.post)” of Table 2a Knowledge networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[1].header[1]` exhibit_column_unreferenced: column “Mcontrol.pre (SDcontrol.pre)” of Table 2a Collaboration networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[1].header[2]` exhibit_column_unreferenced: column “MAI.pre (SDAI.pre)” of Table 2a Collaboration networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[1].header[3]` exhibit_column_unreferenced: column “Mcontrol.post (SDcontrol.post)” of Table 2a Collaboration networks is never cited although the panel is in use
+- **warn** `exhibits[Table 2a].panels[1].header[4]` exhibit_column_unreferenced: column “MAI.post (SDAI.post)” of Table 2a Collaboration networks is never cited although the panel is in use
+- **info** `estimates[est_E1_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E2_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E3_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E4_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E5_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E6_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E7_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E8_tbl2a]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E23_text]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 2 of 3; outcomes 8 of 8
-- estimands: 24 in both runs, 2 only here, 56 only in r2
-- estimates: 5 stable, 1 with a differing field, 2 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 3/4, arms 16/16
-- design cells over 0 runs and the primary: 39 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 11 of 11
+- estimands: 62 in both runs, 0 only here, 0 only in r2
+- estimates: 14 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 4/4, arms 15/16
+- design cells over 0 runs and the primary: 31 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_E4: run r2 gives mean_ref=None, mean_treat=None
 - `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'worker_household_survey') (1)
-- `study.period_end_year`: 2024 by 2 of 3 readings; also None (1)
-- `tasks[0].soc_major_group`: '41' by 2 of 3 readings; also not_applicable (1)
+- `study.focus_topic_secondary`: ('productivity',) by 2 of 3 readings; also ('productivity', 'substitute_complement') (1)
+- `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 41 (1)

@@ -4,9 +4,7 @@
 // scripts/dashboard/complexity_data.py (a Bradley–Terry fit of the model's pairwise judgments on neutral task cards); the task
 // types from the task_types sidecar where it has the task, else the release's label.
 import { svgIn, widthOf, esc, findings, legend, tailRank, about, lc } from "./shared.js";
-import { classifyDirection } from "./radial.js";
-import { pickHeadlines } from "../derive.js";
-import { modeRows } from "./effects.js";
+import { taskEffects, spearman } from "../calc/complexity.js";
 
 const d3 = window.d3;
 const DIMS = ["K", "G", "I", "R"];
@@ -33,7 +31,7 @@ const posText = (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
 function describeTask(t, cx, labelName) {
   return {
     title: `${t.study} · ${t.name}`,
-    subtitle: `${labelName(t.label)}${t.components && t.components.length ? `: ${t.components.map(labelName).join(", ")}` : ""} · rank ${t.rank} of ${cx.tasks.length}`,
+    subtitle: `${labelName(t.label)}${t.components && t.components.length ? `: ${t.components.map(labelName).join(", ")}` : ""} · rank ${t.rank} of ${cx.ranked || cx.tasks.length}`,
     values: DIMS.map((c) => ({ label: dimTitle(cx, c), text: `${posText(t[c])} ± ${t[c + "_se"].toFixed(2)}` })).concat([{ label: "mean", text: posText(t.mean) }]),
     note: [t.what ? `What was done: ${t.what}` : "", t.who ? `Who did it: ${t.who}` : ""].filter(Boolean).join("\n") || undefined,
   };
@@ -44,7 +42,7 @@ function drawDefs(root, cx) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "The four dimensions"; root.appendChild(h);
   const intro = document.createElement("p"); intro.className = "cx-intro";
-  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:`;
+  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:${cx.ranked && cx.carried < cx.ranked ? ` <b>Shown are ${cx.carried} of the ${cx.ranked} ranked tasks</b>: the extraction was run again on 30 November 2026 and names its tasks anew, and the ranking has not yet been repeated on the new task descriptions; a task is carried over only where the same task is found in the new records.` : ""}`;
   root.appendChild(intro);
   const short = { K: "the task needs specialised knowledge, beyond what a first-year university student brings", G: "the way to a good result is hard to see, and a wrong route makes the task fail",
     I: "the task combines different kinds of work, and an early mistake is hard to spot and costly to undo", R: "the task needs much more than what is handed to the person: large materials to work through, special tools or context-specific knowledge" };
@@ -105,7 +103,7 @@ const OUTCOMES = [["productivity_time", "Time saved"], ["productivity_quality", 
 let xBy = "mean", outKind = "productivity_time", effMode = "direction";
 const pctTxt = (v) => `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`;
 const DIRS3 = [{ k: "worse", label: "Worse (p < 0.05)" }, { k: "mixed", label: "No clear or mixed effect" }, { k: "better", label: "Better (p < 0.05)" }];
-function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
+function drawQuad(root, cx, tasks, tips, labelName, model, colour) {
   root.innerHTML = "";
   const outName = (OUTCOMES.find(([k]) => k === outKind) || [, outKind])[1];
   const h = document.createElement("h3"); h.textContent = "Task complexity and the effect of the AI"; root.appendChild(h);
@@ -114,60 +112,12 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   const rowA = document.createElement("div"); rowA.className = "ctlrow"; rowA.innerHTML = seg("Outcome", OUTCOMES, outKind, "o") + seg("Effect as", [["direction", "direction (more tasks)"], ["pct", "percent change"], ["g", "Hedges' g (SD)"]], effMode, "e");
   const rowB = document.createElement("div"); rowB.className = "ctlrow"; rowB.innerHTML = seg("Complexity", [["mean", "Mean of the four"], ...DIMS.map((c) => [c, dimTitle(cx, c)])], xBy, "x");
   body.append(rowA, rowB);
-  const redraw = () => drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour);
+  const redraw = () => drawQuad(root, cx, tasks, tips, labelName, model, colour);
   rowA.querySelectorAll("button[data-o]").forEach((b) => b.addEventListener("click", () => { outKind = b.dataset.o; redraw(); }));
   rowA.querySelectorAll("button[data-e]").forEach((b) => b.addEventListener("click", () => { effMode = b.dataset.e; redraw(); }));
   rowB.querySelectorAll("button[data-x]").forEach((b) => b.addEventListener("click", () => { xBy = b.dataset.x; redraw(); }));
-  // the task's estimates of the chosen kind
-  const byTitle = new Map(model.papers.filter((p) => p.rid).map((p) => [p.title, p.rid]));
-  // the headline estimates: in percent, among the estimates on the percent or standardised scale (effects.js modeRows); as a direction,
-  // among every tested estimate, as the count figure picks them (radial.js rowsForKind)
-  const dirHead = () => {
-    const ev = model.rows.filter((d) => d.role !== "reference" && d.findingType === outKind && classifyDirection(d) !== null);
-    const hd = new Set(pickHeadlines(ev.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
-    return ev.filter((d) => hd.has(d.i));
-  };
-  // Hedges' g (the user, 27 Nov 2026): a reported standardised difference (d or g), Hedges' g from both arms' means, SDs and n, or a
-  // regression coefficient the paper reports in SD units; sign turned so that positive = the AI arm better; only randomised and
-  // quasi-experiments whose unit of analysis is the individual (aggregate outcomes have smaller SDs and look larger in SD units)
-  const fv = (x) => (x && typeof x === "object" ? x.value : x);
-  const EXPERIMENT = /rct$|quasi_experiment|randomized experiment/;
-  const gOf = (d) => {
-    if (d.g && d.g.v != null) return d.g.v;
-    const ev = Number(d.row.get("effect_value"));
-    if (d.effType === "regression_coefficient" && /^(sds?|standard deviations?|sd units?)$/i.test((d.effUnits || "").trim()) && Number.isFinite(ev)) return ev * (d.direction === "down" ? -1 : 1);
-    return null;
-  };
-  const gOk = (d) => EXPERIMENT.test(String(fv((d.fields || {}).research_design) || "")) && String(fv((d.fields || {}).unit_of_analysis) || "") === "individual";
-  const gHead = () => {
-    const ev = model.rows.filter((d) => d.role !== "reference" && d.findingType === outKind && gOf(d) != null);
-    const hd = new Set(pickHeadlines(ev.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
-    return ev.filter((d) => hd.has(d.i));
-  };
-  const gAll = effMode === "g" ? gHead() : [];
-  const gLeft = gAll.filter((d) => !gOk(d));
-  const est = new Map();
-  for (const d of (effMode === "pct" ? effRows : effMode === "g" ? gAll.filter(gOk) : dirHead())) {
-    if (d.findingType !== outKind) continue;
-    const k = `${byTitle.get(d.title)}:${d.task}`; if (!est.has(k)) est.set(k, []); est.get(k).push(d);
-  }
   const xv = (t) => (xBy === "mean" ? t.mean : t[xBy]);
-  const units = [];
-  for (const t of tasks) {
-    const ds = est.get(`${t.rid}:${t.task}`) || [];
-    if (effMode === "pct") {
-      const ps = ds.filter((d) => d.pct);
-      if (ps.length) units.push({ ...t, y: d3.median(ps, (d) => d.pct.v), n: ps.length, rows: ps });
-    } else if (effMode === "g") {
-      if (ds.length) units.push({ ...t, y: d3.median(ds, gOf), n: ds.length, rows: ds });
-    } else {
-      const tested = ds.filter((d) => ["improved", "null", "worse"].includes(classifyDirection(d)));
-      if (!tested.length) continue;
-      const cs = tested.map(classifyDirection);
-      const dir = cs.every((c) => c === "improved") ? "better" : cs.every((c) => c === "worse") ? "worse" : "mixed";
-      units.push({ ...t, dir, n: tested.length, nb: cs.filter((c) => c === "improved").length, nw: cs.filter((c) => c === "worse").length, rows: tested });
-    }
-  }
+  const { units, leftOut: gLeft } = taskEffects(model, tasks, { outcome: outKind, as: effMode });
   if (!units.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">No task has a headline estimate of ${esc(outName.toLowerCase())} ${effMode === "pct" ? "on the percent scale" : effMode === "g" ? "as a standardised difference in an experiment at the individual level" : "with a test"}.</p>`); return; }
   const numeric = effMode !== "direction";
   const W = Math.min(980, widthOf(body)), H = numeric ? Math.min(560, Math.max(360, W * 0.55)) : 330, m = { l: numeric ? 64 : 170, r: 18, t: 16, b: 46 };
@@ -244,8 +194,6 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
       : "As a direction: better when every tested estimate is significantly better (p < 0.05), worse when every one is significantly worse, otherwise no clear or mixed; dots are spread within their band only to keep them apart.") + " Colour is the task type.");
 }
 function hashUnit(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
-function spearman(a, b) { const ra = rankOf(a), rb = rankOf(b), ma = d3.mean(ra), mb = d3.mean(rb); return d3.sum(ra, (v, i) => (v - ma) * (rb[i] - mb)) / Math.sqrt(d3.sum(ra, (v) => (v - ma) ** 2) * d3.sum(rb, (v) => (v - mb) ** 2)) || 0; }
-function rankOf(xs) { const o = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const r = new Array(xs.length); o.forEach(([, i], k) => { r[i] = k; }); return r; }
 
 // (d) the ranking within one task type
 function drawRank(root, cx, tasks, tips, labelName) {
@@ -283,7 +231,7 @@ function drawRank(root, cx, tasks, tips, labelName) {
     tips.mark(dots, (t) => describeTask(t, cx, labelName));
   });
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} tasks as a table</summary><div class="tablewrap"><table><thead><tr><th>Rank here</th><th>Rank of ${cx.tasks.length}</th><th>Study</th><th>Task</th>${DIMS.map((c) => `<th>${esc(dimTitle(cx, c))}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`
+  det.innerHTML = `<summary>The ${rows.length} tasks as a table</summary><div class="tablewrap"><table><thead><tr><th>Rank here</th><th>Rank of ${cx.ranked || cx.tasks.length}</th><th>Study</th><th>Task</th>${DIMS.map((c) => `<th>${esc(dimTitle(cx, c))}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`
     + rows.map((t, i) => `<tr><td class="n">${i + 1}</td><td class="n">${t.rank}</td><td>${esc(t.study)}</td><td>${esc(t.name)}</td>${DIMS.map((c) => `<td class="n">${posText(t[c])} ± ${t[c + "_se"].toFixed(2)}</td>`).join("")}<td class="n">${posText(t.mean)}</td></tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
   about(root, "The tasks of the chosen type, ranked by the mean of their four positions. Each column is one dimension on the same scale for every task type, so a type's tasks can be read against the whole set; the line is ±1 standard error of the position. The rank of all tasks is in the table and on hover.");
@@ -296,7 +244,6 @@ export function drawComplexity(roots, ctx) {
   const fig = (el, draw) => { if (!el) return; try { draw(el); } catch (e) { console.error("complexity:", e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
   fig(roots.defs, (el) => drawDefs(el, cx));
   fig(roots.dist, (el) => drawDist(el, cx, tasks, tips, labelName));
-  const effRows = modeRows(ctx.effModel || model, { mode: "main" });                 // the headline estimates, AI against no AI
-  fig(roots.quad, (el) => drawQuad(el, cx, tasks, tips, labelName, ctx.effModel || model, effRows, colour));
+  fig(roots.quad, (el) => drawQuad(el, cx, tasks, tips, labelName, ctx.effModel || model, colour));      // the effects: AI against no AI
   fig(roots.rank, (el) => drawRank(el, cx, tasks, tips, labelName));
 }

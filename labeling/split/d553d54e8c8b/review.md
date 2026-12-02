@@ -1,6 +1,6 @@
 # Split extraction, a trial — The role of (voluntary) large language model use and individual needs in shaping work design (d553d54e8c8b)
 
-Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,520 input and 70,673 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 83,508 input and 57,504 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,48 +8,48 @@ Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Two HR-related work tasks | Participants completed a decision-making task (assigning tasks to a new job position) and drafted a job advertisement for this position. | German employees from various industries | p. 2 ✓ “participants were randomly assigned to complete two work tasks in one of three conditions: either without LLM use, with explicit instruction to use an LLM, or with the option of voluntary LLM use.” |
+| T1 | HR decision-making and text generation tasks | Participants completed two HR-related tasks: a decision-making task where they assigned four additional tasks from a list to a new job position, and drafting a job advertisement for the position created. | German employees from various industries | p. 6 ✓ “First, participants completed a decision-making task targeting work design, assigning four additional tasks from a list of 11 to a new job position, which already included four predeﬁned tasks.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | no LLM use | task completion without LLM use | German employees | 153 | p. 8 ✓ “(1) no LLM use n = 153” | p. 5 ✓ “task completion without LLM use (instruction group 1: “Please complete these tasks without any aids”)” |
-| T1 | T1 |  |  | instructed LLM use | task completion with the explicit instruction to work with an LLM | German employees | 178 | p. 8 ✓ “2) instructed LLM use (3) voluntary” | p. 5 ✓ “task completion with the explicit instruction to work with an LLM (group 2: “Please complete these tasks using ChatGPT”)” |
-| T2 | T1 |  |  | voluntary LLM use | task completion with voluntary LLM use | German employees | 174 | p. 8 ✓ “3) voluntary LLM use n = 153 n = 178” | p. 5 ✓ “task completion with voluntary LLM use (group 3: “You are free to decide whether to use ChatGPT or to complete the tasks without any aids”).” |
+| C | T1 | yes | no_ai_concurrent | No LLM use | task completion without LLM use | German employees | 153 | p. 8 ✓ “(1) no LLM use n = 153” | p. 5 ✓ “task completion without LLM use (instruction group 1: “Please complete these tasks without any aids”)” |
+| T1 | T1 |  |  | Instructed LLM use | task completion with explicit instruction to use ChatGPT | German employees | 178 | p. 8 ✓ “2) instructed LLM use (3) voluntary” | p. 5 ✓ “task completion with the explicit instruction to work with an LLM (group 2: “Please complete these tasks using ChatGPT”)” |
+| T2 | T1 |  |  | Voluntary LLM use | task completion with the free choice to use ChatGPT | German employees | 174 | p. 8 ✓ “3) voluntary LLM use n = 153 n = 178” | p. 5 ✓ “task completion with voluntary LLM use (group 3: “You are free to decide whether to use ChatGPT or to complete the tasks without any aids”)” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Decision-making Autonomy | 1-5 scale | up | subjective |  | secondary_outcome | worker | 3-items scale assessing decision-making autonomy from the validated German version of the WDQ | p. 6 ✓ “We used the 3-items scale assessing decision-making autonomy (“The tasks allowed me to make a lot of decisions on my own”, α = .89)” |
-| O2 | Information Processing | 1-5 scale | neutral | subjective |  | secondary_outcome | worker | 4-items scale assessing information processing from the validated German version of the WDQ | p. 6 ✓ “We used the 4-items scale assessing information processing (“The tasks required me to monitor a great deal of information”, α = .83)” |
-| O3 | Role Overload | 1-5 scale | down | subjective |  | secondary_outcome | worker | three items from the pace and amount of work subscale of the German version of the Questionnaire on the Experience and Evaluation of Work 2.0 | p. 6 ✓ “we assessed role overload using three items from the pace and amount of work subscale (“I had too much work to do”, α = .73)” |
-| O4 | Work Methods Autonomy | 1-5 scale | up | subjective |  | secondary_outcome | worker | three items assessing work methods autonomy from the validated German version of the Work Design Questionnaire | p. 6 ✓ “To verify the successful manipulation of voluntary LLM use, participants responded to three items assessing work methods autonomy” |
-| O5 | Enriching Task Allocation | count (0-4) | up | performance | rating | productivity_quality | output | counting the number of enriching tasks selected | p. 7 ✓ “Performance in the first work task was operationalized by counting the number of enriching tasks selected (range: 0–4).” |
+| O1 | Work methods autonomy | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | three items assessing work methods autonomy from the Work Design Questionnaire | p. 6 ✓ “To verify the successful manipulation of voluntary LLM use, participants responded to three items assessing work methods autonomy.” |
+| O2 | Decision-making autonomy | 5-point Likert scale | up | subjective |  | other | worker | 3-items scale assessing decision-making autonomy from the Work Design Questionnaire | p. 6 ✓ “We used the 3-items scale assessing decision-making autonomy (“The tasks allowed me to make a lot of decisions on my own”, α = .89) from the validated German version” |
+| O3 | Information processing | 5-point Likert scale | neutral | subjective |  | other | worker | 4-items scale assessing information processing from the Work Design Questionnaire | p. 6 ✓ “We used the 4-items scale assessing information processing (“The tasks required me to monitor a great deal of information”, α = .83) from the validated German version” |
+| O4 | Role overload | 5-point Likert scale | down | subjective |  | other | worker | three items from the Questionnaire on the Experience and Evaluation of Work 2.0 | p. 6 ✓ “we assessed role overload using three items from the pace and amount of work subscale (“I had too much work to do”, α = .73) of the German version” |
+| O5 | Enriching task allocation | count of tasks | up | performance | other | productivity_quality | output | counting the number of enriching tasks selected | p. 7 ✓ “Performance in the ﬁrst work task was operationalized by counting the number of enriching tasks selected (range: 0–4).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Decision-making Autonomy. | p. 7 ✓ “decision-making autonomy was significantly lower with instructed LLM use than non-use, t(502) = -6.84, p < .001, d = .76.” |
-| E2 | T1 | T2 vs T1 | O1 | full sample |  | ai_variant |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Decision-making Autonomy. | p. 7 ✓ “decision-making autonomy was highest with voluntary LLM use and significantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91” |
-| E3 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Decision-making Autonomy. | p. 7 ✓ “decision-making autonomy was highest with voluntary LLM use and significantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91, but not significantly higher than with non-use” |
-| E4 | T1 | T1 vs C | O1 | by Need for Autonomy |  | interaction |  | Table 4, Figure 1 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Decision-making Autonomy, for Need for Autonomy. | p. 8 ✓ “interactions with contrasts between instructed and no LLM use (β = −.26, p < .001) and voluntary and instructed LLM use (β = .16, p = .016) were significant predictors” |
-| E5 | T1 | T2 vs T1 | O1 | by Need for Autonomy |  | interaction |  | Table 4, Figure 1 | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Decision-making Autonomy, for Need for Autonomy. | p. 8 ✓ “interactions with contrasts between instructed and no LLM use (β = −.26, p < .001) and voluntary and instructed LLM use (β = .16, p = .016) were significant predictors” |
-| E6 | T1 | T2 vs C | O1 | by Need for Autonomy |  | interaction |  | Table 4, Figure 1 | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Decision-making Autonomy, for Need for Autonomy. | p. 8 ✓ “The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a significant predictor, β = .07, p = .286.” |
-| E7 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Information Processing. | p. 7 ✓ “As postulated in H2, information processing was significantly lower with instructed LLM use than non-use, t(502) = -4.41, p < .001, d = .49.” |
-| E8 | T1 | T2 vs T1 | O2 | full sample |  | ai_variant |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Information Processing. | p. 7 ✓ “Consistent with H4, information processing was significantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.” |
-| E9 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Information Processing. | p. 7 ✓ “information processing was higher with no LLM use than voluntary use, but this difference was not significant at the adjusted level of α = .01” |
-| E10 | T1 | T1 vs C | O2 | by Need for Cognition |  | interaction |  | Table 4 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Information Processing, for Need for Cognition. | p. 8 ✓ “the interaction of need for cognition with the group contrast was not a significant predictor, β = .00, p = .994.” |
-| E11 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Role Overload. | p. 7 ✓ “Regarding ERQ 1, role overload was significantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.” |
-| E12 | T1 | T2 vs T1 | O3 | full sample |  | ai_variant |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Role Overload. | p. 8 ✓ “overload was significantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62, but not significantly lower than with instructed use” |
-| E13 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Role Overload. | p. 8 ✓ “overload was significantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62” |
-| E14 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Work Methods Autonomy. | p. 6 ✓ “Work methods autonomy was significantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use” |
-| E15 | T1 | T2 vs T1 | O4 | full sample |  | ai_variant |  |  | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Work Methods Autonomy. | p. 6 ✓ “Work methods autonomy was significantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use (M = 3.15, SD = 1.02, tWelch(290.1)= 6.20, p < .001, d = .70) or instructed use” |
-| E16 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, instructed LLM use versus no LLM use on Enriching Task Allocation. | p. 9 ✓ “Regarding ERQ 3, enriching task allocation was significantly higher with no LLM use than instructed use, t(502) = -2.72, p = .007, d = .30.” |
-| E17 | T1 | T2 vs T1 | O5 | full sample |  | ai_variant |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Enriching Task Allocation. | p. 9 ✓ “H8 was partially supported: enriching task allocation was significantly higher with voluntary LLM use than instructed use, t(502) = 3.85, p = .005, d = .30” |
-| E18 | T1 | T2 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Two HR-related work tasks, voluntary LLM use versus no LLM use on Enriching Task Allocation. | p. 9 ✓ “but did not differ significantly from non-use, t(502) = 0.03, p = .977, d = .003.” |
+| E1 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  |  | In T1, T2 versus C1 on Work methods autonomy. | p. 6 ✓ “Work methods autonomy was signiﬁcantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use” |
+| E2 | T1 | T2 vs T1 | O1 | full sample |  | ai_vs_ai |  |  | In T1, T2 versus T1 on Work methods autonomy. | p. 6 ✓ “Work methods autonomy was signiﬁcantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use ... or instructed use” |
+| E3 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T1 versus C1 on Decision-making autonomy. | p. 7 ✓ “As predicted in H1, decision-making autonomy was signiﬁcantly lower with instructed LLM use than non-use, t(502) = -6.84, p < .001, d = .76.” |
+| E4 | T1 | T2 vs T1 | O2 | full sample |  | ai_vs_ai |  | Table 2, Table 3 | In T1, T2 versus T1 on Decision-making autonomy. | p. 7 ✓ “decision-making autonomy was highest with voluntary LLM use and signiﬁcantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91” |
+| E5 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T2 versus C1 on Decision-making autonomy. | p. 7 ✓ “but not signiﬁcantly higher than with non-use, t(502) = 1.35, p = .176, d = .15.” |
+| E6 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T1 versus C1 on Information processing. | p. 7 ✓ “As postulated in H2, information processing was signiﬁcantly lower with instructed LLM use than non-use, t(502) = -4.41, p < .001, d = .49.” |
+| E7 | T1 | T2 vs T1 | O3 | full sample |  | ai_vs_ai |  | Table 2, Table 3 | In T1, T2 versus T1 on Information processing. | p. 7 ✓ “Consistent with H4, information processing was signiﬁcantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.” |
+| E8 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T2 versus C1 on Information processing. | p. 7 ✓ “Regarding ERQ 2, information processing was higher with no LLM use than voluntary use, but this difference was not signiﬁcant at the adjusted level of α = .01” |
+| E9 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T1 versus C1 on Role overload. | p. 7 ✓ “Regarding ERQ 1, role overload was signiﬁcantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.” |
+| E10 | T1 | T2 vs T1 | O4 | full sample |  | ai_vs_ai |  | Table 2, Table 3 | In T1, T2 versus T1 on Role overload. | p. 8 ✓ “but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19.” |
+| E11 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T2 versus C1 on Role overload. | p. 8 ✓ “role overload was signiﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62” |
+| E12 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T1 versus C1 on Enriching task allocation. | p. 9 ✓ “Regarding ERQ 3, enriching task allocation was signiﬁcantly higher with no LLM use than instructed use, t(502) = -2.72, p = .007, d = .30.” |
+| E13 | T1 | T2 vs T1 | O5 | full sample |  | ai_vs_ai |  | Table 2, Table 3 | In T1, T2 versus T1 on Enriching task allocation. | p. 9 ✓ “enriching task allocation was signiﬁcantly higher with voluntary LLM use than instructed use, t(502) = 3.85, p = .005, d = .30” |
+| E14 | T1 | T2 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In T1, T2 versus C1 on Enriching task allocation. | p. 9 ✓ “but did not differ signiﬁcantly from non-use, t(502) = 0.03, p = .977, d = .003.” |
+| E15 | T1 | T1 vs C | O2 | higher vs lower need for autonomy |  | interaction |  | Table 4, Figure 1 | In T1, T1 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy. | p. 8 ✓ “interactions with contrasts between instructed and no LLM use (β = −.26, p < .001)” |
+| E16 | T1 | T2 vs T1 | O2 | higher vs lower need for autonomy |  | interaction |  | Table 4, Figure 1 | In T1, T2 versus T1 on Decision-making autonomy, for higher vs lower need for autonomy. | p. 8 ✓ “and voluntary and instructed LLM use (β = .16, p = .016) were signiﬁcant predictors of decision-making autonomy.” |
+| E17 | T1 | T2 vs C | O2 | higher vs lower need for autonomy |  | interaction |  | Table 4 | In T1, T2 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy. | p. 8 ✓ “The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a signiﬁcant predictor, β = .07, p = .286.” |
+| E18 | T1 | T1 vs C | O3 | higher vs lower need for cognition |  | interaction |  | Table 4 | In T1, T1 versus C1 on Information processing, for higher vs lower need for cognition. | p. 8 ✓ “the interaction of need for cognition with the group contrast was not a signiﬁcant predictor, β = .00, p = .994.” |
 
 ## b. The exhibits as printed
 
@@ -143,7 +143,7 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 - p. 7 ✓ “Consistent with H4, information processing was signi ﬁcantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.” — Effect of voluntary LLM use on information processing
 - p. 7 ✓ “Regarding ERQ 2, information processing was higher with no LLM use than voluntary use, but this difference was not signi ﬁcant at the adjusted level of α = .01, t(502) = -2.27, p = .024, d = .25.” — Information processing differences between no LLM use and voluntary LLM use
 - p. 7 ✓ “Regarding ERQ 1, role overload was signi ﬁcantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.” — Effect of instructed LLM use on role overload
-- p. 8 ✓ “overload was signi ﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62, but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19” — Effect of voluntary LLM use on role overload
+- p. 8 ✓ “H5 was partially supported: role overload was signi ﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62, but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19.” — Effect of voluntary LLM use on role overload
 - p. 8 ✓ “Regression analyses revealed that need for autonomy signi ﬁcantly moderated both signi ﬁcant group differences in decision-making autonomy: interactions with contrasts between instructed and no LLM use (β = −.26, p < .001) and voluntary and instructed LLM use ( β = .16, p = .016) were signi ﬁcant predictors of decision-making autonomy.” — Moderating effects of need for autonomy on decision-making autonomy group contrasts
 - p. 8 ✓ “The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a signi ﬁcant predictor, β = .07, p = .286.” — Interaction effect of need for autonomy with voluntary vs no LLM use
 - p. 8 ✓ “Regression analyses indicated that need for cognition did not signi ﬁcantly moderate the group differences in information processing between instructed and no LLM use: the interaction of need for cognition with the group contrast was not a signi ﬁcant predictor, β = .00, p = .994.” — Moderating effect of need for cognition on information processing
@@ -153,201 +153,196 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Decision-making Autonomy.
+### E1 — In T1, T2 versus C1 on Work methods autonomy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy | Pairwise planned contrast | 153 | 3.45 | 0.98 | 178 | 2.72 | 1.03 | 505 | d = .76 *** | 0.76 | standardized_difference | SDs |  |  |  | < .001 | -6.84 |  | p. 8 ✓ “H1: t(502) = -6.84, p < .001, d = .76 ***” | p. 7 ✓ “As predicted in H1, decision-making autonomy was signi ﬁcantly lower with instructed LLM use than non-use, t(502) = -6.84, p < .001, d = .76.” |
-| est_2 | supporting | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a: Instructed – No LLM Use | Moderated regression controlling for Need for Autonomy |  |  |  |  |  |  | 331 |  | -0.72 | regression_coefficient |  | 0.11 |  |  |  |  |  | p. 9 ✗ “−.72 (.11)” |  |
+| E1_1 | main | text | Welch's t-test |  | 3.15 | 1.02 |  | 3.79 | 0.82 |  | .70 | 0.7 | standardized_difference | SDs |  |  |  | < .001 | tWelch(290.1)= 6.20 |  | p. 6 ✓ “Work methods autonomy was signiﬁcantly higher with voluntary use ( M = 3.79, SD = .82) than with no LLM use ( M = 3.15, SD = 1.02, tWelch(290.1)= 6.20, p < .001, d = .70) or instructed use ( M = 2.48, SD = 1.02, tWelch(336.68)= 13.35, p < .001, d = 1.42)” |  |
 
-*Why est_1 is the main estimate:* Table 3 presents the planned contrasts directly testing the authors' hypotheses.
+*Why E1_1 is the main estimate:* Main result reported in the text.
 
-### E2 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Decision-making Autonomy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy | Pairwise planned contrast | 178 | 2.72 | 1.03 | 174 | 3.6 | 0.9 | 505 | d = .91 *** | 0.91 | standardized_difference | SDs |  |  |  | < .001 | 8.48 |  | p. 8 ✓ “H3a: t(502) = 8.48, p < .001, d = .91 ***” | p. 7 ✓ “H3 received partial support: decision-making autonomy was highest with voluntary LLM use and signi ﬁcantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91” |
-| est_4 | supporting | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b: V oluntary – Instructed LLM Use | Moderated regression controlling for Need for Autonomy |  |  |  |  |  |  | 351 |  | 0.86 | regression_coefficient |  | 0.1 |  |  |  |  |  | p. 9 ✗ “.86 (.10)” |  |
-
-*Why est_3 is the main estimate:* Table 3 presents the planned contrasts directly testing the authors' hypotheses.
-
-### E3 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Decision-making Autonomy.
+### E2 — In T1, T2 versus T1 on Work methods autonomy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Decision-making Autonomy | Pairwise planned contrast | 153 | 3.45 | 0.98 | 174 | 3.6 | 0.9 | 505 | d = .15 | 0.15 | standardized_difference | SDs |  |  | 0.176 | = .176 | 1.35 |  | p. 8 ✓ “H3b: t(502) = 1.35, p = .176, d = .15” | p. 7 ✓ “but not signi ﬁcantly higher than with non-use, t(502) = 1.35, p = .176, d = .15.” |
-| est_6 | supporting | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c: V oluntary – No LLM Use | Moderated regression controlling for Need for Autonomy |  |  |  |  |  |  | 351 |  | 0.14 | regression_coefficient |  | 0.1 |  |  |  |  |  | p. 9 ✗ “.14 (.10)” |  |
+| E2_1 | main | text | Welch's t-test |  | 2.48 | 1.02 |  | 3.79 | 0.82 |  | 1.42 | 1.42 | standardized_difference | SDs |  |  |  | < .001 | tWelch(336.68)= 13.35 |  | p. 6 ✓ “Work methods autonomy was signiﬁcantly higher with voluntary use ( M = 3.79, SD = .82) than with no LLM use ( M = 3.15, SD = 1.02, tWelch(290.1)= 6.20, p < .001, d = .70) or instructed use ( M = 2.48, SD = 1.02, tWelch(336.68)= 13.35, p < .001, d = 1.42)” |  |
 
-*Why est_5 is the main estimate:* Table 3 presents the planned contrasts testing the authors' hypotheses.
+*Why E2_1 is the main estimate:* Main result reported in the text.
 
-### E4 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Decision-making Autonomy, for Need for Autonomy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 331 |  | -0.37 | interaction |  | 0.11 |  |  |  |  |  | p. 9 ✗ “−.37 (.11)” | p. 8 ✓ “interactions with contrasts between instructed and no LLM use (β = −.26, p < .001)” |
-
-*Why est_7 is the main estimate:* The table reports the regression model designed to test this interaction.
-
-### E5 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Decision-making Autonomy, for Need for Autonomy.
+### E3 — In T1, T1 versus C1 on Decision-making autonomy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 351 |  | 0.26 | interaction |  | 0.11 |  |  |  |  |  | p. 9 ✗ “.26 (.11)” | p. 8 ✓ “and voluntary and instructed LLM use ( β = .16, p = .016) were signi ﬁcant predictors of decision-making autonomy.” |
+| E3_1 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy | Planned contrast | 153 | 3.45 | 0.98 | 178 | 2.72 | 1.03 | 505 | .76 *** | 0.76 | standardized_difference | SDs |  |  |  | < .001 | t(502) = -6.84 |  | p. 8 ✓ “H1: t(502) = -6.84, p < .001, d = .76 ***” | p. 7 ✓ “As predicted in H1, decision-making autonomy was signi ﬁcantly lower with instructed LLM use than non-use, t(502) = -6.84, p < .001, d = .76.” |
+| E3_2 | robustness | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a: Instructed – No LLM Use | Moderated regression analysis |  | 3.45 |  |  |  |  | 331 | −.72 | -0.72 | regression_coefficient | points of its scale | 0.11 |  |  |  |  |  | p. 9 ✓ “−.72 (.11)” |  |
 
-*Why est_8 is the main estimate:* The table reports the regression model designed to test this interaction.
+*Why E3_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E6 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Decision-making Autonomy, for Need for Autonomy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 351 |  | -0.11 | interaction |  | 0.11 |  |  |  |  |  | p. 9 ✗ “−.11 (.11)” | p. 8 ✓ “The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a signi ﬁcant predictor, β = .07, p = .286.” |
-
-*Why est_9 is the main estimate:* The table reports the regression model designed to test this interaction.
-
-### E7 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Information Processing.
+### E4 — In T1, T2 versus T1 on Decision-making autonomy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing | Pairwise planned contrast | 153 | 2.67 | 0.71 | 178 | 2.28 | 0.86 | 505 | d = .49 *** | 0.49 | standardized_difference | SDs |  |  |  | < .001 | -4.41 |  | p. 8 ✓ “H2: t(502) = -4.41, p < .001, d = .49 ***” | p. 7 ✓ “As postulated in H2, information processing was signi ﬁcantly lower with instructed LLM use than non-use, t(502) = -4.41, p < .001, d = .49.” |
-| est_11 | supporting | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a: Instructed – No LLM Use | Moderated regression controlling for Need for Cognition |  |  |  |  |  |  | 326 |  | -0.38 | regression_coefficient |  | 0.09 |  |  |  |  |  | p. 9 ✗ “−.38 (.09)” |  |
+| E4_1 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy | Planned contrast | 178 | 2.72 | 1.03 | 174 | 3.6 | 0.9 | 505 | .91 *** | 0.91 | standardized_difference | SDs |  |  |  | < .001 | t(502) = 8.48 |  | p. 8 ✓ “H3a: t(502) = 8.48, p < .001, d = .91 ***” | p. 7 ✓ “H3 received partial support: decision-making autonomy was highest with voluntary LLM use and signi ﬁcantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91...” |
+| E4_2 | robustness | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b: V oluntary – Instructed LLM Use | Moderated regression analysis |  | 2.72 |  |  |  |  | 351 | .86 | 0.86 | regression_coefficient | points of its scale | 0.1 |  |  |  |  |  | p. 9 ✓ “.86 (.10)” |  |
 
-*Why est_10 is the main estimate:* Table 3 presents the planned contrasts directly testing the authors' hypotheses.
+*Why E4_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E8 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Information Processing.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing | Pairwise planned contrast | 178 | 2.28 | 0.86 | 174 | 2.47 | 0.8 | 505 | d = .24 * | 0.24 | standardized_difference | SDs |  |  | 0.028 | = .028 | 2.20 |  | p. 8 ✓ “H4: t(502) = 2.20, p = .028, d = .24 *” | p. 7 ✓ “Consistent with H4, information processing was signi ﬁcantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.” |
-
-*Why est_12 is the main estimate:* Table 3 presents the planned contrasts directly testing the hypotheses.
-
-### E9 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Information Processing.
+### E5 — In T1, T2 versus C1 on Decision-making autonomy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Information Processing | Pairwise planned contrast | 153 | 2.67 | 0.71 | 174 | 2.47 | 0.8 | 505 | d = .25 | 0.25 | standardized_difference | SDs |  |  | 0.024 | = .024 | -2.27 |  | p. 8 ✓ “ERQ2: t(502) = -2.27, p = .024, d = .25” | p. 7 ✓ “Regarding ERQ 2, information processing was higher with no LLM use than voluntary use, but this difference was not signi ﬁcant at the adjusted level of α = .01, t(502) = -2.27, p = .024, d = .25.” |
+| E5_1 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Decision-making Autonomy | Planned contrast | 153 | 3.45 | 0.98 | 174 | 3.6 | 0.9 | 505 | .15 | 0.15 | standardized_difference | SDs |  |  | 0.176 |  | t(502) = 1.35 |  | p. 8 ✓ “H3b: t(502) = 1.35, p = .176, d = .15” | p. 7 ✓ “...but not signi ﬁcantly higher than with non-use, t(502) = 1.35, p = .176, d = .15.” |
+| E5_2 | robustness | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c: V oluntary – No LLM Use | Moderated regression analysis |  | 3.45 |  |  |  |  | 351 | .14 | 0.14 | regression_coefficient | points of its scale | 0.1 |  |  |  |  |  | p. 9 ✓ “.14 (.10)” |  |
 
-*Why est_13 is the main estimate:* Table 3 presents the planned contrasts directly testing the exploratory questions.
+*Why E5_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E10 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Information Processing, for Need for Cognition.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14 | main | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition | Moderated regression analysis |  |  |  |  |  |  | 326 |  | 0.0 | interaction |  | 0.09 |  |  |  |  |  | p. 9 ✗ “.00 (.09)” | p. 8 ✓ “the interaction of need for cognition with the group contrast was not a signi ﬁcant predictor, β = .00, p = .994.” |
-
-*Why est_14 is the main estimate:* The table reports the regression model designed to test this interaction.
-
-### E11 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Role Overload.
+### E6 — In T1, T1 versus C1 on Information processing.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload | Pairwise planned contrast | 153 | 2.36 | 0.82 | 178 | 1.72 | 0.74 | 505 | d = .81 ** | 0.81 | standardized_difference | SDs |  |  |  | < .001 | -7.34 |  | p. 8 ✓ “ERQ1: t(502) = -7.34, p < .001, d = .81 **” | p. 7 ✓ “Regarding ERQ 1, role overload was signi ﬁcantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.” |
+| E6_1 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing | Planned contrast | 153 | 2.67 | 0.71 | 178 | 2.28 | 0.86 | 505 | .49 *** | 0.49 | standardized_difference | SDs |  |  |  | < .001 | t(502) = -4.41 |  | p. 8 ✓ “H2: t(502) = -4.41, p < .001, d = .49 ***” | p. 7 ✓ “As postulated in H2, information processing was signi ﬁcantly lower with instructed LLM use than non-use, t(502) = -4.41, p < .001, d = .49.” |
+| E6_2 | robustness | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a: Instructed – No LLM Use | Moderated regression analysis |  | 2.67 |  |  |  |  | 326 | −.38 | -0.38 | regression_coefficient | points of its scale | 0.09 |  |  |  |  |  | p. 9 ✓ “−.38 (.09)” |  |
 
-*Why est_15 is the main estimate:* Table 3 presents the planned contrasts directly testing the exploratory questions.
+*Why E6_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E12 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Role Overload.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload | Pairwise planned contrast | 178 | 1.72 | 0.74 | 174 | 1.87 | 0.81 | 505 | d = .19 | 0.19 | standardized_difference | SDs |  |  | 0.07 | = .070 | 1.81 |  | p. 8 ✓ “H5a: t(502) = 1.81, p = .070, d = .19” | p. 8 ✓ “but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19” |
-
-*Why est_16 is the main estimate:* Table 3 presents the planned contrasts testing the hypotheses.
-
-### E13 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Role Overload.
+### E7 — In T1, T2 versus T1 on Information processing.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Role Overload | Pairwise planned contrast | 153 | 2.36 | 0.82 | 174 | 1.87 | 0.81 | 505 | d = .62 *** | 0.62 | standardized_difference | SDs |  |  |  | < .001 | -5.56 |  | p. 8 ✓ “H5b: t(502) = -5.56, p < .001, d = .62 ***” | p. 8 ✓ “overload was signi ﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62” |
+| E7_1 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing | Planned contrast | 178 | 2.28 | 0.86 | 174 | 2.47 | 0.8 | 505 | .24 * | 0.24 | standardized_difference | SDs |  |  | 0.028 |  | t(502) = 2.20 |  | p. 8 ✓ “H4: t(502) = 2.20, p = .028, d = .24 *” | p. 7 ✓ “Consistent with H4, information processing was signi ﬁcantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.” |
 
-*Why est_17 is the main estimate:* Table 3 presents the planned contrasts testing the hypotheses.
+*Why E7_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E14 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Work Methods Autonomy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18 | main | text | Welch t-test | 153 | 3.15 | 1.02 | 174 | 3.79 | 0.82 |  | d = .70 | 0.7 | standardized_difference | SDs |  |  |  | < .001 | 6.20 |  | p. 6 ✓ “Work methods autonomy was signiﬁcantly higher with voluntary use ( M = 3.79, SD = .82) than with no LLM use ( M = 3.15, SD = 1.02, tWelch(290.1)= 6.20, p < .001, d = .70)” |  |
-
-*Why est_18 is the main estimate:* Reported in text as manipulation check for voluntariness.
-
-### E15 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Work Methods Autonomy.
+### E8 — In T1, T2 versus C1 on Information processing.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | text | Welch t-test | 178 | 2.48 | 1.02 | 174 | 3.79 | 0.82 |  | d = 1.42 | 1.42 | standardized_difference | SDs |  |  |  | < .001 | 13.35 |  | p. 6 ✓ “or instructed use ( M = 2.48, SD = 1.02, tWelch(336.68)= 13.35, p < .001, d = 1.42), indicating the successful manipulation of voluntariness.” |  |
+| E8_1 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Information Processing | Planned contrast | 153 | 2.67 | 0.71 | 174 | 2.47 | 0.8 | 505 | .25 | 0.25 | standardized_difference | SDs |  |  | 0.024 |  | t(502) = -2.27 |  | p. 8 ✓ “ERQ2: t(502) = -2.27, p = .024, d = .25” | p. 7 ✓ “Regarding ERQ 2, information processing was higher with no LLM use than voluntary use, but this difference was not signi ﬁcant at the adjusted level of α = .01, t(502) = -2.27, p = .024, d = .25.” |
 
-*Why est_19 is the main estimate:* Reported in text as manipulation check for voluntariness.
+*Why E8_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E16 — In Two HR-related work tasks, instructed LLM use versus no LLM use on Enriching Task Allocation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation | Pairwise planned contrast | 153 | 2.67 | 1.58 | 178 | 2.2 | 1.63 | 505 | d = .30 * | 0.3 | standardized_difference | SDs |  |  | 0.007 | = .007 | -2.72 |  | p. 8 ✓ “ERQ3: t(502) = -2.72, p = .007, d = .30 *” | p. 9 ✓ “Regarding ERQ 3, enriching task allocation was signi ﬁcantly higher with no LLM use than instructed use, t(502) = -2.72, p = .007, d = .30.” |
-
-*Why est_20 is the main estimate:* Table 3 presents the planned contrasts testing the hypotheses.
-
-### E17 — In Two HR-related work tasks, voluntary LLM use versus instructed LLM use on Enriching Task Allocation.
+### E9 — In T1, T1 versus C1 on Role overload.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation | Pairwise planned contrast | 178 | 2.2 | 1.63 | 174 | 2.68 | 1.49 | 505 | d = .30 ** | 0.3 | standardized_difference | SDs |  |  | 0.005 | = .005 | 3.85 |  | p. 8 ✓ “H8a: t(502) = 3.85, p = .005, d = .30 **” | p. 9 ✓ “H8 was partially supported: enriching task allocation was signi ﬁcantly higher with voluntary LLM use than instructed use, t(502) = 3.85, p = .005, d = .30” |
+| E9_1 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload | Planned contrast | 153 | 2.36 | 0.82 | 178 | 1.72 | 0.74 | 505 | .81 ** | 0.81 | standardized_difference | SDs |  |  |  | < .001 | t(502) = -7.34 |  | p. 8 ✓ “ERQ1: t(502) = -7.34, p < .001, d = .81 **” | p. 7 ✓ “Regarding ERQ 1, role overload was signi ﬁcantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.” |
 
-*Why est_21 is the main estimate:* Table 3 presents the planned contrasts testing the hypotheses.
+*Why E9_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### E18 — In Two HR-related work tasks, voluntary LLM use versus no LLM use on Enriching Task Allocation.
+### E10 — In T1, T2 versus T1 on Role overload.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Enriching T ask Allocation | Pairwise planned contrast | 153 | 2.67 | 1.58 | 174 | 2.68 | 1.49 | 505 | d = .003 | 0.003 | standardized_difference | SDs |  |  | 0.977 | = .977 | 0.03 |  | p. 8 ✓ “H8b: t(502) = 0.03, p = .977, d = .003” | p. 9 ✓ “but did not differ signi ﬁcantly from non-use, t(502) = 0.03, p = .977, d = .003.” |
+| E10_1 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload | Planned contrast | 178 | 1.72 | 0.74 | 174 | 1.87 | 0.81 | 505 | .19 | 0.19 | standardized_difference | SDs |  |  | 0.07 |  | t(502) = 1.81 |  | p. 8 ✓ “H5a: t(502) = 1.81, p = .070, d = .19” | p. 8 ✓ “...but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19.” |
 
-*Why est_22 is the main estimate:* Table 3 presents the planned contrasts testing the hypotheses.
+*Why E10_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
 
-### Effect estimates in the exhibits that belong to no estimand
+### E11 — In T1, T2 versus C1 on Role overload.
 
-- Table 2, Row 'Decision-making Autonomy', Column 'One-Way ANOVA Results': Omnibus difference between the three groups on Decision-making Autonomy.
-- Table 2, Row 'Information Processing', Column 'One-Way ANOVA Results': Omnibus difference between the three groups on Information Processing.
-- Table 2, Row 'Role Overload', Column 'One-Way ANOVA Results': Omnibus difference between the three groups on Role Overload.
-- Table 2, Row 'Enriching T ask Allocation', Column 'One-Way ANOVA Results': Omnibus difference between the three groups on Enriching Task Allocation.
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_1 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Role Overload | Planned contrast | 153 | 2.36 | 0.82 | 174 | 1.87 | 0.81 | 505 | .62 *** | 0.62 | standardized_difference | SDs |  |  |  | < .001 | t(502) = -5.56 |  | p. 8 ✓ “H5b: t(502) = -5.56, p < .001, d = .62 ***” | p. 8 ✓ “overload was signi ﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62” |
+
+*Why E11_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
+
+### E12 — In T1, T1 versus C1 on Enriching task allocation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_1 | main | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation | Planned contrast | 153 | 2.67 | 1.58 | 178 | 2.2 | 1.63 | 505 | .30 * | 0.3 | standardized_difference | SDs |  |  | 0.007 |  | t(502) = -2.72 |  | p. 8 ✓ “ERQ3: t(502) = -2.72, p = .007, d = .30 *” | p. 9 ✓ “Regarding ERQ 3, enriching task allocation was signi ﬁcantly higher with no LLM use than instructed use, t(502) = -2.72, p = .007, d = .30.” |
+
+*Why E12_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
+
+### E13 — In T1, T2 versus T1 on Enriching task allocation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_1 | main | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation | Planned contrast | 178 | 2.2 | 1.63 | 174 | 2.68 | 1.49 | 505 | .30 ** | 0.3 | standardized_difference | SDs |  |  | 0.005 |  | t(502) = 3.85 |  | p. 8 ✓ “H8a: t(502) = 3.85, p = .005, d = .30 **” | p. 9 ✓ “H8 was partially supported: enriching task allocation was signi ﬁcantly higher with voluntary LLM use than instructed use, t(502) = 3.85, p = .005, d = .30...” |
+
+*Why E13_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
+
+### E14 — In T1, T2 versus C1 on Enriching task allocation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_1 | main | Table 3, col Group 3–1 (V oluntary– no LLM use), row Enriching T ask Allocation | Planned contrast | 153 | 2.67 | 1.58 | 174 | 2.68 | 1.49 | 505 | .003 | 0.003 | standardized_difference | SDs |  |  | 0.977 |  | t(502) = 0.03 |  | p. 8 ✓ “H8b: t(502) = 0.03, p = .977, d = .003” | p. 9 ✓ “...but did not differ signi ﬁcantly from non-use, t(502) = 0.03, p = .977, d = .003.” |
+
+*Why E14_1 is the main estimate:* Main ANOVA and planned contrasts results reported in Table 3.
+
+### E15 — In T1, T1 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_1 | main | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 331 | −.37 | -0.37 | interaction | points of its scale | 0.11 |  |  |  |  |  | p. 9 ✓ “−.37 (.11)” |  |
+
+*Why E15_1 is the main estimate:* Main interaction model reported in Table 4.
+
+### E16 — In T1, T2 versus T1 on Decision-making autonomy, for higher vs lower need for autonomy.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_1 | main | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 351 | .26 | 0.26 | interaction | points of its scale | 0.11 |  |  |  |  |  | p. 9 ✓ “.26 (.11)” |  |
+
+*Why E16_1 is the main estimate:* Main interaction model reported in Table 4.
+
+### E17 — In T1, T2 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_1 | main | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c x Need for Autonomy | Moderated regression analysis |  |  |  |  |  |  | 351 | −.11 | -0.11 | interaction | points of its scale | 0.11 |  |  |  |  |  | p. 9 ✓ “−.11 (.11)” |  |
+
+*Why E17_1 is the main estimate:* Main interaction model reported in Table 4.
+
+### E18 — In T1, T1 versus C1 on Information processing, for higher vs lower need for cognition.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_1 | main | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition | Moderated regression analysis |  |  |  |  |  |  | 326 | .00 | 0.0 | interaction | points of its scale | 0.09 |  |  |  |  |  | p. 9 ✓ “.00 (.09)” |  |
+
+*Why E18_1 is the main estimate:* Main interaction model reported in Table 4.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 1 ✓) |
 | research_design | "online_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 6 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | 2025 (p. 6 ✓) |
 | period_start_month | 12 |
 | period_end_year | 2026 (p. 6 ✓) |
 | period_end_month | 2 |
 | sample_size | 505 (p. 6 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
+| preregistration_id | "https:/ /osf.io/r6xz2" (p. 5 ✓) |
+| also_reported_in | null |
 | incentivized | "no" (p. 6 ✓) |
 | focus_topic | "other" [proposed: work design] (p. 2 ✓) |
 | focus_topic_secondary | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper uses the wording 'ChatGPT (model: gpt-5-nano)', which may be an anonymized or fake model name, but is captured exactly as written." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Two HR-related work tasks" |
-| task_label | "other" [proposed: decision-making and text generation] (p. 6 ✓) |
+| task_name | "HR decision-making and text generation tasks" |
+| task_label | null |
 | soc_major_group | "13" (p. 6 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Two tasks completed sequentially." |
+| task_structure | "open_ended" (p. 7 ✓) |
+| task_embodiment | "remote" (p. 2 ✓) |
+| task_notes | "The entry consists of a bundle of a decision-making task and a text generation task." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "no LLM use" |
+| arm_label | "No LLM use" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
 | sample_population | "German employees across diverse industries" (p. 6 ✓) |
@@ -360,6 +355,7 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -368,7 +364,7 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "instructed LLM use" |
+| arm_label | "Instructed LLM use" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
 | sample_population | "German employees across diverse industries" (p. 6 ✓) |
@@ -377,10 +373,11 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["Germany"] (p. 6 ✓) |
 | n_arm | 178 (p. 8 ✓) |
-| arm_description | "task completion with the explicit instruction to work with an LLM" (p. 5 ✓) |
+| arm_description | "task completion with explicit instruction to use ChatGPT" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT (model: gpt-5-nano)" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -389,7 +386,7 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "voluntary LLM use" |
+| arm_label | "Voluntary LLM use" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
 | sample_population | "German employees across diverse industries" (p. 6 ✓) |
@@ -398,165 +395,154 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["Germany"] (p. 6 ✓) |
 | n_arm | 174 (p. 8 ✓) |
-| arm_description | "task completion with voluntary LLM use" (p. 5 ✓) |
+| arm_description | "task completion with the free choice to use ChatGPT" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT (model: gpt-5-nano)" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 35 result row(s) (13 reference-arm rows, 31 marked main). Quotes found: 110/112.
+1 task(s), 3 arm(s), 35 result row(s) (13 reference-arm rows, 31 marked main). Quotes found: 114/114.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Decision-making Autonomy | full sample |  | reference | ✓ | 153 | 3.45 | 0.98 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy |
-| T1 | T1 | C | Decision-making Autonomy | full sample |  | main | ✓ | 178 | 2.72 | 1.03 | d = .76 *** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy |
-| T1 | T1 | C | Decision-making Autonomy | full sample |  | supporting |  |  |  |  |  | 0.11 |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a: Instructed – No LLM Use |
-| T1 | T1 |  | Decision-making Autonomy | full sample |  | reference | ✓ | 178 | 2.72 | 1.03 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy |
-| T1 | T2 | T1 | Decision-making Autonomy | full sample |  | main | ✓ | 174 | 3.6 | 0.9 | d = .91 *** |  | < .001 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy |
-| T1 | T2 | T1 | Decision-making Autonomy | full sample |  | supporting |  |  |  |  |  | 0.1 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b: V oluntary – Instructed LLM Use |
-| T1 | T2 | C | Decision-making Autonomy | full sample |  | main | ✓ | 174 | 3.6 | 0.9 | d = .15 |  | 0.176 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Decision-making Autonomy |
-| T1 | T2 | C | Decision-making Autonomy | full sample |  | supporting |  |  |  |  |  | 0.1 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c: V oluntary – No LLM Use |
-| T1 | C |  | Decision-making Autonomy | by Need for Autonomy |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy |
-| T1 | T1 | C | Decision-making Autonomy | by Need for Autonomy |  | main | ✓ |  |  |  |  | 0.11 |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy |
-| T1 | T1 |  | Decision-making Autonomy | by Need for Autonomy |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy |
-| T1 | T2 | T1 | Decision-making Autonomy | by Need for Autonomy |  | main | ✓ |  |  |  |  | 0.11 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy |
-| T1 | T2 | C | Decision-making Autonomy | by Need for Autonomy |  | main | ✓ |  |  |  |  | 0.11 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c x Need for Autonomy |
-| T1 | C |  | Information Processing | full sample |  | reference | ✓ | 153 | 2.67 | 0.71 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing |
-| T1 | T1 | C | Information Processing | full sample |  | main | ✓ | 178 | 2.28 | 0.86 | d = .49 *** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing |
-| T1 | T1 | C | Information Processing | full sample |  | supporting |  |  |  |  |  | 0.09 |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a: Instructed – No LLM Use |
-| T1 | T1 |  | Information Processing | full sample |  | reference | ✓ | 178 | 2.28 | 0.86 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing |
-| T1 | T2 | T1 | Information Processing | full sample |  | main | ✓ | 174 | 2.47 | 0.8 | d = .24 * |  | 0.028 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing |
-| T1 | T2 | C | Information Processing | full sample |  | main | ✓ | 174 | 2.47 | 0.8 | d = .25 |  | 0.024 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Information Processing |
-| T1 | C |  | Information Processing | by Need for Cognition |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition |
-| T1 | T1 | C | Information Processing | by Need for Cognition |  | main | ✓ |  |  |  |  | 0.09 |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition |
-| T1 | C |  | Role Overload | full sample |  | reference | ✓ | 153 | 2.36 | 0.82 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload |
-| T1 | T1 | C | Role Overload | full sample |  | main | ✓ | 178 | 1.72 | 0.74 | d = .81 ** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload |
-| T1 | T1 |  | Role Overload | full sample |  | reference | ✓ | 178 | 1.72 | 0.74 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload |
-| T1 | T2 | T1 | Role Overload | full sample |  | main | ✓ | 174 | 1.87 | 0.81 | d = .19 |  | 0.07 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload |
-| T1 | T2 | C | Role Overload | full sample |  | main | ✓ | 174 | 1.87 | 0.81 | d = .62 *** |  | < .001 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Role Overload |
-| T1 | C |  | Work Methods Autonomy | full sample |  | reference | ✓ | 153 | 3.15 | 1.02 |  |  |  | text |
-| T1 | T2 | C | Work Methods Autonomy | full sample |  | main | ✓ | 174 | 3.79 | 0.82 | d = .70 |  | < .001 | text |
-| T1 | T1 |  | Work Methods Autonomy | full sample |  | reference | ✓ | 178 | 2.48 | 1.02 |  |  |  | text |
-| T1 | T2 | T1 | Work Methods Autonomy | full sample |  | main | ✓ | 174 | 3.79 | 0.82 | d = 1.42 |  | < .001 | text |
-| T1 | C |  | Enriching Task Allocation | full sample |  | reference | ✓ | 153 | 2.67 | 1.58 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation |
-| T1 | T1 | C | Enriching Task Allocation | full sample |  | main | ✓ | 178 | 2.2 | 1.63 | d = .30 * |  | 0.007 | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation |
-| T1 | T1 |  | Enriching Task Allocation | full sample |  | reference | ✓ | 178 | 2.2 | 1.63 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation |
-| T1 | T2 | T1 | Enriching Task Allocation | full sample |  | main | ✓ | 174 | 2.68 | 1.49 | d = .30 ** |  | 0.005 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation |
-| T1 | T2 | C | Enriching Task Allocation | full sample |  | main | ✓ | 174 | 2.68 | 1.49 | d = .003 |  | 0.977 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Enriching T ask Allocation |
+| T1 | C |  | Work methods autonomy | full sample |  | reference | ✓ |  | 3.15 | 1.02 |  |  |  | text |
+| T1 | T2 | C | Work methods autonomy | full sample |  | main | ✓ |  | 3.79 | 0.82 | .70 |  | < .001 | text |
+| T1 | T1 |  | Work methods autonomy | full sample |  | reference | ✓ |  | 2.48 | 1.02 |  |  |  | text |
+| T1 | T2 | T1 | Work methods autonomy | full sample |  | main | ✓ |  | 3.79 | 0.82 | 1.42 |  | < .001 | text |
+| T1 | C |  | Decision-making autonomy | full sample |  | reference | ✓ | 153 | 3.45 | 0.98 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy |
+| T1 | T1 | C | Decision-making autonomy | full sample |  | main | ✓ | 178 | 2.72 | 1.03 | .76 *** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Decision-making Autonomy |
+| T1 | T1 | C | Decision-making autonomy | full sample |  | robustness |  |  |  |  | −.72 | 0.11 |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a: Instructed – No LLM Use |
+| T1 | T1 |  | Decision-making autonomy | full sample |  | reference | ✓ | 178 | 2.72 | 1.03 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy |
+| T1 | T2 | T1 | Decision-making autonomy | full sample |  | main | ✓ | 174 | 3.6 | 0.9 | .91 *** |  | < .001 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Decision-making Autonomy |
+| T1 | T2 | T1 | Decision-making autonomy | full sample |  | robustness |  |  |  |  | .86 | 0.1 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b: V oluntary – Instructed LLM Use |
+| T1 | T2 | C | Decision-making autonomy | full sample |  | main | ✓ | 174 | 3.6 | 0.9 | .15 |  | 0.176 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Decision-making Autonomy |
+| T1 | T2 | C | Decision-making autonomy | full sample |  | robustness |  |  |  |  | .14 | 0.1 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c: V oluntary – No LLM Use |
+| T1 | C |  | Information processing | full sample |  | reference | ✓ | 153 | 2.67 | 0.71 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing |
+| T1 | T1 | C | Information processing | full sample |  | main | ✓ | 178 | 2.28 | 0.86 | .49 *** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Information Processing |
+| T1 | T1 | C | Information processing | full sample |  | robustness |  |  |  |  | −.38 | 0.09 |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a: Instructed – No LLM Use |
+| T1 | T1 |  | Information processing | full sample |  | reference | ✓ | 178 | 2.28 | 0.86 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing |
+| T1 | T2 | T1 | Information processing | full sample |  | main | ✓ | 174 | 2.47 | 0.8 | .24 * |  | 0.028 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Information Processing |
+| T1 | T2 | C | Information processing | full sample |  | main | ✓ | 174 | 2.47 | 0.8 | .25 |  | 0.024 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Information Processing |
+| T1 | C |  | Role overload | full sample |  | reference | ✓ | 153 | 2.36 | 0.82 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload |
+| T1 | T1 | C | Role overload | full sample |  | main | ✓ | 178 | 1.72 | 0.74 | .81 ** |  | < .001 | Table 3, col Group 2–1 (Instructed – no LLM use), row Role Overload |
+| T1 | T1 |  | Role overload | full sample |  | reference | ✓ | 178 | 1.72 | 0.74 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload |
+| T1 | T2 | T1 | Role overload | full sample |  | main | ✓ | 174 | 1.87 | 0.81 | .19 |  | 0.07 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Role Overload |
+| T1 | T2 | C | Role overload | full sample |  | main | ✓ | 174 | 1.87 | 0.81 | .62 *** |  | < .001 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Role Overload |
+| T1 | C |  | Enriching task allocation | full sample |  | reference | ✓ | 153 | 2.67 | 1.58 |  |  |  | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation |
+| T1 | T1 | C | Enriching task allocation | full sample |  | main | ✓ | 178 | 2.2 | 1.63 | .30 * |  | 0.007 | Table 3, col Group 2–1 (Instructed – no LLM use), row Enriching T ask Allocation |
+| T1 | T1 |  | Enriching task allocation | full sample |  | reference | ✓ | 178 | 2.2 | 1.63 |  |  |  | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation |
+| T1 | T2 | T1 | Enriching task allocation | full sample |  | main | ✓ | 174 | 2.68 | 1.49 | .30 ** |  | 0.005 | Table 3, col Group 3–2 (V oluntary– instructed LLM use), row Enriching T ask Allocation |
+| T1 | T2 | C | Enriching task allocation | full sample |  | main | ✓ | 174 | 2.68 | 1.49 | .003 |  | 0.977 | Table 3, col Group 3–1 (V oluntary– no LLM use), row Enriching T ask Allocation |
+| T1 | C |  | Decision-making autonomy | higher vs lower need for autonomy |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy |
+| T1 | T1 | C | Decision-making autonomy | higher vs lower need for autonomy |  | main | ✓ |  |  |  | −.37 | 0.11 |  | Table 4, col Model 1 (n = 331) B(SE), row Contrast 1 a x Need for Autonomy |
+| T1 | T1 |  | Decision-making autonomy | higher vs lower need for autonomy |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy |
+| T1 | T2 | T1 | Decision-making autonomy | higher vs lower need for autonomy |  | main | ✓ |  |  |  | .26 | 0.11 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 2 b x Need for Autonomy |
+| T1 | T2 | C | Decision-making autonomy | higher vs lower need for autonomy |  | main | ✓ |  |  |  | −.11 | 0.11 |  | Table 4, col Model 2 (n = 351) B(SE), row Contrast 3 c x Need for Autonomy |
+| T1 | C |  | Information processing | higher vs lower need for cognition |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition |
+| T1 | T1 | C | Information processing | higher vs lower need for cognition |  | main | ✓ |  |  |  | .00 | 0.09 |  | Table 4, col Model 3 (n = 326) B(SE), row Contrast 1 a x Need for Cognition |
 
-### Checks: 46 failing, 101 warnings
+### Checks: 34 failing, 101 warnings
 
-- **fail** `tasks[0].results[9].effect` quote_not_found: quote not found in the PDF text (p. 9): "−.37 (.11) | interactions with contrasts between instructed and no LLM use (β = −.26, p < .001)"
-- **fail** `tasks[0].results[12].effect` quote_not_found: quote not found in the PDF text (p. 9): "−.11 (.11) | The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a sig"
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 178 does not appear in its quote
 - **fail** `tasks[0].arms[2].n_arm` number_not_in_quote: n_arm = 174 does not appear in its quote
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 3.45 does not appear in its quote
-- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 0.98 does not appear in its quote
-- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 2.72 does not appear in its quote
-- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
-- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 2.72 does not appear in its quote
-- **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
-- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 3.6 does not appear in its quote
-- **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 0.9 does not appear in its quote
-- **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 3.6 does not appear in its quote
-- **fail** `tasks[0].results[6].stats:sd` number_not_in_quote: sd = 0.9 does not appear in its quote
-- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 2.67 does not appear in its quote
-- **fail** `tasks[0].results[13].stats:sd` number_not_in_quote: sd = 0.71 does not appear in its quote
-- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 2.28 does not appear in its quote
-- **fail** `tasks[0].results[14].stats:sd` number_not_in_quote: sd = 0.86 does not appear in its quote
-- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 2.28 does not appear in its quote
-- **fail** `tasks[0].results[16].stats:sd` number_not_in_quote: sd = 0.86 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 0.98 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 2.72 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 3.6 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 0.9 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 3.6 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:sd` number_not_in_quote: sd = 0.9 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:sd` number_not_in_quote: sd = 0.71 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 2.28 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:sd` number_not_in_quote: sd = 0.86 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:sd` number_not_in_quote: sd = 0.86 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 2.47 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:sd` number_not_in_quote: sd = 0.8 does not appear in its quote
 - **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 2.47 does not appear in its quote
 - **fail** `tasks[0].results[17].stats:sd` number_not_in_quote: sd = 0.8 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 2.47 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:sd` number_not_in_quote: sd = 0.8 does not appear in its quote
-- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 2.36 does not appear in its quote
-- **fail** `tasks[0].results[21].stats:sd` number_not_in_quote: sd = 0.82 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 1.72 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
-- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 1.72 does not appear in its quote
-- **fail** `tasks[0].results[23].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
-- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 1.87 does not appear in its quote
-- **fail** `tasks[0].results[24].stats:sd` number_not_in_quote: sd = 0.81 does not appear in its quote
-- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 1.87 does not appear in its quote
-- **fail** `tasks[0].results[25].stats:sd` number_not_in_quote: sd = 0.81 does not appear in its quote
-- **fail** `tasks[0].results[29].stats:mean` number_not_in_quote: mean = 3.79 does not appear in its quote
-- **fail** `tasks[0].results[29].stats:sd` number_not_in_quote: sd = 0.82 does not appear in its quote
-- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 2.67 does not appear in its quote
-- **fail** `tasks[0].results[30].stats:sd` number_not_in_quote: sd = 1.58 does not appear in its quote
-- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 2.2 does not appear in its quote
-- **fail** `tasks[0].results[31].stats:sd` number_not_in_quote: sd = 1.63 does not appear in its quote
-- **fail** `tasks[0].results[32].stats:mean` number_not_in_quote: mean = 2.2 does not appear in its quote
-- **fail** `tasks[0].results[32].stats:sd` number_not_in_quote: sd = 1.63 does not appear in its quote
-- **fail** `tasks[0].results[33].stats:mean` number_not_in_quote: mean = 2.68 does not appear in its quote
-- **fail** `tasks[0].results[33].stats:sd` number_not_in_quote: sd = 1.49 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 2.68 does not appear in its quote
-- **fail** `tasks[0].results[34].stats:sd` number_not_in_quote: sd = 1.49 does not appear in its quote
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 331 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 331 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` n_not_in_quote: n_obs = 351 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 326 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **fail** `tasks[0].results[18].stats:sd` number_not_in_quote: sd = 0.82 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 1.72 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:sd` number_not_in_quote: sd = 0.74 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 1.87 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:sd` number_not_in_quote: sd = 0.81 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 1.87 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 0.81 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:sd` number_not_in_quote: sd = 1.58 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 2.2 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:sd` number_not_in_quote: sd = 1.63 does not appear in its quote
+- **fail** `tasks[0].results[25].stats:sd` number_not_in_quote: sd = 1.63 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 2.68 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:sd` number_not_in_quote: sd = 1.49 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 2.68 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:sd` number_not_in_quote: sd = 1.49 does not appear in its quote
+- **warn** `tasks[0].results[4].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 331 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 326 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 326 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
 - **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].stats:n` n_not_in_quote: n = 178 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].stats:n` number_on_page_not_in_quote: n = 153 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 505 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[32].stats:n` number_on_page_not_in_quote: n = 178 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` n_not_in_quote: n_obs = 505 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[34].stats:n` number_on_page_not_in_quote: n = 174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` n_not_in_quote: n_obs = 505 is not in the quote (counts are often stated elsewhere)
-- **warn** `estimates[est_1]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_1]` number_not_in_source_row: mean_treat = 2.72 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_1]` number_not_in_source_row: sd_ref = 0.98 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_1]` number_not_in_source_row: sd_treat = 1.03 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_3]` number_not_in_source_row: mean_ref = 2.72 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_3]` number_not_in_source_row: mean_treat = 3.6 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_3]` number_not_in_source_row: sd_ref = 1.03 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_3]` number_not_in_source_row: sd_treat = 0.9 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_5]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_5]` number_not_in_source_row: mean_treat = 3.6 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_5]` number_not_in_source_row: sd_ref = 0.98 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_5]` number_not_in_source_row: sd_treat = 0.9 is not in the cited row “Decision-making Autonomy” nor its SE row
-- **warn** `estimates[est_10]` number_not_in_source_row: mean_ref = 2.67 is not in the cited row “Information Processing” nor its SE row
-- **warn** `estimates[est_10]` number_not_in_source_row: mean_treat = 2.28 is not in the cited row “Information Processing” nor its SE row
-- **warn** `estimates[est_10]` number_not_in_source_row: sd_ref = 0.71 is not in the cited row “Information Processing” nor its SE row
-- **warn** `estimates[est_10]` number_not_in_source_row: sd_treat = 0.86 is not in the cited row “Information Processing” nor its SE row
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 505 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 331 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 351 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 326 is on the cited page but not in the quote
+- **warn** `estimates[E3_1]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E3_1]` number_not_in_source_row: mean_treat = 2.72 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E3_1]` number_not_in_source_row: sd_ref = 0.98 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E3_1]` number_not_in_source_row: sd_treat = 1.03 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E3_2]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Contrast 1 a: Instructed – No LLM Use” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: mean_ref = 2.72 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: mean_treat = 3.6 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: sd_ref = 1.03 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E4_1]` number_not_in_source_row: sd_treat = 0.9 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E4_2]` number_not_in_source_row: mean_ref = 2.72 is not in the cited row “Contrast 2 b: V oluntary – Instructed LLM Use” nor its SE row
+- **warn** `estimates[E5_1]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E5_1]` number_not_in_source_row: mean_treat = 3.6 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E5_1]` number_not_in_source_row: sd_ref = 0.98 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E5_1]` number_not_in_source_row: sd_treat = 0.9 is not in the cited row “Decision-making Autonomy” nor its SE row
+- **warn** `estimates[E5_2]` number_not_in_source_row: mean_ref = 3.45 is not in the cited row “Contrast 3 c: V oluntary – No LLM Use” nor its SE row
+- **warn** `estimates[E6_1]` number_not_in_source_row: mean_ref = 2.67 is not in the cited row “Information Processing” nor its SE row
+- **warn** `estimates[E6_1]` number_not_in_source_row: mean_treat = 2.28 is not in the cited row “Information Processing” nor its SE row
+- **warn** `estimates[E6_1]` number_not_in_source_row: sd_ref = 0.71 is not in the cited row “Information Processing” nor its SE row
+- **warn** `estimates[E6_1]` number_not_in_source_row: sd_treat = 0.86 is not in the cited row “Information Processing” nor its SE row
+- **warn** `estimates[E6_2]` number_not_in_source_row: mean_ref = 2.67 is not in the cited row “Contrast 1 a: Instructed – No LLM Use” nor its SE row
 - …
 
 ## Stability across runs (primary vs r2)
@@ -564,10 +550,9 @@ Line graph showing the interaction effects of Need for Autonomy and group contra
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 5 of 5
 - estimands: 18 in both runs, 0 only here, 0 only in r2
 - estimates: 22 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 3/4, arms 24/24
-- design cells over 0 runs and the primary: 40 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- design cells equal: study 13/14, tasks 4/4, arms 22/24
+- design cells over 0 runs and the primary: 41 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
 - `study.focus_topic_secondary`: ('productivity',) by 2 of 3 readings; also () (1)
-- `tasks[0].task_label`: 'evaluation_selection' by 2 of 3 readings; also other (1)

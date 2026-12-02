@@ -4,31 +4,29 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "db533ee319",
  "run": "r3",
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 11:32",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-11-30 23:40",
  "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 3,
  "n_arms": 6,
- "n_results": 10,
- "quotes_total": 111,
- "quotes_failed": 1,
- "issues_fail": 1,
+ "n_results": 8,
+ "quotes_total": 115,
+ "quotes_failed": 3,
+ "issues_fail": 3,
  "issues_warn": 0,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
- "unmatched_reasons": {
-  "figure_no_numbers": 1
- },
+ "unmatched_reasons": {},
  "usage": {
-  "input_tokens": 23360,
-  "output_tokens": 6779,
-  "thinking_tokens": 9610
+  "input_tokens": 27107,
+  "output_tokens": 7739,
+  "thinking_tokens": 10189
  },
  "record": {
   "study": {
@@ -40,28 +38,28 @@
    },
    "research_design": {
     "value": "lab_rct",
-    "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance",
-    "page": 6,
+    "quote": "Random assignment of participants upon arrival of the laboratory",
+    "page": 7,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "The participants ... were randomly divided into one of two groups and asked to solve problems",
-    "page": 6,
+    "quote": "After subjects register for participation, we randomly divided the participants into two groups",
+    "page": 12,
     "proposed": null,
-    "_check": "fragments"
+    "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "The participants ... were randomly divided into one of two groups and asked to solve problems",
-    "page": 6,
-    "_check": "fragments"
+    "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task, and the other half of the participants were not allowed to use ChatGPT",
+    "page": 12,
+    "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "To measure the participant’s competency, we consciously created test questions using existing competency assessment tools",
-    "page": 6,
+    "quote": "The experiment began with each participant sitting down at a pre-arranged table with a laptop",
+    "page": 12,
     "proposed": null,
     "_check": "page"
    },
@@ -69,10 +67,10 @@
     "value": [
      "experimental_data"
     ],
-    "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance",
+    "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance on three... tasks.",
     "page": 6,
     "proposed": null,
-    "_check": "page"
+    "_check": "near_page"
    },
    "period_start_year": {
     "value": 2023,
@@ -90,7 +88,7 @@
    "period_end_month": 10,
    "sample_size": {
     "value": 349,
-    "quote": "This section reports the results of our experiment which involved a total of 349 participants",
+    "quote": "our experiment which involved a total of 349 participants",
     "page": 7,
     "_check": "page"
    },
@@ -99,63 +97,75 @@
     "quote": "",
     "page": 1
    },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
    "incentivized": {
     "value": "yes",
-    "quote": "Participants received performance-based payments which vary from 13,500KRW (about 10.24USD as of September 1, 2023) to 27,000KRW.",
+    "quote": "Participants received performance-based payments which vary from 13,500KRW... to 27,000KRW.",
     "page": 7,
-    "_check": "page"
+    "_check": "fragments"
    },
    "focus_topic": {
     "value": "productivity",
-    "quote": "Those three task domains represent core competencies for labor productivity.",
-    "page": 6,
+    "quote": "Would ChatGPT’s aid increase the performance of skills relevant to labor productivity?",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "focus_topic_secondary": {
-    "value": [],
-    "quote": "",
-    "page": 1,
-    "proposed": null
+    "value": [
+     "substitute_complement"
+    ],
+    "quote": "If so, would the high-ability (low-ability) workers get benefited more because ChatGPT supplements the skill (complements the low ability)?",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "Would ChatGPT’s aid increase the performance of skills relevant to labor productivity?",
-    "page": 5,
+    "quote": "examining the treatment effect of ChatGPT’s assistance on three—reading and writing, mathematical problem-solving, and computational thinking—tasks.",
+    "page": 6,
     "_check": "page"
    },
-   "study_notes": null,
+   "study_notes": "The study randomly assigns participants to take the reading/writing task (W-task) and either the math task (M-task) or the computational thinking task (C-task). The exact number of participants for the M-task and C-task are not stated, so n_arm is null for T2 and T3.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clearly stated lab RCT design with participants randomly assigned to two groups."
+     "notes": "Experimental details and overall study design are explicitly described."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Reading and writing task (W-task)",
+    "task_name": "Reading and writing task",
     "task_label": {
-     "value": "writing",
-     "quote": "please compose a formal email application for the committee.",
-     "page": 11,
-     "proposed": null,
-     "_check": "elsewhere"
+     "value": null,
+     "quote": "",
+     "page": 1,
+     "proposed": null
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "You are a college student at Sikyung[*fictional] University.",
-     "page": 10,
-     "_check": "elsewhere"
+     "quote": "You are a college student at Sikyung[*fictional] University. Please read the announcement and respond to the following questions.",
+     "page": 14,
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
      "quote": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
-     "page": 9,
-     "_check": "elsewhere"
+     "page": 13,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -164,107 +174,96 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed basic reading comprehension and the ability to compose a formal email, requiring high-school or first-year undergraduate literacy.",
-     "quote": "You are a college student at Sikyung[*fictional] University. Please read the announcement and respond to the following questions.",
-     "page": 10,
-     "_check": "elsewhere"
+     "value": "Participants needed basic reading comprehension and the ability to draft an email. No specialized domain knowledge was required beyond understanding general instructions.",
+     "quote": "Please read the announcement and respond to the following questions.",
+     "page": 14,
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The objective was clearly defined by the prompt (answering multiple-choice questions and writing an email with specific components), making the route obvious.",
+     "value": "The reading comprehension questions had clear right answers. For the email task, participants were given specific criteria to include, making the objective and required contents well-defined.",
      "quote": "Your application should include all of the following: 1) why the committee is needed, 2) why you think you can contribute to the committee, and 3) your ideas for running the committee.",
-     "page": 11,
-     "_check": "elsewhere"
+     "page": 15,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "The questions and the email task were separate, independent components without complex coupling.",
+     "value": "The task comprised independent reading comprehension questions and one cohesive email drafting exercise.",
      "quote": "Please read the announcement and respond to the following questions.",
-     "page": 10,
-     "_check": "elsewhere"
+     "page": 14,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "All necessary information, including the announcement text, was provided within the test itself.",
-     "quote": "Please read the announcement and respond to the following questions.",
-     "page": 10,
-     "_check": "elsewhere"
+     "value": "A fictional university announcement about generative AI was provided as the necessary reading material.",
+     "quote": "Please read the announcement and respond to the following questions. Announcement We are forming a committee...",
+     "page": 14,
+     "_check": "page"
     },
-    "task_notes": null,
+    "task_notes": "W-task. Treated as a bundle of reading comprehension and drafting an email.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Reading and writing task clearly described."
+      "notes": "The bundle nature of the tasks is clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Basic reading and writing with clear instructions and resources."
+      "notes": "Required knowledge and clear paths are apparent from the test questions."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Average task score",
-      "how_measured": "Evaluated by three hired experts based on a scoring rubric and test responses.",
+      "outcome_name": "Reading and writing task score",
+      "how_measured": "Evaluated by hired experts based on participants' answers to the test questions.",
       "outcome_unit": "points",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "rating",
       "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O2",
-      "outcome_name": "Score distribution",
-      "how_measured": "Empirical cumulative distribution function (CDF) and Wilcoxon rank-sum test.",
-      "outcome_unit": "distribution",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "performance_dispersion",
-      "outcome_measure_kind": "dispersion",
-      "outcome_measured_on": "output"
      }
     ],
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control Group",
+      "arm_label": "Control",
       "is_baseline": true,
       "control_type": {
-       "value": "placebo_tool",
+       "value": "no_ai_concurrent",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -274,7 +273,7 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Not allowed to use ChatGPT; practiced advanced search functions by querying Google.",
+       "value": "Allowed to use the Internet (except ChatGPT) and instructed to practice Google advanced search.",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
@@ -287,9 +286,15 @@
       },
       "ai_role": {
        "value": "none",
+       "quote": "The control group was allowed to use the Internet except for ChatGPT",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
        "quote": "",
-       "page": 1,
-       "proposed": null
+       "page": 1
       },
       "is_agentic": {
        "value": null,
@@ -304,13 +309,13 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Sample details and placebo tool clearly described."
+        "notes": "Arm definitions are clearly stated."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treatment Group",
+      "arm_label": "Treatment",
       "is_baseline": false,
       "control_type": {
        "value": null,
@@ -320,36 +325,36 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -359,7 +364,7 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Instructed to actively utilize ChatGPT and practiced by copying and pasting prepared prompts.",
+       "value": "Instructed to actively use ChatGPT and introduced to it by copying and pasting prepared prompts.",
        "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
        "page": 6,
        "_check": "page"
@@ -373,34 +378,40 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "instructed to utilize ChatGPT actively.",
-       "page": 6,
+       "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "ChatGPT treatment and AI role clearly specified."
+        "notes": "Treatment instructions and model details are straightforward."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Average task score",
+      "measure": "Reading and writing task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -418,9 +429,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Figure 2",
+      "source": "Figure 2, row W-task",
       "outcome": "O1",
-      "estimate": "est_1",
+      "estimate": "est_E1_main",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -457,12 +468,12 @@
       "stats_page": 6,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_1",
+      "estimate_id": "est_E1_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Average task score",
+      "measure": "Reading and writing task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -480,9 +491,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": true,
-      "source": "Figure 2",
+      "source": "Figure 2, row W-task",
       "outcome": "O1",
-      "estimate": "est_1",
+      "estimate": "est_E1_main",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -512,16 +523,18 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.138,
-      "p_reported": "0.138",
+      "p_reported": "p = 0.138",
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: t-test — Main result for the average W-task score as reported in Figure 2 and the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: t-test — Main t-test result for the W-task reported in Figure 2 and the text.",
       "stats_quote": "Figure 2: W-task: p = 0.138 | In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected (t-test, p-value=0.138)",
       "stats_page": 7,
       "effect_quote": "Figure 2: W-task: p = 0.138 | In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected (t-test, p-value=0.138)",
       "effect_page": 7,
-      "estimate_id": "est_1",
+      "estimate_id": "est_E1_main",
       "role": "main",
       "_quote_parts": [
        [
@@ -535,18 +548,18 @@
       ]
      },
      {
-      "measure": "Score distribution",
-      "measure_unit": "distribution",
+      "measure": "Reading and writing task score",
+      "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
-       "value": "performance_dispersion",
+       "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "dispersion",
+       "value": "rating",
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
@@ -554,75 +567,13 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
-      "estimate": "est_2",
-      "estimand_id": "E2",
+      "outcome": "O1",
+      "estimate": "est_E1_rob",
+      "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
-      "stats_page": 6,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_2",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Score distribution",
-      "measure_unit": "distribution",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "performance_dispersion",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "dispersion",
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O2",
-      "estimate": "est_2",
-      "estimand_id": "E2",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "robustness; mapped from text"
        }
       },
       "arm": "T1",
@@ -647,17 +598,19 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0489,
-      "p_reported": "0.0489",
-      "is_main": true,
+      "p_reported": "p-value=0.0489",
+      "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Wilcoxon rank-sum test — Main result for the score distribution of the W-task as reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Wilcoxon rank-sum test",
       "stats_quote": "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
       "stats_page": 7,
       "effect_quote": "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
       "effect_page": 7,
-      "estimate_id": "est_2",
-      "role": "main",
+      "estimate_id": "est_E1_rob",
+      "role": "robustness",
       "_quote_parts": [
        [
         "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
@@ -669,25 +622,25 @@
    },
    {
     "task_id": "T2",
-    "task_name": "Mathematical problem-solving task (M-task)",
+    "task_name": "Mathematical problem-solving task",
     "task_label": {
-     "value": "problem_solving_reasoning",
-     "quote": "mathematical problem-solving (M-task)",
+     "value": "analytical_problem_solving",
+     "quote": "solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task)",
      "page": 6,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "mathematical problem-solving (M-task)",
+     "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
      "page": 6,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task)",
-     "page": 6,
-     "_check": "page"
+     "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables",
+     "page": 2,
+     "_check": "not_found"
     },
     "task_embodiment": {
      "value": "remote",
@@ -696,107 +649,97 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed high-school level mathematical skills to solve problems on compound interest, probability, and pattern recognition.",
-     "quote": "involving questions on compound interest, data interpretation, probability, and pattern recognition.",
-     "page": 4,
+     "value": "Participants required basic mathematical knowledge, including combinations, simple and compound interest, interpreting data tables, and arithmetic.",
+     "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.",
+     "page": 2,
      "_check": "not_found"
     },
     "goal_path_specification": {
-     "value": "The math problems had clear mathematical objectives and a verifiable right answer.",
-     "quote": "What is the maximum number of kiwis and apples that can be purchased together if more than one of each is purchased?",
-     "page": 11,
-     "_check": "elsewhere"
+     "value": "Each math problem has a specific verifiable correct answer and clear objective.",
+     "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
+     "page": 6,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "Each math problem was an independent question.",
-     "quote": "Q1. You paid 6,600 KRW for kiwis... Q2. Mr. S wants to open a term deposit...",
-     "page": 11,
-     "_check": "fragments"
+     "value": "The task consisted of multiple independent math problems.",
+     "quote": "solve mathematical problems",
+     "page": 8,
+     "model_quote": "solve a set of mathematical problems",
+     "_check": "snapped"
     },
     "resources_context": {
-     "value": "The problems were self-contained within the test.",
-     "quote": "The following data shows the economically active population by gender in Korea as of November 2020.",
-     "page": 12,
-     "_check": "elsewhere"
+     "value": "No special resources were required beyond the provided math questions and data tables.",
+     "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.",
+     "page": 2,
+     "_check": "not_found"
     },
-    "task_notes": null,
+    "task_notes": "M-task.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Math task clearly described."
+      "notes": "The task definition is clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Standard math questions easily assessed."
+      "notes": "Path structure and required knowledge are evident."
      }
     },
     "outcomes": [
      {
-      "outcome_id": "O1",
-      "outcome_name": "Average task score",
-      "how_measured": "Evaluated by three hired experts based on a scoring rubric and test responses.",
+      "outcome_id": "O2",
+      "outcome_name": "Mathematical problem-solving task score",
+      "how_measured": "Scores derived from participants' answers to the mathematical problems.",
       "outcome_unit": "points",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "rating",
       "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O2",
-      "outcome_name": "Score distribution",
-      "how_measured": "Empirical cumulative distribution function (CDF) and Wilcoxon rank-sum test.",
-      "outcome_unit": "distribution",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "performance_dispersion",
-      "outcome_measure_kind": "dispersion",
-      "outcome_measured_on": "output"
      }
     ],
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control Group",
+      "arm_label": "Control",
       "is_baseline": true,
       "control_type": {
-       "value": "placebo_tool",
+       "value": "no_ai_concurrent",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -806,12 +749,12 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Not allowed to use ChatGPT; practiced advanced search functions by querying Google.",
+       "value": "Allowed to use the Internet (except ChatGPT) and instructed to practice Google advanced search.",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "The paper does not state the exact number of participants for this specific task since they were randomly split between T2 and T3.",
       "ai_model": {
        "value": null,
        "quote": "",
@@ -819,9 +762,15 @@
       },
       "ai_role": {
        "value": "none",
+       "quote": "The control group was allowed to use the Internet except for ChatGPT",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
        "quote": "",
-       "page": 1,
-       "proposed": null
+       "page": 1
       },
       "is_agentic": {
        "value": null,
@@ -835,14 +784,14 @@
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Sample details and placebo tool clearly described."
+        "level": "medium",
+        "notes": "n_arm for this specific split task is not provided."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treatment Group",
+      "arm_label": "Treatment",
       "is_baseline": false,
       "control_type": {
        "value": null,
@@ -852,36 +801,36 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -891,12 +840,12 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Instructed to actively utilize ChatGPT and practiced by copying and pasting prepared prompts.",
+       "value": "Instructed to actively use ChatGPT and introduced to it by copying and pasting prepared prompts.",
        "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
        "page": 6,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "The paper does not state the exact number of participants for this specific task since they were randomly split between T2 and T3.",
       "ai_model": {
        "value": "ChatGPT",
        "quote": "the treatment group was instructed to utilize ChatGPT actively.",
@@ -905,34 +854,40 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "instructed to utilize ChatGPT actively.",
-       "page": 6,
+       "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "ChatGPT treatment clearly specified."
+        "level": "medium",
+        "notes": "n_arm for this specific split task is not provided."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Average task score",
+      "measure": "Mathematical problem-solving task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -950,10 +905,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Figure 2",
-      "outcome": "O1",
-      "estimate": "est_3",
-      "estimand_id": "E3",
+      "source": "Figure 2, row M-task",
+      "outcome": "O2",
+      "estimate": "est_E2_main",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -989,12 +944,12 @@
       "stats_page": 6,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_3",
+      "estimate_id": "est_E2_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Average task score",
+      "measure": "Mathematical problem-solving task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -1012,10 +967,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": true,
-      "source": "Figure 2",
-      "outcome": "O1",
-      "estimate": "est_3",
-      "estimand_id": "E3",
+      "source": "Figure 2, row M-task",
+      "outcome": "O2",
+      "estimate": "est_E2_main",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1044,16 +999,18 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.002,
-      "p_reported": "0.002",
+      "p_reported": "p = 0.002",
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Unconditional comparison — Main result for the average M-task score as reported in Figure 2 and the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: t-test — Main t-test result for the M-task reported in Figure 2 and the text.",
       "stats_quote": "Figure 2: M-task: p = 0.002 | For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
-      "stats_page": 8,
+      "stats_page": 7,
       "effect_quote": "Figure 2: M-task: p = 0.002 | For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
-      "effect_page": 8,
-      "estimate_id": "est_3",
+      "effect_page": 7,
+      "estimate_id": "est_E2_main",
       "role": "main",
       "_quote_parts": [
        [
@@ -1070,25 +1027,25 @@
    },
    {
     "task_id": "T3",
-    "task_name": "Computational thinking task (C-task)",
+    "task_name": "Computational thinking task",
     "task_label": {
-     "value": "programming",
-     "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+     "value": "analytical_problem_solving",
+     "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts, to ensure that participants without programming language experience could write their responses.",
      "page": 6,
      "proposed": null,
-     "_check": "page"
+     "_check": "near_page"
     },
     "soc_major_group": {
-     "value": "15",
-     "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+     "value": "not_applicable",
+     "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
      "page": 6,
      "_check": "page"
     },
     "task_structure": {
-     "value": "open_ended",
-     "quote": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
-     "page": 9,
-     "_check": "elsewhere"
+     "value": "closed",
+     "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+     "page": 6,
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -1097,108 +1054,96 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants needed basic logical reasoning to construct natural language algorithms and pseudo code; prior programming language experience was explicitly not required.",
-     "quote": "ensure that participants without programming language experience could write their",
+     "value": "Participants needed basic logical reasoning skills, but prior programming language experience was explicitly not required.",
+     "quote": "ensure that participants without programming language experience could write their responses.",
      "page": 6,
-     "model_quote": "ensure that participants without programming language experience could write their responses.",
-     "_check": "snapped"
+     "_check": "near_page"
     },
     "goal_path_specification": {
-     "value": "The tasks had specific, determinate end-states, such as finding and replacing text or creating a scale algorithm.",
-     "quote": "write down your idea for the new scale as a natural language algorithm in 10 lines or less.",
-     "page": 14,
-     "_check": "elsewhere"
+     "value": "Participants had to complete algorithms and flowcharts with specific correct logic, making the path and correct answer well-defined.",
+     "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts",
+     "page": 6,
+     "_check": "page"
     },
     "interdependence": {
-     "value": "The task consisted of separate, independent problems.",
-     "quote": "Q1. You work in the product planning department... Q2. You work in the service management team...",
-     "page": 14,
-     "_check": "fragments"
+     "value": "The task consisted of independent questions involving algorithms and pseudocode.",
+     "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts",
+     "page": 6,
+     "_check": "page"
     },
     "resources_context": {
-     "value": "All necessary definitions (e.g., what a natural language algorithm or pseudocode is) and context were provided in the question prompts.",
+     "value": "Descriptions and examples of natural language algorithms and pseudocode were provided within the questions.",
      "quote": "A natural language algorithm is a sequence of steps to solve a problem using the ordinary language we use everyday.",
      "page": 14,
      "_check": "elsewhere"
     },
-    "task_notes": null,
+    "task_notes": "C-task.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Computational thinking task clearly described."
+      "notes": "The task definition is clear."
      },
      "complexity": {
       "level": "high",
-      "notes": "Basic algorithms task, clear requirements."
+      "notes": "Knowledge and constraints are distinct based on provided appendices."
      }
     },
     "outcomes": [
      {
-      "outcome_id": "O1",
-      "outcome_name": "Average task score",
-      "how_measured": "Evaluated by three hired experts based on a scoring rubric and test responses.",
+      "outcome_id": "O3",
+      "outcome_name": "Computational thinking task score",
+      "how_measured": "Scores derived from participants' responses to computational thinking questions using existing competency assessment tools.",
       "outcome_unit": "points",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "rating",
       "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O2",
-      "outcome_name": "Score distribution",
-      "how_measured": "Empirical cumulative distribution function (CDF) and Wilcoxon rank-sum test.",
-      "outcome_unit": "distribution",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "performance_dispersion",
-      "outcome_measure_kind": "dispersion",
-      "outcome_measured_on": "output"
      }
     ],
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control Group",
+      "arm_label": "Control",
       "is_baseline": true,
       "control_type": {
-       "value": "placebo_tool",
+       "value": "no_ai_concurrent",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -1208,12 +1153,12 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Not allowed to use ChatGPT; practiced advanced search functions by querying Google.",
+       "value": "Allowed to use the Internet (except ChatGPT) and instructed to practice Google advanced search.",
        "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "The paper does not state the exact number of participants for this specific task since they were randomly split between T2 and T3.",
       "ai_model": {
        "value": null,
        "quote": "",
@@ -1221,9 +1166,15 @@
       },
       "ai_role": {
        "value": "none",
+       "quote": "The control group was allowed to use the Internet except for ChatGPT",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
        "quote": "",
-       "page": 1,
-       "proposed": null
+       "page": 1
       },
       "is_agentic": {
        "value": null,
@@ -1237,14 +1188,14 @@
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "Sample details and placebo tool clearly described."
+        "level": "medium",
+        "notes": "n_arm for this specific split task is not provided."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treatment Group",
+      "arm_label": "Treatment",
       "is_baseline": false,
       "control_type": {
        "value": null,
@@ -1254,36 +1205,36 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
+       "value": "Korean-speaking university students",
        "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "Korean-speaking university students aged 19 or older",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "diverse academic disciplines",
+       "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
        "page": 6,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "countries": {
        "value": [
         "South Korea"
        ],
-       "quote": "Korean-speaking university students",
-       "page": 6,
+       "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+       "page": 12,
        "_check": "page"
       },
       "n_arm": {
@@ -1293,12 +1244,12 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Instructed to actively utilize ChatGPT and practiced by copying and pasting prepared prompts.",
+       "value": "Instructed to actively use ChatGPT and introduced to it by copying and pasting prepared prompts.",
        "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
        "page": 6,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "The paper does not state the exact number of participants for this specific task since they were randomly split between T2 and T3.",
       "ai_model": {
        "value": "ChatGPT",
        "quote": "the treatment group was instructed to utilize ChatGPT actively.",
@@ -1307,34 +1258,40 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
        "page": 6,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+       "quote": "the treatment group was instructed to utilize ChatGPT actively.",
        "page": 6,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "instructed to utilize ChatGPT actively.",
-       "page": 6,
+       "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
-        "level": "high",
-        "notes": "ChatGPT treatment clearly specified."
+        "level": "medium",
+        "notes": "n_arm for this specific split task is not provided."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Average task score",
+      "measure": "Computational thinking task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -1352,10 +1309,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Figure 2",
-      "outcome": "O1",
-      "estimate": "est_5",
-      "estimand_id": "E5",
+      "source": "Figure 2, row C-task",
+      "outcome": "O3",
+      "estimate": "est_E3_main",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1391,12 +1348,12 @@
       "stats_page": 6,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_5",
+      "estimate_id": "est_E3_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Average task score",
+      "measure": "Computational thinking task score",
       "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
@@ -1414,10 +1371,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": true,
-      "source": "Figure 2",
-      "outcome": "O1",
-      "estimate": "est_5",
-      "estimand_id": "E5",
+      "source": "Figure 2, row C-task",
+      "outcome": "O3",
+      "estimate": "est_E3_main",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1446,16 +1403,18 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.544,
-      "p_reported": "0.544",
+      "p_reported": "p = 0.544",
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Unconditional comparison — Main result for the average C-task score as reported in Figure 2 and the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: t-test — Main t-test result for the C-task reported in Figure 2 and the text.",
       "stats_quote": "Figure 2: C-task: p = 0.544 | and the mean score difference is statistically insignificant (p-value=0.544).",
       "stats_page": 8,
       "effect_quote": "Figure 2: C-task: p = 0.544 | and the mean score difference is statistically insignificant (p-value=0.544).",
       "effect_page": 8,
-      "estimate_id": "est_5",
+      "estimate_id": "est_E3_main",
       "role": "main",
       "_quote_parts": [
        [
@@ -1469,18 +1428,18 @@
       ]
      },
      {
-      "measure": "Score distribution",
-      "measure_unit": "distribution",
+      "measure": "Computational thinking task score",
+      "measure_unit": "points",
       "outcome_class": "performance",
       "finding_type": {
-       "value": "performance_dispersion",
+       "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "dispersion",
+       "value": "rating",
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
@@ -1488,75 +1447,13 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
-      "estimate": "est_6",
-      "estimand_id": "E6",
+      "outcome": "O3",
+      "estimate": "est_E3_rob",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
-      "stats_page": 6,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_6",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Score distribution",
-      "measure_unit": "distribution",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "performance_dispersion",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "dispersion",
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O2",
-      "estimate": "est_6",
-      "estimand_id": "E6",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "robustness; mapped from text"
        }
       },
       "arm": "T1",
@@ -1581,17 +1478,19 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.482,
-      "p_reported": "0.482",
-      "is_main": true,
+      "p_reported": "p-value=0.482",
+      "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Distribution test — Main result for the score distribution of the C-task as reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Test for population distribution equality",
       "stats_quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
       "stats_page": 8,
       "effect_quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
       "effect_page": 8,
-      "estimate_id": "est_6",
-      "role": "main",
+      "estimate_id": "est_E3_rob",
+      "role": "robustness",
       "_quote_parts": [
        [
         "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
@@ -1612,33 +1511,33 @@
   },
   {
    "path": "study.research_design",
-   "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance",
-   "page": 6,
+   "quote": "Random assignment of participants upon arrival of the laboratory",
+   "page": 7,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "The participants ... were randomly divided into one of two groups and asked to solve problems",
-   "page": 6,
-   "check": "fragments"
+   "quote": "After subjects register for participation, we randomly divided the participants into two groups",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "The participants ... were randomly divided into one of two groups and asked to solve problems",
-   "page": 6,
-   "check": "fragments"
+   "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task, and the other half of the participants were not allowed to use ChatGPT",
+   "page": 12,
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "To measure the participant’s competency, we consciously created test questions using existing competency assessment tools",
-   "page": 6,
+   "quote": "The experiment began with each participant sitting down at a pre-arranged table with a laptop",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance",
+   "quote": "we conducted a controlled laboratory experiment examining the treatment effect of ChatGPT’s assistance on three... tasks.",
    "page": 6,
-   "check": "page"
+   "check": "near_page"
   },
   {
    "path": "study.period_start_year",
@@ -1654,45 +1553,45 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "This section reports the results of our experiment which involved a total of 349 participants",
+   "quote": "our experiment which involved a total of 349 participants",
    "page": 7,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Participants received performance-based payments which vary from 13,500KRW (about 10.24USD as of September 1, 2023) to 27,000KRW.",
+   "quote": "Participants received performance-based payments which vary from 13,500KRW... to 27,000KRW.",
    "page": 7,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Those three task domains represent core competencies for labor productivity.",
-   "page": 6,
-   "check": "page"
-  },
-  {
-   "path": "study.focus_dimension",
    "quote": "Would ChatGPT’s aid increase the performance of skills relevant to labor productivity?",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "tasks[0].task_label",
-   "quote": "please compose a formal email application for the committee.",
-   "page": 11,
-   "check": "elsewhere"
+   "path": "study.focus_topic_secondary",
+   "quote": "If so, would the high-ability (low-ability) workers get benefited more because ChatGPT supplements the skill (complements the low ability)?",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "examining the treatment effect of ChatGPT’s assistance on three—reading and writing, mathematical problem-solving, and computational thinking—tasks.",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "You are a college student at Sikyung[*fictional] University.",
-   "page": 10,
-   "check": "elsewhere"
+   "quote": "You are a college student at Sikyung[*fictional] University. Please read the announcement and respond to the following questions.",
+   "page": 14,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
    "quote": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
-   "page": 9,
-   "check": "elsewhere"
+   "page": 13,
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
@@ -1702,27 +1601,27 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "You are a college student at Sikyung[*fictional] University. Please read the announcement and respond to the following questions.",
-   "page": 10,
-   "check": "elsewhere"
+   "quote": "Please read the announcement and respond to the following questions.",
+   "page": 14,
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
    "quote": "Your application should include all of the following: 1) why the committee is needed, 2) why you think you can contribute to the committee, and 3) your ideas for running the committee.",
-   "page": 11,
-   "check": "elsewhere"
+   "page": 15,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
    "quote": "Please read the announcement and respond to the following questions.",
-   "page": 10,
-   "check": "elsewhere"
+   "page": 14,
+   "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Please read the announcement and respond to the following questions.",
-   "page": 10,
-   "check": "elsewhere"
+   "quote": "Please read the announcement and respond to the following questions. Announcement We are forming a committee...",
+   "page": 14,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -1738,26 +1637,26 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1769,6 +1668,12 @@
   {
    "path": "tasks[0].arms[0].arm_description",
    "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "The control group was allowed to use the Internet except for ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -1786,26 +1691,26 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1828,39 +1733,45 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
    "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "instructed to utilize ChatGPT actively.",
-   "page": 6,
+   "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "mathematical problem-solving (M-task)",
+   "quote": "solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task)",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "mathematical problem-solving (M-task)",
+   "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task)",
-   "page": 6,
-   "check": "page"
+   "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables",
+   "page": 2,
+   "check": "not_found"
   },
   {
    "path": "tasks[1].task_embodiment",
@@ -1870,27 +1781,28 @@
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "involving questions on compound interest, data interpretation, probability, and pattern recognition.",
-   "page": 4,
+   "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.",
+   "page": 2,
    "check": "not_found"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "What is the maximum number of kiwis and apples that can be purchased together if more than one of each is purchased?",
-   "page": 11,
-   "check": "elsewhere"
+   "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "Q1. You paid 6,600 KRW for kiwis... Q2. Mr. S wants to open a term deposit...",
-   "page": 11,
-   "check": "fragments"
+   "quote": "solve mathematical problems",
+   "page": 8,
+   "check": "snapped",
+   "model_quote": "solve a set of mathematical problems"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "The following data shows the economically active population by gender in Korea as of November 2020.",
-   "page": 12,
-   "check": "elsewhere"
+   "quote": "solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.",
+   "page": 2,
+   "check": "not_found"
   },
   {
    "path": "tasks[1].arms[0].control_type",
@@ -1906,26 +1818,26 @@
   },
   {
    "path": "tasks[1].arms[0].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1937,6 +1849,12 @@
   {
    "path": "tasks[1].arms[0].arm_description",
    "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "The control group was allowed to use the Internet except for ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -1954,26 +1872,26 @@
   },
   {
    "path": "tasks[1].arms[1].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -1996,39 +1914,45 @@
   },
   {
    "path": "tasks[1].arms[1].ai_role",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
    "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "instructed to utilize ChatGPT actively.",
-   "page": 6,
+   "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].task_label",
-   "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts, to ensure that participants without programming language experience could write their responses.",
    "page": 6,
-   "check": "page"
+   "check": "near_page"
   },
   {
    "path": "tasks[2].soc_major_group",
-   "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "quote": "we consciously created test questions using existing competency assessment tools for college students and adults",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].task_structure",
-   "quote": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
-   "page": 9,
-   "check": "elsewhere"
+   "quote": "we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[2].task_embodiment",
@@ -2038,22 +1962,21 @@
   },
   {
    "path": "tasks[2].knowledge_education",
-   "quote": "ensure that participants without programming language experience could write their",
+   "quote": "ensure that participants without programming language experience could write their responses.",
    "page": 6,
-   "check": "snapped",
-   "model_quote": "ensure that participants without programming language experience could write their responses."
+   "check": "near_page"
   },
   {
    "path": "tasks[2].goal_path_specification",
-   "quote": "write down your idea for the new scale as a natural language algorithm in 10 lines or less.",
-   "page": 14,
-   "check": "elsewhere"
+   "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[2].interdependence",
-   "quote": "Q1. You work in the product planning department... Q2. You work in the service management team...",
-   "page": 14,
-   "check": "fragments"
+   "quote": "complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "page": 6,
+   "check": "page"
   },
   {
    "path": "tasks[2].resources_context",
@@ -2075,26 +1998,26 @@
   },
   {
    "path": "tasks[2].arms[0].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[0].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2106,6 +2029,12 @@
   {
    "path": "tasks[2].arms[0].arm_description",
    "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_role",
+   "quote": "The control group was allowed to use the Internet except for ChatGPT",
    "page": 6,
    "check": "page"
   },
@@ -2123,26 +2052,26 @@
   },
   {
    "path": "tasks[2].arms[1].sample_population_type",
-   "quote": "Korean-speaking university students aged 19 or older",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_expertise",
-   "quote": "diverse academic disciplines",
+   "quote": "Korean-speaking university students aged 19 or older with diverse academic disciplines",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].sample_representativeness",
-   "quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].countries",
-   "quote": "Korean-speaking university students",
-   "page": 6,
+   "quote": "We recruited Korean-speaking students aged 19 or older. In order to diversify participants’ academic backgrounds, we recruited participants from two universities—Sungkyunkwan and Yonsei",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2165,20 +2094,26 @@
   },
   {
    "path": "tasks[2].arms[1].ai_role",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_use_required",
    "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].is_agentic",
-   "quote": "the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "quote": "the treatment group was instructed to utilize ChatGPT actively.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[2].arms[1].ai_measure",
-   "quote": "instructed to utilize ChatGPT actively.",
-   "page": 6,
+   "quote": "half of the participants were allowed to actively use ChatGPT to perform the requested task",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2201,18 +2136,12 @@
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
-   "page": 6,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[3].stats",
    "quote": "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
    "page": 7,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[3].effect",
+   "path": "tasks[0].results[2].effect",
    "quote": "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
    "page": 7,
    "check": "page"
@@ -2226,13 +2155,13 @@
   {
    "path": "tasks[1].results[1].stats",
    "quote": "Figure 2: M-task: p = 0.002 | For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
-   "page": 8,
+   "page": 7,
    "check": "fragments"
   },
   {
    "path": "tasks[1].results[1].effect",
    "quote": "Figure 2: M-task: p = 0.002 | For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
-   "page": 8,
+   "page": 7,
    "check": "fragments"
   },
   {
@@ -2255,18 +2184,12 @@
   },
   {
    "path": "tasks[2].results[2].stats",
-   "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
-   "page": 6,
-   "check": "page"
-  },
-  {
-   "path": "tasks[2].results[3].stats",
    "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
    "page": 8,
    "check": "page"
   },
   {
-   "path": "tasks[2].results[3].effect",
+   "path": "tasks[2].results[2].effect",
    "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
    "page": 8,
    "check": "page"
@@ -2274,10 +2197,22 @@
  ],
  "issues": [
   {
+   "path": "tasks[1].task_structure",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 2): \"solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables\""
+  },
+  {
    "path": "tasks[1].knowledge_education",
    "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 4): \"involving questions on compound interest, data interpretation, probability, and pattern recognition.\""
+   "message": "quote not found in the PDF text (p. 2): \"solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.\""
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 2): \"solve a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.\""
   }
  ]
 }

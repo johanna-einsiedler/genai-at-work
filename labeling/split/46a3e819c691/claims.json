@@ -2,15 +2,15 @@
  "record_id": "46a3e819c691",
  "title": "Utilizing AI-Generated Plain Language Summaries to Enhance Interdisciplinary Understanding of Ophthalmology Notes: A Randomized Trial",
  "status": "done",
- "at": "2026-11-20 04:23",
+ "at": "2026-11-30 23:25",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 7252,
-  "output_tokens": 1598,
-  "thinking_tokens": 4658
+  "input_tokens": 9583,
+  "output_tokens": 1645,
+  "thinking_tokens": 6443
  },
- "cost": 0.089576,
+ "cost": 0.116222,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -140,22 +140,24 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record does not include an outcome for overall preference of the PLS to SON, nor does it contain the 85% figure or the response rate data.",
+   "estimate_ids": [
+    "est_24"
+   ],
+   "coverage": "exact",
+   "why": "85 matches est_24 mean_treat.",
    "number_checks": [
     {
      "number": "85%",
      "value": 85.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_24",
+     "field": "mean_treat"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/1",
+   "numbers_found": "1/1",
    "flag": null
   },
   {
@@ -173,19 +175,19 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "EST_E_O2_Full",
-    "EST_E_O5_Full",
-    "EST_E_O7_Full"
+    "est_1",
+    "est_2",
+    "est_4"
    ],
    "coverage": "exact",
-   "why": "The exact p-values 0.012, <0.001, and <0.001 are printed in the estimates for diagnostic understanding, note detail satisfaction, and explanation clarity, respectively.",
+   "why": "0.012 matches est_1 p_value, and 0.001 matches the p_values of est_2 and est_4.",
    "number_checks": [
     {
      "number": "0.012",
      "value": 0.012,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O2_Full",
+     "in": "est_1",
      "field": "p_value"
     },
     {
@@ -193,8 +195,8 @@
      "value": 0.001,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O5_Full",
-     "field": "p_reported"
+     "in": "est_2",
+     "field": "p_value"
     }
    ],
    "unknown_estimate_ids": [],
@@ -215,17 +217,20 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record mentions that interactions narrowing the gap are described in the text, but it does not print the p-values <0.001 and >0.05 for any specific estimates.",
+   "estimate_ids": [
+    "est_9",
+    "est_10"
+   ],
+   "coverage": "partial",
+   "why": "0.001 matches est_9 p_value, but 0.05 is not printed in the record (est_10 reports 0.062 for the >0.05 statement).",
    "number_checks": [
     {
      "number": "0.001",
      "value": 0.001,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_9",
+     "field": "p_value"
     },
     {
      "number": "0.05",
@@ -238,7 +243,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/2",
+   "numbers_found": "1/2",
    "flag": null
   },
   {
@@ -256,25 +261,26 @@
    "intro_has_number": false,
    "note": "The sentence is truncated by a medRxiv copyright insertion.",
    "estimate_ids": [
-    "EST_E_O9"
+    "est_37",
+    "est_40"
    ],
-   "coverage": "partial",
-   "why": "The exact scores for Flesch Reading Ease (51.8 and 43.6) are found in the record, but the BERTScore mean F1 score (0.85) is missing.",
+   "coverage": "exact",
+   "why": "0.85 matches est_40 mean_treat, and 51.8 and 43.6 match est_37 mean_treat and mean_ref.",
    "number_checks": [
     {
      "number": "0.85",
      "value": 0.85,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_40",
+     "field": "mean_treat"
     },
     {
      "number": "51.8",
      "value": 51.8,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O9",
+     "in": "est_37",
      "field": "mean_treat"
     },
     {
@@ -282,13 +288,13 @@
      "value": 43.6,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O9",
+     "in": "est_37",
      "field": "mean_ref"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "2/3",
+   "numbers_found": "3/3",
    "flag": null
   },
   {
@@ -320,17 +326,17 @@
    "intro_has_number": false,
    "note": "Contains the remainder of the finding from A10 amidst scrambled metadata.",
    "estimate_ids": [
-    "EST_E_O10"
+    "est_38"
    ],
    "coverage": "exact",
-   "why": "The exact scores 10.7 and 11.9 for Flesch-Kincaid Grade Level are found in the record.",
+   "why": "10.7 and 11.9 match est_38 mean_treat and mean_ref.",
    "number_checks": [
     {
      "number": "10.7",
      "value": 10.7,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O10",
+     "in": "est_38",
      "field": "mean_treat"
     },
     {
@@ -338,7 +344,7 @@
      "value": 11.9,
      "from": "abstract",
      "found": "exact",
-     "in": "EST_E_O10",
+     "in": "est_38",
      "field": "mean_ref"
     }
    ],
@@ -361,17 +367,20 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record does not contain an ophthalmologist survey task, nor does it have outcomes for PLS accuracy or review time burden.",
+   "estimate_ids": [
+    "est_27",
+    "est_29"
+   ],
+   "coverage": "partial",
+   "why": "90 matches est_27 mean_treat, but 94.9 is not in the record (est_29 reports 72.4 for <1 minute).",
    "number_checks": [
     {
      "number": "90%",
      "value": 90.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_27",
+     "field": "mean_treat"
     },
     {
      "number": "94.9%",
@@ -392,7 +401,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/3",
+   "numbers_found": "1/3",
    "flag": null
   },
   {
@@ -408,31 +417,34 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record does not include outcomes measuring PLS error rates on ophthalmologist review or over-read.",
+   "estimate_ids": [
+    "est_30",
+    "est_36"
+   ],
+   "coverage": "partial",
+   "why": "15 matches est_36 mean_treat, but 26 is not printed in the record (est_30 reports 25.8).",
    "number_checks": [
     {
      "number": "26%",
      "value": 26.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "est_30",
+     "field": "mean_treat"
     },
     {
      "number": "15%",
      "value": 15.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_36",
+     "field": "mean_treat"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/2",
-   "flag": null
+   "numbers_found": "2/2",
+   "flag": "every stated number printed, but not called exact"
   },
   {
    "id": "A15",
@@ -449,7 +461,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record does not track outcomes regarding patient harm risk for identified errors.",
+   "why": "The record lacks the descriptive percentages for patient harm risk, providing only subgroup comparison p-values instead.",
    "number_checks": [
     {
      "number": "84.9%",
@@ -547,42 +559,78 @@
   }
  ],
  "estimates_claimed": {
-  "EST_E_O2_Full": [
+  "est_24": [
+   "A7"
+  ],
+  "est_1": [
    "A8"
   ],
-  "EST_E_O5_Full": [
+  "est_2": [
    "A8"
   ],
-  "EST_E_O7_Full": [
+  "est_4": [
    "A8"
   ],
-  "EST_E_O9": [
+  "est_9": [
+   "A9"
+  ],
+  "est_10": [
+   "A9"
+  ],
+  "est_37": [
    "A10"
   ],
-  "EST_E_O10": [
+  "est_40": [
+   "A10"
+  ],
+  "est_38": [
    "A12"
+  ],
+  "est_27": [
+   "A13"
+  ],
+  "est_29": [
+   "A13"
+  ],
+  "est_30": [
+   "A14"
+  ],
+  "est_36": [
+   "A14"
   ]
  },
  "main_unclaimed": [
-  "EST_E_O1_Comf",
-  "EST_E_O1_Uncomf",
-  "EST_E_O2_Comf",
-  "EST_E_O2_Uncomf",
-  "EST_E_O3_Comf",
-  "EST_E_O3_Uncomf",
-  "EST_E_O4_Comf",
-  "EST_E_O4_Uncomf",
-  "EST_E_O5_Comf",
-  "EST_E_O5_Uncomf",
-  "EST_E_O6_Full",
-  "EST_E_O6_Comf",
-  "EST_E_O6_Uncomf",
-  "EST_E_O7_Comf",
-  "EST_E_O7_Uncomf",
-  "EST_E_O8_Comf",
-  "EST_E_O8_Uncomf",
-  "EST_E_O11",
-  "EST_E_O12"
+  "est_3",
+  "est_5",
+  "est_6",
+  "est_7",
+  "est_8",
+  "est_11",
+  "est_12",
+  "est_13",
+  "est_14",
+  "est_15",
+  "est_16",
+  "est_17",
+  "est_18",
+  "est_19",
+  "est_20",
+  "est_21",
+  "est_22",
+  "est_23",
+  "est_25",
+  "est_26",
+  "est_28",
+  "est_31",
+  "est_32",
+  "est_33",
+  "est_34",
+  "est_35",
+  "est_39",
+  "est_41",
+  "est_42",
+  "est_43",
+  "est_44"
  ],
  "counts": {
   "sentences": 17,
@@ -591,11 +639,11 @@
   "without_number": 0,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 2,
+  "exact": 4,
   "consistent": 0,
-  "partial": 1,
-  "none": 5,
+  "partial": 3,
+  "none": 1,
   "numbers_stated": 17,
-  "numbers_found": 6
+  "numbers_found": 12
  }
 }

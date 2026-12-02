@@ -1,6 +1,6 @@
 # Split extraction, a trial — Essays on Using Large Language Models in Forecasting and Knowledge Augmentation (edd6c12fc0b7)
 
-Four passes run 2026-11-17 12:22 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 71,796 input and 29,828 output tokens, about $0.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:41 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 75,750 input and 29,604 output tokens, about $0.51. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,179 +8,181 @@ Four passes run 2026-11-17 12:22 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Forecasting the outcome of prediction markets | Forecasting questions retrieved from Kalshi, where the model predicts the probability of a market resolving to Yes, using various prompting strategies and context snapshots. | 1,126 questions corresponding to 407 unique events | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions corresponding to 407 unique events—the 454 events in our collection minus those associated with only a single market.” |
-| T2 | Forecasting with single vs ensemble context snapshots | Forecasting questions retrieved from Kalshi to examine the effects of ensembling multiple context snapshots. | 1,082 questions associated with 395 distinct events | p. 31 ✓ “We use a sample of 1,082 questions associated with 395 distinct events, each accompanied by at least three context snapshots.” |
-| T3 | Writing a short romance story | Producing a 150-250 word romance story under four conditions: writing from scratch, revising an AI draft, selecting an AI draft, or computer-generated. | 367 valid participants recruited through Prolific | p. 55 ✓ “This resulted in a final sample of 367 valid participants.” |
-| T4 | Stack Overflow Participation | Asking and answering questions on Stack Overflow before and after the public release of ChatGPT. | 268,940 question askers and 259,397 answer contributors | p. 76 ✓ “Of these, 268,940 users exhibited valid question activity—hereafter referred to as question askers. Similarly, 259,397 users demonstrated valid answer activity” |
+| T1 | Prompt Granularity Prediction | AI forecasting of prediction market questions comparing event-level versus market-level prompting. | 1,126 questions from 407 unique events | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions corresponding to 407 unique events” |
+| T2 | Context Ensemble Prediction | AI forecasting of prediction market questions comparing single versus ensembled context snapshots. | 1,082 questions from 395 unique events | p. 31 ✓ “We use a sample of 1,082 questions associated with 395 distinct events, each accompanied by at least three context snapshots.” |
+| T3 | Short Story Writing | Writing a 150-250 word romance story under different conditions of AI collaboration and capability. | 367 valid participants | p. 47 ✓ “Participants wrote a short romance story entirely from scratch.” |
+| T4 | Stack Overflow Participation | Users posting questions and answers on Stack Overflow before and after the public release of ChatGPT. | 268,940 question askers and 259,397 answer contributors | p. 76 ✓ “we collected longitudinal activity data—specifically, all questions and answers posted by these users” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | other_ai | GPT-4o | GPT-4o model | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Models. We compare these conditions using both the OpenAI GPT-5 and GPT-4o models.” |
-| T1 | T1 |  |  | GPT-5 | GPT-5 model | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Models. We compare these conditions using both the OpenAI GPT-5 and GPT-4o models.” |
-| C2 | T1 | yes | other_ai | Event-level prompting | Event-level prompting strategy | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Market-level prompting includes only the metadata for a single market... event-level prompting incorporates the broader context of the entire event” |
-| T2 | T1 |  |  | Market-level prompting | Market-level prompting strategy | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Market-level prompting includes only the metadata for a single market... event-level prompting incorporates the broader context of the entire event” |
-| C3 | T1 | yes | other_ai | With context snapshots | Inclusion of context snapshots | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “we compare the performance of event-level and market-level prompting, both with and without the inclusion of context snapshots.” |
-| T3 | T1 |  |  | Without context snapshots | Exclusion of context snapshots | Forecasting questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “we compare the performance of event-level and market-level prompting, both with and without the inclusion of context snapshots.” |
-| C4 | T2 | yes | other_ai | Single context snapshot | Prompting with a single context snapshot | Forecasting questions | 1082 | p. 31 ✓ “We use a sample of 1,082 questions” | p. 30 ✓ “we compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots provided together in the prompt.” |
-| T4 | T2 |  |  | Ensemble of context snapshots | Prompting with an ensemble of exactly three context snapshots | Forecasting questions | 1082 | p. 31 ✓ “We use a sample of 1,082 questions” | p. 30 ✓ “we compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots provided together in the prompt.” |
-| C5 | T3 | yes | no_ai_concurrent | Writing | Writing a short romance story from scratch | Participants on Prolific | 367 | p. 55 ✓ “This resulted in a final sample of 367 valid participants.” | p. 47 ✓ “Writing condition: Participants wrote a short romance story entirely from scratch.” |
-| T5 | T3 |  |  | Revision (GPT-2) | Revising a GPT-2 generated story draft | Participants assigned to GPT-2 | 125 | p. 57 ✗ “395 / 125” | p. 47 ✓ “Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.” |
-| T6 | T3 |  |  | Selection (GPT-2) | Selecting a GPT-2 generated story draft | Participants assigned to GPT-2 | 125 | p. 57 ✗ “395 / 125” | p. 47 ✓ “Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.” |
-| T7 | T3 |  |  | Computer (GPT-2) | GPT-2 generating stories independently | GPT-2 model runs | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 47 ✓ “a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.” |
-| T8 | T3 |  |  | Revision (GPT-3) | Revising a GPT-3 generated story draft | Participants assigned to GPT-3 | 126 | p. 57 ✗ “398 / 126” | p. 47 ✓ “Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.” |
-| T9 | T3 |  |  | Selection (GPT-3) | Selecting a GPT-3 generated story draft | Participants assigned to GPT-3 | 126 | p. 57 ✗ “398 / 126” | p. 47 ✓ “Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.” |
-| T10 | T3 |  |  | Computer (GPT-3) | GPT-3 generating stories independently | GPT-3 model runs | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 47 ✓ “a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.” |
-| T11 | T3 |  |  | Revision (GPT-4) | Revising a GPT-4 generated story draft | Participants assigned to GPT-4 | 116 | p. 57 ✗ “368 / 116” | p. 47 ✓ “Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.” |
-| T12 | T3 |  |  | Selection (GPT-4) | Selecting a GPT-4 generated story draft | Participants assigned to GPT-4 | 116 | p. 57 ✗ “368 / 116” | p. 47 ✓ “Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.” |
-| T13 | T3 |  |  | Computer (GPT-4) | GPT-4 generating stories independently | GPT-4 model runs | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 47 ✓ “a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.” |
-| C6 | T4 | yes | no_ai_prior | Pre-ChatGPT | Pre-ChatGPT baseline | Question askers and answer contributors | 394295 | p. 76 ✓ “the final dataset comprised 394,295 users.” | p. 70 ✓ “We then conducted a matched panel comparison... to descriptively compare relative changes in two outcome variables” |
-| T14 | T4 |  |  | Post-ChatGPT | Post-ChatGPT period | Question askers and answer contributors | 394295 | p. 76 ✓ “the final dataset comprised 394,295 users.” | p. 81 ✓ “The public release of ChatGPT constituted a platform-wide shock affecting all users.” |
+| C | T1 | yes | other_ai | Market-level prompting GPT-4o | GPT-4o with market-level prompting | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Market-level prompting includes only the metadata for a single market, such as the specific market question” |
+| T1 | T1 |  |  | Event-level prompting GPT-4o | GPT-4o with event-level prompting | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “event-level prompting incorporates the broader context of the entire event, including the event title” |
+| C2 | T1 | yes | other_ai | Market-level prompting GPT-5 | GPT-5 with market-level prompting | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Market-level prompting includes only the metadata for a single market” |
+| T2 | T1 |  |  | Event-level prompting GPT-5 | GPT-5 with event-level prompting | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “event-level prompting incorporates the broader context of the entire event” |
+| C3 | T1 | yes | other_ai | With context snapshots | Included context snapshots in prompt | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “we compare the performance of event-level and market-level prompting, both with and without the inclusion of context snapshots.” |
+| T3 | T1 |  |  | Without context snapshots | Excluded context snapshots from prompt | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 38 ✓ “The version without context snapshots is identical, except that the research report content is omitted.” |
+| C4 | T1 | yes | other_ai | GPT-4o model | GPT-4o model | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 29 ✓ “Specifically, we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.” |
+| T4 | T1 |  |  | GPT-5 model | GPT-5 model | 1,126 questions | 1126 | p. 29 ✓ “Our experimental evaluation draws on 1,126 questions” | p. 30 ✓ “We employ OpenAI’s GPT-5 model, specifically the gpt-5-2025-08-07 snapshot.” |
+| C5 | T2 | yes | other_ai | Single context snapshot | Single context snapshot | 1,082 questions | 1082 | p. 31 ✓ “We use a sample of 1,082 questions” | p. 30 ✓ ““No ensemble”, where only one context snapshot is provided.” |
+| T5 | T2 |  |  | Three context snapshots | Ensemble of three context snapshots | 1,082 questions | 1082 | p. 31 ✓ “We use a sample of 1,082 questions” | p. 30 ✓ ““Ensemble”, where the LLM receives an ensemble of exactly three context snapshots” |
+| C6 | T3 | yes | no_ai_concurrent | Writing (GPT-2 assigned group) | Writing from scratch without AI | Participants assigned to GPT-2 group | 125 | p. 57 ✓ “395 / 125” | p. 47 ✓ “Writing condition: Participants wrote a short romance story entirely from scratch.” |
+| T6 | T3 |  |  | Revision (GPT-2) | Revising a GPT-2 generated draft | Participants assigned to GPT-2 group | 125 | p. 57 ✓ “395 / 125” | p. 47 ✓ “Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it” |
+| T7 | T3 |  |  | Selection (GPT-2) | Selecting a GPT-2 generated draft | Participants assigned to GPT-2 group | 125 | p. 57 ✓ “395 / 125” | p. 47 ✓ “Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality” |
+| T8 | T3 |  |  | Computer (GPT-2) | GPT-2 independent generation | AI output | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 47 ✓ “Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.” |
+| C7 | T3 | yes | no_ai_concurrent | Writing (GPT-3 assigned group) | Writing from scratch without AI | Participants assigned to GPT-3 group | 126 | p. 57 ✓ “398 / 126” | p. 48 ✓ “Participants completed all three human-involved conditions (within-subject), and were randomly assigned to one of the three models” |
+| T9 | T3 |  |  | Revision (GPT-3) | Revising a GPT-3 generated draft | Participants assigned to GPT-3 group | 126 | p. 57 ✓ “398 / 126” | p. 47 ✓ “The order of the AI-generated drafts presented in this condition was randomized for each participant.” |
+| T10 | T3 |  |  | Selection (GPT-3) | Selecting a GPT-3 generated draft | Participants assigned to GPT-3 group | 126 | p. 57 ✓ “398 / 126” | p. 47 ✓ “Participants were not required to review all available drafts; if they deemed the first draft they encountered to be satisfactory, they could submit it immediately.” |
+| T11 | T3 |  |  | Computer (GPT-3) | GPT-3 independent generation | AI output | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” |
+| C8 | T3 | yes | no_ai_concurrent | Writing (GPT-4 assigned group) | Writing from scratch without AI | Participants assigned to GPT-4 group | 116 | p. 57 ✓ “368 / 116” | p. 41 ✓ “Each cell depicts one task setting in which a short romance story is produced under a specific combination of condition and model.” |
+| T12 | T3 |  |  | Revision (GPT-4) | Revising a GPT-4 generated draft | Participants assigned to GPT-4 group | 116 | p. 57 ✓ “368 / 116” | p. 47 ✓ “they were allowed to submit the AI-generated draft as-is. This design choice was intentional, allowing revision behavior to reflect participants’ genuine assessments” |
+| T13 | T3 |  |  | Selection (GPT-4) | Selecting a GPT-4 generated draft | Participants assigned to GPT-4 group | 116 | p. 57 ✓ “368 / 116” | p. 47 ✓ “As in the Revision condition, the order of the drafts was randomized for each participant.” |
+| T14 | T3 |  |  | Computer (GPT-4) | GPT-4 independent generation | AI output | 20 | p. 48 ✓ “The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.” | p. 48 ✓ “Stories used in the Selection, Revision, and Computer conditions were generated using three large language models representing different levels of AI capability” |
+| C9 | T4 | yes | no_ai_prior | Stack Overflow before ChatGPT | Stack Overflow prior to ChatGPT release | Stack Overflow users |  |  | p. 76 ✓ “capturing a 27-month window before ChatGPT’s release.” |
+| T15 | T4 |  |  | Stack Overflow after ChatGPT | Stack Overflow access post ChatGPT release | Stack Overflow users |  |  | p. 82 ✓ “whether the observation occurs after the public release of ChatGPT (November 30, 2022).” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| out_brier | Brier score | score | down | performance | other | productivity_quality | output | calculated as the squared difference between the forecasted probability and the actual outcome | p. 28 ✓ “Since our forecasting questions are binary, we evaluate performance using the Brier score, a standard metric for probabilistic predictions.” |
-| out_time | Completion time | log-seconds | down | performance | duration | productivity_time | worker | duration participants take to complete the story task, log-transformed | p. 49 ✓ “Completion times were natural-log transformed prior to analysis to correct positive skew and stabilize variance.” |
-| out_quality | Story quality | score | up | performance | rating | productivity_quality | output | evaluated on a 0-100 scale using an LLM-as-a-judge | p. 49 ✓ “Story quality was evaluated using an LLM-as-a-judge... Stories were assigned scalar scores on a 0–100 scale, with higher scores indicating better overall quality.” |
-| out_diversity | Story diversity | cosine distance | up | performance | dispersion | performance_dispersion | output | mean pairwise cosine distance between all story embeddings in that group | p. 58 ✓ “Within each experimental cell, diversity was operationalized as the mean pairwise cosine distance between all story embeddings.” |
-| out_q_vol | Average monthly questions | questions per month | up | performance | output_count | productivity_time | worker | the average number of questions posted per user per month | p. 83 ✓ “Volume: the average number of questions or answers posted per user per month.” |
-| out_q_len | Average question length | characters | neutral | performance | other | other | output | the average length of questions in characters | p. 83 ✓ “Length: the average length of questions or answers in characters.” |
-| out_a_vol | Average monthly answers | answers per month | up | performance | output_count | productivity_time | worker | the average number of answers posted per user per month | p. 83 ✓ “Volume: the average number of questions or answers posted per user per month.” |
-| out_a_len | Average answer length | characters | neutral | performance | other | other | output | the average length of answers in characters | p. 83 ✓ “Length: the average length of questions or answers in characters.” |
+| O1 | Brier score | score | down | performance | other | productivity_quality | output | calculated mean squared error of predicted probabilities against binary outcomes | p. 28 ✓ “we evaluate performance using the Brier score, a standard metric for probabilistic predictions.” |
+| O2 | log-completion time | log-seconds | down | performance | duration | productivity_time | worker | duration to submit the story | p. 49 ✓ “Completion times were natural-log transformed prior to analysis to correct positive skew and stabilize variance.” |
+| O3 | story quality | points | up | performance | rating | productivity_quality | output | evaluated by a fine-tuned LLM judge on a 0-100 scale | p. 49 ✓ “Story quality was evaluated using an LLM-as-a-judge [56–58]. Stories were assigned scalar scores on a 0–100 scale” |
+| O4 | semantic diversity | cosine distance | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | mean pairwise cosine distance between story embeddings | p. 58 ✓ “We operationalized semantic diversity using high-dimensional sentence embeddings.” |
+| O5 | average monthly questions | questions per month | up | behaviour |  | productivity_time | worker | count of questions posted per user per month | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| O6 | average monthly answers | answers per month | up | behaviour |  | productivity_time | worker | count of answers posted per user per month | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| O7 | average question length | characters | neutral | performance | other | other | worker | average number of characters per question | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| O8 | average answer length | characters | neutral | performance | other | other | worker | average number of characters per answer | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_model | T1 | T1 vs C | out_brier | full sample |  | ai_vs_ai |  | Table 1.4 | In Forecasting the outcome of prediction markets, GPT-5 versus GPT-4o on Brier score, for full sample | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.” |
-| est_s1_strat | T1 | T2 vs C2 | out_brier | full sample |  | ai_variant |  | Table 1.4 | In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for full sample | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.” |
-| est_s1_ctx | T1 | T3 vs C3 | out_brier | full sample |  | ai_variant |  | Table 1.4 | In Forecasting the outcome of prediction markets, Without context snapshots versus With context snapshots on Brier score, for full sample | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.” |
-| est_s1_interaction | T1 | T2 vs C2 | out_brier | GPT-5 vs GPT-4o |  | interaction |  | Table 1.4 | In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for GPT-5 vs GPT-4o | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.” |
-| est_s1_strat_gpt4o | T1 | C2 vs T2 | out_brier | GPT-4o |  | ai_variant |  | Table 1.5 | In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-4o | p. 37 ✓ “Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)...” |
-| est_s1_strat_gpt5 | T1 | C2 vs T2 | out_brier | GPT-5 |  | ai_variant |  | Table 1.5 | In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-5 | p. 37 ✓ “Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)...” |
-| est_s1_ensemble | T2 | T4 vs C4 | out_brier | full sample |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for full sample | p. 31 ✓ “Ensembling three context snapshots yielded negligible improvement in mean Brier scores compared to using a single snapshot” |
-| est_s1_ens_sports | T2 | T4 vs C4 | out_brier | Sports domain |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Sports domain | p. 31 ✓ “Results varied across domains. In Sports, the difference was negligible (0.195 vs. 0.196).” |
-| est_s1_ens_politics | T2 | T4 vs C4 | out_brier | Politics domain |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Politics domain | p. 31 ✓ “In Politics, ensembling reduced the mean Brier score from 0.098 to 0.078” |
-| est_s1_ens_econ | T2 | T4 vs C4 | out_brier | Economics domain |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Economics domain | p. 31 ✓ “A similar pattern was observed in Economics, where the mean Brier score decreased” |
-| est_s1_ens_ent | T2 | T4 vs C4 | out_brier | Entertainment domain |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Entertainment domain | p. 31 ✓ “In Entertainment, ensembling slightly increased the mean Brier score” |
-| est_s1_ens_other | T2 | T4 vs C4 | out_brier | Other domains |  | ai_variant |  |  | In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Other domains | p. 31 ✓ “The largest improvement was observed in the remaining domains, where the mean Brier score decreased” |
-| est_s2_time_rev2 | T3 | T5 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Revision (GPT-2) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_sel2 | T3 | T6 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Selection (GPT-2) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_comp2 | T3 | T7 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Computer (GPT-2) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_rev2 | T3 | T5 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Revision (GPT-2) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_sel2 | T3 | T6 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Selection (GPT-2) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_comp2 | T3 | T7 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Computer (GPT-2) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_rev3 | T3 | T8 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Revision (GPT-3) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_sel3 | T3 | T9 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Selection (GPT-3) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_comp3 | T3 | T10 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Computer (GPT-3) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_rev3 | T3 | T8 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Revision (GPT-3) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_sel3 | T3 | T9 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Selection (GPT-3) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_comp3 | T3 | T10 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Computer (GPT-3) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_rev4 | T3 | T11 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Revision (GPT-4) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_sel4 | T3 | T12 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Selection (GPT-4) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_comp4 | T3 | T13 vs C5 | out_time | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.7 | In Writing a short romance story, Computer (GPT-4) versus Writing on Completion time, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_rev4 | T3 | T11 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Revision (GPT-4) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_sel4 | T3 | T12 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Selection (GPT-4) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_qual_comp4 | T3 | T13 vs C5 | out_quality | full sample |  | ai_vs_no_ai |  | Table 2.4, Table 2.8 | In Writing a short romance story, Computer (GPT-4) versus Writing on Story quality, for full sample | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
-| est_s2_time_rev2_sel2 | T3 | T5 vs T6 | out_time | full sample |  | ai_variant |  |  | In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_rev2_comp2 | T3 | T5 vs T7 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_sel2_comp2 | T3 | T6 vs T7 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_rev2_sel2 | T3 | T5 vs T6 | out_quality | full sample |  | ai_variant |  |  | In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_rev2_comp2 | T3 | T5 vs T7 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_sel2_comp2 | T3 | T6 vs T7 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_rev3_sel3 | T3 | T8 vs T9 | out_time | full sample |  | ai_variant |  |  | In Writing a short romance story, Revision (GPT-3) versus Selection (GPT-3) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_rev3_comp3 | T3 | T8 vs T10 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_sel3_comp3 | T3 | T9 vs T10 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_sel3_rev3 | T3 | T9 vs T8 | out_quality | full sample |  | ai_variant |  |  | In Writing a short romance story, Selection (GPT-3) versus Revision (GPT-3) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_rev3_comp3 | T3 | T8 vs T10 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_sel3_comp3 | T3 | T9 vs T10 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_rev4_sel4 | T3 | T11 vs T12 | out_time | full sample |  | ai_variant |  |  | In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_rev4_comp4 | T3 | T11 vs T13 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_time_sel4_comp4 | T3 | T12 vs T13 | out_time | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Completion time, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_rev4_sel4 | T3 | T11 vs T12 | out_quality | full sample |  | ai_variant |  |  | In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_rev4_comp4 | T3 | T11 vs T13 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_qual_sel4_comp4 | T3 | T12 vs T13 | out_quality | full sample |  | human_ai_vs_ai |  |  | In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Story quality, for full sample | p. 50 ✓ “To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons” |
-| est_s2_div_rev4_write | T3 | T11 vs C5 | out_diversity | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Writing a short romance story, Revision (GPT-4) versus Writing on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s2_div_sel4_write | T3 | T12 vs C5 | out_diversity | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Writing a short romance story, Selection (GPT-4) versus Writing on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s2_div_comp4_write | T3 | T13 vs C5 | out_diversity | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Writing a short romance story, Computer (GPT-4) versus Writing on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s2_div_rev4_sel4 | T3 | T11 vs T12 | out_diversity | full sample |  | ai_variant |  | Figure 2.5 | In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s2_div_rev4_comp4 | T3 | T11 vs T13 | out_diversity | full sample |  | human_ai_vs_ai |  | Figure 2.5 | In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s2_div_comp4_sel4 | T3 | T13 vs T12 | out_diversity | full sample |  | human_ai_vs_ai |  | Figure 2.5 | In Writing a short romance story, Computer (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample | p. 58 ✓ “We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests” |
-| est_s3_qvol_b1_disciplined | T4 | T14 vs C6 | out_q_vol | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Disciplined Users | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_disciplined | T4 | T14 vs C6 | out_q_vol | Disciplined Users vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Disciplined Users vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_steadfast | T4 | T14 vs C6 | out_q_vol | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Steadfast Contributors | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_steadfast | T4 | T14 vs C6 | out_q_vol | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Steadfast Contributors vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_solution | T4 | T14 vs C6 | out_q_vol | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Solution Seekers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_solution | T4 | T14 vs C6 | out_q_vol | Solution Seekers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Solution Seekers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_thread | T4 | T14 vs C6 | out_q_vol | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Thread Revivers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_thread | T4 | T14 vs C6 | out_q_vol | Thread Revivers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Thread Revivers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_lowfeed | T4 | T14 vs C6 | out_q_vol | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Low-Feedback Answerers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_lowfeed | T4 | T14 vs C6 | out_q_vol | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Low-Feedback Answerers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_postret | T4 | T14 vs C6 | out_q_vol | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Post Retractors | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_postret | T4 | T14 vs C6 | out_q_vol | Post Retractors vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Post Retractors vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_viral | T4 | T14 vs C6 | out_q_vol | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Viral Askers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_viral | T4 | T14 vs C6 | out_q_vol | Viral Askers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Viral Askers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_expert | T4 | T14 vs C6 | out_q_vol | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Expert Answerers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_expert | T4 | T14 vs C6 | out_q_vol | Expert Answerers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Expert Answerers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b1_peak | T4 | T14 vs C6 | out_q_vol | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Peak Performers | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qvol_b2_peak | T4 | T14 vs C6 | out_q_vol | Peak Performers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Peak Performers vs matched reference group | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
-| est_s3_qlen_b1_disciplined | T4 | T14 vs C6 | out_q_len | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Disciplined Users | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_disciplined | T4 | T14 vs C6 | out_q_len | Disciplined Users vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Disciplined Users vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_steadfast | T4 | T14 vs C6 | out_q_len | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Steadfast Contributors | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_steadfast | T4 | T14 vs C6 | out_q_len | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Steadfast Contributors vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_solution | T4 | T14 vs C6 | out_q_len | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Solution Seekers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_solution | T4 | T14 vs C6 | out_q_len | Solution Seekers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Solution Seekers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_thread | T4 | T14 vs C6 | out_q_len | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Thread Revivers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_thread | T4 | T14 vs C6 | out_q_len | Thread Revivers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Thread Revivers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_lowfeed | T4 | T14 vs C6 | out_q_len | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Low-Feedback Answerers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_lowfeed | T4 | T14 vs C6 | out_q_len | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Low-Feedback Answerers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_postret | T4 | T14 vs C6 | out_q_len | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Post Retractors | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_postret | T4 | T14 vs C6 | out_q_len | Post Retractors vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Post Retractors vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_viral | T4 | T14 vs C6 | out_q_len | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Viral Askers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_viral | T4 | T14 vs C6 | out_q_len | Viral Askers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Viral Askers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_expert | T4 | T14 vs C6 | out_q_len | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Expert Answerers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_expert | T4 | T14 vs C6 | out_q_len | Expert Answerers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Expert Answerers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b1_peak | T4 | T14 vs C6 | out_q_len | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Peak Performers | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_qlen_b2_peak | T4 | T14 vs C6 | out_q_len | Peak Performers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Peak Performers vs matched reference group | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
-| est_s3_avol_b1_disciplined | T4 | T14 vs C6 | out_a_vol | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Disciplined Users | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_disciplined | T4 | T14 vs C6 | out_a_vol | Disciplined Users vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Disciplined Users vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_steadfast | T4 | T14 vs C6 | out_a_vol | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Steadfast Contributors | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_steadfast | T4 | T14 vs C6 | out_a_vol | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Steadfast Contributors vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_solution | T4 | T14 vs C6 | out_a_vol | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Solution Seekers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_solution | T4 | T14 vs C6 | out_a_vol | Solution Seekers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Solution Seekers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_thread | T4 | T14 vs C6 | out_a_vol | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Thread Revivers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_thread | T4 | T14 vs C6 | out_a_vol | Thread Revivers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Thread Revivers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_lowfeed | T4 | T14 vs C6 | out_a_vol | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Low-Feedback Answerers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_lowfeed | T4 | T14 vs C6 | out_a_vol | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Low-Feedback Answerers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_postret | T4 | T14 vs C6 | out_a_vol | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Post Retractors | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_postret | T4 | T14 vs C6 | out_a_vol | Post Retractors vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Post Retractors vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_viral | T4 | T14 vs C6 | out_a_vol | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Viral Askers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_viral | T4 | T14 vs C6 | out_a_vol | Viral Askers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Viral Askers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_expert | T4 | T14 vs C6 | out_a_vol | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Expert Answerers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_expert | T4 | T14 vs C6 | out_a_vol | Expert Answerers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Expert Answerers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b1_peak | T4 | T14 vs C6 | out_a_vol | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Peak Performers | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_avol_b2_peak | T4 | T14 vs C6 | out_a_vol | Peak Performers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Peak Performers vs matched reference group | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
-| est_s3_alen_b1_disciplined | T4 | T14 vs C6 | out_a_len | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Disciplined Users | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_disciplined | T4 | T14 vs C6 | out_a_len | Disciplined Users vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Disciplined Users vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_steadfast | T4 | T14 vs C6 | out_a_len | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Steadfast Contributors | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_steadfast | T4 | T14 vs C6 | out_a_len | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Steadfast Contributors vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_solution | T4 | T14 vs C6 | out_a_len | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Solution Seekers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_solution | T4 | T14 vs C6 | out_a_len | Solution Seekers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Solution Seekers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_thread | T4 | T14 vs C6 | out_a_len | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Thread Revivers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_thread | T4 | T14 vs C6 | out_a_len | Thread Revivers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Thread Revivers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_lowfeed | T4 | T14 vs C6 | out_a_len | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Low-Feedback Answerers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_lowfeed | T4 | T14 vs C6 | out_a_len | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Low-Feedback Answerers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_postret | T4 | T14 vs C6 | out_a_len | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Post Retractors | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_postret | T4 | T14 vs C6 | out_a_len | Post Retractors vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Post Retractors vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_viral | T4 | T14 vs C6 | out_a_len | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Viral Askers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_viral | T4 | T14 vs C6 | out_a_len | Viral Askers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Viral Askers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_expert | T4 | T14 vs C6 | out_a_len | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Expert Answerers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_expert | T4 | T14 vs C6 | out_a_len | Expert Answerers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Expert Answerers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b1_peak | T4 | T14 vs C6 | out_a_len | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Peak Performers | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
-| est_s3_alen_b2_peak | T4 | T14 vs C6 | out_a_len | Peak Performers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Peak Performers vs matched reference group | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_variant |  | Table 1.5 | In Prompt Granularity Prediction, Event-level prompting GPT-4o versus Market-level prompting GPT-4o on Brier score. | p. 37 ✓ “Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)” |
+| E2 | T1 | T2 vs C2 | O1 | full sample |  | ai_variant |  | Table 1.5 | In Prompt Granularity Prediction, Event-level prompting GPT-5 versus Market-level prompting GPT-5 on Brier score. | p. 37 ✓ “Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)” |
+| E3 | T1 | T3 vs C3 | O1 | full sample |  | ai_variant |  | Table 1.4 | In Prompt Granularity Prediction, Without context snapshots versus With context snapshots on Brier score. | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot” |
+| E4 | T1 | T4 vs C4 | O1 | full sample |  | ai_vs_ai |  | Table 1.4 | In Prompt Granularity Prediction, GPT-5 model versus GPT-4o model on Brier score. | p. 36 ✓ “Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot” |
+| E5 | T2 | T5 vs C5 | O1 | full sample |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score. | p. 31 ✓ “Figure 1.3: Mean Brier scores by condition and domain” |
+| E6 | T2 | T5 vs C5 | O1 | Sports |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Sports. | p. 31 ✓ “In Sports, the difference was negligible (0.195 vs. 0.196).” |
+| E7 | T2 | T5 vs C5 | O1 | Politics |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Politics. | p. 31 ✓ “In Politics, ensembling reduced the mean Brier score from 0.098 to 0.078” |
+| E8 | T2 | T5 vs C5 | O1 | Economics |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Economics. | p. 31 ✓ “A similar pattern was observed in Economics, where the mean Brier score decreased from 0.110 to 0.095” |
+| E9 | T2 | T5 vs C5 | O1 | Entertainment |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Entertainment. | p. 31 ✓ “In Entertainment, ensembling slightly increased the mean Brier score from 0.208 to 0.222” |
+| E10 | T2 | T5 vs C5 | O1 | Other |  | dose |  | Figure 1.3 | In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Other. | p. 31 ✓ “The largest improvement was observed in the remaining domains, where the mean Brier score decreased from 0.238 to 0.205” |
+| E11 | T3 | T6 vs C6 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E12 | T3 | T7 vs C6 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E13 | T3 | T8 vs C6 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E14 | T3 | T6 vs T7 | O2 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-2) versus Selection (GPT-2) on log-completion time. | p. 56 ✓ “Revision was significantly slower than Selection (p < .001) and Computer (p < .001).” |
+| E15 | T3 | T6 vs T8 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-2) versus Computer (GPT-2) on log-completion time. | p. 56 ✓ “Revision was significantly slower than Selection (p < .001) and Computer (p < .001).” |
+| E16 | T3 | T7 vs T8 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-2) versus Computer (GPT-2) on log-completion time. | p. 56 ✓ “Selection was significantly slower than Computer (p < .001).” |
+| E17 | T3 | T6 vs C6 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-2) versus Writing (GPT-2 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E18 | T3 | T7 vs C6 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-2) versus Writing (GPT-2 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E19 | T3 | T8 vs C6 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-2) versus Writing (GPT-2 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E20 | T3 | T6 vs T7 | O3 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-2) versus Selection (GPT-2) on story quality. | p. 56 ✓ “Revision outperformed Selection (p < .001) and Computer (p < .05).” |
+| E21 | T3 | T6 vs T8 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-2) versus Computer (GPT-2) on story quality. | p. 56 ✓ “Revision outperformed Selection (p < .001) and Computer (p < .05).” |
+| E22 | T3 | T7 vs T8 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-2) versus Computer (GPT-2) on story quality. | p. 56 ✓ “Selection and Computer did not differ significantly.” |
+| E23 | T3 | T9 vs C7 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E24 | T3 | T10 vs C7 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E25 | T3 | T11 vs C7 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E26 | T3 | T9 vs T10 | O2 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-3) versus Selection (GPT-3) on log-completion time. | p. 57 ✓ “Revision was significantly slower than Selection (p < .001) and Computer (p < .001).” |
+| E27 | T3 | T9 vs T11 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-3) versus Computer (GPT-3) on log-completion time. | p. 57 ✓ “Revision was significantly slower than Selection (p < .001) and Computer (p < .001).” |
+| E28 | T3 | T10 vs T11 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-3) versus Computer (GPT-3) on log-completion time. | p. 57 ✓ “Selection was significantly slower than Computer (p < .001).” |
+| E29 | T3 | T9 vs C7 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-3) versus Writing (GPT-3 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E30 | T3 | T10 vs C7 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-3) versus Writing (GPT-3 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E31 | T3 | T11 vs C7 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-3) versus Writing (GPT-3 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E32 | T3 | T9 vs T10 | O3 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-3) versus Selection (GPT-3) on story quality. | p. 57 ✓ “Selection also outperformed Revision (p < .01) and Computer (p < .01).” |
+| E33 | T3 | T9 vs T11 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-3) versus Computer (GPT-3) on story quality. | p. 57 ✓ “Revision outperformed Computer (p < .05).” |
+| E34 | T3 | T10 vs T11 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-3) versus Computer (GPT-3) on story quality. | p. 57 ✓ “Selection also outperformed Revision (p < .01) and Computer (p < .01).” |
+| E35 | T3 | T12 vs C8 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E36 | T3 | T13 vs C8 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E37 | T3 | T14 vs C8 | O2 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E38 | T3 | T12 vs T13 | O2 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on log-completion time. | p. 57 ✓ “Revision was slower than Selection (p < .001) and Computer (p < .001)” |
+| E39 | T3 | T12 vs T14 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on log-completion time. | p. 57 ✓ “Revision was slower than Selection (p < .001) and Computer (p < .001)” |
+| E40 | T3 | T13 vs T14 | O2 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on log-completion time. | p. 57 ✓ “and Selection was slower than Computer (p < .001).” |
+| E41 | T3 | T12 vs C8 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E42 | T3 | T13 vs C8 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E43 | T3 | T14 vs C8 | O3 | full sample |  | ai_vs_no_ai |  | Table 2.4, Figure 2.4 | In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on story quality. | p. 57 ✓ “Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.” |
+| E44 | T3 | T12 vs T13 | O3 | full sample |  | ai_variant |  |  | In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on story quality. | p. 58 ✓ “Revision, Selection, and Computer did not differ significantly from one another (p > .05 for all pairwise comparisons).” |
+| E45 | T3 | T12 vs T14 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on story quality. | p. 58 ✓ “Revision, Selection, and Computer did not differ significantly from one another (p > .05 for all pairwise comparisons).” |
+| E46 | T3 | T13 vs T14 | O3 | full sample |  | human_ai_vs_ai |  |  | In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on story quality. | p. 58 ✓ “Revision, Selection, and Computer did not differ significantly from one another (p > .05 for all pairwise comparisons).” |
+| E47 | T3 | T12 vs C8 | O4 | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity. | p. 58 ✓ “Figure 2.5: Story Diversity by Condition for GPT-4” |
+| E48 | T3 | T13 vs C8 | O4 | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity. | p. 58 ✓ “Figure 2.5: Story Diversity by Condition for GPT-4” |
+| E49 | T3 | T14 vs C8 | O4 | full sample |  | ai_vs_no_ai |  | Figure 2.5 | In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity. | p. 58 ✓ “Figure 2.5: Story Diversity by Condition for GPT-4” |
+| E50 | T3 | T12 vs T13 | O4 | full sample |  | ai_variant |  | Figure 2.5 | In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on semantic diversity. | p. 59 ✓ “Revision was significantly less diverse than both Selection (p = .021) and Computer (p = .013)” |
+| E51 | T3 | T12 vs T14 | O4 | full sample |  | human_ai_vs_ai |  | Figure 2.5 | In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on semantic diversity. | p. 59 ✓ “Revision was significantly less diverse than both Selection (p = .021) and Computer (p = .013)” |
+| E52 | T3 | T13 vs T14 | O4 | full sample |  | human_ai_vs_ai |  | Figure 2.5 | In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on semantic diversity. | p. 59 ✓ “while the difference between Computer and Selection was not statistically significant” |
+| E_T4_O5_C1_Ref | T4 | T15 vs C9 | O5 | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Disciplined Users. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C1_Int | T4 | T15 vs C9 | O5 | Disciplined Users vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Disciplined Users vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C2_Ref | T4 | T15 vs C9 | O5 | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Steadfast Contributors. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C2_Int | T4 | T15 vs C9 | O5 | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Steadfast Contributors vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C3_Ref | T4 | T15 vs C9 | O5 | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Solution Seekers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C3_Int | T4 | T15 vs C9 | O5 | Solution Seekers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Solution Seekers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C4_Ref | T4 | T15 vs C9 | O5 | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Thread Revivers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C4_Int | T4 | T15 vs C9 | O5 | Thread Revivers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Thread Revivers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C5_Ref | T4 | T15 vs C9 | O5 | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Low-Feedback Answerers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C5_Int | T4 | T15 vs C9 | O5 | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Low-Feedback Answerers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C6_Ref | T4 | T15 vs C9 | O5 | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Post Retractors. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C6_Int | T4 | T15 vs C9 | O5 | Post Retractors vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Post Retractors vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C7_Ref | T4 | T15 vs C9 | O5 | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Viral Askers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C7_Int | T4 | T15 vs C9 | O5 | Viral Askers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Viral Askers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C8_Ref | T4 | T15 vs C9 | O5 | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Expert Answerers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C8_Int | T4 | T15 vs C9 | O5 | Expert Answerers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Expert Answerers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C9_Ref | T4 | T15 vs C9 | O5 | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Peak Performers. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O5_C9_Int | T4 | T15 vs C9 | O5 | Peak Performers vs matched reference group |  | interaction |  | Table 3.5 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Peak Performers vs matched reference group. | p. 87 ✓ “Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions” |
+| E_T4_O7_C1_Ref | T4 | T15 vs C9 | O7 | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Disciplined Users. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C1_Int | T4 | T15 vs C9 | O7 | Disciplined Users vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Disciplined Users vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C2_Ref | T4 | T15 vs C9 | O7 | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Steadfast Contributors. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C2_Int | T4 | T15 vs C9 | O7 | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Steadfast Contributors vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C3_Ref | T4 | T15 vs C9 | O7 | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Solution Seekers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C3_Int | T4 | T15 vs C9 | O7 | Solution Seekers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Solution Seekers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C4_Ref | T4 | T15 vs C9 | O7 | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Thread Revivers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C4_Int | T4 | T15 vs C9 | O7 | Thread Revivers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Thread Revivers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C5_Ref | T4 | T15 vs C9 | O7 | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Low-Feedback Answerers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C5_Int | T4 | T15 vs C9 | O7 | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Low-Feedback Answerers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C6_Ref | T4 | T15 vs C9 | O7 | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Post Retractors. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C6_Int | T4 | T15 vs C9 | O7 | Post Retractors vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Post Retractors vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C7_Ref | T4 | T15 vs C9 | O7 | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Viral Askers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C7_Int | T4 | T15 vs C9 | O7 | Viral Askers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Viral Askers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C8_Ref | T4 | T15 vs C9 | O7 | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Expert Answerers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C8_Int | T4 | T15 vs C9 | O7 | Expert Answerers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Expert Answerers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C9_Ref | T4 | T15 vs C9 | O7 | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Peak Performers. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O7_C9_Int | T4 | T15 vs C9 | O7 | Peak Performers vs matched reference group |  | interaction |  | Table 3.6 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Peak Performers vs matched reference group. | p. 87 ✓ “Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)” |
+| E_T4_O6_C1_Ref | T4 | T15 vs C9 | O6 | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Disciplined Users. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C1_Int | T4 | T15 vs C9 | O6 | Disciplined Users vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Disciplined Users vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C2_Ref | T4 | T15 vs C9 | O6 | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Steadfast Contributors. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C2_Int | T4 | T15 vs C9 | O6 | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Steadfast Contributors vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C3_Ref | T4 | T15 vs C9 | O6 | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Solution Seekers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C3_Int | T4 | T15 vs C9 | O6 | Solution Seekers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Solution Seekers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C4_Ref | T4 | T15 vs C9 | O6 | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Thread Revivers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C4_Int | T4 | T15 vs C9 | O6 | Thread Revivers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Thread Revivers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C5_Ref | T4 | T15 vs C9 | O6 | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Low-Feedback Answerers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C5_Int | T4 | T15 vs C9 | O6 | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Low-Feedback Answerers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C6_Ref | T4 | T15 vs C9 | O6 | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Post Retractors. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C6_Int | T4 | T15 vs C9 | O6 | Post Retractors vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Post Retractors vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C7_Ref | T4 | T15 vs C9 | O6 | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Viral Askers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C7_Int | T4 | T15 vs C9 | O6 | Viral Askers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Viral Askers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C8_Ref | T4 | T15 vs C9 | O6 | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Expert Answerers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C8_Int | T4 | T15 vs C9 | O6 | Expert Answerers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Expert Answerers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C9_Ref | T4 | T15 vs C9 | O6 | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Peak Performers. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O6_C9_Int | T4 | T15 vs C9 | O6 | Peak Performers vs matched reference group |  | interaction |  | Table 3.7 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Peak Performers vs matched reference group. | p. 89 ✓ “Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers” |
+| E_T4_O8_C1_Ref | T4 | T15 vs C9 | O8 | matched reference group for Disciplined Users |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Disciplined Users. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C1_Int | T4 | T15 vs C9 | O8 | Disciplined Users vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Disciplined Users vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C2_Ref | T4 | T15 vs C9 | O8 | matched reference group for Steadfast Contributors |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Steadfast Contributors. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C2_Int | T4 | T15 vs C9 | O8 | Steadfast Contributors vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Steadfast Contributors vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C3_Ref | T4 | T15 vs C9 | O8 | matched reference group for Solution Seekers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Solution Seekers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C3_Int | T4 | T15 vs C9 | O8 | Solution Seekers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Solution Seekers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C4_Ref | T4 | T15 vs C9 | O8 | matched reference group for Thread Revivers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Thread Revivers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C4_Int | T4 | T15 vs C9 | O8 | Thread Revivers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Thread Revivers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C5_Ref | T4 | T15 vs C9 | O8 | matched reference group for Low-Feedback Answerers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Low-Feedback Answerers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C5_Int | T4 | T15 vs C9 | O8 | Low-Feedback Answerers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Low-Feedback Answerers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C6_Ref | T4 | T15 vs C9 | O8 | matched reference group for Post Retractors |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Post Retractors. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C6_Int | T4 | T15 vs C9 | O8 | Post Retractors vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Post Retractors vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C7_Ref | T4 | T15 vs C9 | O8 | matched reference group for Viral Askers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Viral Askers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C7_Int | T4 | T15 vs C9 | O8 | Viral Askers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Viral Askers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C8_Ref | T4 | T15 vs C9 | O8 | matched reference group for Expert Answerers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Expert Answerers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C8_Int | T4 | T15 vs C9 | O8 | Expert Answerers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Expert Answerers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C9_Ref | T4 | T15 vs C9 | O8 | matched reference group for Peak Performers |  | pre_vs_post |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Peak Performers. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
+| E_T4_O8_C9_Int | T4 | T15 vs C9 | O8 | Peak Performers vs matched reference group |  | interaction |  | Table 3.8 | In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Peak Performers vs matched reference group. | p. 89 ✓ “Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)” |
 
 ## b. The exhibits as printed
 
@@ -735,7 +737,7 @@ Heatmap of badge attainment proportions by user cluster.
 
 ### Numbers stated in the text
 
-- p. 15 ✓ “We instantiate this pipeline on a collection of 534 forecasting events sourced from Kalshi, a leading prediction market, and context snapshots collected using the” — Event and snapshot sample size.
+- p. 7 ✓ “We instantiate this pipeline on a collection of 534 forecasting events sourced from Kalshi, a leading prediction market, and context snapshots collected using the search-integrated language model.” — Event and snapshot sample size.
 - p. 7 ✓ “The earliest context snapshot in our instantiation was taken on July 21, 2025, which falls after the knowledge cutoff of GPT-5 (September 30, 2024) and other contemporaneous frontier LLMs.” — Dates related to data collection.
 - p. 25 ✓ “On average, we obtained 3.996 summaries per event per date.” — Average summaries collected.
 - p. 25 ✓ “In total, 4,260 frozen context snapshots were collected, allowing for backtesting across 534 resolved events.” — Total snapshots and events.
@@ -799,1032 +801,1073 @@ Heatmap of badge attainment proportions by user cluster.
 
 ## c. The estimates mapped to the estimands
 
-### est_s1_model — In Forecasting the outcome of prediction markets, GPT-5 versus GPT-4o on Brier score, for full sample
+### E1 — In Prompt Granularity Prediction, Event-level prompting GPT-4o versus Market-level prompting GPT-4o on Brier score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_model_main | main | Table 1.4, col Coefficient, row Model | Mixed-effects regression with random intercepts by market |  |  |  |  |  |  | 13352 | -0.016*** | -0.016 | regression_coefficient | score | 0.003 |  |  | <.001 | z = -5.54 | market | p. 36 ✓ “Model \| -0.016*** \| 0.003 \| -5.54 \| <.001” |  |
+| E1_main | main | Table 1.5, col Estimate, row GPT-4o | Pairwise contrast (event-level vs. market-level) based on estimated marginal means from mixed-effects regression |  |  |  |  |  |  | 13352 | −0.018 | -0.018 | regression_coefficient | Brier score | 0.003 |  |  | < .001 | −5.68 |  | p. 37 ✓ “−0.018” | p. 37 ✓ “For GPT-4o, event-level prompting statistically significantly outperforms market-level prompting, reducing Brier scores by approximately 0.018 (SE = 0.003, z = −5.68, p < .001).” |
 
-*Why est_s1_model_main is the main estimate:* Main regression table in text.
+*Why E1_main is the main estimate:* Main results table contrasting prompting strategies by model.
 
-### est_s1_strat — In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_strat_main | main | Table 1.4, col Coefficient, row Strategy | Mixed-effects regression with random intercepts by market |  |  |  |  |  |  | 13352 | 0.018*** | 0.018 | regression_coefficient | score | 0.003 |  |  | <.001 | z = 6.43 | market | p. 36 ✓ “Strategy \| 0.018*** \| 0.003 \| 6.43 \| <.001” |  |
-
-*Why est_s1_strat_main is the main estimate:* Main regression table in text.
-
-### est_s1_ctx — In Forecasting the outcome of prediction markets, Without context snapshots versus With context snapshots on Brier score, for full sample
+### E2 — In Prompt Granularity Prediction, Event-level prompting GPT-5 versus Market-level prompting GPT-5 on Brier score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ctx_main | main | Table 1.4, col Coefficient, row Context | Mixed-effects regression with random intercepts by market |  |  |  |  |  |  | 13352 | 0.019*** | 0.019 | regression_coefficient | score | 0.002 |  |  | <.001 | z = 9.64 | market | p. 36 ✓ “Context \| 0.019*** \| 0.002 \| 9.64 \| <.001” |  |
+| E2_main | main | Table 1.5, col Estimate, row GPT-5 | Pairwise contrast (event-level vs. market-level) based on estimated marginal means from mixed-effects regression |  |  |  |  |  |  | 13352 | −0.003 | -0.003 | regression_coefficient | Brier score | 0.003 |  |  | .422 | −0.80 |  | p. 37 ✓ “−0.003” | p. 37 ✓ “In contrast, for GPT-5, the difference between event-level and market-level prompting is statistically nonsignificant (estimate = −0.003, SE = 0.003, z = −0.80, p = .422).” |
 
-*Why est_s1_ctx_main is the main estimate:* Main regression table in text.
+*Why E2_main is the main estimate:* Main results table contrasting prompting strategies by model.
 
-### est_s1_interaction — In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for GPT-5 vs GPT-4o
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_interaction_main | main | Table 1.4, col Coefficient, row Model×Strategy | Mixed-effects regression with random intercepts by market |  |  |  |  |  |  | 13352 | -0.016*** | -0.016 | interaction | score | 0.004 |  |  | <.001 | z = -3.95 | market | p. 36 ✓ “Model×Strategy \| -0.016*** \| 0.004 \| -3.95 \| <.001” |  |
-
-*Why est_s1_interaction_main is the main estimate:* Main regression table in text.
-
-### est_s1_strat_gpt4o — In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-4o
+### E3 — In Prompt Granularity Prediction, Without context snapshots versus With context snapshots on Brier score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_strat_gpt4o_main | main | Table 1.5, col Estimate, row GPT-4o | Pairwise contrasts based on estimated marginal means |  |  |  |  |  |  |  | −0.018 | -0.018 | mean_difference | score | 0.003 |  |  | < .001 | z = −5.68 |  | p. 37 ✓ “GPT-4o \| Event−Market \| −0.018 \| 0.003 \| −5.68 \| < .001” |  |
+| E3_main | main | Table 1.4, col Coefficient, row Context | Mixed-effects regression of Brier score with random intercepts by market |  | 0.184 |  |  |  |  | 13352 | 0.019*** | 0.019 | regression_coefficient | Brier score | 0.002 |  |  | <.001 | 9.64 |  | p. 36 ✓ “0.019***” | p. 29 ✓ “The regression results indicate that removing snapshots increases Brier scores by approximately 0.019 on average (p < 0.001), holding model and prompting strategy constant.” |
 
-*Why est_s1_strat_gpt4o_main is the main estimate:* Main table for pairwise contrasts.
+*Why E3_main is the main estimate:* Main results table for prompt granularity and context.
 
-### est_s1_strat_gpt5 — In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-5
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_strat_gpt5_main | main | Table 1.5, col Estimate, row GPT-5 | Pairwise contrasts based on estimated marginal means |  |  |  |  |  |  |  | −0.003 | -0.003 | mean_difference | score | 0.003 |  |  | .422 | z = −0.80 |  | p. 37 ✓ “GPT-5 \| Event−Market \| −0.003 \| 0.003 \| −0.80 \| .422” |  |
-
-*Why est_s1_strat_gpt5_main is the main estimate:* Main table for pairwise contrasts.
-
-### est_s1_ensemble — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for full sample
+### E4 — In Prompt Granularity Prediction, GPT-5 model versus GPT-4o model on Brier score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ensemble_main | main | text | Means of Brier scores |  | 0.186 |  |  | 0.188 |  | 1082 |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “Ensembling three context snapshots yielded negligible improvement in mean Brier scores compared to using a single snapshot (0.188 vs. 0.186).” |  |
+| E4_main | main | Table 1.4, col Coefficient, row Model | Mixed-effects regression of Brier score with random intercepts by market |  | 0.184 |  |  |  |  | 13352 | -0.016*** | -0.016 | regression_coefficient | Brier score | 0.003 |  |  | <.001 | -5.54 |  | p. 36 ✓ “-0.016***” |  |
 
-*Why est_s1_ensemble_main is the main estimate:* Only estimate in text.
+*Why E4_main is the main estimate:* Main results table for prompt granularity and context.
 
-### est_s1_ens_sports — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Sports domain
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ens_sports_main | main | text | Means of Brier scores |  | 0.196 |  |  | 0.195 |  |  |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “In Sports, the difference was negligible (0.195 vs. 0.196).” |  |
-
-*Why est_s1_ens_sports_main is the main estimate:* Only estimate in text.
-
-### est_s1_ens_politics — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Politics domain
+### E5 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ens_politics_main | main | text | Means of Brier scores |  | 0.098 |  |  | 0.078 |  | 65 |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “In Politics, ensembling reduced the mean Brier score from 0.098 to 0.078, though this estimate is based on 65 questions.” |  |
+| E5_main | main | text | Comparison of mean Brier scores |  | 0.186 |  |  | 0.188 |  |  |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “Ensembling three context snapshots yielded negligible improvement in mean Brier scores compared to using a single snapshot (0.188 vs. 0.186).” |  |
 
-*Why est_s1_ens_politics_main is the main estimate:* Only estimate in text.
+*Why E5_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s1_ens_econ — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Economics domain
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ens_econ_main | main | text | Means of Brier scores |  | 0.11 |  |  | 0.095 |  | 43 |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “A similar pattern was observed in Economics, where the mean Brier score decreased from 0.110 to 0.095 across 43 questions.” |  |
-
-*Why est_s1_ens_econ_main is the main estimate:* Only estimate in text.
-
-### est_s1_ens_ent — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Entertainment domain
+### E6 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Sports.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ens_ent_main | main | text | Means of Brier scores |  | 0.208 |  |  | 0.222 |  | 27 |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “In Entertainment, ensembling slightly increased the mean Brier score from 0.208 to 0.222, based on a sample of 27 questions.” |  |
+| E6_main | main | text | Comparison of mean Brier scores |  | 0.196 |  |  | 0.195 |  |  |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “In Sports, the difference was negligible (0.195 vs. 0.196).” |  |
 
-*Why est_s1_ens_ent_main is the main estimate:* Only estimate in text.
+*Why E6_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s1_ens_other — In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Other domains
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s1_ens_other_main | main | text | Means of Brier scores |  | 0.238 |  |  | 0.205 |  | 60 |  |  | mean_difference | score |  |  |  |  |  |  | p. 31 ✓ “The largest improvement was observed in the remaining domains, where the mean Brier score decreased from 0.238 to 0.205 across 60 questions.” |  |
-
-*Why est_s1_ens_other_main is the main estimate:* Only estimate in text.
-
-### est_s2_time_rev2 — In Writing a short romance story, Revision (GPT-2) versus Writing on Completion time, for full sample
+### E7 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Politics.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_rev2_main | main | Table 2.4, col GPT-2 T, row Revision | Mixed-effects regression |  |  |  |  |  |  | 395 | −0.20** | -0.2 | regression_coefficient | log-seconds | 0.06 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
+| E7_main | main | text | Comparison of mean Brier scores |  | 0.098 |  |  | 0.078 |  | 65 |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “In Politics, ensembling reduced the mean Brier score from 0.098 to 0.078, though this estimate is based on 65 questions.” |  |
 
-*Why est_s2_time_rev2_main is the main estimate:* Main primary specification table.
+*Why E7_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s2_time_sel2 — In Writing a short romance story, Selection (GPT-2) versus Writing on Completion time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_sel2_main | main | Table 2.4, col GPT-2 T, row Selection | Mixed-effects regression |  |  |  |  |  |  | 395 | −0.83*** | -0.83 | regression_coefficient | log-seconds | 0.06 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
-
-*Why est_s2_time_sel2_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_comp2 — In Writing a short romance story, Computer (GPT-2) versus Writing on Completion time, for full sample
+### E8 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Economics.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_comp2_main | main | Table 2.4, col GPT-2 T, row Computer | Mixed-effects regression |  |  |  |  |  |  | 395 | −3.10*** | -3.1 | regression_coefficient | log-seconds | 0.34 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
+| E8_main | main | text | Comparison of mean Brier scores |  | 0.11 |  |  | 0.095 |  | 43 |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “A similar pattern was observed in Economics, where the mean Brier score decreased from 0.110 to 0.095 across 43 questions.” |  |
 
-*Why est_s2_time_comp2_main is the main estimate:* Main primary specification table.
+*Why E8_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s2_qual_rev2 — In Writing a short romance story, Revision (GPT-2) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_rev2_main | main | Table 2.4, col GPT-2 Q, row Revision | Mixed-effects regression |  |  |  |  |  |  | 395 | −27.08*** | -27.08 | regression_coefficient | score | 3.1 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
-
-*Why est_s2_qual_rev2_main is the main estimate:* Main primary specification table.
-
-### est_s2_qual_sel2 — In Writing a short romance story, Selection (GPT-2) versus Writing on Story quality, for full sample
+### E9 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Entertainment.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_sel2_main | main | Table 2.4, col GPT-2 Q, row Selection | Mixed-effects regression |  |  |  |  |  |  | 395 | −57.88*** | -57.88 | regression_coefficient | score | 3.1 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
+| E9_main | main | text | Comparison of mean Brier scores |  | 0.208 |  |  | 0.222 |  | 27 |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “In Entertainment, ensembling slightly increased the mean Brier score from 0.208 to 0.222, based on a sample of 27 questions.” |  |
 
-*Why est_s2_qual_sel2_main is the main estimate:* Main primary specification table.
+*Why E9_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s2_qual_comp2 — In Writing a short romance story, Computer (GPT-2) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_comp2_main | main | Table 2.4, col GPT-2 Q, row Computer | Mixed-effects regression |  |  |  |  |  |  | 395 | −57.88*** | -57.88 | regression_coefficient | score | 12.3 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
-
-*Why est_s2_qual_comp2_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_rev3 — In Writing a short romance story, Revision (GPT-3) versus Writing on Completion time, for full sample
+### E10 — In Context Ensemble Prediction, Three context snapshots versus Single context snapshot on Brier score, for Other.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_rev3_main | main | Table 2.4, col GPT-3 T, row Revision | Mixed-effects regression |  |  |  |  |  |  | 398 | −0.35*** | -0.35 | regression_coefficient | log-seconds | 0.07 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
+| E10_main | main | text | Comparison of mean Brier scores |  | 0.238 |  |  | 0.205 |  | 60 |  |  |  |  |  |  |  |  |  |  | p. 31 ✓ “The largest improvement was observed in the remaining domains, where the mean Brier score decreased from 0.238 to 0.205 across 60 questions.” |  |
 
-*Why est_s2_time_rev3_main is the main estimate:* Main primary specification table.
+*Why E10_main is the main estimate:* Sole estimate reported in the text.
 
-### est_s2_time_sel3 — In Writing a short romance story, Selection (GPT-3) versus Writing on Completion time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_sel3_main | main | Table 2.4, col GPT-3 T, row Selection | Mixed-effects regression |  |  |  |  |  |  | 398 | −1.11*** | -1.11 | regression_coefficient | log-seconds | 0.07 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
-
-*Why est_s2_time_sel3_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_comp3 — In Writing a short romance story, Computer (GPT-3) versus Writing on Completion time, for full sample
+### E11 — In Short Story Writing, Revision (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_comp3_main | main | Table 2.4, col GPT-3 T, row Computer | Mixed-effects regression |  |  |  |  |  |  | 398 | −5.74*** | -5.74 | regression_coefficient | log-seconds | 0.26 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
+| E11_main | main | Table 2.4, col GPT-2 T, row Revision | Mixed-effects regression of natural-log transformed time to completion |  | 6.45 |  |  |  |  | 395 | −0.20** | -0.2 | regression_coefficient | log points | 0.06 |  |  | ** |  |  | p. 57 ✓ “−0.20**” | p. 56 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.20, p < . 01), Selection (ˆβ2 = −0.83, p < . 001), and Computer (ˆβ3 = −3.10, p < . 001).” |
+| E11_rob1 | robustness | Table 2.7, panel GPT-2, col Statistical, row Revision | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.43 |  |  |  |  |  | −0.27*** | -0.27 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 67 ✓ “−0.27***” |  |
+| E11_rob2 | robustness | Table 2.7, panel GPT-2, col None, row Revision | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.34 |  |  |  |  |  | −0.19* | -0.19 | regression_coefficient | log points | 0.08 |  |  | * |  |  | p. 67 ✓ “−0.19*” |  |
 
-*Why est_s2_time_comp3_main is the main estimate:* Main primary specification table.
+*Why E11_main is the main estimate:* Main results table for log-completion time.
 
-### est_s2_qual_rev3 — In Writing a short romance story, Revision (GPT-3) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_rev3_main | main | Table 2.4, col GPT-3 Q, row Revision | Mixed-effects regression |  |  |  |  |  |  | 398 | −10.24* | -10.24 | regression_coefficient | score | 4.18 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
-
-*Why est_s2_qual_rev3_main is the main estimate:* Main primary specification table.
-
-### est_s2_qual_sel3 — In Writing a short romance story, Selection (GPT-3) versus Writing on Story quality, for full sample
+### E12 — In Short Story Writing, Selection (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_sel3_main | main | Table 2.4, col GPT-3 Q, row Selection | Mixed-effects regression |  |  |  |  |  |  | 398 | 4.80 | 4.8 | regression_coefficient | score | 4.18 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
+| E12_main | main | Table 2.4, col GPT-2 T, row Selection | Mixed-effects regression of natural-log transformed time to completion |  | 6.45 |  |  |  |  | 395 | −0.83*** | -0.83 | regression_coefficient | log points | 0.06 |  |  | *** |  |  | p. 57 ✓ “−0.83***” | p. 56 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.20, p < . 01), Selection (ˆβ2 = −0.83, p < . 001), and Computer (ˆβ3 = −3.10, p < . 001).” |
+| E12_rob1 | robustness | Table 2.7, panel GPT-2, col Statistical, row Selection | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.43 |  |  |  |  |  | −0.86*** | -0.86 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 67 ✓ “−0.86***” |  |
+| E12_rob2 | robustness | Table 2.7, panel GPT-2, col None, row Selection | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.34 |  |  |  |  |  | −0.80*** | -0.8 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−0.80***” |  |
 
-*Why est_s2_qual_sel3_main is the main estimate:* Main primary specification table.
+*Why E12_main is the main estimate:* Main results table for log-completion time.
 
-### est_s2_qual_comp3 — In Writing a short romance story, Computer (GPT-3) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_comp3_main | main | Table 2.4, col GPT-3 Q, row Computer | Mixed-effects regression |  |  |  |  |  |  | 398 | −45.13* | -45.13 | regression_coefficient | score | 12.04 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
-
-*Why est_s2_qual_comp3_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_rev4 — In Writing a short romance story, Revision (GPT-4) versus Writing on Completion time, for full sample
+### E13 — In Short Story Writing, Computer (GPT-2) versus Writing (GPT-2 assigned group) on log-completion time.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_rev4_main | main | Table 2.4, col GPT-4 T, row Revision | Mixed-effects regression |  |  |  |  |  |  | 368 | −0.76*** | -0.76 | regression_coefficient | log-seconds | 0.08 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
+| E13_main | main | Table 2.4, col GPT-2 T, row Computer | Mixed-effects regression of natural-log transformed time to completion |  | 6.45 |  |  |  |  | 395 | −3.10*** | -3.1 | regression_coefficient | log points | 0.34 |  |  | *** |  |  | p. 57 ✓ “−3.10***” | p. 56 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.20, p < . 01), Selection (ˆβ2 = −0.83, p < . 001), and Computer (ˆβ3 = −3.10, p < . 001).” |
+| E13_rob1 | robustness | Table 2.7, panel GPT-2, col Statistical, row Computer | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.43 |  |  |  |  |  | −3.09*** | -3.09 | regression_coefficient | log points | 0.4 |  |  | *** |  |  | p. 67 ✓ “−3.09***” |  |
+| E13_rob2 | robustness | Table 2.7, panel GPT-2, col None, row Computer | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.34 |  |  |  |  |  | −2.99*** | -2.99 | regression_coefficient | log points | 0.44 |  |  | *** |  |  | p. 67 ✓ “−2.99***” |  |
 
-*Why est_s2_time_rev4_main is the main estimate:* Main primary specification table.
+*Why E13_main is the main estimate:* Main results table for log-completion time.
 
-### est_s2_time_sel4 — In Writing a short romance story, Selection (GPT-4) versus Writing on Completion time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_sel4_main | main | Table 2.4, col GPT-4 T, row Selection | Mixed-effects regression |  |  |  |  |  |  | 368 | −1.60*** | -1.6 | regression_coefficient | log-seconds | 0.08 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
-
-*Why est_s2_time_sel4_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_comp4 — In Writing a short romance story, Computer (GPT-4) versus Writing on Completion time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_time_comp4_main | main | Table 2.4, col GPT-4 T, row Computer | Mixed-effects regression |  |  |  |  |  |  | 368 | −3.98*** | -3.98 | regression_coefficient | log-seconds | 0.26 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
-
-*Why est_s2_time_comp4_main is the main estimate:* Main primary specification table.
-
-### est_s2_qual_rev4 — In Writing a short romance story, Revision (GPT-4) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_rev4_main | main | Table 2.4, col GPT-4 Q, row Revision | Mixed-effects regression |  |  |  |  |  |  | 368 | 30.65*** | 30.65 | regression_coefficient | score | 2.02 |  |  |  |  |  | p. 57 ✓ “Revision \| −0.20** \| −27.08*** \| −0.35*** \| −10.24* \| −0.76*** \| 30.65***” |  |
-
-*Why est_s2_qual_rev4_main is the main estimate:* Main primary specification table.
-
-### est_s2_qual_sel4 — In Writing a short romance story, Selection (GPT-4) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_sel4_main | main | Table 2.4, col GPT-4 Q, row Selection | Mixed-effects regression |  |  |  |  |  |  | 368 | 31.81*** | 31.81 | regression_coefficient | score | 2.02 |  |  |  |  |  | p. 57 ✓ “Selection \| −0.83*** \| −57.88*** \| −1.11*** \| 4.80 \| −1.60*** \| 31.81***” |  |
-
-*Why est_s2_qual_sel4_main is the main estimate:* Main primary specification table.
-
-### est_s2_qual_comp4 — In Writing a short romance story, Computer (GPT-4) versus Writing on Story quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s2_qual_comp4_main | main | Table 2.4, col GPT-4 Q, row Computer | Mixed-effects regression |  |  |  |  |  |  | 368 | 31.81** | 31.81 | regression_coefficient | score | 3.72 |  |  |  |  |  | p. 57 ✓ “Computer \| −3.10*** \| −57.88*** \| −5.74*** \| −45.13* \| −3.98*** \| 31.81**” |  |
-
-*Why est_s2_qual_comp4_main is the main estimate:* Main primary specification table.
-
-### est_s2_time_rev2_sel2 — In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Completion time, for full sample
+### E14 — In Short Story Writing, Revision (GPT-2) versus Selection (GPT-2) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_rev2_comp2 — In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Completion time, for full sample
+### E15 — In Short Story Writing, Revision (GPT-2) versus Computer (GPT-2) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_sel2_comp2 — In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Completion time, for full sample
+### E16 — In Short Story Writing, Selection (GPT-2) versus Computer (GPT-2) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_qual_rev2_sel2 — In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Story quality, for full sample
+### E17 — In Short Story Writing, Revision (GPT-2) versus Writing (GPT-2 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_main | main | Table 2.4, col GPT-2 Q, row Revision | Mixed-effects regression of story quality |  | 57.88 |  |  |  |  | 395 | −27.08*** | -27.08 | regression_coefficient | points | 3.1 |  |  | *** |  |  | p. 57 ✓ “−27.08***” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E17_rob1 | robustness | Table 2.8, panel GPT-2, col Statistical, row Revision | Mixed-effects regression of story quality with statistical exclusion bounds |  | 57.86 |  |  |  |  |  | −27.75*** | -27.75 | regression_coefficient | points | 3.05 |  |  | *** |  |  | p. 68 ✓ “−27.75***” |  |
+| E17_rob2 | robustness | Table 2.8, panel GPT-2, col None, row Revision | Mixed-effects regression of story quality with no exclusion bounds |  | 57.26 |  |  |  |  |  | −26.97*** | -26.97 | regression_coefficient | points | 2.99 |  |  | *** |  |  | p. 68 ✓ “−26.97***” |  |
+
+*Why E17_main is the main estimate:* Main results table for story quality.
+
+### E18 — In Short Story Writing, Selection (GPT-2) versus Writing (GPT-2 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_main | main | Table 2.4, col GPT-2 Q, row Selection | Mixed-effects regression of story quality |  | 57.88 |  |  |  |  | 395 | −57.88*** | -57.88 | regression_coefficient | points | 3.1 |  |  | *** |  |  | p. 57 ✓ “−57.88***” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E18_rob1 | robustness | Table 2.8, panel GPT-2, col Statistical, row Selection | Mixed-effects regression of story quality with statistical exclusion bounds |  | 57.86 |  |  |  |  |  | −57.86*** | -57.86 | regression_coefficient | points | 3.05 |  |  | *** |  |  | p. 68 ✓ “−57.86***” |  |
+| E18_rob2 | robustness | Table 2.8, panel GPT-2, col None, row Selection | Mixed-effects regression of story quality with no exclusion bounds |  | 57.26 |  |  |  |  |  | −57.26*** | -57.26 | regression_coefficient | points | 2.99 |  |  | *** |  |  | p. 68 ✓ “−57.26***” |  |
+
+*Why E18_main is the main estimate:* Main results table for story quality.
+
+### E19 — In Short Story Writing, Computer (GPT-2) versus Writing (GPT-2 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_main | main | Table 2.4, col GPT-2 Q, row Computer | Mixed-effects regression of story quality |  | 57.88 |  |  |  |  | 395 | −57.88*** | -57.88 | regression_coefficient | points | 12.3 |  |  | *** |  |  | p. 57 ✓ “−57.88***” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E19_rob1 | robustness | Table 2.8, panel GPT-2, col Statistical, row Computer | Mixed-effects regression of story quality with statistical exclusion bounds |  | 57.86 |  |  |  |  |  | −57.86*** | -57.86 | regression_coefficient | points | 12.47 |  |  | *** |  |  | p. 68 ✓ “−57.86***” |  |
+| E19_rob2 | robustness | Table 2.8, panel GPT-2, col None, row Computer | Mixed-effects regression of story quality with no exclusion bounds |  | 57.26 |  |  |  |  |  | −57.26*** | -57.26 | regression_coefficient | points | 13.14 |  |  | *** |  |  | p. 68 ✓ “−57.26***” |  |
+
+*Why E19_main is the main estimate:* Main results table for story quality.
+
+### E20 — In Short Story Writing, Revision (GPT-2) versus Selection (GPT-2) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_rev2_comp2 — In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Story quality, for full sample
+### E21 — In Short Story Writing, Revision (GPT-2) versus Computer (GPT-2) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_sel2_comp2 — In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Story quality, for full sample
+### E22 — In Short Story Writing, Selection (GPT-2) versus Computer (GPT-2) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_time_rev3_sel3 — In Writing a short romance story, Revision (GPT-3) versus Selection (GPT-3) on Completion time, for full sample
+### E23 — In Short Story Writing, Revision (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_main | main | Table 2.4, col GPT-3 T, row Revision | Mixed-effects regression of natural-log transformed time to completion |  | 6.36 |  |  |  |  | 398 | −0.35*** | -0.35 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 57 ✓ “−0.35***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.35, p < .001), Selection (ˆβ2 = −1.11, p < .001), and Computer (ˆβ3 = −5.74, p < .001).” |
+| E23_rob1 | robustness | Table 2.7, panel GPT-3, col Statistical, row Revision | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.36 |  |  |  |  |  | −0.48*** | -0.48 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−0.48***” |  |
+| E23_rob2 | robustness | Table 2.7, panel GPT-3, col None, row Revision | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.29 |  |  |  |  |  | −0.45*** | -0.45 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−0.45***” |  |
+
+*Why E23_main is the main estimate:* Main results table for log-completion time.
+
+### E24 — In Short Story Writing, Selection (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_main | main | Table 2.4, col GPT-3 T, row Selection | Mixed-effects regression of natural-log transformed time to completion |  | 6.36 |  |  |  |  | 398 | −1.11*** | -1.11 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 57 ✓ “−1.11***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.35, p < .001), Selection (ˆβ2 = −1.11, p < .001), and Computer (ˆβ3 = −5.74, p < .001).” |
+| E24_rob1 | robustness | Table 2.7, panel GPT-3, col Statistical, row Selection | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.36 |  |  |  |  |  | −1.25*** | -1.25 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−1.25***” |  |
+| E24_rob2 | robustness | Table 2.7, panel GPT-3, col None, row Selection | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.29 |  |  |  |  |  | −1.19*** | -1.19 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−1.19***” |  |
+
+*Why E24_main is the main estimate:* Main results table for log-completion time.
+
+### E25 — In Short Story Writing, Computer (GPT-3) versus Writing (GPT-3 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_main | main | Table 2.4, col GPT-3 T, row Computer | Mixed-effects regression of natural-log transformed time to completion |  | 6.36 |  |  |  |  | 398 | −5.74*** | -5.74 | regression_coefficient | log points | 0.26 |  |  | *** |  |  | p. 57 ✓ “−5.74***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.35, p < .001), Selection (ˆβ2 = −1.11, p < .001), and Computer (ˆβ3 = −5.74, p < .001).” |
+| E25_rob1 | robustness | Table 2.7, panel GPT-3, col Statistical, row Computer | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.36 |  |  |  |  |  | −5.73*** | -5.73 | regression_coefficient | log points | 0.33 |  |  | *** |  |  | p. 67 ✓ “−5.73***” |  |
+| E25_rob2 | robustness | Table 2.7, panel GPT-3, col None, row Computer | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.29 |  |  |  |  |  | −5.67*** | -5.67 | regression_coefficient | log points | 0.37 |  |  | *** |  |  | p. 67 ✓ “−5.67***” |  |
+
+*Why E25_main is the main estimate:* Main results table for log-completion time.
+
+### E26 — In Short Story Writing, Revision (GPT-3) versus Selection (GPT-3) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_rev3_comp3 — In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Completion time, for full sample
+### E27 — In Short Story Writing, Revision (GPT-3) versus Computer (GPT-3) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_sel3_comp3 — In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Completion time, for full sample
+### E28 — In Short Story Writing, Selection (GPT-3) versus Computer (GPT-3) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_qual_sel3_rev3 — In Writing a short romance story, Selection (GPT-3) versus Revision (GPT-3) on Story quality, for full sample
+### E29 — In Short Story Writing, Revision (GPT-3) versus Writing (GPT-3 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_main | main | Table 2.4, col GPT-3 Q, row Revision | Mixed-effects regression of story quality |  | 59.88 |  |  |  |  | 398 | −10.24* | -10.24 | regression_coefficient | points | 4.18 |  |  | * |  |  | p. 57 ✓ “−10.24*” | p. 57 ✓ “For quality, Writing outperformed Revision (ˆγ1 = −10.24, p < .05) and Computer (ˆγ3 = −45.13, p < .05), while Selection did not differ significantly from Writing (ˆγ2 = 4.80, p = .252).” |
+| E29_rob1 | robustness | Table 2.8, panel GPT-3, col Statistical, row Revision | Mixed-effects regression of story quality with statistical exclusion bounds |  | 60.73 |  |  |  |  |  | −13.23** | -13.23 | regression_coefficient | points | 3.92 |  |  | ** |  |  | p. 68 ✓ “−13.23**” |  |
+| E29_rob2 | robustness | Table 2.8, panel GPT-3, col None, row Revision | Mixed-effects regression of story quality with no exclusion bounds |  | 60.59 |  |  |  |  |  | −12.81** | -12.81 | regression_coefficient | points | 3.82 |  |  | ** |  |  | p. 68 ✓ “−12.81**” |  |
+
+*Why E29_main is the main estimate:* Main results table for story quality.
+
+### E30 — In Short Story Writing, Selection (GPT-3) versus Writing (GPT-3 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_main | main | Table 2.4, col GPT-3 Q, row Selection | Mixed-effects regression of story quality |  | 59.88 |  |  |  |  | 398 | 4.80 | 4.8 | regression_coefficient | points | 4.18 |  |  |  |  |  | p. 57 ✓ “4.80” | p. 57 ✓ “For quality, Writing outperformed Revision (ˆγ1 = −10.24, p < .05) and Computer (ˆγ3 = −45.13, p < .05), while Selection did not differ significantly from Writing (ˆγ2 = 4.80, p = .252).” |
+| E30_rob1 | robustness | Table 2.8, panel GPT-3, col Statistical, row Selection | Mixed-effects regression of story quality with statistical exclusion bounds |  | 60.73 |  |  |  |  |  | 1.63 | 1.63 | regression_coefficient | points | 3.92 |  |  |  |  |  | p. 68 ✓ “1.63” |  |
+| E30_rob2 | robustness | Table 2.8, panel GPT-3, col None, row Selection | Mixed-effects regression of story quality with no exclusion bounds |  | 60.59 |  |  |  |  |  | 0.72 | 0.72 | regression_coefficient | points | 3.82 |  |  |  |  |  | p. 68 ✓ “0.72” |  |
+
+*Why E30_main is the main estimate:* Main results table for story quality.
+
+### E31 — In Short Story Writing, Computer (GPT-3) versus Writing (GPT-3 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E31_main | main | Table 2.4, col GPT-3 Q, row Computer | Mixed-effects regression of story quality |  | 59.88 |  |  |  |  | 398 | −45.13* | -45.13 | regression_coefficient | points | 12.04 |  |  | * |  |  | p. 57 ✓ “−45.13*” | p. 57 ✓ “For quality, Writing outperformed Revision (ˆγ1 = −10.24, p < .05) and Computer (ˆγ3 = −45.13, p < .05), while Selection did not differ significantly from Writing (ˆγ2 = 4.80, p = .252).” |
+| E31_rob1 | robustness | Table 2.8, panel GPT-3, col Statistical, row Computer | Mixed-effects regression of story quality with statistical exclusion bounds |  | 60.73 |  |  |  |  |  | −45.98** | -45.98 | regression_coefficient | points | 12.77 |  |  | ** |  |  | p. 68 ✓ “−45.98**” |  |
+| E31_rob2 | robustness | Table 2.8, panel GPT-3, col None, row Computer | Mixed-effects regression of story quality with no exclusion bounds |  | 60.59 |  |  |  |  |  | −45.84* | -45.84 | regression_coefficient | points | 13.23 |  |  | * |  |  | p. 68 ✓ “−45.84*” |  |
+
+*Why E31_main is the main estimate:* Main results table for story quality.
+
+### E32 — In Short Story Writing, Revision (GPT-3) versus Selection (GPT-3) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_rev3_comp3 — In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Story quality, for full sample
+### E33 — In Short Story Writing, Revision (GPT-3) versus Computer (GPT-3) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_sel3_comp3 — In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Story quality, for full sample
+### E34 — In Short Story Writing, Selection (GPT-3) versus Computer (GPT-3) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_time_rev4_sel4 — In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Completion time, for full sample
+### E35 — In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E35_main | main | Table 2.4, col GPT-4 T, row Revision | Mixed-effects regression of natural-log transformed time to completion |  | 6.49 |  |  |  |  | 368 | −0.76*** | -0.76 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 57 ✓ “−0.76***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.76, p < .001), Selection (ˆβ2 = −1.60, p < .001), and Computer (ˆβ3 = −3.98, p < .001).” |
+| E35_rob1 | robustness | Table 2.7, panel GPT-4, col Statistical, row Revision | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.48 |  |  |  |  |  | −0.94*** | -0.94 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 67 ✓ “−0.94***” |  |
+| E35_rob2 | robustness | Table 2.7, panel GPT-4, col None, row Revision | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.3 |  |  |  |  |  | −0.79*** | -0.79 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−0.79***” |  |
+
+*Why E35_main is the main estimate:* Main results table for log-completion time.
+
+### E36 — In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E36_main | main | Table 2.4, col GPT-4 T, row Selection | Mixed-effects regression of natural-log transformed time to completion |  | 6.49 |  |  |  |  | 368 | −1.60*** | -1.6 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 57 ✓ “−1.60***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.76, p < .001), Selection (ˆβ2 = −1.60, p < .001), and Computer (ˆβ3 = −3.98, p < .001).” |
+| E36_rob1 | robustness | Table 2.7, panel GPT-4, col Statistical, row Selection | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.48 |  |  |  |  |  | −1.79*** | -1.79 | regression_coefficient | log points | 0.07 |  |  | *** |  |  | p. 67 ✓ “−1.79***” |  |
+| E36_rob2 | robustness | Table 2.7, panel GPT-4, col None, row Selection | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.3 |  |  |  |  |  | −1.61*** | -1.61 | regression_coefficient | log points | 0.08 |  |  | *** |  |  | p. 67 ✓ “−1.61***” |  |
+
+*Why E36_main is the main estimate:* Main results table for log-completion time.
+
+### E37 — In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on log-completion time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E37_main | main | Table 2.4, col GPT-4 T, row Computer | Mixed-effects regression of natural-log transformed time to completion |  | 6.49 |  |  |  |  | 368 | −3.98*** | -3.98 | regression_coefficient | log points | 0.26 |  |  | *** |  |  | p. 57 ✓ “−3.98***” | p. 57 ✓ “For completion time, Writing took significantly longer than Revision (ˆβ1 = −0.76, p < .001), Selection (ˆβ2 = −1.60, p < .001), and Computer (ˆβ3 = −3.98, p < .001).” |
+| E37_rob1 | robustness | Table 2.7, panel GPT-4, col Statistical, row Computer | Mixed-effects regression of natural-log transformed time to completion with statistical exclusion bounds |  | 6.48 |  |  |  |  |  | −3.98*** | -3.98 | regression_coefficient | log points | 0.31 |  |  | *** |  |  | p. 67 ✓ “−3.98***” |  |
+| E37_rob2 | robustness | Table 2.7, panel GPT-4, col None, row Computer | Mixed-effects regression of natural-log transformed time to completion with no exclusion bounds |  | 6.3 |  |  |  |  |  | −3.79*** | -3.79 | regression_coefficient | log points | 0.36 |  |  | *** |  |  | p. 67 ✓ “−3.79***” |  |
+
+*Why E37_main is the main estimate:* Main results table for log-completion time.
+
+### E38 — In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_rev4_comp4 — In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Completion time, for full sample
+### E39 — In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_time_sel4_comp4 — In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Completion time, for full sample
+### E40 — In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on log-completion time.
 
 *No estimate mapped.*
 
-### est_s2_qual_rev4_sel4 — In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story quality, for full sample
+### E41 — In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E41_T2.4 | main | Table 2.4, col GPT-4 Q, row Revision | Mixed-effects regression on quality |  | 63.19 |  |  |  |  |  | 30.65*** | 30.65 | regression_coefficient | points | 2.02 |  |  | *** |  | participant | p. 57 ✓ “Revision \| 30.65***” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E41_T2.8_Primary | robustness | Table 2.8, panel GPT-4, col Primary, row Revision | Mixed-effects regression on quality under Primary exclusion regime |  | 63.19 |  |  |  |  |  | 30.65*** | 30.65 | regression_coefficient | points | 2.02 |  |  | *** |  | participant | p. 68 ✓ “Revision \| 30.65***” |  |
+| E41_T2.8_Statistical | robustness | Table 2.8, panel GPT-4, col Statistical, row Revision | Mixed-effects regression on quality under Statistical exclusion regime |  | 64.2 |  |  |  |  |  | 29.90*** | 29.9 | regression_coefficient | points | 1.77 |  |  | *** |  | participant | p. 68 ✓ “Revision \| 29.90***” |  |
+| E41_T2.8_None | robustness | Table 2.8, panel GPT-4, col None, row Revision | Mixed-effects regression on quality under no exclusion regime |  | 64.51 |  |  |  |  |  | 29.66*** | 29.66 | regression_coefficient | points | 1.73 |  |  | *** |  | participant | p. 68 ✓ “Revision \| 29.66***” |  |
+
+*Why E41_T2.4 is the main estimate:* Main table in the text reporting the experiment results.
+
+### E42 — In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E42_T2.4 | main | Table 2.4, col GPT-4 Q, row Selection | Mixed-effects regression on quality |  | 63.19 |  |  |  |  |  | 31.81*** | 31.81 | regression_coefficient | points | 2.02 |  |  | *** |  | participant | p. 57 ✓ “Selection \| 31.81***” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E42_T2.8_Primary | robustness | Table 2.8, panel GPT-4, col Primary, row Selection | Mixed-effects regression on quality under Primary exclusion regime |  | 63.19 |  |  |  |  |  | 31.81*** | 31.81 | regression_coefficient | points | 2.02 |  |  | *** |  | participant | p. 68 ✓ “Selection \| 31.81***” |  |
+| E42_T2.8_Statistical | robustness | Table 2.8, panel GPT-4, col Statistical, row Selection | Mixed-effects regression on quality under Statistical exclusion regime |  | 64.2 |  |  |  |  |  | 30.81*** | 30.81 | regression_coefficient | points | 1.77 |  |  | *** |  | participant | p. 68 ✓ “Selection \| 30.81***” |  |
+| E42_T2.8_None | robustness | Table 2.8, panel GPT-4, col None, row Selection | Mixed-effects regression on quality under no exclusion regime |  | 64.51 |  |  |  |  |  | 30.49*** | 30.49 | regression_coefficient | points | 1.73 |  |  | *** |  | participant | p. 68 ✓ “Selection \| 30.49***” |  |
+
+*Why E42_T2.4 is the main estimate:* Main table in the text reporting the experiment results.
+
+### E43 — In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on story quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E43_T2.4 | main | Table 2.4, col GPT-4 Q, row Computer | Mixed-effects regression on quality |  | 63.19 |  |  |  |  |  | 31.81** | 31.81 | regression_coefficient | points | 3.72 |  |  | ** |  | participant | p. 57 ✓ “Computer \| 31.81**” | p. 56 ✓ “For quality, Writing produced significantly higher scores than Revision (ˆγ1 = −27.08, p < . 001), Selection (ˆγ2 = −57.88, p < . 001), and Computer (ˆγ3 = −57.88, p < . 001” |
+| E43_T2.8_Primary | robustness | Table 2.8, panel GPT-4, col Primary, row Computer | Mixed-effects regression on quality under Primary exclusion regime |  | 63.19 |  |  |  |  |  | 31.81** | 31.81 | regression_coefficient | points | 3.72 |  |  | ** |  | participant | p. 68 ✓ “Computer \| 31.81**” |  |
+| E43_T2.8_Statistical | robustness | Table 2.8, panel GPT-4, col Statistical, row Computer | Mixed-effects regression on quality under Statistical exclusion regime |  | 64.2 |  |  |  |  |  | 30.81** | 30.81 | regression_coefficient | points | 3.63 |  |  | ** |  | participant | p. 68 ✓ “Computer \| 30.81**” |  |
+| E43_T2.8_None | robustness | Table 2.8, panel GPT-4, col None, row Computer | Mixed-effects regression on quality under no exclusion regime |  | 64.51 |  |  |  |  |  | 30.49** | 30.49 | regression_coefficient | points | 3.7 |  |  | ** |  | participant | p. 68 ✓ “Computer \| 30.49**” |  |
+
+*Why E43_T2.4 is the main estimate:* Main table in the text reporting the experiment results.
+
+### E44 — In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_rev4_comp4 — In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story quality, for full sample
+### E45 — In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_qual_sel4_comp4 — In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Story quality, for full sample
+### E46 — In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on story quality.
 
 *No estimate mapped.*
 
-### est_s2_div_rev4_write — In Writing a short romance story, Revision (GPT-4) versus Writing on Story diversity, for full sample
+### E47 — In Short Story Writing, Revision (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s2_div_sel4_write — In Writing a short romance story, Selection (GPT-4) versus Writing on Story diversity, for full sample
+### E48 — In Short Story Writing, Selection (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s2_div_comp4_write — In Writing a short romance story, Computer (GPT-4) versus Writing on Story diversity, for full sample
+### E49 — In Short Story Writing, Computer (GPT-4) versus Writing (GPT-4 assigned group) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s2_div_rev4_sel4 — In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample
+### E50 — In Short Story Writing, Revision (GPT-4) versus Selection (GPT-4) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s2_div_rev4_comp4 — In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story diversity, for full sample
+### E51 — In Short Story Writing, Revision (GPT-4) versus Computer (GPT-4) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s2_div_comp4_sel4 — In Writing a short romance story, Computer (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample
+### E52 — In Short Story Writing, Selection (GPT-4) versus Computer (GPT-4) on semantic diversity.
 
 *No estimate mapped.*
 
-### est_s3_qvol_b1_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Disciplined Users
+### E_T4_O5_C1_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Disciplined Users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_disciplined_main | main | Table 3.5, col β1 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.191*** | -1.191 | regression_coefficient | log points |  | [-1.309, -1.073] |  |  |  | user | p. 87 ✓ “Disciplined Users \| −1.191*** \| [−1.309,−1.073]” |  |
+| E_T4_O5_C1_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Disciplined Users | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.191*** | -1.191 | regression_coefficient | log points |  | [-1.309, -1.073] |  | *** |  | user | p. 87 ✓ “Disciplined Users \| −1.191*** \| [−1.309,−1.073]” | p. 85 ✓ “The β1 estimate is negative in every cluster, ranging from −1.135 to −1.455 (all p < 0.001).” |
 
-*Why est_s3_qvol_b1_disciplined_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C1_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Disciplined Users vs matched reference group
+### E_T4_O5_C1_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Disciplined Users vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_disciplined_main | main | Table 3.5, col β2 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.083 | -0.083 | difference_in_differences | log points |  | [-0.24, 0.074] | 0.3 |  |  | user | p. 87 ✓ “−0.083 \| [−0.240,0.074] \| 0.300 \| −8.0” |  |
+| E_T4_O5_C1_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Disciplined Users | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.083 | -0.083 | difference_in_differences | log points |  | [-0.24, 0.074] | 0.3 | 0.300 |  | user | p. 87 ✓ “Disciplined Users \| ... \| −0.083 \| [−0.240,0.074] \| 0.300 \| −8.0” | p. 85 ✓ “For the remaining clusters—Disciplined Users, Low-Feedback Answerers, Expert Answerers, and Peak Performers—the interaction coefficients were not statistically significant (p > 0.05)” |
+| E_T4_O5_C1_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Disciplined Users | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −8.0 | -8.0 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Disciplined Users \| ... \| −8.0” |  |
 
-*Why est_s3_qvol_b2_disciplined_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C1_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Steadfast Contributors
+### E_T4_O5_C2_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Steadfast Contributors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_steadfast_main | main | Table 3.5, col β1 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.238*** | -1.238 | regression_coefficient | log points |  | [-1.274, -1.202] |  |  |  | user | p. 87 ✓ “Steadfast Contributors \| −1.238*** \| [−1.274,−1.202]” |  |
+| E_T4_O5_C2_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Steadfast Contributors | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.238*** | -1.238 | regression_coefficient | log points |  | [-1.274, -1.202] |  | *** |  | user | p. 87 ✓ “Steadfast Contributors \| −1.238*** \| [−1.274,−1.202]” | p. 85 ✓ “The β1 estimate is negative in every cluster, ranging from −1.135 to −1.455 (all p < 0.001).” |
 
-*Why est_s3_qvol_b1_steadfast_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C2_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Steadfast Contributors vs matched reference group
+### E_T4_O5_C2_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Steadfast Contributors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_steadfast_main | main | Table 3.5, col β2 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.168*** | 0.168 | difference_in_differences | log points |  | [0.119, 0.217] |  | <0.001 |  | user | p. 87 ✓ “0.168*** \| [0.119,0.217] \| <0.001 \| +18.3” |  |
+| E_T4_O5_C2_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Steadfast Contributors | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | 0.168*** | 0.168 | difference_in_differences | log points |  | [0.119, 0.217] |  | <0.001 |  | user | p. 87 ✓ “Steadfast Contributors \| ... \| 0.168*** \| [0.119,0.217] \| <0.001 \| +18.3” |  |
+| E_T4_O5_C2_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Steadfast Contributors | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | +18.3 | 18.3 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Steadfast Contributors \| ... \| +18.3” | p. 85 ✓ “Two clusters exhibited a less severe decrease: Viral Askers (β2 = +0.245, p < 0.001) and Steadfast Contributors (β2 = +0.168, p < 0.001) showed post-to-pre ratios 27.8% and 18.3% higher than their matched reference groups, respectively.” |
+| E_T4_O5_C2_Int_T3.9 | supporting | Table 3.9, col Question Askers Question Volume, row Steadfast Contributors | Summary of percentage effect sizes derived from the PPML interaction term |  |  |  |  |  |  |  | +18.3 % | 18.3 | difference_in_differences | percent |  |  |  |  |  | user | p. 90 ✓ “Steadfast Contributors \| ... \| +18.3 %” |  |
 
-*Why est_s3_qvol_b2_steadfast_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C2_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Solution Seekers
+### E_T4_O5_C3_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Solution Seekers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_solution_main | main | Table 3.5, col β1 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.224*** | -1.224 | regression_coefficient | log points |  | [-1.259, -1.19] |  |  |  | user | p. 87 ✓ “Solution Seekers \| −1.224*** \| [−1.259,−1.190]” |  |
+| E_T4_O5_C3_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Solution Seekers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.224*** | -1.224 | regression_coefficient | log points |  | [-1.259, -1.19] |  | *** |  | user | p. 87 ✓ “Solution Seekers \| −1.224*** \| [−1.259,−1.190]” |  |
 
-*Why est_s3_qvol_b1_solution_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C3_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Solution Seekers vs matched reference group
+### E_T4_O5_C3_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Solution Seekers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_solution_main | main | Table 3.5, col β2 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.105*** | -0.105 | difference_in_differences | log points |  | [-0.151, -0.059] |  | <0.001 |  | user | p. 87 ✓ “−0.105*** \| [−0.151,−0.059] \| <0.001 \| −10.0” |  |
+| E_T4_O5_C3_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Solution Seekers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.105*** | -0.105 | difference_in_differences | log points |  | [-0.151, -0.059] |  | <0.001 |  | user | p. 87 ✓ “Solution Seekers \| ... \| −0.105*** \| [−0.151,−0.059] \| <0.001 \| −10.0” |  |
+| E_T4_O5_C3_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Solution Seekers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −10.0 | -10.0 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Solution Seekers \| ... \| −10.0” | p. 85 ✓ “Solution Seekers (β2 = −0.105, p < 0.001) and Thread Revivers (β2 = −0.056, p < 0.001) also exhibited larger contractions, with post-to-pre ratios 10.0% and 5.4% lower, respectively, relative to their matched reference group.” |
+| E_T4_O5_C3_Int_T3.9 | supporting | Table 3.9, col Question Askers Question Volume, row Solution Seekers | Summary of percentage effect sizes derived from the PPML interaction term |  |  |  |  |  |  |  | -10.0 % | -10.0 | difference_in_differences | percent |  |  |  |  |  | user | p. 90 ✓ “Solution Seekers \| ... \| -10.0 %” |  |
 
-*Why est_s3_qvol_b2_solution_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C3_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Thread Revivers
+### E_T4_O5_C4_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Thread Revivers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_thread_main | main | Table 3.5, col β1 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.151*** | -1.151 | regression_coefficient | log points |  | [-1.17, -1.132] |  |  |  | user | p. 87 ✓ “Thread Revivers \| −1.151*** \| [−1.170,−1.132]” |  |
+| E_T4_O5_C4_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Thread Revivers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.151*** | -1.151 | regression_coefficient | log points |  | [-1.17, -1.132] |  | *** |  | user | p. 87 ✓ “Thread Revivers \| −1.151*** \| [−1.170,−1.132]” |  |
 
-*Why est_s3_qvol_b1_thread_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C4_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Thread Revivers vs matched reference group
+### E_T4_O5_C4_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Thread Revivers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_thread_main | main | Table 3.5, col β2 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.056*** | -0.056 | difference_in_differences | log points |  | [-0.083, -0.029] |  | <0.001 |  | user | p. 87 ✓ “−0.056*** \| [−0.083,−0.029] \| <0.001 \| −5.4” |  |
+| E_T4_O5_C4_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Thread Revivers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.056*** | -0.056 | difference_in_differences | log points |  | [-0.083, -0.029] |  | <0.001 |  | user | p. 87 ✓ “Thread Revivers \| ... \| −0.056*** \| [−0.083,−0.029] \| <0.001 \| −5.4” |  |
+| E_T4_O5_C4_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Thread Revivers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −5.4 | -5.4 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Thread Revivers \| ... \| −5.4” | p. 85 ✓ “Solution Seekers (β2 = −0.105, p < 0.001) and Thread Revivers (β2 = −0.056, p < 0.001) also exhibited larger contractions, with post-to-pre ratios 10.0% and 5.4% lower, respectively, relative to their matched reference group.” |
+| E_T4_O5_C4_Int_T3.9 | supporting | Table 3.9, col Question Askers Question Volume, row Thread Revivers | Summary of percentage effect sizes derived from the PPML interaction term |  |  |  |  |  |  |  | -5.4 % | -5.4 | difference_in_differences | percent |  |  |  |  |  | user | p. 90 ✓ “Thread Revivers \| ... \| -5.4 %” |  |
 
-*Why est_s3_qvol_b2_thread_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C4_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Low-Feedback Answerers
+### E_T4_O5_C5_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Low-Feedback Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_lowfeed_main | main | Table 3.5, col β1 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.149*** | -1.149 | regression_coefficient | log points |  | [-1.21, -1.089] |  |  |  | user | p. 87 ✓ “Low-Feedback Answerers \| −1.149*** \| [−1.210,−1.089]” |  |
+| E_T4_O5_C5_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Low-Feedback Answerers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.149*** | -1.149 | regression_coefficient | log points |  | [-1.21, -1.089] |  | *** |  | user | p. 87 ✓ “Low-Feedback Answerers \| −1.149*** \| [−1.210,−1.089]” |  |
 
-*Why est_s3_qvol_b1_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C5_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Low-Feedback Answerers vs matched reference group
+### E_T4_O5_C5_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Low-Feedback Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_lowfeed_main | main | Table 3.5, col β2 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.057 | -0.057 | difference_in_differences | log points |  | [-0.146, 0.031] | 0.227 |  |  | user | p. 87 ✓ “−0.057 \| [−0.146,0.031] \| 0.227 \| −5.6” |  |
+| E_T4_O5_C5_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Low-Feedback Answerers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.057 | -0.057 | difference_in_differences | log points |  | [-0.146, 0.031] | 0.227 | 0.227 |  | user | p. 87 ✓ “Low-Feedback Answerers \| ... \| −0.057 \| [−0.146,0.031] \| 0.227 \| −5.6” |  |
+| E_T4_O5_C5_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Low-Feedback Answerers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −5.6 | -5.6 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Low-Feedback Answerers \| ... \| −5.6” |  |
 
-*Why est_s3_qvol_b2_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C5_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Post Retractors
+### E_T4_O5_C6_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Post Retractors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_postret_main | main | Table 3.5, col β1 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.174*** | -1.174 | regression_coefficient | log points |  | [-1.196, -1.153] |  |  |  | user | p. 87 ✓ “Post Retractors \| −1.174*** \| [−1.196,−1.153]” |  |
+| E_T4_O5_C6_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Post Retractors | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.174*** | -1.174 | regression_coefficient | log points |  | [-1.196, -1.153] |  | *** |  | user | p. 87 ✓ “Post Retractors \| −1.174*** \| [−1.196,−1.153]” |  |
 
-*Why est_s3_qvol_b1_postret_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C6_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Post Retractors vs matched reference group
+### E_T4_O5_C6_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Post Retractors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_postret_main | main | Table 3.5, col β2 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.591*** | -0.591 | difference_in_differences | log points |  | [-0.627, -0.555] |  | <0.001 |  | user | p. 87 ✓ “−0.591*** \| [−0.627,−0.555] \| <0.001 \| −44.6” |  |
+| E_T4_O5_C6_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Post Retractors | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.591*** | -0.591 | difference_in_differences | log points |  | [-0.627, -0.555] |  | <0.001 |  | user | p. 87 ✓ “Post Retractors \| ... \| −0.591*** \| [−0.627,−0.555] \| <0.001 \| −44.6” | p. 85 ✓ “By contrast, Post Retractors experienced the most severe disproportionate contraction (β2 = −0.591, p < 0.001), with their post-to-pre ratio 44.6% lower than their matched reference group.” |
+| E_T4_O5_C6_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Post Retractors | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −44.6 | -44.6 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Post Retractors \| ... \| −44.6” |  |
+| E_T4_O5_C6_Int_T3.9 | supporting | Table 3.9, col Question Askers Question Volume, row Post Retractors | Summary of percentage effect sizes derived from the PPML interaction term |  |  |  |  |  |  |  | -44.6 % | -44.6 | difference_in_differences | percent |  |  |  |  |  | user | p. 90 ✓ “Post Retractors \| ... \| -44.6 %” |  |
 
-*Why est_s3_qvol_b2_postret_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C6_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Viral Askers
+### E_T4_O5_C7_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Viral Askers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_viral_main | main | Table 3.5, col β1 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.339*** | -1.339 | regression_coefficient | log points |  | [-1.357, -1.321] |  |  |  | user | p. 87 ✓ “Viral Askers \| −1.339*** \| [−1.357,−1.321]” |  |
+| E_T4_O5_C7_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Viral Askers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.339*** | -1.339 | regression_coefficient | log points |  | [-1.357, -1.321] |  | *** |  | user | p. 87 ✓ “Viral Askers \| −1.339*** \| [−1.357,−1.321]” |  |
 
-*Why est_s3_qvol_b1_viral_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C7_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Viral Askers vs matched reference group
+### E_T4_O5_C7_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Viral Askers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_viral_main | main | Table 3.5, col β2 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.245*** | 0.245 | difference_in_differences | log points |  | [0.22, 0.27] |  | <0.001 |  | user | p. 87 ✓ “0.245*** \| [0.220,0.270] \| <0.001 \| +27.8” |  |
+| E_T4_O5_C7_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Viral Askers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | 0.245*** | 0.245 | difference_in_differences | log points |  | [0.22, 0.27] |  | <0.001 |  | user | p. 87 ✓ “Viral Askers \| ... \| 0.245*** \| [0.220,0.270] \| <0.001 \| +27.8” | p. 85 ✓ “Two clusters exhibited a less severe decrease: Viral Askers (β2 = +0.245, p < 0.001) and Steadfast Contributors (β2 = +0.168, p < 0.001) showed post-to-pre ratios 27.8% and 18.3% higher than their matched reference groups, respectively.” |
+| E_T4_O5_C7_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Viral Askers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | +27.8 | 27.8 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Viral Askers \| ... \| +27.8” |  |
+| E_T4_O5_C7_Int_T3.9 | supporting | Table 3.9, col Question Askers Question Volume, row Viral Askers | Summary of percentage effect sizes derived from the PPML interaction term |  |  |  |  |  |  |  | +27.8 % | 27.8 | difference_in_differences | percent |  |  |  |  |  | user | p. 90 ✓ “Viral Askers \| ... \| +27.8 %” |  |
 
-*Why est_s3_qvol_b2_viral_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C7_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Expert Answerers
+### E_T4_O5_C8_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Expert Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_expert_main | main | Table 3.5, col β1 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.135*** | -1.135 | regression_coefficient | log points |  | [-1.254, -1.016] |  |  |  | user | p. 87 ✓ “Expert Answerers \| −1.135*** \| [−1.254,−1.016]” |  |
+| E_T4_O5_C8_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Expert Answerers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.135*** | -1.135 | regression_coefficient | log points |  | [-1.254, -1.016] |  | *** |  | user | p. 87 ✓ “Expert Answerers \| −1.135*** \| [−1.254,−1.016]” |  |
 
-*Why est_s3_qvol_b1_expert_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C8_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Expert Answerers vs matched reference group
+### E_T4_O5_C8_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Expert Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_expert_main | main | Table 3.5, col β2 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.105 | 0.105 | difference_in_differences | log points |  | [-0.055, 0.265] | 0.227 |  |  | user | p. 87 ✓ “0.105 \| [−0.055,0.265] \| 0.227 \| +11.1” |  |
+| E_T4_O5_C8_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Expert Answerers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | 0.105 | 0.105 | difference_in_differences | log points |  | [-0.055, 0.265] | 0.227 | 0.227 |  | user | p. 87 ✓ “Expert Answerers \| ... \| 0.105 \| [−0.055,0.265] \| 0.227 \| +11.1” |  |
+| E_T4_O5_C8_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Expert Answerers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | +11.1 | 11.1 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Expert Answerers \| ... \| +11.1” |  |
 
-*Why est_s3_qvol_b2_expert_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C8_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qvol_b1_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Peak Performers
+### E_T4_O5_C9_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for matched reference group for Peak Performers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b1_peak_main | main | Table 3.5, col β1 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.455*** | -1.455 | regression_coefficient | log points |  | [-1.655, -1.254] |  |  |  | user | p. 87 ✓ “Peak Performers \| −1.455*** \| [−1.655,−1.254]” |  |
+| E_T4_O5_C9_Ref_T3.5 | main | Table 3.5, col β1 Estimate, row Peak Performers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | −1.455*** | -1.455 | regression_coefficient | log points |  | [-1.655, -1.254] |  | *** |  | user | p. 87 ✓ “Peak Performers \| −1.455*** \| [−1.655,−1.254]” |  |
 
-*Why est_s3_qvol_b1_peak_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C9_Ref_T3.5 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qvol_b2_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Peak Performers vs matched reference group
+### E_T4_O5_C9_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly questions, for Peak Performers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qvol_b2_peak_main | main | Table 3.5, col β2 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.257 | -0.257 | difference_in_differences | log points |  | [-0.56, 0.046] | 0.145 |  |  | user | p. 87 ✓ “−0.257 \| [−0.560,0.046] \| 0.145 \| −22.7” |  |
+| E_T4_O5_C9_Int_T3.5_b2 | main | Table 3.5, col β2 Estimate, row Peak Performers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.257 | -0.257 | difference_in_differences | log points |  | [-0.56, 0.046] | 0.145 | 0.145 |  | user | p. 87 ✓ “Peak Performers \| ... \| −0.257 \| [−0.560,0.046] \| 0.145 \| −22.7” |  |
+| E_T4_O5_C9_Int_T3.5_pct | supporting | Table 3.5, col Effect size (%), row Peak Performers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −22.7 | -22.7 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Peak Performers \| ... \| −22.7” |  |
 
-*Why est_s3_qvol_b2_peak_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O5_C9_Int_T3.5_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Disciplined Users
+### E_T4_O7_C1_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Disciplined Users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_disciplined_main | main | Table 3.6, col β1 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.115*** | 0.115 | regression_coefficient | log points |  | [0.056, 0.174] |  |  |  | user | p. 87 ✓ “Disciplined Users \| 0.115*** \| [0.056,0.174]” |  |
+| E_T4_O7_C1_Ref_T3.6 | main | Table 3.6, col β1 Estimate, row Disciplined Users | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | 0.115*** | 0.115 | regression_coefficient | log points |  | [0.056, 0.174] |  | *** |  | user | p. 87 ✓ “Disciplined Users \| 0.115*** \| [0.056,0.174]” |  |
 
-*Why est_s3_qlen_b1_disciplined_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C1_Ref_T3.6 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qlen_b2_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Disciplined Users vs matched reference group
+### E_T4_O7_C1_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Disciplined Users vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_disciplined_main | main | Table 3.6, col β2 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.043 | -0.043 | difference_in_differences | log points |  | [-0.129, 0.042] | 0.426 |  |  | user | p. 87 ✓ “−0.043 \| [−0.129,0.042] \| 0.426 \| −4.2” |  |
+| E_T4_O7_C1_Int_T3.6_b2 | main | Table 3.6, col β2 Estimate, row Disciplined Users | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.043 | -0.043 | difference_in_differences | log points |  | [-0.129, 0.042] | 0.426 | 0.426 |  | user | p. 87 ✓ “Disciplined Users \| ... \| −0.043 \| [−0.129,0.042] \| 0.426 \| −4.2” |  |
+| E_T4_O7_C1_Int_T3.6_pct | supporting | Table 3.6, col Effect size (%), row Disciplined Users | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −4.2 | -4.2 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Disciplined Users \| ... \| −4.2” |  |
 
-*Why est_s3_qlen_b2_disciplined_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C1_Int_T3.6_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Steadfast Contributors
+### E_T4_O7_C2_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Steadfast Contributors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_steadfast_main | main | Table 3.6, col β1 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.128*** | 0.128 | regression_coefficient | log points |  | [0.109, 0.147] |  |  |  | user | p. 87 ✓ “Steadfast Contributors \| 0.128*** \| [0.109,0.147]” |  |
+| E_T4_O7_C2_Ref_T3.6 | main | Table 3.6, col β1 Estimate, row Steadfast Contributors | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | 0.128*** | 0.128 | regression_coefficient | log points |  | [0.109, 0.147] |  | *** |  | user | p. 87 ✓ “Steadfast Contributors \| 0.128*** \| [0.109,0.147]” | p. 85 ✓ “On the log scale, these pre-post shifts in the reference group (β1) ranged from +0.071 for Low-Feedback Answerers to +0.128 for Steadfast Contributors, corresponding to approximately 7.4% to 13.6% increase in mean length.” |
 
-*Why est_s3_qlen_b1_steadfast_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C2_Ref_T3.6 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qlen_b2_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Steadfast Contributors vs matched reference group
+### E_T4_O7_C2_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Steadfast Contributors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_steadfast_main | main | Table 3.6, col β2 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.030 | -0.03 | difference_in_differences | log points |  | [-0.056, -0.003] | 0.082 |  |  | user | p. 87 ✓ “−0.030 \| [−0.056,−0.003] \| 0.082 \| −2.9” |  |
+| E_T4_O7_C2_Int_T3.6_b2 | main | Table 3.6, col β2 Estimate, row Steadfast Contributors | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.030 | -0.03 | difference_in_differences | log points |  | [-0.056, -0.003] | 0.082 | 0.082 |  | user | p. 87 ✓ “Steadfast Contributors \| ... \| −0.030 \| [−0.056,−0.003] \| 0.082 \| −2.9” |  |
+| E_T4_O7_C2_Int_T3.6_pct | supporting | Table 3.6, col Effect size (%), row Steadfast Contributors | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −2.9 | -2.9 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Steadfast Contributors \| ... \| −2.9” |  |
 
-*Why est_s3_qlen_b2_steadfast_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C2_Int_T3.6_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Solution Seekers
+### E_T4_O7_C3_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Solution Seekers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_solution_main | main | Table 3.6, col β1 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.084*** | 0.084 | regression_coefficient | log points |  | [0.068, 0.1] |  |  |  | user | p. 87 ✓ “Solution Seekers \| 0.084*** \| [0.068,0.100]” |  |
+| E_T4_O7_C3_Ref_T3.6 | main | Table 3.6, col β1 Estimate, row Solution Seekers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | 0.084*** | 0.084 | regression_coefficient | log points |  | [0.068, 0.1] |  | *** |  | user | p. 87 ✓ “Solution Seekers \| 0.084*** \| [0.068,0.100]” |  |
 
-*Why est_s3_qlen_b1_solution_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C3_Ref_T3.6 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qlen_b2_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Solution Seekers vs matched reference group
+### E_T4_O7_C3_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Solution Seekers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_solution_main | main | Table 3.6, col β2 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.006 | -0.006 | difference_in_differences | log points |  | [-0.028, 0.016] | 0.587 |  |  | user | p. 87 ✓ “−0.006 \| [−0.028,0.016] \| 0.587 \| −0.6” |  |
+| E_T4_O7_C3_Int_T3.6_b2 | main | Table 3.6, col β2 Estimate, row Solution Seekers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.006 | -0.006 | difference_in_differences | log points |  | [-0.028, 0.016] | 0.587 | 0.587 |  | user | p. 87 ✓ “Solution Seekers \| ... \| −0.006 \| [−0.028,0.016] \| 0.587 \| −0.6” |  |
+| E_T4_O7_C3_Int_T3.6_pct | supporting | Table 3.6, col Effect size (%), row Solution Seekers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −0.6 | -0.6 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Solution Seekers \| ... \| −0.6” |  |
 
-*Why est_s3_qlen_b2_solution_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C3_Int_T3.6_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Thread Revivers
+### E_T4_O7_C4_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Thread Revivers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_thread_main | main | Table 3.6, col β1 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.123*** | 0.123 | regression_coefficient | log points |  | [0.108, 0.137] |  |  |  | user | p. 87 ✓ “Thread Revivers \| 0.123*** \| [0.108,0.137]” |  |
+| E_T4_O7_C4_Ref_T3.6 | main | Table 3.6, col β1 Estimate, row Thread Revivers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | 0.123*** | 0.123 | regression_coefficient | log points |  | [0.108, 0.137] |  | *** |  | user | p. 87 ✓ “Thread Revivers \| 0.123*** \| [0.108,0.137]” |  |
 
-*Why est_s3_qlen_b1_thread_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C4_Ref_T3.6 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qlen_b2_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Thread Revivers vs matched reference group
+### E_T4_O7_C4_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Thread Revivers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_thread_main | main | Table 3.6, col β2 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.025 | -0.025 | difference_in_differences | log points |  | [-0.044, -0.005] | 0.063 |  |  | user | p. 87 ✓ “−0.025 \| [−0.044,−0.005] \| 0.063 \| −2.4” |  |
+| E_T4_O7_C4_Int_T3.6_b2 | main | Table 3.6, col β2 Estimate, row Thread Revivers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | −0.025 | -0.025 | difference_in_differences | log points |  | [-0.044, -0.005] | 0.063 | 0.063 |  | user | p. 87 ✓ “Thread Revivers \| ... \| −0.025 \| [−0.044,−0.005] \| 0.063 \| −2.4” |  |
+| E_T4_O7_C4_Int_T3.6_pct | supporting | Table 3.6, col Effect size (%), row Thread Revivers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | −2.4 | -2.4 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Thread Revivers \| ... \| −2.4” |  |
 
-*Why est_s3_qlen_b2_thread_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C4_Int_T3.6_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Low-Feedback Answerers
+### E_T4_O7_C5_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Low-Feedback Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_lowfeed_main | main | Table 3.6, col β1 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.071*** | 0.071 | regression_coefficient | log points |  | [0.033, 0.109] |  |  |  | user | p. 87 ✓ “Low-Feedback Answerers \| 0.071*** \| [0.033,0.109]” |  |
+| E_T4_O7_C5_Ref_T3.6 | main | Table 3.6, col β1 Estimate, row Low-Feedback Answerers | PPML difference-in-differences style regression for reference group pre/post change |  |  |  |  |  |  |  | 0.071*** | 0.071 | regression_coefficient | log points |  | [0.033, 0.109] |  | *** |  | user | p. 87 ✓ “Low-Feedback Answerers \| 0.071*** \| [0.033,0.109]” | p. 85 ✓ “On the log scale, these pre-post shifts in the reference group (β1) ranged from +0.071 for Low-Feedback Answerers to +0.128 for Steadfast Contributors, corresponding to approximately 7.4% to 13.6% increase in mean length.” |
 
-*Why est_s3_qlen_b1_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C5_Ref_T3.6 is the main estimate:* Main table reporting estimates for the reference group pre/post change
 
-### est_s3_qlen_b2_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Low-Feedback Answerers vs matched reference group
+### E_T4_O7_C5_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Low-Feedback Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_lowfeed_main | main | Table 3.6, col β2 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.040 | 0.04 | difference_in_differences | log points |  | [-0.016, 0.096] | 0.3 |  |  | user | p. 87 ✓ “0.040 \| [−0.016,0.096] \| 0.300 \| +4.1” |  |
+| E_T4_O7_C5_Int_T3.6_b2 | main | Table 3.6, col β2 Estimate, row Low-Feedback Answerers | PPML difference-in-differences style regression for focal group vs matched reference group |  |  |  |  |  |  |  | 0.040 | 0.04 | difference_in_differences | log points |  | [-0.016, 0.096] | 0.3 | 0.300 |  | user | p. 87 ✓ “Low-Feedback Answerers \| ... \| 0.040 \| [−0.016,0.096] \| 0.300 \| +4.1” |  |
+| E_T4_O7_C5_Int_T3.6_pct | supporting | Table 3.6, col Effect size (%), row Low-Feedback Answerers | Percentage effect size derived from the PPML interaction term |  |  |  |  |  |  |  | +4.1 | 4.1 | difference_in_differences | percent |  |  |  |  |  | user | p. 87 ✓ “Low-Feedback Answerers \| ... \| +4.1” |  |
 
-*Why est_s3_qlen_b2_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O7_C5_Int_T3.6_b2 is the main estimate:* Main table reporting difference-in-differences estimates
 
-### est_s3_qlen_b1_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Post Retractors
+### E_T4_O7_C6_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Post Retractors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_postret_main | main | Table 3.6, col β1 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.118*** | 0.118 | regression_coefficient | log points |  | [0.104, 0.132] |  |  |  | user | p. 87 ✓ “Post Retractors \| 0.118*** \| [0.104,0.132]” |  |
+| est_T4_O7_C6_Ref_1 | main | Table 3.6, col β1 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.118*** | 0.118 | regression_coefficient | log points |  | [0.104, 0.132] |  | < 0.001 |  | user | p. 87 ✓ “0.118*** [0.104,0.132]” |  |
 
-*Why est_s3_qlen_b1_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C6_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_qlen_b2_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Post Retractors vs matched reference group
+### E_T4_O7_C6_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Post Retractors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_postret_main | main | Table 3.6, col β2 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.074*** | 0.074 | difference_in_differences | log points |  | [0.051, 0.096] |  | <0.001 |  | user | p. 87 ✓ “0.074*** \| [0.051,0.096] \| <0.001 \| +7.6” |  |
+| est_T4_O7_C6_Int_1 | main | Table 3.6, col β2 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.074*** | 0.074 | difference_in_differences | log points |  | [0.051, 0.096] |  | <0.001 |  | user | p. 87 ✓ “0.074*** [0.051,0.096]” | p. 85 ✓ “Post Retractors exhibited a steeper increase in question length (β2 = 0.074, p < 0.001)” |
 
-*Why est_s3_qlen_b2_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C6_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_qlen_b1_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Viral Askers
+### E_T4_O7_C7_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Viral Askers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_viral_main | main | Table 3.6, col β1 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.123*** | 0.123 | regression_coefficient | log points |  | [0.113, 0.133] |  |  |  | user | p. 87 ✓ “Viral Askers \| 0.123*** \| [0.113,0.133]” |  |
+| est_T4_O7_C7_Ref_1 | main | Table 3.6, col β1 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.123*** | 0.123 | regression_coefficient | log points |  | [0.113, 0.133] |  | < 0.001 |  | user | p. 87 ✓ “0.123*** [0.113,0.133]” |  |
 
-*Why est_s3_qlen_b1_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C7_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_qlen_b2_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Viral Askers vs matched reference group
+### E_T4_O7_C7_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Viral Askers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_viral_main | main | Table 3.6, col β2 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.011 | -0.011 | difference_in_differences | log points |  | [-0.024, 0.002] | 0.234 |  |  | user | p. 87 ✓ “−0.011 \| [−0.024,0.002] \| 0.234 \| −1.1” |  |
+| est_T4_O7_C7_Int_1 | main | Table 3.6, col β2 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.011 | -0.011 | difference_in_differences | log points |  | [-0.024, 0.002] | 0.234 | 0.234 |  | user | p. 87 ✓ “−0.011 [−0.024,0.002]” |  |
 
-*Why est_s3_qlen_b2_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C7_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_qlen_b1_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Expert Answerers
+### E_T4_O7_C8_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Expert Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_expert_main | main | Table 3.6, col β1 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.114* | 0.114 | regression_coefficient | log points |  | [0.012, 0.216] |  |  |  | user | p. 87 ✓ “Expert Answerers \| 0.114* \| [0.012,0.216]” |  |
+| est_T4_O7_C8_Ref_1 | main | Table 3.6, col β1 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.114* | 0.114 | regression_coefficient | log points |  | [0.012, 0.216] |  | < 0.05 |  | user | p. 87 ✓ “0.114* [0.012,0.216]” |  |
 
-*Why est_s3_qlen_b1_expert_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C8_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_qlen_b2_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Expert Answerers vs matched reference group
+### E_T4_O7_C8_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Expert Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_expert_main | main | Table 3.6, col β2 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.038 | -0.038 | difference_in_differences | log points |  | [-0.169, 0.093] | 0.587 |  |  | user | p. 87 ✓ “−0.038 \| [−0.169,0.093] \| 0.587 \| −3.7” |  |
+| est_T4_O7_C8_Int_1 | main | Table 3.6, col β2 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.038 | -0.038 | difference_in_differences | log points |  | [-0.169, 0.093] | 0.587 | 0.587 |  | user | p. 87 ✓ “−0.038 [−0.169,0.093]” |  |
 
-*Why est_s3_qlen_b2_expert_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C8_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_qlen_b1_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Peak Performers
+### E_T4_O7_C9_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for matched reference group for Peak Performers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b1_peak_main | main | Table 3.6, col β1 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.002 | -0.002 | regression_coefficient | log points |  | [-0.155, 0.15] |  |  |  | user | p. 87 ✓ “Peak Performers \| −0.002 \| [−0.155,0.150]” |  |
+| est_T4_O7_C9_Ref_1 | main | Table 3.6, col β1 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.002 | -0.002 | regression_coefficient | log points |  | [-0.155, 0.15] | 0.975 | 0.975 |  | user | p. 87 ✓ “−0.002 [−0.155,0.150]” | p. 85 ✓ “The only exception was Peak Performers, whose reference group showed no significant change (β1 = −0.002, p = 0.975).” |
 
-*Why est_s3_qlen_b1_peak_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C9_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_qlen_b2_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Peak Performers vs matched reference group
+### E_T4_O7_C9_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average question length, for Peak Performers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_qlen_b2_peak_main | main | Table 3.6, col β2 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.101 | 0.101 | difference_in_differences | log points |  | [-0.103, 0.306] | 0.426 |  |  | user | p. 87 ✓ “0.101 \| [−0.103,0.306] \| 0.426 \| +10.7” |  |
+| est_T4_O7_C9_Int_1 | main | Table 3.6, col β2 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.101 | 0.101 | difference_in_differences | log points |  | [-0.103, 0.306] | 0.426 | 0.426 |  | user | p. 87 ✓ “0.101 [−0.103,0.306]” |  |
 
-*Why est_s3_qlen_b2_peak_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O7_C9_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Disciplined Users
+### E_T4_O6_C1_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Disciplined Users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_disciplined_main | main | Table 3.7, col β1 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.083*** | -1.083 | regression_coefficient | log points |  | [-1.218, -0.948] |  |  |  | user | p. 89 ✓ “Disciplined Users \| −1.083*** \| [−1.218,−0.948]” |  |
+| est_T4_O6_C1_Ref_1 | main | Table 3.7, col β1 Estimate, row Disciplined Users | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.083*** | -1.083 | regression_coefficient | log points |  | [-1.218, -0.948] |  | < 0.001 |  | user | p. 89 ✓ “−1.083*** [−1.218,−0.948]” |  |
 
-*Why est_s3_avol_b1_disciplined_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C1_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Disciplined Users vs matched reference group
+### E_T4_O6_C1_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Disciplined Users vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_disciplined_main | main | Table 3.7, col β2 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.269* | 0.269 | difference_in_differences | log points |  | [0.051, 0.487] | 0.021 |  |  | user | p. 89 ✓ “0.269* \| [0.051,0.487] \| 0.021 \| +30.8” |  |
+| est_T4_O6_C1_Int_1 | main | Table 3.7, col β2 Estimate, row Disciplined Users | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.269* | 0.269 | difference_in_differences | log points |  | [0.051, 0.487] | 0.021 | 0.021 |  | user | p. 89 ✓ “0.269* [0.051,0.487]” | p. 86 ✓ “Disciplined Users (β2 = 0.269, p < 0.05) and Steadfast Contributors...” |
 
-*Why est_s3_avol_b2_disciplined_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C1_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Steadfast Contributors
+### E_T4_O6_C2_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Steadfast Contributors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_steadfast_main | main | Table 3.7, col β1 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.278*** | -1.278 | regression_coefficient | log points |  | [-1.334, -1.222] |  |  |  | user | p. 89 ✓ “Steadfast Contributors \| −1.278*** \| [−1.334,−1.222]” |  |
+| est_T4_O6_C2_Ref_1 | main | Table 3.7, col β1 Estimate, row Steadfast Contributors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.278*** | -1.278 | regression_coefficient | log points |  | [-1.334, -1.222] |  | < 0.001 |  | user | p. 89 ✓ “−1.278*** [−1.334,−1.222]” |  |
 
-*Why est_s3_avol_b1_steadfast_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C2_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Steadfast Contributors vs matched reference group
+### E_T4_O6_C2_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Steadfast Contributors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_steadfast_main | main | Table 3.7, col β2 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.218*** | 0.218 | difference_in_differences | log points |  | [0.135, 0.301] |  | <0.001 |  | user | p. 89 ✓ “0.218*** \| [0.135,0.301] \| <0.001 \| +24.3” |  |
+| est_T4_O6_C2_Int_1 | main | Table 3.7, col β2 Estimate, row Steadfast Contributors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.218*** | 0.218 | difference_in_differences | log points |  | [0.135, 0.301] |  | <0.001 |  | user | p. 89 ✓ “0.218*** [0.135,0.301]” | p. 86 ✓ “...and Steadfast Contributors (β2 = 0.218, p < 0.001) also exhibited relative resilience...” |
 
-*Why est_s3_avol_b2_steadfast_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C2_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Solution Seekers
+### E_T4_O6_C3_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Solution Seekers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_solution_main | main | Table 3.7, col β1 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.207*** | -1.207 | regression_coefficient | log points |  | [-1.333, -1.081] |  |  |  | user | p. 89 ✓ “Solution Seekers \| −1.207*** \| [−1.333,−1.081]” |  |
+| est_T4_O6_C3_Ref_1 | main | Table 3.7, col β1 Estimate, row Solution Seekers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.207*** | -1.207 | regression_coefficient | log points |  | [-1.333, -1.081] |  | < 0.001 |  | user | p. 89 ✓ “−1.207*** [−1.333,−1.081]” |  |
 
-*Why est_s3_avol_b1_solution_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C3_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Solution Seekers vs matched reference group
+### E_T4_O6_C3_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Solution Seekers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_solution_main | main | Table 3.7, col β2 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.181* | -0.181 | difference_in_differences | log points |  | [-0.329, -0.033] | 0.021 |  |  | user | p. 89 ✓ “−0.181* \| [−0.329,−0.033] \| 0.021 \| −16.6” |  |
+| est_T4_O6_C3_Int_1 | main | Table 3.7, col β2 Estimate, row Solution Seekers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.181* | -0.181 | difference_in_differences | log points |  | [-0.329, -0.033] | 0.021 | 0.021 |  | user | p. 89 ✓ “−0.181* [−0.329,−0.033]” | p. 86 ✓ “Solution Seekers (β2 = −0.181, p < 0.05), Low-Feedback Answerers...” |
 
-*Why est_s3_avol_b2_solution_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C3_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Thread Revivers
+### E_T4_O6_C4_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Thread Revivers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_thread_main | main | Table 3.7, col β1 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.061*** | -1.061 | regression_coefficient | log points |  | [-1.114, -1.008] |  |  |  | user | p. 89 ✓ “Thread Revivers \| −1.061*** \| [−1.114,−1.008]” |  |
+| est_T4_O6_C4_Ref_1 | main | Table 3.7, col β1 Estimate, row Thread Revivers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.061*** | -1.061 | regression_coefficient | log points |  | [-1.114, -1.008] |  | < 0.001 |  | user | p. 89 ✓ “−1.061*** [−1.114,−1.008]” |  |
 
-*Why est_s3_avol_b1_thread_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C4_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Thread Revivers vs matched reference group
+### E_T4_O6_C4_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Thread Revivers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_thread_main | main | Table 3.7, col β2 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.129*** | -0.129 | difference_in_differences | log points |  | [-0.189, -0.07] |  | <0.001 |  | user | p. 89 ✓ “−0.129*** \| [−0.189,−0.070] \| <0.001 \| −12.1” |  |
+| est_T4_O6_C4_Int_1 | main | Table 3.7, col β2 Estimate, row Thread Revivers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.129*** | -0.129 | difference_in_differences | log points |  | [-0.189, -0.07] |  | <0.001 |  | user | p. 89 ✓ “−0.129*** [−0.189,−0.070]” | p. 86 ✓ “...and Thread Revivers (β2 = −0.129, p < 0.001) also exhibited significantly larger contractions...” |
 
-*Why est_s3_avol_b2_thread_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C4_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Low-Feedback Answerers
+### E_T4_O6_C5_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Low-Feedback Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_lowfeed_main | main | Table 3.7, col β1 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.257*** | -1.257 | regression_coefficient | log points |  | [-1.348, -1.167] |  |  |  | user | p. 89 ✓ “Low-Feedback Answerers \| −1.257*** \| [−1.348,−1.167]” |  |
+| est_T4_O6_C5_Ref_1 | main | Table 3.7, col β1 Estimate, row Low-Feedback Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.257*** | -1.257 | regression_coefficient | log points |  | [-1.348, -1.167] |  | < 0.001 |  | user | p. 89 ✓ “−1.257*** [−1.348,−1.167]” |  |
 
-*Why est_s3_avol_b1_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C5_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Low-Feedback Answerers vs matched reference group
+### E_T4_O6_C5_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Low-Feedback Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_lowfeed_main | main | Table 3.7, col β2 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.151* | -0.151 | difference_in_differences | log points |  | [-0.284, -0.018] | 0.03 |  |  | user | p. 89 ✓ “−0.151* \| [−0.284,−0.018] \| 0.030 \| −14.0” |  |
+| est_T4_O6_C5_Int_1 | main | Table 3.7, col β2 Estimate, row Low-Feedback Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.151* | -0.151 | difference_in_differences | log points |  | [-0.284, -0.018] | 0.03 | 0.030 |  | user | p. 89 ✓ “−0.151* [−0.284,−0.018]” | p. 86 ✓ “...Low-Feedback Answerers (β2 = −0.151, p < 0.05), Viral Askers...” |
 
-*Why est_s3_avol_b2_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C5_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Post Retractors
+### E_T4_O6_C6_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Post Retractors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_postret_main | main | Table 3.7, col β1 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.176*** | -1.176 | regression_coefficient | log points |  | [-1.256, -1.097] |  |  |  | user | p. 89 ✓ “Post Retractors \| −1.176*** \| [−1.256,−1.097]” |  |
+| est_T4_O6_C6_Ref_1 | main | Table 3.7, col β1 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.176*** | -1.176 | regression_coefficient | log points |  | [-1.256, -1.097] |  | < 0.001 |  | user | p. 89 ✓ “−1.176*** [−1.256,−1.097]” |  |
 
-*Why est_s3_avol_b1_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C6_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Post Retractors vs matched reference group
+### E_T4_O6_C6_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Post Retractors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_postret_main | main | Table 3.7, col β2 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.442*** | -0.442 | difference_in_differences | log points |  | [-0.54, -0.344] |  | <0.001 |  | user | p. 89 ✓ “−0.442*** \| [−0.540,−0.344] \| <0.001 \| −35.7” |  |
+| est_T4_O6_C6_Int_1 | main | Table 3.7, col β2 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.442*** | -0.442 | difference_in_differences | log points |  | [-0.54, -0.344] |  | <0.001 |  | user | p. 89 ✓ “−0.442*** [−0.540,−0.344]” | p. 86 ✓ “By contrast, Post Retractors exhibited the largest disproportionate contraction (β2 = −0.442, p < 0.001)...” |
 
-*Why est_s3_avol_b2_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C6_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Viral Askers
+### E_T4_O6_C7_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Viral Askers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_viral_main | main | Table 3.7, col β1 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.009*** | -1.009 | regression_coefficient | log points |  | [-1.067, -0.951] |  |  |  | user | p. 89 ✓ “Viral Askers \| −1.009*** \| [−1.067,−0.951]” |  |
+| est_T4_O6_C7_Ref_1 | main | Table 3.7, col β1 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.009*** | -1.009 | regression_coefficient | log points |  | [-1.067, -0.951] |  | < 0.001 |  | user | p. 89 ✓ “−1.009*** [−1.067,−0.951]” |  |
 
-*Why est_s3_avol_b1_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C7_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Viral Askers vs matched reference group
+### E_T4_O6_C7_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Viral Askers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_viral_main | main | Table 3.7, col β2 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.140*** | -0.14 | difference_in_differences | log points |  | [-0.21, -0.07] |  | <0.001 |  | user | p. 89 ✓ “−0.140*** \| [−0.210,−0.070] \| <0.001 \| −13.1” |  |
+| est_T4_O6_C7_Int_1 | main | Table 3.7, col β2 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.140*** | -0.14 | difference_in_differences | log points |  | [-0.21, -0.07] |  | <0.001 |  | user | p. 89 ✓ “−0.140*** [−0.210,−0.070]” | p. 86 ✓ “...Viral Askers (β2 = −0.140, p < 0.001), and Thread Revivers...” |
 
-*Why est_s3_avol_b2_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C7_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Expert Answerers
+### E_T4_O6_C8_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Expert Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_expert_main | main | Table 3.7, col β1 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.094*** | -1.094 | regression_coefficient | log points |  | [-1.231, -0.956] |  |  |  | user | p. 89 ✓ “Expert Answerers \| −1.094*** \| [−1.231,−0.956]” |  |
+| est_T4_O6_C8_Ref_1 | main | Table 3.7, col β1 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.094*** | -1.094 | regression_coefficient | log points |  | [-1.231, -0.956] |  | < 0.001 |  | user | p. 89 ✓ “−1.094*** [−1.231,−0.956]” |  |
 
-*Why est_s3_avol_b1_expert_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C8_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Expert Answerers vs matched reference group
+### E_T4_O6_C8_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Expert Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_expert_main | main | Table 3.7, col β2 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.289* | 0.289 | difference_in_differences | log points |  | [0.072, 0.505] | 0.016 |  |  | user | p. 89 ✓ “0.289* \| [0.072,0.505] \| 0.016 \| +33.5” |  |
+| est_T4_O6_C8_Int_1 | main | Table 3.7, col β2 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.289* | 0.289 | difference_in_differences | log points |  | [0.072, 0.505] | 0.016 | 0.016 |  | user | p. 89 ✓ “0.289* [0.072,0.505]” | p. 86 ✓ “Expert Answerers showed relative resilience (β2 = 0.289, p < 0.05)...” |
 
-*Why est_s3_avol_b2_expert_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C8_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_avol_b1_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Peak Performers
+### E_T4_O6_C9_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for matched reference group for Peak Performers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b1_peak_main | main | Table 3.7, col β1 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −1.688*** | -1.688 | regression_coefficient | log points |  | [-2.036, -1.339] |  |  |  | user | p. 89 ✓ “Peak Performers \| −1.688*** \| [−2.036,−1.339]” |  |
+| est_T4_O6_C9_Ref_1 | main | Table 3.7, col β1 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −1.688*** | -1.688 | regression_coefficient | log points |  | [-2.036, -1.339] |  | < 0.001 |  | user | p. 89 ✓ “−1.688*** [−2.036,−1.339]” |  |
 
-*Why est_s3_avol_b1_peak_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C9_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_avol_b2_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Peak Performers vs matched reference group
+### E_T4_O6_C9_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average monthly answers, for Peak Performers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_avol_b2_peak_main | main | Table 3.7, col β2 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.116 | 0.116 | difference_in_differences | log points |  | [-0.441, 0.674] | 0.683 |  |  | user | p. 89 ✓ “0.116 \| [−0.441,0.674] \| 0.683 \| +12.3” |  |
+| est_T4_O6_C9_Int_1 | main | Table 3.7, col β2 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.116 | 0.116 | difference_in_differences | log points |  | [-0.441, 0.674] | 0.683 | 0.683 |  | user | p. 89 ✓ “0.116 [−0.441,0.674]” |  |
 
-*Why est_s3_avol_b2_peak_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O6_C9_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Disciplined Users
+### E_T4_O8_C1_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Disciplined Users.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_disciplined_main | main | Table 3.8, col β1 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.049** | 0.049 | regression_coefficient | log points |  | [0.015, 0.083] |  |  |  | user | p. 89 ✓ “Disciplined Users \| 0.049** \| [0.015,0.083]” |  |
+| est_T4_O8_C1_Ref_1 | main | Table 3.8, col β1 Estimate, row Disciplined Users | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.049** | 0.049 | regression_coefficient | log points |  | [0.015, 0.083] |  | < 0.01 |  | user | p. 89 ✓ “0.049** [0.015,0.083]” |  |
 
-*Why est_s3_alen_b1_disciplined_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C1_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_disciplined — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Disciplined Users vs matched reference group
+### E_T4_O8_C1_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Disciplined Users vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_disciplined_main | main | Table 3.8, col β2 Estimate, row Disciplined Users | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.028 | 0.028 | difference_in_differences | log points |  | [-0.019, 0.075] | 0.447 |  |  | user | p. 89 ✓ “0.028 \| [−0.019,0.075] \| 0.447 \| +2.8” |  |
+| est_T4_O8_C1_Int_1 | main | Table 3.8, col β2 Estimate, row Disciplined Users | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.028 | 0.028 | difference_in_differences | log points |  | [-0.019, 0.075] | 0.447 | 0.447 |  | user | p. 89 ✓ “0.028 [−0.019,0.075]” |  |
 
-*Why est_s3_alen_b2_disciplined_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C1_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Steadfast Contributors
+### E_T4_O8_C2_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Steadfast Contributors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_steadfast_main | main | Table 3.8, col β1 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.060*** | 0.06 | regression_coefficient | log points |  | [0.048, 0.071] |  |  |  | user | p. 89 ✓ “Steadfast Contributors \| 0.060*** \| [0.048,0.071]” |  |
+| est_T4_O8_C2_Ref_1 | main | Table 3.8, col β1 Estimate, row Steadfast Contributors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.060*** | 0.06 | regression_coefficient | log points |  | [0.048, 0.071] |  | < 0.001 |  | user | p. 89 ✓ “0.060*** [0.048,0.071]” |  |
 
-*Why est_s3_alen_b1_steadfast_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C2_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_steadfast — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Steadfast Contributors vs matched reference group
+### E_T4_O8_C2_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Steadfast Contributors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_steadfast_main | main | Table 3.8, col β2 Estimate, row Steadfast Contributors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.013 | 0.013 | difference_in_differences | log points |  | [-0.003, 0.029] | 0.356 |  |  | user | p. 89 ✓ “0.013 \| [−0.003,0.029] \| 0.356 \| +1.3” |  |
+| est_T4_O8_C2_Int_1 | main | Table 3.8, col β2 Estimate, row Steadfast Contributors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.013 | 0.013 | difference_in_differences | log points |  | [-0.003, 0.029] | 0.356 | 0.356 |  | user | p. 89 ✓ “0.013 [−0.003,0.029]” |  |
 
-*Why est_s3_alen_b2_steadfast_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C2_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Solution Seekers
+### E_T4_O8_C3_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Solution Seekers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_solution_main | main | Table 3.8, col β1 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.039** | 0.039 | regression_coefficient | log points |  | [0.015, 0.063] |  |  |  | user | p. 89 ✓ “Solution Seekers \| 0.039** \| [0.015,0.063]” |  |
+| est_T4_O8_C3_Ref_1 | main | Table 3.8, col β1 Estimate, row Solution Seekers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.039** | 0.039 | regression_coefficient | log points |  | [0.015, 0.063] |  | < 0.01 |  | user | p. 89 ✓ “0.039** [0.015,0.063]” |  |
 
-*Why est_s3_alen_b1_solution_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C3_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_solution — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Solution Seekers vs matched reference group
+### E_T4_O8_C3_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Solution Seekers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_solution_main | main | Table 3.8, col β2 Estimate, row Solution Seekers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.022 | 0.022 | difference_in_differences | log points |  | [-0.012, 0.056] | 0.447 |  |  | user | p. 89 ✓ “0.022 \| [−0.012,0.056] \| 0.447 \| +2.2” |  |
+| est_T4_O8_C3_Int_1 | main | Table 3.8, col β2 Estimate, row Solution Seekers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.022 | 0.022 | difference_in_differences | log points |  | [-0.012, 0.056] | 0.447 | 0.447 |  | user | p. 89 ✓ “0.022 [−0.012,0.056]” |  |
 
-*Why est_s3_alen_b2_solution_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C3_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Thread Revivers
+### E_T4_O8_C4_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Thread Revivers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_thread_main | main | Table 3.8, col β1 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.052*** | 0.052 | regression_coefficient | log points |  | [0.043, 0.06] |  |  |  | user | p. 89 ✓ “Thread Revivers \| 0.052*** \| [0.043,0.060]” |  |
+| est_T4_O8_C4_Ref_1 | main | Table 3.8, col β1 Estimate, row Thread Revivers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.052*** | 0.052 | regression_coefficient | log points |  | [0.043, 0.06] |  | < 0.001 |  | user | p. 89 ✓ “0.052*** [0.043,0.060]” |  |
 
-*Why est_s3_alen_b1_thread_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C4_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_thread — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Thread Revivers vs matched reference group
+### E_T4_O8_C4_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Thread Revivers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_thread_main | main | Table 3.8, col β2 Estimate, row Thread Revivers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.018* | -0.018 | difference_in_differences | log points |  | [-0.03, -0.006] | 0.028 |  |  | user | p. 89 ✓ “−0.018* \| [−0.030,−0.006] \| 0.028 \| −1.8” |  |
+| est_T4_O8_C4_Int_1 | main | Table 3.8, col β2 Estimate, row Thread Revivers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.018* | -0.018 | difference_in_differences | log points |  | [-0.03, -0.006] | 0.028 | 0.028 |  | user | p. 89 ✓ “−0.018* [−0.030,−0.006]” | p. 88 ✓ “Thread Revivers exhibited a significantly smaller increase in answer length compared to their matched reference group (β2 = −0.018, p < 0.05)...” |
 
-*Why est_s3_alen_b2_thread_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C4_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Low-Feedback Answerers
+### E_T4_O8_C5_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Low-Feedback Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_lowfeed_main | main | Table 3.8, col β1 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.085*** | 0.085 | regression_coefficient | log points |  | [0.068, 0.101] |  |  |  | user | p. 89 ✓ “Low-Feedback Answerers \| 0.085*** \| [0.068,0.101]” |  |
+| est_T4_O8_C5_Ref_1 | main | Table 3.8, col β1 Estimate, row Low-Feedback Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.085*** | 0.085 | regression_coefficient | log points |  | [0.068, 0.101] |  | < 0.001 |  | user | p. 89 ✓ “0.085*** [0.068,0.101]” |  |
 
-*Why est_s3_alen_b1_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C5_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_lowfeed — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Low-Feedback Answerers vs matched reference group
+### E_T4_O8_C5_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Low-Feedback Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_lowfeed_main | main | Table 3.8, col β2 Estimate, row Low-Feedback Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.012 | 0.012 | difference_in_differences | log points |  | [-0.014, 0.037] | 0.55 |  |  | user | p. 89 ✓ “0.012 \| [−0.014,0.037] \| 0.550 \| +1.2” |  |
+| est_T4_O8_C5_Int_1 | main | Table 3.8, col β2 Estimate, row Low-Feedback Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.012 | 0.012 | difference_in_differences | log points |  | [-0.014, 0.037] | 0.55 | 0.550 |  | user | p. 89 ✓ “0.012 [−0.014,0.037]” |  |
 
-*Why est_s3_alen_b2_lowfeed_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C5_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Post Retractors
+### E_T4_O8_C6_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Post Retractors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_postret_main | main | Table 3.8, col β1 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.133*** | 0.133 | regression_coefficient | log points |  | [0.107, 0.159] |  |  |  | user | p. 89 ✓ “Post Retractors \| 0.133*** \| [0.107,0.159]” |  |
+| est_T4_O8_C6_Ref_1 | main | Table 3.8, col β1 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.133*** | 0.133 | regression_coefficient | log points |  | [0.107, 0.159] |  | < 0.001 |  | user | p. 89 ✓ “0.133*** [0.107,0.159]” |  |
 
-*Why est_s3_alen_b1_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C6_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_postret — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Post Retractors vs matched reference group
+### E_T4_O8_C6_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Post Retractors vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_postret_main | main | Table 3.8, col β2 Estimate, row Post Retractors | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.003 | -0.003 | difference_in_differences | log points |  | [-0.043, 0.037] | 0.897 |  |  | user | p. 89 ✓ “−0.003 \| [−0.043,0.037] \| 0.897 \| −0.3” |  |
+| est_T4_O8_C6_Int_1 | main | Table 3.8, col β2 Estimate, row Post Retractors | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.003 | -0.003 | difference_in_differences | log points |  | [-0.043, 0.037] | 0.897 | 0.897 |  | user | p. 89 ✓ “−0.003 [−0.043,0.037]” |  |
 
-*Why est_s3_alen_b2_postret_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C6_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Viral Askers
+### E_T4_O8_C7_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Viral Askers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_viral_main | main | Table 3.8, col β1 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.052*** | 0.052 | regression_coefficient | log points |  | [0.038, 0.067] |  |  |  | user | p. 89 ✓ “Viral Askers \| 0.052*** \| [0.038,0.067]” |  |
+| est_T4_O8_C7_Ref_1 | main | Table 3.8, col β1 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.052*** | 0.052 | regression_coefficient | log points |  | [0.038, 0.067] |  | < 0.001 |  | user | p. 89 ✓ “0.052*** [0.038,0.067]” |  |
 
-*Why est_s3_alen_b1_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C7_Ref_1 is the main estimate:* The single estimate presented for this descriptive pre-post contrast.
 
-### est_s3_alen_b2_viral — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Viral Askers vs matched reference group
+### E_T4_O8_C7_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Viral Askers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_viral_main | main | Table 3.8, col β2 Estimate, row Viral Askers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.023 | -0.023 | difference_in_differences | log points |  | [-0.044, -0.002] | 0.137 |  |  | user | p. 89 ✓ “−0.023 \| [−0.044,−0.002] \| 0.137 \| −2.3” |  |
+| est_T4_O8_C7_Int_1 | main | Table 3.8, col β2 Estimate, row Viral Askers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.023 | -0.023 | difference_in_differences | log points |  | [-0.044, -0.002] | 0.137 | 0.137 |  | user | p. 89 ✓ “−0.023 [−0.044,−0.002]” |  |
 
-*Why est_s3_alen_b2_viral_main is the main estimate:* Main DiD specification table.
+*Why est_T4_O8_C7_Int_1 is the main estimate:* The single estimate presented for this interaction contrast.
 
-### est_s3_alen_b1_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Expert Answerers
+### E_T4_O8_C8_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Expert Answerers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_expert_main | main | Table 3.8, col β1 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.048 | 0.048 | regression_coefficient | log points |  | [-0.001, 0.098] |  |  |  | user | p. 89 ✓ “Expert Answerers \| 0.048 \| [−0.001,0.098]” |  |
+| E_T4_O8_C8_Ref_est_1 | main | Table 3.8, col β1 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.048 | 0.048 | regression_coefficient | log points |  | [-0.001, 0.098] | 0.055 |  |  | user | p. 89 ✓ “Expert Answerers \| 0.048 \| [−0.001,0.098]” | p. 88 ✓ “The exceptions were Expert Answerers (p = 0.055) and Peak Performers (p = 0.418), whose reference group showed no significant change.” |
 
-*Why est_s3_alen_b1_expert_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O8_C8_Ref_est_1 is the main estimate:* Main table presenting the panel estimates.
 
-### est_s3_alen_b2_expert — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Expert Answerers vs matched reference group
+### E_T4_O8_C8_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Expert Answerers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_expert_main | main | Table 3.8, col β2 Estimate, row Expert Answerers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.017 | -0.017 | difference_in_differences | log points |  | [-0.082, 0.048] | 0.68 |  |  | user | p. 89 ✓ “−0.017 \| [−0.082,0.048] \| 0.680 \| −1.7” |  |
+| E_T4_O8_C8_Int_est_1 | main | Table 3.8, col β2 Estimate, row Expert Answerers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.017 | -0.017 | difference_in_differences | log points |  | [-0.082, 0.048] | 0.68 | 0.680 |  | user | p. 89 ✓ “Expert Answerers \| 0.048 \| [−0.001,0.098] \| −0.017 \| [−0.082,0.048] \| 0.680 \| −1.7” |  |
+| E_T4_O8_C8_Int_est_2 | supporting | Table 3.8, col Effect size (%), row Expert Answerers | Percentage change derived from DiD PPML estimate |  |  |  |  |  |  |  | −1.7 | -1.7 | percent_change | percent |  |  |  |  |  |  | p. 89 ✓ “Expert Answerers \| 0.048 \| [−0.001,0.098] \| −0.017 \| [−0.082,0.048] \| 0.680 \| −1.7” |  |
 
-*Why est_s3_alen_b2_expert_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O8_C8_Int_est_1 is the main estimate:* Main table presenting the DiD estimates.
 
-### est_s3_alen_b1_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Peak Performers
+### E_T4_O8_C9_Ref — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for matched reference group for Peak Performers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b1_peak_main | main | Table 3.8, col β1 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | 0.042 | 0.042 | regression_coefficient | log points |  | [-0.06, 0.144] |  |  |  | user | p. 89 ✓ “Peak Performers \| 0.042 \| [−0.060,0.144]” |  |
+| E_T4_O8_C9_Ref_est_1 | main | Table 3.8, col β1 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | 0.042 | 0.042 | regression_coefficient | log points |  | [-0.06, 0.144] | 0.418 |  |  | user | p. 89 ✓ “Peak Performers \| 0.042 \| [−0.060,0.144]” | p. 88 ✓ “The exceptions were Expert Answerers (p = 0.055) and Peak Performers (p = 0.418), whose reference group showed no significant change.” |
 
-*Why est_s3_alen_b1_peak_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O8_C9_Ref_est_1 is the main estimate:* Main table presenting the panel estimates.
 
-### est_s3_alen_b2_peak — In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Peak Performers vs matched reference group
+### E_T4_O8_C9_Int — In Stack Overflow Participation, Stack Overflow after ChatGPT versus Stack Overflow before ChatGPT on average answer length, for Peak Performers vs matched reference group.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_s3_alen_b2_peak_main | main | Table 3.8, col β2 Estimate, row Peak Performers | Matched panel comparison with a DiD-style specification |  |  |  |  |  |  |  | −0.052 | -0.052 | difference_in_differences | log points |  | [-0.22, 0.116] | 0.68 |  |  | user | p. 89 ✓ “−0.052 \| [−0.220,0.116] \| 0.680 \| −5.1” |  |
+| E_T4_O8_C9_Int_est_1 | main | Table 3.8, col β2 Estimate, row Peak Performers | Poisson Pseudo-Maximum Likelihood (PPML) with two-way fixed effects (user and month-of-year) |  |  |  |  |  |  |  | −0.052 | -0.052 | difference_in_differences | log points |  | [-0.22, 0.116] | 0.68 | 0.680 |  | user | p. 89 ✓ “Peak Performers \| 0.042 \| [−0.060,0.144] \| −0.052 \| [−0.220,0.116] \| 0.680 \| −5.1” |  |
+| E_T4_O8_C9_Int_est_2 | supporting | Table 3.8, col Effect size (%), row Peak Performers | Percentage change derived from DiD PPML estimate |  |  |  |  |  |  |  | −5.1 | -5.1 | percent_change | percent |  |  |  |  |  |  | p. 89 ✓ “Peak Performers \| 0.042 \| [−0.060,0.144] \| −0.052 \| [−0.220,0.116] \| 0.680 \| −5.1” |  |
 
-*Why est_s3_alen_b2_peak_main is the main estimate:* Main DiD specification table.
+*Why E_T4_O8_C9_Int_est_1 is the main estimate:* Main table presenting the DiD estimates.
 
 ### Estimands without a number
 
-- est_s2_time_rev2_sel2: Text reports p-values for differences but no point estimate.
-- est_s2_time_rev2_comp2: Text reports p-values for differences but no point estimate.
-- est_s2_time_sel2_comp2: Text reports p-values for differences but no point estimate.
-- est_s2_qual_rev2_sel2: Text reports p-values for differences but no point estimate.
-- est_s2_qual_rev2_comp2: Text reports p-values for differences but no point estimate.
-- est_s2_qual_sel2_comp2: Text reports p-values for differences but no point estimate.
-- est_s2_time_rev3_sel3: Text reports p-values for differences but no point estimate.
-- est_s2_time_rev3_comp3: Text reports p-values for differences but no point estimate.
-- est_s2_time_sel3_comp3: Text reports p-values for differences but no point estimate.
-- est_s2_qual_sel3_rev3: Text reports p-values for differences but no point estimate.
-- est_s2_qual_rev3_comp3: Text reports p-values for differences but no point estimate.
-- est_s2_qual_sel3_comp3: Text reports p-values for differences but no point estimate.
-- est_s2_time_rev4_sel4: Text reports p-values for differences but no point estimate.
-- est_s2_time_rev4_comp4: Text reports p-values for differences but no point estimate.
-- est_s2_time_sel4_comp4: Text reports p-values for differences but no point estimate.
-- est_s2_qual_rev4_sel4: Text reports p-values for differences but no point estimate.
-- est_s2_qual_rev4_comp4: Text reports p-values for differences but no point estimate.
-- est_s2_qual_sel4_comp4: Text reports p-values for differences but no point estimate.
-- est_s2_div_rev4_write: Text reports only one mean or range of means, not exact effect value.
-- est_s2_div_sel4_write: Text reports only one mean or range of means, not exact effect value.
-- est_s2_div_comp4_write: Text reports only one mean or range of means, not exact effect value.
-- est_s2_div_rev4_sel4: Text reports only one mean or range of means, not exact effect value.
-- est_s2_div_rev4_comp4: Text reports only one mean or range of means, not exact effect value.
-- est_s2_div_comp4_sel4: Text reports only one mean or range of means, not exact effect value.
+- E14: The text states that Revision was slower than Selection with p < .001, but does not print the effect value.
+- E15: The text states that Revision was slower than Computer with p < .001, but does not print the effect value.
+- E16: The text states that Selection was slower than Computer with p < .001, but does not print the effect value.
+- E20: The text states that Revision outperformed Selection with p < .001, but does not print the effect value.
+- E21: The text states that Revision outperformed Computer with p < .05, but does not print the effect value.
+- E22: The text states that Selection and Computer did not differ significantly, but does not print the effect value.
+- E26: The text states that Revision was slower than Selection with p < .001, but does not print the effect value.
+- E27: The text states that Revision was slower than Computer with p < .001, but does not print the effect value.
+- E28: The text states that Selection was slower than Computer with p < .001, but does not print the effect value.
+- E32: The text states that Selection outperformed Revision with p < .01, but does not print the effect value.
+- E33: The text states that Revision outperformed Computer with p < .05, but does not print the effect value.
+- E34: The text states that Selection outperformed Computer with p < .01, but does not print the effect value.
+- E38: The text states that Revision was slower than Selection with p < .001, but does not print the effect value.
+- E39: The text states that Revision was slower than Computer with p < .001, but does not print the effect value.
+- E40: The text states that Selection was slower than Computer with p < .001, but does not print the effect value.
+- E44: The text states 'Revision, Selection, and Computer did not differ significantly from one another (p > . 05 for all pairwise comparisons).' but prints no numerical effect sizes.
+- E45: The text states 'Revision, Selection, and Computer did not differ significantly from one another (p > . 05 for all pairwise comparisons).' but prints no numerical effect sizes.
+- E46: The text states 'Revision, Selection, and Computer did not differ significantly from one another (p > . 05 for all pairwise comparisons).' but prints no numerical effect sizes.
+- E47: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
+- E48: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
+- E49: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
+- E50: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
+- E51: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
+- E52: The estimates for semantic diversity are displayed in Figure 2.5, which is a bar chart without printed numbers for the differences.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 1.4, Row 'Random intercept variance (Market Identifier)': Random intercept variance parameter
-- Table 2.4, Row 'Intercept': Mean outcome under reference arm (Writing condition)
-- Table 2.7, Columns 'Statistical' and 'None': Alternative exclusion robustness checks for completion time
-- Table 2.8, Columns 'Statistical' and 'None': Alternative exclusion robustness checks for story quality
-- Table 3.3, All entries: Standardized mean differences in pre-period between groups
-- Table 3.4, All entries: Difference in pre-ChatGPT slopes between focal and matched reference groups
-- Table 3.5, Column 'Effect size (%)': Transformed percentage effect sizes for volume of questions
-- Table 3.6, Column 'Effect size (%)': Transformed percentage effect sizes for length of questions
-- Table 3.7, Column 'Effect size (%)': Transformed percentage effect sizes for volume of answers
-- Table 3.8, Column 'Effect size (%)': Transformed percentage effect sizes for length of answers
+- Table 1.4, row Model×Strategy, column Coefficient: Interaction effect between GPT-5 model and market-level prompting strategy on Brier score
+
+*Pass c was asked in 4 request(s) of 40, 40, 40, 4 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 42 ✓) |
-| research_design | "online_rct" (p. 42 ✓) |
-| identification_strategy | "random_assignment" (p. 48 ✓) |
+| scale | "micro" (p. 46 ✓) |
+| research_design | "online_rct" (p. 46 ✓) |
+| identification_strategy | "random_assignment" (p. 47 ✓) |
 | experimental_design | "within_person" (p. 47 ✓) |
 | unit_of_analysis | "individual" (p. 50 ✓) |
 | data_source | ["experimental_data", "online_platform_data"] (p. 46 ✓) |
 | period_start_year | 2020 (p. 76 ✓) |
 | period_start_month | 9 |
-| period_end_year | 2022 (p. 76 ✓) |
-| period_end_month | 11 |
-| sample_size | 394295 (p. 76 ✓) |
+| period_end_year | null (p. 69 ✓) |
+| period_end_month | null |
+| sample_size | 367 (p. 55 ✓) |
 | preregistered | "yes" (p. 47 ✓) |
+| preregistration_id | "AsPredicted #237080" (p. 47 ✓) |
+| also_reported_in | null (p. 47 ✓) |
 | incentivized | "yes" (p. 48 ✓) |
-| focus_topic | "productivity" (p. 42 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 42 ✓) |
-| focus_dimension | ["supply"] (p. 42 ✓) |
-| study_notes | "The paper contains three distinct essays: Chapter 1 evaluates AI forecasting models, Chapter 2 is an RCT on human-AI collaboration in writing, and Chapter 3 is an observational study of Stack Overflow participation before and after ChatGPT." |
+| focus_topic | "substitute_complement" (p. 42 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 42 ✓) |
+| focus_dimension | ["supply"] (p. 43 ✓) |
+| study_notes | "The paper comprises three different essays, including RCTs testing AI models without humans, an RCT involving human subjects on Prolific, and an observational study utilizing Stack Overflow data." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Forecasting the outcome of prediction markets" |
-| task_label | "forecasting" (p. 15 ✓) |
-| soc_major_group | "not_applicable" (p. 23 ✓) |
-| task_structure | "closed" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 23 ✓) |
-| task_notes | "The task evaluates the performance of GPT-4o and GPT-5 across different prompt granularities." |
+| task_name | "Prompt Granularity Prediction" |
+| task_label | "evaluating_classifying" (p. 39 ✓) |
+| soc_major_group | "not_applicable" (p. 28 ✓) |
+| task_structure | "closed" (p. 28 ✓) |
+| task_embodiment | "remote" (p. 39 ✓) |
+| task_notes | "AI-only task measuring Brier scores of probabilistic forecasts under varying prompt granularities." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "GPT-4o" |
+| arm_label | "Market-level prompting GPT-4o" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
-| sample_expertise | "not_applicable" (p. 29 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| sample_population | "AI alone, no human participants" (p. 28 ✓) |
+| sample_population_type | "ai_alone" (p. 28 ✓) |
+| sample_expertise | "not_applicable" (p. 28 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 28 ✓) |
+| countries | ["online, unspecified"] (p. 28 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "GPT-4o model" (p. 29 ✓) |
+| arm_description | "GPT-4o with market-level prompting" (p. 29 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-4o-2024-08-06" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
-| ai_measure | "experimental_access" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 28 ✓) |
+| is_agentic | false (p. 28 ✓) |
+| ai_measure | "experimental_access" (p. 28 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "GPT-5" |
+| arm_label | "Event-level prompting GPT-4o" |
 | is_baseline | false |
 | control_type | null (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
 | sample_expertise | "not_applicable" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "GPT-5 model" (p. 29 ✓) |
+| arm_description | "GPT-4o with event-level prompting" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "gpt-5-2025-08-07" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_model | "gpt-4o-2024-08-06" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 40 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
 | ai_measure | "experimental_access" (p. 29 ✓) |
 
 **Arm C2**
@@ -1832,41 +1875,43 @@ Heatmap of badge attainment proportions by user cluster.
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Event-level prompting" |
+| arm_label | "Market-level prompting GPT-5" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
-| sample_expertise | "not_applicable" (p. 29 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| sample_population | "AI alone, no human participants" (p. 28 ✓) |
+| sample_population_type | "ai_alone" (p. 28 ✓) |
+| sample_expertise | "not_applicable" (p. 28 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 28 ✓) |
+| countries | ["online, unspecified"] (p. 28 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "Event-level prompting strategy" (p. 29 ✓) |
+| arm_description | "GPT-5 with market-level prompting" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o and GPT-5" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
-| ai_measure | "experimental_access" (p. 29 ✓) |
+| ai_model | "gpt-5-2025-08-07" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 28 ✓) |
+| is_agentic | false (p. 28 ✓) |
+| ai_measure | "experimental_access" (p. 28 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Market-level prompting" |
+| arm_label | "Event-level prompting GPT-5" |
 | is_baseline | false |
 | control_type | null (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
 | sample_expertise | "not_applicable" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "Market-level prompting strategy" (p. 29 ✓) |
+| arm_description | "GPT-5 with event-level prompting" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o and GPT-5" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_model | "gpt-5-2025-08-07" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 40 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
 | ai_measure | "experimental_access" (p. 29 ✓) |
 
 **Arm C3**
@@ -1877,17 +1922,18 @@ Heatmap of badge attainment proportions by user cluster.
 | arm_label | "With context snapshots" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
 | sample_expertise | "not_applicable" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "Inclusion of context snapshots" (p. 29 ✓) |
+| arm_description | "Included context snapshots in prompt" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o and GPT-5" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_model | "gpt-5-2025-08-07 and gpt-4o-2024-08-06" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
 | ai_measure | "experimental_access" (p. 29 ✓) |
 
 **Arm T3**
@@ -1897,18 +1943,63 @@ Heatmap of badge attainment proportions by user cluster.
 | arm_id | "T3" |
 | arm_label | "Without context snapshots" |
 | is_baseline | false |
-| control_type | null (p. 29 ✓) |
-| sample_population | "questions corresponding to 407 unique events" (p. 29 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 29 ✓) |
+| control_type | null (p. 38 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
 | sample_expertise | "not_applicable" (p. 29 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 29 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
 | n_arm | 1126 (p. 29 ✓) |
-| arm_description | "Exclusion of context snapshots" (p. 29 ✓) |
+| arm_description | "Excluded context snapshots from prompt" (p. 38 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o and GPT-5" (p. 29 ✓) |
-| ai_role | "ai_only" (p. 29 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_model | "gpt-5-2025-08-07 and gpt-4o-2024-08-06" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
+| ai_measure | "experimental_access" (p. 29 ✓) |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "GPT-4o model" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 29 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
+| sample_expertise | "not_applicable" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 29 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
+| n_arm | 1126 (p. 29 ✓) |
+| arm_description | "GPT-4o model" (p. 29 ✓) |
+| arm_notes | null |
+| ai_model | "gpt-4o-2024-08-06" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
+| ai_measure | "experimental_access" (p. 29 ✓) |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
+| arm_label | "GPT-5 model" |
+| is_baseline | false |
+| control_type | null (p. 30 ✓) |
+| sample_population | "AI alone, no human participants" (p. 29 ✓) |
+| sample_population_type | "ai_alone" (p. 29 ✓) |
+| sample_expertise | "not_applicable" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 29 ✓) |
+| countries | ["online, unspecified"] (p. 29 ✓) |
+| n_arm | 1126 (p. 29 ✓) |
+| arm_description | "GPT-5 model" (p. 30 ✓) |
+| arm_notes | null |
+| ai_model | "gpt-5-2025-08-07" (p. 29 ✓) |
+| ai_role | "ai_only" (p. 39 ✓) |
+| ai_use_required | null (p. 29 ✓) |
+| is_agentic | false (p. 29 ✓) |
 | ai_measure | "experimental_access" (p. 29 ✓) |
 
 ### Task T2
@@ -1916,53 +2007,55 @@ Heatmap of badge attainment proportions by user cluster.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Forecasting with single vs ensemble context snapshots" |
-| task_label | "forecasting" (p. 15 ✓) |
-| soc_major_group | "not_applicable" (p. 23 ✓) |
-| task_structure | "closed" (p. 23 ✓) |
-| task_embodiment | "remote" (p. 23 ✓) |
-| task_notes | "Ensembles of three context snapshots are compared against single snapshots using GPT-5." |
+| task_name | "Context Ensemble Prediction" |
+| task_label | "evaluating_classifying" (p. 30 ✓) |
+| soc_major_group | "not_applicable" (p. 30 ✓) |
+| task_structure | "closed" (p. 28 ✓) |
+| task_embodiment | "remote" (p. 30 ✓) |
+| task_notes | "AI-only task measuring forecasting performance comparing the use of one vs three context snapshots." |
 
-**Arm C4**
+**Arm C5**
 
 | field | value |
 |---|---|
-| arm_id | "C4" |
+| arm_id | "C5" |
 | arm_label | "Single context snapshot" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 30 ✓) |
-| sample_population | "questions associated with 395 distinct events" (p. 31 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 31 ✓) |
-| sample_expertise | "not_applicable" (p. 31 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 31 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| sample_population | "AI alone, no human participants" (p. 30 ✓) |
+| sample_population_type | "ai_alone" (p. 30 ✓) |
+| sample_expertise | "not_applicable" (p. 30 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 30 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | 1082 (p. 31 ✓) |
-| arm_description | "Prompting with a single context snapshot" (p. 30 ✓) |
+| arm_description | "Single context snapshot" (p. 30 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-5-2025-08-07" (p. 30 ✓) |
-| ai_role | "ai_only" (p. 30 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_role | "ai_only" (p. 40 ✓) |
+| ai_use_required | null (p. 30 ✓) |
+| is_agentic | false (p. 30 ✓) |
 | ai_measure | "experimental_access" (p. 30 ✓) |
 
-**Arm T4**
+**Arm T5**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
-| arm_label | "Ensemble of context snapshots" |
+| arm_id | "T5" |
+| arm_label | "Three context snapshots" |
 | is_baseline | false |
 | control_type | null (p. 30 ✓) |
-| sample_population | "questions associated with 395 distinct events" (p. 31 ✓) |
-| sample_population_type | "other" [proposed: forecasting questions] (p. 31 ✓) |
-| sample_expertise | "not_applicable" (p. 31 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 31 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
+| sample_population | "AI alone, no human participants" (p. 30 ✓) |
+| sample_population_type | "ai_alone" (p. 30 ✓) |
+| sample_expertise | "not_applicable" (p. 30 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 30 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | 1082 (p. 31 ✓) |
-| arm_description | "Prompting with an ensemble of exactly three context snapshots" (p. 30 ✓) |
+| arm_description | "Ensemble of three context snapshots" (p. 30 ✓) |
 | arm_notes | null |
 | ai_model | "gpt-5-2025-08-07" (p. 30 ✓) |
-| ai_role | "ai_only" (p. 30 ✓) |
-| is_agentic | false (p. 35 ✓) |
+| ai_role | "ai_only" (p. 40 ✓) |
+| ai_use_required | null (p. 30 ✓) |
+| is_agentic | false (p. 30 ✓) |
 | ai_measure | "experimental_access" (p. 30 ✓) |
 
 ### Task T3
@@ -1970,222 +2063,276 @@ Heatmap of badge attainment proportions by user cluster.
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Writing a short romance story" |
-| task_label | "writing" (p. 47 ✓) |
-| soc_major_group | "27" (p. 47 ✓) |
+| task_name | "Short Story Writing" |
+| task_label | "thinking_creatively" (p. 42 ✓) |
+| soc_major_group | "27" (p. 42 ✓) |
 | task_structure | "open_ended" (p. 49 ✓) |
 | task_embodiment | "remote" (p. 46 ✓) |
-| task_notes | "Within-subject across human conditions, but between-subject model assignments." |
+| task_notes | "Within-subjects for human conditions, between-subjects for AI model assignment." |
 
-**Arm C5**
+**Arm C6**
 
 | field | value |
 |---|---|
-| arm_id | "C5" |
-| arm_label | "Writing" |
+| arm_id | "C6" |
+| arm_label | "Writing (GPT-2 assigned group)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
-| sample_expertise | "novice" (p. 46 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 46 ✓) |
-| countries | ["United States", "United Kingdom"] (p. 46 ✓) |
-| n_arm | 367 (p. 55 ✓) |
-| arm_description | "Writing a short romance story from scratch" (p. 47 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 47 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm T5**
-
-| field | value |
-|---|---|
-| arm_id | "T5" |
-| arm_label | "Revision (GPT-2)" |
-| is_baseline | false |
-| control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 125 (p. 57 ✓) |
-| arm_description | "Revising a GPT-2 generated story draft" (p. 47 ✓) |
+| arm_description | "Writing from scratch without AI" (p. 47 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-2" (p. 48 ✓) |
-| ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_model | null (p. 47 ✓) |
+| ai_role | "none" (p. 47 ✓) |
+| ai_use_required | null (p. 47 ✓) |
+| is_agentic | null (p. 47 ✓) |
+| ai_measure | null (p. 47 ✓) |
 
 **Arm T6**
 
 | field | value |
 |---|---|
 | arm_id | "T6" |
-| arm_label | "Selection (GPT-2)" |
+| arm_label | "Revision (GPT-2)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 125 (p. 57 ✓) |
-| arm_description | "Selecting a GPT-2 generated story draft" (p. 47 ✓) |
+| arm_description | "Revising a GPT-2 generated draft" (p. 47 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-2" (p. 48 ✓) |
 | ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 **Arm T7**
 
 | field | value |
 |---|---|
 | arm_id | "T7" |
-| arm_label | "Computer (GPT-2)" |
+| arm_label | "Selection (GPT-2)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
-| n_arm | 20 (p. 48 ✓) |
-| arm_description | "GPT-2 generating stories independently" (p. 47 ✓) |
+| n_arm | 125 (p. 57 ✓) |
+| arm_description | "Selecting a GPT-2 generated draft" (p. 47 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-2" (p. 48 ✓) |
-| ai_role | "ai_only" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_role | "ai_advice" (p. 47 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 **Arm T8**
 
 | field | value |
 |---|---|
 | arm_id | "T8" |
-| arm_label | "Revision (GPT-3)" |
+| arm_label | "Computer (GPT-2)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "AI alone, no human participants" (p. 47 ✓) |
+| sample_population_type | "ai_alone" (p. 47 ✓) |
+| sample_expertise | "not_applicable" (p. 47 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 47 ✓) |
+| countries | ["online, unspecified"] (p. 47 ✓) |
+| n_arm | 20 (p. 48 ✓) |
+| arm_description | "GPT-2 independent generation" (p. 47 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-2" (p. 48 ✓) |
+| ai_role | "ai_only" (p. 47 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
+
+**Arm C7**
+
+| field | value |
+|---|---|
+| arm_id | "C7" |
+| arm_label | "Writing (GPT-3 assigned group)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 48 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 126 (p. 57 ✓) |
-| arm_description | "Revising a GPT-3 generated story draft" (p. 47 ✓) |
+| arm_description | "Writing from scratch without AI" (p. 48 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3" (p. 48 ✓) |
-| ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_model | null (p. 47 ✓) |
+| ai_role | "none" (p. 47 ✓) |
+| ai_use_required | null (p. 47 ✓) |
+| is_agentic | null (p. 47 ✓) |
+| ai_measure | null (p. 47 ✓) |
 
 **Arm T9**
 
 | field | value |
 |---|---|
 | arm_id | "T9" |
-| arm_label | "Selection (GPT-3)" |
+| arm_label | "Revision (GPT-3)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 126 (p. 57 ✓) |
-| arm_description | "Selecting a GPT-3 generated story draft" (p. 47 ✓) |
+| arm_description | "Revising a GPT-3 generated draft" (p. 47 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-3" (p. 48 ✓) |
 | ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 **Arm T10**
 
 | field | value |
 |---|---|
 | arm_id | "T10" |
-| arm_label | "Computer (GPT-3)" |
+| arm_label | "Selection (GPT-3)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
-| n_arm | 20 (p. 48 ✓) |
-| arm_description | "GPT-3 generating stories independently" (p. 47 ✓) |
+| n_arm | 126 (p. 57 ✓) |
+| arm_description | "Selecting a GPT-3 generated draft" (p. 47 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-3" (p. 48 ✓) |
-| ai_role | "ai_only" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_role | "ai_advice" (p. 47 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 **Arm T11**
 
 | field | value |
 |---|---|
 | arm_id | "T11" |
-| arm_label | "Revision (GPT-4)" |
+| arm_label | "Computer (GPT-3)" |
 | is_baseline | false |
-| control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| control_type | null (p. 48 ✓) |
+| sample_population | "AI alone, no human participants" (p. 47 ✓) |
+| sample_population_type | "ai_alone" (p. 47 ✓) |
+| sample_expertise | "not_applicable" (p. 47 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 47 ✓) |
+| countries | ["online, unspecified"] (p. 47 ✓) |
+| n_arm | 20 (p. 48 ✓) |
+| arm_description | "GPT-3 independent generation" (p. 48 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-3" (p. 48 ✓) |
+| ai_role | "ai_only" (p. 47 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
+
+**Arm C8**
+
+| field | value |
+|---|---|
+| arm_id | "C8" |
+| arm_label | "Writing (GPT-4 assigned group)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 41 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 116 (p. 57 ✓) |
-| arm_description | "Revising a GPT-4 generated story draft" (p. 47 ✓) |
+| arm_description | "Writing from scratch without AI" (p. 41 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 48 ✓) |
-| ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_model | null (p. 47 ✓) |
+| ai_role | "none" (p. 47 ✓) |
+| ai_use_required | null (p. 47 ✓) |
+| is_agentic | null (p. 47 ✓) |
+| ai_measure | null (p. 47 ✓) |
 
 **Arm T12**
 
 | field | value |
 |---|---|
 | arm_id | "T12" |
-| arm_label | "Selection (GPT-4)" |
+| arm_label | "Revision (GPT-4)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
 | n_arm | 116 (p. 57 ✓) |
-| arm_description | "Selecting a GPT-4 generated story draft" (p. 47 ✓) |
+| arm_description | "Revising a GPT-4 generated draft" (p. 47 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 48 ✓) |
 | ai_role | "human_review" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 **Arm T13**
 
 | field | value |
 |---|---|
 | arm_id | "T13" |
-| arm_label | "Computer (GPT-4)" |
+| arm_label | "Selection (GPT-4)" |
 | is_baseline | false |
 | control_type | null (p. 47 ✓) |
-| sample_population | "valid participants" (p. 55 ✓) |
+| sample_population | "Participants recruited through Prolific" (p. 46 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 46 ✓) |
 | sample_expertise | "novice" (p. 46 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 46 ✓) |
 | countries | ["United States", "United Kingdom"] (p. 46 ✓) |
+| n_arm | 116 (p. 57 ✓) |
+| arm_description | "Selecting a GPT-4 generated draft" (p. 47 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-4" (p. 48 ✓) |
+| ai_role | "ai_advice" (p. 47 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
+
+**Arm T14**
+
+| field | value |
+|---|---|
+| arm_id | "T14" |
+| arm_label | "Computer (GPT-4)" |
+| is_baseline | false |
+| control_type | null (p. 48 ✓) |
+| sample_population | "AI alone, no human participants" (p. 47 ✓) |
+| sample_population_type | "ai_alone" (p. 47 ✓) |
+| sample_expertise | "not_applicable" (p. 47 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 47 ✓) |
+| countries | ["online, unspecified"] (p. 47 ✓) |
 | n_arm | 20 (p. 48 ✓) |
-| arm_description | "GPT-4 generating stories independently" (p. 47 ✓) |
+| arm_description | "GPT-4 independent generation" (p. 48 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 48 ✓) |
 | ai_role | "ai_only" (p. 47 ✓) |
-| is_agentic | false (p. 48 ✓) |
-| ai_measure | "experimental_access" (p. 48 ✓) |
+| ai_use_required | "required" (p. 47 ✓) |
+| is_agentic | false (p. 47 ✓) |
+| ai_measure | "experimental_access" (p. 47 ✓) |
 
 ### Task T4
 
@@ -2193,312 +2340,439 @@ Heatmap of badge attainment proportions by user cluster.
 |---|---|
 | task_id | "T4" |
 | task_name | "Stack Overflow Participation" |
-| task_label | "other" [proposed: online Q&A participation] (p. 69 ✓) |
+| task_label | "analytical_problem_solving" (p. 69 ✓) |
 | soc_major_group | "15" (p. 72 ✓) |
-| task_structure | "open_ended" (p. 69 ✓) |
-| task_embodiment | "remote" (p. 70 ✓) |
-| task_notes | "Observational study analyzing the volume and length of questions and answers before and after the release of ChatGPT." |
+| task_structure | "open_ended" (p. 74 ✓) |
+| task_embodiment | "remote" (p. 69 ✓) |
+| task_notes | "Observational study of activity on Stack Overflow before and after ChatGPT release." |
 
-**Arm C6**
+**Arm C9**
 
 | field | value |
 |---|---|
-| arm_id | "C6" |
-| arm_label | "Pre-ChatGPT" |
+| arm_id | "C9" |
+| arm_label | "Stack Overflow before ChatGPT" |
 | is_baseline | true |
-| control_type | "no_ai_prior" (p. 70 ✓) |
-| sample_population | "question askers and answer contributors" (p. 76 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 69 ✓) |
-| sample_expertise | "expert" (p. 69 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 74 ✓) |
-| countries | ["online, unspecified"] (p. 74 ✓) |
-| n_arm | 394295 (p. 76 ✓) |
-| arm_description | "Pre-ChatGPT baseline" (p. 70 ✓) |
+| control_type | "no_ai_prior" (p. 76 ✓) |
+| sample_population | "users who had posted at least one question or answer between September 1, 2020 and November 30, 2022" (p. 76 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 76 ✓) |
+| sample_expertise | "mixed" (p. 76 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 76 ✓) |
+| countries | ["online, unspecified"] (p. 76 ✓) |
+| n_arm | null (p. 76 ✓) |
+| arm_description | "Stack Overflow prior to ChatGPT release" (p. 76 ✓) |
 | arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 74 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| ai_model | null (p. 76 ✓) |
+| ai_role | "none" (p. 76 ✓) |
+| ai_use_required | null (p. 76 ✓) |
+| is_agentic | null (p. 76 ✓) |
+| ai_measure | null (p. 76 ✓) |
 
-**Arm T14**
+**Arm T15**
 
 | field | value |
 |---|---|
-| arm_id | "T14" |
-| arm_label | "Post-ChatGPT" |
+| arm_id | "T15" |
+| arm_label | "Stack Overflow after ChatGPT" |
 | is_baseline | false |
-| control_type | null (p. 81 ✓) |
-| sample_population | "question askers and answer contributors" (p. 76 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 69 ✓) |
-| sample_expertise | "expert" (p. 69 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 74 ✓) |
-| countries | ["online, unspecified"] (p. 74 ✓) |
-| n_arm | 394295 (p. 76 ✓) |
-| arm_description | "Post-ChatGPT period" (p. 81 ✓) |
+| control_type | null (p. 82 ✓) |
+| sample_population | "users who had posted at least one question or answer between September 1, 2020 and November 30, 2022" (p. 76 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 76 ✓) |
+| sample_expertise | "mixed" (p. 76 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 76 ✓) |
+| countries | ["online, unspecified"] (p. 76 ✓) |
+| n_arm | null (p. 82 ✓) |
+| arm_description | "Stack Overflow access post ChatGPT release" (p. 82 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 81 ✓) |
-| ai_role | "open_ended_assistance" (p. 92 ✓) |
-| is_agentic | false (p. 81 ✓) |
-| ai_measure | "adoption" (p. 81 ✓) |
+| ai_model | "ChatGPT" (p. 69 ✓) |
+| ai_role | "open_ended_assistance" (p. 69 ✓) |
+| ai_use_required | "optional" (p. 69 ✓) |
+| is_agentic | false (p. 69 ✓) |
+| ai_measure | "adoption" (p. 69 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 20 arm(s), 188 result row(s) (86 reference-arm rows, 188 marked main). Quotes found: 569/570.
+4 task(s), 24 arm(s), 248 result row(s) (88 reference-arm rows, 188 marked main). Quotes found: 768/768.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Brier score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1.4, col Coefficient, row Model |
-| T1 | T1 | C | Brier score | full sample |  | main | ✓ |  |  |  | -0.016*** | 0.003 | <.001 | Table 1.4, col Coefficient, row Model |
-| T1 | C2 |  | Brier score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1.4, col Coefficient, row Strategy |
-| T1 | T2 | C2 | Brier score | full sample |  | main | ✓ |  |  |  | 0.018*** | 0.003 | <.001 | Table 1.4, col Coefficient, row Strategy |
-| T1 | C3 |  | Brier score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1.4, col Coefficient, row Context |
+| T1 | C |  | Brier score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1.5, col Estimate, row GPT-4o |
+| T1 | T1 | C | Brier score | full sample |  | main | ✓ |  |  |  | −0.018 | 0.003 | < .001 | Table 1.5, col Estimate, row GPT-4o |
+| T1 | C2 |  | Brier score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1.5, col Estimate, row GPT-5 |
+| T1 | T2 | C2 | Brier score | full sample |  | main | ✓ |  |  |  | −0.003 | 0.003 | .422 | Table 1.5, col Estimate, row GPT-5 |
+| T1 | C3 |  | Brier score | full sample |  | reference | ✓ |  | 0.184 |  |  |  |  | Table 1.4, col Coefficient, row Context |
 | T1 | T3 | C3 | Brier score | full sample |  | main | ✓ |  |  |  | 0.019*** | 0.002 | <.001 | Table 1.4, col Coefficient, row Context |
-| T1 | C2 |  | Brier score | GPT-5 vs GPT-4o |  | reference | ✓ |  |  |  |  |  |  | Table 1.4, col Coefficient, row Model×Strategy |
-| T1 | T2 | C2 | Brier score | GPT-5 vs GPT-4o |  | main | ✓ |  |  |  | -0.016*** | 0.004 | <.001 | Table 1.4, col Coefficient, row Model×Strategy |
-| T1 | T2 |  | Brier score | GPT-4o |  | reference | ✓ |  |  |  |  |  |  | Table 1.5, col Estimate, row GPT-4o |
-| T1 | C2 | T2 | Brier score | GPT-4o |  | main | ✓ |  |  |  | −0.018 | 0.003 | < .001 | Table 1.5, col Estimate, row GPT-4o |
-| T1 | T2 |  | Brier score | GPT-5 |  | reference | ✓ |  |  |  |  |  |  | Table 1.5, col Estimate, row GPT-5 |
-| T1 | C2 | T2 | Brier score | GPT-5 |  | main | ✓ |  |  |  | −0.003 | 0.003 | .422 | Table 1.5, col Estimate, row GPT-5 |
-| T2 | C4 |  | Brier score | full sample |  | reference | ✓ |  | 0.186 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | full sample |  | main | ✓ |  | 0.188 |  |  |  |  | text |
-| T2 | C4 |  | Brier score | Sports domain |  | reference | ✓ |  | 0.196 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | Sports domain |  | main | ✓ |  | 0.195 |  |  |  |  | text |
-| T2 | C4 |  | Brier score | Politics domain |  | reference | ✓ |  | 0.098 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | Politics domain |  | main | ✓ |  | 0.078 |  |  |  |  | text |
-| T2 | C4 |  | Brier score | Economics domain |  | reference | ✓ |  | 0.11 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | Economics domain |  | main | ✓ |  | 0.095 |  |  |  |  | text |
-| T2 | C4 |  | Brier score | Entertainment domain |  | reference | ✓ |  | 0.208 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | Entertainment domain |  | main | ✓ |  | 0.222 |  |  |  |  | text |
-| T2 | C4 |  | Brier score | Other domains |  | reference | ✓ |  | 0.238 |  |  |  |  | text |
-| T2 | T4 | C4 | Brier score | Other domains |  | main | ✓ |  | 0.205 |  |  |  |  | text |
-| T3 | C5 |  | Completion time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2.4, col GPT-2 T, row Revision |
-| T3 | T5 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −0.20** | 0.06 |  | Table 2.4, col GPT-2 T, row Revision |
-| T3 | T6 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −0.83*** | 0.06 |  | Table 2.4, col GPT-2 T, row Selection |
-| T3 | T7 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −3.10*** | 0.34 |  | Table 2.4, col GPT-2 T, row Computer |
-| T3 | C5 |  | Story quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2.4, col GPT-2 Q, row Revision |
-| T3 | T5 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | −27.08*** | 3.1 |  | Table 2.4, col GPT-2 Q, row Revision |
-| T3 | T6 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | −57.88*** | 3.1 |  | Table 2.4, col GPT-2 Q, row Selection |
-| T3 | T7 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | −57.88*** | 12.3 |  | Table 2.4, col GPT-2 Q, row Computer |
-| T3 | T8 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −0.35*** | 0.07 |  | Table 2.4, col GPT-3 T, row Revision |
-| T3 | T9 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −1.11*** | 0.07 |  | Table 2.4, col GPT-3 T, row Selection |
-| T3 | T10 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −5.74*** | 0.26 |  | Table 2.4, col GPT-3 T, row Computer |
-| T3 | T8 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | −10.24* | 4.18 |  | Table 2.4, col GPT-3 Q, row Revision |
-| T3 | T9 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | 4.80 | 4.18 |  | Table 2.4, col GPT-3 Q, row Selection |
-| T3 | T10 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | −45.13* | 12.04 |  | Table 2.4, col GPT-3 Q, row Computer |
-| T3 | T11 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −0.76*** | 0.08 |  | Table 2.4, col GPT-4 T, row Revision |
-| T3 | T12 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −1.60*** | 0.08 |  | Table 2.4, col GPT-4 T, row Selection |
-| T3 | T13 | C5 | Completion time | full sample |  | main | ✓ |  |  |  | −3.98*** | 0.26 |  | Table 2.4, col GPT-4 T, row Computer |
-| T3 | T11 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | 30.65*** | 2.02 |  | Table 2.4, col GPT-4 Q, row Revision |
-| T3 | T12 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | 31.81*** | 2.02 |  | Table 2.4, col GPT-4 Q, row Selection |
-| T3 | T13 | C5 | Story quality | full sample |  | main | ✓ |  |  |  | 31.81** | 3.72 |  | Table 2.4, col GPT-4 Q, row Computer |
-| T4 | C6 |  | Average monthly questions | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | −1.191*** |  |  | Table 3.5, col β1 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average monthly questions | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average monthly questions | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | −0.083 |  | 0.3 | Table 3.5, col β2 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average monthly questions | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | −1.238*** |  |  | Table 3.5, col β1 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average monthly questions | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average monthly questions | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.168*** |  | <0.001 | Table 3.5, col β2 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average monthly questions | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | −1.224*** |  |  | Table 3.5, col β1 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average monthly questions | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average monthly questions | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.105*** |  | <0.001 | Table 3.5, col β2 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average monthly questions | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | −1.151*** |  |  | Table 3.5, col β1 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average monthly questions | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average monthly questions | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.056*** |  | <0.001 | Table 3.5, col β2 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average monthly questions | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | −1.149*** |  |  | Table 3.5, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average monthly questions | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average monthly questions | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.057 |  | 0.227 | Table 3.5, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average monthly questions | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Post Retractors |  | main | ✓ |  |  |  | −1.174*** |  |  | Table 3.5, col β1 Estimate, row Post Retractors |
-| T4 | C6 |  | Average monthly questions | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average monthly questions | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.591*** |  | <0.001 | Table 3.5, col β2 Estimate, row Post Retractors |
-| T4 | C6 |  | Average monthly questions | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Viral Askers |  | main | ✓ |  |  |  | −1.339*** |  |  | Table 3.5, col β1 Estimate, row Viral Askers |
-| T4 | C6 |  | Average monthly questions | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average monthly questions | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | 0.245*** |  | <0.001 | Table 3.5, col β2 Estimate, row Viral Askers |
-| T4 | C6 |  | Average monthly questions | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | −1.135*** |  |  | Table 3.5, col β1 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average monthly questions | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average monthly questions | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.105 |  | 0.227 | Table 3.5, col β2 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average monthly questions | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average monthly questions | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −1.455*** |  |  | Table 3.5, col β1 Estimate, row Peak Performers |
-| T4 | C6 |  | Average monthly questions | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average monthly questions | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | −0.257 |  | 0.145 | Table 3.5, col β2 Estimate, row Peak Performers |
-| T4 | C6 |  | Average question length | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average question length | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | 0.115*** |  |  | Table 3.6, col β1 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average question length | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average question length | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | −0.043 |  | 0.426 | Table 3.6, col β2 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average question length | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average question length | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | 0.128*** |  |  | Table 3.6, col β1 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average question length | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average question length | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | −0.030 |  | 0.082 | Table 3.6, col β2 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average question length | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average question length | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | 0.084*** |  |  | Table 3.6, col β1 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average question length | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average question length | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.006 |  | 0.587 | Table 3.6, col β2 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average question length | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average question length | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | 0.123*** |  |  | Table 3.6, col β1 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average question length | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average question length | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.025 |  | 0.063 | Table 3.6, col β2 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average question length | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average question length | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | 0.071*** |  |  | Table 3.6, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average question length | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average question length | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.040 |  | 0.3 | Table 3.6, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average question length | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average question length | matched reference group for Post Retractors |  | main | ✓ |  |  |  | 0.118*** |  |  | Table 3.6, col β1 Estimate, row Post Retractors |
-| T4 | C6 |  | Average question length | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average question length | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | 0.074*** |  | <0.001 | Table 3.6, col β2 Estimate, row Post Retractors |
-| T4 | C6 |  | Average question length | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average question length | matched reference group for Viral Askers |  | main | ✓ |  |  |  | 0.123*** |  |  | Table 3.6, col β1 Estimate, row Viral Askers |
-| T4 | C6 |  | Average question length | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average question length | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.011 |  | 0.234 | Table 3.6, col β2 Estimate, row Viral Askers |
-| T4 | C6 |  | Average question length | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average question length | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | 0.114* |  |  | Table 3.6, col β1 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average question length | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average question length | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.038 |  | 0.587 | Table 3.6, col β2 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average question length | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average question length | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −0.002 |  |  | Table 3.6, col β1 Estimate, row Peak Performers |
-| T4 | C6 |  | Average question length | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average question length | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | 0.101 |  | 0.426 | Table 3.6, col β2 Estimate, row Peak Performers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | −1.083*** |  |  | Table 3.7, col β1 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average monthly answers | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average monthly answers | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | 0.269* |  | 0.021 | Table 3.7, col β2 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average monthly answers | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | −1.278*** |  |  | Table 3.7, col β1 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average monthly answers | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average monthly answers | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.218*** |  | <0.001 | Table 3.7, col β2 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average monthly answers | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | −1.207*** |  |  | Table 3.7, col β1 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average monthly answers | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average monthly answers | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.181* |  | 0.021 | Table 3.7, col β2 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | −1.061*** |  |  | Table 3.7, col β1 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average monthly answers | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average monthly answers | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.129*** |  | <0.001 | Table 3.7, col β2 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | −1.257*** |  |  | Table 3.7, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average monthly answers | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average monthly answers | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.151* |  | 0.03 | Table 3.7, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Post Retractors |  | main | ✓ |  |  |  | −1.176*** |  |  | Table 3.7, col β1 Estimate, row Post Retractors |
-| T4 | C6 |  | Average monthly answers | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average monthly answers | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.442*** |  | <0.001 | Table 3.7, col β2 Estimate, row Post Retractors |
-| T4 | C6 |  | Average monthly answers | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Viral Askers |  | main | ✓ |  |  |  | −1.009*** |  |  | Table 3.7, col β1 Estimate, row Viral Askers |
-| T4 | C6 |  | Average monthly answers | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average monthly answers | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.140*** |  | <0.001 | Table 3.7, col β2 Estimate, row Viral Askers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | −1.094*** |  |  | Table 3.7, col β1 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average monthly answers | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average monthly answers | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.289* |  | 0.016 | Table 3.7, col β2 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average monthly answers | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average monthly answers | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −1.688*** |  |  | Table 3.7, col β1 Estimate, row Peak Performers |
-| T4 | C6 |  | Average monthly answers | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average monthly answers | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | 0.116 |  | 0.683 | Table 3.7, col β2 Estimate, row Peak Performers |
-| T4 | C6 |  | Average answer length | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average answer length | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | 0.049** |  |  | Table 3.8, col β1 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average answer length | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Disciplined Users |
-| T4 | T14 | C6 | Average answer length | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | 0.028 |  | 0.447 | Table 3.8, col β2 Estimate, row Disciplined Users |
-| T4 | C6 |  | Average answer length | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average answer length | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | 0.060*** |  |  | Table 3.8, col β1 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average answer length | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Steadfast Contributors |
-| T4 | T14 | C6 | Average answer length | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.013 |  | 0.356 | Table 3.8, col β2 Estimate, row Steadfast Contributors |
-| T4 | C6 |  | Average answer length | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | 0.039** |  |  | Table 3.8, col β1 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average answer length | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Solution Seekers |
-| T4 | T14 | C6 | Average answer length | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | 0.022 |  | 0.447 | Table 3.8, col β2 Estimate, row Solution Seekers |
-| T4 | C6 |  | Average answer length | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | 0.052*** |  |  | Table 3.8, col β1 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average answer length | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Thread Revivers |
-| T4 | T14 | C6 | Average answer length | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.018* |  | 0.028 | Table 3.8, col β2 Estimate, row Thread Revivers |
-| T4 | C6 |  | Average answer length | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | 0.085*** |  |  | Table 3.8, col β1 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average answer length | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | T14 | C6 | Average answer length | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.012 |  | 0.55 | Table 3.8, col β2 Estimate, row Low-Feedback Answerers |
-| T4 | C6 |  | Average answer length | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average answer length | matched reference group for Post Retractors |  | main | ✓ |  |  |  | 0.133*** |  |  | Table 3.8, col β1 Estimate, row Post Retractors |
-| T4 | C6 |  | Average answer length | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Post Retractors |
-| T4 | T14 | C6 | Average answer length | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.003 |  | 0.897 | Table 3.8, col β2 Estimate, row Post Retractors |
-| T4 | C6 |  | Average answer length | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Viral Askers |  | main | ✓ |  |  |  | 0.052*** |  |  | Table 3.8, col β1 Estimate, row Viral Askers |
-| T4 | C6 |  | Average answer length | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Viral Askers |
-| T4 | T14 | C6 | Average answer length | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.023 |  | 0.137 | Table 3.8, col β2 Estimate, row Viral Askers |
-| T4 | C6 |  | Average answer length | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | 0.048 |  |  | Table 3.8, col β1 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average answer length | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Expert Answerers |
-| T4 | T14 | C6 | Average answer length | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.017 |  | 0.68 | Table 3.8, col β2 Estimate, row Expert Answerers |
-| T4 | C6 |  | Average answer length | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average answer length | matched reference group for Peak Performers |  | main | ✓ |  |  |  | 0.042 |  |  | Table 3.8, col β1 Estimate, row Peak Performers |
-| T4 | C6 |  | Average answer length | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Peak Performers |
-| T4 | T14 | C6 | Average answer length | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | −0.052 |  | 0.68 | Table 3.8, col β2 Estimate, row Peak Performers |
+| T1 | C4 |  | Brier score | full sample |  | reference | ✓ |  | 0.184 |  |  |  |  | Table 1.4, col Coefficient, row Model |
+| T1 | T4 | C4 | Brier score | full sample |  | main | ✓ |  |  |  | -0.016*** | 0.003 | <.001 | Table 1.4, col Coefficient, row Model |
+| T2 | C5 |  | Brier score | full sample |  | reference | ✓ |  | 0.186 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | full sample |  | main | ✓ |  | 0.188 |  |  |  |  | text |
+| T2 | C5 |  | Brier score | Sports |  | reference | ✓ |  | 0.196 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | Sports |  | main | ✓ |  | 0.195 |  |  |  |  | text |
+| T2 | C5 |  | Brier score | Politics |  | reference | ✓ |  | 0.098 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | Politics |  | main | ✓ |  | 0.078 |  |  |  |  | text |
+| T2 | C5 |  | Brier score | Economics |  | reference | ✓ |  | 0.11 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | Economics |  | main | ✓ |  | 0.095 |  |  |  |  | text |
+| T2 | C5 |  | Brier score | Entertainment |  | reference | ✓ |  | 0.208 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | Entertainment |  | main | ✓ |  | 0.222 |  |  |  |  | text |
+| T2 | C5 |  | Brier score | Other |  | reference | ✓ |  | 0.238 |  |  |  |  | text |
+| T2 | T5 | C5 | Brier score | Other |  | main | ✓ |  | 0.205 |  |  |  |  | text |
+| T3 | C6 |  | log-completion time | full sample |  | reference | ✓ |  | 6.45 |  |  |  |  | Table 2.4, col GPT-2 T, row Revision |
+| T3 | T6 | C6 | log-completion time | full sample |  | main | ✓ |  |  |  | −0.20** | 0.06 | ** | Table 2.4, col GPT-2 T, row Revision |
+| T3 | T6 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −0.27*** | 0.07 | *** | Table 2.7, panel GPT-2, col Statistical, row Revision |
+| T3 | T6 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −0.19* | 0.08 | * | Table 2.7, panel GPT-2, col None, row Revision |
+| T3 | T7 | C6 | log-completion time | full sample |  | main | ✓ |  |  |  | −0.83*** | 0.06 | *** | Table 2.4, col GPT-2 T, row Selection |
+| T3 | T7 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −0.86*** | 0.07 | *** | Table 2.7, panel GPT-2, col Statistical, row Selection |
+| T3 | T7 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −0.80*** | 0.08 | *** | Table 2.7, panel GPT-2, col None, row Selection |
+| T3 | T8 | C6 | log-completion time | full sample |  | main | ✓ |  |  |  | −3.10*** | 0.34 | *** | Table 2.4, col GPT-2 T, row Computer |
+| T3 | T8 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −3.09*** | 0.4 | *** | Table 2.7, panel GPT-2, col Statistical, row Computer |
+| T3 | T8 | C6 | log-completion time | full sample |  | robustness |  |  |  |  | −2.99*** | 0.44 | *** | Table 2.7, panel GPT-2, col None, row Computer |
+| T3 | C6 |  | story quality | full sample |  | reference | ✓ |  | 57.88 |  |  |  |  | Table 2.4, col GPT-2 Q, row Revision |
+| T3 | T6 | C6 | story quality | full sample |  | main | ✓ |  |  |  | −27.08*** | 3.1 | *** | Table 2.4, col GPT-2 Q, row Revision |
+| T3 | T6 | C6 | story quality | full sample |  | robustness |  |  |  |  | −27.75*** | 3.05 | *** | Table 2.8, panel GPT-2, col Statistical, row Revision |
+| T3 | T6 | C6 | story quality | full sample |  | robustness |  |  |  |  | −26.97*** | 2.99 | *** | Table 2.8, panel GPT-2, col None, row Revision |
+| T3 | T7 | C6 | story quality | full sample |  | main | ✓ |  |  |  | −57.88*** | 3.1 | *** | Table 2.4, col GPT-2 Q, row Selection |
+| T3 | T7 | C6 | story quality | full sample |  | robustness |  |  |  |  | −57.86*** | 3.05 | *** | Table 2.8, panel GPT-2, col Statistical, row Selection |
+| T3 | T7 | C6 | story quality | full sample |  | robustness |  |  |  |  | −57.26*** | 2.99 | *** | Table 2.8, panel GPT-2, col None, row Selection |
+| T3 | T8 | C6 | story quality | full sample |  | main | ✓ |  |  |  | −57.88*** | 12.3 | *** | Table 2.4, col GPT-2 Q, row Computer |
+| T3 | T8 | C6 | story quality | full sample |  | robustness |  |  |  |  | −57.86*** | 12.47 | *** | Table 2.8, panel GPT-2, col Statistical, row Computer |
+| T3 | T8 | C6 | story quality | full sample |  | robustness |  |  |  |  | −57.26*** | 13.14 | *** | Table 2.8, panel GPT-2, col None, row Computer |
+| T3 | C7 |  | log-completion time | full sample |  | reference | ✓ |  | 6.36 |  |  |  |  | Table 2.4, col GPT-3 T, row Revision |
+| T3 | T9 | C7 | log-completion time | full sample |  | main | ✓ |  |  |  | −0.35*** | 0.07 | *** | Table 2.4, col GPT-3 T, row Revision |
+| T3 | T9 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −0.48*** | 0.08 | *** | Table 2.7, panel GPT-3, col Statistical, row Revision |
+| T3 | T9 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −0.45*** | 0.08 | *** | Table 2.7, panel GPT-3, col None, row Revision |
+| T3 | T10 | C7 | log-completion time | full sample |  | main | ✓ |  |  |  | −1.11*** | 0.07 | *** | Table 2.4, col GPT-3 T, row Selection |
+| T3 | T10 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −1.25*** | 0.08 | *** | Table 2.7, panel GPT-3, col Statistical, row Selection |
+| T3 | T10 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −1.19*** | 0.08 | *** | Table 2.7, panel GPT-3, col None, row Selection |
+| T3 | T11 | C7 | log-completion time | full sample |  | main | ✓ |  |  |  | −5.74*** | 0.26 | *** | Table 2.4, col GPT-3 T, row Computer |
+| T3 | T11 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −5.73*** | 0.33 | *** | Table 2.7, panel GPT-3, col Statistical, row Computer |
+| T3 | T11 | C7 | log-completion time | full sample |  | robustness |  |  |  |  | −5.67*** | 0.37 | *** | Table 2.7, panel GPT-3, col None, row Computer |
+| T3 | C7 |  | story quality | full sample |  | reference | ✓ |  | 59.88 |  |  |  |  | Table 2.4, col GPT-3 Q, row Revision |
+| T3 | T9 | C7 | story quality | full sample |  | main | ✓ |  |  |  | −10.24* | 4.18 | * | Table 2.4, col GPT-3 Q, row Revision |
+| T3 | T9 | C7 | story quality | full sample |  | robustness |  |  |  |  | −13.23** | 3.92 | ** | Table 2.8, panel GPT-3, col Statistical, row Revision |
+| T3 | T9 | C7 | story quality | full sample |  | robustness |  |  |  |  | −12.81** | 3.82 | ** | Table 2.8, panel GPT-3, col None, row Revision |
+| T3 | T10 | C7 | story quality | full sample |  | main | ✓ |  |  |  | 4.80 | 4.18 |  | Table 2.4, col GPT-3 Q, row Selection |
+| T3 | T10 | C7 | story quality | full sample |  | robustness |  |  |  |  | 1.63 | 3.92 |  | Table 2.8, panel GPT-3, col Statistical, row Selection |
+| T3 | T10 | C7 | story quality | full sample |  | robustness |  |  |  |  | 0.72 | 3.82 |  | Table 2.8, panel GPT-3, col None, row Selection |
+| T3 | T11 | C7 | story quality | full sample |  | main | ✓ |  |  |  | −45.13* | 12.04 | * | Table 2.4, col GPT-3 Q, row Computer |
+| T3 | T11 | C7 | story quality | full sample |  | robustness |  |  |  |  | −45.98** | 12.77 | ** | Table 2.8, panel GPT-3, col Statistical, row Computer |
+| T3 | T11 | C7 | story quality | full sample |  | robustness |  |  |  |  | −45.84* | 13.23 | * | Table 2.8, panel GPT-3, col None, row Computer |
+| T3 | C8 |  | log-completion time | full sample |  | reference | ✓ |  | 6.49 |  |  |  |  | Table 2.4, col GPT-4 T, row Revision |
+| T3 | T12 | C8 | log-completion time | full sample |  | main | ✓ |  |  |  | −0.76*** | 0.08 | *** | Table 2.4, col GPT-4 T, row Revision |
+| T3 | T12 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −0.94*** | 0.07 | *** | Table 2.7, panel GPT-4, col Statistical, row Revision |
+| T3 | T12 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −0.79*** | 0.08 | *** | Table 2.7, panel GPT-4, col None, row Revision |
+| T3 | T13 | C8 | log-completion time | full sample |  | main | ✓ |  |  |  | −1.60*** | 0.08 | *** | Table 2.4, col GPT-4 T, row Selection |
+| T3 | T13 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −1.79*** | 0.07 | *** | Table 2.7, panel GPT-4, col Statistical, row Selection |
+| T3 | T13 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −1.61*** | 0.08 | *** | Table 2.7, panel GPT-4, col None, row Selection |
+| T3 | T14 | C8 | log-completion time | full sample |  | main | ✓ |  |  |  | −3.98*** | 0.26 | *** | Table 2.4, col GPT-4 T, row Computer |
+| T3 | T14 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −3.98*** | 0.31 | *** | Table 2.7, panel GPT-4, col Statistical, row Computer |
+| T3 | T14 | C8 | log-completion time | full sample |  | robustness |  |  |  |  | −3.79*** | 0.36 | *** | Table 2.7, panel GPT-4, col None, row Computer |
+| T3 | C8 |  | story quality | full sample |  | reference | ✓ |  | 63.19 |  |  |  |  | Table 2.4, col GPT-4 Q, row Revision |
+| T3 | T12 | C8 | story quality | full sample |  | main | ✓ |  |  |  | 30.65*** | 2.02 | *** | Table 2.4, col GPT-4 Q, row Revision |
+| T3 | T12 | C8 | story quality | full sample |  | robustness |  |  |  |  | 30.65*** | 2.02 | *** | Table 2.8, panel GPT-4, col Primary, row Revision |
+| T3 | T12 | C8 | story quality | full sample |  | robustness |  |  |  |  | 29.90*** | 1.77 | *** | Table 2.8, panel GPT-4, col Statistical, row Revision |
+| T3 | T12 | C8 | story quality | full sample |  | robustness |  |  |  |  | 29.66*** | 1.73 | *** | Table 2.8, panel GPT-4, col None, row Revision |
+| T3 | T13 | C8 | story quality | full sample |  | main | ✓ |  |  |  | 31.81*** | 2.02 | *** | Table 2.4, col GPT-4 Q, row Selection |
+| T3 | T13 | C8 | story quality | full sample |  | robustness |  |  |  |  | 31.81*** | 2.02 | *** | Table 2.8, panel GPT-4, col Primary, row Selection |
+| T3 | T13 | C8 | story quality | full sample |  | robustness |  |  |  |  | 30.81*** | 1.77 | *** | Table 2.8, panel GPT-4, col Statistical, row Selection |
+| T3 | T13 | C8 | story quality | full sample |  | robustness |  |  |  |  | 30.49*** | 1.73 | *** | Table 2.8, panel GPT-4, col None, row Selection |
+| T3 | T14 | C8 | story quality | full sample |  | main | ✓ |  |  |  | 31.81** | 3.72 | ** | Table 2.4, col GPT-4 Q, row Computer |
+| T3 | T14 | C8 | story quality | full sample |  | robustness |  |  |  |  | 31.81** | 3.72 | ** | Table 2.8, panel GPT-4, col Primary, row Computer |
+| T3 | T14 | C8 | story quality | full sample |  | robustness |  |  |  |  | 30.81** | 3.63 | ** | Table 2.8, panel GPT-4, col Statistical, row Computer |
+| T3 | T14 | C8 | story quality | full sample |  | robustness |  |  |  |  | 30.49** | 3.7 | ** | Table 2.8, panel GPT-4, col None, row Computer |
+| T4 | C9 |  | average monthly questions | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | −1.191*** |  | *** | Table 3.5, col β1 Estimate, row Disciplined Users |
+| T4 | C9 |  | average monthly questions | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average monthly questions | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | −0.083 |  | 0.3 | Table 3.5, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average monthly questions | Disciplined Users vs matched reference group |  | supporting |  |  |  |  | −8.0 |  |  | Table 3.5, col Effect size (%), row Disciplined Users |
+| T4 | C9 |  | average monthly questions | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | −1.238*** |  | *** | Table 3.5, col β1 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average monthly questions | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly questions | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.168*** |  | <0.001 | Table 3.5, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly questions | Steadfast Contributors vs matched reference group |  | supporting |  |  |  |  | +18.3 |  |  | Table 3.5, col Effect size (%), row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly questions | Steadfast Contributors vs matched reference group |  | supporting |  |  |  |  | +18.3 % |  |  | Table 3.9, col Question Askers Question Volume, row Steadfast Contributors |
+| T4 | C9 |  | average monthly questions | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | −1.224*** |  | *** | Table 3.5, col β1 Estimate, row Solution Seekers |
+| T4 | C9 |  | average monthly questions | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average monthly questions | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.105*** |  | <0.001 | Table 3.5, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average monthly questions | Solution Seekers vs matched reference group |  | supporting |  |  |  |  | −10.0 |  |  | Table 3.5, col Effect size (%), row Solution Seekers |
+| T4 | T15 | C9 | average monthly questions | Solution Seekers vs matched reference group |  | supporting |  |  |  |  | -10.0 % |  |  | Table 3.9, col Question Askers Question Volume, row Solution Seekers |
+| T4 | C9 |  | average monthly questions | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | −1.151*** |  | *** | Table 3.5, col β1 Estimate, row Thread Revivers |
+| T4 | C9 |  | average monthly questions | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average monthly questions | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.056*** |  | <0.001 | Table 3.5, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average monthly questions | Thread Revivers vs matched reference group |  | supporting |  |  |  |  | −5.4 |  |  | Table 3.5, col Effect size (%), row Thread Revivers |
+| T4 | T15 | C9 | average monthly questions | Thread Revivers vs matched reference group |  | supporting |  |  |  |  | -5.4 % |  |  | Table 3.9, col Question Askers Question Volume, row Thread Revivers |
+| T4 | C9 |  | average monthly questions | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | −1.149*** |  | *** | Table 3.5, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average monthly questions | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average monthly questions | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.057 |  | 0.227 | Table 3.5, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average monthly questions | Low-Feedback Answerers vs matched reference group |  | supporting |  |  |  |  | −5.6 |  |  | Table 3.5, col Effect size (%), row Low-Feedback Answerers |
+| T4 | C9 |  | average monthly questions | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Post Retractors |  | main | ✓ |  |  |  | −1.174*** |  | *** | Table 3.5, col β1 Estimate, row Post Retractors |
+| T4 | C9 |  | average monthly questions | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average monthly questions | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.591*** |  | <0.001 | Table 3.5, col β2 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average monthly questions | Post Retractors vs matched reference group |  | supporting |  |  |  |  | −44.6 |  |  | Table 3.5, col Effect size (%), row Post Retractors |
+| T4 | T15 | C9 | average monthly questions | Post Retractors vs matched reference group |  | supporting |  |  |  |  | -44.6 % |  |  | Table 3.9, col Question Askers Question Volume, row Post Retractors |
+| T4 | C9 |  | average monthly questions | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Viral Askers |  | main | ✓ |  |  |  | −1.339*** |  | *** | Table 3.5, col β1 Estimate, row Viral Askers |
+| T4 | C9 |  | average monthly questions | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average monthly questions | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | 0.245*** |  | <0.001 | Table 3.5, col β2 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average monthly questions | Viral Askers vs matched reference group |  | supporting |  |  |  |  | +27.8 |  |  | Table 3.5, col Effect size (%), row Viral Askers |
+| T4 | T15 | C9 | average monthly questions | Viral Askers vs matched reference group |  | supporting |  |  |  |  | +27.8 % |  |  | Table 3.9, col Question Askers Question Volume, row Viral Askers |
+| T4 | C9 |  | average monthly questions | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | −1.135*** |  | *** | Table 3.5, col β1 Estimate, row Expert Answerers |
+| T4 | C9 |  | average monthly questions | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average monthly questions | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.105 |  | 0.227 | Table 3.5, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average monthly questions | Expert Answerers vs matched reference group |  | supporting |  |  |  |  | +11.1 |  |  | Table 3.5, col Effect size (%), row Expert Answerers |
+| T4 | C9 |  | average monthly questions | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β1 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average monthly questions | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −1.455*** |  | *** | Table 3.5, col β1 Estimate, row Peak Performers |
+| T4 | C9 |  | average monthly questions | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.5, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average monthly questions | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | −0.257 |  | 0.145 | Table 3.5, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average monthly questions | Peak Performers vs matched reference group |  | supporting |  |  |  |  | −22.7 |  |  | Table 3.5, col Effect size (%), row Peak Performers |
+| T4 | C9 |  | average question length | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average question length | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | 0.115*** |  | *** | Table 3.6, col β1 Estimate, row Disciplined Users |
+| T4 | C9 |  | average question length | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average question length | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | −0.043 |  | 0.426 | Table 3.6, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average question length | Disciplined Users vs matched reference group |  | supporting |  |  |  |  | −4.2 |  |  | Table 3.6, col Effect size (%), row Disciplined Users |
+| T4 | C9 |  | average question length | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average question length | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | 0.128*** |  | *** | Table 3.6, col β1 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average question length | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average question length | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | −0.030 |  | 0.082 | Table 3.6, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average question length | Steadfast Contributors vs matched reference group |  | supporting |  |  |  |  | −2.9 |  |  | Table 3.6, col Effect size (%), row Steadfast Contributors |
+| T4 | C9 |  | average question length | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average question length | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | 0.084*** |  | *** | Table 3.6, col β1 Estimate, row Solution Seekers |
+| T4 | C9 |  | average question length | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average question length | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.006 |  | 0.587 | Table 3.6, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average question length | Solution Seekers vs matched reference group |  | supporting |  |  |  |  | −0.6 |  |  | Table 3.6, col Effect size (%), row Solution Seekers |
+| T4 | C9 |  | average question length | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average question length | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | 0.123*** |  | *** | Table 3.6, col β1 Estimate, row Thread Revivers |
+| T4 | C9 |  | average question length | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average question length | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.025 |  | 0.063 | Table 3.6, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average question length | Thread Revivers vs matched reference group |  | supporting |  |  |  |  | −2.4 |  |  | Table 3.6, col Effect size (%), row Thread Revivers |
+| T4 | C9 |  | average question length | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average question length | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | 0.071*** |  | *** | Table 3.6, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average question length | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average question length | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.040 |  | 0.3 | Table 3.6, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average question length | Low-Feedback Answerers vs matched reference group |  | supporting |  |  |  |  | +4.1 |  |  | Table 3.6, col Effect size (%), row Low-Feedback Answerers |
+| T4 | C9 |  | average question length | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average question length | matched reference group for Post Retractors |  | main | ✓ |  |  |  | 0.118*** |  | < 0.001 | Table 3.6, col β1 Estimate, row Post Retractors |
+| T4 | C9 |  | average question length | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average question length | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | 0.074*** |  | <0.001 | Table 3.6, col β2 Estimate, row Post Retractors |
+| T4 | C9 |  | average question length | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average question length | matched reference group for Viral Askers |  | main | ✓ |  |  |  | 0.123*** |  | < 0.001 | Table 3.6, col β1 Estimate, row Viral Askers |
+| T4 | C9 |  | average question length | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average question length | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.011 |  | 0.234 | Table 3.6, col β2 Estimate, row Viral Askers |
+| T4 | C9 |  | average question length | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average question length | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | 0.114* |  | < 0.05 | Table 3.6, col β1 Estimate, row Expert Answerers |
+| T4 | C9 |  | average question length | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average question length | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.038 |  | 0.587 | Table 3.6, col β2 Estimate, row Expert Answerers |
+| T4 | C9 |  | average question length | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β1 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average question length | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −0.002 |  | 0.975 | Table 3.6, col β1 Estimate, row Peak Performers |
+| T4 | C9 |  | average question length | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.6, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average question length | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | 0.101 |  | 0.426 | Table 3.6, col β2 Estimate, row Peak Performers |
+| T4 | C9 |  | average monthly answers | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | −1.083*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Disciplined Users |
+| T4 | C9 |  | average monthly answers | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average monthly answers | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | 0.269* |  | 0.021 | Table 3.7, col β2 Estimate, row Disciplined Users |
+| T4 | C9 |  | average monthly answers | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | −1.278*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average monthly answers | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average monthly answers | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.218*** |  | <0.001 | Table 3.7, col β2 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average monthly answers | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | −1.207*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Solution Seekers |
+| T4 | C9 |  | average monthly answers | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average monthly answers | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | −0.181* |  | 0.021 | Table 3.7, col β2 Estimate, row Solution Seekers |
+| T4 | C9 |  | average monthly answers | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | −1.061*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Thread Revivers |
+| T4 | C9 |  | average monthly answers | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average monthly answers | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.129*** |  | <0.001 | Table 3.7, col β2 Estimate, row Thread Revivers |
+| T4 | C9 |  | average monthly answers | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | −1.257*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average monthly answers | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average monthly answers | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.151* |  | 0.03 | Table 3.7, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average monthly answers | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Post Retractors |  | main | ✓ |  |  |  | −1.176*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Post Retractors |
+| T4 | C9 |  | average monthly answers | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average monthly answers | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.442*** |  | <0.001 | Table 3.7, col β2 Estimate, row Post Retractors |
+| T4 | C9 |  | average monthly answers | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Viral Askers |  | main | ✓ |  |  |  | −1.009*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Viral Askers |
+| T4 | C9 |  | average monthly answers | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average monthly answers | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.140*** |  | <0.001 | Table 3.7, col β2 Estimate, row Viral Askers |
+| T4 | C9 |  | average monthly answers | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | −1.094*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Expert Answerers |
+| T4 | C9 |  | average monthly answers | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average monthly answers | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.289* |  | 0.016 | Table 3.7, col β2 Estimate, row Expert Answerers |
+| T4 | C9 |  | average monthly answers | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β1 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average monthly answers | matched reference group for Peak Performers |  | main | ✓ |  |  |  | −1.688*** |  | < 0.001 | Table 3.7, col β1 Estimate, row Peak Performers |
+| T4 | C9 |  | average monthly answers | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.7, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average monthly answers | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | 0.116 |  | 0.683 | Table 3.7, col β2 Estimate, row Peak Performers |
+| T4 | C9 |  | average answer length | matched reference group for Disciplined Users |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average answer length | matched reference group for Disciplined Users |  | main | ✓ |  |  |  | 0.049** |  | < 0.01 | Table 3.8, col β1 Estimate, row Disciplined Users |
+| T4 | C9 |  | average answer length | Disciplined Users vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Disciplined Users |
+| T4 | T15 | C9 | average answer length | Disciplined Users vs matched reference group |  | main | ✓ |  |  |  | 0.028 |  | 0.447 | Table 3.8, col β2 Estimate, row Disciplined Users |
+| T4 | C9 |  | average answer length | matched reference group for Steadfast Contributors |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average answer length | matched reference group for Steadfast Contributors |  | main | ✓ |  |  |  | 0.060*** |  | < 0.001 | Table 3.8, col β1 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average answer length | Steadfast Contributors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Steadfast Contributors |
+| T4 | T15 | C9 | average answer length | Steadfast Contributors vs matched reference group |  | main | ✓ |  |  |  | 0.013 |  | 0.356 | Table 3.8, col β2 Estimate, row Steadfast Contributors |
+| T4 | C9 |  | average answer length | matched reference group for Solution Seekers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average answer length | matched reference group for Solution Seekers |  | main | ✓ |  |  |  | 0.039** |  | < 0.01 | Table 3.8, col β1 Estimate, row Solution Seekers |
+| T4 | C9 |  | average answer length | Solution Seekers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Solution Seekers |
+| T4 | T15 | C9 | average answer length | Solution Seekers vs matched reference group |  | main | ✓ |  |  |  | 0.022 |  | 0.447 | Table 3.8, col β2 Estimate, row Solution Seekers |
+| T4 | C9 |  | average answer length | matched reference group for Thread Revivers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average answer length | matched reference group for Thread Revivers |  | main | ✓ |  |  |  | 0.052*** |  | < 0.001 | Table 3.8, col β1 Estimate, row Thread Revivers |
+| T4 | C9 |  | average answer length | Thread Revivers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Thread Revivers |
+| T4 | T15 | C9 | average answer length | Thread Revivers vs matched reference group |  | main | ✓ |  |  |  | −0.018* |  | 0.028 | Table 3.8, col β2 Estimate, row Thread Revivers |
+| T4 | C9 |  | average answer length | matched reference group for Low-Feedback Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average answer length | matched reference group for Low-Feedback Answerers |  | main | ✓ |  |  |  | 0.085*** |  | < 0.001 | Table 3.8, col β1 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average answer length | Low-Feedback Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | T15 | C9 | average answer length | Low-Feedback Answerers vs matched reference group |  | main | ✓ |  |  |  | 0.012 |  | 0.55 | Table 3.8, col β2 Estimate, row Low-Feedback Answerers |
+| T4 | C9 |  | average answer length | matched reference group for Post Retractors |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average answer length | matched reference group for Post Retractors |  | main | ✓ |  |  |  | 0.133*** |  | < 0.001 | Table 3.8, col β1 Estimate, row Post Retractors |
+| T4 | C9 |  | average answer length | Post Retractors vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Post Retractors |
+| T4 | T15 | C9 | average answer length | Post Retractors vs matched reference group |  | main | ✓ |  |  |  | −0.003 |  | 0.897 | Table 3.8, col β2 Estimate, row Post Retractors |
+| T4 | C9 |  | average answer length | matched reference group for Viral Askers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average answer length | matched reference group for Viral Askers |  | main | ✓ |  |  |  | 0.052*** |  | < 0.001 | Table 3.8, col β1 Estimate, row Viral Askers |
+| T4 | C9 |  | average answer length | Viral Askers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Viral Askers |
+| T4 | T15 | C9 | average answer length | Viral Askers vs matched reference group |  | main | ✓ |  |  |  | −0.023 |  | 0.137 | Table 3.8, col β2 Estimate, row Viral Askers |
+| T4 | C9 |  | average answer length | matched reference group for Expert Answerers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average answer length | matched reference group for Expert Answerers |  | main | ✓ |  |  |  | 0.048 |  | 0.055 | Table 3.8, col β1 Estimate, row Expert Answerers |
+| T4 | C9 |  | average answer length | Expert Answerers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average answer length | Expert Answerers vs matched reference group |  | main | ✓ |  |  |  | −0.017 |  | 0.68 | Table 3.8, col β2 Estimate, row Expert Answerers |
+| T4 | T15 | C9 | average answer length | Expert Answerers vs matched reference group |  | supporting |  |  |  |  | −1.7 |  |  | Table 3.8, col Effect size (%), row Expert Answerers |
+| T4 | C9 |  | average answer length | matched reference group for Peak Performers |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β1 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average answer length | matched reference group for Peak Performers |  | main | ✓ |  |  |  | 0.042 |  | 0.418 | Table 3.8, col β1 Estimate, row Peak Performers |
+| T4 | C9 |  | average answer length | Peak Performers vs matched reference group |  | reference | ✓ |  |  |  |  |  |  | Table 3.8, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average answer length | Peak Performers vs matched reference group |  | main | ✓ |  |  |  | −0.052 |  | 0.68 | Table 3.8, col β2 Estimate, row Peak Performers |
+| T4 | T15 | C9 | average answer length | Peak Performers vs matched reference group |  | supporting |  |  |  |  | −5.1 |  |  | Table 3.8, col Effect size (%), row Peak Performers |
 
-### Checks: 1 failing, 150 warnings
+### Checks: 66 failing, 426 warnings
 
-- **fail** `tasks[2].knowledge_education` quote_not_found: quote not found in the PDF text (p. 46): "English as their first language."
+- **fail** `tasks[2].results[50].stats:mean` number_not_in_quote: mean = 63.19 does not appear in its quote
+- **fail** `tasks[3].results[8].effect:ci_low` number_not_in_quote: ci_low = 0.119 does not appear in its quote
+- **fail** `tasks[3].results[8].effect:ci_high` number_not_in_quote: ci_high = 0.217 does not appear in its quote
+- **fail** `tasks[3].results[26].effect:ci_low` number_not_in_quote: ci_low = -0.146 does not appear in its quote
+- **fail** `tasks[3].results[26].effect:ci_high` number_not_in_quote: ci_high = 0.031 does not appear in its quote
+- **fail** `tasks[3].results[37].effect:ci_low` number_not_in_quote: ci_low = 0.22 does not appear in its quote
+- **fail** `tasks[3].results[37].effect:ci_high` number_not_in_quote: ci_high = 0.27 does not appear in its quote
+- **fail** `tasks[3].results[43].effect:ci_high` number_not_in_quote: ci_high = 0.265 does not appear in its quote
+- **fail** `tasks[3].results[48].effect:ci_low` number_not_in_quote: ci_low = -0.56 does not appear in its quote
+- **fail** `tasks[3].results[48].effect:ci_high` number_not_in_quote: ci_high = 0.046 does not appear in its quote
+- **fail** `tasks[3].results[51].effect:ci_high` number_not_in_quote: ci_high = 0.174 does not appear in its quote
+- **fail** `tasks[3].results[56].effect:ci_low` number_not_in_quote: ci_low = 0.109 does not appear in its quote
+- **fail** `tasks[3].results[56].effect:ci_high` number_not_in_quote: ci_high = 0.147 does not appear in its quote
+- **fail** `tasks[3].results[61].effect:ci_low` number_not_in_quote: ci_low = 0.068 does not appear in its quote
+- **fail** `tasks[3].results[63].effect:ci_low` number_not_in_quote: ci_low = -0.028 does not appear in its quote
+- **fail** `tasks[3].results[63].effect:ci_high` number_not_in_quote: ci_high = 0.016 does not appear in its quote
+- **fail** `tasks[3].results[66].effect:ci_low` number_not_in_quote: ci_low = 0.108 does not appear in its quote
+- **fail** `tasks[3].results[66].effect:ci_high` number_not_in_quote: ci_high = 0.137 does not appear in its quote
+- **fail** `tasks[3].results[71].effect:ci_low` number_not_in_quote: ci_low = 0.033 does not appear in its quote
+- **fail** `tasks[3].results[71].effect:ci_high` number_not_in_quote: ci_high = 0.109 does not appear in its quote
+- **fail** `tasks[3].results[73].effect:ci_low` number_not_in_quote: ci_low = -0.016 does not appear in its quote
+- **fail** `tasks[3].results[73].effect:ci_high` number_not_in_quote: ci_high = 0.096 does not appear in its quote
+- **fail** `tasks[3].results[76].effect:ci_low` number_not_in_quote: ci_low = 0.104 does not appear in its quote
+- **fail** `tasks[3].results[76].effect:ci_high` number_not_in_quote: ci_high = 0.132 does not appear in its quote
+- **fail** `tasks[3].results[78].effect:ci_low` number_not_in_quote: ci_low = 0.051 does not appear in its quote
+- **fail** `tasks[3].results[78].effect:ci_high` number_not_in_quote: ci_high = 0.096 does not appear in its quote
+- **fail** `tasks[3].results[80].effect:ci_low` number_not_in_quote: ci_low = 0.113 does not appear in its quote
+- **fail** `tasks[3].results[84].effect:ci_low` number_not_in_quote: ci_low = 0.012 does not appear in its quote
+- **fail** `tasks[3].results[84].effect:ci_high` number_not_in_quote: ci_high = 0.216 does not appear in its quote
+- **fail** `tasks[3].results[86].effect:ci_low` number_not_in_quote: ci_low = -0.169 does not appear in its quote
+- **fail** `tasks[3].results[86].effect:ci_high` number_not_in_quote: ci_high = 0.093 does not appear in its quote
+- **fail** `tasks[3].results[88].effect:ci_low` number_not_in_quote: ci_low = -0.155 does not appear in its quote
+- **fail** `tasks[3].results[88].effect:ci_high` number_not_in_quote: ci_high = 0.15 does not appear in its quote
+- **fail** `tasks[3].results[90].effect:ci_low` number_not_in_quote: ci_low = -0.103 does not appear in its quote
+- **fail** `tasks[3].results[90].effect:ci_high` number_not_in_quote: ci_high = 0.306 does not appear in its quote
+- **fail** `tasks[3].results[94].effect:ci_low` number_not_in_quote: ci_low = 0.051 does not appear in its quote
+- **fail** `tasks[3].results[94].effect:ci_high` number_not_in_quote: ci_high = 0.487 does not appear in its quote
+- **fail** `tasks[3].results[94].effect:p_value` number_not_in_quote: p_value = 0.021 does not appear in its quote
+- **fail** `tasks[3].results[98].effect:ci_low` number_not_in_quote: ci_low = 0.135 does not appear in its quote
+- **fail** `tasks[3].results[98].effect:ci_high` number_not_in_quote: ci_high = 0.301 does not appear in its quote
+- **fail** `tasks[3].results[122].effect:ci_low` number_not_in_quote: ci_low = 0.072 does not appear in its quote
+- **fail** `tasks[3].results[122].effect:ci_high` number_not_in_quote: ci_high = 0.505 does not appear in its quote
+- **fail** `tasks[3].results[122].effect:p_value` number_not_in_quote: p_value = 0.016 does not appear in its quote
+- **fail** `tasks[3].results[126].effect:ci_low` number_not_in_quote: ci_low = -0.441 does not appear in its quote
+- **fail** `tasks[3].results[126].effect:ci_high` number_not_in_quote: ci_high = 0.674 does not appear in its quote
+- **fail** `tasks[3].results[128].effect:ci_low` number_not_in_quote: ci_low = 0.015 does not appear in its quote
+- **fail** `tasks[3].results[128].effect:ci_high` number_not_in_quote: ci_high = 0.083 does not appear in its quote
+- **fail** `tasks[3].results[130].effect:ci_low` number_not_in_quote: ci_low = -0.019 does not appear in its quote
+- **fail** `tasks[3].results[130].effect:ci_high` number_not_in_quote: ci_high = 0.075 does not appear in its quote
+- **fail** `tasks[3].results[132].effect:ci_high` number_not_in_quote: ci_high = 0.071 does not appear in its quote
+- **fail** `tasks[3].results[134].effect:ci_high` number_not_in_quote: ci_high = 0.029 does not appear in its quote
+- **fail** `tasks[3].results[136].effect:ci_low` number_not_in_quote: ci_low = 0.015 does not appear in its quote
+- **fail** `tasks[3].results[136].effect:ci_high` number_not_in_quote: ci_high = 0.063 does not appear in its quote
+- **fail** `tasks[3].results[138].effect:ci_high` number_not_in_quote: ci_high = 0.056 does not appear in its quote
+- **fail** `tasks[3].results[140].effect:ci_low` number_not_in_quote: ci_low = 0.043 does not appear in its quote
+- **fail** `tasks[3].results[144].effect:ci_low` number_not_in_quote: ci_low = 0.068 does not appear in its quote
+- **fail** `tasks[3].results[144].effect:ci_high` number_not_in_quote: ci_high = 0.101 does not appear in its quote
+- **fail** `tasks[3].results[146].effect:ci_low` number_not_in_quote: ci_low = -0.014 does not appear in its quote
+- **fail** `tasks[3].results[148].effect:ci_low` number_not_in_quote: ci_low = 0.107 does not appear in its quote
+- **fail** `tasks[3].results[148].effect:ci_high` number_not_in_quote: ci_high = 0.159 does not appear in its quote
+- **fail** `tasks[3].results[150].effect:ci_low` number_not_in_quote: ci_low = -0.043 does not appear in its quote
+- **fail** `tasks[3].results[152].effect:ci_high` number_not_in_quote: ci_high = 0.067 does not appear in its quote
+- **fail** `tasks[3].results[156].effect:ci_high` number_not_in_quote: ci_high = 0.098 does not appear in its quote
+- **fail** `tasks[3].results[158].effect:ci_low` number_not_in_quote: ci_low = -0.082 does not appear in its quote
+- **fail** `tasks[3].results[161].effect:ci_high` number_not_in_quote: ci_high = 0.144 does not appear in its quote
+- **fail** `tasks[3].results[163].effect:ci_low` number_not_in_quote: ci_low = -0.22 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 13352 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 13352 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 13352 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 13352 is on the cited page but not in the quote
-- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1082 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
 - **warn** `tasks[2].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
 - **warn** `tasks[2].results[1].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
-- **warn** `tasks[2].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
-- **warn** `tasks[2].results[2].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
-- **warn** `tasks[2].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
-- **warn** `tasks[2].results[3].effect:se` number_on_page_not_in_quote: se = 0.34 is on the cited page but not in the quote
-- **warn** `tasks[2].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
-- **warn** `tasks[2].results[5].effect:se` number_on_page_not_in_quote: se = 3.1 is on the cited page but not in the quote
-- **warn** `tasks[2].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
-- **warn** `tasks[2].results[6].effect:se` number_on_page_not_in_quote: se = 3.1 is on the cited page but not in the quote
+- **warn** `tasks[2].results[2].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[2].results[3].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
+- **warn** `tasks[2].results[5].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[2].results[6].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
 - **warn** `tasks[2].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
-- **warn** `tasks[2].results[7].effect:se` number_on_page_not_in_quote: se = 12.3 is on the cited page but not in the quote
-- **warn** `tasks[2].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
-- **warn** `tasks[2].results[8].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
-- **warn** `tasks[2].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
-- **warn** `tasks[2].results[9].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
-- **warn** `tasks[2].results[10].effect:se` number_on_page_not_in_quote: se = 0.26 is on the cited page but not in the quote
-- **warn** `tasks[2].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
-- **warn** `tasks[2].results[11].effect:se` number_on_page_not_in_quote: se = 4.18 is on the cited page but not in the quote
-- **warn** `tasks[2].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
-- **warn** `tasks[2].results[12].effect:se` number_on_page_not_in_quote: se = 4.18 is on the cited page but not in the quote
-- **warn** `tasks[2].results[13].effect:se` number_on_page_not_in_quote: se = 12.04 is on the cited page but not in the quote
-- **warn** `tasks[2].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[14].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
-- **warn** `tasks[2].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[15].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
-- **warn** `tasks[2].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[16].effect:se` number_on_page_not_in_quote: se = 0.26 is on the cited page but not in the quote
-- **warn** `tasks[2].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[17].effect:se` number_on_page_not_in_quote: se = 2.02 is on the cited page but not in the quote
-- **warn** `tasks[2].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[18].effect:se` number_on_page_not_in_quote: se = 2.02 is on the cited page but not in the quote
-- **warn** `tasks[2].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
-- **warn** `tasks[2].results[19].effect:se` number_on_page_not_in_quote: se = 3.72 is on the cited page but not in the quote
-- **warn** `tasks[3].results[3].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.074 is on the cited page but not in the quote
-- **warn** `tasks[3].results[7].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.217 is on the cited page but not in the quote
-- **warn** `tasks[3].results[19].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.031 is on the cited page but not in the quote
-- **warn** `tasks[3].results[31].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.265 is on the cited page but not in the quote
-- **warn** `tasks[3].results[35].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.046 is on the cited page but not in the quote
-- **warn** `tasks[3].results[37].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.174 is on the cited page but not in the quote
-- **warn** `tasks[3].results[41].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.147 is on the cited page but not in the quote
-- **warn** `tasks[3].results[45].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.1 is on the cited page but not in the quote
-- **warn** `tasks[3].results[47].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.016 is on the cited page but not in the quote
-- **warn** `tasks[3].results[49].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.137 is on the cited page but not in the quote
-- **warn** `tasks[3].results[53].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.109 is on the cited page but not in the quote
-- **warn** `tasks[3].results[55].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.096 is on the cited page but not in the quote
-- **warn** `tasks[3].results[57].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.132 is on the cited page but not in the quote
-- **warn** `tasks[3].results[59].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.096 is on the cited page but not in the quote
-- **warn** `tasks[3].results[61].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.133 is on the cited page but not in the quote
-- **warn** `tasks[3].results[63].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[3].results[65].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.216 is on the cited page but not in the quote
-- **warn** `tasks[3].results[67].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.093 is on the cited page but not in the quote
-- **warn** `tasks[3].results[69].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.15 is on the cited page but not in the quote
-- **warn** `tasks[3].results[71].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.306 is on the cited page but not in the quote
-- **warn** `tasks[3].results[75].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.487 is on the cited page but not in the quote
+- **warn** `tasks[2].results[7].effect:se` number_on_page_not_in_quote: se = 0.34 is on the cited page but not in the quote
+- **warn** `tasks[2].results[8].effect:se` number_on_page_not_in_quote: se = 0.4 is on the cited page but not in the quote
+- **warn** `tasks[2].results[9].effect:se` number_on_page_not_in_quote: se = 0.44 is on the cited page but not in the quote
+- **warn** `tasks[2].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
+- **warn** `tasks[2].results[11].effect:se` number_on_page_not_in_quote: se = 3.1 is on the cited page but not in the quote
+- **warn** `tasks[2].results[12].effect:se` number_on_page_not_in_quote: se = 3.05 is on the cited page but not in the quote
+- **warn** `tasks[2].results[13].effect:se` number_on_page_not_in_quote: se = 2.99 is on the cited page but not in the quote
+- **warn** `tasks[2].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
+- **warn** `tasks[2].results[14].effect:se` number_on_page_not_in_quote: se = 3.1 is on the cited page but not in the quote
+- **warn** `tasks[2].results[15].effect:se` number_on_page_not_in_quote: se = 3.05 is on the cited page but not in the quote
+- **warn** `tasks[2].results[16].effect:se` number_on_page_not_in_quote: se = 2.99 is on the cited page but not in the quote
+- **warn** `tasks[2].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 395 is on the cited page but not in the quote
+- **warn** `tasks[2].results[17].effect:se` number_on_page_not_in_quote: se = 12.3 is on the cited page but not in the quote
+- **warn** `tasks[2].results[18].effect:se` number_on_page_not_in_quote: se = 12.47 is on the cited page but not in the quote
+- **warn** `tasks[2].results[19].effect:se` number_on_page_not_in_quote: se = 13.14 is on the cited page but not in the quote
+- **warn** `tasks[2].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[21].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[2].results[22].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[23].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[24].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[2].results[25].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[26].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[27].effect:se` number_on_page_not_in_quote: se = 0.26 is on the cited page but not in the quote
+- **warn** `tasks[2].results[28].effect:se` number_on_page_not_in_quote: se = 0.33 is on the cited page but not in the quote
+- **warn** `tasks[2].results[29].effect:se` number_on_page_not_in_quote: se = 0.37 is on the cited page but not in the quote
+- **warn** `tasks[2].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[31].effect:se` number_on_page_not_in_quote: se = 4.18 is on the cited page but not in the quote
+- **warn** `tasks[2].results[32].effect:se` number_on_page_not_in_quote: se = 3.92 is on the cited page but not in the quote
+- **warn** `tasks[2].results[33].effect:se` number_on_page_not_in_quote: se = 3.82 is on the cited page but not in the quote
+- **warn** `tasks[2].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[34].effect:se` number_on_page_not_in_quote: se = 4.18 is on the cited page but not in the quote
+- **warn** `tasks[2].results[35].effect:se` number_on_page_not_in_quote: se = 3.92 is on the cited page but not in the quote
+- **warn** `tasks[2].results[36].effect:se` number_on_page_not_in_quote: se = 3.82 is on the cited page but not in the quote
+- **warn** `tasks[2].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 398 is on the cited page but not in the quote
+- **warn** `tasks[2].results[37].effect:se` number_on_page_not_in_quote: se = 12.04 is on the cited page but not in the quote
+- **warn** `tasks[2].results[38].effect:se` number_on_page_not_in_quote: se = 12.77 is on the cited page but not in the quote
+- **warn** `tasks[2].results[39].effect:se` number_on_page_not_in_quote: se = 13.23 is on the cited page but not in the quote
+- **warn** `tasks[2].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
+- **warn** `tasks[2].results[41].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[42].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[2].results[43].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[2].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 368 is on the cited page but not in the quote
+- **warn** `tasks[2].results[44].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
 - …

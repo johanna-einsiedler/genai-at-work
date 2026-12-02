@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-enabled workforce: performance improvements in public sector tasks of varying innovative work behavior (3774fb533286)
 
-Four passes run 2026-11-20 04:16 with gemini-3.1-pro-preview, prompt version 2b9af957a9+c10c2460c9; 134,863 input and 75,493 output tokens, about $1.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 114,643 input and 65,669 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,39 +8,45 @@ Four passes run 2026-11-20 04:16 with gemini-3.1-pro-preview, prompt version 2b9
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Traffic enforcement tasks | Employees processed either a traffic accident (complex task) or a traffic violation (simple task). | 408 public sector employees in a traffic division | p. 11 ✓ “The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.” |
+| T1 | Traffic violation processing (simple tasks) | Employees manually review AI-generated or manually gathered files for traffic violations, validate facts and legal articles, and make penalty decisions. | 102 AI-assisted and 102 non-AI-assisted employees | p. 11 ✓ “Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties” |
+| T2 | Traffic accident handling (complex tasks) | Employees collect witness testimonies, verify visual/physical evidence, and confirm or revise liability assessments for traffic accidents. | 102 AI-assisted and 102 non-AI-assisted employees | p. 11 ✗ “Human officers arriving at the scene are responsible for collecting witness testimonies, verifying the accuracy of AI-identified elements, supplementing missing information due to blind spots” |
+| T3 | Pooled over T1 and T2 | Pooled over T1 and T2 to evaluate the overall impact of AI assistance and the moderating effect of task complexity. | 408 employees across simple and complex tasks | p. 11 ✓ “The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | non-AI-assisted group | Performed the full task independently without AI assistance. | Employees randomly assigned to the manual conditions. | 204 | p. 12 ✓ “From each skill stratum, we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design” | p. 11 ✓ “In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.” |
-| T1 | T1 |  |  | AI-assisted group | Received structured decision support from the AI system. | Employees randomly assigned to the AI-assisted conditions. | 204 | p. 12 ✓ “From each skill stratum, we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design” | p. 12 ✓ “AI-assisted participants received structured decision support-such as automated evidence retrieval, image processing, and preliminary legal suggestions-while manual groups performed all steps independently.” |
+| C | T1 | yes | no_ai_concurrent | non-AI-assisted simple task group | Employees independently performed the full traffic violation processing process, including video review and legal matching, without AI assistance. | Employees handling simple tasks without AI | 102 | p. 15 ✓ “non-AI-assisted simple task group 102” | p. 11 ✓ “In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.” |
+| T1 | T1 |  |  | AI-assisted simple task group | Received automated detection of infractions, structured case files with video evidence, and initial legal code matches. | Employees handling simple tasks with AI | 102 | p. 15 ✓ “AI-assisted simple task group 102” | p. 11 ✓ “In the traffic violation task, the AI system automatically detects common infractions (e.g. illegal turns, red-light violations) by analysing surveillance feeds and generates structured case files” |
+| C2 | T2 | yes | no_ai_concurrent | non-AI-assisted complex task group | Employees manually gathered all relevant data for accidents from scratch, including physical details, oral testimonies, and written reports without algorithmic support. | Employees handling complex tasks without AI | 102 | p. 15 ✓ “non-AI-assisted complex task group 102” | p. 11 ✓ “employees in the non-AI (manual) condition must manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies” |
+| T2 | T2 |  |  | AI-assisted complex task group | Received automated retrieval of surveillance footage, image recognition for vehicle positions, and system-recommended liability assessments. | Employees handling complex tasks with AI | 102 | p. 15 ✓ “AI-assisted complex task group 102” | p. 11 ✓ “upon receiving an accident report, the AI system automatically retrieves surrounding surveillance footage and uses image recognition to identify key visual indicators” |
+| C3 | T3 | yes | no_ai_concurrent | non-AI-assisted overall/pooled group | Employees completed their assigned tasks (simple or complex) entirely manually without the support of the AI system. | All employees in the non-AI conditions | 204 | p. 12 ✓ “we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups” | p. 12 ✓ “while manual groups performed all steps independently. This ensured a meaningful and realistic contrast between automation-supported and traditional workflows” |
+| T3 | T3 |  |  | AI-assisted overall/pooled group | Employees completed their assigned tasks (simple or complex) with the support of the AI decision-support system. | All employees in the AI conditions | 204 | p. 12 ✓ “we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups” | p. 12 ✓ “All employees assigned to AI-assisted groups received standardized training before the experiment, including system interface walkthroughs, case-based simulations, and hands-on exercises.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Work Performance | 1-5 score | up | performance | rating | productivity_quality | output | Evaluated by a panel of three senior evaluators rating five core dimensions of the final case handled. | p. 13 ✓ “Based on these, a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.” |
-| O2 | Innovative Work Behaviour | 1-5 score | up | behaviour |  | other | worker | Evaluated by supervisors at the end of the experiment along three dimensions. | p. 14 ✓ “Supervisors evaluated IWB at the end of the experiment based on employees’ cumulative behaviour throughout the treatment period, capturing responses to the assigned AI condition.” |
+| O1 | Work Performance | 1-5 rating | up | performance | rating | productivity_quality | output | Rated by a panel of three senior evaluators based on the final case handled, evaluating task process execution, evidence handling, judgement accuracy, procedural compliance, and efficiency. | p. 13 ✓ “Based on these, a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.” |
+| O2 | Innovative Work Behaviour | 1-5 rating | up | behaviour |  | other | worker | Supervisors assessed cumulative behavior across process innovation, method innovation, and problem-solving innovation on a five-point scale. | p. 14 ✓ “Supervisors evaluated IWB at the end of the experiment based on employees’ cumulative behaviour throughout the treatment period, capturing responses to the assigned AI condition.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 3, Table 5, Table 6, Figure 2, Figure 7 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Full sample. | p. 16 ✓ “Employees who received AI assistance performed significantly better, with an average score of 4.01, outperforming those in the no-AI group by 0.93 points (a statistically significant difference at the 1% level).” |
-| E2 | T1 | T1 vs C | O1 | Complex tasks versus simple tasks |  | interaction |  | Table 3, Figure 4 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex tasks versus simple tasks. | p. 17 ✓ “The marginal effect of task complexity is shown in Figure 4 , highlighting the stronger influence of AI on complex tasks compared to simple tasks.” |
-| E3 | T1 | T1 vs C | O1 | Simple task group |  | ai_vs_no_ai |  | Table 1, Table 3, Table 5, Figure 3 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Simple task group. | p. 17 ✓ “We further conducted subgroup analyses by estimating separate models for simple and complex tasks (Models 5 and 6).” |
-| E4 | T1 | T1 vs C | O1 | Complex task group |  | ai_vs_no_ai |  | Table 1, Table 3, Table 5, Figure 3 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex task group. | p. 16 ✓ “However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ 3 = 1.26) compared to simple tasks (Δ 2 = 0.62).” |
-| E5 | T1 | T1 vs C | O1 | high-skill employee, simple task |  | ai_vs_no_ai |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, simple task. | p. 19 ✓ “This stratified randomization allowed us to examine the differential effects of AI assistance on high-skilled versus low-skilled employees.” |
-| E6 | T1 | T1 vs C | O1 | low-skill employee, simple task |  | ai_vs_no_ai |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, simple task. | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).” |
-| E7 | T1 | T1 vs C | O1 | high-skill employee, complex task |  | ai_vs_no_ai |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, complex task. | p. 19 ✓ “Furthermore, task complexity had a more substantial moderating effect on low-skilled employees.” |
-| E8 | T1 | T1 vs C | O1 | low-skill employee, complex task |  | ai_vs_no_ai |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, complex task. | p. 19 ✓ “These results strengthen the validity of our core hypothesis, suggesting that AI improves performance by reducing cognitive load and fostering innovative behaviour, particularly among those with more room to improve.” |
-| E9 | T1 | T1 vs C | O1 | low-skill versus high-skill employee, simple task |  | interaction |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, simple task. | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).” |
-| E10 | T1 | T1 vs C | O1 | low-skill versus high-skill employee, complex task |  | interaction |  | Figure 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, complex task. | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).” |
-| E11 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Figure 6, Table 5, Figure 7 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Full sample. | p. 20 ✓ “As shown in Figure 6 , employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ 10 = 0.66, p < 0.01), indicating that AI assistance enhances employee innovative work behaviour during task execution.” |
-| E12 | T1 | T1 vs C | O2 | Simple task group |  | ai_vs_no_ai |  | Table 1, Table 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Simple task group. | p. 20 ✓ “To explore whether the mediating role of IWB differs between task types, we conducted separate mediation analyses for simple and complex tasks.” |
-| E13 | T1 | T1 vs C | O2 | Complex task group |  | ai_vs_no_ai |  | Table 1, Table 5 | In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Complex task group. | p. 20 ✓ “For simple tasks, we estimated Models 5, 8, and 11, while for complex tasks, we used Models 6, 9, and 12.” |
+| E1 | T3 | T3 vs C3 | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 5, Table 6, Figure 2, Figure 7 | In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance. | p. 17 ✓ “Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).” |
+| E2 | T3 | T3 vs C3 | O1 | complex task vs simple task |  | interaction |  | Table 3, Figure 3, Figure 4 | In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance, for complex task vs simple task. | p. 17 ✓ “Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect” |
+| E3 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 3, Table 5, Figure 3 | In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance. | p. 17 ✓ “We further conducted subgroup analyses by estimating separate models for simple and complex tasks (Models 5 and 6).” |
+| E4 | T2 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 3, Table 5, Figure 3 | In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance. | p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types (β complex tasks = 1.255; β simple tasks = 0.574, p < 0.01).” |
+| E5 | T3 | T3 vs C3 | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5, Figure 6, Figure 7 | In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Innovative Work Behaviour. | p. 20 ✓ “As shown in Figure 6, employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ10 = 0.66, p < 0.01)” |
+| E6 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 5 | In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Innovative Work Behaviour. | p. 20 ✓ “For simple tasks, we estimated Models 5, 8, and 11, while for complex tasks, we used Models 6, 9, and 12.” |
+| E7 | T2 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Table 5 | In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Innovative Work Behaviour. | p. 20 ✓ “whereas in complex tasks, IWB serves as a partial mediator (Model 6: β = 1.255, p < 0.01; Model 12: β = 1.105, p < 0.01)” |
+| E8 | T1 | T1 vs C | O1 | high-skilled employees |  | ai_vs_no_ai |  | Figure 5 | In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for high-skilled employees. | p. 19 ✓ “In line with our hypothesis, we expected the effect of AI assistance to be more pronounced among employees with greater potential for improvement.” |
+| E9 | T1 | T1 vs C | O1 | low-skilled employees |  | ai_vs_no_ai |  | Figure 5 | In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled employees. | p. 19 ✓ “To test this, we used the variation in work skills within the employee population.” |
+| E10 | T1 | T1 vs C | O1 | low-skilled vs high-skilled |  | interaction |  | Figure 5 | In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled vs high-skilled. | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks” |
+| E11 | T2 | T2 vs C2 | O1 | high-skilled employees |  | ai_vs_no_ai |  | Figure 5 | In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for high-skilled employees. | p. 19 ✓ “We then selected 204 employees from both the top and bottom halves of the ranking and randomly assigned them to the four experimental groups, ensuring skill levels were balanced across conditions.” |
+| E12 | T2 | T2 vs C2 | O1 | low-skilled employees |  | ai_vs_no_ai |  | Figure 5 | In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled employees. | p. 19 ✓ “Furthermore, task complexity had a more substantial moderating effect on low-skilled employees.” |
+| E13 | T2 | T2 vs C2 | O1 | low-skilled vs high-skilled |  | interaction |  | Figure 5 | In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled vs high-skilled. | p. 19 ✓ “These results strengthen the validity of our core hypothesis, suggesting that AI improves performance by reducing cognitive load and fostering innovative behaviour” |
 
 ## b. The exhibits as printed
 
@@ -305,7 +311,7 @@ Cells found on the page: 24/24 (table_cells).
 ### Numbers stated in the text
 
 - p. 4 ✓ “Guided by these theoretical insights, we conducted a field experiment at a public security bureau in a major Southwest China city, using a 2 (AI assistance vs. no AI assistance) × 2 (simple tasks vs. complex tasks) full factorial design with 408 employees.” — Sample size and factorial design
-- p. 12 ✓ “This experiment was conducted at the public security bureau from July to August 2023, lasting 30 days” — Duration of the experiment
+- p. 12 ✓ “The experiment was conducted at the public security bureau from July to August 2023, lasting 30 days.” — Duration of the experiment
 - p. 12 ✓ “From each skill stratum, we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design: (1) AI-assisted simple task, (2) non-AI-assisted simple task, (3) AI-assisted complex task, and (4) non-AI-assisted complex task.” — Stratified random sampling
 - p. 12 ✓ “This stratified random assignment yielded a final sample of 408 employees, with 102 participants per group.” — Group sizes
 - p. 13 ✓ “Based on these, a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.” — Overall rating scale
@@ -319,7 +325,7 @@ Cells found on the page: 24/24 (table_cells).
 - p. 16 ✓ “However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ3 = 1.26) compared to simple tasks (Δ2 = 0.62).” — Performance boost by task complexity
 - p. 17 ✓ “Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).” — Model 2 main effect beta coefficient
 - p. 17 ✓ “Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect in complex tasks compared to simple tasks (β = 0.674, p < 0.01).” — Model 4 task complexity and interaction coefficients
-- p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types ( β complex tasks ¼ 1 : 255 ; β simple tasks ¼ 0 : 574, p < 0.01” — AI effect coefficients by task complexity
+- p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types (βcomplex tasks = 1.255; βsimple tasks = 0.574, p < 0.01).” — AI effect coefficients by task complexity
 - p. 17 ✓ “To formally test the difference between these effects, we used seemingly unrelated estimation (SUEST), which confirmed that the improvement was more pronounced in complex tasks (χ2 = 9.80; p < 0.01), further supporting Hypothesis 2.” — Chi-square statistic comparing effect differences
 - p. 19 ✓ “We then selected 204 employees from both the top and bottom halves of the ranking and randomly assigned them to the four experimental groups, ensuring skill levels were balanced across conditions.” — Employee sampling per group half
 - p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” — Performance improvement by skill level
@@ -333,179 +339,182 @@ Cells found on the page: 24/24 (table_cells).
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Full sample.
+### E1 — In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_1 | main | Table 3, col Model 2 All, row AI Assistance | Regression with controls |  |  |  |  |  |  | 408 | 0.916*** | 0.916 | regression_coefficient | score | 0.111 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance \|  \| 0.916*** \| 0.915*** \| 0.579*** \| 0.574*** \| 1.255*** \|” | p. 17 ✓ “Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).” |
-| E1_2 | supporting | Table 3, col Model 3 All, row AI Assistance | Regression with controls and task complexity |  |  |  |  |  |  | 408 | 0.915*** | 0.915 | regression_coefficient | score | 0.11 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance \|  \| 0.916*** \| 0.915*** \| 0.579*** \| 0.574*** \| 1.255*** \|” |  |
-| E1_3 | supporting | Table 3, col Model 4 All, row AI Assistance | Regression with controls and interaction term |  |  |  |  |  |  | 408 | 0.579*** | 0.579 | regression_coefficient | score | 0.154 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance \|  \| 0.916*** \| 0.915*** \| 0.579*** \| 0.574*** \| 1.255*** \|” |  |
-| E1_4 | robustness | Table 5, panel Work Performance, col Model 10 All, row AI Assistance | Regression adjusting for mediator |  |  |  |  |  |  | 408 | 0.664*** | 0.664 | regression_coefficient | score | 0.111 |  |  | *** |  |  | p. 21 ✓ “\| AI Assistance \| 0.664*** \| 0.152 \| 1.105*** \|” | p. 20 ✓ “When IWB is included in the regression model (Model 10), the direct effect of AI assistance on work performance remains significant (β = 0.664, p < 0.01)” |
-| E1_5 | supporting | text | Raw difference in means |  |  |  |  | 4.01 |  | 408 | 0.93 | 0.93 | mean_difference | points |  |  |  | 1% level |  |  | p. 16 ✓ “Employees who received AI assistance performed significantly better, with an average score of 4.01, outperforming those in the no-AI group by 0.93 points (a statistically significant difference at the 1% level).” |  |
-| E1_6 | robustness | Table 6, col Obs.Coeff., row Direct Effect | Bootstrap mediation analysis direct effect |  |  |  |  |  |  | 408 | 0.664 | 0.664 | regression_coefficient | score | 0.117 | [0.423, 0.892] |  |  |  |  | p. 22 ✓ “\| Direct Effect \| 0.664 \| 0.117 \| 0.423 \| 0.892 \| 0.423 \| 0.892 \| 72.49% \|” | p. 21 ✓ “Specifically, the direct effect coefficient of AI assistance on employee performance is 0.664” |
-| E1_7 | robustness | Table 6, col Obs.Coeff., row Total Effect | Bootstrap mediation analysis total effect |  |  |  |  |  |  | 408 | 0.916 | 0.916 | regression_coefficient | score | 0.115 | [0.677, 1.14] |  |  |  |  | p. 22 ✓ “\| Total Effect \| 0.916 \| 0.115 \| 0.677 \| 1.140 \| 0.678 \| 1.145 \| 100% \|” |  |
+| est_e1_1 | main | Table 3, col Model 2 All, row AI Assistance | OLS with demographic controls |  |  |  |  |  |  | 408 | 0.916*** | 0.916 | regression_coefficient | points | 0.111 |  |  | *** |  |  | p. 18 ✓ “AI Assistance \| 0.916***” | p. 17 ✓ “Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).” |
+| est_e1_2 | supporting | Table 3, col Model 3 All, row AI Assistance | OLS with controls and task complexity |  |  |  |  |  |  | 408 | 0.915*** | 0.915 | regression_coefficient | points | 0.11 |  |  | *** |  |  | p. 18 ✓ “AI Assistance \| 0.915***” |  |
+| est_e1_3 | supporting | text | Raw difference of means |  |  |  |  | 4.01 |  |  | 0.93 | 0.93 | mean_difference | points |  |  |  | 1% |  |  | p. 16 ✓ “Employees who received AI assistance performed significantly better, with an average score of 4.01, outperforming those in the no-AI group by 0.93 points (a statistically significant difference at the 1% level).” |  |
+| est_e1_4 | robustness | Table 6, col Obs.Coeff., row Total Effect | Bootstrap analysis of total effect |  |  |  |  |  |  |  | 0.916 | 0.916 | regression_coefficient | points | 0.115 | [0.677, 1.14] |  |  |  |  | p. 22 ✓ “Total Effect \| 0.916” |  |
+| est_e1_5 | robustness | Table 5, panel Work Performance, col Model 10 All, row AI Assistance | OLS controlling for mediator |  |  |  |  |  |  | 408 | 0.664*** | 0.664 | regression_coefficient | points | 0.111 |  |  | *** |  |  | p. 21 ✓ “AI Assistance \| 0.664***” | p. 20 ✓ “When IWB is included in the regression model (Model 10), the direct effect of AI assistance on work performance remains significant (β = 0.664, p < 0.01)” |
+| est_e1_6 | robustness | Table 6, col Obs.Coeff., row Direct Effect | Bootstrap analysis of direct effect |  |  |  |  |  |  |  | 0.664 | 0.664 | regression_coefficient | points | 0.117 | [0.423, 0.892] |  |  |  |  | p. 22 ✓ “Direct Effect \| 0.664” | p. 21 ✓ “Specifically, the direct effect coefficient of AI assistance on employee performance is 0.664” |
 
-*Why E1_1 is the main estimate:* The authors explicitly call out Model 2 in the text as testing the main effect of AI assistance.
+*Why est_e1_1 is the main estimate:* The text explicitly states that Model 2 tests the main effect of AI assistance on work performance.
 
-### E2 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex tasks versus simple tasks.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_1 | main | Table 3, col Model 4 All, row AI Assistance * Task Complexity | Regression with interaction term |  |  |  |  |  |  | 408 | 0.674*** | 0.674 | interaction | score | 0.217 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance * Task Complexity \|  \|  \|  \| 0.674*** \|  \|  \|” | p. 17 ✓ “Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect in complex tasks compared to simple tasks (β = 0.674, p < 0.01).” |
-| E2_2 | robustness | text | Seemingly unrelated estimation (SUEST) |  |  |  |  |  |  | 408 |  |  | difference_in_differences | score |  |  |  | p < 0.01 | χ2 = 9.80 |  | p. 17 ✓ “To formally test the difference between these effects, we used seemingly unrelated estimation (SUEST), which confirmed that the improvement was more pronounced in complex tasks (χ2 = 9.80; p < 0.01)” |  |
-
-*Why E2_1 is the main estimate:* Main table regression test for the interaction between AI and complexity.
-
-### E3 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Simple task group.
+### E2 — In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance, for complex task vs simple task.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_1 | main | Table 3, col Model 5 Simple Task, row AI Assistance | Regression with controls |  |  |  |  |  |  | 204 | 0.574*** | 0.574 | regression_coefficient | score | 0.157 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance \|  \| 0.916*** \| 0.915*** \| 0.579*** \| 0.574*** \| 1.255*** \|” | p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types ( β complex tasks ¼ 1 : 255 ; β simple tasks ¼ 0 : 574, p < 0.01” |
-| E3_2 | robustness | Table 5, panel Work Performance, col Model 11 Simple Task, row AI Assistance | Regression adjusting for mediator |  |  |  |  |  |  | 204 | 0.152 | 0.152 | regression_coefficient | score | 0.156 |  |  |  |  |  | p. 21 ✓ “\| AI Assistance \| 0.664*** \| 0.152 \| 1.105*** \|” | p. 20 ✓ “The results showed that in simple tasks, IWB fully mediates the relationship between AI assistance and work performance (Model 5: β = 0.574, p < 0.01; Model 11: β = 0.152, p > 0.1)” |
-| E3_3 | supporting | text | Raw difference in means |  |  |  |  |  |  | 204 | 0.62 | 0.62 | mean_difference | points |  |  |  |  |  |  | p. 16 ✓ “compared to simple tasks (Δ2 = 0.62).” |  |
-| E3_4 | supporting | Table 1, panel Work Performance, col Mean, row AI-assisted simple task group | Unadjusted means | 102 | 3.34 | 1.27 | 102 | 3.96 | 1.15 | 204 |  |  | mean_difference | score |  |  |  |  |  |  | p. 15 ✓ “\| AI-assisted simple task group \| 102 \| 3.96 \| 1.15 \| 1 \| 5 \|” |  |
+| est_e2_1 | main | Table 3, col Model 4 All, row AI Assistance * Task Complexity | OLS with interaction term |  |  |  |  |  |  | 408 | 0.674*** | 0.674 | regression_coefficient | points | 0.217 |  |  | *** |  |  | p. 18 ✓ “AI Assistance * Task Complexity \| 0.674***” | p. 17 ✓ “Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect in complex tasks compared to simple tasks (β = 0.674, p < 0.01).” |
 
-*Why E3_1 is the main estimate:* Primary regression for this subgroup in the main table.
+*Why est_e2_1 is the main estimate:* The interaction coefficient in the main regression model, specifically testing the moderation by task complexity.
 
-### E4 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex task group.
+### E3 — In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_1 | main | Table 3, col Model 6 Complex Task, row AI Assistance | Regression with controls |  |  |  |  |  |  | 204 | 1.255*** | 1.255 | regression_coefficient | score | 0.152 |  |  | *** |  |  | p. 18 ✓ “\| AI Assistance \|  \| 0.916*** \| 0.915*** \| 0.579*** \| 0.574*** \| 1.255*** \|” | p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types ( β complex tasks ¼ 1 : 255 ; β simple tasks ¼ 0 : 574, p < 0.01” |
-| E4_2 | robustness | Table 5, panel Work Performance, col Model 12 Complex Task, row AI Assistance | Regression adjusting for mediator |  |  |  |  |  |  | 204 | 1.105*** | 1.105 | regression_coefficient | score | 0.15 |  |  | *** |  |  | p. 21 ✓ “\| AI Assistance \| 0.664*** \| 0.152 \| 1.105*** \|” | p. 20 ✓ “whereas in complex tasks, IWB serves as a partial mediator (Model 6: β = 1.255, p < 0.01; Model 12: β = 1.105, p < 0.01)” |
-| E4_3 | supporting | text | Raw difference in means |  |  |  |  |  |  | 204 | 1.26 | 1.26 | mean_difference | points |  |  |  |  |  |  | p. 16 ✓ “employees showing substantial improvement in complex tasks (Δ3 = 1.26)” |  |
-| E4_4 | supporting | Table 1, panel Work Performance, col Mean, row AI-assisted complex task group | Unadjusted means | 102 | 2.81 | 1.25 | 102 | 4.07 | 1.03 | 204 |  |  | mean_difference | score |  |  |  |  |  |  | p. 15 ✓ “\| AI-assisted complex task group \| 102 \| 4.07 \| 1.03 \| 1 \| 5 \|” |  |
+| est_e3_1 | main | Table 3, col Model 5 Simple Task, row AI Assistance | OLS with demographic controls in simple task sub-sample |  | 3.34 |  |  |  |  | 204 | 0.574*** | 0.574 | regression_coefficient | points | 0.157 |  |  | *** |  |  | p. 18 ✓ “AI Assistance \| 0.574***” | p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types (βcomplex tasks = 1.255; βsimple tasks = 0.574, p < 0.01).” |
+| est_e3_2 | supporting | Table 3, col Model 4 All, row AI Assistance | OLS with interaction term |  | 3.34 |  |  |  |  | 408 | 0.579*** | 0.579 | regression_coefficient | points | 0.154 |  |  | *** |  |  | p. 18 ✓ “AI Assistance \| 0.579***” |  |
+| est_e3_3 | supporting | text | Raw difference of means |  | 3.34 |  |  |  |  |  | 0.62 | 0.62 | mean_difference | points |  |  |  |  |  |  | p. 16 ✓ “However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ3 = 1.26) compared to simple tasks (Δ2 = 0.62).” |  |
+| est_e3_4 | robustness | Table 5, panel Work Performance, col Model 11 Simple Task, row AI Assistance | OLS controlling for mediator |  | 3.34 |  |  |  |  | 204 | 0.152 | 0.152 | regression_coefficient | points | 0.156 |  |  |  |  |  | p. 21 ✓ “AI Assistance \| 0.152” | p. 20 ✓ “The results showed that in simple tasks, IWB fully mediates the relationship between AI assistance and work performance (Model 5: β = 0.574, p < 0.01; Model 11: β = 0.152, p > 0.1)” |
 
-*Why E4_1 is the main estimate:* Primary regression for this subgroup in the main table.
+*Why est_e3_1 is the main estimate:* Subgroup analysis explicitly testing the effect of AI on performance in simple tasks.
 
-### E5 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, simple task.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_1 | main | text | Raw difference in means |  |  |  |  |  |  |  | 0.45 | 0.45 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45)” |  |
-
-*Why E5_1 is the main estimate:* Only estimate provided for this subgroup.
-
-### E6 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, simple task.
+### E4 — In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_1 | main | text | Raw difference in means |  |  |  |  |  |  |  | 0.78 | 0.78 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45)” |  |
+| est_e4_1 | main | Table 3, col Model 6 Complex Task, row AI Assistance | OLS with demographic controls in complex task sub-sample |  | 2.81 |  |  |  |  | 204 | 1.255*** | 1.255 | regression_coefficient | points | 0.152 |  |  | *** |  |  | p. 18 ✓ “AI Assistance \| 1.255***” | p. 17 ✓ “The results showed that employees with AI assistance outperformed those without in both task types (βcomplex tasks = 1.255; βsimple tasks = 0.574, p < 0.01).” |
+| est_e4_2 | supporting | text | Raw difference of means |  | 2.81 |  |  |  |  |  | 1.26 | 1.26 | mean_difference | points |  |  |  |  |  |  | p. 16 ✓ “However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ3 = 1.26) compared to simple tasks (Δ2 = 0.62).” |  |
+| est_e4_3 | robustness | Table 5, panel Work Performance, col Model 12 Complex Task, row AI Assistance | OLS controlling for mediator |  | 2.81 |  |  |  |  | 204 | 1.105*** | 1.105 | regression_coefficient | points | 0.15 |  |  | *** |  |  | p. 21 ✓ “AI Assistance \| 1.105***” | p. 20 ✓ “whereas in complex tasks, IWB serves as a partial mediator (Model 6: β = 1.255, p < 0.01; Model 12: β = 1.105, p < 0.01)” |
 
-*Why E6_1 is the main estimate:* Only estimate provided for this subgroup.
+*Why est_e4_1 is the main estimate:* Subgroup analysis explicitly testing the effect of AI on performance in complex tasks.
 
-### E7 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, complex task.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_1 | main | text | Raw difference in means |  |  |  |  |  |  |  | 1.04 | 1.04 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
-
-*Why E7_1 is the main estimate:* Only estimate provided for this subgroup.
-
-### E8 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, complex task.
+### E5 — In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Innovative Work Behaviour.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_1 | main | text | Raw difference in means |  |  |  |  |  |  |  | 1.47 | 1.47 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
+| est_e5_1 | main | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance | OLS with demographic controls |  |  |  |  |  |  | 408 | 0.656*** | 0.656 | regression_coefficient | points | 0.095 |  |  | *** |  |  | p. 21 ✓ “AI Assistance \| 0.656***” | p. 20 ✓ “Specifically, AI assistance significantly improves both work performance (Model 2: β = 0.916, p < 0.01) and IWB (Model 7: β = 0.656, p < 0.01).” |
+| est_e5_2 | supporting | text | Raw difference of means |  |  |  |  |  |  |  | 0.66 | 0.66 | mean_difference | points |  |  |  | < 0.01 |  |  | p. 20 ✓ “As shown in Figure 6, employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ10 = 0.66, p < 0.01)” |  |
 
-*Why E8_1 is the main estimate:* Only estimate provided for this subgroup.
+*Why est_e5_1 is the main estimate:* The main regression model evaluating the effect of AI on Innovative Work Behaviour in the pooled sample.
 
-### E9 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, simple task.
+### E6 — In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Innovative Work Behaviour.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e6_1 | main | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance | OLS with demographic controls in simple task sub-sample |  | 3.13 |  |  |  |  | 204 | 0.863*** | 0.863 | regression_coefficient | points | 0.136 |  |  | *** |  |  | p. 21 ✓ “AI Assistance \| 0.863***” |  |
+
+*Why est_e6_1 is the main estimate:* Subgroup analysis explicitly testing the effect of AI on IWB in simple tasks.
+
+### E7 — In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Innovative Work Behaviour.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e7_1 | main | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance | OLS with demographic controls in complex task sub-sample |  | 3.44 |  |  |  |  | 204 | 0.441*** | 0.441 | regression_coefficient | points | 0.132 |  |  | *** |  |  | p. 21 ✓ “AI Assistance \| 0.441***” |  |
+
+*Why est_e7_1 is the main estimate:* Subgroup analysis explicitly testing the effect of AI on IWB in complex tasks.
+
+### E8 — In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for high-skilled employees.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e8_1 | main | text | Raw difference of means for subgroup |  |  |  |  |  |  |  | 0.45 | 0.45 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
+
+*Why est_e8_1 is the main estimate:* The only numeric estimate provided for high-skilled employees in simple tasks.
+
+### E9 — In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled employees.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e9_1 | main | text | Raw difference of means for subgroup |  |  |  |  |  |  |  | 0.78 | 0.78 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
+
+*Why est_e9_1 is the main estimate:* The only numeric estimate provided for low-skilled employees in simple tasks.
+
+### E10 — In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled vs high-skilled.
 
 *No estimate mapped.*
 
-### E10 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, complex task.
+### E11 — In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for high-skilled employees.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e11_1 | main | text | Raw difference of means for subgroup |  |  |  |  |  |  |  | 1.04 | 1.04 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
+
+*Why est_e11_1 is the main estimate:* The only numeric estimate provided for high-skilled employees in complex tasks.
+
+### E12 — In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled employees.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e12_1 | main | text | Raw difference of means for subgroup |  |  |  |  |  |  |  | 1.47 | 1.47 | mean_difference | points |  |  |  |  |  |  | p. 19 ✓ “Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).” |  |
+
+*Why est_e12_1 is the main estimate:* The only numeric estimate provided for low-skilled employees in complex tasks.
+
+### E13 — In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled vs high-skilled.
 
 *No estimate mapped.*
-
-### E11 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_1 | main | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance | Regression with controls |  |  |  |  |  |  | 408 | 0.656*** | 0.656 | regression_coefficient | score | 0.095 |  |  | *** |  |  | p. 21 ✓ “\| AI Assistance \| 0.656*** \| 0.863*** \| 0.441*** \|” | p. 20 ✓ “Specifically, AI assistance significantly improves both work performance (Model 2: β = 0.916, p < 0.01) and IWB (Model 7: β = 0.656, p < 0.01).” |
-| E11_2 | supporting | text | Raw difference in means |  |  |  |  |  |  | 408 | 0.66 | 0.66 | mean_difference | points |  |  |  | p < 0.01 |  |  | p. 20 ✓ “(Δ10 = 0.66, p < 0.01)” |  |
-
-*Why E11_1 is the main estimate:* Primary regression evaluating the outcome in the main table.
-
-### E12 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Simple task group.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_1 | main | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance | Regression with controls |  |  |  |  |  |  | 204 | 0.863*** | 0.863 | regression_coefficient | score | 0.136 |  |  | *** |  |  | p. 21 ✓ “\| AI Assistance \| 0.656*** \| 0.863*** \| 0.441*** \|” |  |
-| E12_2 | supporting | Table 1, panel Innovative work behaviour, col Mean, row AI-assisted simple task group | Unadjusted means | 102 | 3.13 | 1.06 | 102 | 4.01 | 0.89 | 204 |  |  | mean_difference | score |  |  |  |  |  |  | p. 15 ✓ “\| AI-assisted simple task group \| 102 \| 4.01 \| 0.89 \| 1 \| 5 \|” |  |
-
-*Why E12_1 is the main estimate:* Primary regression for this subgroup in the main text.
-
-### E13 — In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Complex task group.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance | Regression with controls |  |  |  |  |  |  | 204 | 0.441*** | 0.441 | regression_coefficient | score | 0.132 |  |  | *** |  |  | p. 21 ✓ “\| AI Assistance \| 0.656*** \| 0.863*** \| 0.441*** \|” |  |
-| E13_2 | supporting | Table 1, panel Innovative work behaviour, col Mean, row AI-assisted complex task group | Unadjusted means | 102 | 3.44 | 0.98 | 102 | 3.9 | 0.94 | 204 |  |  | mean_difference | score |  |  |  |  |  |  | p. 15 ✓ “\| AI-assisted complex task group \| 102 \| 3.90 \| 0.94 \| 1 \| 5 \|” |  |
-
-*Why E13_1 is the main estimate:* Primary regression for this subgroup in the main text.
 
 ### Estimands without a number
 
-- E9: The text compares the performance improvement for low-skill and high-skill employees in simple tasks, but does not print the difference-in-differences number itself.
-- E10: The text compares the performance improvement for low-skill and high-skill employees in complex tasks, but does not print the difference-in-differences number itself.
+- E10: The text notes that AI improved performance of low-skilled employees more than high-skilled employees in simple tasks, but does not print the exact interaction estimate (the difference of the differences).
+- E13: The text describes the moderation by skill level for complex tasks, but does not state the explicit numeric estimate of the interaction term (difference in differences).
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 6, Indirect Effect row: Indirect effect of AI assistance through innovative work behavior (mediation).
+- Table 3, row Task Complexity, column Model 3 All: The main effect of task complexity on work performance.
+- Table 3, row Task Complexity, column Model 4 All: The effect of task complexity on work performance for the non-AI group (baseline).
+- Table 5, row Innovative Work Behaviour, column Model 10 All: The effect of Innovative Work Behaviour on work performance.
+- Table 5, row Innovative Work Behaviour, column Model 11 Simple Task: The effect of Innovative Work Behaviour on work performance in simple tasks.
+- Table 5, row Innovative Work Behaviour, column Model 12 Complex Task: The effect of Innovative Work Behaviour on work performance in complex tasks.
+- Table 6, row Indirect Effect: The indirect effect of AI assistance on work performance mediated through Innovative Work Behaviour.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 4 ✓) |
-| research_design | "field_rct" (p. 4 ✓) |
+| research_design | "field_rct" (p. 10 ✓) |
 | identification_strategy | "random_assignment" (p. 12 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
 | unit_of_analysis | "individual" (p. 13 ✓) |
-| data_source | ["experimental_data"] (p. 12 ✓) |
+| data_source | ["experimental_data"] (p. 10 ✓) |
 | period_start_year | 2023 (p. 12 ✓) |
 | period_start_month | 7 |
 | period_end_year | 2023 (p. 12 ✓) |
 | period_end_month | 8 |
 | sample_size | 408 (p. 12 ✓) |
 | preregistered | "no" (p. 13 ✓) |
-| incentivized | "not_stated" (p. 13 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" |
 | focus_topic | "productivity" (p. 3 ✓) |
-| focus_topic_secondary | [] (p. 3 ✓) |
+| focus_topic_secondary | ["other"] [proposed: innovative work behavior] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The study evaluated public sector employees executing tasks across two complexity levels (traffic accident handling and traffic violation processing) as a single overall experiment." |
+| study_notes | "" |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "traffic accident handling and traffic violation processing" |
-| task_label | "classification_detection" (p. 11 ✓) |
+| task_name | "Traffic violation processing" |
+| task_label | "analytical_problem_solving" (p. 11 ✓) |
 | soc_major_group | "33" (p. 11 ✓) |
 | task_structure | "open_ended" (p. 13 ✓) |
-| task_embodiment | "co_present" (p. 11 ✓) |
-| task_notes | "This task encapsulates both the complex task (traffic accident handling) and simple task (traffic violation processing) conditions distributed among the 408 participants." |
+| task_embodiment | "remote" (p. 11 ✓) |
+| task_notes | "Simple task where humans review cases either independently or aided by AI." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "non-AI-assisted group" |
+| arm_label | "non-AI-assisted simple task group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "employees in the non-AI (manual) condition" (p. 11 ✓) |
+| sample_population | "In the manual group, employees" (p. 11 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 11 ✓) |
 | sample_expertise | "expert" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["China"] (p. 10 ✓) |
-| n_arm | 204 (p. 12 ✓) |
-| arm_description | "Performed the full task independently without AI assistance." (p. 11 ✓) |
-| arm_notes | null |
+| n_arm | 102 (p. 15 ✓) |
+| arm_description | "Employees independently performed the full traffic violation processing process, including video review and legal matching, without AI assistance." (p. 11 ✓) |
+| arm_notes | "" |
 | ai_model | null |
 | ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -514,141 +523,261 @@ Cells found on the page: 24/24 (table_cells).
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI-assisted group" |
+| arm_label | "AI-assisted simple task group" |
 | is_baseline | false |
-| control_type | null (p. 12 ✓) |
-| sample_population | "employees assigned to AI-assisted groups" (p. 12 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "expert" (p. 12 ✓) |
+| control_type | null (p. 11 ✓) |
+| sample_population | "employees in the AI-assisted groups" (p. 12 ✗) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✗) |
+| sample_expertise | "expert" (p. 12 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["China"] (p. 10 ✓) |
+| n_arm | 102 (p. 15 ✓) |
+| arm_description | "Received automated detection of infractions, structured case files with video evidence, and initial legal code matches." (p. 11 ✓) |
+| arm_notes | "" |
+| ai_model | "an advanced AI-based traffic management system" (p. 11 ✓) |
+| ai_role | "ai_advice" (p. 11 ✓) |
+| ai_use_required | "required" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "Traffic accident handling" |
+| task_label | "analytical_problem_solving" (p. 11 ✓) |
+| soc_major_group | "33" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 13 ✓) |
+| task_embodiment | "co_present" (p. 11 ✓) |
+| task_notes | "Complex task handling ambiguous elements with significant human oversight." |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "non-AI-assisted complex task group" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 11 ✓) |
+| sample_population | "employees in the non-AI (manual) condition" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 11 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["China"] (p. 10 ✓) |
+| n_arm | 102 (p. 15 ✓) |
+| arm_description | "Employees manually gathered all relevant data for accidents from scratch, including physical details, oral testimonies, and written reports without algorithmic support." (p. 11 ✓) |
+| arm_notes | "" |
+| ai_model | null |
+| ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "AI-assisted complex task group" |
+| is_baseline | false |
+| control_type | null (p. 11 ✓) |
+| sample_population | "employees in the AI-assisted groups" (p. 12 ✗) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✗) |
+| sample_expertise | "expert" (p. 12 ✗) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["China"] (p. 10 ✓) |
+| n_arm | 102 (p. 15 ✓) |
+| arm_description | "Received automated retrieval of surveillance footage, image recognition for vehicle positions, and system-recommended liability assessments." (p. 11 ✓) |
+| arm_notes | "" |
+| ai_model | "an advanced AI-based traffic management system" (p. 11 ✓) |
+| ai_role | "ai_advice" (p. 11 ✓) |
+| ai_use_required | "required" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Pooled over T1 and T2" |
+| task_label | null (p. 16 ✓) |
+| soc_major_group | "33" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 13 ✓) |
+| task_embodiment | null (p. 16 ✓) |
+| task_notes | "Pooled analysis over simple and complex tasks." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "non-AI-assisted overall/pooled group" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 12 ✓) |
+| sample_population | "those in the no-AI group" (p. 16 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
+| sample_expertise | "expert" (p. 16 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 10 ✓) |
 | countries | ["China"] (p. 10 ✓) |
 | n_arm | 204 (p. 12 ✓) |
-| arm_description | "Received structured decision support from the AI system." (p. 12 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 11 ✓) |
+| arm_description | "Employees completed their assigned tasks (simple or complex) entirely manually without the support of the AI system." (p. 12 ✓) |
+| arm_notes | "Pooled over C1 and C2." |
+| ai_model | null |
+| ai_role | "none" (p. 16 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "AI-assisted overall/pooled group" |
+| is_baseline | false |
+| control_type | null (p. 12 ✓) |
+| sample_population | "Employees who received AI assistance" (p. 16 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
+| sample_expertise | "expert" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["China"] (p. 10 ✓) |
+| n_arm | 204 (p. 12 ✓) |
+| arm_description | "Employees completed their assigned tasks (simple or complex) with the support of the AI decision-support system." (p. 12 ✓) |
+| arm_notes | "Pooled over T1_AI and T2_AI." |
+| ai_model | "an advanced AI-based traffic management system" (p. 11 ✓) |
 | ai_role | "ai_advice" (p. 11 ✓) |
+| ai_use_required | "required" (p. 11 ✓) |
 | is_agentic | false (p. 11 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 38 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 108/108.
+3 task(s), 6 arm(s), 33 result row(s) (11 reference-arm rows, 22 marked main). Quotes found: 152/158.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Work Performance | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 2 All, row AI Assistance |
-| T1 | T1 | C | Work Performance | Full sample |  | main | ✓ |  |  |  | 0.916*** | 0.111 | *** | Table 3, col Model 2 All, row AI Assistance |
-| T1 | T1 | C | Work Performance | Full sample |  | supporting |  |  |  |  | 0.915*** | 0.11 | *** | Table 3, col Model 3 All, row AI Assistance |
-| T1 | T1 | C | Work Performance | Full sample |  | supporting |  |  |  |  | 0.579*** | 0.154 | *** | Table 3, col Model 4 All, row AI Assistance |
-| T1 | T1 | C | Work Performance | Full sample |  | robustness |  |  |  |  | 0.664*** | 0.111 | *** | Table 5, panel Work Performance, col Model 10 All, row AI Assistance |
-| T1 | T1 | C | Work Performance | Full sample |  | supporting |  |  | 4.01 |  | 0.93 |  | 1% level | text |
-| T1 | T1 | C | Work Performance | Full sample |  | robustness |  |  |  |  | 0.664 | 0.117 |  | Table 6, col Obs.Coeff., row Direct Effect |
-| T1 | T1 | C | Work Performance | Full sample |  | robustness |  |  |  |  | 0.916 | 0.115 |  | Table 6, col Obs.Coeff., row Total Effect |
-| T1 | C |  | Work Performance | Complex tasks versus simple tasks |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
-| T1 | T1 | C | Work Performance | Complex tasks versus simple tasks |  | main | ✓ |  |  |  | 0.674*** | 0.217 | *** | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
-| T1 | T1 | C | Work Performance | Complex tasks versus simple tasks |  | robustness |  |  |  |  |  |  | p < 0.01 | text |
-| T1 | C |  | Work Performance | Simple task group |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 5 Simple Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Simple task group |  | main | ✓ |  |  |  | 0.574*** | 0.157 | *** | Table 3, col Model 5 Simple Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Simple task group |  | robustness |  |  |  |  | 0.152 | 0.156 |  | Table 5, panel Work Performance, col Model 11 Simple Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Simple task group |  | supporting |  |  |  |  | 0.62 |  |  | text |
-| T1 | T1 | C | Work Performance | Simple task group |  | supporting |  | 102 | 3.96 | 1.15 |  |  |  | Table 1, panel Work Performance, col Mean, row AI-assisted simple task group |
-| T1 | C |  | Work Performance | Complex task group |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 6 Complex Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Complex task group |  | main | ✓ |  |  |  | 1.255*** | 0.152 | *** | Table 3, col Model 6 Complex Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Complex task group |  | robustness |  |  |  |  | 1.105*** | 0.15 | *** | Table 5, panel Work Performance, col Model 12 Complex Task, row AI Assistance |
-| T1 | T1 | C | Work Performance | Complex task group |  | supporting |  |  |  |  | 1.26 |  |  | text |
-| T1 | T1 | C | Work Performance | Complex task group |  | supporting |  | 102 | 4.07 | 1.03 |  |  |  | Table 1, panel Work Performance, col Mean, row AI-assisted complex task group |
-| T1 | C |  | Work Performance | high-skill employee, simple task |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Performance | high-skill employee, simple task |  | main | ✓ |  |  |  | 0.45 |  |  | text |
-| T1 | C |  | Work Performance | low-skill employee, simple task |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Performance | low-skill employee, simple task |  | main | ✓ |  |  |  | 0.78 |  |  | text |
-| T1 | C |  | Work Performance | high-skill employee, complex task |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Performance | high-skill employee, complex task |  | main | ✓ |  |  |  | 1.04 |  |  | text |
-| T1 | C |  | Work Performance | low-skill employee, complex task |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Performance | low-skill employee, complex task |  | main | ✓ |  |  |  | 1.47 |  |  | text |
-| T1 | C |  | Innovative Work Behaviour | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Full sample |  | main | ✓ |  |  |  | 0.656*** | 0.095 | *** | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Full sample |  | supporting |  |  |  |  | 0.66 |  | p < 0.01 | text |
-| T1 | C |  | Innovative Work Behaviour | Simple task group |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Simple task group |  | main | ✓ |  |  |  | 0.863*** | 0.136 | *** | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Simple task group |  | supporting |  | 102 | 4.01 | 0.89 |  |  |  | Table 1, panel Innovative work behaviour, col Mean, row AI-assisted simple task group |
-| T1 | C |  | Innovative Work Behaviour | Complex task group |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Complex task group |  | main | ✓ |  |  |  | 0.441*** | 0.132 | *** | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance |
-| T1 | T1 | C | Innovative Work Behaviour | Complex task group |  | supporting |  | 102 | 3.9 | 0.94 |  |  |  | Table 1, panel Innovative work behaviour, col Mean, row AI-assisted complex task group |
+| T1 | C |  | Work Performance | full sample |  | reference | ✓ |  | 3.34 |  |  |  |  | Table 3, col Model 5 Simple Task, row AI Assistance |
+| T1 | T1 | C | Work Performance | full sample |  | main | ✓ |  |  |  | 0.574*** | 0.157 | *** | Table 3, col Model 5 Simple Task, row AI Assistance |
+| T1 | T1 | C | Work Performance | full sample |  | supporting |  |  |  |  | 0.579*** | 0.154 | *** | Table 3, col Model 4 All, row AI Assistance |
+| T1 | T1 | C | Work Performance | full sample |  | supporting |  |  |  |  | 0.62 |  |  | text |
+| T1 | T1 | C | Work Performance | full sample |  | robustness |  |  |  |  | 0.152 | 0.156 |  | Table 5, panel Work Performance, col Model 11 Simple Task, row AI Assistance |
+| T1 | C |  | Innovative Work Behaviour | full sample |  | reference | ✓ |  | 3.13 |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance |
+| T1 | T1 | C | Innovative Work Behaviour | full sample |  | main | ✓ |  |  |  | 0.863*** | 0.136 | *** | Table 5, panel Innovative Work Behaviour, col Model 8 Simple Task, row AI Assistance |
+| T1 | C |  | Work Performance | high-skilled employees |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Work Performance | high-skilled employees |  | main | ✓ |  |  |  | 0.45 |  |  | text |
+| T1 | C |  | Work Performance | low-skilled employees |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Work Performance | low-skilled employees |  | main | ✓ |  |  |  | 0.78 |  |  | text |
+| T2 | C2 |  | Work Performance | full sample |  | reference | ✓ |  | 2.81 |  |  |  |  | Table 3, col Model 6 Complex Task, row AI Assistance |
+| T2 | T2 | C2 | Work Performance | full sample |  | main | ✓ |  |  |  | 1.255*** | 0.152 | *** | Table 3, col Model 6 Complex Task, row AI Assistance |
+| T2 | T2 | C2 | Work Performance | full sample |  | supporting |  |  |  |  | 1.26 |  |  | text |
+| T2 | T2 | C2 | Work Performance | full sample |  | robustness |  |  |  |  | 1.105*** | 0.15 | *** | Table 5, panel Work Performance, col Model 12 Complex Task, row AI Assistance |
+| T2 | C2 |  | Innovative Work Behaviour | full sample |  | reference | ✓ |  | 3.44 |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance |
+| T2 | T2 | C2 | Innovative Work Behaviour | full sample |  | main | ✓ |  |  |  | 0.441*** | 0.132 | *** | Table 5, panel Innovative Work Behaviour, col Model 9 Complex Task, row AI Assistance |
+| T2 | C2 |  | Work Performance | high-skilled employees |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Work Performance | high-skilled employees |  | main | ✓ |  |  |  | 1.04 |  |  | text |
+| T2 | C2 |  | Work Performance | low-skilled employees |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Work Performance | low-skilled employees |  | main | ✓ |  |  |  | 1.47 |  |  | text |
+| T3 | C3 |  | Work Performance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 2 All, row AI Assistance |
+| T3 | T3 | C3 | Work Performance | full sample |  | main | ✓ |  |  |  | 0.916*** | 0.111 | *** | Table 3, col Model 2 All, row AI Assistance |
+| T3 | T3 | C3 | Work Performance | full sample |  | supporting |  |  |  |  | 0.915*** | 0.11 | *** | Table 3, col Model 3 All, row AI Assistance |
+| T3 | T3 | C3 | Work Performance | full sample |  | supporting |  |  | 4.01 |  | 0.93 |  | 1% | text |
+| T3 | T3 | C3 | Work Performance | full sample |  | robustness |  |  |  |  | 0.916 | 0.115 |  | Table 6, col Obs.Coeff., row Total Effect |
+| T3 | T3 | C3 | Work Performance | full sample |  | robustness |  |  |  |  | 0.664*** | 0.111 | *** | Table 5, panel Work Performance, col Model 10 All, row AI Assistance |
+| T3 | T3 | C3 | Work Performance | full sample |  | robustness |  |  |  |  | 0.664 | 0.117 |  | Table 6, col Obs.Coeff., row Direct Effect |
+| T3 | C3 |  | Work Performance | complex task vs simple task |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
+| T3 | T3 | C3 | Work Performance | complex task vs simple task |  | main | ✓ |  |  |  | 0.674*** | 0.217 | *** | Table 3, col Model 4 All, row AI Assistance * Task Complexity |
+| T3 | C3 |  | Innovative Work Behaviour | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance |
+| T3 | T3 | C3 | Innovative Work Behaviour | full sample |  | main | ✓ |  |  |  | 0.656*** | 0.095 | *** | Table 5, panel Innovative Work Behaviour, col Model 7 All, row AI Assistance |
+| T3 | T3 | C3 | Innovative Work Behaviour | full sample |  | supporting |  |  |  |  | 0.66 |  | < 0.01 | text |
 
-### Checks: 0 failing, 76 warnings
+### Checks: 10 failing, 80 warnings
 
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
+- **fail** `tasks[0].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[0].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[1].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[1].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[1].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 12): "employees in the AI-assisted groups"
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 3.34 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:mean` number_not_in_quote: mean = 2.81 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:mean` number_not_in_quote: mean = 3.44 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.157 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.154 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.217 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.157 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.156 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[15].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.152 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.15 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[20].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.095 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.132 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` n_not_in_quote: n_obs = 204 is not in the quote (counts are often stated elsewhere)
-- **warn** `estimates[E3_4]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “AI-assisted simple task group” nor its SE row
-- **warn** `estimates[E3_4]` number_not_in_source_row: sd_ref = 1.27 is not in the cited row “AI-assisted simple task group” nor its SE row
-- **warn** `estimates[E4_4]` number_not_in_source_row: mean_ref = 2.81 is not in the cited row “AI-assisted complex task group” nor its SE row
-- **warn** `estimates[E4_4]` number_not_in_source_row: sd_ref = 1.25 is not in the cited row “AI-assisted complex task group” nor its SE row
-- **warn** `estimates[E12_2]` number_not_in_source_row: mean_ref = 3.13 is not in the cited row “AI-assisted simple task group” nor its SE row
-- **warn** `estimates[E12_2]` number_not_in_source_row: sd_ref = 1.06 is not in the cited row “AI-assisted simple task group” nor its SE row
-- **warn** `estimates[E13_2]` number_not_in_source_row: mean_ref = 3.44 is not in the cited row “AI-assisted complex task group” nor its SE row
-- **warn** `estimates[E13_2]` number_not_in_source_row: sd_ref = 0.98 is not in the cited row “AI-assisted complex task group” nor its SE row
-- **warn** `exhibits[Table 1].panels[1].rows[0]` exhibit_row_unreferenced: row “non-AI-assisted simple task group” of Table 1 Work Performance carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[1].rows[1]` exhibit_row_unreferenced: row “non-AI-assisted complex task group” of Table 1 Work Performance carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[1].header[4]` exhibit_column_unreferenced: column “Min” of Table 1 Work Performance is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[1].header[5]` exhibit_column_unreferenced: column “Max” of Table 1 Work Performance is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[2].rows[0]` exhibit_row_unreferenced: row “non-AI-assisted simple task group” of Table 1 Innovative work behaviour carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[2].rows[1]` exhibit_row_unreferenced: row “non-AI-assisted complex task group” of Table 1 Innovative work behaviour carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[2].header[4]` exhibit_column_unreferenced: column “Min” of Table 1 Innovative work behaviour is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[2].header[5]` exhibit_column_unreferenced: column “Max” of Table 1 Innovative work behaviour is never cited although the panel is in use
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.154 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.156 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.152 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:se` number_on_page_not_in_quote: se = 0.15 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 204 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.132 is on the cited page but not in the quote
+- **warn** `tasks[2].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[1].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
+- **warn** `tasks[2].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[2].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:se` number_on_page_not_in_quote: se = 0.115 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.677 is on the cited page but not in the quote
+- **warn** `tasks[2].results[4].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.14 is on the cited page but not in the quote
+- **warn** `tasks[2].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[5].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
+- **warn** `tasks[2].results[6].effect:se` number_on_page_not_in_quote: se = 0.117 is on the cited page but not in the quote
+- **warn** `tasks[2].results[6].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.423 is on the cited page but not in the quote
+- **warn** `tasks[2].results[6].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.892 is on the cited page but not in the quote
+- **warn** `tasks[2].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[8].effect:se` number_on_page_not_in_quote: se = 0.217 is on the cited page but not in the quote
+- **warn** `tasks[2].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 408 is on the cited page but not in the quote
+- **warn** `tasks[2].results[10].effect:se` number_on_page_not_in_quote: se = 0.095 is on the cited page but not in the quote
+- **warn** `estimates[est_e3_1]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e3_2]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e3_4]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e4_1]` number_not_in_source_row: mean_ref = 2.81 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e4_3]` number_not_in_source_row: mean_ref = 2.81 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e6_1]` number_not_in_source_row: mean_ref = 3.13 is not in the cited row “AI Assistance” nor its SE row
+- **warn** `estimates[est_e7_1]` number_not_in_source_row: mean_ref = 3.44 is not in the cited row “AI Assistance” nor its SE row
 - **warn** `exhibits[Table 3].panels[0].rows[0]` exhibit_row_unreferenced: row “Age” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Education” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[4]` exhibit_row_unreferenced: row “Gender” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[6]` exhibit_row_unreferenced: row “Tenure” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[10]` exhibit_row_unreferenced: row “Task Complexity” of Table 3 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 3].panels[0].rows[10]` exhibit_row_unreferenced: row “Task Complexity” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[14]` exhibit_row_unreferenced: row “Constant” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “Model 1 All” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 5].panels[0].rows[2]` exhibit_row_unreferenced: row “Age” of Table 5 Innovative Work Behaviour carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].rows[4]` exhibit_row_unreferenced: row “Education” of Table 5 Innovative Work Behaviour carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[6]` exhibit_row_unreferenced: row “Gender” of Table 5 Innovative Work Behaviour carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[8]` exhibit_row_unreferenced: row “Tenure” of Table 5 Innovative Work Behaviour carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[0].rows[10]` exhibit_row_unreferenced: row “Constant” of Table 5 Innovative Work Behaviour carries coefficients but no estimate cites it
+- **info** `exhibits[Table 5].panels[1].rows[2]` exhibit_row_unreferenced: row “Innovative Work Behaviour” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[1].rows[4]` exhibit_row_unreferenced: row “Age” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[1].rows[6]` exhibit_row_unreferenced: row “Education” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[1].rows[8]` exhibit_row_unreferenced: row “Gender” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[1].rows[10]` exhibit_row_unreferenced: row “Tenure” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 5].panels[1].rows[12]` exhibit_row_unreferenced: row “Constant” of Table 5 Work Performance carries coefficients but no estimate cites it
+- **info** `exhibits[Table 6].panels[0].rows[1]` exhibit_row_unreferenced: row “Indirect Effect” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 6].panels[0].header[2]` exhibit_column_unreferenced: column “Boot SE” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Bootstrapping Bias-corrected 95% CI Lower” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[4]` exhibit_column_unreferenced: column “Bootstrapping Bias-corrected 95% CI Upper” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[5]` exhibit_column_unreferenced: column “Bootstrapping Percentile 95% Lower” of Table 6 is never cited although the panel is in use
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 2 of 2
+- tasks: 3 of 3 aligned (3 in r2); arms 6 of 6; outcomes 2 of 2
 - estimands: 13 in both runs, 0 only here, 0 only in r2
-- estimates: 27 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 3/4, arms 15/16
-- design cells over 0 runs and the primary: 32 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- estimates: 22 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 12/12, arms 45/48
+- design cells over 0 runs and the primary: 71 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also classification_detection (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('other',) (1)
+- `tasks[2].soc_major_group`: '33' by 2 of 3 readings; also None (1)
+- `tasks[2].task_structure`: 'open_ended' by 2 of 3 readings; also None (1)

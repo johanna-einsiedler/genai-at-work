@@ -1,0 +1,727 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we estimate the effect of AI adoption by comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "The rollout was not randomized: developers chose when to adopt and how heavily to use AI.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "Developers started using AI at different times, so this is a staggered difference-in-differences design",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+   "page": 1,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "The company granted us research access to its internal, anonymized engineering and AI-tool data Mandate Sonnet",
+   "page": 3,
+   "proposed": null,
+   "model_quote": "The company granted us research access to its internal, anonymized engineering and AI-tool data for this study.",
+   "_check": "snapped"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "196,212 PRs (January 2024–April 2026)",
+   "page": 1,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2026,
+   "quote": "196,212 PRs (January 2024–April 2026)",
+   "page": 1,
+   "_check": "page"
+  },
+  "period_end_month": 4,
+  "sample_size": {
+   "value": 564,
+   "quote": "Our estimation sample keeps the 564 developers with at least three active months",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "double engineering productivity through AI adoption",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "we estimate the effect of AI adoption by comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "Longitudinal study of an enterprise 2x productivity mandate using internal developer telemetry.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clearly states a staggered diff-in-diff setup based on an observational enterprise rollout."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "authoring and reviewing pull requests in a corporate setting",
+   "task_label": {
+    "value": "programming",
+    "quote": "merged PRs per engineer per month as the progress metric",
+    "page": 3,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "R&D organization of several hundred engineers",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "merged PRs per engineer per month as the progress metric",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The case is a mid-sized commercial B2B software company",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Professional software engineering skills working within a corporate codebase.",
+    "quote": "The codebase combines a long-lived Ruby core, first written in 2012, with newer services in TypeScript, Python, and Go.",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers author PRs to add features or fix bugs, navigating complex codebases without a single verifiable path.",
+    "quote": "feature PRs per developer grow 2.1× and bug-fix PRs 2.6×",
+    "page": 7,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "High interdependence with reviewers and existing codebase components.",
+    "quote": "As AI-authored PRs increased, review demand exceeded review capacity. Each reviewer handled about twice as many PRs",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the proprietary codebase, internal APIs, and institutional knowledge.",
+    "quote": "The company granted us research access to its internal, anonymized engineering and AI-tool data",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Analyzes regular engineering work via PR metrics and cycle times over months.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Pre-adoption baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Developers in the panel",
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 564,
+      "quote": "Our estimation sample keeps the 564 developers with at least three active months",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Months before a developer starts using AI tools.",
+      "quote": "comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear pre-adoption baseline description."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI Adopted",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Developers in the panel",
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 451,
+      "quote": "The 113 developers who never adopt... 451 adopters",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Developer has started using AI coding tools (Cursor or Claude Code).",
+      "quote": "a developer counts as using AI in month t if the telemetry records at least one accepted Cursor line, or any Claude Code lines or spend",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Cursor or Claude Code",
+      "quote": "Cursor, with telemetry from February 2025... and Claude Code, with telemetry from July 2025.",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "developers chose when to adopt and how heavily to use AI.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "we base adoption on the usage logs because they are a ground-truth record",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described adoption based on telemetry."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Other PRs",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "compare AI-authored and other PRs within author and month",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "active PR authors",
+      "quote": "Per-capita Claude Code token spend among PR authors",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "The PR-level dataset contains 196,212 non-bot PRs",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Pull requests without the created-by-ai label.",
+      "quote": "compare AI-authored and other PRs within author and month",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "compare AI-authored and other PRs within author and month",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Defined via absence of label."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI-authored PRs",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "active PR authors",
+      "quote": "Per-capita Claude Code token spend among PR authors",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "The PR-level dataset contains 196,212 non-bot PRs",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Pull requests with the created-by-ai label.",
+      "quote": "We use the company’s own created-by-ai PR label",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Cursor or Claude Code",
+      "quote": "The label also captures AI use from tools without usage logs",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "developers chose when to adopt and how heavily to use AI.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "We use the company’s own created-by-ai PR label",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Labeling details are clear."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Lower accumulated AI use",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "how much throughput increases with accumulated AI use",
+      "page": 6,
+      "proposed": "lower_usage"
+     },
+     "sample_population": {
+      "value": "Developers in the panel",
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Lower cumulative lines written by AI tools.",
+      "quote": "how much throughput increases with accumulated AI use",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Cursor or Claude Code",
+      "quote": "Cursor, with telemetry from February 2025... and Claude Code, with telemetry from July 2025.",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "developers chose when to adopt and how heavily to use AI.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "how much throughput increases with accumulated AI use",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Arm exists within regression dosage variable; sample sizes not fully split."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Higher accumulated AI use",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Developers in the panel",
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "R&D organization of several hundred engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "The case is a mid-sized commercial B2B software company",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Higher cumulative lines written by AI tools.",
+      "quote": "how much throughput increases with accumulated AI use",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Cursor or Claude Code",
+      "quote": "Cursor, with telemetry from February 2025... and Claude Code, with telemetry from July 2025.",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "developers chose when to adopt and how heavily to use AI.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Developers used two commercial AI coding tools during our study window",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "how much throughput increases with accumulated AI use",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Modeled via continuous accumulated usage logs rather than clear cutoff."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "A well-defined observational engineering task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software engineering tasks generally follow high complexity profiles."
+    }
+   }
+  }
+ ]
+}

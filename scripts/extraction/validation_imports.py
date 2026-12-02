@@ -257,6 +257,9 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     # subgroups and horizons: the distinct values over the estimands, the full sample and the default horizon left out
     for table, key, norm_fn in (("j_subgroups", "subgroup", ST.sg), ("j_horizons", "horizon", ST.hz)):
         seen, rows = {}, []
+        # the unit's own sentence where the estimand pass gave one (prompt f4f0947559 on: who is in the group, when it was measured);
+        # else the sentence of the first estimand that carries the value
+        own = {norm_fn(u.get("label")): u for u in es.get("subgroups" if key == "subgroup" else "horizons") or [] if u.get("label") and u.get("check") in FOUND}
         for x in es.get("estimands") or []:
             v = x.get(key)
             if not v or not norm_fn(v):
@@ -265,7 +268,8 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
             if nk in seen:
                 rows[seen[nk]]["_tasks"].add(x.get("task_id")); continue
             seen[nk] = len(rows)
-            rows.append({key: v, "_tasks": {x.get("task_id")}, "_q": (x.get("quote"), x.get("page")) if x.get("check") in FOUND else None})
+            u = own.get(nk)
+            rows.append({key: v, "_tasks": {x.get("task_id")}, "_q": (u.get("quote"), u.get("page")) if u else (x.get("quote"), x.get("page")) if x.get("check") in FOUND else None})
         out_rows = []
         for k, r in enumerate(rows):
             if r["_q"]:

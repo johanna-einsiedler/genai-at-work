@@ -3,12 +3,37 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "other",
+   "kind": "secondary_outcome",
+   "task": "T1",
+   "arm": "C",
+   "vs_arm": "C2",
+   "candidates": 6,
+   "headline": "est_14",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": false,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "o_t1_health",
+   "measure": "Improved understanding of patient's eye health",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 9,
-   "headline": "EST_E_O2_Full",
+   "candidates": 2,
+   "headline": "est_26",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -17,9 +42,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O2",
-   "measure": "Improved understanding of diagnosis",
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "o_t1_diag_count",
+   "measure": "Number of diagnoses listed in the SON",
    "horizon": null
   },
   {
@@ -27,8 +57,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 11,
-   "headline": "EST_E_O5_Full",
+   "candidates": 8,
+   "headline": "est_4",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -37,31 +67,135 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O5",
-   "measure": "Satisfaction with level of detail",
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 0,
+    "in_tier": 0
+   },
+   "outcome": "o_t1_clear",
+   "measure": "Clarity of explanation",
    "horizon": null
-  }
- ],
- "headlines": [
-  "EST_E_O2_Full",
-  "EST_E_O5_Full"
- ],
- "excluded": [],
- "ai_alone_units": [
+  },
   {
-   "kind": "other",
-   "task": "T2",
-   "arm": "T2",
+   "kind": "secondary_outcome",
+   "task": "T1",
+   "arm": "T1",
    "vs_arm": "C2",
-   "candidates": 1
+   "candidates": 10,
+   "headline": "est_24",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "o_t1_prefer",
+   "measure": "Preferred note type",
+   "horizon": null
   },
   {
    "kind": "productivity_quality",
    "task": "T2",
    "arm": "T2",
-   "vs_arm": "C2",
+   "vs_arm": "C3",
+   "candidates": 6,
+   "headline": "est_27",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several numeric claims → most mentioned",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "o_t2_acc_diag",
+   "measure": "Accuracy of findings and diagnosis reflection",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C3",
+   "candidates": 2,
+   "headline": "est_29",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, numeric → no chain found → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "o_t2_time",
+   "measure": "Time to read and edit",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C3",
+   "candidates": 2,
+   "headline": null,
+   "rule": "no candidate (interaction or pre-treatment rows only)",
+   "tier": null,
+   "composite": null,
+   "excluded": [],
+   "plan": null
+  }
+ ],
+ "headlines": [
+  "est_14",
+  "est_26",
+  "est_4",
+  "est_24",
+  "est_27",
+  "est_29"
+ ],
+ "excluded": [],
+ "ai_alone_units": [
+  {
+   "kind": "productivity_quality",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C4",
    "candidates": 3
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C4",
+   "candidates": 1
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C5",
+   "candidates": 4
   }
  ]
 }

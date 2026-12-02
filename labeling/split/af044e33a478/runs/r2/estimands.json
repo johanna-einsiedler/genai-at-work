@@ -1,51 +1,40 @@
 {
  "tasks": [
   {
-   "quote": "The first task was a coding task testing workers’ ability to write code in Python.",
+   "quote": "The first task was a coding task testing workers’ ability to write code in Python. Workers were required to write and submit Python code to clean and answer questions about two datasets.",
    "page": 4,
    "task_id": "T1",
    "name": "Coding task",
-   "description": "Write Python code to clean and answer questions about two datasets. A post-experiment survey also tested retained data science knowledge without AI.",
-   "sample": "BCG consultants",
-   "check": "page"
+   "description": "Participants were required to write Python code to clean, merge, filter, and extract metrics from two customer datasets.",
+   "sample": "consultants at the BCG, a global management consulting firm",
+   "check": "near_page"
   },
   {
-   "quote": "The second task measured statistical understanding, the ability to fact-check GenAI’s statistical analysis recommendations",
+   "quote": "The second task measured statistical understanding, the ability to fact-check GenAI’s statistical analysis recommendations, and the ability to interpret the output of machine learning models.",
    "page": 5,
    "task_id": "T2",
-   "name": "Statistics task",
-   "description": "Identify and correct modeling errors, interpret residual plots, and calculate situational probability. A post-experiment survey tested retention without AI.",
-   "sample": "BCG consultants",
+   "name": "Statistical understanding task",
+   "description": "Participants reviewed potential GenAI outputs for predicting mortgage applications, interpreted residual plots, and calculated probabilities.",
+   "sample": "consultants at the BCG, a global management consulting firm",
    "check": "page"
   },
   {
-   "quote": "The third task was a prediction task, which required workers to create a predictive model using historical data on international football games",
+   "quote": "The third task was a prediction task, which required workers to create a predictive model using historical data on international football games to develop an investment strategy.",
    "page": 5,
    "task_id": "T3",
    "name": "Prediction task",
-   "description": "Build a predictive model using historical data to develop an investment strategy. A post-experiment survey tested retention without AI.",
-   "sample": "BCG consultants",
+   "description": "Participants analyzed historical football data to evaluate the predictability of matches and built a model to guide investment decisions.",
+   "sample": "consultants at the BCG, a global management consulting firm",
    "check": "page"
   },
   {
-   "quote": "each participant two of the three tasks randomly, with the task order being randomized",
+   "quote": "Each task was intended to take 90 minutes to complete, and thus, to avoid fatigue, we assigned each participant two of the three tasks randomly",
    "page": 5,
    "task_id": "T4",
-   "name": "First assigned task",
-   "description": "The first data science task randomly assigned to the worker (either coding, statistics, or prediction).",
-   "sample": "BCG consultants",
-   "model_quote": "Each participant was randomly assigned two of the three tasks, with the task order being randomized.",
-   "check": "snapped"
-  },
-  {
-   "quote": "each participant two of the three tasks randomly, with the task order being randomized",
-   "page": 5,
-   "task_id": "T5",
-   "name": "Second assigned task",
-   "description": "The second data science task randomly assigned to the worker (either coding, statistics, or prediction).",
-   "sample": "BCG consultants",
-   "model_quote": "Each participant was randomly assigned two of the three tasks, with the task order being randomized.",
-   "check": "snapped"
+   "name": "Pooled tasks",
+   "description": "Pooled over the coding, statistical understanding, and prediction tasks. Note: post-experiment, participants also answered a set of data science knowledge questions and predictions about GPT-4's capabilities without AI assistance.",
+   "sample": "consultants at the BCG, a global management consulting firm",
+   "check": "page"
   }
  ],
  "arms": [
@@ -57,14 +46,13 @@
     "T1",
     "T2",
     "T3",
-    "T4",
-    "T5"
+    "T4"
    ],
-   "label": "Control",
+   "label": "Control group",
    "is_reference": true,
    "control_type": "placebo_tool",
-   "treatment": "training on using Stack Overflow and other resources commonly used by data scientists",
-   "sample": "BCG consultants",
+   "treatment": "training on leveraging Google and commonly used websites such as Stack Overflow and Khan Academy",
+   "sample": "consultants at the BCG, a global management consulting firm",
    "n": 493,
    "n_quote": "Total workers allocated 983 493 493",
    "n_page": 6,
@@ -72,21 +60,20 @@
    "n_check": "page"
   },
   {
-   "quote": "a treatment group, which receives access to and training in ChatGPT",
-   "page": 2,
+   "quote": "The treatment group received training on ChatGPT prompting for technical problems",
+   "page": 4,
    "arm_id": "T1",
    "task_ids": [
     "T1",
     "T2",
     "T3",
-    "T4",
-    "T5"
+    "T4"
    ],
-   "label": "Treatment",
+   "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "access to and training in ChatGPT (GPT-4)",
-   "sample": "BCG consultants",
+   "treatment": "access to and training in ChatGPT’s latest model, GPT-4, encouraged to be used while solving tasks",
+   "sample": "consultants at the BCG, a global management consulting firm",
    "n": 493,
    "n_quote": "Total workers allocated 983 493 493",
    "n_page": 6,
@@ -94,7 +81,7 @@
    "n_check": "page"
   },
   {
-   "quote": "The output from the 44 data scientists who participated served as the benchmark for the “typical performance of a data scientist.”",
+   "quote": "BCG data scientists were invited to participate in a similar exercise, where they would simply complete the tasks used in the experiment without using AI.",
    "page": 4,
    "arm_id": "C2",
    "task_ids": [
@@ -105,7 +92,7 @@
    "label": "Data scientists",
    "is_reference": true,
    "control_type": "expert_benchmark",
-   "treatment": "completed the tasks used in the experiment without using AI",
+   "treatment": "completion of the experimental tasks independently without generative AI tools",
    "sample": "BCG data scientists",
    "n": 44,
    "n_quote": "The output from the 44 data scientists who participated served as the benchmark",
@@ -116,93 +103,77 @@
  ],
  "outcomes": [
   {
-   "quote": "Effect of treatment on submitting each task... completed coding task",
+   "quote": "completed coding task",
    "page": 6,
-   "outcome_id": "O1",
-   "measure": "Submitted coding task",
-   "unit": "indicator",
+   "outcome_id": "coding_submitted",
+   "measure": "whether or not they submit any answer on the coding task",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary indicator of whether any answer was submitted",
+   "how_measured": "binary measure of task submission",
    "finding_type": "productivity_time",
    "measure_kind": "completion_share",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "Effect of treatment on submitting each task... completed statistics task",
+   "quote": "completed statistics task",
    "page": 6,
-   "outcome_id": "O2",
-   "measure": "Submitted statistics task",
-   "unit": "indicator",
+   "outcome_id": "stats_submitted",
+   "measure": "whether or not they submit any answer on the statistics task",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary indicator of whether any answer was submitted",
+   "how_measured": "binary measure of task submission",
    "finding_type": "productivity_time",
    "measure_kind": "completion_share",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "Effect of treatment on submitting each task... completed predictions task",
+   "quote": "completed predictions task",
    "page": 6,
-   "outcome_id": "O3",
-   "measure": "Submitted prediction task",
-   "unit": "indicator",
+   "outcome_id": "pred_submitted",
+   "measure": "whether or not they submit any answer on the prediction task",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary indicator of whether any answer was submitted",
+   "how_measured": "binary measure of task submission",
    "finding_type": "productivity_time",
    "measure_kind": "completion_share",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "Flow from initial allocation into analysis sample... completed first task",
-   "page": 6,
-   "outcome_id": "O4",
-   "measure": "Submitted first assigned task",
-   "unit": "indicator",
-   "direction": "up",
-   "how_measured": "binary indicator of whether any answer was submitted for the first task",
-   "finding_type": "productivity_time",
-   "measure_kind": "completion_share",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "fragments"
-  },
-  {
-   "quote": "Flow from initial allocation into analysis sample... completed second task",
-   "page": 6,
-   "outcome_id": "O5",
-   "measure": "Submitted second assigned task",
-   "unit": "indicator",
-   "direction": "up",
-   "how_measured": "binary indicator of whether any answer was submitted for the second task",
-   "finding_type": "productivity_time",
-   "measure_kind": "completion_share",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "fragments"
-  },
-  {
-   "quote": "The outcome in Column (3) is the number of minutes spent on the Coding task.",
+   "quote": "whether or not they get submit any answer on each task",
    "page": 24,
-   "outcome_id": "O6",
-   "measure": "Minutes on coding task",
+   "outcome_id": "task_submitted",
+   "measure": "likelihood of submitting an answer across tasks",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "binary measure of task submission",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "number of minutes to complete each task",
+   "page": 24,
+   "outcome_id": "coding_mins",
+   "measure": "minutes spent on the coding task",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "time taken by the worker to complete the task",
+   "how_measured": "time recorded to complete the task",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -212,13 +183,13 @@
    "check": "page"
   },
   {
-   "quote": "The outcome in Column (1) is the number of minutes they spent on the Statistics task.",
+   "quote": "Mins on Stats",
    "page": 24,
-   "outcome_id": "O7",
-   "measure": "Minutes on statistics task",
+   "outcome_id": "stats_mins",
+   "measure": "minutes spent on the statistics task",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "time taken by the worker to complete the task",
+   "how_measured": "time recorded to complete the task",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -228,13 +199,13 @@
    "check": "page"
   },
   {
-   "quote": "The outcome in Column (2) is the number of minutes spent on the Problem Solving and Prediction task.",
+   "quote": "Mins on Prediction",
    "page": 24,
-   "outcome_id": "O8",
-   "measure": "Minutes on prediction task",
+   "outcome_id": "pred_mins",
+   "measure": "minutes spent on the prediction task",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "time taken by the worker to complete the task",
+   "how_measured": "time recorded to complete the task",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -244,13 +215,13 @@
    "check": "page"
   },
   {
-   "quote": "The first outcome is the percentage of correct steps they take in answering the coding question.",
-   "page": 8,
-   "outcome_id": "O9",
-   "measure": "Coding Task Score",
+   "quote": "percentage of the correct steps taken by the worker",
+   "page": 5,
+   "outcome_id": "coding_score",
+   "measure": "performance score on the coding task",
    "unit": "score",
    "direction": "up",
-   "how_measured": "weighted correctness score by rubric, normalized to data scientists",
+   "how_measured": "weighted correctness score across rubric steps",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -260,13 +231,13 @@
    "check": "page"
   },
   {
-   "quote": "The second outcome is the sum of the workers’ scores on each statistics question, divided by the total number of possible points.",
+   "quote": "sum of the workers’ scores on each statistics question, divided by the total number of possible points",
    "page": 8,
-   "outcome_id": "O10",
-   "measure": "Statistics Task Score",
+   "outcome_id": "stats_score",
+   "measure": "performance score on the statistics task",
    "unit": "score",
    "direction": "up",
-   "how_measured": "weighted correctness score by rubric, normalized to data scientists",
+   "how_measured": "weighted sum of scores assigned by data scientists' rubric",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -276,13 +247,13 @@
    "check": "page"
   },
   {
-   "quote": "The third outcome is the score they received on the prediction problem, which is 1 minus their mean absolute error.",
+   "quote": "score they received on the prediction problem, which is 1 minus their mean absolute error",
    "page": 8,
-   "outcome_id": "O11",
-   "measure": "Prediction Task Score",
+   "outcome_id": "pred_score",
+   "measure": "performance score on the prediction task",
    "unit": "score",
    "direction": "up",
-   "how_measured": "distance of predictability vectors submitted to the data scientists benchmark",
+   "how_measured": "derived from the mean absolute distance between the worker's predictability vectors and the data scientists' benchmarks",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -292,13 +263,13 @@
    "check": "page"
   },
   {
-   "quote": "The first outcome is whether or not the worker correctly cleaned the data.",
+   "quote": "whether or not the worker correctly cleaned the data",
    "page": 37,
-   "outcome_id": "O12",
-   "measure": "Data Cleaning",
-   "unit": "score",
+   "outcome_id": "coding_cleaning",
+   "measure": "data cleaning grade",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary grade on a set of actions in Python",
+   "how_measured": "binary score for correctness of the data cleaning steps",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -308,13 +279,13 @@
    "check": "page"
   },
   {
-   "quote": "The second outcome is whether or not they correctly handle nulls and duplicates.",
+   "quote": "whether or not they correctly handle nulls and duplicates",
    "page": 37,
-   "outcome_id": "O13",
-   "measure": "Data Correct",
-   "unit": "score",
+   "outcome_id": "coding_correct",
+   "measure": "data correction grade",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary grade on a set of actions in Python",
+   "how_measured": "binary score for correctly handling missing or incorrect data",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -324,13 +295,13 @@
    "check": "page"
   },
   {
-   "quote": "The third outcome is whether or not they correctly merge and then filter a dataset.",
+   "quote": "whether or not they correctly merge and then filter a dataset",
    "page": 37,
-   "outcome_id": "O14",
-   "measure": "Merge & Filter",
-   "unit": "score",
+   "outcome_id": "coding_merge",
+   "measure": "merging and filtering grade",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "binary grade on a set of actions in Python",
+   "how_measured": "binary score for correctness of join and filter steps",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -340,13 +311,13 @@
    "check": "page"
   },
   {
-   "quote": "The first outcome is the workers’ score on a problem where they must identify errors in statistical reasoning.",
+   "quote": "score on a problem where they must identify errors in statistical reasoning",
    "page": 39,
-   "outcome_id": "O15",
-   "measure": "Identifying Errors",
+   "outcome_id": "stats_identifying",
+   "measure": "identifying errors grade",
    "unit": "score",
    "direction": "up",
-   "how_measured": "graded score on the specific set of problems",
+   "how_measured": "score bounded by rubric",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -356,13 +327,13 @@
    "check": "page"
   },
   {
-   "quote": "The second outcome is their score on questions where they look at data plotted and decide what types of classifier to use on it.",
+   "quote": "score on questions where they look at data plotted and decide what types of classifier to use on it",
    "page": 39,
-   "outcome_id": "O16",
-   "measure": "Visual ML Questions",
+   "outcome_id": "stats_visual",
+   "measure": "visual ML questions grade",
    "unit": "score",
    "direction": "up",
-   "how_measured": "graded score on the specific set of problems",
+   "how_measured": "score bounded by rubric",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -372,13 +343,13 @@
    "check": "page"
   },
   {
-   "quote": "The third outcome is their score on probability questions.",
+   "quote": "score on probability questions",
    "page": 39,
-   "outcome_id": "O17",
-   "measure": "Probability Questions",
+   "outcome_id": "stats_prob",
+   "measure": "probability questions grade",
    "unit": "score",
    "direction": "up",
-   "how_measured": "graded score on the specific set of problems",
+   "how_measured": "score bounded by rubric",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -388,13 +359,13 @@
    "check": "page"
   },
   {
-   "quote": "The second outcome is the percentage of “correct” steps they took.",
+   "quote": "percentage of “correct” steps they took",
    "page": 39,
-   "outcome_id": "O18",
-   "measure": "Process Score",
-   "unit": "score",
+   "outcome_id": "pred_process",
+   "measure": "prediction process score",
+   "unit": "percentage",
    "direction": "up",
-   "how_measured": "percentage of correct steps taken in the prediction task",
+   "how_measured": "point based rubric on methodology and choices",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -406,109 +377,73 @@
  ],
  "estimands": [
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants submitting any answer to each question.",
-   "page": 23,
-   "estimand_id": "E1",
+   "quote": "Treated workers performed better on all three tasks than the control group",
+   "page": 3,
+   "estimand_id": "coding_score_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table B4"
-   ],
-   "statement": "In Coding task, Treatment versus Control on Submitted coding task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.",
-   "page": 24,
-   "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B6"
-   ],
-   "statement": "In Coding task, Treatment versus Control on Minutes on coding task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ performance across the 3 tasks.",
-   "page": 8,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
+   "outcome_id": "coding_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B3",
-    "Fig. 1",
+    "Table B9",
     "Table B15",
-    "Table B16"
+    "Table B16",
+    "Figure 1"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Full sample",
+   "statement": "In coding, T1 versus C1 on coding_score, for full sample",
+   "check": "near_page"
+  },
+  {
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "coding_score_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B9",
+    "Figure 1"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "we measure the treatment and control group workers’ performance by comparing their output to a benchmark set by the performance of data scientists",
-   "page": 2,
-   "estimand_id": "E4",
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "coding_score_c1_c2",
    "task_id": "T1",
    "arm_id": "C",
    "vs_arm_id": "C2",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
+   "outcome_id": "coding_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "vs_benchmark",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B9",
-    "Fig. 1"
+    "Figure 1"
    ],
-   "statement": "In Coding task, Control versus Data scientists on Coding Task Score, for Full sample",
+   "statement": "In coding, C1 versus C2 on coding_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "Treated workers perform better on all three tasks than the control group and just as well as the data scientists on the coding task.",
-   "page": 3,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B9",
-    "Fig. 1"
-   ],
-   "statement": "In Coding task, Treatment versus Data scientists on Coding Task Score, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
-   "page": 9,
-   "estimand_id": "E6",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
+   "page": 29,
+   "estimand_id": "coding_score_never_coded_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Never coded",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -516,56 +451,56 @@
    "exhibits": [
     "Table B11",
     "Table B16",
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Never coded",
+   "statement": "In coding, T1 versus C1 on coding_score, for Never coded",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E7",
+   "estimand_id": "coding_score_basic_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Coding basics",
+   "outcome_id": "coding_score",
+   "subgroup": "Basic coding",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Coding basics",
+   "statement": "In coding, T1 versus C1 on coding_score, for Basic coding",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E8",
+   "estimand_id": "coding_score_competent_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Competent coder",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Competent coder",
+   "statement": "In coding, T1 versus C1 on coding_score, for Competent coder",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Coding basics x Trt",
    "page": 29,
-   "estimand_id": "E9",
+   "estimand_id": "coding_score_basic_vs_never_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Coding basics vs Never coded",
+   "outcome_id": "coding_score",
+   "subgroup": "Basic coding vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -573,17 +508,17 @@
     "Table B11",
     "Table B16"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Coding basics vs Never coded",
+   "statement": "In coding, T1 versus C1 on coding_score, for Basic coding vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Competent coder x Trt",
    "page": 29,
-   "estimand_id": "E10",
+   "estimand_id": "coding_score_competent_vs_never_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Competent coder vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
@@ -592,53 +527,161 @@
     "Table B11",
     "Table B16"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Competent coder vs Never coded",
+   "statement": "In coding, T1 versus C1 on coding_score, for Competent coder vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "coding_score_never_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "coding_score_never_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "coding_score_basic_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "coding_score_basic_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "the treated workers scored a mere 5 percentage points less than the data scientists.",
+   "page": 7,
+   "estimand_id": "coding_score_competent_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Competent coder",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_score, for Competent coder",
+   "check": "page"
+  },
+  {
+   "quote": "the control group’s average score on the coding task was 56 percentage points away from the data scientists’ benchmark",
+   "page": 7,
+   "estimand_id": "coding_score_competent_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_score",
+   "subgroup": "Competent coder",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_score, for Competent coder",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 30,
-   "estimand_id": "E11",
+   "estimand_id": "coding_score_lack_know_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Lacking knowledge of GPT's strengths",
+   "outcome_id": "coding_score",
+   "subgroup": "Lack of knowledge of GPT's strengths",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Lacking knowledge of GPT's strengths",
+   "statement": "In coding, T1 versus C1 on coding_score, for Lack of knowledge of GPT's strengths",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Knowledge of GPT’s strengths x Trt",
    "page": 30,
-   "estimand_id": "E12",
+   "estimand_id": "coding_score_know_vs_lack_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Knowledge of GPT's strengths vs lacking",
+   "outcome_id": "coding_score",
+   "subgroup": "Knowledge of GPT's strengths vs lack thereof",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Knowledge of GPT's strengths vs lacking",
+   "statement": "In coding, T1 versus C1 on coding_score, for Knowledge of GPT's strengths vs lack thereof",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 31,
-   "estimand_id": "E13",
+   "estimand_id": "coding_score_not_overconf_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Not overconfident",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -646,17 +689,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Not overconfident",
+   "statement": "In coding, T1 versus C1 on coding_score, for Not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Overconfident x Trt",
    "page": 31,
-   "estimand_id": "E14",
+   "estimand_id": "coding_score_overconf_vs_not_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Overconfident vs not overconfident",
    "horizon": null,
    "contrast_type": "interaction",
@@ -664,17 +707,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Overconfident vs not overconfident",
+   "statement": "In coding, T1 versus C1 on coding_score, for Overconfident vs not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 32,
-   "estimand_id": "E15",
+   "estimand_id": "coding_score_no_quant_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "No Quant Degree",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -682,17 +725,17 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for No Quant Degree",
+   "statement": "In coding, T1 versus C1 on coding_score, for No Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Quant Degree x Trt",
    "page": 32,
-   "estimand_id": "E16",
+   "estimand_id": "coding_score_quant_vs_no_t1_c1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "coding_score",
    "subgroup": "Quant Degree vs no Quant Degree",
    "horizon": null,
    "contrast_type": "interaction",
@@ -700,278 +743,77 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Coding task, Treatment versus Control on Coding Task Score, for Quant Degree vs no Quant Degree",
+   "statement": "In coding, T1 versus C1 on coding_score, for Quant Degree vs no Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table reports the effect of the treatment on the consultants performance on the coding task.",
-   "page": 37,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B19",
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Control on Data Cleaning, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Control versus Data scientists on Data Cleaning, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Data scientists on Data Cleaning, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table reports the effect of the treatment on the consultants performance on the coding task.",
-   "page": 37,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B19",
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Control on Data Correct, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Control versus Data scientists on Data Correct, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Data scientists on Data Correct, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table reports the effect of the treatment on the consultants performance on the coding task.",
-   "page": 37,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B19",
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Control on Merge & Filter, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Control versus Data scientists on Merge & Filter, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 38,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B3"
-   ],
-   "statement": "In Coding task, Treatment versus Data scientists on Merge & Filter, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the consultants submitting any answer to each question.",
-   "page": 23,
-   "estimand_id": "E26",
+   "quote": "Treated workers performed better on all three tasks than the control group",
+   "page": 3,
+   "estimand_id": "stats_score_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Control on Submitted statistics task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.",
-   "page": 24,
-   "estimand_id": "E27",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B6"
-   ],
-   "statement": "In Statistics task, Treatment versus Control on Minutes on statistics task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ performance across the 3 tasks.",
-   "page": 8,
-   "estimand_id": "E28",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
+   "outcome_id": "stats_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B3",
-    "Fig. 1",
+    "Table B9",
     "Table B15",
-    "Table B17"
+    "Table B17",
+    "Figure 1"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Full sample",
+   "statement": "In statistics, T1 versus C1 on stats_score, for full sample",
+   "check": "near_page"
+  },
+  {
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "stats_score_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B9",
+    "Figure 1"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "we measure the treatment and control group workers’ performance by comparing their output to a benchmark set by the performance of data scientists",
-   "page": 2,
-   "estimand_id": "E29",
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "stats_score_c1_c2",
    "task_id": "T2",
    "arm_id": "C",
    "vs_arm_id": "C2",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
+   "outcome_id": "stats_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "vs_benchmark",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B9",
-    "Fig. 1"
+    "Figure 1"
    ],
-   "statement": "In Statistics task, Control versus Data scientists on Statistics Task Score, for Full sample",
+   "statement": "In statistics, C1 versus C2 on stats_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "Treated workers perform better on all three tasks than the control group",
-   "page": 3,
-   "estimand_id": "E30",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B9",
-    "Fig. 1"
-   ],
-   "statement": "In Statistics task, Treatment versus Data scientists on Statistics Task Score, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
-   "page": 9,
-   "estimand_id": "E31",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
+   "page": 29,
+   "estimand_id": "stats_score_never_coded_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Never coded",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -979,56 +821,56 @@
    "exhibits": [
     "Table B11",
     "Table B17",
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Never coded",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Never coded",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E32",
+   "estimand_id": "stats_score_basic_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Coding basics",
+   "outcome_id": "stats_score",
+   "subgroup": "Basic coding",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Coding basics",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Basic coding",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E33",
+   "estimand_id": "stats_score_competent_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Competent coder",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Competent coder",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Competent coder",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Coding basics x Trt",
    "page": 29,
-   "estimand_id": "E34",
+   "estimand_id": "stats_score_basic_vs_never_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Coding basics vs Never coded",
+   "outcome_id": "stats_score",
+   "subgroup": "Basic coding vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -1036,17 +878,17 @@
     "Table B11",
     "Table B17"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Coding basics vs Never coded",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Basic coding vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Competent coder x Trt",
    "page": 29,
-   "estimand_id": "E35",
+   "estimand_id": "stats_score_competent_vs_never_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Competent coder vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1055,53 +897,161 @@
     "Table B11",
     "Table B17"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Competent coder vs Never coded",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Competent coder vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "stats_score_never_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "stats_score_never_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "stats_score_basic_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "stats_score_basic_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "while the treated workers scored 5 percentage points away.",
+   "page": 7,
+   "estimand_id": "stats_score_competent_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Competent coder",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_score, for Competent coder",
+   "check": "page"
+  },
+  {
+   "quote": "the control group’s competent coders performed 21 percentage points away from the benchmark",
+   "page": 7,
+   "estimand_id": "stats_score_competent_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_score",
+   "subgroup": "Competent coder",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_score, for Competent coder",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 30,
-   "estimand_id": "E36",
+   "estimand_id": "stats_score_lack_know_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Lacking knowledge of GPT's strengths",
+   "outcome_id": "stats_score",
+   "subgroup": "Lack of knowledge of GPT's strengths",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Lacking knowledge of GPT's strengths",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Lack of knowledge of GPT's strengths",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Knowledge of GPT’s strengths x Trt",
    "page": 30,
-   "estimand_id": "E37",
+   "estimand_id": "stats_score_know_vs_lack_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Knowledge of GPT's strengths vs lacking",
+   "outcome_id": "stats_score",
+   "subgroup": "Knowledge of GPT's strengths vs lack thereof",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Knowledge of GPT's strengths vs lacking",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Knowledge of GPT's strengths vs lack thereof",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 31,
-   "estimand_id": "E38",
+   "estimand_id": "stats_score_not_overconf_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Not overconfident",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1109,17 +1059,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Not overconfident",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Overconfident x Trt",
    "page": 31,
-   "estimand_id": "E39",
+   "estimand_id": "stats_score_overconf_vs_not_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Overconfident vs not overconfident",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1127,17 +1077,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Overconfident vs not overconfident",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Overconfident vs not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 32,
-   "estimand_id": "E40",
+   "estimand_id": "stats_score_no_quant_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "No Quant Degree",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1145,17 +1095,17 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for No Quant Degree",
+   "statement": "In statistics, T1 versus C1 on stats_score, for No Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Quant Degree x Trt",
    "page": 32,
-   "estimand_id": "E41",
+   "estimand_id": "stats_score_quant_vs_no_t1_c1",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "stats_score",
    "subgroup": "Quant Degree vs no Quant Degree",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1163,281 +1113,78 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Statistics task, Treatment versus Control on Statistics Task Score, for Quant Degree vs no Quant Degree",
+   "statement": "In statistics, T1 versus C1 on stats_score, for Quant Degree vs no Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table reports the effect of the treatment on the consultants grades on each step of the statistics task.",
-   "page": 39,
-   "estimand_id": "E42",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B20",
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Control on Identifying Errors, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E43",
-   "task_id": "T2",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Control versus Data scientists on Identifying Errors, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E44",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Data scientists on Identifying Errors, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table reports the effect of the treatment on the consultants grades on each step of the statistics task.",
-   "page": 39,
-   "estimand_id": "E45",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B20",
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Control on Visual ML Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E46",
-   "task_id": "T2",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Control versus Data scientists on Visual ML Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E47",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Data scientists on Visual ML Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table reports the effect of the treatment on the consultants grades on each step of the statistics task.",
-   "page": 39,
-   "estimand_id": "E48",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B20",
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Control on Probability Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E49",
-   "task_id": "T2",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Control versus Data scientists on Probability Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 40,
-   "estimand_id": "E50",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B4"
-   ],
-   "statement": "In Statistics task, Treatment versus Data scientists on Probability Questions, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the consultants submitting any answer to each question.",
-   "page": 23,
-   "estimand_id": "E51",
+   "quote": "Treated workers performed better on all three tasks than the control group",
+   "page": 3,
+   "estimand_id": "pred_score_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table B4"
-   ],
-   "statement": "In Prediction task, Treatment versus Control on Submitted prediction task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.",
-   "page": 24,
-   "estimand_id": "E52",
-   "task_id": "T3",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B6"
-   ],
-   "statement": "In Prediction task, Treatment versus Control on Minutes on prediction task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ performance across the 3 tasks.",
-   "page": 8,
-   "estimand_id": "E53",
-   "task_id": "T3",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
+   "outcome_id": "pred_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B3",
-    "Fig. 1",
+    "Table B9",
     "Table B15",
     "Table B18",
-    "Table B21"
+    "Table B21",
+    "Figure 1"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Full sample",
+   "statement": "In prediction, T1 versus C1 on pred_score, for full sample",
+   "check": "near_page"
+  },
+  {
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "pred_score_t1_c2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B9",
+    "Figure 1"
+   ],
+   "statement": "In prediction, T1 versus C2 on pred_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "we measure the treatment and control group workers’ performance by comparing their output to a benchmark set by the performance of data scientists",
-   "page": 2,
-   "estimand_id": "E54",
+   "quote": "Performance of workers in treatment and control groups on the 3 tasks compared to data scientists’",
+   "page": 27,
+   "estimand_id": "pred_score_c1_c2",
    "task_id": "T3",
    "arm_id": "C",
    "vs_arm_id": "C2",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
+   "outcome_id": "pred_score",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "vs_benchmark",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B9",
-    "Fig. 1",
-    "Fig. B5"
+    "Figure 1"
    ],
-   "statement": "In Prediction task, Control versus Data scientists on Prediction Task Score, for Full sample",
+   "statement": "In prediction, C1 versus C2 on pred_score, for full sample",
    "check": "page"
   },
   {
-   "quote": "Treated workers perform better on all three tasks than the control group",
-   "page": 3,
-   "estimand_id": "E55",
-   "task_id": "T3",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table B9",
-    "Fig. 1",
-    "Fig. B5"
-   ],
-   "statement": "In Prediction task, Treatment versus Data scientists on Prediction Task Score, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
-   "page": 9,
-   "estimand_id": "E56",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
+   "page": 29,
+   "estimand_id": "pred_score_never_coded_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Never coded",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1445,56 +1192,56 @@
    "exhibits": [
     "Table B11",
     "Table B18",
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Never coded",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Never coded",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E57",
+   "estimand_id": "pred_score_basic_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Coding basics",
+   "outcome_id": "pred_score",
+   "subgroup": "Basic coding",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Coding basics",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Basic coding",
    "check": "page"
   },
   {
-   "quote": "This plot reports the effect of the treatment on the workers’ scores on each data science task according to their self-reported prior experience with coding.",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
    "page": 9,
-   "estimand_id": "E58",
+   "estimand_id": "pred_score_competent_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Competent coder",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. 2"
+    "Figure 2"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Competent coder",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Competent coder",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Coding basics x Trt",
    "page": 29,
-   "estimand_id": "E59",
+   "estimand_id": "pred_score_basic_vs_never_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Coding basics vs Never coded",
+   "outcome_id": "pred_score",
+   "subgroup": "Basic coding vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -1502,17 +1249,17 @@
     "Table B11",
     "Table B18"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Coding basics vs Never coded",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Basic coding vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.",
+   "quote": "Competent coder x Trt",
    "page": 29,
-   "estimand_id": "E60",
+   "estimand_id": "pred_score_competent_vs_never_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Competent coder vs Never coded",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1521,53 +1268,143 @@
     "Table B11",
     "Table B18"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Competent coder vs Never coded",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Competent coder vs Never coded",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "pred_score_never_t1_c2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In prediction, T1 versus C2 on pred_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "pred_score_never_c1_c2",
+   "task_id": "T3",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "Never coded",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In prediction, C1 versus C2 on pred_score, for Never coded",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "pred_score_basic_t1_c2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In prediction, T1 versus C2 on pred_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ ability to solve data science problems according to their prior coding experience",
+   "page": 9,
+   "estimand_id": "pred_score_basic_c1_c2",
+   "task_id": "T3",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "Basic coding",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In prediction, C1 versus C2 on pred_score, for Basic coding",
+   "check": "page"
+  },
+  {
+   "quote": "competent coders in the treatment group performed 27 percentage points better... but remained 20 percentage points away",
+   "page": 7,
+   "estimand_id": "pred_score_competent_t1_c2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_score",
+   "subgroup": "Competent coder",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In prediction, T1 versus C2 on pred_score, for Competent coder",
+   "check": "fragments"
+  },
+  {
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 30,
-   "estimand_id": "E61",
+   "estimand_id": "pred_score_lack_know_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Lacking knowledge of GPT's strengths",
+   "outcome_id": "pred_score",
+   "subgroup": "Lack of knowledge of GPT's strengths",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Lacking knowledge of GPT's strengths",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Lack of knowledge of GPT's strengths",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge. “Knowledge of GPT’s strengths” is 1 if",
+   "quote": "Knowledge of GPT’s strengths x Trt",
    "page": 30,
-   "estimand_id": "E62",
+   "estimand_id": "pred_score_know_vs_lack_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Knowledge of GPT's strengths vs lacking",
+   "outcome_id": "pred_score",
+   "subgroup": "Knowledge of GPT's strengths vs lack thereof",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B12"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Knowledge of GPT's strengths vs lacking",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Knowledge of GPT's strengths vs lack thereof",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 31,
-   "estimand_id": "E63",
+   "estimand_id": "pred_score_not_overconf_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Not overconfident",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1575,17 +1412,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Not overconfident",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Overconfident” is 1 if",
+   "quote": "Overconfident x Trt",
    "page": 31,
-   "estimand_id": "E64",
+   "estimand_id": "pred_score_overconf_vs_not_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Overconfident vs not overconfident",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1593,17 +1430,17 @@
    "exhibits": [
     "Table B13"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Overconfident vs not overconfident",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Overconfident vs not overconfident",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Effects of AI to workers performance on data science tasks, relative to data scientists",
    "page": 32,
-   "estimand_id": "E65",
+   "estimand_id": "pred_score_no_quant_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "No Quant Degree",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1611,17 +1448,17 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for No Quant Degree",
+   "statement": "In prediction, T1 versus C1 on pred_score, for No Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities. “Quant Degree” is 1 if",
+   "quote": "Quant Degree x Trt",
    "page": 32,
-   "estimand_id": "E66",
+   "estimand_id": "pred_score_quant_vs_no_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "pred_score",
    "subgroup": "Quant Degree vs no Quant Degree",
    "horizon": null,
    "contrast_type": "interaction",
@@ -1629,101 +1466,679 @@
    "exhibits": [
     "Table B14"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Prediction Task Score, for Quant Degree vs no Quant Degree",
+   "statement": "In prediction, T1 versus C1 on pred_score, for Quant Degree vs no Quant Degree",
    "check": "page"
   },
   {
-   "quote": "This table reports the effect of the treatment on the consultants performance on the prediction task.",
-   "page": 39,
-   "estimand_id": "E67",
+   "quote": "Effect of treatment on submitting each task",
+   "page": 6,
+   "estimand_id": "coding_submitted_t1_c1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "coding_submitted",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table B4"
+   ],
+   "statement": "In coding, T1 versus C1 on coding_submitted, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of treatment on submitting each task",
+   "page": 6,
+   "estimand_id": "stats_submitted_t1_c1",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "stats_submitted",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table B4"
+   ],
+   "statement": "In statistics, T1 versus C1 on stats_submitted, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of treatment on submitting each task",
+   "page": 6,
+   "estimand_id": "pred_submitted_t1_c1",
    "task_id": "T3",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
+   "outcome_id": "pred_submitted",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table B4"
+   ],
+   "statement": "In prediction, T1 versus C1 on pred_submitted, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI to whether or not they get submit any answer on each task",
+   "page": 24,
+   "estimand_id": "task_submitted_t1_c1",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "task_submitted",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B5"
+   ],
+   "statement": "In pooled_tasks, T1 versus C1 on task_submitted, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI on number of minutes to complete each task",
+   "page": 24,
+   "estimand_id": "coding_mins_t1_c1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "coding_mins",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B6"
+   ],
+   "statement": "In coding, T1 versus C1 on coding_mins, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI on number of minutes to complete each task",
+   "page": 24,
+   "estimand_id": "stats_mins_t1_c1",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "stats_mins",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B6"
+   ],
+   "statement": "In statistics, T1 versus C1 on stats_mins, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of AI on number of minutes to complete each task",
+   "page": 24,
+   "estimand_id": "pred_mins_t1_c1",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "pred_mins",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B6"
+   ],
+   "statement": "In prediction, T1 versus C1 on pred_mins, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance, relative to data scientists",
+   "page": 37,
+   "estimand_id": "coding_cleaning_t1_c1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "coding_cleaning",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B19",
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C1 on coding_cleaning, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_cleaning_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_cleaning",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_cleaning, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_cleaning_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_cleaning",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_cleaning, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance, relative to data scientists",
+   "page": 37,
+   "estimand_id": "coding_correct_t1_c1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "coding_correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B19",
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C1 on coding_correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_correct_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_correct_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_correct, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance, relative to data scientists",
+   "page": 37,
+   "estimand_id": "coding_merge_t1_c1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "coding_merge",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B19",
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C1 on coding_merge, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_merge_t1_c2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_merge",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, T1 versus C2 on coding_merge, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ coding performance relative to that of data scientists",
+   "page": 38,
+   "estimand_id": "coding_merge_c1_c2",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "coding_merge",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B3"
+   ],
+   "statement": "In coding, C1 versus C2 on coding_merge, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistics performance, relative to data scientists",
+   "page": 39,
+   "estimand_id": "stats_identifying_t1_c1",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "stats_identifying",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B20",
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C1 on stats_identifying, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_identifying_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_identifying",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_identifying, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_identifying_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_identifying",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_identifying, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistics performance, relative to data scientists",
+   "page": 39,
+   "estimand_id": "stats_visual_t1_c1",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "stats_visual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B20",
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C1 on stats_visual, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_visual_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_visual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_visual, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_visual_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_visual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_visual, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistics performance, relative to data scientists",
+   "page": 39,
+   "estimand_id": "stats_prob_t1_c1",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "stats_prob",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B20",
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C1 on stats_prob, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_prob_t1_c2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_prob",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, T1 versus C2 on stats_prob, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ statistical performance relative to that of data scientists",
+   "page": 40,
+   "estimand_id": "stats_prob_c1_c2",
+   "task_id": "T2",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "stats_prob",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B4"
+   ],
+   "statement": "In statistics, C1 versus C2 on stats_prob, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ prediction scores, relative to data scientists",
+   "page": 39,
+   "estimand_id": "pred_process_t1_c1",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "pred_process",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B21",
-    "Fig. B5"
+    "Figure B5"
    ],
-   "statement": "In Prediction task, Treatment versus Control on Process Score, for Full sample",
+   "statement": "In prediction, T1 versus C1 on pred_process, for full sample",
    "check": "page"
   },
   {
-   "quote": "The benchmark set by the data scientists is also plotted.",
+   "quote": "Effect of AI treatment on workers’ prediction performance relative to that of data scientists",
    "page": 41,
-   "estimand_id": "E68",
+   "estimand_id": "pred_process_t1_c2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "pred_process",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure B5"
+   ],
+   "statement": "In prediction, T1 versus C2 on pred_process, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of AI treatment on workers’ prediction performance relative to that of data scientists",
+   "page": 41,
+   "estimand_id": "pred_process_c1_c2",
    "task_id": "T3",
    "arm_id": "C",
    "vs_arm_id": "C2",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
+   "outcome_id": "pred_process",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "vs_benchmark",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Fig. B5"
+    "Figure B5"
    ],
-   "statement": "In Prediction task, Control versus Data scientists on Process Score, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The benchmark set by the data scientists is also plotted.",
-   "page": 41,
-   "estimand_id": "E69",
-   "task_id": "T3",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "vs_benchmark",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Fig. B5"
-   ],
-   "statement": "In Prediction task, Treatment versus Data scientists on Process Score, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the consultants submitting any answer to each question.",
-   "page": 24,
-   "estimand_id": "E70",
-   "task_id": "T4",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table B5"
-   ],
-   "statement": "In First assigned task, Treatment versus Control on Submitted first assigned task, for Full sample",
-   "check": "page"
-  },
-  {
-   "quote": "This table analyzes the effect of the treatment on the consultants submitting any answer to each question.",
-   "page": 24,
-   "estimand_id": "E71",
-   "task_id": "T5",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table B5"
-   ],
-   "statement": "In Second assigned task, Treatment versus Control on Submitted second assigned task, for Full sample",
+   "statement": "In prediction, C1 versus C2 on pred_process, for full sample",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "The omitted variable is “No prior coding experience.”",
+   "page": 29,
+   "label": "Never coded",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "The omitted variable is 'No prior coding experience.'",
+   "ordered_by": "prior coding experience",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Workers who report having basic coding ability are classified as “Coding basics”",
+   "page": 29,
+   "label": "Basic coding",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "Workers who report having basic coding ability are classified as 'Coding basics'",
+   "ordered_by": "prior coding experience",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "are classifed as “competent coders.”",
+   "page": 29,
+   "label": "Competent coder",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "those who report knowing how to code are classifed as 'competent coders.'",
+   "ordered_by": "prior coding experience",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "according to their self-reported prior experience with coding.",
+   "page": 9,
+   "label": "Basic coding vs Never coded",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "Workers who report having basic coding ability compared to those with no prior coding experience",
+   "ordered_by": "prior coding experience",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "Effect of treatment on scores on each data science task according to prior coding experience.",
+   "page": 9,
+   "label": "Competent coder vs Never coded",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "those who report knowing how to code compared to those with no prior coding experience",
+   "ordered_by": "prior coding experience",
+   "position": "high",
+   "check": "not_found"
+  },
+  {
+   "quote": "The omitted variable is consultants who got fewer tha 4 out of 7 correct.",
+   "page": 30,
+   "label": "Lack of knowledge of GPT's strengths",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "consultants who got fewer tha 4 out of 7 correct on the pre-experiment survey asking about their guesses of whether or not GPT-4 can correctly answer a question",
+   "ordered_by": "knowledge of GPT's strengths",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "“Knowledge of GPT’s strengths” is 1 if the consultant got 4 out of 7, or more of questions correct",
+   "page": 30,
+   "label": "Knowledge of GPT's strengths vs lack thereof",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "consultants who got 4 out of 7 or more correct compared to those who got fewer than 4 out of 7 correct",
+   "ordered_by": "knowledge of GPT's strengths",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "We define overconfidence based on their answers to the pre-experiment survey",
+   "page": 10,
+   "label": "Not overconfident",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "consultants who believed GPT-4 could correctly answer fewer than three of the five questions which it could not do",
+   "ordered_by": "overconfidence in GPT-4",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "“Overconfident” is 1 if the consultant believed that GPT-4 could correctly answer at least three of the five questions",
+   "page": 31,
+   "label": "Overconfident vs not overconfident",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "consultant believed that GPT-4 could correctly answer at least three of the five questions which GPT-4 could not do, compared to not overconfident",
+   "ordered_by": "overconfidence in GPT-4",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "by their pre-experiment estimates of GPT-4’s current capabilities.",
+   "page": 32,
+   "label": "No Quant Degree",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "worker does not report having any formal degree in Statistics, Economics, Mathematics or Data Science",
+   "ordered_by": "quantitative degree",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "worker reports having any formal degree in Statistics, Economics, Mathematics or Data Science.",
+   "page": 32,
+   "label": "Quant Degree vs no Quant Degree",
+   "task_ids": [
+    "coding",
+    "statistics",
+    "prediction"
+   ],
+   "definition": "worker reports having any formal degree in Statistics, Economics, Mathematics or Data Science, compared to those who do not",
+   "ordered_by": "quantitative degree",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

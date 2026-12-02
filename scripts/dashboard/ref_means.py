@@ -1,7 +1,8 @@
 """The reference means the targeted pass found (labeling/ref_means/<rid>.json, scripts/extraction/ref_means.py) as a dashboard sidecar,
 dashboard/data/<release>/ref_means.json: {"title|task|reference arm|measure|subgroup|horizon": {mean, sd, n, page, quote}}, the key's
-text parts normalised as pull.norm_s does (whitespace collapsed, lower case); only means whose quote was found on the page. derive.js
-uses a mean where the record has no reference row, so a coefficient or difference in the outcome's units becomes a percent change.
+text parts normalised as pull.norm_s does (whitespace collapsed, lower case); only means whose quote was found on the page.
+scripts/dashboard/estimates.py uses a mean where the record has no reference row, so a coefficient or difference in the outcome's units
+becomes a percent change; run it after this script.
 
     python3 -m scripts.dashboard.ref_means
 """

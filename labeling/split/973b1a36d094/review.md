@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Cost of Generative AI Collaboration Strategies to the Psychological Experience of Work (973b1a36d094)
 
-Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,813 input and 117,194 output tokens, about $1.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 279,547 input and 195,361 output tokens, about $2.90. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,98 +8,131 @@ Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Podcast Pitch Generation | Participants were asked to write a 200-250 word pitch for a new podcast covering various topics, which was evaluated by third-party judges. | 601 participants from Prolific | p. 6 ✓ “For this survey, please generate a short pitch (200-250 words) for a new” |
-| T2 | Lesson Plan Creation | Teachers were asked to create a lesson plan for a class they would likely teach, evaluated by third-party judges on clear objectives, content quality, feasibility, and student appeal. | 698 teachers from Prolific | p. 15 ✓ “They read about the task, creating a short lesson plan for a 45-50 minute class.” |
+| T1 | Podcast Pitch Creation | Participants wrote a short pitch for a new podcast based on a topic they were assigned. | 601 participants from Prolific | p. 6 ✓ “For this survey, please generate a short pitch (200-250 words) for a new podcast.” |
+| T2 | Lesson Plan Creation | Teachers created a 45-50 minute lesson plan on a topic of their choice. | 698 teachers from Prolific | p. 15 ✓ “creating a short lesson plan for a 45-50 minute class. We want this to be as helpful to you in the classroom” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | other_ai | GenAI Editor | Participants drafted their own pitch, which was then sent to GenAI for editing. | Participants from Prolific randomly assigned to this strategy |  |  | p. 7 ✓ “Participants who were assigned to use GenAI to edit were asked to draft their podcast pitch.” |
-| T1 | T1 |  |  | GenAI Drafter | GenAI drafted the pitch, and participants could make edits to it. | Participants from Prolific randomly assigned to this strategy |  |  | p. 7 ✓ “Participants who were assigned to use GenAI to draft read GenAI’s draft. They could make as many or as few edits as they wanted” |
-| C2 | T2 | yes | no_ai_concurrent | Control | Participants wrote their lesson plan without any GenAI assistance. | Teachers assigned to the control condition | 231 | p. 15 ✓ “Participants were randomly assigned to either the control condition (n = 231; 33.1%)” | p. 16 ✓ “Participants in the control condition were instructed to write their lesson plan. They did not read any information about GenAI assistance.” |
-| C3 | T2 | yes | other_ai | GenAI Editor | Participants chose to draft their own lesson plan and have GenAI edit it. | Teachers who chose the editor strategy |  |  | p. 16 ✓ “Participants who chose to use GenAI as an editor were asked to draft their own lesson plan.” |
-| T2 | T2 |  |  | GenAI Drafter | Participants chose to have GenAI draft the lesson plan and they edited it. | Teachers who chose the drafter strategy |  |  | p. 16 ✓ “Participants who chose to have GenAI draft read GenAI’s draft and made as many or as few edits as they wanted” |
-| T3 | T2 |  |  | Retrospective GenAI Editor | Lesson plans from the control condition were input into GenAI for editing without user knowledge or involvement. | Control group lesson plans |  |  | p. 27 ✓ “We input lesson plans from our control condition to GenAI for editing. Thus, we created a new GenAI collaboration strategy” |
-| C4 | T2 | yes | ai_alone | GenAI Only | Draft produced by GenAI without any human editing. | GenAI drafts |  |  | p. 28 ✓ “we revisited the GenAI drafter condition and analyzed the draft produced by GenAI. The GenAI only strategy produced higher quality plans” |
+| C | T1 | yes | other_ai | GenAI Editor | Participants wrote an initial draft, which GenAI then edited to produce the final version. | Subsample randomly assigned to use GenAI as an editor |  |  | p. 7 ✓ “Participants who were assigned to use GenAI to edit were asked to draft their podcast pitch. Their topic, draft, and a prompt to edit according to the judging criteria were sent to GenAI.” |
+| T1 | T1 |  |  | GenAI Drafter | GenAI generated an initial draft, which the participant then edited to produce the final version. | Subsample randomly assigned to use GenAI as a drafter |  |  | p. 7 ✓ “Participants who were assigned to use GenAI to draft read GenAI’s draft.” |
+| C2 | T2 | yes | no_ai_concurrent | Control (No GenAI) | Participants wrote their lesson plan without any GenAI assistance. | Subsample randomly assigned to the control condition | 231 | p. 15 ✓ “control condition ( n = 231; 33.1%)” | p. 16 ✓ “Participants in the control condition were instructed to write their lesson plan. They did not read any information about GenAI assistance.” |
+| C3 | T2 | yes | other_ai | GenAI Editor | Participants wrote an initial draft, which GenAI then edited to produce the final version. | Subsample of the GenAI condition who chose the editor strategy |  |  | p. 16 ✓ “Participants who chose to use GenAI as an editor were asked to draft their own lesson plan.” |
+| T2 | T2 |  |  | GenAI Drafter | GenAI generated an initial draft, which the participant then edited to produce the final version. | Subsample of the GenAI condition who chose the drafter strategy |  |  | p. 16 ✓ “Participants who chose to have GenAI draft read GenAI’s draft and made as many or as few edits as they wanted in order to produce a final plan” |
+| T3 | T2 |  |  | GenAI Choice | Participants were given the option to choose whether to use GenAI as a drafter or an editor. | Subsample randomly assigned to the GenAI collaboration condition | 467 | p. 15 ✓ “GenAI collaboration condition ( n = 467; 66.9%)” | p. 15 ✓ “Those in the GenAI collaboration condition selected a strategy, using GenAI as a drafter or editor.” |
+| T4 | T2 |  |  | Retrospective GenAI Editor | GenAI retroactively edited the final deliverables produced by the control condition participants. | Control condition outputs processed by GenAI |  |  | p. 27 ✓ “We input lesson plans from our control condition to GenAI for editing. Thus, we created a new GenAI collaboration strategy” |
+| T5 | T2 |  |  | GenAI Only | The initial unedited drafts generated by GenAI in the Drafter condition were analyzed as final deliverables. | GenAI output before human editing |  |  | p. 28 ✓ “we revisited the GenAI drafter condition and analyzed the draft produced by GenAI.” |
+| C4 | T2 | yes | external_norm | Equal Probability Benchmark | Expected equal split (50/50) between selecting GenAI as a drafter versus an editor. | Theoretical benchmark |  |  | p. 17 ✓ “While 61.7% of participants chose to have GenAI draft their plan, only 38.3% chose to have GenAI edit” |
+| C5 | T2 | yes | no_ai_prior | GenAI Editor (Initial) | The initial drafts written independently by participants before GenAI editing. | Subsample of the GenAI condition who chose the editor strategy |  |  | p. 16 ✓ “estimated the average judge score for their initial and final plans and specified how many lesson objectives their plan had.” |
+| C6 | T2 | yes | other | GenAI Drafter (Initial) | The initial drafts generated by GenAI before human editing. | Outputs of GenAI acting as drafter |  |  | p. 16 ✓ “In both conditions, participants estimated the average judge score for their initial and final plans” |
+| C7 | T2 | yes | no_ai_prior | Retrospective GenAI (Initial) | The unedited final drafts of the control condition participants, before retrospective GenAI editing. | Control condition participants |  |  | p. 27 ✓ “input lesson plans from our control condition to GenAI for editing” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| out_prod | Productivity | ratio (log-transformed) | up | performance | completion_share | productivity_time | worker | Calculated by dividing the average judge score on the final deliverable by the total time taken. | p. 8 ✓ “We calculated the productivity score by dividing the average judge score on the final pitch and dividing it by the total time” |
-| out_score | Average Judge Score | 0 to 8 scale | up | performance | rating | productivity_quality | output | Averaged scores across three judges evaluating specific criteria, rescaled to 0 to 8. | p. 8 ✓ “For each pitch, we created the average judge score by averaging the scores across the three judges and rescaling them to a scale from 0 to 8.” |
-| out_time | Total Time / Time On Task | minutes (log-transformed) | down | performance | duration | productivity_time | worker | Time it took to complete the survey or the task. | p. 8 ✓ “Total time was calculated using the time it took to complete the survey.” |
-| out_control | Feelings of Control | 0 to 100 scale | up | subjective |  | secondary_outcome | worker | Self-reported perceived control. | p. 7 ✓ “Participants answered the following: “How much control do you feel you had over the pitch?” on a scale from 0% (No Control) to 100% (Complete Control)” |
-| out_resp | Feelings of Responsibility | 0 to 100 scale | up | subjective |  | secondary_outcome | worker | Self-reported perceived responsibility for the output score. | p. 7 ✓ ““How much responsibility do you feel for your score by the judges on this pitch (versus feeling like ChatGPT is responsible)?” on a scale from 0” |
-| out_creat | Feelings of Creativity | 0 to 100 scale | up | subjective |  | secondary_outcome | worker | Self-reported amount of creativity used. | p. 7 ✓ ““How much creativity do you feel you used for this pitch?” on a scale from 0 (No Creativity) to 100 (All of My Creativity).” |
-| out_words | Number of Words | count | neutral | performance | other | other | output | Calculated the number of words in the final text. | p. 8 ✓ “Finally, we calculated the number of words in each podcast pitch and the similarity between the initial and final versions using text similarity measures.” |
-| out_delta_words | Change in Words (Delta Words) | count | neutral | performance | other | other | output | Calculated the difference in length between the initial and final deliverables. | p. 12 ✓ “we calculated the difference in length between the initial and final deliverables, GenAI added an average of 99 words” |
-| out_cosine | Cosine Difference | 0 to 1 scale | neutral | performance | other | other | output | Text similarity measures comparing initial and final versions. | p. 12 ✓ “the initial and final versions were more dissimilar when GenAI edited... A cosine difference equal to 1 means completely different texts, 0 means the same text.” |
-| out_delta_score | Delta Average Judge Score | 0 to 8 scale | up | performance | rating | productivity_quality | output | Improvement in the average judge score from the initial to the final deliverable. | p. 12 ✓ “when we measured the improvement in the average judge score from the initial to the final deliverable, people’s edits did not improve the proposal’s average judge score” |
-| out_motivate | Motivation to Use Strategy | 0 to 100% scale | up | subjective |  | adoption_usage | worker | Self-reported likelihood of using the employed strategy again. | p. 16 ✓ “Specifically, we asked “How motivated are you to generate lesson plans using the strategy you employed during your session?”” |
-| out_likely_use | Likelihood of Using Lesson Plan | 0 to 100% scale | up | subjective |  | adoption_usage | worker | Self-reported likelihood of using the generated lesson plan in class. | p. 16 ✓ “and, “How likely are you to use the final lesson plan you generated in this session in your class?”” |
-| out_frustration | Frustration | 0 to 100 scale | down | subjective |  | secondary_outcome | worker | Self-reported level of frustration with the process. | p. 16 ✓ “We also asked “How frustrated were you with this process?” on a 0 (not at all) to 100 (extremely) scale.” |
-| out_objectives | Number of Objectives | count | up | performance | other | productivity_quality | output | Amount of learning objectives identified in the final plan. | p. 24 ✓ “∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001 to draft (versus to edit), the final lesson plan included 0.6 more learning objectives” |
-| out_write_time | Write Time | minutes | down | performance | duration | productivity_time | worker | Time parsing into components, analyzing the writing component. | p. 23 ✓ “We deconstructed time into three components: writing, reviewing GenAI output, and editing GenAI output” |
-| out_pred_score | Predicted vs Actual Score Change | 0 to 8 scale difference | neutral | subjective |  | secondary_outcome | worker | Difference between user's predicted score change and the actual score change. | p. 25 ✓ “Interestingly, people were accurate in predicting the value added from GenAI when they used GenAI to edit” |
+| productivity_1 | Productivity | quality per time | up | performance | completion_share | productivity_time | worker | average judge score divided by log total time | p. 8 ✓ “calculated the productivity score by dividing the average judge score on the final pitch and dividing it by the total time” |
+| avg_score_1 | Average Judge Score | points | up | performance | rating | productivity_quality | output | average score of three judges on a 0 to 8 scale | p. 6 ✓ “We used the average scores of the final draft, the average judge score, for bonus payments.” |
+| time_1 | Total Time | log-minutes | down | performance | duration | productivity_time | worker | time taken to complete survey | p. 8 ✓ “Total time was calculated using the time it took to complete the survey.” |
+| control_1 | Control | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 7 ✓ “How much control do you feel you had over the pitch?” |
+| responsibility_1 | Responsibility | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 7 ✓ “How much responsibility do you feel for your score by the judges on this pitch” |
+| creativity_1 | Creativity | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 7 ✓ “How much creativity do you feel you used for this pitch?” |
+| words_1 | Number of Words | count | neutral | performance | other | other | output | word count of final text | p. 8 ✓ “Finally, we calculated the number of words in each podcast pitch and the similarity” |
+| delta_words_1 | Delta Words | count | neutral | performance | other | other | output | difference in word count between initial and final text | p. 6 ✓ “change in length from the initial to the final version” |
+| cosine_diff_1 | Cosine Diff. | index | neutral | performance | other | other | output | cosine similarity between initial and final text | p. 8 ✓ “similarity between the initial and final versions using text similarity measures.” |
+| delta_score_1 | Delta Score | points | up | performance | rating | productivity_quality | output | difference in average judge score between initial and final text | p. 12 ✓ “improvement in the average judge score from the initial to the final deliverable” |
+| miscalibration_1 | Miscalibration | points | neutral | subjective |  | secondary_outcome | worker | difference between predicted score change and actual score change | p. 7 ✓ “estimated the average judge score that their podcast proposals would receive immediately after the initial and final pitches.” |
+| productivity_2 | Productivity | quality per time | up | performance | completion_share | productivity_time | worker | average judge score divided by log time on task | p. 17 ✓ “measured by the average judge score divided by participants’ time on task” |
+| avg_score_2 | Average Judge Score | points | up | performance | rating | productivity_quality | output | average score of three judges on a 0 to 8 scale | p. 17 ✓ “scored lesson plans on a scale from 0 ( not at all) to 100 (extremely). These were rescaled to a 0 to 8 scale” |
+| time_2 | Time On Task | log-minutes | down | performance | duration | productivity_time | worker | time spent writing, reviewing, and editing | p. 17 ✓ “parsed time on task into: time spent writing, reviewing, and editing.” |
+| control_2 | Control | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 16 ✓ “Participants rated their psychological experience of work on the same three key dimensions as Experiment 1” |
+| responsibility_2 | Responsibility | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 4 ✓ “feelings of responsibility for work are associated with motivation, satisfaction, and performance” |
+| creativity_2 | Creativity | 0-100 scale | up | subjective |  | secondary_outcome | worker | self-report survey | p. 4 ✓ “research shows that creativity is associated with higher job performance, as rated by supervisors” |
+| motivation_2 | Motivation to Use Strategy | percent | up | subjective |  | secondary_outcome | worker | self-report survey | p. 16 ✓ “How motivated are you to generate lesson plans using the strategy you employed during your session?” |
+| likelihood_use_2 | Likelihood of Using Lesson Plan | percent | up | subjective |  | secondary_outcome | worker | self-report survey | p. 16 ✓ “How likely are you to use the final lesson plan you generated in this session in your class?” |
+| frustration_2 | Frustration | 0-100 scale | down | subjective |  | secondary_outcome | worker | self-report survey | p. 16 ✓ “We also asked “How frustrated were you with this process?” on a 0 ( not at all) to 100 ( extremely” |
+| choice_2 | Strategy Choice | percent | neutral | behaviour |  | adoption_usage | worker | logged selection by user | p. 16 ✓ “chose between two GenAI collaboration strategies: using GenAI to edit and using GenAI to draft.” |
+| words_2 | Words | count | neutral | performance | other | other | output | word count of final text | p. 17 ✓ “Additionally, we calculated the number of words for each plan and the text similarity” |
+| objectives_2 | Objectives | count | up | performance | other | productivity_quality | output | self-reported count of lesson objectives | p. 16 ✓ “specified how many lesson objectives their plan had. Next, all participants answered questions” |
+| delta_word_2 | Delta Word | count | neutral | performance | other | other | output | difference in word count between initial and final text | p. 25 ✓ “comparing the initial to the final lesson plans on length and similarity of text.” |
+| cosine_diff_2 | Cosine Diff. | index | neutral | performance | other | other | output | cosine similarity between initial and final text | p. 17 ✓ “calculated the number of words for each plan and the text similarity between the initial and final versions.” |
+| delta_score_2 | Delta Avg. Judge Score | points | up | performance | rating | productivity_quality | output | difference in average judge score between initial and final text | p. 25 ✓ “improvement in the average judge score from the initial plan to the final plan” |
+| write_time_2 | Write Time | minutes | down | performance | duration | productivity_time | worker | time spent writing only | p. 23 ✓ “deconstructed time into three components: writing, reviewing GenAI output, and editing GenAI output” |
+| miscalibration_2 | Miscalibration | points | neutral | subjective |  | secondary_outcome | worker | difference between predicted score change and actual score change | p. 25 ✓ “accurate in predicting the value added from GenAI when they used GenAI to edit” |
+| reputation_2 | Reputational Concern | percent | neutral | subjective |  | secondary_outcome | worker | self-report survey | p. 16 ✓ “If the judge knew your strategy, would you have changed your mind?” |
+| clear_objectives_2 | Clear Objectives | points | up | performance | rating | productivity_quality | output | judge score on a 0 to 8 scale | p. 16 ✓ “Does the lesson have clear objectives and activities that match those objectives?” |
+| content_quality_2 | Content Quality | points | up | performance | rating | productivity_quality | output | judge score on a 0 to 8 scale | p. 16 ✓ “Does the lesson include key concepts and is appropriate for the grade level?” |
+| feasibility_2 | Feasibility | points | up | performance | rating | productivity_quality | output | judge score on a 0 to 8 scale | p. 16 ✓ “How realistic would the lesson be to teach in an actual classroom?” |
+| student_appeal_2 | Student Appeal | points | up | performance | rating | productivity_quality | output | judge score on a 0 to 8 scale | p. 16 ✓ “How engaging and inclusive the lesson would be for students.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | T1 | T1 vs C | out_prod | full sample |  | ai_variant |  | Table 2, Table 11, Table 18, Figure 1 | In t1, e1_t versus e1_c on out_prod, for full sample | p. 9 ✗ “It did not matter whether GenAI was used as a drafter or whether the topic expertise was high” |
-| est_2 | T1 | T1 vs C | out_score | full sample |  | ai_variant |  | Table 2, Table 4, Table 12, Table 18, Figure 1 | In t1, e1_t versus e1_c on out_score, for full sample | p. 9 ✓ “the average judge score was similar between the GenAI collaboration strategies” |
-| est_3 | T1 | T1 vs C | out_time | full sample |  | ai_variant |  | Table 2, Table 13, Table 18, Figure 1 | In t1, e1_t versus e1_c on out_time, for full sample | p. 9 ✓ “using GenAI as a drafter decreased total time” |
-| est_4 | T1 | T1 vs C | out_control | full sample |  | ai_variant |  | Table 3, Table 14, Table 19, Figure 2 | In t1, e1_t versus e1_c on out_control, for full sample | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control” |
-| est_5 | T1 | T1 vs C | out_resp | full sample |  | ai_variant |  | Table 3, Table 15, Table 19, Figure 2 | In t1, e1_t versus e1_c on out_resp, for full sample | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control (see Table” |
-| est_6 | T1 | T1 vs C | out_creat | full sample |  | ai_variant |  | Table 3, Table 16, Table 19, Figure 2 | In t1, e1_t versus e1_c on out_creat, for full sample | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control (see Table” |
-| est_7 | T1 | T1 vs C | out_words | full sample |  | ai_variant |  | Table 4 | In t1, e1_t versus e1_c on out_words, for full sample | p. 12 ✓ “Using GenAI as a drafter produced shorter final versions compared to using GenAI as an editor” |
-| est_8 | T1 | T1 vs C | out_delta_words | full sample |  | ai_variant |  | Table 4 | In t1, e1_t versus e1_c on out_delta_words, for full sample | p. 12 ✓ “GenAI added more words when editing than people did” |
-| est_9 | T1 | T1 vs C | out_cosine | full sample |  | ai_variant |  | Table 4 | In t1, e1_t versus e1_c on out_cosine, for full sample | p. 12 ✓ “the initial and final versions were more dissimilar2 when GenAI edited” |
-| est_10 | T1 | T1 vs C | out_delta_score | full sample |  | ai_variant |  | Table 4 | In t1, e1_t versus e1_c on out_delta_score, for full sample | p. 12 ✓ “people’s edits did not improve the proposal’s average judge score as much as GenAI’s edits did” |
-| est_11 | T2 | C3 vs C2 | out_prod | full sample |  | ai_vs_no_ai |  | Table 6, Table 20, Table 37, Figure 3 | In t2, e2_editor versus e2_c on out_prod, for full sample | p. 18 ✓ “As predicted, people who used GenAI were more productive than those who did not use GenAI” |
-| est_12 | T2 | C3 vs C2 | out_score | full sample |  | ai_vs_no_ai |  | Table 6, Table 22, Table 37, Figure 3 | In t2, e2_editor versus e2_c on out_score, for full sample | p. 18 ✓ “The productivity gain we found due to the presence of GenAI was driven by the increase in average judge score” |
-| est_13 | T2 | C3 vs C2 | out_time | full sample |  | ai_vs_no_ai |  | Table 6, Table 24, Table 37, Figure 3 | In t2, e2_editor versus e2_c on out_time, for full sample | p. 18 ✓ “Counter to our prediction, teachers did not save time by using GenAI relative to not using it” |
-| est_14 | T2 | C3 vs C2 | out_control | full sample |  | ai_vs_no_ai |  | Table 7, Table 25, Table 38, Figure 4 | In t2, e2_editor versus e2_c on out_control, for full sample | p. 20 ✓ “They experienced less control and responsibility when using GenAI” |
-| est_15 | T2 | C3 vs C2 | out_resp | full sample |  | ai_vs_no_ai |  | Table 7, Table 26, Table 38, Figure 4 | In t2, e2_editor versus e2_c on out_resp, for full sample | p. 20 ✓ “They experienced less control and responsibility when using GenAI” |
-| est_16 | T2 | C3 vs C2 | out_creat | full sample |  | ai_vs_no_ai |  | Table 7, Table 27, Table 38, Figure 4 | In t2, e2_editor versus e2_c on out_creat, for full sample | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity” |
-| est_17 | T2 | C3 vs C2 | out_motivate | full sample |  | ai_vs_no_ai |  | Table 8 | In t2, e2_editor versus e2_c on out_motivate, for full sample | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it” |
-| est_18 | T2 | C3 vs C2 | out_likely_use | full sample |  | ai_vs_no_ai |  | Table 8 | In t2, e2_editor versus e2_c on out_likely_use, for full sample | p. 21 ✓ “Importantly, teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI, compared to when they did not” |
-| est_19 | T2 | C3 vs C2 | out_frustration | full sample |  | ai_vs_no_ai |  | Table 30 | In t2, e2_editor versus e2_c on out_frustration, for full sample | p. 22 ✓ “Using GenAI to edit resulted in feeling less frustrated compared to the control” |
-| est_20 | T2 | C3 vs C2 | out_words | full sample |  | ai_vs_no_ai |  | Table 10 | In t2, e2_editor versus e2_c on out_words, for full sample | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words” |
-| est_21 | T2 | C3 vs C2 | out_objectives | full sample |  | ai_vs_no_ai |  | Table 10 | In t2, e2_editor versus e2_c on out_objectives, for full sample | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words” |
-| est_22 | T2 | C3 vs C2 | out_write_time | full sample |  | ai_vs_no_ai |  | Table 29 | In t2, e2_editor versus e2_c on out_write_time, for full sample | p. 23 ✓ “their work, spent 5.62 minutes writing (less than those without GenAI” |
-| est_23 | T2 | T2 vs C2 | out_prod | full sample |  | ai_vs_no_ai |  | Table 6, Table 20, Table 37, Figure 3 | In t2, e2_drafter versus e2_c on out_prod, for full sample | p. 18 ✓ “As predicted, people who used GenAI were more productive than those who did not use GenAI” |
-| est_24 | T2 | T2 vs C2 | out_score | full sample |  | ai_vs_no_ai |  | Table 6, Table 22, Table 37, Figure 3 | In t2, e2_drafter versus e2_c on out_score, for full sample | p. 18 ✓ “The productivity gain we found due to the presence of GenAI was driven by the increase in average judge score” |
-| est_25 | T2 | T2 vs C2 | out_time | full sample |  | ai_vs_no_ai |  | Table 6, Table 24, Table 37, Figure 3 | In t2, e2_drafter versus e2_c on out_time, for full sample | p. 18 ✓ “Counter to our prediction, teachers did not save time by using GenAI relative to not using it” |
-| est_26 | T2 | T2 vs C2 | out_control | full sample |  | ai_vs_no_ai |  | Table 7, Table 25, Table 38, Figure 4 | In t2, e2_drafter versus e2_c on out_control, for full sample | p. 20 ✓ “They experienced less control and responsibility when using GenAI” |
-| est_27 | T2 | T2 vs C2 | out_resp | full sample |  | ai_vs_no_ai |  | Table 7, Table 26, Table 38, Figure 4 | In t2, e2_drafter versus e2_c on out_resp, for full sample | p. 20 ✓ “They experienced less control and responsibility when using GenAI” |
-| est_28 | T2 | T2 vs C2 | out_creat | full sample |  | ai_vs_no_ai |  | Table 7, Table 27, Table 38, Figure 4 | In t2, e2_drafter versus e2_c on out_creat, for full sample | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity” |
-| est_29 | T2 | T2 vs C2 | out_motivate | full sample |  | ai_vs_no_ai |  | Table 8 | In t2, e2_drafter versus e2_c on out_motivate, for full sample | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it” |
-| est_30 | T2 | T2 vs C2 | out_likely_use | full sample |  | ai_vs_no_ai |  | Table 8 | In t2, e2_drafter versus e2_c on out_likely_use, for full sample | p. 21 ✓ “Importantly, teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI, compared to when they did not” |
-| est_31 | T2 | T2 vs C2 | out_frustration | full sample |  | ai_vs_no_ai |  | Table 30 | In t2, e2_drafter versus e2_c on out_frustration, for full sample | p. 22 ✓ “Using GenAI to edit resulted in feeling less frustrated compared to the control” |
-| est_32 | T2 | T2 vs C2 | out_words | full sample |  | ai_vs_no_ai |  | Table 10 | In t2, e2_drafter versus e2_c on out_words, for full sample | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words” |
-| est_33 | T2 | T2 vs C2 | out_objectives | full sample |  | ai_vs_no_ai |  | Table 10 | In t2, e2_drafter versus e2_c on out_objectives, for full sample | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words” |
-| est_34 | T2 | T2 vs C3 | out_prod | full sample |  | ai_variant |  | Table 6, Table 20, Table 37, Figure 3 | In t2, e2_drafter versus e2_editor on out_prod, for full sample | p. 18 ✓ “teachers were similarly productive regardless of whether GenAI drafted or edited lesson plans” |
-| est_35 | T2 | T2 vs C3 | out_score | full sample |  | ai_variant |  | Table 6, Table 22, Table 23, Table 37, Figure 3 | In t2, e2_drafter versus e2_editor on out_score, for full sample | p. 18 ✓ “the two collaboration strategies produced similar average judge scores” |
-| est_36 | T2 | T2 vs C3 | out_time | full sample |  | ai_variant |  | Table 6, Table 24, Table 37, Figure 3 | In t2, e2_drafter versus e2_editor on out_time, for full sample | p. 18 ✓ “the two collaboration strategies produced similar average judge scores... and similar amount of time on task” |
-| est_37 | T2 | T2 vs C3 | out_control | full sample |  | ai_variant |  | Table 7, Table 25, Table 38, Figure 4 | In t2, e2_drafter versus e2_editor on out_control, for full sample | p. 20 ✓ “People experienced similar feelings of control between the two GenAI collaboration strategies” |
-| est_38 | T2 | T2 vs C3 | out_resp | full sample |  | ai_variant |  | Table 7, Table 26, Table 38, Figure 4 | In t2, e2_drafter versus e2_editor on out_resp, for full sample | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit” |
-| est_39 | T2 | T2 vs C3 | out_creat | full sample |  | ai_variant |  | Table 7, Table 27, Table 38, Figure 4 | In t2, e2_drafter versus e2_editor on out_creat, for full sample | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit” |
-| est_40 | T2 | T2 vs C3 | out_motivate | full sample |  | ai_variant |  | Table 8 | In t2, e2_drafter versus e2_editor on out_motivate, for full sample | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it” |
-| est_41 | T2 | T2 vs C3 | out_likely_use | full sample |  | ai_variant |  | Table 8 | In t2, e2_drafter versus e2_editor on out_likely_use, for full sample | p. 21 ✓ “Importantly, teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI, compared to when they did not” |
-| est_42 | T2 | T2 vs C3 | out_frustration | full sample |  | ai_variant |  | Table 30 | In t2, e2_drafter versus e2_editor on out_frustration, for full sample | p. 22 ✓ “People felt similarly frustrated with using GenAI to edit versus to draft” |
-| est_43 | T2 | T2 vs C3 | out_words | full sample |  | ai_variant |  | Table 10 | In t2, e2_drafter versus e2_editor on out_words, for full sample | p. 24 ✓ “the two strategies produced final lesson plans that were similar in length, controlling for all covariates” |
-| est_44 | T2 | T2 vs C3 | out_objectives | full sample |  | ai_variant |  | Table 10 | In t2, e2_drafter versus e2_editor on out_objectives, for full sample | p. 24 ✓ “∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001 to draft (versus to edit), the final lesson plan included 0.6 more learning objectives” |
-| est_45 | T2 | T2 vs C3 | out_delta_words | full sample |  | ai_variant |  | Table 10 | In t2, e2_drafter versus e2_editor on out_delta_words, for full sample | p. 25 ✓ “when GenAI edited the person’s draft, it added 185 more words, whereas when people edited the GenAI draft, they reduced the number of words by 80” |
-| est_46 | T2 | T2 vs C3 | out_cosine | full sample |  | ai_variant |  | Table 10 | In t2, e2_drafter versus e2_editor on out_cosine, for full sample | p. 25 ✓ “people edited GenAI drafts less than GenAI edited people’s drafts” |
-| est_47 | T2 | T2 vs C3 | out_delta_score | full sample |  | ai_variant |  | Table 10 | In t2, e2_drafter versus e2_editor on out_delta_score, for full sample | p. 25 ✓ “This led to less improvement in the average judge score from the initial plan to the final plan when GenAI was used to draft versus edit” |
-| est_48 | T2 | T2 vs C3 | out_pred_score | full sample |  | ai_variant |  | Table 36 | In t2, e2_drafter versus e2_editor on out_pred_score, for full sample | p. 25 ✓ “Thus, people overestimated the value that they added within the workflow when GenAI drafted” |
-| est_49 | T2 | T3 vs C3 | out_score | full sample |  | ai_variant |  | Table 34 | In t2, e2_retro versus e2_editor on out_score, for full sample | p. 28 ✓ “Judges scored teaching plans from the retrospective GenAI editor strategy similarly to those generated by using GenAI as an editor” |
-| est_50 | T2 | T3 vs C3 | out_words | full sample |  | ai_variant |  | Table 31 | In t2, e2_retro versus e2_editor on out_words, for full sample | p. 28 ✓ “there were no differences in average text length between GenAI editor and retrospective GenAI drafts” |
-| est_51 | T2 | T3 vs T2 | out_score | full sample |  | ai_variant |  | Table 34, Table 35 | In t2, e2_retro versus e2_drafter on out_score, for full sample | p. 28 ✓ “Judges scored teaching plans from the retrospective GenAI editor strategy similarly to those generated by using GenAI as an editor” |
-| est_52 | T2 | T2 vs C4 | out_score | full sample |  | human_ai_vs_ai |  |  | In t2, e2_drafter versus e2_ai_only on out_score, for full sample | p. 28 ✓ “The GenAI only strategy produced higher quality plans compared to using GenAI as a drafter” |
+| est_1 | T1 | T1 vs C | productivity_1 | full sample |  | ai_vs_ai |  | Table 2, Table 11, Table 18, Figure 1 | In Task 1, GenAI Drafter versus GenAI Editor on Productivity, for full sample. | p. 9 ✓ “It did not matter whether GenAI was used as a drafter (see Table 2), b = .08” |
+| est_2 | T1 | T1 vs C | avg_score_1 | full sample |  | ai_vs_ai |  | Table 2, Table 4, Table 12, Table 18, Figure 1 | In Task 1, GenAI Drafter versus GenAI Editor on Average Judge Score, for full sample. | p. 9 ✓ “average judge score was similar between the GenAI collaboration strategies (b = −.10, t(595) = −1.43” |
+| est_3 | T1 | T1 vs C | time_1 | full sample |  | ai_vs_ai |  | Table 2, Table 13, Table 18, Figure 1 | In Task 1, GenAI Drafter versus GenAI Editor on Total Time, for full sample. | p. 9 ✓ “using GenAI as a drafter decreased total time ( b = −.11, t(595) = −2.19” |
+| est_4 | T1 | T1 vs C | control_1 | full sample |  | ai_vs_ai |  | Table 3, Table 14, Table 19, Figure 2 | In Task 1, GenAI Drafter versus GenAI Editor on Control, for full sample. | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control” |
+| est_5 | T1 | T1 vs C | responsibility_1 | full sample |  | ai_vs_ai |  | Table 3, Table 15, Table 19, Figure 2 | In Task 1, GenAI Drafter versus GenAI Editor on Responsibility, for full sample. | p. 10 ✓ “responsibility (b = −7.74, t(595) = −3.80, p < .001” |
+| est_6 | T1 | T1 vs C | creativity_1 | full sample |  | ai_vs_ai |  | Table 3, Table 16, Table 19, Figure 2 | In Task 1, GenAI Drafter versus GenAI Editor on Creativity, for full sample. | p. 10 ✓ “creativity ( b = −17.11, t(595) = −8.58, p < . 001” |
+| est_7 | T1 | T1 vs C | words_1 | full sample |  | ai_vs_ai |  | Table 4 | In Task 1, GenAI Drafter versus GenAI Editor on Number of Words, for full sample. | p. 12 ✓ “Using GenAI as a drafter produced shorter final versions compared to using GenAI as an editor” |
+| est_8 | T1 | T1 vs C | delta_words_1 | full sample |  | ai_vs_ai |  | Table 4 | In Task 1, GenAI Drafter versus GenAI Editor on Delta Words, for full sample. | p. 12 ✓ “GenAI added more words when editing than people did” |
+| est_9 | T1 | T1 vs C | cosine_diff_1 | full sample |  | ai_vs_ai |  | Table 4 | In Task 1, GenAI Drafter versus GenAI Editor on Cosine Diff., for full sample. | p. 12 ✓ “the initial and final versions were more dissimilar when GenAI edited” |
+| est_10 | T1 | T1 vs C | delta_score_1 | full sample |  | ai_vs_ai |  | Table 4 | In Task 1, GenAI Drafter versus GenAI Editor on Delta Score, for full sample. | p. 12 ✓ “people’s edits did not improve the proposal’s average judge score as much as GenAI’s edits did” |
+| est_11 | T1 | T1 vs C | miscalibration_1 | full sample |  | ai_vs_ai |  | Table 17 | In Task 1, GenAI Drafter versus GenAI Editor on Miscalibration, for full sample. | p. 40 ✓ “Table 17 Independent Samples t-test Comparing the Productivity” |
+| est_12 | T2 | C3 vs C2 | productivity_2 | full sample |  | ai_vs_no_ai |  | Table 6, Table 20, Table 37, Figure 3 | In Task 2, GenAI Editor versus Control (No GenAI) on Productivity, for full sample. | p. 18 ✓ “people who used GenAI were more productive than those who did not use GenAI” |
+| est_13 | T2 | T2 vs C3 | productivity_2 | full sample |  | ai_vs_ai |  | Table 6, Table 20, Table 37, Figure 3 | In Task 2, GenAI Drafter versus GenAI Editor on Productivity, for full sample. | p. 18 ✓ “teachers were similarly productive regardless of whether GenAI drafted or edited lesson plans” |
+| est_14 | T2 | C3 vs C2 | avg_score_2 | full sample |  | ai_vs_no_ai |  | Table 6, Table 10, Table 22, Table 37, Figure 3 | In Task 2, GenAI Editor versus Control (No GenAI) on Average Judge Score, for full sample. | p. 18 ✓ “The productivity gain we found due to the presence of GenAI was driven by the increase in average judge score” |
+| est_15 | T2 | T2 vs C3 | avg_score_2 | full sample |  | ai_vs_ai |  | Table 6, Table 10, Table 22, Table 23, Table 37, Table 28, Figure 3, Figure 5 | In Task 2, GenAI Drafter versus GenAI Editor on Average Judge Score, for full sample. | p. 18 ✓ “the two collaboration strategies produced similar average judge scores (b = −.20” |
+| est_16 | T2 | C3 vs C2 | time_2 | full sample |  | ai_vs_no_ai |  | Table 6, Table 24, Table 37, Figure 3 | In Task 2, GenAI Editor versus Control (No GenAI) on Time On Task, for full sample. | p. 18 ✓ “teachers did not save time by using GenAI relative to not using it” |
+| est_17 | T2 | T2 vs C3 | time_2 | full sample |  | ai_vs_ai |  | Table 6, Table 24, Table 37, Figure 3 | In Task 2, GenAI Drafter versus GenAI Editor on Time On Task, for full sample. | p. 18 ✓ “similar amount of time on task ( b = −.03, t(686) = −.35” |
+| est_18 | T2 | C3 vs C2 | control_2 | full sample |  | ai_vs_no_ai |  | Table 7, Table 25, Table 38, Figure 4 | In Task 2, GenAI Editor versus Control (No GenAI) on Control, for full sample. | p. 20 ✓ “They experienced less control and responsibility when using GenAI” |
+| est_19 | T2 | T2 vs C3 | control_2 | full sample |  | ai_vs_ai |  | Table 7, Table 25, Table 38, Figure 4 | In Task 2, GenAI Drafter versus GenAI Editor on Control, for full sample. | p. 20 ✓ “People experienced similar feelings of control between the two GenAI collaboration strategies” |
+| est_20 | T2 | C3 vs C2 | responsibility_2 | full sample |  | ai_vs_no_ai |  | Table 7, Table 26, Table 38, Figure 4 | In Task 2, GenAI Editor versus Control (No GenAI) on Responsibility, for full sample. | p. 21 ✓ “GenAI Used ... Responsibility (2)” |
+| est_21 | T2 | T2 vs C3 | responsibility_2 | full sample |  | ai_vs_ai |  | Table 7, Table 26, Table 38, Figure 4 | In Task 2, GenAI Drafter versus GenAI Editor on Responsibility, for full sample. | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit” |
+| est_22 | T2 | C3 vs C2 | creativity_2 | full sample |  | ai_vs_no_ai |  | Table 7, Table 27, Table 38, Figure 4 | In Task 2, GenAI Editor versus Control (No GenAI) on Creativity, for full sample. | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity” |
+| est_23 | T2 | T2 vs C3 | creativity_2 | full sample |  | ai_vs_ai |  | Table 7, Table 27, Table 38, Figure 4 | In Task 2, GenAI Drafter versus GenAI Editor on Creativity, for full sample. | p. 20 ✓ “less responsible and creative when using GenAI to draft than edit” |
+| est_24 | T2 | C3 vs C2 | motivation_2 | full sample |  | ai_vs_no_ai |  | Table 8 | In Task 2, GenAI Editor versus Control (No GenAI) on Motivation to Use Strategy, for full sample. | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy” |
+| est_25 | T2 | T2 vs C3 | motivation_2 | full sample |  | ai_vs_ai |  | Table 8 | In Task 2, GenAI Drafter versus GenAI Editor on Motivation to Use Strategy, for full sample. | p. 21 ✓ “similarly motivated to continue using their assigned or chosen strategy in creating the plan” |
+| est_26 | T2 | C3 vs C2 | likelihood_use_2 | full sample |  | ai_vs_no_ai |  | Table 8 | In Task 2, GenAI Editor versus Control (No GenAI) on Likelihood of Using Lesson Plan, for full sample. | p. 21 ✓ “teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI” |
+| est_27 | T2 | T2 vs C3 | likelihood_use_2 | full sample |  | ai_vs_ai |  | Table 8 | In Task 2, GenAI Drafter versus GenAI Editor on Likelihood of Using Lesson Plan, for full sample. | p. 22 ✓ “GenAI Drafter ... Likelihood of Using Lesson Plan” |
+| est_28 | T2 | C3 vs C2 | frustration_2 | full sample |  | ai_vs_no_ai |  | Table 30 | In Task 2, GenAI Editor versus Control (No GenAI) on Frustration, for full sample. | p. 22 ✓ “Using GenAI to edit resulted in feeling less frustrated compared to the control” |
+| est_29 | T2 | T2 vs C3 | frustration_2 | full sample |  | ai_vs_ai |  | Table 30 | In Task 2, GenAI Drafter versus GenAI Editor on Frustration, for full sample. | p. 22 ✓ “People felt similarly frustrated with using GenAI to edit versus to draft” |
+| est_30 | T2 | C3 vs C2 | words_2 | full sample |  | ai_vs_no_ai |  | Table 10 | In Task 2, GenAI Editor versus Control (No GenAI) on Words, for full sample. | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words” |
+| est_31 | T2 | T2 vs C3 | words_2 | full sample |  | ai_vs_ai |  | Table 10 | In Task 2, GenAI Drafter versus GenAI Editor on Words, for full sample. | p. 24 ✓ “Despite different workflows, the two strategies produced final lesson plans that were similar in length” |
+| est_32 | T2 | C3 vs C2 | objectives_2 | full sample |  | ai_vs_no_ai |  | Table 10 | In Task 2, GenAI Editor versus Control (No GenAI) on Objectives, for full sample. | p. 24 ✓ “GenAI Used ... Objectives (2)” |
+| est_33 | T2 | T2 vs C3 | objectives_2 | full sample |  | ai_vs_ai |  | Table 10 | In Task 2, GenAI Drafter versus GenAI Editor on Objectives, for full sample. | p. 24 ✓ “∗p<0.05; ∗∗p<0.01; ∗∗∗p<0.001 to draft (versus to edit), the final lesson plan included 0.6 more learning objectives” |
+| est_34 | T2 | T2 vs C3 | delta_word_2 | full sample |  | ai_vs_ai |  | Table 10 | In Task 2, GenAI Drafter versus GenAI Editor on Delta Word, for full sample. | p. 25 ✓ “when GenAI edited the person’s draft, it added 185 more words, whereas when people edited the GenAI draft, they reduced the number of words by 80.” |
+| est_35 | T2 | T2 vs C3 | cosine_diff_2 | full sample |  | ai_vs_ai |  | Table 10 | In Task 2, GenAI Drafter versus GenAI Editor on Cosine Diff., for full sample. | p. 25 ✓ “people edited GenAI drafts less than GenAI edited people’s drafts” |
+| est_36 | T2 | T2 vs C3 | delta_score_2 | full sample |  | ai_vs_ai |  | Table 10 | In Task 2, GenAI Drafter versus GenAI Editor on Delta Avg. Judge Score, for full sample. | p. 25 ✓ “led to less improvement in the average judge score from the initial plan to the final plan when GenAI was used to draft versus edit” |
+| est_37 | T2 | C3 vs C2 | write_time_2 | full sample |  | ai_vs_no_ai |  | Table 29 | In Task 2, GenAI Editor versus Control (No GenAI) on Write Time, for full sample. | p. 45 ✓ “Independent Samples t-test Comparing the Write Time Between Conditions” |
+| est_38 | T2 | T2 vs C3 | miscalibration_2 | full sample |  | ai_vs_ai |  | Table 36 | In Task 2, GenAI Drafter versus GenAI Editor on Miscalibration, for full sample. | p. 25 ✓ “people overestimated the value that they added within the workflow when GenAI drafted” |
+| est_39 | T2 | T2 vs C3 | reputation_2 | full sample |  | ai_vs_ai |  |  | In Task 2, GenAI Drafter versus GenAI Editor on Reputational Concern, for full sample. | p. 22 ✓ “Proportion Z-test; difference =1.58, %Gen AI Drafter = 15.6%, %Gen AI Editor = 14.0 z(1) = .110” |
+| est_40 | T2 | T3 vs C4 | choice_2 | full sample |  | vs_benchmark |  |  | In Task 2, GenAI Choice versus Equal Probability Benchmark on Strategy Choice, for full sample. | p. 17 ✓ “only 38.3% chose to have GenAI edit (X2 = 49.95), suggesting a strong preference to use GenAI to draft.” |
+| est_41 | T2 | T4 vs C3 | avg_score_2 | full sample |  | ai_variant |  | Table 34, Table 35 | In Task 2, Retrospective GenAI Editor versus GenAI Editor on Average Judge Score, for full sample. | p. 28 ✓ “Judges scored teaching plans from the retrospective GenAI editor strategy similarly to those generated by using GenAI as an editor” |
+| est_42 | T2 | T4 vs T2 | avg_score_2 | full sample |  | ai_variant |  | Table 34, Table 35 | In Task 2, Retrospective GenAI Editor versus GenAI Drafter on Average Judge Score, for full sample. | p. 48 ✓ “Ret.Control-Drafter” |
+| est_43 | T2 | T4 vs C3 | words_2 | full sample |  | ai_variant |  | Table 31 | In Task 2, Retrospective GenAI Editor versus GenAI Editor on Words, for full sample. | p. 28 ✓ “no differences in average text length between GenAI editor and retrospective GenAI drafts” |
+| est_44 | T2 | T5 vs T2 | avg_score_2 | full sample |  | human_ai_vs_ai |  |  | In Task 2, GenAI Only versus GenAI Drafter on Average Judge Score, for full sample. | p. 28 ✓ “The GenAI only strategy produced higher quality plans compared to using GenAI as a drafter” |
+| est_45 | T2 | T2 vs C2 | productivity_2 | full sample |  | ai_vs_no_ai |  | Table 20 | In Task 2, GenAI Drafter versus Control (No GenAI) on Productivity, for full sample. | p. 42 ✓ “Independent Samples t-test Comparing the Productivity Between Conditions ... Control-Drafter” |
+| est_46 | T2 | T2 vs C2 | avg_score_2 | full sample |  | ai_vs_no_ai |  | Table 22 | In Task 2, GenAI Drafter versus Control (No GenAI) on Average Judge Score, for full sample. | p. 42 ✓ “Independent Samples t-test Comparing the Judge’s Score Between Conditions ... Control-Drafter” |
+| est_47 | T2 | T2 vs C2 | time_2 | full sample |  | ai_vs_no_ai |  | Table 24 | In Task 2, GenAI Drafter versus Control (No GenAI) on Time On Task, for full sample. | p. 42 ✓ “Independent Samples t-test Comparing the Time Between Conditions ... Control-Drafter” |
+| est_48 | T2 | T2 vs C2 | control_2 | full sample |  | ai_vs_no_ai |  | Table 25 | In Task 2, GenAI Drafter versus Control (No GenAI) on Control, for full sample. | p. 43 ✓ “Independent Samples t-test Comparing the Feelings of Control Between Conditions ... Control-Drafter” |
+| est_49 | T2 | T2 vs C2 | responsibility_2 | full sample |  | ai_vs_no_ai |  | Table 26 | In Task 2, GenAI Drafter versus Control (No GenAI) on Responsibility, for full sample. | p. 43 ✓ “Independent Samples t-test Comparing the Feelings of Responsibility Between Conditions ... Control-Drafter” |
+| est_50 | T2 | T2 vs C2 | creativity_2 | full sample |  | ai_vs_no_ai |  | Table 27 | In Task 2, GenAI Drafter versus Control (No GenAI) on Creativity, for full sample. | p. 43 ✓ “Independent Samples t-test Comparing the Feelings of Creativity Between Conditions ... Control-Drafter” |
+| est_51 | T2 | T2 vs C2 | frustration_2 | full sample |  | ai_vs_no_ai |  | Table 30 | In Task 2, GenAI Drafter versus Control (No GenAI) on Frustration, for full sample. | p. 46 ✓ “Independent Samples t-test Comparing the Feelings of Frustration with the Process Between Conditions ... Control-Drafter” |
+| est_52 | T2 | C3 vs C5 | avg_score_2 | full sample |  | pre_vs_post |  | Table 21, Table 32 | In Task 2, GenAI Editor versus GenAI Editor (Initial) on Average Judge Score, for full sample. | p. 42 ✓ “Paired Samples t-test Comparing the Judge’s Score in the Initial and Final Drafts ... GenAI Editor” |
+| est_53 | T2 | C3 vs C5 | clear_objectives_2 | full sample |  | pre_vs_post |  | Table 32 | In Task 2, GenAI Editor versus GenAI Editor (Initial) on Clear Objectives, for full sample. | p. 48 ✓ “Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts ... Clear Objectives” |
+| est_54 | T2 | C3 vs C5 | content_quality_2 | full sample |  | pre_vs_post |  | Table 32 | In Task 2, GenAI Editor versus GenAI Editor (Initial) on Content Quality, for full sample. | p. 48 ✓ “Content Quality” |
+| est_55 | T2 | C3 vs C5 | feasibility_2 | full sample |  | pre_vs_post |  | Table 32 | In Task 2, GenAI Editor versus GenAI Editor (Initial) on Feasibility, for full sample. | p. 48 ✓ “Feasibility” |
+| est_56 | T2 | C3 vs C5 | student_appeal_2 | full sample |  | pre_vs_post |  | Table 32 | In Task 2, GenAI Editor versus GenAI Editor (Initial) on Student Appeal, for full sample. | p. 48 ✓ “Student Appeal” |
+| est_57 | T2 | T2 vs C6 | avg_score_2 | full sample |  | pre_vs_post |  | Table 21 | In Task 2, GenAI Drafter versus GenAI Drafter (Initial) on Average Judge Score, for full sample. | p. 42 ✓ “Paired Samples t-test Comparing the Judge’s Score in the Initial and Final Drafts ... GenAI Drafter” |
+| est_58 | T2 | T4 vs C7 | avg_score_2 | full sample |  | pre_vs_post |  | Table 33 | In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Average Judge Score, for full sample. | p. 48 ✓ “Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts ... Avg. Judge Score” |
+| est_59 | T2 | T4 vs C7 | clear_objectives_2 | full sample |  | pre_vs_post |  | Table 33 | In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Clear Objectives, for full sample. | p. 48 ✓ “Clear Objectives” |
+| est_60 | T2 | T4 vs C7 | content_quality_2 | full sample |  | pre_vs_post |  | Table 33 | In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Content Quality, for full sample. | p. 48 ✓ “Content Quality” |
+| est_61 | T2 | T4 vs C7 | feasibility_2 | full sample |  | pre_vs_post |  | Table 33 | In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Feasibility, for full sample. | p. 48 ✓ “Feasibility” |
+| est_62 | T2 | T4 vs C7 | student_appeal_2 | full sample |  | pre_vs_post |  | Table 33 | In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Student Appeal, for full sample. | p. 48 ✓ “Student Appeal” |
+| est_63 | T2 | T2 vs C3 | avg_score_2 | full sample | Directly After AI Intervention | ai_vs_ai |  | Table 23 | In Task 2, GenAI Drafter versus GenAI Editor on Average Judge Score, at Directly After AI Intervention. | p. 42 ✓ “Independent Samples t-test Comparing the Judge’s Score Directly After AI Intervention” |
 
 ## b. The exhibits as printed
 
@@ -800,466 +833,631 @@ Figure without printed numbers
 
 ## c. The estimates mapped to the estimands
 
-### est_1 — In t1, e1_t versus e1_c on out_prod, for full sample
+### est_1 — In Task 1, GenAI Drafter versus GenAI Editor on Productivity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_main | main | Table 2, col Log(Productivity) (1), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | .08 | 0.08 | regression_coefficient | log points | 0.05 |  |  |  |  |  | p. 10 ✓ “\| GenAI Role - Drafter \| .08 \|” | p. 9 ✓ “It did not matter whether GenAI was used as a drafter (see Table 2), 𝑏 = .08, 𝑡 (595) = −1.34” |
+| est_1_main | main | Table 2, col Log(Productivity) (1), row GenAI Role - Drafter | OLS regression with covariates |  | -4.91 |  |  |  |  | 601 | .08 | 0.08 | regression_coefficient | log points | 0.05 |  |  |  |  |  | p. 10 ✓ “GenAI Role - Drafter \| .08 \| −.10 \| −.11∗ \|” | p. 9 ✓ “It did not matter whether GenAI was used as a drafter (see Table 2), 𝑏 = .08, 𝑡 (595) = −1.34, 𝑝 = .180” |
+| est_1_rob_ttest | robustness | Table 11, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | -4.91 |  |  | -4.81 |  |  | 0.11 | 0.11 | mean_difference | log points |  | [0.01, 0.21] | 0.04 | 0.04 | 2.09 |  | p. 38 ✓ “GPT Role Drafter-Editor \| 0.11 \| -4.81 \| -4.91 \| 2.09 \| 0.04 \| 598.12 \| [.01; .21] \| .17 \| .35 \|” |  |
+| est_1_rob_cohensd | robustness | Table 11, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | -4.91 |  |  | -4.81 |  |  | .17 | 0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 38 ✓ “GPT Role Drafter-Editor \| 0.11 \| -4.81 \| -4.91 \| 2.09 \| 0.04 \| 598.12 \| [.01; .21] \| .17 \| .35 \|” |  |
+| est_1_rob_words | robustness | Table 18, col Log(Productivity) (1), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | .07 | 0.07 | regression_coefficient | log points | 0.05 |  |  |  |  |  | p. 40 ✓ “GenAI Role - Drafter \| .07 \| −.05 \| −.09 \|” |  |
 
-*Why est_1_main is the main estimate:* Main table cited in text
+*Why est_1_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_2 — In t1, e1_t versus e1_c on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_main | main | Table 2, col Average Judge Score (2), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −.10 | -0.1 | regression_coefficient | scale points | 0.07 |  |  |  |  |  | p. 10 ✓ “\| GenAI Role - Drafter \| −.10 \|” | p. 9 ✓ “the average judge score was similar between the GenAI collaboration strategies (𝑏 = −.10, 𝑡 (595) = −1.43” |
-
-*Why est_2_main is the main estimate:* Main table cited in text
-
-### est_3 — In t1, e1_t versus e1_c on out_time, for full sample
+### est_2 — In Task 1, GenAI Drafter versus GenAI Editor on Average Judge Score, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_main | main | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −.11∗ | -0.11 | regression_coefficient | log points | 0.05 |  |  | ∗ |  |  | p. 10 ✓ “\| GenAI Role - Drafter \| −.11∗ \|” | p. 9 ✓ “using GenAI as a drafter decreased total time ( 𝑏 = −.11, 𝑡 (595) = −2.19” |
+| est_2_main | main | Table 2, col Average Judge Score (2), row GenAI Role - Drafter | OLS regression with covariates |  | 5.65 |  |  |  |  | 601 | −.10 | -0.1 | regression_coefficient | points | 0.07 |  |  |  |  |  | p. 10 ✓ “GenAI Role - Drafter \| .08 \| −.10 \| −.11∗ \|” | p. 9 ✓ “average judge score was similar between the GenAI collaboration strategies (𝑏 = −.10, 𝑡 (595) = −1.43, 𝑝 = 0.154” |
+| est_2_supp | supporting | Table 4, col Avg. Judge Score (5), row GenAI Role - Drafter | OLS regression controlling for # Words and Self Rating |  |  |  |  |  |  | 601 | .01 | 0.01 | regression_coefficient | points | 0.06 |  |  |  |  |  | p. 13 ✓ “GenAI Role - Drafter \| −17.42∗∗∗ \| −125.75∗∗∗ \| −.22∗∗∗ \| −.94∗∗∗ \| .01 \|” |  |
+| est_2_rob_ttest | robustness | Table 12, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 5.65 |  |  | 5.57 |  |  | -0.08 | -0.08 | mean_difference | points |  | [-0.21, 0.05] | 0.22 | .22 | -1.24 |  | p. 38 ✓ “GPT Role Drafter-Editor \| -0.08 \| 5.57 \| 5.65 \| -1.24 \| .22 \| 584.23 \| [−.21; .05] \| -.10 \| 5.25 \|” |  |
+| est_2_rob_cohensd | robustness | Table 12, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 5.65 |  |  | 5.57 |  |  | -.10 | -0.1 | standardized_difference | SDs |  |  |  |  |  |  | p. 38 ✓ “GPT Role Drafter-Editor \| -0.08 \| 5.57 \| 5.65 \| -1.24 \| .22 \| 584.23 \| [−.21; .05] \| -.10 \| 5.25 \|” |  |
+| est_2_rob_words | robustness | Table 18, col Avg. Judge’s Score (2), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | −.05 | -0.05 | regression_coefficient | points | 0.06 |  |  |  |  |  | p. 40 ✓ “GenAI Role - Drafter \| .07 \| −.05 \| −.09 \|” |  |
 
-*Why est_3_main is the main estimate:* Main table cited in text
+*Why est_2_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_4 — In t1, e1_t versus e1_c on out_control, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_main | main | Table 3, col Control (1), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −7.49∗∗∗ | -7.49 | regression_coefficient | scale points | 2.06 |  |  | ∗∗∗ |  |  | p. 11 ✓ “\| GenAI Role - Drafter \| −7.49∗∗∗ \|” | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control (see Table 3,𝑏 = −7.49” |
-
-*Why est_4_main is the main estimate:* Main table cited in text
-
-### est_5 — In t1, e1_t versus e1_c on out_resp, for full sample
+### est_3 — In Task 1, GenAI Drafter versus GenAI Editor on Total Time, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_main | main | Table 3, col Responsibility (2), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −7.74∗∗∗ | -7.74 | regression_coefficient | scale points | 2.04 |  |  | ∗∗∗ |  |  | p. 11 ✓ “\| GenAI Role - Drafter \| −7.74∗∗∗ \|” | p. 10 ✓ “responsibility (𝑏 = −7.74, 𝑡 (595) = −3.80” |
+| est_3_main | main | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter | OLS regression with covariates |  | 6.64 |  |  |  |  | 601 | −.11* | -0.11 | regression_coefficient | log points | 0.05 |  |  |  |  |  | p. 10 ✓ “GenAI Role - Drafter \| .08 \| −.10 \| −.11∗ \|” | p. 9 ✓ “Table 2 shows that using GenAI as a drafter decreased total time ( 𝑏 = −.11, 𝑡 (595) = −2.19, 𝑝 = .029” |
+| est_3_rob_ttest | robustness | Table 13, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 6.64 |  |  | 6.51 |  |  | -.13 | -0.13 | mean_difference | log points |  | [-0.23, -0.04] | 0.01 | 0.01 | -2.69 |  | p. 38 ✓ “GPT Role Drafter-Editor \| -.13 \| 6.51 \| 6.64 \| -2.69 \| 0.01 \| 598.81 \| [−.23; −.04] \| -.22 \| .33 \|” |  |
+| est_3_rob_cohensd | robustness | Table 13, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 6.64 |  |  | 6.51 |  |  | -.22 | -0.22 | standardized_difference | SDs |  |  |  |  |  |  | p. 38 ✓ “GPT Role Drafter-Editor \| -.13 \| 6.51 \| 6.64 \| -2.69 \| 0.01 \| 598.81 \| [−.23; −.04] \| -.22 \| .33 \|” |  |
+| est_3_rob_words | robustness | Table 18, col Log(Time) (3), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | −.09 | -0.09 | regression_coefficient | log points | 0.05 |  |  |  |  |  | p. 40 ✓ “GenAI Role - Drafter \| .07 \| −.05 \| −.09 \|” |  |
 
-*Why est_5_main is the main estimate:* Main table cited in text
+*Why est_3_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_6 — In t1, e1_t versus e1_c on out_creat, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_main | main | Table 3, col Creativity (3), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −17.11∗∗∗ | -17.11 | regression_coefficient | scale points | 1.99 |  |  | ∗∗∗ |  |  | p. 11 ✓ “GenAI Role - Drafter −7.49∗∗∗ −7.74∗∗∗ −17.11” | p. 10 ✓ “creativity ( 𝑏 = −17.11, 𝑡 (595) = −8.58” |
-
-*Why est_6_main is the main estimate:* Main table cited in text
-
-### est_7 — In t1, e1_t versus e1_c on out_words, for full sample
+### est_4 — In Task 1, GenAI Drafter versus GenAI Editor on Control, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_main | main | Table 4, col # Words (1), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −17.42∗∗∗ | -17.42 | regression_coefficient | count | 3.94 |  |  | ∗∗∗ |  |  | p. 13 ✓ “\| GenAI Role - Drafter \| −17.42∗∗∗ \|” | p. 12 ✓ “Using GenAI as a drafter produced shorter final versions... (Table 4(1), 𝑏 = −17.42, 𝑡 (595) = −4.43” |
+| est_4_main | main | Table 3, col Control (1), row GenAI Role - Drafter | OLS regression with covariates |  | 69.41 |  |  |  |  | 601 | −7.49*** | -7.49 | regression_coefficient | points | 2.06 |  |  |  |  |  | p. 11 ✓ “GenAI Role - Drafter \| −7.49∗∗∗ \| −7.74∗∗∗ \| −17.11∗∗∗ \|” | p. 9 ✓ “Using GenAI as a drafter rather than as an editor resulted in lower feelings of control (see Table 3,𝑏 = −7.49, 𝑡 (595) = −3.64, 𝑝 < .001” |
+| est_4_rob_ttest | robustness | Table 14, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 69.41 |  |  | 59.53 |  |  | -9.88 | -9.88 | mean_difference | points |  | [-14.08, -5.68] |  | <.01 | -4.62 |  | p. 39 ✓ “GPT Role Drafter-Editor \| -9.88 \| 59.53 \| 69.41 \| -4.62 \| <.01 \| 579.26 \| [−14.08; −5.68] \| -.38 \| .00046 \|” |  |
+| est_4_rob_cohensd | robustness | Table 14, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 69.41 |  |  | 59.53 |  |  | -.38 | -0.38 | standardized_difference | SDs |  |  |  |  |  |  | p. 39 ✓ “GPT Role Drafter-Editor \| -9.88 \| 59.53 \| 69.41 \| -4.62 \| <.01 \| 579.26 \| [−14.08; −5.68] \| -.38 \| .00046 \|” |  |
+| est_4_rob_words | robustness | Table 19, col Control (1), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | −7.07*** | -7.07 | regression_coefficient | points | 2.1 |  |  |  |  |  | p. 41 ✓ “GenAI Role - Drafter \| −7.07∗∗∗ \| −7.47∗∗∗ \| −16.59∗∗∗ \|” |  |
 
-*Why est_7_main is the main estimate:* Main table cited in text
+*Why est_4_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_8 — In t1, e1_t versus e1_c on out_delta_words, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_main | main | Table 4, col Δ Words (2), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −125.75∗∗∗ | -125.75 | regression_coefficient | count | 5.74 |  |  | ∗∗∗ |  |  | p. 13 ✓ “GenAI Role - Drafter −17.42∗∗∗ −125.75” | p. 12 ✓ “Furthermore, GenAI added more words when editing than people did (Table 4(2),𝑏 = −125.75, 𝑡 (595) = −21.91” |
-
-*Why est_8_main is the main estimate:* Main table cited in text
-
-### est_9 — In t1, e1_t versus e1_c on out_cosine, for full sample
+### est_5 — In Task 1, GenAI Drafter versus GenAI Editor on Responsibility, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_main | main | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −.22∗∗∗ | -0.22 | regression_coefficient | scale points | 0.01 |  |  | ∗∗∗ |  |  | p. 13 ✓ “\| GenAI Role - Drafter \| −.22∗∗∗ \|” | p. 12 ✓ “initial and final versions were more dissimilar2 when GenAI edited (Table 4(3),𝑏 = −.22, 𝑡 (595) = −17.53” |
+| est_5_main | main | Table 3, col Responsibility (2), row GenAI Role - Drafter | OLS regression with covariates |  | 62.63 |  |  |  |  | 601 | −7.74*** | -7.74 | regression_coefficient | points | 2.04 |  |  |  |  |  | p. 11 ✓ “GenAI Role - Drafter \| −7.49∗∗∗ \| −7.74∗∗∗ \| −17.11∗∗∗ \|” | p. 10 ✓ “responsibility (𝑏 = −7.74, 𝑡 (595) = −3.80, 𝑝 < .001” |
+| est_5_rob_ttest | robustness | Table 15, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 62.63 |  |  | 51.59 |  |  | -11.04 | -11.04 | mean_difference | points |  | [-15.32, -6.77] |  | < .01 | -5.07 |  | p. 39 ✓ “GPT Role Drafter-Editor \| -11.04 \| 51.59 \| 62.63 \| -5.07 \| < .01 \| 584.93 \| [−15.32; −6.77] \| -.42 \| 5.81𝑒−5 \|” |  |
+| est_5_rob_cohensd | robustness | Table 15, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 62.63 |  |  | 51.59 |  |  | -.42 | -0.42 | standardized_difference | SDs |  |  |  |  |  |  | p. 39 ✓ “GPT Role Drafter-Editor \| -11.04 \| 51.59 \| 62.63 \| -5.07 \| < .01 \| 584.93 \| [−15.32; −6.77] \| -.42 \| 5.81𝑒−5 \|” |  |
+| est_5_rob_words | robustness | Table 19, col Responsibility (2), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | −7.47*** | -7.47 | regression_coefficient | points | 2.11 |  |  |  |  |  | p. 41 ✓ “GenAI Role - Drafter \| −7.07∗∗∗ \| −7.47∗∗∗ \| −16.59∗∗∗ \|” |  |
 
-*Why est_9_main is the main estimate:* Main table cited in text
+*Why est_5_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_10 — In t1, e1_t versus e1_c on out_delta_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10_main | main | Table 4, col Δ Score (4), row GenAI Role - Drafter | OLS regression with controls |  |  |  |  |  |  | 601 | −.94∗∗∗ | -0.94 | regression_coefficient | scale points | 0.1 |  |  | ∗∗∗ |  |  | p. 13 ✓ “\| GenAI Role - Drafter \| −.94∗∗∗ \|” | p. 12 ✓ “people’s edits did not improve the proposal’s average judge score as much as GenAI’s edits did (Table 4(4),𝑏 = −.94” |
-
-*Why est_10_main is the main estimate:* Main table cited in text
-
-### est_11 — In t2, e2_editor versus e2_c on out_prod, for full sample
+### est_6 — In Task 1, GenAI Drafter versus GenAI Editor on Creativity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11_main | main | Table 6, col log(Productivity) (1), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 689 | .22∗ | 0.22 | regression_coefficient | log points | 0.09 |  |  | ∗ |  |  | p. 19 ✓ “\| GenAI Used \| .22∗ \|” | p. 18 ✓ “As predicted, people who used GenAI were more productive than those who did not use GenAI (Table 6(1), 𝑏 = .22” |
+| est_6_main | main | Table 3, col Creativity (3), row GenAI Role - Drafter | OLS regression with covariates |  | 69.64 |  |  |  |  | 601 | −17.11*** | -17.11 | regression_coefficient | points | 1.99 |  |  |  |  |  | p. 11 ✓ “GenAI Role - Drafter \| −7.49∗∗∗ \| −7.74∗∗∗ \| −17.11∗∗∗ \|” | p. 10 ✓ “creativity ( 𝑏 = −17.11, 𝑡 (595) = −8.58, 𝑝 < . 001” |
+| est_6_rob_ttest | robustness | Table 16, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 69.64 |  |  | 49.16 |  |  | -20.48 | -20.48 | mean_difference | points |  | [-24.67, -16.29] |  | <.01 | -9.60 |  | p. 39 ✓ “GPT Role Drafter-Editor \| -20.48 \| 49.16 \| 69.64 \| -9.60 \| <.01 \| 558.64 \| [−24.67; −16.29] \| -.81 \| 1.38𝑒−17 \|” |  |
+| est_6_rob_cohensd | robustness | Table 16, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 69.64 |  |  | 49.16 |  |  | -.81 | -0.81 | standardized_difference | SDs |  |  |  |  |  |  | p. 39 ✓ “GPT Role Drafter-Editor \| -20.48 \| 49.16 \| 69.64 \| -9.60 \| <.01 \| 558.64 \| [−24.67; −16.29] \| -.81 \| 1.38𝑒−17 \|” |  |
+| est_6_rob_words | robustness | Table 19, col Creativity (3), row GenAI Role - Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 574 | −16.59*** | -16.59 | regression_coefficient | points | 2.04 |  |  |  |  |  | p. 41 ✓ “GenAI Role - Drafter \| −7.07∗∗∗ \| −7.47∗∗∗ \| −16.59∗∗∗ \|” |  |
 
-*Why est_11_main is the main estimate:* Main table cited in text
+*Why est_6_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_12 — In t2, e2_editor versus e2_c on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12_main | main | Table 6, col Average Judge Score (2), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 689 | .62∗∗∗ | 0.62 | regression_coefficient | scale points | 0.11 |  |  | ∗∗∗ |  |  | p. 19 ✓ “\| GenAI Used \| .62∗∗∗ \|” | p. 18 ✓ “driven by the increase in average judge score (Table 6(2), 𝑏 = .62, 𝑡 (680) = 5.70” |
-
-*Why est_12_main is the main estimate:* Main table cited in text
-
-### est_13 — In t2, e2_editor versus e2_c on out_time, for full sample
+### est_7 — In Task 1, GenAI Drafter versus GenAI Editor on Number of Words, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13_main | main | Table 6, col log(Time On Task) (3), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −.09 | -0.09 | regression_coefficient | log points | 0.08 |  |  |  |  |  | p. 19 ✓ “\| GenAI Used \| −.09 \|” | p. 18 ✓ “teachers did not save time by using GenAI relative to not using it (Table 6(3), 𝑏 = −.09” |
+| est_7_main | main | Table 4, col # Words (1), row GenAI Role - Drafter | OLS regression with covariates |  |  |  |  |  |  | 601 | −17.42*** | -17.42 | regression_coefficient | count | 3.94 |  |  |  |  |  | p. 13 ✓ “GenAI Role - Drafter \| −17.42∗∗∗ \| −125.75∗∗∗ \| −.22∗∗∗ \| −.94∗∗∗ \| .01 \|” | p. 12 ✓ “Using GenAI as a drafter produced shorter final versions compared to using GenAI as an editor, controlling for comfort with writing, task difficulty and experience with GenAI (Table 4(1), 𝑏 = −17.42, 𝑡 (595) = −4.43, 𝑝 < . 001” |
 
-*Why est_13_main is the main estimate:* Main table cited in text
+*Why est_7_main is the main estimate:* Only estimate for this outcome
 
-### est_14 — In t2, e2_editor versus e2_c on out_control, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14_main | main | Table 7, col Control (1), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −10.73∗∗∗ | -10.73 | regression_coefficient | scale points | 1.68 |  |  | ∗∗∗ |  |  | p. 21 ✓ “\| GenAI Used \| −10.73∗∗∗ \|” | p. 20 ✓ “They experienced less control and responsibility when using GenAI (see Table 7, 𝑏 = −10.73” |
-
-*Why est_14_main is the main estimate:* Main table cited in text
-
-### est_15 — In t2, e2_editor versus e2_c on out_resp, for full sample
+### est_8 — In Task 1, GenAI Drafter versus GenAI Editor on Delta Words, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15_main | main | Table 7, col Responsibility (2), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −10.13∗∗∗ | -10.13 | regression_coefficient | scale points | 1.89 |  |  | ∗∗∗ |  |  | p. 21 ✓ “\| GenAI Used \| −10.13∗∗∗ \|” | p. 20 ✓ “and 𝑏 = −10.13, 𝑡 (686) = −5.37, 𝑝 < . 001; 𝛽 = −0.23, respectively” |
+| est_8_main | main | Table 4, col Δ Words (2), row GenAI Role - Drafter | OLS regression with covariates |  |  |  |  |  |  | 601 | −125.75*** | -125.75 | regression_coefficient | count | 5.74 |  |  |  |  |  | p. 13 ✓ “GenAI Role - Drafter \| −17.42∗∗∗ \| −125.75∗∗∗ \| −.22∗∗∗ \| −.94∗∗∗ \| .01 \|” | p. 12 ✓ “Furthermore, GenAI added more words when editing than people did (Table 4(2),𝑏 = −125.75, 𝑡 (595) = −21.91, 𝑝 < .001” |
 
-*Why est_15_main is the main estimate:* Main table cited in text
+*Why est_8_main is the main estimate:* Only estimate for this outcome
 
-### est_16 — In t2, e2_editor versus e2_c on out_creat, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16_main | main | Table 7, col Creativity (3), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −3.21 | -3.21 | regression_coefficient | scale points | 2.05 |  |  |  |  |  | p. 21 ✓ “\| GenAI Used \| −3.21 \|” | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity (𝑏 = −3.21” |
-
-*Why est_16_main is the main estimate:* Main table cited in text
-
-### est_17 — In t2, e2_editor versus e2_c on out_motivate, for full sample
+### est_9 — In Task 1, GenAI Drafter versus GenAI Editor on Cosine Diff., for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17_main | main | Table 8, col Motivation to Use Strategy, row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −.57 | -0.57 | regression_coefficient | scale points | 1.77 |  |  |  |  |  | p. 22 ✓ “\| GenAI Used \| −.57 \|” | p. 21 ✓ “regardless of whether they used GenAI or how they used it (see Table 8,𝑏 = −.57” |
+| est_9_main | main | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter | OLS regression with covariates |  |  |  |  |  |  | 601 | −.22*** | -0.22 | regression_coefficient | index | 0.01 |  |  |  |  |  | p. 13 ✓ “GenAI Role - Drafter \| −17.42∗∗∗ \| −125.75∗∗∗ \| −.22∗∗∗ \| −.94∗∗∗ \| .01 \|” | p. 12 ✓ “and the initial and final versions were more dissimilar2 when GenAI edited (Table 4(3),𝑏 = −.22, 𝑡 (595) = −17.53, 𝑝 < .001” |
 
-*Why est_17_main is the main estimate:* Main table cited in text
+*Why est_9_main is the main estimate:* Only estimate for this outcome
 
-### est_18 — In t2, e2_editor versus e2_c on out_likely_use, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18_main | main | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | −3.92∗ | -3.92 | regression_coefficient | scale points | 1.85 |  |  | ∗ |  |  | p. 22 ✓ “\| GenAI Used \| −3.92∗ \|” | p. 21 ✓ “less likely to use their lesson plan in the classroom when they used GenAI” |
-
-*Why est_18_main is the main estimate:* Main table cited in text
-
-### est_19 — In t2, e2_editor versus e2_c on out_frustration, for full sample
+### est_10 — In Task 1, GenAI Drafter versus GenAI Editor on Delta Score, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19_main | main | Table 30, col Difference, row Control-Editor | Independent samples t-test |  |  |  |  |  |  |  | 5.24 | 5.24 | mean_difference | scale points |  | [0.45, 10.02] | 0.03 | .03 | 2.15 |  | p. 46 ✓ “\| Control-Editor \| 5.24 \| 24.60 \| 19.36 \| 2.15 \| .03 \|” | p. 22 ✓ “Using GenAI to edit resulted in feeling less frustrated compared to the control (difference = 5.24” |
+| est_10_main | main | Table 4, col Δ Score (4), row GenAI Role - Drafter | OLS regression with covariates |  |  |  |  |  |  | 601 | −.94*** | -0.94 | regression_coefficient | points | 0.1 |  |  |  |  |  | p. 13 ✓ “GenAI Role - Drafter \| −17.42∗∗∗ \| −125.75∗∗∗ \| −.22∗∗∗ \| −.94∗∗∗ \| .01 \|” | p. 12 ✓ “people’s edits did not improve the proposal’s average judge score as much as GenAI’s edits did (Table 4(4),𝑏 = −.94, 𝑡 (596) = 9.84, 𝑝 < .001” |
 
-*Why est_19_main is the main estimate:* Exhibits matched with text
+*Why est_10_main is the main estimate:* Only estimate for this outcome
 
-### est_20 — In t2, e2_editor versus e2_c on out_words, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20_main | main | Table 10, col # Words (1), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 694 | 206.55∗∗∗ | 206.55 | regression_coefficient | count | 15.77 |  |  | ∗∗∗ |  |  | p. 24 ✓ “\| GenAI Used \| 206.55∗∗∗ \|” | p. 23 ✓ “those using GenAI (regardless of strategy) produced lesson plans with 206 more words (see Table 10(1), 𝑏 = 206.55” |
-
-*Why est_20_main is the main estimate:* Main table cited in text
-
-### est_21 — In t2, e2_editor versus e2_c on out_objectives, for full sample
+### est_11 — In Task 1, GenAI Drafter versus GenAI Editor on Miscalibration, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21_main | main | Table 10, col Objectives (2), row GenAI Used | OLS regression with controls |  |  |  |  |  |  | 683 | .20 | 0.2 | regression_coefficient | count | 0.12 |  |  |  |  |  | p. 24 ✓ “\| GenAI Used \| .20 \|” |  |
+| est_11_main | main | Table 17, col Difference, row GPT Role Drafter-Editor | Independent samples t-test |  | 0.38 |  |  | 0.53 |  |  | .14 | 0.14 | mean_difference | points |  | [-0.17, 0.45] | 0.36 | .36 | .91 |  | p. 40 ✓ “GPT Role Drafter-Editor \| .14 \| .53 \| .38 \| .91 \| .36 \| 593.60 \| [−.17; .45] \| .08 \| 7.31 \|” |  |
+| est_11_main_cohensd | main | Table 17, col Cohen’s D, row GPT Role Drafter-Editor | Standardized difference |  | 0.38 |  |  | 0.53 |  |  | .08 | 0.08 | standardized_difference | SDs |  |  |  |  |  |  | p. 40 ✓ “GPT Role Drafter-Editor \| .14 \| .53 \| .38 \| .91 \| .36 \| 593.60 \| [−.17; .45] \| .08 \| 7.31 \|” |  |
 
-*Why est_21_main is the main estimate:* First column of preferred table for this outcome
+*Why est_11_main is the main estimate:* Only independent estimate for this outcome
 
-### est_22 — In t2, e2_editor versus e2_c on out_write_time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22_main | main | Table 29, col Difference, row Control-Editor | Independent samples t-test |  |  |  |  |  |  |  | 0.41 | 0.41 | mean_difference | minutes |  | [0.23, 0.59] |  | <.01 | 4.38 |  | p. 45 ✓ “\| Control-Editor \| 0.41 \|” |  |
-
-*Why est_22_main is the main estimate:* Only table for this outcome
-
-### est_23 — In t2, e2_drafter versus e2_c on out_prod, for full sample
+### est_12 — In Task 2, GenAI Editor versus Control (No GenAI) on Productivity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_23_main | main | Table 20, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | -0.22 | -0.22 | mean_difference | ratio |  | [-0.37, -0.07] |  | <.01 | -2.82 |  | p. 42 ✓ “\| Control-Drafter \| -0.22 \|” |  |
+| est_12_main | main | Table 6, col log(Productivity) (1), row GenAI Used | OLS regression with covariates |  | -4.14 |  |  |  |  | 689 | .22* | 0.22 | regression_coefficient | log points | 0.09 |  |  |  |  |  | p. 19 ✓ “GenAI Used \| .22∗ \| .62∗∗∗ \| −.09 \|” | p. 18 ✓ “As predicted, people who used GenAI were more productive than those who did not use GenAI (Table 6(1), 𝑏 = .22, 𝑡 (681) = 2.49, 𝑝 = 0.013” |
+| est_12_rob_ttest | robustness | Table 20, col Difference, row Control-Editor | Independent samples t-test |  | -4.14 |  |  | -3.87 |  |  | -0.27 | -0.27 | mean_difference | log points |  | [-0.44, -0.1] |  | <.01 | -3.13 |  | p. 42 ✓ “Control-Editor \| -0.27 \| -4.14 \| -3.87 \| -3.13 \| <.01 \| 385.43 \| [−.44; −.10] \| -.32 \| .09 \|” |  |
+| est_12_rob_cohensd | robustness | Table 20, col Cohen’s D, row Control-Editor | Standardized difference |  | -4.14 |  |  | -3.87 |  |  | -.32 | -0.32 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Control-Editor \| -0.27 \| -4.14 \| -3.87 \| -3.13 \| <.01 \| 385.43 \| [−.44; −.10] \| -.32 \| .09 \|” |  |
+| est_12_rob_words | robustness | Table 37, col Log(Productivity) (1), row AI Used | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 653 | .21* | 0.21 | regression_coefficient | log points | 0.09 |  |  |  |  |  | p. 51 ✓ “AI Used \| .21∗ \| .69∗∗∗ \| −.07 \|” |  |
 
-*Why est_23_main is the main estimate:* Table showing contrast for this outcome
+*Why est_12_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_24 — In t2, e2_drafter versus e2_c on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_24_main | main | Table 22, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | -.44 | -0.44 | mean_difference | scale points |  | [-0.64, -0.24] |  | <.01 | -4.33 |  | p. 42 ✓ “\| Control-Drafter \| -.44 \|” |  |
-
-*Why est_24_main is the main estimate:* Table showing contrast for this outcome
-
-### est_25 — In t2, e2_drafter versus e2_c on out_time, for full sample
+### est_13 — In Task 2, GenAI Drafter versus GenAI Editor on Productivity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_25_main | main | Table 24, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 0.15 | 0.15 | mean_difference | minutes |  | [0.0, 0.29] | 0.04 | .04 | 2.02 |  | p. 42 ✓ “\| Control-Drafter \| 0.15 \|” |  |
+| est_13_main | main | Table 6, col log(Productivity) (1), row GenAI Drafter | OLS regression with covariates |  | -3.87 |  |  |  |  | 689 | −.04 | -0.04 | regression_coefficient | log points | 0.08 |  |  |  |  |  | p. 19 ✓ “GenAI Drafter \| −.04 \| −.20 \| −.03 \|” | p. 18 ✓ “teachers were similarly productive regardless of whether GenAI drafted or edited lesson plans ( 𝑏 = −.04, 𝑡 (681) = −.42, 𝑝 = .673” |
+| est_13_rob_ttest | robustness | Table 20, col Difference, row Drafter-Editor | Independent samples t-test |  | -3.87 |  |  | -3.92 |  |  | -0.05 | -0.05 | mean_difference | log points |  | [-0.21, 0.11] | 0.52 | 0.52 | -0.65 |  | p. 42 ✓ “Drafter-Editor \| -0.05 \| -3.92 \| -3.87 \| -0.65 \| 0.52 \| 377.50 \| [−.21; .11] \| -.23 \| 7.71 \|” |  |
+| est_13_rob_cohensd | robustness | Table 20, col Cohen’s D, row Drafter-Editor | Standardized difference |  | -3.87 |  |  | -3.92 |  |  | -.23 | -0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Drafter-Editor \| -0.05 \| -3.92 \| -3.87 \| -0.65 \| 0.52 \| 377.50 \| [−.21; .11] \| -.23 \| 7.71 \|” |  |
+| est_13_rob_words | robustness | Table 37, col Log(Productivity) (1), row GenAI Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 653 | .02 | 0.02 | regression_coefficient | log points | 0.08 |  |  |  |  |  | p. 51 ✓ “GenAI Drafter \| .02 \| −.09 \| −.05 \|” |  |
 
-*Why est_25_main is the main estimate:* Table showing contrast for this outcome
+*Why est_13_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_26 — In t2, e2_drafter versus e2_c on out_control, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_26_main | main | Table 25, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 11.34 | 11.34 | mean_difference | scale points |  | [8.37, 14.3] |  | <.01 | 7.51 |  | p. 43 ✓ “\| Control-Drafter \| 11.34 \|” |  |
-
-*Why est_26_main is the main estimate:* Table showing contrast for this outcome
-
-### est_27 — In t2, e2_drafter versus e2_c on out_resp, for full sample
+### est_14 — In Task 2, GenAI Editor versus Control (No GenAI) on Average Judge Score, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_27_main | main | Table 26, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 17.29 | 17.29 | mean_difference | scale points |  | [14.01, 20.56] |  | <.01 | 10.37 |  | p. 43 ✓ “\| Control-Drafter \| 17.29 \|” |  |
+| est_14_main | main | Table 6, col Average Judge Score (2), row GenAI Used | OLS regression with covariates |  | 5.42 |  |  |  |  | 689 | .62*** | 0.62 | regression_coefficient | points | 0.11 |  |  |  |  |  | p. 19 ✓ “GenAI Used \| .22∗ \| .62∗∗∗ \| −.09 \|” | p. 18 ✓ “The productivity gain we found due to the presence of GenAI was driven by the increase in average judge score (Table 6(2), 𝑏 = .62, 𝑡 (680) = 5.70, 𝑝 < . 001” |
+| est_14_supp | supporting | Table 10, col Avg. Judge Score (6), row GenAI Used | OLS regression controlling for # Words and Objectives |  |  |  |  |  |  | 678 | .06 | 0.06 | regression_coefficient | points | 0.11 |  |  |  |  |  | p. 24 ✓ “GenAI Used \| 206.55∗∗∗ \| .20 \|  \|  \|  \| .06 \|” |  |
+| est_14_rob_ttest | robustness | Table 22, col Difference, row Control-Editor | Independent samples t-test |  | 5.42 |  |  | 6.09 |  |  | -.67 | -0.67 | mean_difference | points |  | [-0.86, -0.49] |  | <.01 | -7.10 |  | p. 42 ✓ “Control-Editor \| -.67 \| 5.42 \| 6.09 \| -7.10 \| <.01 \| 405.43 \| [−.86; −.49] \| -.70 \| 3.90𝑒−9 \|” |  |
+| est_14_rob_cohensd | robustness | Table 22, col Cohen’s D, row Control-Editor | Standardized difference |  | 5.42 |  |  | 6.09 |  |  | -.70 | -0.7 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Control-Editor \| -.67 \| 5.42 \| 6.09 \| -7.10 \| <.01 \| 405.43 \| [−.86; −.49] \| -.70 \| 3.90𝑒−9 \|” |  |
+| est_14_rob_words | robustness | Table 37, col Avg. Judge’s Score (2), row AI Used | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 653 | .69*** | 0.69 | regression_coefficient | points | 0.1 |  |  |  |  |  | p. 51 ✓ “AI Used \| .21∗ \| .69∗∗∗ \| −.07 \|” |  |
 
-*Why est_27_main is the main estimate:* Table showing contrast for this outcome
+*Why est_14_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_28 — In t2, e2_drafter versus e2_c on out_creat, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_28_main | main | Table 27, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 119.63 | 119.63 | mean_difference | scale points |  | [16.03, 23.22] | 0.0 | 0.00 | 10.72 |  | p. 43 ✓ “\| Control-Drafter \| 119.63 \|” |  |
-
-*Why est_28_main is the main estimate:* Table showing contrast for this outcome
-
-### est_29 — In t2, e2_drafter versus e2_c on out_motivate, for full sample
-
-*No estimate mapped.*
-
-### est_30 — In t2, e2_drafter versus e2_c on out_likely_use, for full sample
-
-*No estimate mapped.*
-
-### est_31 — In t2, e2_drafter versus e2_c on out_frustration, for full sample
+### est_15 — In Task 2, GenAI Drafter versus GenAI Editor on Average Judge Score, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_31_main | main | Table 30, col Difference, row Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 4.23 | 4.23 | mean_difference | scale points |  | [-0.05, 8.5] | 0.05 | .05 | 1.94 |  | p. 46 ✓ “\| Control-Drafter \| 4.23 \|” |  |
+| est_15_main | main | Table 6, col Average Judge Score (2), row GenAI Drafter | OLS regression with covariates |  | 6.09 |  |  |  |  | 689 | −.20 | -0.2 | regression_coefficient | points | 0.1 |  |  |  |  |  | p. 19 ✓ “GenAI Drafter \| −.04 \| −.20 \| −.03 \|” | p. 18 ✓ “unexpectedly, the two collaboration strategies produced similar average judge scores (𝑏 = −.20, 𝑡 (681) = −1.93, 𝑝 = 0.053” |
+| est_15_supp | supporting | Table 10, col Avg. Judge Score (6), row GenAI Drafter | OLS regression controlling for # Words and Objectives |  |  |  |  |  |  | 678 | −.14 | -0.14 | regression_coefficient | points | 0.1 |  |  |  |  |  | p. 24 ✓ “GenAI Drafter \| −26.11 \| .59∗∗∗ \| −262.74∗∗∗ \| −.18∗∗∗ \| −1.02∗∗∗ \| −.14 \|” |  |
+| est_15_rob_ttest | robustness | Table 22, col Difference, row Drafter-Editor | Independent samples t-test |  | 6.09 |  |  | 5.86 |  |  | -.23 | -0.23 | mean_difference | points |  | [-0.42, -0.05] | 0.01 | .01 | -2.46 |  | p. 42 ✓ “Drafter-Editor \| -.23 \| 5.86 \| 6.09 \| -2.46 \| .01 \| 458.09 \| [−.42; −.05] \| -.23 \| .809 \|” |  |
+| est_15_rob_cohensd | robustness | Table 22, col Cohen’s D, row Drafter-Editor | Standardized difference |  | 6.09 |  |  | 5.86 |  |  | -.23 | -0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Drafter-Editor \| -.23 \| 5.86 \| 6.09 \| -2.46 \| .01 \| 458.09 \| [−.42; −.05] \| -.23 \| .809 \|” |  |
+| est_15_rob_words | robustness | Table 37, col Avg. Judge’s Score (2), row GenAI Drafter | OLS regression with controls, middle 95% of word count |  |  |  |  |  |  | 653 | −.09 | -0.09 | regression_coefficient | points | 0.1 |  |  |  |  |  | p. 51 ✓ “GenAI Drafter \| .02 \| −.09 \| −.05 \|” |  |
 
-*Why est_31_main is the main estimate:* Table showing contrast for this outcome
+*Why est_15_main is the main estimate:* Primary OLS regression table in the main text.
 
-### est_32 — In t2, e2_drafter versus e2_c on out_words, for full sample
-
-*No estimate mapped.*
-
-### est_33 — In t2, e2_drafter versus e2_c on out_objectives, for full sample
-
-*No estimate mapped.*
-
-### est_34 — In t2, e2_drafter versus e2_editor on out_prod, for full sample
+### est_16 — In Task 2, GenAI Editor versus Control (No GenAI) on Time On Task, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_34_main | main | Table 6, col log(Productivity) (1), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 689 | −.04 | -0.04 | regression_coefficient | log points | 0.08 |  |  |  |  |  | p. 19 ✓ “\| GenAI Drafter \| −.04 \|” |  |
+| est_16_main | main | Table 6, col log(Time On Task) (3), row GenAI Used | OLS with covariates |  | 5.8 |  |  |  |  | 694 | −.09 | -0.09 | regression_coefficient | log-minutes | 0.08 |  | 0.295 |  | t = -1.05 |  | p. 19 ✓ “Table 6 — Exp. 2: OLS Regression Predicting Productivity” | p. 18 ✓ “Counter to our prediction, teachers did not save time by using GenAI relative to not using it (Table 6(3), 𝑏 = −.09, 𝑡 (686) = −1.05, 𝑝 = .295; 𝛽 = −.05).” |
+| est_16_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.05 | -0.05 | standardized_difference | SDs |  |  |  |  |  |  | p. 18 ✓ “Counter to our prediction, teachers did not save time by using GenAI relative to not using it (Table 6(3), 𝑏 = −.09, 𝑡 (686) = −1.05, 𝑝 = .295; 𝛽 = −.05).” |  |
+| est_16_ttest | robustness | Table 24, col Difference, row Control-Editor | Independent samples t-test |  | 5.8 |  |  | 5.67 |  |  | .13 | 0.13 | mean_difference | log-minutes |  | [-0.03, 0.29] | 0.12 |  | t = 1.55 |  | p. 42 ✓ “Table 24 — Independent Samples t-test Comparing the Time Between Conditions” |  |
+| est_16_ttest_std | supporting | Table 24, col Cohen’s D, row Control-Editor | Independent samples t-test (standardized) |  | 5.8 |  |  | 5.67 |  |  | -.70 | -0.7 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Table 24 — Independent Samples t-test Comparing the Time Between Conditions” |  |
+| est_16_rob | robustness | Table 37, col Log(Time On Task) (3), row AI Used | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −.07 | -0.07 | regression_coefficient | log-minutes | 0.08 |  |  |  |  |  | p. 51 ✓ “Table 37 — OLS Regression Predicting Productivity - Robustness Check 1” |  |
 
-*Why est_34_main is the main estimate:* Main table for this contrast
+*Why est_16_main is the main estimate:* main text table with preferred specification
 
-### est_35 — In t2, e2_drafter versus e2_editor on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_35_main | main | Table 6, col Average Judge Score (2), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 689 | −.20 | -0.2 | regression_coefficient | scale points | 0.1 |  |  |  |  |  | p. 19 ✓ “\| GenAI Drafter \| −.20 \|” |  |
-
-*Why est_35_main is the main estimate:* Main table for this contrast
-
-### est_36 — In t2, e2_drafter versus e2_editor on out_time, for full sample
+### est_17 — In Task 2, GenAI Drafter versus GenAI Editor on Time On Task, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_36_main | main | Table 6, col log(Time On Task) (3), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −.03 | -0.03 | regression_coefficient | log points | 0.08 |  |  |  |  |  | p. 19 ✓ “\| GenAI Drafter \| −.03 \|” |  |
+| est_17_main | main | Table 6, col log(Time On Task) (3), row GenAI Drafter | OLS with covariates |  | 5.67 |  |  |  |  | 694 | −.03 | -0.03 | regression_coefficient | log-minutes | 0.08 |  | 0.725 |  | t = -.35 |  | p. 19 ✓ “Table 6 — Exp. 2: OLS Regression Predicting Productivity” | p. 18 ✓ “the two collaboration strategies produced similar average judge scores... and similar amount of time on task ( 𝑏 = −.03, 𝑡 (686) = −.35, 𝑝 = .725; 𝛽 = −0.02, 𝐵𝐹01 = 2.23).” |
+| est_17_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −0.02 | -0.02 | standardized_difference | SDs |  |  |  |  |  |  | p. 18 ✓ “the two collaboration strategies produced similar average judge scores... and similar amount of time on task ( 𝑏 = −.03, 𝑡 (686) = −.35, 𝑝 = .725; 𝛽 = −0.02, 𝐵𝐹01 = 2.23).” |  |
+| est_17_ttest | robustness | Table 24, col Difference, row Drafter-Editor | Independent samples t-test |  | 5.67 |  |  | 5.65 |  |  | -.02 | -0.02 | mean_difference | log-minutes |  | [-0.17, 0.14] | 0.83 |  | t = -.21 |  | p. 42 ✓ “Table 24 — Independent Samples t-test Comparing the Time Between Conditions” |  |
+| est_17_ttest_std | supporting | Table 24, col Cohen’s D, row Drafter-Editor | Independent samples t-test (standardized) |  | 5.67 |  |  | 5.65 |  |  | -.02 | -0.02 | standardized_difference | SDs |  |  |  |  |  |  | p. 42 ✓ “Table 24 — Independent Samples t-test Comparing the Time Between Conditions” |  |
+| est_17_rob | robustness | Table 37, col Log(Time On Task) (3), row GenAI Drafter | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −.05 | -0.05 | regression_coefficient | log-minutes | 0.08 |  |  |  |  |  | p. 51 ✓ “Table 37 — OLS Regression Predicting Productivity - Robustness Check 1” |  |
 
-*Why est_36_main is the main estimate:* Main table for this contrast
+*Why est_17_main is the main estimate:* main text table with preferred specification
 
-### est_37 — In t2, e2_drafter versus e2_editor on out_control, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_37_main | main | Table 7, col Control (1), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −.73 | -0.73 | regression_coefficient | scale points | 1.59 |  |  |  |  |  | p. 21 ✓ “\| GenAI Drafter \| −.73 \|” |  |
-
-*Why est_37_main is the main estimate:* Main table for this contrast
-
-### est_38 — In t2, e2_drafter versus e2_editor on out_resp, for full sample
+### est_18 — In Task 2, GenAI Editor versus Control (No GenAI) on Control, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_38_main | main | Table 7, col Responsibility (2), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −7.22∗∗∗ | -7.22 | regression_coefficient | scale points | 1.79 |  |  | ∗∗∗ |  |  | p. 21 ✓ “\| GenAI Drafter \| −7.22∗∗∗ \|” | p. 20 ✓ “less responsible and creative when using GenAI to draft than edit ( 𝑏 = −7.22, 𝑡 (686) = −4.04” |
+| est_18_main | main | Table 7, col Control (1), row GenAI Used | OLS with covariates |  | 86.0 |  |  |  |  | 694 | −10.73∗∗∗ | -10.73 | regression_coefficient | points | 1.68 |  |  | < .001 | t = -6.40 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “They experienced less control and responsibility when using GenAI (see Table 7, 𝑏 = −10.73, 𝑡 (686) = −6.40, 𝑝 < . 001; 𝛽 = −0.28 and 𝑏 = −10.13, 𝑡 (686) = −5.37, 𝑝 < . 001; 𝛽 = −0.23, respectively).” |
+| est_18_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −0.28 | -0.28 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “They experienced less control and responsibility when using GenAI (see Table 7, 𝑏 = −10.73, 𝑡 (686) = −6.40, 𝑝 < . 001; 𝛽 = −0.28 and 𝑏 = −10.13, 𝑡 (686) = −5.37, 𝑝 < . 001; 𝛽 = −0.23, respectively).” |  |
+| est_18_ttest | robustness | Table 25, col Difference, row Control-Editor | Independent samples t-test |  | 86.0 |  |  | 75.89 |  |  | 10.11 | 10.11 | mean_difference | points |  | [7.06, 13.17] |  | <.01 | t = 6.51 |  | p. 43 ✓ “Table 25 — Independent Samples t-test Comparing the Feelings of Control Between Conditions” |  |
+| est_18_ttest_std | supporting | Table 25, col Cohen’s D, row Control-Editor | Independent samples t-test (standardized) |  | 86.0 |  |  | 75.89 |  |  | .71 | 0.71 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 25 — Independent Samples t-test Comparing the Feelings of Control Between Conditions” |  |
+| est_18_rob | robustness | Table 38, col Control (1), row AI Used | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −10.56∗∗∗ | -10.56 | regression_coefficient | points | 1.72 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_38_main is the main estimate:* Main table for this contrast
+*Why est_18_main is the main estimate:* main text table with preferred specification
 
-### est_39 — In t2, e2_drafter versus e2_editor on out_creat, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_39_main | main | Table 7, col Creativity (3), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −16.38∗∗∗ | -16.38 | regression_coefficient | scale points | 1.95 |  |  | ∗∗∗ |  |  | p. 21 ✓ “\| GenAI Drafter \| −16.38∗∗∗ \|” | p. 20 ✓ “and 𝑏 = −16.38, 𝑡 (686) = −8.42, 𝑝 < 0.001” |
-
-*Why est_39_main is the main estimate:* Main table for this contrast
-
-### est_40 — In t2, e2_drafter versus e2_editor on out_motivate, for full sample
+### est_19 — In Task 2, GenAI Drafter versus GenAI Editor on Control, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_40_main | main | Table 8, col Motivation to Use Strategy, row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −2.09 | -2.09 | regression_coefficient | scale points | 1.68 |  |  |  |  |  | p. 22 ✓ “\| GenAI Drafter \| −2.09 \|” |  |
+| est_19_main | main | Table 7, col Control (1), row GenAI Drafter | OLS with covariates |  | 75.89 |  |  |  |  | 694 | −.73 | -0.73 | regression_coefficient | points | 1.59 |  | 0.646 |  | t = -.46 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “People experienced similar feelings of control between the two GenAI collaboration strategies (𝑏 = −.73, 𝑡 (686) = −.46, 𝑝 = .646, 𝛽 = −.02; from t-test 𝐵𝐹01 = 7.61).” |
+| est_19_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.02 | -0.02 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “People experienced similar feelings of control between the two GenAI collaboration strategies (𝑏 = −.73, 𝑡 (686) = −.46, 𝑝 = .646, 𝛽 = −.02; from t-test 𝐵𝐹01 = 7.61).” |  |
+| est_19_ttest | robustness | Table 25, col Difference, row Drafter-Editor | Independent samples t-test |  | 75.89 |  |  | 74.67 |  |  | -1.23 | -1.23 | mean_difference | points |  | [-4.67, 2.21] | 0.48 |  | t = -.70 |  | p. 43 ✓ “Table 25 — Independent Samples t-test Comparing the Feelings of Control Between Conditions” |  |
+| est_19_ttest_std | supporting | Table 25, col Cohen’s D, row Drafter-Editor | Independent samples t-test (standardized) |  | 75.89 |  |  | 74.67 |  |  | -.07 | -0.07 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 25 — Independent Samples t-test Comparing the Feelings of Control Between Conditions” |  |
+| est_19_rob | robustness | Table 38, col Control (1), row GenAI Drafter | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −1.18 | -1.18 | regression_coefficient | points | 1.66 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_40_main is the main estimate:* Main table for this contrast
+*Why est_19_main is the main estimate:* main text table with preferred specification
 
-### est_41 — In t2, e2_drafter versus e2_editor on out_likely_use, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_41_main | main | Table 8, col Likelihood of Using Lesson Plan, row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −3.25 | -3.25 | regression_coefficient | scale points | 1.75 |  |  |  |  |  | p. 22 ✓ “\| GenAI Drafter \| −3.25 \|” |  |
-
-*Why est_41_main is the main estimate:* Main table for this contrast
-
-### est_42 — In t2, e2_drafter versus e2_editor on out_frustration, for full sample
+### est_20 — In Task 2, GenAI Editor versus Control (No GenAI) on Responsibility, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_42_main | main | Table 30, col Difference, row Drafter-Editor | Independent samples t-test |  |  |  |  |  |  |  | 1.01 | 1.01 | mean_difference | scale points |  | [-3.49, 5.51] | 0.66 | 0.66 | 0.44 |  | p. 46 ✓ “\| Drafter-Editor \| 1.01 \|” |  |
+| est_20_main | main | Table 7, col Responsibility (2), row GenAI Used | OLS with covariates |  | 88.2 |  |  |  |  | 694 | −10.13∗∗∗ | -10.13 | regression_coefficient | points | 1.89 |  |  | < .001 | t = -5.37 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “They experienced less control and responsibility when using GenAI (see Table 7, 𝑏 = −10.73, 𝑡 (686) = −6.40, 𝑝 < . 001; 𝛽 = −0.28 and 𝑏 = −10.13, 𝑡 (686) = −5.37, 𝑝 < . 001; 𝛽 = −0.23, respectively).” |
+| est_20_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −0.23 | -0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “They experienced less control and responsibility when using GenAI (see Table 7, 𝑏 = −10.73, 𝑡 (686) = −6.40, 𝑝 < . 001; 𝛽 = −0.28 and 𝑏 = −10.13, 𝑡 (686) = −5.37, 𝑝 < . 001; 𝛽 = −0.23, respectively).” |  |
+| est_20_ttest | robustness | Table 26, col Difference, row Control-Editor | Independent samples t-test |  | 88.2 |  |  | 78.47 |  |  | 9.72 | 9.72 | mean_difference | points |  | [6.49, 12.96] |  | <.01 | t = 5.91 |  | p. 43 ✓ “Table 26 — Independent Samples t-test Comparing the Feelings of Responsibility Between Conditions” |  |
+| est_20_ttest_std | supporting | Table 26, col Cohen’s D, row Control-Editor | Independent samples t-test (standardized) |  | 88.2 |  |  | 78.47 |  |  | .65 | 0.65 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 26 — Independent Samples t-test Comparing the Feelings of Responsibility Between Conditions” |  |
+| est_20_rob | robustness | Table 38, col Responsibility (2), row AI Used | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −9.75∗∗∗ | -9.75 | regression_coefficient | points | 1.92 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_42_main is the main estimate:* Table showing contrast for this outcome
+*Why est_20_main is the main estimate:* main text table with preferred specification
 
-### est_43 — In t2, e2_drafter versus e2_editor on out_words, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_43_main | main | Table 10, col # Words (1), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 694 | −26.11 | -26.11 | regression_coefficient | count | 14.95 |  |  |  |  |  | p. 24 ✓ “\| GenAI Drafter \| −26.11 \|” |  |
-
-*Why est_43_main is the main estimate:* Main table for this contrast
-
-### est_44 — In t2, e2_drafter versus e2_editor on out_objectives, for full sample
+### est_21 — In Task 2, GenAI Drafter versus GenAI Editor on Responsibility, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_44_main | main | Table 10, col Objectives (2), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 683 | .59∗∗∗ | 0.59 | regression_coefficient | count | 0.11 |  |  | ∗∗∗ |  |  | p. 24 ✓ “\| GenAI Drafter \| .59∗∗∗ \|” |  |
+| est_21_main | main | Table 7, col Responsibility (2), row GenAI Drafter | OLS with covariates |  | 78.47 |  |  |  |  | 694 | −7.22∗∗∗ | -7.22 | regression_coefficient | points | 1.79 |  |  | < 0.001 | t = -4.04 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit ( 𝑏 = −7.22, 𝑡 (686) = −4.04, 𝑝 < 0.001, 𝛽 = −.17 and 𝑏 = −16.38, 𝑡 (686) = −8.42, 𝑝 < 0.001, 𝛽 = −.35, respectively).” |
+| est_21_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.17 | -0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit ( 𝑏 = −7.22, 𝑡 (686) = −4.04, 𝑝 < 0.001, 𝛽 = −.17 and 𝑏 = −16.38, 𝑡 (686) = −8.42, 𝑝 < 0.001, 𝛽 = −.35, respectively).” |  |
+| est_21_ttest | robustness | Table 26, col Difference, row Drafter-Editor | Independent samples t-test |  | 78.47 |  |  | 70.91 |  |  | -7.56 | -7.56 | mean_difference | points |  | [-11.36, -3.76] |  | <.01 | t = -3.91 |  | p. 43 ✓ “Table 26 — Independent Samples t-test Comparing the Feelings of Responsibility Between Conditions” |  |
+| est_21_ttest_std | supporting | Table 26, col Cohen’s D, row Drafter-Editor | Independent samples t-test (standardized) |  | 78.47 |  |  | 70.91 |  |  | -.37 | -0.37 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 26 — Independent Samples t-test Comparing the Feelings of Responsibility Between Conditions” |  |
+| est_21_rob | robustness | Table 38, col Responsibility (2), row GenAI Drafter | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −6.97∗∗∗ | -6.97 | regression_coefficient | points | 1.84 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_44_main is the main estimate:* Main table for this contrast
+*Why est_21_main is the main estimate:* main text table with preferred specification
 
-### est_45 — In t2, e2_drafter versus e2_editor on out_delta_words, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_45_main | main | Table 10, col Δ Word (3), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 463 | −262.74∗∗∗ | -262.74 | regression_coefficient | count | 17.72 |  |  | ∗∗∗ |  |  | p. 24 ✓ “\| GenAI Drafter \| −262.74∗∗∗ \|” |  |
-
-*Why est_45_main is the main estimate:* Main table for this contrast
-
-### est_46 — In t2, e2_drafter versus e2_editor on out_cosine, for full sample
+### est_22 — In Task 2, GenAI Editor versus Control (No GenAI) on Creativity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_46_main | main | Table 10, col Cosine Diff (4), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 463 | −.18∗∗∗ | -0.18 | regression_coefficient | scale points | 0.02 |  |  | ∗∗∗ |  |  | p. 24 ✓ “\| GenAI Drafter \| −.18∗∗∗ \|” |  |
+| est_22_main | main | Table 7, col Creativity (3), row GenAI Used | OLS with covariates |  | 78.01 |  |  |  |  | 694 | −3.21 | -3.21 | regression_coefficient | points | 2.05 |  | 0.118 |  | t = -1.56 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity (𝑏 = −3.21, 𝑡 (686) = −1.56, 𝑝 = .118; 𝛽 = −0.07).” |
+| est_22_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −0.07 | -0.07 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “GenAI Collaboration did not impact people’s feelings of creativity (𝑏 = −3.21, 𝑡 (686) = −1.56, 𝑝 = .118; 𝛽 = −0.07).” |  |
+| est_22_ttest | robustness | Table 27, col Difference, row Control-Editor | Independent samples t-test |  | 78.01 |  |  | 75.04 |  |  | 2.97 | 2.97 | mean_difference | points |  | [-0.66, 6.61] | 0.11 |  | t = 1.61 |  | p. 43 ✓ “Table 27 — Independent Samples t-test Comparing the Feelings of Creativity Between Conditions” |  |
+| est_22_ttest_std | supporting | Table 27, col Cohen’s D, row Control-Editor | Independent samples t-test (standardized) |  | 78.01 |  |  | 75.04 |  |  | .18 | 0.18 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 27 — Independent Samples t-test Comparing the Feelings of Creativity Between Conditions” |  |
+| est_22_rob | robustness | Table 38, col Creativity (3), row AI Used | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −3.19 | -3.19 | regression_coefficient | points | 2.11 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_46_main is the main estimate:* Main table for this contrast
+*Why est_22_main is the main estimate:* main text table with preferred specification
 
-### est_47 — In t2, e2_drafter versus e2_editor on out_delta_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_47_main | main | Table 10, col Δ Avg. Judge Score (5), row GenAI Drafter | OLS regression with controls |  |  |  |  |  |  | 459 | −1.02∗∗∗ | -1.02 | regression_coefficient | scale points | 0.14 |  |  | ∗∗∗ |  |  | p. 24 ✓ “\| GenAI Drafter \| −1.02∗∗∗ \|” |  |
-
-*Why est_47_main is the main estimate:* Main table for this contrast
-
-### est_48 — In t2, e2_drafter versus e2_editor on out_pred_score, for full sample
+### est_23 — In Task 2, GenAI Drafter versus GenAI Editor on Creativity, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_48_main | main | Table 36, col Difference, row Drafter-Editor | Independent samples t-test |  |  |  |  |  |  |  | 1.01 | 1.01 | mean_difference | scale points |  | [0.49, 1.14] | 0.66 | 0.66 | 0.44 |  | p. 50 ✓ “\| Drafter-Editor \| 1.01 \|” |  |
+| est_23_main | main | Table 7, col Creativity (3), row GenAI Drafter | OLS with covariates |  | 75.04 |  |  |  |  | 694 | −16.38∗∗∗ | -16.38 | regression_coefficient | points | 1.95 |  |  | < 0.001 | t = -8.42 |  | p. 21 ✓ “Table 7 — Exp. 2: OLS Regression Predicting Psychological Variables” | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit ( 𝑏 = −7.22, 𝑡 (686) = −4.04, 𝑝 < 0.001, 𝛽 = −.17 and 𝑏 = −16.38, 𝑡 (686) = −8.42, 𝑝 < 0.001, 𝛽 = −.35, respectively).” |
+| est_23_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.35 | -0.35 | standardized_difference | SDs |  |  |  |  |  |  | p. 20 ✓ “They felt less responsible and creative when using GenAI to draft than edit ( 𝑏 = −7.22, 𝑡 (686) = −4.04, 𝑝 < 0.001, 𝛽 = −.17 and 𝑏 = −16.38, 𝑡 (686) = −8.42, 𝑝 < 0.001, 𝛽 = −.35, respectively).” |  |
+| est_23_ttest | robustness | Table 27, col Difference, row Drafter-Editor | Independent samples t-test |  | 75.04 |  |  | 58.39 |  |  | -16.65 | -16.65 | mean_difference | points |  | [-20.8, -12.5] |  | <.01 | t = -7.89 |  | p. 43 ✓ “Table 27 — Independent Samples t-test Comparing the Feelings of Creativity Between Conditions” |  |
+| est_23_ttest_std | supporting | Table 27, col Cohen’s D, row Drafter-Editor | Independent samples t-test (standardized) |  | 75.04 |  |  | 58.39 |  |  | -.75 | -0.75 | standardized_difference | SDs |  |  |  |  |  |  | p. 43 ✓ “Table 27 — Independent Samples t-test Comparing the Feelings of Creativity Between Conditions” |  |
+| est_23_rob | robustness | Table 38, col Creativity (3), row GenAI Drafter | OLS with covariates (middle 95% words) |  |  |  |  |  |  | 658 | −16.83∗∗∗ | -16.83 | regression_coefficient | points | 2.03 |  |  |  |  |  | p. 52 ✓ “Table 38 — OLS Regression Predicting Experience - Robustness 1” |  |
 
-*Why est_48_main is the main estimate:* Table matching this contrast
+*Why est_23_main is the main estimate:* main text table with preferred specification
 
-### est_49 — In t2, e2_retro versus e2_editor on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_49_main | main | Table 34, col Difference, row Ret.Control-Editor | Independent samples t-test |  |  |  |  |  |  |  | 0.01 | 0.01 | mean_difference | scale points |  | [-0.15, 0.16] | 0.94 | 0.94 | 0.08 |  | p. 48 ✓ “\| Ret.Control-Editor \| 0.01 \|” |  |
-
-*Why est_49_main is the main estimate:* Table matching this contrast
-
-### est_50 — In t2, e2_retro versus e2_editor on out_words, for full sample
+### est_24 — In Task 2, GenAI Editor versus Control (No GenAI) on Motivation to Use Strategy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_50_main | main | Table 31, col Difference, row Retro Control-Editor | Independent samples t-test |  |  |  |  |  |  |  | 2.48 | 2.48 | mean_difference | count |  | [-14.44, 19.41] | 0.77 | 0.77 | .29 |  | p. 47 ✓ “\| Retro Control-Editor \| 2.48 \|” |  |
+| est_24_main | main | Table 8, col Motivation to Use Strategy, row GenAI Used | OLS with covariates |  |  |  |  |  |  | 694 | −.57 | -0.57 | regression_coefficient | points | 1.77 |  | 0.746 |  | t = -0.32 |  | p. 22 ✓ “Table 8 — Exp. 2: OLS Regression Predicting Motivation to Use GenAI Collaboration Strategy and Likelihood of Using Lesson Plan” | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it (see Table 8,𝑏 = −.57, 𝑡 (686) = −0.32, 𝑝 = .746, 𝛽 = −.01 and 𝑏 = −2.09, 𝑝 = .213, 𝛽 = −.05).” |
+| est_24_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.01 | -0.01 | standardized_difference | SDs |  |  |  |  |  |  | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it (see Table 8,𝑏 = −.57, 𝑡 (686) = −0.32, 𝑝 = .746, 𝛽 = −.01 and 𝑏 = −2.09, 𝑝 = .213, 𝛽 = −.05).” |  |
 
-*Why est_50_main is the main estimate:* Table matching this contrast
+*Why est_24_main is the main estimate:* main text table with preferred specification
 
-### est_51 — In t2, e2_retro versus e2_drafter on out_score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_51_main | main | Table 34, col Difference, row Ret.Control-Drafter | Independent samples t-test |  |  |  |  |  |  |  | 0.24 | 0.24 | mean_difference | scale points |  | [0.07, 0.41] | 0.01 | 0.01 | 2.73 |  | p. 48 ✓ “\| Ret.Control-Drafter \| 0.24 \|” |  |
-
-*Why est_51_main is the main estimate:* Table matching this contrast
-
-### est_52 — In t2, e2_drafter versus e2_ai_only on out_score, for full sample
+### est_25 — In Task 2, GenAI Drafter versus GenAI Editor on Motivation to Use Strategy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_52_main | main | text | t-test |  |  |  |  |  |  |  | −.32 | -0.32 | mean_difference | scale points |  |  |  | < .01 | -3.57 |  | p. 28 ✓ “difference = −.32, 𝑡 (284) = −3.57, 𝑝 =< .01” |  |
+| est_25_main | main | Table 8, col Motivation to Use Strategy, row GenAI Drafter | OLS with covariates |  |  |  |  |  |  | 694 | −2.09 | -2.09 | regression_coefficient | points | 1.68 |  | 0.213 |  |  |  | p. 22 ✓ “Table 8 — Exp. 2: OLS Regression Predicting Motivation to Use GenAI Collaboration Strategy and Likelihood of Using Lesson Plan” | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it (see Table 8,𝑏 = −.57, 𝑡 (686) = −0.32, 𝑝 = .746, 𝛽 = −.01 and 𝑏 = −2.09, 𝑝 = .213, 𝛽 = −.05).” |
+| est_25_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.05 | -0.05 | standardized_difference | SDs |  |  |  |  |  |  | p. 21 ✓ “People were similarly motivated to continue using their assigned or chosen strategy in creating the plan, regardless of whether they used GenAI or how they used it (see Table 8,𝑏 = −.57, 𝑡 (686) = −0.32, 𝑝 = .746, 𝛽 = −.01 and 𝑏 = −2.09, 𝑝 = .213, 𝛽 = −.05).” |  |
 
-*Why est_52_main is the main estimate:* Only reported in text
+*Why est_25_main is the main estimate:* main text table with preferred specification
 
-### Estimands without a number
+### est_26 — In Task 2, GenAI Editor versus Control (No GenAI) on Likelihood of Using Lesson Plan, for full sample.
 
-- est_29: No table or text presents a Control-Drafter contrast for motivation.
-- est_30: No table or text presents a Control-Drafter contrast for likelihood of using lesson plan.
-- est_32: No table or text presents a Control-Drafter contrast for number of words.
-- est_33: No table or text presents a Control-Drafter contrast for objectives.
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26_main | main | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used | OLS with covariates |  |  |  |  |  |  | 694 | −3.92∗ | -3.92 | regression_coefficient | points | 1.85 |  | 0.03 |  | t = -2.12 |  | p. 22 ✓ “Table 8 — Exp. 2: OLS Regression Predicting Motivation to Use GenAI Collaboration Strategy and Likelihood of Using Lesson Plan” | p. 21 ✓ “Importantly, teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI, compared to when they did not (𝑏 = −3.92, 𝑡 (686) = −2.12, 𝑝 = .03, 𝛽 = −.09).” |
+| est_26_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.09 | -0.09 | standardized_difference | SDs |  |  |  |  |  |  | p. 21 ✓ “Importantly, teachers reported that they were less likely to use their lesson plan in the classroom when they used GenAI, compared to when they did not (𝑏 = −3.92, 𝑡 (686) = −2.12, 𝑝 = .03, 𝛽 = −.09).” |  |
+
+*Why est_26_main is the main estimate:* main text table with preferred specification
+
+### est_27 — In Task 2, GenAI Drafter versus GenAI Editor on Likelihood of Using Lesson Plan, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27_main | main | Table 8, col Likelihood of Using Lesson Plan, row GenAI Drafter | OLS with covariates |  |  |  |  |  |  | 694 | −3.25 | -3.25 | regression_coefficient | points | 1.75 |  |  |  |  |  | p. 22 ✓ “Table 8 — Exp. 2: OLS Regression Predicting Motivation to Use GenAI Collaboration Strategy and Likelihood of Using Lesson Plan” |  |
+
+*Why est_27_main is the main estimate:* main text table with preferred specification
+
+### est_28 — In Task 2, GenAI Editor versus Control (No GenAI) on Frustration, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28_main | main | Table 30, col Difference, row Control-Editor | Independent samples t-test |  | 24.6 |  |  | 19.36 |  |  | 5.24 | 5.24 | mean_difference | points |  | [0.45, 10.02] | 0.03 |  | t = 2.15 |  | p. 46 ✓ “Table 30 — Independent Samples t-test Comparing the Feelings of Frustration with the Process Between Conditions” | p. 22 ✓ “Using GenAI to edit resulted in feeling less frustrated compared to the control (difference = 5.24, 𝑡 (363.42) = 2.15, 𝑝 = 0.032; Cohen’s 𝑑 = .23, 𝐵𝐹01 = 1.03, see Appendix B).” |
+| est_28_std | supporting | Table 30, col Cohen’s D, row Control-Editor | Independent samples t-test (standardized) |  | 24.6 |  |  | 19.36 |  |  | .23 | 0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 46 ✓ “Table 30 — Independent Samples t-test Comparing the Feelings of Frustration with the Process Between Conditions” |  |
+
+*Why est_28_main is the main estimate:* only estimate of this effect
+
+### est_29 — In Task 2, GenAI Drafter versus GenAI Editor on Frustration, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_29_main | main | Table 30, col Difference, row Drafter-Editor | Independent samples t-test |  | 19.36 |  |  | 20.37 |  |  | 1.01 | 1.01 | mean_difference | points |  | [-3.49, 5.51] | 0.66 |  | t = 0.44 |  | p. 46 ✓ “Table 30 — Independent Samples t-test Comparing the Feelings of Frustration with the Process Between Conditions” | p. 22 ✓ “People felt similarly frustrated with using GenAI to edit versus to draft (difference = 1.01, 𝑡 (344.35) = .44, 𝑝 = .659; Cohen’s 𝑑 = 0.05, 𝐵𝐹01 = 8.28).” |
+| est_29_std | supporting | Table 30, col Cohen’s D, row Drafter-Editor | Independent samples t-test (standardized) |  | 19.36 |  |  | 20.37 |  |  | .05 | 0.05 | standardized_difference | SDs |  |  |  |  |  |  | p. 46 ✓ “Table 30 — Independent Samples t-test Comparing the Feelings of Frustration with the Process Between Conditions” |  |
+
+*Why est_29_main is the main estimate:* only estimate of this effect
+
+### est_30 — In Task 2, GenAI Editor versus Control (No GenAI) on Words, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_30_main | main | Table 10, col # Words (1), row GenAI Used | OLS with covariates |  |  |  |  |  |  | 694 | 206.55∗∗∗ | 206.55 | regression_coefficient | count | 15.77 |  |  | < .001 | t = 13.10 |  | p. 24 ✓ “Table 10 — Exp. 2: OLS Regression of Text Characteristics, Similarity, and Average Judge Score Differences” | p. 23 ✓ “Compared to people who worked without GenAI assistance, those using GenAI (regardless of strategy) produced lesson plans with 206 more words (see Table 10(1), 𝑏 = 206.55, 𝑡 (686) = 13.10, 𝑝 < .001; 𝛽 = 0.54).” |
+| est_30_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | 0.54 | 0.54 | standardized_difference | SDs |  |  |  |  |  |  | p. 23 ✓ “Compared to people who worked without GenAI assistance, those using GenAI (regardless of strategy) produced lesson plans with 206 more words (see Table 10(1), 𝑏 = 206.55, 𝑡 (686) = 13.10, 𝑝 < .001; 𝛽 = 0.54).” |  |
+
+*Why est_30_main is the main estimate:* main text table with preferred specification
+
+### est_31 — In Task 2, GenAI Drafter versus GenAI Editor on Words, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_31_main | main | Table 10, col # Words (1), row GenAI Drafter | OLS with covariates |  |  |  |  |  |  | 694 | −26.11 | -26.11 | regression_coefficient | count | 14.95 |  | 0.081 |  | t = -1.75 |  | p. 24 ✓ “Table 10 — Exp. 2: OLS Regression of Text Characteristics, Similarity, and Average Judge Score Differences” | p. 24 ✓ “Despite different workflows, the two strategies produced final lesson plans that were similar in length, controlling for all covariates (Table 10(1),𝑏 = −26.11, 𝑡 (686) = −1.75, 𝑝 = .081; 𝛽 = −.07).” |
+| est_31_std | supporting | text | OLS with covariates (standardized coefficient) |  |  |  |  |  |  | 694 | −.07 | -0.07 | standardized_difference | SDs |  |  |  |  |  |  | p. 24 ✓ “Despite different workflows, the two strategies produced final lesson plans that were similar in length, controlling for all covariates (Table 10(1),𝑏 = −26.11, 𝑡 (686) = −1.75, 𝑝 = .081; 𝛽 = −.07).” |  |
+
+*Why est_31_main is the main estimate:* main text table with preferred specification
+
+### est_32 — In Task 2, GenAI Editor versus Control (No GenAI) on Objectives, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_32_1 | main | Table 10, col (2), row GenAI Used | OLS regression with covariates (Tenure, Task Comfort, Task Difficulty, Experience w/ GenAI, STEM) |  | 2.05 |  |  |  |  | 683 | .20 | 0.2 | regression_coefficient | count | 0.12 |  |  |  |  |  | p. 24 ✓ “.20” |  |
+
+*Why est_32_1 is the main estimate:* Main text table presenting text characteristics and judge score regressions.
+
+### est_33 — In Task 2, GenAI Drafter versus GenAI Editor on Objectives, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_33_1 | main | Table 10, col (2), row GenAI Drafter | OLS regression with covariates (Tenure, Task Comfort, Task Difficulty, Experience w/ GenAI, STEM) |  |  |  |  |  |  | 683 | .59*** | 0.59 | regression_coefficient | count | 0.11 |  |  | *** |  |  | p. 24 ✓ “.59***” |  |
+
+*Why est_33_1 is the main estimate:* Main text table reporting the difference between Drafter and Editor.
+
+### est_34 — In Task 2, GenAI Drafter versus GenAI Editor on Delta Word, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_34_1 | main | Table 10, col (3), row GenAI Drafter | OLS regression with covariates on subsample using AI |  | 184.88 |  |  |  |  | 463 | −262.74*** | -262.74 | regression_coefficient | count | 17.72 |  |  | *** |  |  | p. 24 ✓ “−262.74***” |  |
+
+*Why est_34_1 is the main estimate:* Main text table presenting text similarity differences between Drafter and Editor.
+
+### est_35 — In Task 2, GenAI Drafter versus GenAI Editor on Cosine Diff., for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_35_1 | main | Table 10, col (4), row GenAI Drafter | OLS regression with covariates on subsample using AI |  | 0.42 |  |  |  |  | 463 | −.18*** | -0.18 | regression_coefficient | index | 0.02 |  |  | *** |  |  | p. 24 ✓ “−.18***” | p. 25 ✓ “people edited GenAI drafts less than GenAI edited people’s drafts (b = -.18, t (456) = -8.42, p < .001; beta = -0.37)” |
+| est_35_2 | supporting | text | OLS regression with covariates (Standardized beta) |  |  |  |  |  |  | 463 | -0.37 | -0.37 | standardized_difference | SDs |  |  |  |  |  |  | p. 25 ✗ “beta = -0.37” |  |
+
+*Why est_35_1 is the main estimate:* Main text table presenting text similarity differences.
+
+### est_36 — In Task 2, GenAI Drafter versus GenAI Editor on Delta Avg. Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_36_1 | main | Table 10, col (5), row GenAI Drafter | OLS regression with covariates on subsample using AI |  | 1.22 |  |  |  |  | 459 | −1.02*** | -1.02 | regression_coefficient | points | 0.14 |  |  | *** |  |  | p. 24 ✓ “−1.02***” | p. 25 ✓ “less improvement in the average judge score from the initial plan to the final plan when GenAI was used to draft versus edit (b = -1.02, t (452) = -7.12, p < .001; beta = -0.31)” |
+
+*Why est_36_1 is the main estimate:* Main text table reporting Delta Avg. Judge Score.
+
+### est_37 — In Task 2, GenAI Editor versus Control (No GenAI) on Write Time, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_37_1 | main | Table 29, col Difference, row Control-Editor | Independent Samples t-test on log transformed write time |  | 5.8 |  |  | 5.39 |  |  | 0.41 | 0.41 | mean_difference | log points |  | [0.23, 0.59] |  | <.01 | 4.38 |  | p. 45 ✓ “0.41” |  |
+
+*Why est_37_1 is the main estimate:* Main test reported for write time between Control and Editor in Appendix.
+
+### est_38 — In Task 2, GenAI Drafter versus GenAI Editor on Miscalibration, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_38_1 | main | text | Independent Samples t-test comparing Miscalibration |  |  |  |  |  |  |  | .82 | 0.82 | mean_difference | points |  |  |  | < .001 | 4.96 |  | p. 25 ✓ “difference = .82” |  |
+| est_38_2 | robustness | Table 36, col Difference, row Drafter-Editor | Independent Samples t-test Comparing the Predicted Score Change Versus Actual Score Change |  | 19.36 |  |  | 20.37 |  |  | 1.01 | 1.01 | mean_difference | points |  | [0.49, 1.14] | 0.66 |  | 0.44 |  | p. 50 ✓ “1.01” |  |
+
+*Why est_38_1 is the main estimate:* Main text report of the miscalibration difference.
+
+### est_39 — In Task 2, GenAI Drafter versus GenAI Editor on Reputational Concern, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_39_1 | main | text | Proportion Z-test comparing groups |  | 14.0 |  |  | 15.6 |  |  | 1.58 | 1.58 | mean_difference | percentage points |  |  | 0.74 |  | z(1) = .110 |  | p. 22 ✓ “difference = 1.58” |  |
+
+*Why est_39_1 is the main estimate:* Reported in text as a difference in proportions.
+
+### est_40 — In Task 2, GenAI Choice versus Equal Probability Benchmark on Strategy Choice, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_40_1 | main | text | Percentage choice compared to benchmark |  |  |  |  | 61.7 |  |  | 61.7 | 61.7 | other | percent |  |  |  | < .001 | X2 = 49.95 |  | p. 17 ✓ “61.7%” |  |
+
+*Why est_40_1 is the main estimate:* Descriptive statistic indicating strategy choice percentage.
+
+### est_41 — In Task 2, Retrospective GenAI Editor versus GenAI Editor on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_41_1 | main | Table 34, col Difference, row Ret.Control-Editor | Independent Samples t-test |  | 6.09 |  |  | 6.1 |  |  | 0.01 | 0.01 | mean_difference | points |  | [-0.15, 0.16] | 0.94 |  | 0.08 |  | p. 48 ✓ “0.01” | p. 28 ✓ “average judge score difference = 5.95e-03” |
+| est_41_2 | supporting | text | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 7.88e-03 | 0.00788 | standardized_difference | SDs |  |  |  |  |  |  | p. 28 ✓ “Cohen’s d = 7.88e-03” |  |
+
+*Why est_41_1 is the main estimate:* Main independent samples t-test for the Retrospective vs Editor.
+
+### est_42 — In Task 2, Retrospective GenAI Editor versus GenAI Drafter on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_42_1 | main | Table 34, col Difference, row Ret.Control-Drafter | Independent Samples t-test |  | 5.86 |  |  | 6.1 |  |  | 0.24 | 0.24 | mean_difference | points |  | [0.07, 0.41] | 0.01 |  | 2.73 |  | p. 48 ✓ “0.24” |  |
+
+*Why est_42_1 is the main estimate:* Main independent samples t-test for the Retrospective vs Drafter.
+
+### est_43 — In Task 2, Retrospective GenAI Editor versus GenAI Editor on Words, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_43_1 | main | Table 31, col Difference, row Retro Control-Editor | Independent Samples t-test |  | 448.69 |  |  | 451.18 |  |  | 2.48 | 2.48 | mean_difference | words |  | [-14.44, 19.41] | 0.77 |  | .29 |  | p. 47 ✓ “2.48” | p. 28 ✓ “word difference = 2.48” |
+| est_43_2 | supporting | text | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | .03 | 0.03 | standardized_difference | SDs |  |  |  |  |  |  | p. 28 ✓ “Cohen's d = .03” |  |
+
+*Why est_43_1 is the main estimate:* Appendix table for Number of Words comparison.
+
+### est_44 — In Task 2, GenAI Only versus GenAI Drafter on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_44_1 | main | text | Independent Samples t-test |  |  |  |  |  |  |  | -.32 | -0.32 | mean_difference | points |  |  |  | <.01 | -3.57 |  | p. 28 ✓ “difference = -.32” |  |
+| est_44_2 | supporting | text | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | -.21 | -0.21 | standardized_difference | SDs |  |  |  |  |  |  | p. 28 ✓ “Cohen's d = -.21” |  |
+
+*Why est_44_1 is the main estimate:* Only reported in text.
+
+### est_45 — In Task 2, GenAI Drafter versus Control (No GenAI) on Productivity, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_45_1 | main | Table 20, col Difference, row Control-Drafter | Independent Samples t-test |  | -4.14 |  |  | -3.92 |  |  | -0.22 | -0.22 | mean_difference | quality per time |  | [-0.37, -0.07] |  | <.01 | -2.82 |  | p. 42 ✓ “-0.22” |  |
+
+*Why est_45_1 is the main estimate:* Main table comparing conditions for productivity.
+
+### est_46 — In Task 2, GenAI Drafter versus Control (No GenAI) on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_46_1 | main | Table 22, col Difference, row Control-Drafter | Independent Samples t-test |  | 5.42 |  |  | 5.86 |  |  | -.44 | -0.44 | mean_difference | points |  | [-0.64, -0.24] |  | <.01 | -4.33 |  | p. 42 ✓ “-.44” |  |
+
+*Why est_46_1 is the main estimate:* Main table for average judge score comparisons.
+
+### est_47 — In Task 2, GenAI Drafter versus Control (No GenAI) on Time On Task, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_47_1 | main | Table 24, col Difference, row Control-Drafter | Independent Samples t-test |  | 5.8 |  |  | 5.65 |  |  | 0.15 | 0.15 | mean_difference | log-minutes |  | [0.0, 0.29] | 0.04 |  | 2.02 |  | p. 42 ✓ “0.15” |  |
+
+*Why est_47_1 is the main estimate:* Main table for time comparisons.
+
+### est_48 — In Task 2, GenAI Drafter versus Control (No GenAI) on Control, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_48_1 | main | Table 25, col Difference, row Control-Drafter | Independent Samples t-test |  | 86.0 |  |  | 74.67 |  |  | 11.34 | 11.34 | mean_difference | scale |  | [8.37, 14.3] |  | <.01 | 7.51 |  | p. 43 ✓ “11.34” |  |
+
+*Why est_48_1 is the main estimate:* Main table for feelings of control comparisons.
+
+### est_49 — In Task 2, GenAI Drafter versus Control (No GenAI) on Responsibility, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_49_1 | main | Table 26, col Difference, row Control-Drafter | Independent Samples t-test |  | 88.2 |  |  | 70.91 |  |  | 17.29 | 17.29 | mean_difference | scale |  | [14.01, 20.56] |  | <.01 | 10.37 |  | p. 43 ✓ “17.29” |  |
+
+*Why est_49_1 is the main estimate:* Main table for feelings of responsibility comparisons.
+
+### est_50 — In Task 2, GenAI Drafter versus Control (No GenAI) on Creativity, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_50_1 | main | Table 27, col Difference, row Control-Drafter | Independent Samples t-test |  | 78.01 |  |  | 58.39 |  |  | 119.63 | 119.63 | mean_difference | scale |  | [16.03, 23.22] | 0.0 |  | 10.72 |  | p. 43 ✓ “119.63” |  |
+
+*Why est_50_1 is the main estimate:* Main table for feelings of creativity comparisons.
+
+### est_51 — In Task 2, GenAI Drafter versus Control (No GenAI) on Frustration, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_51_1 | main | Table 30, col Difference, row Control-Drafter | Independent Samples t-test |  | 24.6 |  |  | 20.37 |  |  | 4.23 | 4.23 | mean_difference | scale |  | [-0.05, 8.5] | 0.05 |  | 1.94 |  | p. 46 ✓ “4.23” |  |
+
+*Why est_51_1 is the main estimate:* Main table for frustration comparisons.
+
+### est_52 — In Task 2, GenAI Editor versus GenAI Editor (Initial) on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_52_1 | main | Table 32, col Avg. Δ, row Avg. Judge Score | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | .78 | 0.78 | mean_difference | points |  | [0.56, 1.0] |  | <.001 | 6.99 |  | p. 48 ✓ “.78” |  |
+
+*Why est_52_1 is the main estimate:* Paired t-test detailing score differences.
+
+### est_53 — In Task 2, GenAI Editor versus GenAI Editor (Initial) on Clear Objectives, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_53_1 | main | Table 32, col Avg. Δ, row Clear Objectives | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 10.74 | 10.74 | mean_difference | points |  | [7.63, 13.85] |  | <.001 | 6.81 |  | p. 48 ✓ “10.74” |  |
+
+*Why est_53_1 is the main estimate:* Paired t-test detailing score differences for Clear Objectives.
+
+### est_54 — In Task 2, GenAI Editor versus GenAI Editor (Initial) on Content Quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_54_1 | main | Table 32, col Avg. Δ, row Content Quality | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 12.65 | 12.65 | mean_difference | points |  | [9.34, 15.95] |  | <.001 | 7.54 |  | p. 48 ✓ “12.65” |  |
+
+*Why est_54_1 is the main estimate:* Paired t-test detailing score differences for Content Quality.
+
+### est_55 — In Task 2, GenAI Editor versus GenAI Editor (Initial) on Feasibility, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_55_1 | main | Table 32, col Avg. Δ, row Feasibility | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 5.89 | 5.89 | mean_difference | points |  | [2.93, 8.85] |  | <.001 | 3.93 |  | p. 48 ✓ “5.89” |  |
+
+*Why est_55_1 is the main estimate:* Paired t-test detailing score differences for Feasibility.
+
+### est_56 — In Task 2, GenAI Editor versus GenAI Editor (Initial) on Student Appeal, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_56_1 | main | Table 32, col Avg. Δ, row Student Appeal | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 9.53 | 9.53 | mean_difference | points |  | [9.53, 12.78] |  | <.001 | 5.79 |  | p. 48 ✓ “9.53” |  |
+
+*Why est_56_1 is the main estimate:* Paired t-test detailing score differences for Student Appeal.
+
+### est_57 — In Task 2, GenAI Drafter versus GenAI Drafter (Initial) on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_57_1 | main | Table 21, col Avg. Δ, row GenAI Drafter | Paired Samples t-test Comparing the Judge’s Score in the Initial and Final Drafts |  |  |  |  |  |  |  | -.32 | -0.32 | mean_difference | points |  | [-0.5, -0.14] |  | <.01 | -3.57 |  | p. 42 ✓ “-.32” |  |
+
+*Why est_57_1 is the main estimate:* Paired t-test detailing score differences for GenAI Drafter condition.
+
+### est_58 — In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Average Judge Score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_58_1 | main | Table 33, col Avg. Δ, row Avg. Judge Score | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | .68 | 0.68 | mean_difference | points |  | [0.51, 0.84] |  | <.001 | 8.13 |  | p. 48 ✓ “.68” |  |
+
+*Why est_58_1 is the main estimate:* Paired t-test detailing score differences for Retrospective condition.
+
+### est_59 — In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Clear Objectives, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_59_1 | main | Table 33, col Avg. Δ, row Clear Objectives | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 10.19 | 10.19 | mean_difference | points |  | [7.86, 12.51] |  | <.001 | 8.63 |  | p. 48 ✓ “10.19” |  |
+
+*Why est_59_1 is the main estimate:* Paired t-test detailing score differences for Retrospective condition.
+
+### est_60 — In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Content Quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_60_1 | main | Table 33, col Avg. Δ, row Content Quality | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 10.60 | 10.6 | mean_difference | points |  | [8.02, 13.17] |  | <.001 | 8.11 |  | p. 48 ✓ “10.60” |  |
+
+*Why est_60_1 is the main estimate:* Paired t-test detailing score differences for Retrospective condition.
+
+### est_61 — In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Feasibility, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_61_1 | main | Table 33, col Avg. Δ, row Feasibility | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 4.67 | 4.67 | mean_difference | points |  | [2.14, 7.2] |  | <.001 | 3.64 |  | p. 48 ✓ “4.67” |  |
+
+*Why est_61_1 is the main estimate:* Paired t-test detailing score differences for Retrospective condition.
+
+### est_62 — In Task 2, Retrospective GenAI Editor versus Retrospective GenAI (Initial) on Student Appeal, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_62_1 | main | Table 33, col Avg. Δ, row Student Appeal | Paired Samples t-test Comparing the Decomposed Judge’s Score in the Final versus Initial drafts |  |  |  |  |  |  |  | 8.47 | 8.47 | mean_difference | points |  | [5.78, 11.16] |  | <.001 | 6.21 |  | p. 48 ✓ “8.47” |  |
+
+*Why est_62_1 is the main estimate:* Paired t-test detailing score differences for Retrospective condition.
+
+### est_63 — In Task 2, GenAI Drafter versus GenAI Editor on Average Judge Score, at Directly After AI Intervention.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_63_1 | main | Table 23, col Difference, row Drafter-Editor | Independent Samples t-test Comparing the Judge’s Score Directly After AI Intervention |  | 6.09 |  |  | 6.18 |  |  | 0.09 | 0.09 | mean_difference | points |  | [-0.07, 0.25] | 0.28 |  | 1.08 |  | p. 42 ✓ “0.09” |  |
+
+*Why est_63_1 is the main estimate:* Reported in appendix for directly after AI intervention.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 11, All rows and columns: T-tests for Productivity (alternative metrics for Exp 1)
-- Table 12, All rows and columns: T-tests for Average Judge Score (alternative metrics for Exp 1)
-- Table 13, All rows and columns: T-tests for Time (alternative metrics for Exp 1)
-- Table 14, All rows and columns: T-tests for Control (alternative metrics for Exp 1)
-- Table 15, All rows and columns: T-tests for Responsibility (alternative metrics for Exp 1)
-- Table 16, All rows and columns: T-tests for Productivity (Alternative metrics for Exp 1 Creativity)
-- Table 17, All rows and columns: T-tests for Miscalibration of change
-- Table 18, All rows and columns: Robustness check regressions for Exp 1 Productivity
-- Table 19, All rows and columns: Robustness check regressions for Exp 1 Psychology
-- Table 21, All rows and columns: Within-subject comparisons (initial vs final drafts)
-- Table 23, All rows and columns: Scores directly after AI intervention
-- Table 28, All rows and columns: Mediation effect analysis
-- Table 32, All rows and columns: Within-subject criteria change
-- Table 33, All rows and columns: Within-subject criteria change for retrospective
-- Table 35, All rows and columns: Regressions predicting different average judge score for retrospective
-- Table 37, All rows and columns: Robustness check regressions for Exp 2 Productivity
-- Table 38, All rows and columns: Robustness check regressions for Exp 2 Psychology
+- Tables 2, 3, 4, 6, 7, 10, 18, 19, 35, 37, 38, Rows for covariates (Expertise, Comfort, Task Difficulty, Experience w/ GenAI, Tenure, STEM, # Words, etc.): Associations of individual differences and covariates with the outcomes
+- Tables 11, 12, 13, 14, 15, 16, 17, Row Expertise Low-High: Effect of topic expertise on the outcomes
+- Table 28, All rows: Mediation of the effect of AI used on Average Judge's Score through # Words
+
+*Pass c was asked in 3 request(s) of 15, 16, 32 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 4 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
+| research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
-| unit_of_analysis | "individual" (p. 4 ✗) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 698 (p. 15 ✓) |
-| preregistered | "yes" (p. 6 ✓) |
+| preregistered | "yes" (p. 4 ✓) |
+| preregistration_id | "https://osf.io/eaznb/overview?view_only=0d7132aa04764803b4b2c01fe2609ab6" (p. 6 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 6 ✓) |
 | focus_topic | "productivity" (p. 4 ✓) |
-| focus_topic_secondary | ["other"] [proposed: psychological experience of work] (p. 5 ✓) |
+| focus_topic_secondary | ["other"] [proposed: psychological experience of work] (p. 4 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The paper contains two experiments. In Experiment 1, participants were randomly assigned to GenAI collaboration strategies. In Experiment 2, participants assigned to the GenAI condition chose their strategy." |
+| study_notes | "Two online RCT experiments via Prolific." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Podcast Pitch Generation" |
-| task_label | "writing" (p. 6 ✓) |
+| task_name | "Podcast Pitch Creation" |
+| task_label | "writing_editing" (p. 2 ✓) |
 | soc_major_group | "27" (p. 6 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Participants were recruited via Prolific and completed the task via an online survey." |
+| task_notes | "Task 1 examines drafting vs editing using GenAI on podcast pitches." |
 
 **Arm C**
 
@@ -1269,16 +1467,17 @@ Figure without printed numbers
 | arm_label | "GenAI Editor" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 7 ✓) |
-| sample_population | "participants... from Prolific" (p. 6 ✓) |
+| sample_population | "participants from Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 7 ✓) |
-| arm_description | "Participants drafted their own pitch, which was then sent to GenAI for editing." (p. 7 ✓) |
-| arm_notes | "The paper states 'submitted that as their final lesson plan' presumably a typo for 'podcast pitch' in Study 1." |
+| arm_description | "Participants wrote an initial draft, which GenAI then edited to produce the final version." (p. 7 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
-| ai_role | "other" [proposed: AI edits human draft] (p. 7 ✓) |
+| ai_role | "ai_review" (p. 7 ✓) |
+| ai_use_required | "required" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
@@ -1290,16 +1489,17 @@ Figure without printed numbers
 | arm_label | "GenAI Drafter" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "participants... from Prolific" (p. 6 ✓) |
+| sample_population | "participants from Prolific" (p. 6 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
 | sample_expertise | "novice" (p. 6 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["online, unspecified"] (p. 6 ✓) |
 | n_arm | null (p. 7 ✓) |
-| arm_description | "GenAI drafted the pitch, and participants could make edits to it." (p. 7 ✓) |
+| arm_description | "GenAI generated an initial draft, which the participant then edited to produce the final version." (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
 | ai_role | "human_review" (p. 7 ✓) |
+| ai_use_required | "required" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
@@ -1309,21 +1509,21 @@ Figure without printed numbers
 |---|---|
 | task_id | "T2" |
 | task_name | "Lesson Plan Creation" |
-| task_label | "writing" (p. 16 ✓) |
+| task_label | "planning" (p. 15 ✓) |
 | soc_major_group | "25" (p. 15 ✓) |
-| task_structure | "open_ended" (p. 17 ✓) |
+| task_structure | "open_ended" (p. 15 ✓) |
 | task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | "Participants in the GenAI condition chose their collaboration strategy (drafter or editor)." |
+| task_notes | "Task involves teachers making a lesson plan they could realistically use." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Control" |
+| arm_label | "Control (No GenAI)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 16 ✓) |
-| sample_population | "teachers, who taught grades 4 to 12" (p. 15 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 15 ✓) |
 | sample_expertise | "expert" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
@@ -1333,6 +1533,7 @@ Figure without printed numbers
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 16 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1344,18 +1545,19 @@ Figure without printed numbers
 | arm_label | "GenAI Editor" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 16 ✓) |
-| sample_population | "teachers, who taught grades 4 to 12" (p. 15 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 15 ✓) |
 | sample_expertise | "expert" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
 | countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | null (p. 16 ✓) |
-| arm_description | "Participants chose to draft their own lesson plan and have GenAI edit it." (p. 16 ✓) |
+| arm_description | "Participants wrote an initial draft, which GenAI then edited to produce the final version." (p. 16 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
-| ai_role | "other" [proposed: AI edits human draft] (p. 16 ✓) |
+| ai_role | "ai_review" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
 
 **Arm T2**
 
@@ -1365,237 +1567,569 @@ Figure without printed numbers
 | arm_label | "GenAI Drafter" |
 | is_baseline | false |
 | control_type | null (p. 16 ✓) |
-| sample_population | "teachers, who taught grades 4 to 12" (p. 15 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 15 ✓) |
 | sample_expertise | "expert" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
 | countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | null (p. 16 ✓) |
-| arm_description | "Participants chose to have GenAI draft the lesson plan and they edited it." (p. 16 ✓) |
+| arm_description | "GenAI generated an initial draft, which the participant then edited to produce the final version." (p. 16 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
 | ai_role | "human_review" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
 
 **Arm T3**
 
 | field | value |
 |---|---|
 | arm_id | "T3" |
+| arm_label | "GenAI Choice" |
+| is_baseline | false |
+| control_type | null (p. 15 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
+| n_arm | 467 (p. 15 ✓) |
+| arm_description | "Participants were given the option to choose whether to use GenAI as a drafter or an editor." (p. 15 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
+| ai_role | "other" [proposed: choice_of_role] (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
 | arm_label | "Retrospective GenAI Editor" |
 | is_baseline | false |
 | control_type | null (p. 27 ✓) |
-| sample_population | "teachers, who taught grades 4 to 12" (p. 15 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 15 ✓) |
 | sample_expertise | "expert" (p. 15 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 15 ✓) |
 | countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | null (p. 27 ✓) |
-| arm_description | "Lesson plans from the control condition were input into GenAI for editing without user knowledge or involvement." (p. 27 ✓) |
-| arm_notes | "This arm involved running the control condition's drafts through GenAI editing post-hoc." |
+| arm_description | "GenAI retroactively edited the final deliverables produced by the control condition participants." (p. 27 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
-| ai_role | "other" [proposed: AI edits human draft without human review] (p. 27 ✓) |
+| ai_role | "ai_review" (p. 27 ✓) |
+| ai_use_required | "required" (p. 27 ✓) |
 | is_agentic | false (p. 27 ✓) |
 | ai_measure | "experimental_access" (p. 27 ✓) |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "GenAI Only" |
+| is_baseline | false |
+| control_type | null (p. 28 ✓) |
+| sample_population | "GenAI" (p. 28 ✓) |
+| sample_population_type | "ai_alone" (p. 28 ✓) |
+| sample_expertise | "not_applicable" (p. 28 ✓) |
+| sample_representativeness | "not_applicable" (p. 28 ✓) |
+| countries | ["online, unspecified"] (p. 28 ✓) |
+| n_arm | null (p. 28 ✓) |
+| arm_description | "The initial unedited drafts generated by GenAI in the Drafter condition were analyzed as final deliverables." (p. 28 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
+| ai_role | "ai_only" (p. 28 ✓) |
+| ai_use_required | "not_stated" (p. 28 ✓) |
+| is_agentic | false (p. 28 ✓) |
+| ai_measure | "experimental_access" (p. 28 ✓) |
 
 **Arm C4**
 
 | field | value |
 |---|---|
 | arm_id | "C4" |
-| arm_label | "GenAI Only" |
+| arm_label | "Equal Probability Benchmark" |
 | is_baseline | true |
-| control_type | "ai_alone" (p. 28 ✓) |
-| sample_population | "teachers, who taught grades 4 to 12" (p. 28 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 28 ✓) |
-| sample_expertise | "expert" (p. 28 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 28 ✓) |
-| countries | ["online, unspecified"] (p. 28 ✓) |
-| n_arm | null (p. 28 ✓) |
-| arm_description | "Draft produced by GenAI without any human editing." (p. 28 ✓) |
-| arm_notes | "This arm is just the initial AI drafts produced for the GenAI Drafter condition." |
+| control_type | "external_norm" (p. 17 ✓) |
+| sample_population | "Expected equal split (50/50)" (p. 17 ✗) |
+| sample_population_type | "other" [proposed: theoretical_benchmark] (p. 17 ✗) |
+| sample_expertise | "not_applicable" (p. 17 ✗) |
+| sample_representativeness | "not_applicable" (p. 17 ✗) |
+| countries | ["online, unspecified"] (p. 17 ✗) |
+| n_arm | null (p. 17 ✓) |
+| arm_description | "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor." (p. 17 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 17 ✗) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C5**
+
+| field | value |
+|---|---|
+| arm_id | "C5" |
+| arm_label | "GenAI Editor (Initial)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 16 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "The initial drafts written independently by participants before GenAI editing." (p. 16 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 25 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C6**
+
+| field | value |
+|---|---|
+| arm_id | "C6" |
+| arm_label | "GenAI Drafter (Initial)" |
+| is_baseline | true |
+| control_type | "other" (p. 16 ✓) |
+| sample_population | "GenAI" (p. 25 ✓) |
+| sample_population_type | "ai_alone" (p. 25 ✓) |
+| sample_expertise | "not_applicable" (p. 25 ✓) |
+| sample_representativeness | "not_applicable" (p. 25 ✓) |
+| countries | ["online, unspecified"] (p. 25 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "The initial drafts generated by GenAI before human editing." (p. 16 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT Model 4.5" (p. 6 ✓) |
-| ai_role | "ai_only" (p. 28 ✓) |
-| is_agentic | false (p. 28 ✓) |
-| ai_measure | "experimental_access" (p. 28 ✓) |
+| ai_role | "ai_only" (p. 25 ✓) |
+| ai_use_required | "not_stated" (p. 25 ✓) |
+| is_agentic | false (p. 25 ✓) |
+| ai_measure | "experimental_access" (p. 25 ✓) |
+
+**Arm C7**
+
+| field | value |
+|---|---|
+| arm_id | "C7" |
+| arm_label | "Retrospective GenAI (Initial)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 27 ✓) |
+| sample_population | "teachers on Prolific" (p. 15 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
+| n_arm | null (p. 27 ✓) |
+| arm_description | "The unedited final drafts of the control condition participants, before retrospective GenAI editing." (p. 27 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 27 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 ## The assembled record and its checks
 
-2 task(s), 7 arm(s), 87 result row(s) (39 reference-arm rows, 87 marked main). Quotes found: 243/244.
+2 task(s), 12 arm(s), 194 result row(s) (53 reference-arm rows, 117 marked main). Quotes found: 496/504.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Productivity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Log(Productivity) (1), row GenAI Role - Drafter |
+| T1 | C |  | Productivity | full sample |  | reference | ✓ |  | -4.91 |  |  |  |  | Table 2, col Log(Productivity) (1), row GenAI Role - Drafter |
 | T1 | T1 | C | Productivity | full sample |  | main | ✓ |  |  |  | .08 | 0.05 |  | Table 2, col Log(Productivity) (1), row GenAI Role - Drafter |
-| T1 | C |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Average Judge Score (2), row GenAI Role - Drafter |
+| T1 | T1 | C | Productivity | full sample |  | robustness |  |  | -4.81 |  | 0.11 |  | 0.04 | Table 11, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Productivity | full sample |  | robustness |  |  | -4.81 |  | .17 |  |  | Table 11, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Productivity | full sample |  | robustness |  |  |  |  | .07 | 0.05 |  | Table 18, col Log(Productivity) (1), row GenAI Role - Drafter |
+| T1 | C |  | Average Judge Score | full sample |  | reference | ✓ |  | 5.65 |  |  |  |  | Table 2, col Average Judge Score (2), row GenAI Role - Drafter |
 | T1 | T1 | C | Average Judge Score | full sample |  | main | ✓ |  |  |  | −.10 | 0.07 |  | Table 2, col Average Judge Score (2), row GenAI Role - Drafter |
-| T1 | C |  | Total Time / Time On Task | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter |
-| T1 | T1 | C | Total Time / Time On Task | full sample |  | main | ✓ |  |  |  | −.11∗ | 0.05 | ∗ | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter |
-| T1 | C |  | Feelings of Control | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Control (1), row GenAI Role - Drafter |
-| T1 | T1 | C | Feelings of Control | full sample |  | main | ✓ |  |  |  | −7.49∗∗∗ | 2.06 | ∗∗∗ | Table 3, col Control (1), row GenAI Role - Drafter |
-| T1 | C |  | Feelings of Responsibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Responsibility (2), row GenAI Role - Drafter |
-| T1 | T1 | C | Feelings of Responsibility | full sample |  | main | ✓ |  |  |  | −7.74∗∗∗ | 2.04 | ∗∗∗ | Table 3, col Responsibility (2), row GenAI Role - Drafter |
-| T1 | C |  | Feelings of Creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Creativity (3), row GenAI Role - Drafter |
-| T1 | T1 | C | Feelings of Creativity | full sample |  | main | ✓ |  |  |  | −17.11∗∗∗ | 1.99 | ∗∗∗ | Table 3, col Creativity (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Average Judge Score | full sample |  | supporting |  |  |  |  | .01 | 0.06 |  | Table 4, col Avg. Judge Score (5), row GenAI Role - Drafter |
+| T1 | T1 | C | Average Judge Score | full sample |  | robustness |  |  | 5.57 |  | -0.08 |  | 0.22 | Table 12, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Average Judge Score | full sample |  | robustness |  |  | 5.57 |  | -.10 |  |  | Table 12, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Average Judge Score | full sample |  | robustness |  |  |  |  | −.05 | 0.06 |  | Table 18, col Avg. Judge’s Score (2), row GenAI Role - Drafter |
+| T1 | C |  | Total Time | full sample |  | reference | ✓ |  | 6.64 |  |  |  |  | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Total Time | full sample |  | main | ✓ |  |  |  | −.11* | 0.05 |  | Table 2, col Log(Total Time) (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Total Time | full sample |  | robustness |  |  | 6.51 |  | -.13 |  | 0.01 | Table 13, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Total Time | full sample |  | robustness |  |  | 6.51 |  | -.22 |  |  | Table 13, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Total Time | full sample |  | robustness |  |  |  |  | −.09 | 0.05 |  | Table 18, col Log(Time) (3), row GenAI Role - Drafter |
+| T1 | C |  | Control | full sample |  | reference | ✓ |  | 69.41 |  |  |  |  | Table 3, col Control (1), row GenAI Role - Drafter |
+| T1 | T1 | C | Control | full sample |  | main | ✓ |  |  |  | −7.49*** | 2.06 |  | Table 3, col Control (1), row GenAI Role - Drafter |
+| T1 | T1 | C | Control | full sample |  | robustness |  |  | 59.53 |  | -9.88 |  | <.01 | Table 14, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Control | full sample |  | robustness |  |  | 59.53 |  | -.38 |  |  | Table 14, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Control | full sample |  | robustness |  |  |  |  | −7.07*** | 2.1 |  | Table 19, col Control (1), row GenAI Role - Drafter |
+| T1 | C |  | Responsibility | full sample |  | reference | ✓ |  | 62.63 |  |  |  |  | Table 3, col Responsibility (2), row GenAI Role - Drafter |
+| T1 | T1 | C | Responsibility | full sample |  | main | ✓ |  |  |  | −7.74*** | 2.04 |  | Table 3, col Responsibility (2), row GenAI Role - Drafter |
+| T1 | T1 | C | Responsibility | full sample |  | robustness |  |  | 51.59 |  | -11.04 |  | < .01 | Table 15, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Responsibility | full sample |  | robustness |  |  | 51.59 |  | -.42 |  |  | Table 15, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Responsibility | full sample |  | robustness |  |  |  |  | −7.47*** | 2.11 |  | Table 19, col Responsibility (2), row GenAI Role - Drafter |
+| T1 | C |  | Creativity | full sample |  | reference | ✓ |  | 69.64 |  |  |  |  | Table 3, col Creativity (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Creativity | full sample |  | main | ✓ |  |  |  | −17.11*** | 1.99 |  | Table 3, col Creativity (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Creativity | full sample |  | robustness |  |  | 49.16 |  | -20.48 |  | <.01 | Table 16, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Creativity | full sample |  | robustness |  |  | 49.16 |  | -.81 |  |  | Table 16, col Cohen’s D, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Creativity | full sample |  | robustness |  |  |  |  | −16.59*** | 2.04 |  | Table 19, col Creativity (3), row GenAI Role - Drafter |
 | T1 | C |  | Number of Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col # Words (1), row GenAI Role - Drafter |
-| T1 | T1 | C | Number of Words | full sample |  | main | ✓ |  |  |  | −17.42∗∗∗ | 3.94 | ∗∗∗ | Table 4, col # Words (1), row GenAI Role - Drafter |
-| T1 | C |  | Change in Words (Delta Words) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Δ Words (2), row GenAI Role - Drafter |
-| T1 | T1 | C | Change in Words (Delta Words) | full sample |  | main | ✓ |  |  |  | −125.75∗∗∗ | 5.74 | ∗∗∗ | Table 4, col Δ Words (2), row GenAI Role - Drafter |
-| T1 | C |  | Cosine Difference | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter |
-| T1 | T1 | C | Cosine Difference | full sample |  | main | ✓ |  |  |  | −.22∗∗∗ | 0.01 | ∗∗∗ | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter |
-| T1 | C |  | Delta Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Δ Score (4), row GenAI Role - Drafter |
-| T1 | T1 | C | Delta Average Judge Score | full sample |  | main | ✓ |  |  |  | −.94∗∗∗ | 0.1 | ∗∗∗ | Table 4, col Δ Score (4), row GenAI Role - Drafter |
-| T2 | C2 |  | Productivity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col log(Productivity) (1), row GenAI Used |
-| T2 | C3 | C2 | Productivity | full sample |  | main | ✓ |  |  |  | .22∗ | 0.09 | ∗ | Table 6, col log(Productivity) (1), row GenAI Used |
-| T2 | C2 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Average Judge Score (2), row GenAI Used |
-| T2 | C3 | C2 | Average Judge Score | full sample |  | main | ✓ |  |  |  | .62∗∗∗ | 0.11 | ∗∗∗ | Table 6, col Average Judge Score (2), row GenAI Used |
-| T2 | C2 |  | Total Time / Time On Task | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col log(Time On Task) (3), row GenAI Used |
-| T2 | C3 | C2 | Total Time / Time On Task | full sample |  | main | ✓ |  |  |  | −.09 | 0.08 |  | Table 6, col log(Time On Task) (3), row GenAI Used |
-| T2 | C2 |  | Feelings of Control | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Control (1), row GenAI Used |
-| T2 | C3 | C2 | Feelings of Control | full sample |  | main | ✓ |  |  |  | −10.73∗∗∗ | 1.68 | ∗∗∗ | Table 7, col Control (1), row GenAI Used |
-| T2 | C2 |  | Feelings of Responsibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Responsibility (2), row GenAI Used |
-| T2 | C3 | C2 | Feelings of Responsibility | full sample |  | main | ✓ |  |  |  | −10.13∗∗∗ | 1.89 | ∗∗∗ | Table 7, col Responsibility (2), row GenAI Used |
-| T2 | C2 |  | Feelings of Creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Creativity (3), row GenAI Used |
-| T2 | C3 | C2 | Feelings of Creativity | full sample |  | main | ✓ |  |  |  | −3.21 | 2.05 |  | Table 7, col Creativity (3), row GenAI Used |
-| T2 | C2 |  | Motivation to Use Strategy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Motivation to Use Strategy, row GenAI Used |
-| T2 | C3 | C2 | Motivation to Use Strategy | full sample |  | main | ✓ |  |  |  | −.57 | 1.77 |  | Table 8, col Motivation to Use Strategy, row GenAI Used |
-| T2 | C2 |  | Likelihood of Using Lesson Plan | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used |
-| T2 | C3 | C2 | Likelihood of Using Lesson Plan | full sample |  | main | ✓ |  |  |  | −3.92∗ | 1.85 | ∗ | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used |
-| T2 | C2 |  | Frustration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 30, col Difference, row Control-Editor |
-| T2 | C3 | C2 | Frustration | full sample |  | main | ✓ |  |  |  | 5.24 |  | 0.03 | Table 30, col Difference, row Control-Editor |
-| T2 | C2 |  | Number of Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col # Words (1), row GenAI Used |
-| T2 | C3 | C2 | Number of Words | full sample |  | main | ✓ |  |  |  | 206.55∗∗∗ | 15.77 | ∗∗∗ | Table 10, col # Words (1), row GenAI Used |
-| T2 | C2 |  | Number of Objectives | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Objectives (2), row GenAI Used |
-| T2 | C3 | C2 | Number of Objectives | full sample |  | main | ✓ |  |  |  | .20 | 0.12 |  | Table 10, col Objectives (2), row GenAI Used |
-| T2 | C2 |  | Write Time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 29, col Difference, row Control-Editor |
-| T2 | C3 | C2 | Write Time | full sample |  | main | ✓ |  |  |  | 0.41 |  | <.01 | Table 29, col Difference, row Control-Editor |
-| T2 | T2 | C2 | Productivity | full sample |  | main | ✓ |  |  |  | -0.22 |  | <.01 | Table 20, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Average Judge Score | full sample |  | main | ✓ |  |  |  | -.44 |  | <.01 | Table 22, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Total Time / Time On Task | full sample |  | main | ✓ |  |  |  | 0.15 |  | 0.04 | Table 24, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Feelings of Control | full sample |  | main | ✓ |  |  |  | 11.34 |  | <.01 | Table 25, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Feelings of Responsibility | full sample |  | main | ✓ |  |  |  | 17.29 |  | <.01 | Table 26, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Feelings of Creativity | full sample |  | main | ✓ |  |  |  | 119.63 |  | 0.0 | Table 27, col Difference, row Control-Drafter |
-| T2 | T2 | C2 | Frustration | full sample |  | main | ✓ |  |  |  | 4.23 |  | 0.05 | Table 30, col Difference, row Control-Drafter |
-| T2 | C3 |  | Productivity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col log(Productivity) (1), row GenAI Drafter |
+| T1 | T1 | C | Number of Words | full sample |  | main | ✓ |  |  |  | −17.42*** | 3.94 |  | Table 4, col # Words (1), row GenAI Role - Drafter |
+| T1 | C |  | Delta Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Δ Words (2), row GenAI Role - Drafter |
+| T1 | T1 | C | Delta Words | full sample |  | main | ✓ |  |  |  | −125.75*** | 5.74 |  | Table 4, col Δ Words (2), row GenAI Role - Drafter |
+| T1 | C |  | Cosine Diff. | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter |
+| T1 | T1 | C | Cosine Diff. | full sample |  | main | ✓ |  |  |  | −.22*** | 0.01 |  | Table 4, col Cosine Diff. (3), row GenAI Role - Drafter |
+| T1 | C |  | Delta Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Δ Score (4), row GenAI Role - Drafter |
+| T1 | T1 | C | Delta Score | full sample |  | main | ✓ |  |  |  | −.94*** | 0.1 |  | Table 4, col Δ Score (4), row GenAI Role - Drafter |
+| T1 | C |  | Miscalibration | full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | Table 17, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Miscalibration | full sample |  | main | ✓ |  | 0.53 |  | .14 |  | 0.36 | Table 17, col Difference, row GPT Role Drafter-Editor |
+| T1 | T1 | C | Miscalibration | full sample |  | main | ✓ |  | 0.53 |  | .08 |  |  | Table 17, col Cohen’s D, row GPT Role Drafter-Editor |
+| T2 | C2 |  | Productivity | full sample |  | reference | ✓ |  | -4.14 |  |  |  |  | Table 6, col log(Productivity) (1), row GenAI Used |
+| T2 | C3 | C2 | Productivity | full sample |  | main | ✓ |  |  |  | .22* | 0.09 |  | Table 6, col log(Productivity) (1), row GenAI Used |
+| T2 | C3 | C2 | Productivity | full sample |  | robustness |  |  | -3.87 |  | -0.27 |  | <.01 | Table 20, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Productivity | full sample |  | robustness |  |  | -3.87 |  | -.32 |  |  | Table 20, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Productivity | full sample |  | robustness |  |  |  |  | .21* | 0.09 |  | Table 37, col Log(Productivity) (1), row AI Used |
+| T2 | C3 |  | Productivity | full sample |  | reference | ✓ |  | -3.87 |  |  |  |  | Table 6, col log(Productivity) (1), row GenAI Drafter |
 | T2 | T2 | C3 | Productivity | full sample |  | main | ✓ |  |  |  | −.04 | 0.08 |  | Table 6, col log(Productivity) (1), row GenAI Drafter |
-| T2 | C3 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Average Judge Score (2), row GenAI Drafter |
+| T2 | T2 | C3 | Productivity | full sample |  | robustness |  |  | -3.92 |  | -0.05 |  | 0.52 | Table 20, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Productivity | full sample |  | robustness |  |  | -3.92 |  | -.23 |  |  | Table 20, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Productivity | full sample |  | robustness |  |  |  |  | .02 | 0.08 |  | Table 37, col Log(Productivity) (1), row GenAI Drafter |
+| T2 | C2 |  | Average Judge Score | full sample |  | reference | ✓ |  | 5.42 |  |  |  |  | Table 6, col Average Judge Score (2), row GenAI Used |
+| T2 | C3 | C2 | Average Judge Score | full sample |  | main | ✓ |  |  |  | .62*** | 0.11 |  | Table 6, col Average Judge Score (2), row GenAI Used |
+| T2 | C3 | C2 | Average Judge Score | full sample |  | supporting |  |  |  |  | .06 | 0.11 |  | Table 10, col Avg. Judge Score (6), row GenAI Used |
+| T2 | C3 | C2 | Average Judge Score | full sample |  | robustness |  |  | 6.09 |  | -.67 |  | <.01 | Table 22, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Average Judge Score | full sample |  | robustness |  |  | 6.09 |  | -.70 |  |  | Table 22, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Average Judge Score | full sample |  | robustness |  |  |  |  | .69*** | 0.1 |  | Table 37, col Avg. Judge’s Score (2), row AI Used |
+| T2 | C3 |  | Average Judge Score | full sample |  | reference | ✓ |  | 6.09 |  |  |  |  | Table 6, col Average Judge Score (2), row GenAI Drafter |
 | T2 | T2 | C3 | Average Judge Score | full sample |  | main | ✓ |  |  |  | −.20 | 0.1 |  | Table 6, col Average Judge Score (2), row GenAI Drafter |
-| T2 | C3 |  | Total Time / Time On Task | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col log(Time On Task) (3), row GenAI Drafter |
-| T2 | T2 | C3 | Total Time / Time On Task | full sample |  | main | ✓ |  |  |  | −.03 | 0.08 |  | Table 6, col log(Time On Task) (3), row GenAI Drafter |
-| T2 | C3 |  | Feelings of Control | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Control (1), row GenAI Drafter |
-| T2 | T2 | C3 | Feelings of Control | full sample |  | main | ✓ |  |  |  | −.73 | 1.59 |  | Table 7, col Control (1), row GenAI Drafter |
-| T2 | C3 |  | Feelings of Responsibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Responsibility (2), row GenAI Drafter |
-| T2 | T2 | C3 | Feelings of Responsibility | full sample |  | main | ✓ |  |  |  | −7.22∗∗∗ | 1.79 | ∗∗∗ | Table 7, col Responsibility (2), row GenAI Drafter |
-| T2 | C3 |  | Feelings of Creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Creativity (3), row GenAI Drafter |
-| T2 | T2 | C3 | Feelings of Creativity | full sample |  | main | ✓ |  |  |  | −16.38∗∗∗ | 1.95 | ∗∗∗ | Table 7, col Creativity (3), row GenAI Drafter |
+| T2 | T2 | C3 | Average Judge Score | full sample |  | supporting |  |  |  |  | −.14 | 0.1 |  | Table 10, col Avg. Judge Score (6), row GenAI Drafter |
+| T2 | T2 | C3 | Average Judge Score | full sample |  | robustness |  |  | 5.86 |  | -.23 |  | 0.01 | Table 22, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Average Judge Score | full sample |  | robustness |  |  | 5.86 |  | -.23 |  |  | Table 22, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Average Judge Score | full sample |  | robustness |  |  |  |  | −.09 | 0.1 |  | Table 37, col Avg. Judge’s Score (2), row GenAI Drafter |
+| T2 | C2 |  | Time On Task | full sample |  | reference | ✓ |  | 5.8 |  |  |  |  | Table 6, col log(Time On Task) (3), row GenAI Used |
+| T2 | C3 | C2 | Time On Task | full sample |  | main | ✓ |  |  |  | −.09 | 0.08 | 0.295 | Table 6, col log(Time On Task) (3), row GenAI Used |
+| T2 | C3 | C2 | Time On Task | full sample |  | supporting |  |  |  |  | −.05 |  |  | text |
+| T2 | C3 | C2 | Time On Task | full sample |  | robustness |  |  | 5.67 |  | .13 |  | 0.12 | Table 24, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Time On Task | full sample |  | supporting |  |  | 5.67 |  | -.70 |  |  | Table 24, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Time On Task | full sample |  | robustness |  |  |  |  | −.07 | 0.08 |  | Table 37, col Log(Time On Task) (3), row AI Used |
+| T2 | C3 |  | Time On Task | full sample |  | reference | ✓ |  | 5.67 |  |  |  |  | Table 6, col log(Time On Task) (3), row GenAI Drafter |
+| T2 | T2 | C3 | Time On Task | full sample |  | main | ✓ |  |  |  | −.03 | 0.08 | 0.725 | Table 6, col log(Time On Task) (3), row GenAI Drafter |
+| T2 | T2 | C3 | Time On Task | full sample |  | supporting |  |  |  |  | −0.02 |  |  | text |
+| T2 | T2 | C3 | Time On Task | full sample |  | robustness |  |  | 5.65 |  | -.02 |  | 0.83 | Table 24, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Time On Task | full sample |  | supporting |  |  | 5.65 |  | -.02 |  |  | Table 24, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Time On Task | full sample |  | robustness |  |  |  |  | −.05 | 0.08 |  | Table 37, col Log(Time On Task) (3), row GenAI Drafter |
+| T2 | C2 |  | Control | full sample |  | reference | ✓ |  | 86.0 |  |  |  |  | Table 7, col Control (1), row GenAI Used |
+| T2 | C3 | C2 | Control | full sample |  | main | ✓ |  |  |  | −10.73∗∗∗ | 1.68 | < .001 | Table 7, col Control (1), row GenAI Used |
+| T2 | C3 | C2 | Control | full sample |  | supporting |  |  |  |  | −0.28 |  |  | text |
+| T2 | C3 | C2 | Control | full sample |  | robustness |  |  | 75.89 |  | 10.11 |  | <.01 | Table 25, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Control | full sample |  | supporting |  |  | 75.89 |  | .71 |  |  | Table 25, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Control | full sample |  | robustness |  |  |  |  | −10.56∗∗∗ | 1.72 |  | Table 38, col Control (1), row AI Used |
+| T2 | C3 |  | Control | full sample |  | reference | ✓ |  | 75.89 |  |  |  |  | Table 7, col Control (1), row GenAI Drafter |
+| T2 | T2 | C3 | Control | full sample |  | main | ✓ |  |  |  | −.73 | 1.59 | 0.646 | Table 7, col Control (1), row GenAI Drafter |
+| T2 | T2 | C3 | Control | full sample |  | supporting |  |  |  |  | −.02 |  |  | text |
+| T2 | T2 | C3 | Control | full sample |  | robustness |  |  | 74.67 |  | -1.23 |  | 0.48 | Table 25, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Control | full sample |  | supporting |  |  | 74.67 |  | -.07 |  |  | Table 25, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Control | full sample |  | robustness |  |  |  |  | −1.18 | 1.66 |  | Table 38, col Control (1), row GenAI Drafter |
+| T2 | C2 |  | Responsibility | full sample |  | reference | ✓ |  | 88.2 |  |  |  |  | Table 7, col Responsibility (2), row GenAI Used |
+| T2 | C3 | C2 | Responsibility | full sample |  | main | ✓ |  |  |  | −10.13∗∗∗ | 1.89 | < .001 | Table 7, col Responsibility (2), row GenAI Used |
+| T2 | C3 | C2 | Responsibility | full sample |  | supporting |  |  |  |  | −0.23 |  |  | text |
+| T2 | C3 | C2 | Responsibility | full sample |  | robustness |  |  | 78.47 |  | 9.72 |  | <.01 | Table 26, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Responsibility | full sample |  | supporting |  |  | 78.47 |  | .65 |  |  | Table 26, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Responsibility | full sample |  | robustness |  |  |  |  | −9.75∗∗∗ | 1.92 |  | Table 38, col Responsibility (2), row AI Used |
+| T2 | C3 |  | Responsibility | full sample |  | reference | ✓ |  | 78.47 |  |  |  |  | Table 7, col Responsibility (2), row GenAI Drafter |
+| T2 | T2 | C3 | Responsibility | full sample |  | main | ✓ |  |  |  | −7.22∗∗∗ | 1.79 | < 0.001 | Table 7, col Responsibility (2), row GenAI Drafter |
+| T2 | T2 | C3 | Responsibility | full sample |  | supporting |  |  |  |  | −.17 |  |  | text |
+| T2 | T2 | C3 | Responsibility | full sample |  | robustness |  |  | 70.91 |  | -7.56 |  | <.01 | Table 26, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Responsibility | full sample |  | supporting |  |  | 70.91 |  | -.37 |  |  | Table 26, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Responsibility | full sample |  | robustness |  |  |  |  | −6.97∗∗∗ | 1.84 |  | Table 38, col Responsibility (2), row GenAI Drafter |
+| T2 | C2 |  | Creativity | full sample |  | reference | ✓ |  | 78.01 |  |  |  |  | Table 7, col Creativity (3), row GenAI Used |
+| T2 | C3 | C2 | Creativity | full sample |  | main | ✓ |  |  |  | −3.21 | 2.05 | 0.118 | Table 7, col Creativity (3), row GenAI Used |
+| T2 | C3 | C2 | Creativity | full sample |  | supporting |  |  |  |  | −0.07 |  |  | text |
+| T2 | C3 | C2 | Creativity | full sample |  | robustness |  |  | 75.04 |  | 2.97 |  | 0.11 | Table 27, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Creativity | full sample |  | supporting |  |  | 75.04 |  | .18 |  |  | Table 27, col Cohen’s D, row Control-Editor |
+| T2 | C3 | C2 | Creativity | full sample |  | robustness |  |  |  |  | −3.19 | 2.11 |  | Table 38, col Creativity (3), row AI Used |
+| T2 | C3 |  | Creativity | full sample |  | reference | ✓ |  | 75.04 |  |  |  |  | Table 7, col Creativity (3), row GenAI Drafter |
+| T2 | T2 | C3 | Creativity | full sample |  | main | ✓ |  |  |  | −16.38∗∗∗ | 1.95 | < 0.001 | Table 7, col Creativity (3), row GenAI Drafter |
+| T2 | T2 | C3 | Creativity | full sample |  | supporting |  |  |  |  | −.35 |  |  | text |
+| T2 | T2 | C3 | Creativity | full sample |  | robustness |  |  | 58.39 |  | -16.65 |  | <.01 | Table 27, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Creativity | full sample |  | supporting |  |  | 58.39 |  | -.75 |  |  | Table 27, col Cohen’s D, row Drafter-Editor |
+| T2 | T2 | C3 | Creativity | full sample |  | robustness |  |  |  |  | −16.83∗∗∗ | 2.03 |  | Table 38, col Creativity (3), row GenAI Drafter |
+| T2 | C2 |  | Motivation to Use Strategy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Motivation to Use Strategy, row GenAI Used |
+| T2 | C3 | C2 | Motivation to Use Strategy | full sample |  | main | ✓ |  |  |  | −.57 | 1.77 | 0.746 | Table 8, col Motivation to Use Strategy, row GenAI Used |
+| T2 | C3 | C2 | Motivation to Use Strategy | full sample |  | supporting |  |  |  |  | −.01 |  |  | text |
 | T2 | C3 |  | Motivation to Use Strategy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Motivation to Use Strategy, row GenAI Drafter |
-| T2 | T2 | C3 | Motivation to Use Strategy | full sample |  | main | ✓ |  |  |  | −2.09 | 1.68 |  | Table 8, col Motivation to Use Strategy, row GenAI Drafter |
+| T2 | T2 | C3 | Motivation to Use Strategy | full sample |  | main | ✓ |  |  |  | −2.09 | 1.68 | 0.213 | Table 8, col Motivation to Use Strategy, row GenAI Drafter |
+| T2 | T2 | C3 | Motivation to Use Strategy | full sample |  | supporting |  |  |  |  | −.05 |  |  | text |
+| T2 | C2 |  | Likelihood of Using Lesson Plan | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used |
+| T2 | C3 | C2 | Likelihood of Using Lesson Plan | full sample |  | main | ✓ |  |  |  | −3.92∗ | 1.85 | 0.03 | Table 8, col Likelihood of Using Lesson Plan, row GenAI Used |
+| T2 | C3 | C2 | Likelihood of Using Lesson Plan | full sample |  | supporting |  |  |  |  | −.09 |  |  | text |
 | T2 | C3 |  | Likelihood of Using Lesson Plan | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Likelihood of Using Lesson Plan, row GenAI Drafter |
 | T2 | T2 | C3 | Likelihood of Using Lesson Plan | full sample |  | main | ✓ |  |  |  | −3.25 | 1.75 |  | Table 8, col Likelihood of Using Lesson Plan, row GenAI Drafter |
-| T2 | C3 |  | Frustration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 30, col Difference, row Drafter-Editor |
-| T2 | T2 | C3 | Frustration | full sample |  | main | ✓ |  |  |  | 1.01 |  | 0.66 | Table 30, col Difference, row Drafter-Editor |
-| T2 | C3 |  | Number of Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col # Words (1), row GenAI Drafter |
-| T2 | T2 | C3 | Number of Words | full sample |  | main | ✓ |  |  |  | −26.11 | 14.95 |  | Table 10, col # Words (1), row GenAI Drafter |
-| T2 | C3 |  | Number of Objectives | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Objectives (2), row GenAI Drafter |
-| T2 | T2 | C3 | Number of Objectives | full sample |  | main | ✓ |  |  |  | .59∗∗∗ | 0.11 | ∗∗∗ | Table 10, col Objectives (2), row GenAI Drafter |
-| T2 | C3 |  | Change in Words (Delta Words) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Δ Word (3), row GenAI Drafter |
-| T2 | T2 | C3 | Change in Words (Delta Words) | full sample |  | main | ✓ |  |  |  | −262.74∗∗∗ | 17.72 | ∗∗∗ | Table 10, col Δ Word (3), row GenAI Drafter |
-| T2 | C3 |  | Cosine Difference | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Cosine Diff (4), row GenAI Drafter |
-| T2 | T2 | C3 | Cosine Difference | full sample |  | main | ✓ |  |  |  | −.18∗∗∗ | 0.02 | ∗∗∗ | Table 10, col Cosine Diff (4), row GenAI Drafter |
-| T2 | C3 |  | Delta Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col Δ Avg. Judge Score (5), row GenAI Drafter |
-| T2 | T2 | C3 | Delta Average Judge Score | full sample |  | main | ✓ |  |  |  | −1.02∗∗∗ | 0.14 | ∗∗∗ | Table 10, col Δ Avg. Judge Score (5), row GenAI Drafter |
-| T2 | C3 |  | Predicted vs Actual Score Change | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 36, col Difference, row Drafter-Editor |
-| T2 | T2 | C3 | Predicted vs Actual Score Change | full sample |  | main | ✓ |  |  |  | 1.01 |  | 0.66 | Table 36, col Difference, row Drafter-Editor |
-| T2 | T3 | C3 | Average Judge Score | full sample |  | main | ✓ |  |  |  | 0.01 |  | 0.94 | Table 34, col Difference, row Ret.Control-Editor |
-| T2 | T3 | C3 | Number of Words | full sample |  | main | ✓ |  |  |  | 2.48 |  | 0.77 | Table 31, col Difference, row Retro Control-Editor |
-| T2 | T2 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 34, col Difference, row Ret.Control-Drafter |
-| T2 | T3 | T2 | Average Judge Score | full sample |  | main | ✓ |  |  |  | 0.24 |  | 0.01 | Table 34, col Difference, row Ret.Control-Drafter |
-| T2 | C4 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C4 | Average Judge Score | full sample |  | main | ✓ |  |  |  | −.32 |  | < .01 | text |
+| T2 | C2 |  | Frustration | full sample |  | reference | ✓ |  | 24.6 |  |  |  |  | Table 30, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Frustration | full sample |  | main | ✓ |  | 19.36 |  | 5.24 |  | 0.03 | Table 30, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Frustration | full sample |  | supporting |  |  | 19.36 |  | .23 |  |  | Table 30, col Cohen’s D, row Control-Editor |
+| T2 | C3 |  | Frustration | full sample |  | reference | ✓ |  | 19.36 |  |  |  |  | Table 30, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Frustration | full sample |  | main | ✓ |  | 20.37 |  | 1.01 |  | 0.66 | Table 30, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Frustration | full sample |  | supporting |  |  | 20.37 |  | .05 |  |  | Table 30, col Cohen’s D, row Drafter-Editor |
+| T2 | C2 |  | Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col # Words (1), row GenAI Used |
+| T2 | C3 | C2 | Words | full sample |  | main | ✓ |  |  |  | 206.55∗∗∗ | 15.77 | < .001 | Table 10, col # Words (1), row GenAI Used |
+| T2 | C3 | C2 | Words | full sample |  | supporting |  |  |  |  | 0.54 |  |  | text |
+| T2 | C3 |  | Words | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col # Words (1), row GenAI Drafter |
+| T2 | T2 | C3 | Words | full sample |  | main | ✓ |  |  |  | −26.11 | 14.95 | 0.081 | Table 10, col # Words (1), row GenAI Drafter |
+| T2 | T2 | C3 | Words | full sample |  | supporting |  |  |  |  | −.07 |  |  | text |
+| T2 | C2 |  | Objectives | full sample |  | reference | ✓ |  | 2.05 |  |  |  |  | Table 10, col (2), row GenAI Used |
+| T2 | C3 | C2 | Objectives | full sample |  | main | ✓ |  |  |  | .20 | 0.12 |  | Table 10, col (2), row GenAI Used |
+| T2 | C3 |  | Objectives | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (2), row GenAI Drafter |
+| T2 | T2 | C3 | Objectives | full sample |  | main | ✓ |  |  |  | .59*** | 0.11 | *** | Table 10, col (2), row GenAI Drafter |
+| T2 | C3 |  | Delta Word | full sample |  | reference | ✓ |  | 184.88 |  |  |  |  | Table 10, col (3), row GenAI Drafter |
+| T2 | T2 | C3 | Delta Word | full sample |  | main | ✓ |  |  |  | −262.74*** | 17.72 | *** | Table 10, col (3), row GenAI Drafter |
+| T2 | C3 |  | Cosine Diff. | full sample |  | reference | ✓ |  | 0.42 |  |  |  |  | Table 10, col (4), row GenAI Drafter |
+| T2 | T2 | C3 | Cosine Diff. | full sample |  | main | ✓ |  |  |  | −.18*** | 0.02 | *** | Table 10, col (4), row GenAI Drafter |
+| T2 | T2 | C3 | Cosine Diff. | full sample |  | supporting |  |  |  |  | -0.37 |  |  | text |
+| T2 | C3 |  | Delta Avg. Judge Score | full sample |  | reference | ✓ |  | 1.22 |  |  |  |  | Table 10, col (5), row GenAI Drafter |
+| T2 | T2 | C3 | Delta Avg. Judge Score | full sample |  | main | ✓ |  |  |  | −1.02*** | 0.14 | *** | Table 10, col (5), row GenAI Drafter |
+| T2 | C2 |  | Write Time | full sample |  | reference | ✓ |  | 5.8 |  |  |  |  | Table 29, col Difference, row Control-Editor |
+| T2 | C3 | C2 | Write Time | full sample |  | main | ✓ |  | 5.39 |  | 0.41 |  | <.01 | Table 29, col Difference, row Control-Editor |
+| T2 | C3 |  | Miscalibration | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C3 | Miscalibration | full sample |  | main | ✓ |  |  |  | .82 |  | < .001 | text |
+| T2 | T2 | C3 | Miscalibration | full sample |  | robustness |  |  | 20.37 |  | 1.01 |  | 0.66 | Table 36, col Difference, row Drafter-Editor |
+| T2 | C3 |  | Reputational Concern | full sample |  | reference | ✓ |  | 14.0 |  |  |  |  | text |
+| T2 | T2 | C3 | Reputational Concern | full sample |  | main | ✓ |  | 15.6 |  | 1.58 |  | 0.74 | text |
+| T2 | C4 |  | Strategy Choice | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T3 | C4 | Strategy Choice | full sample |  | main | ✓ |  | 61.7 |  | 61.7 |  | < .001 | text |
+| T2 | T4 | C3 | Average Judge Score | full sample |  | main | ✓ |  | 6.1 |  | 0.01 |  | 0.94 | Table 34, col Difference, row Ret.Control-Editor |
+| T2 | T4 | C3 | Average Judge Score | full sample |  | supporting |  |  |  |  | 7.88e-03 |  |  | text |
+| T2 | T2 |  | Average Judge Score | full sample |  | reference | ✓ |  | 5.86 |  |  |  |  | Table 34, col Difference, row Ret.Control-Drafter |
+| T2 | T4 | T2 | Average Judge Score | full sample |  | main | ✓ |  | 6.1 |  | 0.24 |  | 0.01 | Table 34, col Difference, row Ret.Control-Drafter |
+| T2 | T4 | C3 | Words | full sample |  | main | ✓ |  | 451.18 |  | 2.48 |  | 0.77 | Table 31, col Difference, row Retro Control-Editor |
+| T2 | T4 | C3 | Words | full sample |  | supporting |  |  |  |  | .03 |  |  | text |
+| T2 | T5 | T2 | Average Judge Score | full sample |  | main | ✓ |  |  |  | -.32 |  | <.01 | text |
+| T2 | T5 | T2 | Average Judge Score | full sample |  | supporting |  |  |  |  | -.21 |  |  | text |
+| T2 | T2 | C2 | Productivity | full sample |  | main | ✓ |  | -3.92 |  | -0.22 |  | <.01 | Table 20, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Average Judge Score | full sample |  | main | ✓ |  | 5.86 |  | -.44 |  | <.01 | Table 22, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Time On Task | full sample |  | main | ✓ |  | 5.65 |  | 0.15 |  | 0.04 | Table 24, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Control | full sample |  | main | ✓ |  | 74.67 |  | 11.34 |  | <.01 | Table 25, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Responsibility | full sample |  | main | ✓ |  | 70.91 |  | 17.29 |  | <.01 | Table 26, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Creativity | full sample |  | main | ✓ |  | 58.39 |  | 119.63 |  | 0.0 | Table 27, col Difference, row Control-Drafter |
+| T2 | T2 | C2 | Frustration | full sample |  | main | ✓ |  | 20.37 |  | 4.23 |  | 0.05 | Table 30, col Difference, row Control-Drafter |
+| T2 | C5 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 32, col Avg. Δ, row Avg. Judge Score |
+| T2 | C3 | C5 | Average Judge Score | full sample |  | main | ✓ |  |  |  | .78 |  | <.001 | Table 32, col Avg. Δ, row Avg. Judge Score |
+| T2 | C5 |  | Clear Objectives | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 32, col Avg. Δ, row Clear Objectives |
+| T2 | C3 | C5 | Clear Objectives | full sample |  | main | ✓ |  |  |  | 10.74 |  | <.001 | Table 32, col Avg. Δ, row Clear Objectives |
+| T2 | C5 |  | Content Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 32, col Avg. Δ, row Content Quality |
+| T2 | C3 | C5 | Content Quality | full sample |  | main | ✓ |  |  |  | 12.65 |  | <.001 | Table 32, col Avg. Δ, row Content Quality |
+| T2 | C5 |  | Feasibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 32, col Avg. Δ, row Feasibility |
+| T2 | C3 | C5 | Feasibility | full sample |  | main | ✓ |  |  |  | 5.89 |  | <.001 | Table 32, col Avg. Δ, row Feasibility |
+| T2 | C5 |  | Student Appeal | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 32, col Avg. Δ, row Student Appeal |
+| T2 | C3 | C5 | Student Appeal | full sample |  | main | ✓ |  |  |  | 9.53 |  | <.001 | Table 32, col Avg. Δ, row Student Appeal |
+| T2 | C6 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 21, col Avg. Δ, row GenAI Drafter |
+| T2 | T2 | C6 | Average Judge Score | full sample |  | main | ✓ |  |  |  | -.32 |  | <.01 | Table 21, col Avg. Δ, row GenAI Drafter |
+| T2 | C7 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 33, col Avg. Δ, row Avg. Judge Score |
+| T2 | T4 | C7 | Average Judge Score | full sample |  | main | ✓ |  |  |  | .68 |  | <.001 | Table 33, col Avg. Δ, row Avg. Judge Score |
+| T2 | C7 |  | Clear Objectives | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 33, col Avg. Δ, row Clear Objectives |
+| T2 | T4 | C7 | Clear Objectives | full sample |  | main | ✓ |  |  |  | 10.19 |  | <.001 | Table 33, col Avg. Δ, row Clear Objectives |
+| T2 | C7 |  | Content Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 33, col Avg. Δ, row Content Quality |
+| T2 | T4 | C7 | Content Quality | full sample |  | main | ✓ |  |  |  | 10.60 |  | <.001 | Table 33, col Avg. Δ, row Content Quality |
+| T2 | C7 |  | Feasibility | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 33, col Avg. Δ, row Feasibility |
+| T2 | T4 | C7 | Feasibility | full sample |  | main | ✓ |  |  |  | 4.67 |  | <.001 | Table 33, col Avg. Δ, row Feasibility |
+| T2 | C7 |  | Student Appeal | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 33, col Avg. Δ, row Student Appeal |
+| T2 | T4 | C7 | Student Appeal | full sample |  | main | ✓ |  |  |  | 8.47 |  | <.001 | Table 33, col Avg. Δ, row Student Appeal |
+| T2 | C3 |  | Average Judge Score | full sample | Directly After AI Intervention | reference | ✓ |  | 6.09 |  |  |  |  | Table 23, col Difference, row Drafter-Editor |
+| T2 | T2 | C3 | Average Judge Score | full sample | Directly After AI Intervention | main | ✓ |  | 6.18 |  | 0.09 |  | 0.28 | Table 23, col Difference, row Drafter-Editor |
 
-### Checks: 2 failing, 234 warnings
+### Checks: 112 failing, 926 warnings
 
-- **fail** `study.unit_of_analysis` quote_not_found: quote not found in the PDF text (p. 4): "we examined how GenAI collaboration strategies... influenced people’s productivity as well as their psychological experi"
-- **fail** `tasks[1].results[29]` effect_outside_ci: effect_value lies outside its interval
+- **fail** `tasks[1].arms[6].sample_population` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor."
+- **fail** `tasks[1].arms[6].sample_population_type` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor."
+- **fail** `tasks[1].arms[6].sample_expertise` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor."
+- **fail** `tasks[1].arms[6].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor."
+- **fail** `tasks[1].arms[6].countries` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50)"
+- **fail** `tasks[1].arms[6].ai_role` quote_not_found: quote not found in the PDF text (p. 17): "Expected equal split (50/50) between selecting GenAI as a drafter versus an editor."
+- **fail** `tasks[1].results[101].stats` quote_not_found: quote not found in the PDF text (p. 25): "beta = -0.37"
+- **fail** `tasks[1].results[101].effect` quote_not_found: quote not found in the PDF text (p. 25): "beta = -0.37"
+- **fail** `tasks[1].results[22].stats:mean` number_not_in_quote: mean = 5.8 does not appear in its quote
+- **fail** `tasks[1].results[25].stats:mean` number_not_in_quote: mean = 5.67 does not appear in its quote
+- **fail** `tasks[1].results[25].effect:effect_value` number_not_in_quote: effect_value = 0.13 does not appear in its quote
+- **fail** `tasks[1].results[26].stats:mean` number_not_in_quote: mean = 5.67 does not appear in its quote
+- **fail** `tasks[1].results[26].effect:effect_value` number_not_in_quote: effect_value = -0.7 does not appear in its quote
+- **fail** `tasks[1].results[27].effect:effect_value` number_not_in_quote: effect_value = -0.07 does not appear in its quote
+- **fail** `tasks[1].results[28].stats:mean` number_not_in_quote: mean = 5.67 does not appear in its quote
+- **fail** `tasks[1].results[31].stats:mean` number_not_in_quote: mean = 5.65 does not appear in its quote
+- **fail** `tasks[1].results[31].effect:effect_value` number_not_in_quote: effect_value = -0.02 does not appear in its quote
+- **fail** `tasks[1].results[32].stats:mean` number_not_in_quote: mean = 5.65 does not appear in its quote
+- **fail** `tasks[1].results[32].effect:effect_value` number_not_in_quote: effect_value = -0.02 does not appear in its quote
+- **fail** `tasks[1].results[33].effect:effect_value` number_not_in_quote: effect_value = -0.05 does not appear in its quote
+- **fail** `tasks[1].results[34].stats:mean` number_not_in_quote: mean = 86.0 does not appear in its quote
+- **fail** `tasks[1].results[37].stats:mean` number_not_in_quote: mean = 75.89 does not appear in its quote
+- **fail** `tasks[1].results[37].effect:effect_value` number_not_in_quote: effect_value = 10.11 does not appear in its quote
+- **fail** `tasks[1].results[38].stats:mean` number_not_in_quote: mean = 75.89 does not appear in its quote
+- **fail** `tasks[1].results[38].effect:effect_value` number_not_in_quote: effect_value = 0.71 does not appear in its quote
+- **fail** `tasks[1].results[39].effect:effect_value` number_not_in_quote: effect_value = -10.56 does not appear in its quote
+- **fail** `tasks[1].results[40].stats:mean` number_not_in_quote: mean = 75.89 does not appear in its quote
+- **fail** `tasks[1].results[43].stats:mean` number_not_in_quote: mean = 74.67 does not appear in its quote
+- **fail** `tasks[1].results[43].effect:effect_value` number_not_in_quote: effect_value = -1.23 does not appear in its quote
+- **fail** `tasks[1].results[44].stats:mean` number_not_in_quote: mean = 74.67 does not appear in its quote
+- **fail** `tasks[1].results[44].effect:effect_value` number_not_in_quote: effect_value = -0.07 does not appear in its quote
+- **fail** `tasks[1].results[45].effect:effect_value` number_not_in_quote: effect_value = -1.18 does not appear in its quote
+- **fail** `tasks[1].results[46].stats:mean` number_not_in_quote: mean = 88.2 does not appear in its quote
+- **fail** `tasks[1].results[49].stats:mean` number_not_in_quote: mean = 78.47 does not appear in its quote
+- **fail** `tasks[1].results[49].effect:effect_value` number_not_in_quote: effect_value = 9.72 does not appear in its quote
+- **fail** `tasks[1].results[50].stats:mean` number_not_in_quote: mean = 78.47 does not appear in its quote
+- **fail** `tasks[1].results[50].effect:effect_value` number_not_in_quote: effect_value = 0.65 does not appear in its quote
+- **fail** `tasks[1].results[51].effect:effect_value` number_not_in_quote: effect_value = -9.75 does not appear in its quote
+- **fail** `tasks[1].results[52].stats:mean` number_not_in_quote: mean = 78.47 does not appear in its quote
+- **fail** `tasks[1].results[55].stats:mean` number_not_in_quote: mean = 70.91 does not appear in its quote
+- **fail** `tasks[1].results[55].effect:effect_value` number_not_in_quote: effect_value = -7.56 does not appear in its quote
+- **fail** `tasks[1].results[56].stats:mean` number_not_in_quote: mean = 70.91 does not appear in its quote
+- **fail** `tasks[1].results[56].effect:effect_value` number_not_in_quote: effect_value = -0.37 does not appear in its quote
+- **fail** `tasks[1].results[57].effect:effect_value` number_not_in_quote: effect_value = -6.97 does not appear in its quote
+- **fail** `tasks[1].results[58].stats:mean` number_not_in_quote: mean = 78.01 does not appear in its quote
+- **fail** `tasks[1].results[61].stats:mean` number_not_in_quote: mean = 75.04 does not appear in its quote
+- **fail** `tasks[1].results[61].effect:effect_value` number_not_in_quote: effect_value = 2.97 does not appear in its quote
+- **fail** `tasks[1].results[62].stats:mean` number_not_in_quote: mean = 75.04 does not appear in its quote
+- **fail** `tasks[1].results[62].effect:effect_value` number_not_in_quote: effect_value = 0.18 does not appear in its quote
+- **fail** `tasks[1].results[63].effect:effect_value` number_not_in_quote: effect_value = -3.19 does not appear in its quote
+- **fail** `tasks[1].results[64].stats:mean` number_not_in_quote: mean = 75.04 does not appear in its quote
+- **fail** `tasks[1].results[67].stats:mean` number_not_in_quote: mean = 58.39 does not appear in its quote
+- **fail** `tasks[1].results[67].effect:effect_value` number_not_in_quote: effect_value = -16.65 does not appear in its quote
+- **fail** `tasks[1].results[68].stats:mean` number_not_in_quote: mean = 58.39 does not appear in its quote
+- **fail** `tasks[1].results[68].effect:effect_value` number_not_in_quote: effect_value = -0.75 does not appear in its quote
+- **fail** `tasks[1].results[69].effect:effect_value` number_not_in_quote: effect_value = -16.83 does not appear in its quote
+- **fail** `tasks[1].results[80].effect:effect_value` number_not_in_quote: effect_value = -3.25 does not appear in its quote
+- **fail** `tasks[1].results[81].stats:mean` number_not_in_quote: mean = 24.6 does not appear in its quote
+- **fail** `tasks[1].results[82].stats:mean` number_not_in_quote: mean = 19.36 does not appear in its quote
+- **fail** `tasks[1].results[83].stats:mean` number_not_in_quote: mean = 19.36 does not appear in its quote
+- **fail** `tasks[1].results[83].effect:effect_value` number_not_in_quote: effect_value = 0.23 does not appear in its quote
+- **fail** `tasks[1].results[84].stats:mean` number_not_in_quote: mean = 19.36 does not appear in its quote
+- **fail** `tasks[1].results[85].stats:mean` number_not_in_quote: mean = 20.37 does not appear in its quote
+- **fail** `tasks[1].results[86].stats:mean` number_not_in_quote: mean = 20.37 does not appear in its quote
+- **fail** `tasks[1].results[86].effect:effect_value` number_not_in_quote: effect_value = 0.05 does not appear in its quote
+- **fail** `tasks[1].results[93].stats:mean` number_not_in_quote: mean = 2.05 does not appear in its quote
+- **fail** `tasks[1].results[97].stats:mean` number_not_in_quote: mean = 184.88 does not appear in its quote
+- **fail** `tasks[1].results[99].stats:mean` number_not_in_quote: mean = 0.42 does not appear in its quote
+- **fail** `tasks[1].results[102].stats:mean` number_not_in_quote: mean = 1.22 does not appear in its quote
+- **fail** `tasks[1].results[104].stats:mean` number_not_in_quote: mean = 5.8 does not appear in its quote
+- **fail** `tasks[1].results[105].stats:mean` number_not_in_quote: mean = 5.39 does not appear in its quote
+- **fail** `tasks[1].results[108].stats:mean` number_not_in_quote: mean = 20.37 does not appear in its quote
+- **fail** `tasks[1].results[109].stats:mean` number_not_in_quote: mean = 14.0 does not appear in its quote
+- **fail** `tasks[1].results[110].stats:mean` number_not_in_quote: mean = 15.6 does not appear in its quote
+- **fail** `tasks[1].results[113].stats:mean` number_not_in_quote: mean = 6.1 does not appear in its quote
+- **fail** `tasks[1].results[114].effect:effect_value` number_not_in_quote: effect_value = 0.00788 does not appear in its quote
+- **fail** `tasks[1].results[115].stats:mean` number_not_in_quote: mean = 5.86 does not appear in its quote
+- **fail** `tasks[1].results[116].stats:mean` number_not_in_quote: mean = 6.1 does not appear in its quote
+- **fail** `tasks[1].results[117].stats:mean` number_not_in_quote: mean = 451.18 does not appear in its quote
+- **fail** `tasks[1].results[117].effect:ci_low` number_not_in_quote: ci_low = -14.44 does not appear in its quote
+- **fail** `tasks[1].results[117].effect:ci_high` number_not_in_quote: ci_high = 19.41 does not appear in its quote
+- **fail** `tasks[1].results[117].effect:p_value` number_not_in_quote: p_value = 0.77 does not appear in its quote
+- **fail** `tasks[1].results[121].stats:mean` number_not_in_quote: mean = -3.92 does not appear in its quote
+- **fail** `tasks[1].results[122].stats:mean` number_not_in_quote: mean = 5.86 does not appear in its quote
+- **fail** `tasks[1].results[123].stats:mean` number_not_in_quote: mean = 5.65 does not appear in its quote
+- **fail** `tasks[1].results[124].stats:mean` number_not_in_quote: mean = 74.67 does not appear in its quote
+- **fail** `tasks[1].results[125].stats:mean` number_not_in_quote: mean = 70.91 does not appear in its quote
+- **fail** `tasks[1].results[126].stats:mean` number_not_in_quote: mean = 58.39 does not appear in its quote
+- **fail** `tasks[1].results[127].stats:mean` number_not_in_quote: mean = 20.37 does not appear in its quote
+- **fail** `tasks[1].results[150].stats:mean` number_not_in_quote: mean = 6.09 does not appear in its quote
+- **fail** `tasks[1].results[151].stats:mean` number_not_in_quote: mean = 6.18 does not appear in its quote
+- **fail** `tasks[0].results[41]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[1].results[126]` effect_outside_ci: effect_value lies outside its interval
+- **fail** `tasks[1].results[2]` sign_disagrees: effect_value -0.27 has the opposite sign of mean difference 0.27
+- **fail** `tasks[1].results[13]` sign_disagrees: effect_value -0.67 has the opposite sign of mean difference 0.67
+- **fail** `tasks[1].results[25]` sign_disagrees: effect_value 0.13 has the opposite sign of mean difference -0.13
+- **fail** `tasks[1].results[37]` sign_disagrees: effect_value 10.11 has the opposite sign of mean difference -10.11
+- **fail** `tasks[1].results[49]` sign_disagrees: effect_value 9.72 has the opposite sign of mean difference -9.73
+- **fail** `tasks[1].results[61]` sign_disagrees: effect_value 2.97 has the opposite sign of mean difference -2.97
+- **fail** `tasks[1].results[82]` sign_disagrees: effect_value 5.24 has the opposite sign of mean difference -5.24
+- **fail** `tasks[1].results[105]` sign_disagrees: effect_value 0.41 has the opposite sign of mean difference -0.41
+- **fail** `tasks[1].results[121]` sign_disagrees: effect_value -0.22 has the opposite sign of mean difference 0.22
+- **fail** `tasks[1].results[122]` sign_disagrees: effect_value -0.44 has the opposite sign of mean difference 0.44
+- **fail** `tasks[1].results[123]` sign_disagrees: effect_value 0.15 has the opposite sign of mean difference -0.15
+- **fail** `tasks[1].results[124]` sign_disagrees: effect_value 11.34 has the opposite sign of mean difference -11.33
+- **fail** `tasks[1].results[125]` sign_disagrees: effect_value 17.29 has the opposite sign of mean difference -17.29
+- **fail** `tasks[1].results[126]` sign_disagrees: effect_value 119.63 has the opposite sign of mean difference -19.62
+- **fail** `tasks[1].results[127]` sign_disagrees: effect_value 4.23 has the opposite sign of mean difference -4.23
+- **fail** `tasks[1].arms[5].sample_representativeness` not_in_options: 'not_applicable' is not a category of sample_representativeness
+- **fail** `tasks[1].arms[6].sample_representativeness` not_in_options: 'not_applicable' is not a category of sample_representativeness
+- **fail** `tasks[1].arms[8].sample_representativeness` not_in_options: 'not_applicable' is not a category of sample_representativeness
+- **fail** `estimates[est_41_2]` effect_reported_mismatch: effect_value 0.00788 is not in effect_reported “7.88e-03”
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 2.06 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 2.04 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 1.99 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 3.94 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 5.74 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.01 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 2.06 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 2.1 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 2.04 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 2.11 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 1.99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 574 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 2.04 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 3.94 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 5.74 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 601 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 689 is on the cited page but not in the quote
-- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
-- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 689 is on the cited page but not in the quote
-- **warn** `tasks[1].results[3].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
-- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:se` number_on_page_not_in_quote: se = 1.68 is on the cited page but not in the quote
-- **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[9].effect:se` number_on_page_not_in_quote: se = 1.89 is on the cited page but not in the quote
-- **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[11].effect:se` number_on_page_not_in_quote: se = 2.05 is on the cited page but not in the quote
-- **warn** `tasks[1].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[13].effect:se` number_on_page_not_in_quote: se = 1.77 is on the cited page but not in the quote
-- **warn** `tasks[1].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[15].effect:se` number_on_page_not_in_quote: se = 1.85 is on the cited page but not in the quote
-- **warn** `tasks[1].results[17].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.45 is on the cited page but not in the quote
-- **warn** `tasks[1].results[17].effect:ci_high` number_on_page_not_in_quote: ci_high = 10.02 is on the cited page but not in the quote
-- **warn** `tasks[1].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
-- **warn** `tasks[1].results[19].effect:se` number_on_page_not_in_quote: se = 15.77 is on the cited page but not in the quote
-- **warn** `tasks[1].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 683 is on the cited page but not in the quote
-- **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = 0.12 is on the cited page but not in the quote
-- **warn** `tasks[1].results[23].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.23 is on the cited page but not in the quote
-- **warn** `tasks[1].results[23].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.59 is on the cited page but not in the quote
-- **warn** `tasks[1].results[24].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.37 is on the cited page but not in the quote
-- **warn** `tasks[1].results[24].effect:ci_high` number_on_page_not_in_quote: ci_high = -0.07 is on the cited page but not in the quote
-- **warn** `tasks[1].results[25].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.64 is on the cited page but not in the quote
-- **warn** `tasks[1].results[25].effect:ci_high` number_on_page_not_in_quote: ci_high = -0.24 is on the cited page but not in the quote
-- **warn** `tasks[1].results[26].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.29 is on the cited page but not in the quote
-- **warn** `tasks[1].results[26].effect:p_value` number_on_page_not_in_quote: p_value = 0.04 is on the cited page but not in the quote
-- **warn** `tasks[1].results[27].effect:ci_low` number_on_page_not_in_quote: ci_low = 8.37 is on the cited page but not in the quote
-- **warn** `tasks[1].results[27].effect:ci_high` number_on_page_not_in_quote: ci_high = 14.3 is on the cited page but not in the quote
-- **warn** `tasks[1].results[28].effect:ci_low` number_on_page_not_in_quote: ci_low = 14.01 is on the cited page but not in the quote
-- **warn** `tasks[1].results[28].effect:ci_high` number_on_page_not_in_quote: ci_high = 20.56 is on the cited page but not in the quote
-- **warn** `tasks[1].results[29].effect:ci_low` number_on_page_not_in_quote: ci_low = 16.03 is on the cited page but not in the quote
-- **warn** `tasks[1].results[29].effect:ci_high` number_on_page_not_in_quote: ci_high = 23.22 is on the cited page but not in the quote
-- **warn** `tasks[1].results[29].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
-- **warn** `tasks[1].results[30].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.05 is on the cited page but not in the quote
-- **warn** `tasks[1].results[30].effect:ci_high` number_on_page_not_in_quote: ci_high = 8.5 is on the cited page but not in the quote
-- **warn** `tasks[1].results[30].effect:p_value` number_on_page_not_in_quote: p_value = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 653 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
+- **warn** `tasks[1].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 689 is on the cited page but not in the quote
+- **warn** `tasks[1].results[6].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 653 is on the cited page but not in the quote
+- **warn** `tasks[1].results[9].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 689 is on the cited page but not in the quote
+- **warn** `tasks[1].results[11].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
+- **warn** `tasks[1].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 678 is on the cited page but not in the quote
+- **warn** `tasks[1].results[12].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
+- **warn** `tasks[1].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 653 is on the cited page but not in the quote
+- **warn** `tasks[1].results[15].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[1].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 689 is on the cited page but not in the quote
+- **warn** `tasks[1].results[17].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[1].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 678 is on the cited page but not in the quote
+- **warn** `tasks[1].results[18].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[1].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 653 is on the cited page but not in the quote
+- **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[1].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
+- **warn** `tasks[1].results[23].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[1].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
+- **warn** `tasks[1].results[25].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.03 is on the cited page but not in the quote
+- **warn** `tasks[1].results[25].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.29 is on the cited page but not in the quote
+- **warn** `tasks[1].results[25].effect:p_value` number_on_page_not_in_quote: p_value = 0.12 is on the cited page but not in the quote
+- **warn** `tasks[1].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 658 is on the cited page but not in the quote
+- **warn** `tasks[1].results[27].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[1].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
+- **warn** `tasks[1].results[29].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[1].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 694 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 2 of 2 aligned (2 in r2); arms 7 of 7; outcomes 16 of 16
-- estimands: 52 in both runs, 0 only here, 0 only in r2
-- estimates: 48 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 7/8, arms 51/56
-- design cells over 0 runs and the primary: 71 agree, 7 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 12 of 12; outcomes 33 of 33
+- estimands: 63 in both runs, 0 only here, 0 only in r2
+- estimates: 141 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 7/8, arms 90/96
+- design cells over 0 runs and the primary: 109 agree, 9 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].task_label`: 'writing' by 2 of 3 readings; also persuasion_negotiation (1)
+- `study.sample_size`: 698 by 2 of 3 readings; also 1299 (1)
+- `study.focus_topic_secondary`: ('other',) by 2 of 3 readings; also () (1)
+- `tasks[0].task_label`: 'writing_editing' by 2 of 3 readings; also thinking_creatively (1)
 - `tasks[0].arms[0].ai_role`: 'other' by 2 of 3 readings; also ai_review (1)
-- `tasks[1].task_label`: 'planning_scheduling' by 2 of 3 readings; also writing (1)
 - `tasks[1].arms[1].ai_role`: 'other' by 2 of 3 readings; also ai_review (1)
-- `tasks[1].arms[3].ai_role`: 'other' by 2 of 3 readings; also ai_review (1)
-- `tasks[1].arms[4].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also other (1)
-- `tasks[1].arms[4].sample_expertise`: 'expert' by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[4].ai_role`: 'other' by 2 of 3 readings; also ai_review (1)
+- `tasks[1].arms[5].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[6].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[8].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also not_applicable (1)

@@ -39,7 +39,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.search"
 
 from .localfilter import in_window, refine, store, term_regex  # noqa: E402
-from .render import frozen_window, load_blocks, variant_groups  # noqa: E402
+from .render import frozen_window, load_blocks, manual_key, variant_groups  # noqa: E402
 
 # databases whose own search covers the abstract (TITLE-ABS-KEY, TS=)
 ENGINE_MATCHED = {"scopus", "wos"}
@@ -180,7 +180,7 @@ def main() -> int:
     d1 = date.fromisoformat(fz[1]) if fz else date.today()
     tier = a.variant.split(".")[0]
     tech = [term_regex(t) for t in groups[0]]
-    exports = EXPORTS / tier
+    exports = EXPORTS / manual_key(a.variant)                   # exports/T1 for T1.primary, exports/T1_wide for T1.wide
 
     if not exports.exists() or not any(exports.iterdir()):
         print(f"nothing to import: put exports under {exports.relative_to(ROOT)}/<source>/")

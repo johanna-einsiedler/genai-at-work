@@ -2,7 +2,7 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "we focus on understanding the subsequent individual-level impact of prior experience with generative AI usage",
+   "quote": "our study sheds light on how generative AI influences individual learning processes and behavioral shifts",
    "page": 7,
    "_check": "page"
   },
@@ -22,7 +22,7 @@
   },
   "experimental_design": {
    "value": "within_person",
-   "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users",
+   "quote": "accommodates the switching of treatment for individual users",
    "page": 16,
    "_check": "page"
   },
@@ -37,21 +37,21 @@
    "value": [
     "online_platform_data"
    ],
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": 2022,
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "September 1, 2022",
    "page": 14,
    "_check": "page"
   },
   "period_start_month": 9,
   "period_end_year": {
    "value": 2022,
-   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
+   "quote": "December 4, 2022",
    "page": 14,
    "_check": "page"
   },
@@ -64,9 +64,18 @@
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "Our data were drawn directly from the Stack Overflow platform",
-   "page": 14,
-   "_check": "page"
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
   },
   "incentivized": {
    "value": "no",
@@ -83,35 +92,34 @@
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
-   "page": 3,
-   "proposed": null,
-   "_check": "page"
+   "quote": "",
+   "page": 1,
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "how using generative AI affects users' voluntary knowledge contribution on Q&A platforms",
-   "page": 4,
+   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
+   "page": 3,
    "_check": "page"
   },
-  "study_notes": "The paper identifies users relying on ChatGPT via text matching/AI detection tools. Treatment switches at the user-day level.",
+  "study_notes": null,
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Research design and details are explicitly stated."
+    "notes": "Clear descriptions of the panel structure, DID estimation, and sample metrics."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Voluntary knowledge contribution on Stack Overflow",
+   "task_name": "answering questions on the Stack Overflow platform",
    "task_label": {
-    "value": "programming",
-    "quote": "Stack Overflow is a well-established Q&A platform for developers",
-    "page": 12,
+    "value": "analytical_problem_solving",
+    "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
+    "page": 10,
     "proposed": null,
     "_check": "page"
    },
@@ -123,45 +131,45 @@
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "To measure the quality of contribution, we use answer length and readability",
-    "page": 14,
+    "quote": "providing solutions that must be both technically accurate and easy to understand.",
+    "page": 10,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "Our data were drawn directly from the Stack Overflow platform",
-    "page": 14,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Domain knowledge in programming or software development is necessary to read technical questions and formulate correct solutions.",
     "quote": "Stack Overflow is a well-established Q&A platform for developers",
     "page": 12,
     "_check": "page"
    },
+   "knowledge_education": {
+    "value": "Domain knowledge in programming and software development is required to understand the issues and formulate technical answers.",
+    "quote": "providing solutions that must be both technically accurate and easy to understand.",
+    "page": 10,
+    "_check": "page"
+   },
    "goal_path_specification": {
-    "value": "Users find unanswered questions on the platform and decide how best to explain the solution, writing text and code snippets to address the issue.",
-    "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
+    "value": "The objective is to provide a correct, concise, and helpful solution to a posted programming problem.",
+    "quote": "providing solutions that must be both technically accurate and easy to understand.",
     "page": 10,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Each answer is written independently by a user for a specific question, but they receive feedback and evaluation through community upvotes later.",
-    "quote": "indicate the quality of answers evaluated by other users",
-    "page": 14,
+    "value": "Users independently draft and post their answers to specific questions; the answers are then evaluated and upvoted by the community.",
+    "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
+    "page": 10,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Users use the Stack Overflow platform and can access external programming documentation or their own development environments to test solutions.",
+    "value": "Users need access to the Stack Overflow platform to read questions, and typically utilize their own development tools or documentation to compose solutions.",
     "quote": "Stack Overflow is a well-established Q&A platform for developers",
     "page": 12,
     "_check": "page"
    },
-   "task_notes": "The task consists of generating textual answers and code for developer questions on the platform.",
+   "task_notes": "Users voluntarily generate answers to coding and development questions posted on Stack Overflow.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control users",
+     "arm_label": "Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
@@ -170,9 +178,10 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "Stack Overflow users",
-      "quote": "Stack Overflow is a well-established Q&A platform for developers",
-      "page": 12,
+      "value": "users who did not employ ChatGPT",
+      "quote": "who did not employ ChatGPT",
+      "page": 13,
+      "model_quote": "users who did not employ ChatGPT",
       "_check": "page"
      },
      "sample_population_type": {
@@ -189,8 +198,8 @@
       "_check": "page"
      },
      "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Our data were drawn directly from the Stack Overflow platform",
+      "value": "population_wide",
+      "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
       "page": 14,
       "_check": "page"
      },
@@ -198,70 +207,67 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our data were drawn directly from the Stack Overflow platform",
-      "page": 14,
+      "quote": "Stack Overflow is a well-established Q&A platform",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
       "value": null,
-      "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-      "page": 14
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "users who did not employ ChatGPT served as control users.",
+      "value": "Users on days they did not use ChatGPT.",
       "quote": "users who did not employ ChatGPT served as control users.",
       "page": 12
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "who did not employ ChatGPT served as control users",
-      "page": 13,
-      "model_quote": "users who did not employ ChatGPT served as control users.",
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "who did not employ ChatGPT served as control users",
-      "page": 13,
-      "proposed": null,
-      "model_quote": "users who did not employ ChatGPT served as control users.",
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "is_agentic": {
       "value": null,
-      "quote": "who did not employ ChatGPT served as control users",
-      "page": 13,
-      "model_quote": "users who did not employ ChatGPT served as control users.",
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "who did not employ ChatGPT served as control users",
-      "page": 13,
-      "model_quote": "users who did not employ ChatGPT served as control users.",
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described control arm."
+       "notes": "Clear descriptions for the control arm without AI."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Treated users",
+     "arm_label": "Treatment (ChatGPT)",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
-      "page": 12,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "treated users",
-      "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+      "value": "users who generated answers similar to those produced by ChatGPT",
+      "quote": "users who generated answers similar to those produced by ChatGPT",
       "page": 12,
       "_check": "page"
      },
@@ -279,8 +285,8 @@
       "_check": "page"
      },
      "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Our data were drawn directly from the Stack Overflow platform",
+      "value": "population_wide",
+      "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
       "page": 14,
       "_check": "page"
      },
@@ -288,50 +294,56 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our data were drawn directly from the Stack Overflow platform",
-      "page": 14,
+      "quote": "Stack Overflow is a well-established Q&A platform",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
       "value": null,
-      "quote": "5.1% of observations (=29,478) involve using generative AI to answer questions.",
-      "page": 15
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "users who generated answers similar to those produced by ChatGPT as treated users",
+      "value": "Users on days they generated answers similar to those produced by ChatGPT.",
       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
       "page": 12
      },
-     "arm_notes": "The paper only reports the number of treated observations (user-days), not the precise number of treated individuals.",
+     "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT",
-      "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+      "quote": "launch of OpenAI's ChatGPT",
       "page": 12,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
+      "quote": "users employ generative AI tools to respond to questions on voluntary knowledge platforms",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
       "page": 12,
-      "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
-      "page": 12,
+      "quote": "users employ generative AI tools to respond to questions on voluntary knowledge platforms",
+      "page": 9,
       "_check": "page"
      },
      "ai_measure": {
       "value": "observed_usage",
-      "quote": "We identified users who generated answers similar to those produced by ChatGPT as treated users",
+      "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
       "page": 12,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment characteristics fully described."
+       "notes": "Clear statements defining the treated units based on usage detection."
       }
      }
     }
@@ -339,11 +351,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task correctly maps to developers coding and answering questions."
+     "notes": "The task details accurately reflect the Stack Overflow QA environment."
     },
     "complexity": {
      "level": "high",
-     "notes": "Descriptions are straightforward."
+     "notes": "Descriptions are derived directly from the documented characteristics of the tasks on the platform."
     }
    }
   }

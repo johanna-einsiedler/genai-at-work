@@ -1,22 +1,22 @@
 {
  "record_id": "9a7a19a1d253",
  "model": "gemini-3.1-pro-preview",
- "at": "2026-11-17T17:03:10",
+ "at": "2026-11-30T23:38:44",
  "usage": {
-  "input_tokens": 6551,
-  "output_tokens": 415,
-  "thinking_tokens": 4507
+  "input_tokens": 33227,
+  "output_tokens": 2002,
+  "thinking_tokens": 22184
  },
- "cost": 0.072166,
+ "cost": 0.356686,
  "tasks": [
   {
    "task_id": "T1",
-   "name": "Fact-checking experiment",
+   "name": "Fact-checking single AI",
    "gwas": [
     {
      "gwa_id": "4.A.2.a.2",
      "gwa_title": "Processing Information",
-     "why": "The task requires participants to evaluate the veracity of news headlines, which involves verifying information."
+     "why": "The task requires participants to verify information by rating the veracity of news headlines as True, False, or Unsure."
     }
    ],
    "iwas": [
@@ -24,18 +24,56 @@
      "iwa_id": "4.A.2.a.2.I01",
      "iwa_title": "Evaluate the quality or accuracy of data.",
      "gwa_id": "4.A.2.a.2",
-     "why": "Participants evaluated the veracity of 3 news headlines, which involves assessing the accuracy of data."
+     "why": "Participants rated the veracity of news headlines, which involves evaluating the accuracy of the provided information."
     }
    ]
   },
   {
    "task_id": "T2",
-   "name": "Stock investment experiment",
+   "name": "Fact-checking dual AI",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.a.2",
+     "gwa_title": "Processing Information",
+     "why": "Participants rate the veracity of news headlines as True, False, or Unsure, which involves categorizing and verifying information."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.a.2.I01",
+     "iwa_title": "Evaluate the quality or accuracy of data.",
+     "gwa_id": "4.A.2.a.2",
+     "why": "Participants evaluated the accuracy of data by rating the veracity of news headlines as True, False, or Unsure."
+    }
+   ]
+  },
+  {
+   "task_id": "T3",
+   "name": "Fact-checking pooled single and dual AI",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.a.2",
+     "gwa_title": "Processing Information",
+     "why": "Participants assess news items to determine if they are True or False, which aligns perfectly with verifying information or data."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.a.2.I01",
+     "iwa_title": "Evaluate the quality or accuracy of data.",
+     "gwa_id": "4.A.2.a.2",
+     "why": "Participants evaluated the veracity of news headlines by selecting True, False, or Unsure."
+    }
+   ]
+  },
+  {
+   "task_id": "T4",
+   "name": "Investment single AI",
    "gwas": [
     {
      "gwa_id": "4.A.2.b.1",
      "gwa_title": "Making Decisions and Solving Problems",
-     "why": "Constructing an investment portfolio from a fixed menu of 25 assets to satisfy specific constraints requires analyzing historical financial data to choose the best allocation solution."
+     "why": "Participants analyze market information and evaluate potential returns to choose the best stock portfolio allocation that maximizes risk-adjusted return."
     }
    ],
    "iwas": [
@@ -43,18 +81,94 @@
      "iwa_id": "4.A.2.b.1.I03",
      "iwa_title": "Authorize business activities or transactions.",
      "gwa_id": "4.A.2.b.1",
-     "why": "By constructing a portfolio from a menu of assets, participants make decisions about which hypothetical financial transactions to authorize."
+     "why": "Participants decided on and simulated financial transactions by allocating a hypothetical $100,000 across various assets."
     }
    ]
   },
   {
-   "task_id": "T3",
-   "name": "Classroom experiment",
+   "task_id": "T5",
+   "name": "Investment dual AI",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "Participants analyze financial market information and evaluate potential outcomes to make decisions on the best allocation of $100,000 across 25 assets to maximize returns."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I01",
+     "iwa_title": "Determine values or prices of goods or services.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "Participants determine the value and expected return of various financial assets to allocate a hypothetical $100,000 portfolio."
+    }
+   ]
+  },
+  {
+   "task_id": "T6",
+   "name": "Investment pooled single and dual AI",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "Participants must analyze financial market information and evaluate AI recommendations to make optimal decisions on how to allocate funds across different assets."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I03",
+     "iwa_title": "Authorize business activities or transactions.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "Participants allocate a hypothetical $100,000 across various assets, effectively making and authorizing simulated financial transactions to construct their portfolios."
+    }
+   ]
+  },
+  {
+   "task_id": "T7",
+   "name": "Investment AI priming",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "Allocating a hypothetical $100,000 across a menu of 25 assets to maximize risk-adjusted returns involves analyzing market information and evaluating results to choose the best portfolio solution."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I01",
+     "iwa_title": "Determine values or prices of goods or services.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "Participants accessed market information to determine the value and potential risk-adjusted return of various assets for their portfolio."
+    }
+   ]
+  },
+  {
+   "task_id": "T8",
+   "name": "Investment pooled priming and default",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "Allocating funds across a menu of assets to maximize risk-adjusted return requires analyzing market information and evaluating options to choose the best investment solution."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I01",
+     "iwa_title": "Determine values or prices of goods or services.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "Participants used market information to determine the value of various financial assets in order to maximize their risk-adjusted returns."
+    }
+   ]
+  },
+  {
+   "task_id": "T9",
+   "name": "Graduate education field study",
    "gwas": [
     {
      "gwa_id": "4.A.3.b.1",
      "gwa_title": "Working with Computers",
-     "why": "Completing coding assignments with the assistance of an AI tutor involves using computer systems and software to program and enter data."
+     "why": "The task requires students to use computers to write code in Jupyter notebooks and word processors to write research memos."
     }
    ],
    "iwas": [
@@ -62,13 +176,64 @@
      "iwa_id": "4.A.3.b.1.I01",
      "iwa_title": "Program computer systems or production equipment.",
      "gwa_id": "4.A.3.b.1",
-     "why": "The graduate students completed weekly coding assignments as part of their coursework."
-    },
+     "why": "The graduate students completed weekly programming assignments using Jupyter notebooks."
+    }
+   ]
+  },
+  {
+   "task_id": "T10",
+   "name": "Standalone AI fact-checking",
+   "gwas": [
     {
-     "iwa_id": "4.A.3.b.1.I05",
-     "iwa_title": "Operate computer systems or computerized equipment.",
+     "gwa_id": "4.A.2.a.2",
+     "gwa_title": "Processing Information",
+     "why": "Scoring the veracity of a dataset of headlines aligns with verifying information or data."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.a.2.I01",
+     "iwa_title": "Evaluate the quality or accuracy of data.",
+     "gwa_id": "4.A.2.a.2",
+     "why": "Evaluating the veracity of a dataset of headlines matches the activity of evaluating the accuracy of data."
+    }
+   ]
+  },
+  {
+   "task_id": "T11",
+   "name": "Standalone AI investment",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "Generating a portfolio allocation requires analyzing financial information and evaluating investment options to choose the best solution for the portfolio."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I01",
+     "iwa_title": "Determine values or prices of goods or services.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "Generating a portfolio allocation requires determining the value of various financial assets to recommend the best investments."
+    }
+   ]
+  },
+  {
+   "task_id": "T12",
+   "name": "Standalone AI education",
+   "gwas": [
+    {
      "gwa_id": "4.A.3.b.1",
-     "why": "The students interacted with an AI tutor software system to complete their memos and coding tasks."
+     "gwa_title": "Working with Computers",
+     "why": "Completing course coding assignments involves programming and writing software using computer systems."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.3.b.1.I01",
+     "iwa_title": "Program computer systems or production equipment.",
+     "gwa_id": "4.A.3.b.1",
+     "why": "The completion of course coding assignments directly involves programming computer systems."
     }
    ]
   }

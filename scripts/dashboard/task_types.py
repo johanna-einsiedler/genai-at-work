@@ -7,7 +7,9 @@ place of the release's (load.js), so the page shows the new labels before the ne
     python3 -m scripts.dashboard.task_types --from DIR         # from DIR/<rid>.json (a trial run's output), for a preview
 
 A task's entry is {entry_type, task_label, components, settled_by}: a single task carries one label; a bundle or general work
-no label but the labels of its parts; an entry that is no task neither. Papers without a current label file are listed as
+no label but the labels of its parts; an entry that is no task neither. A pooled entry carries `counts_for`, the kinds of
+outcome (finding types) for which the paper has no estimate at the level of a task: for those its estimates count, as a
+bundle of the paper's tasks (the user, 1 Dec 2026); estimates.py and js/load.js read the list. Papers without a current label file are listed as
 pending and keep the release's label on the page.
 """
 import argparse
@@ -76,6 +78,16 @@ def build(src=None):
         rtasks = {_v(t.get("task_id")): t for t in (json.loads(rf.read_text(encoding="utf-8")).get("record") or {}).get("tasks") or []} if rf.exists() else {}
         cf = CARDS / f"{rid}.json"
         ccards = {c["task_id"]: c for c in (json.loads(cf.read_text(encoding="utf-8")).get("cards") or [])} if cf.exists() else {}
+        # a pooled entry (the paper's results over all its tasks together) is no task of its own, so its estimates stay out
+        # where the tasks carry theirs. Where a paper has no task-level estimate of a kind of outcome, the pooled entry is the
+        # only place that kind lives, and it counts there, as a bundle of the paper's tasks (the user, 1 Dec 2026).
+        kinds = {}
+        for tid, t in rtasks.items():
+            kinds[tid] = {str(_v(x.get("finding_type")) or _v(x.get("outcome_class")) or "other") for x in t.get("results") or [] if _v(x.get("vs_arm"))}
+        work = set(T.TASK_TYPES)
+        at_task_level = set().union(*[kinds.get(tid, set()) for tid, r in d["tasks"].items() if r.get("entry_type") in work]) if d["tasks"] else set()
+        parts = sorted({r.get("adopted") for r in d["tasks"].values() if r.get("entry_type") in work and r.get("adopted")}
+                       | {c for r in d["tasks"].values() if r.get("entry_type") in work for c in (r.get("components") or [])})
         for tid, r in d["tasks"].items():
             # the reason of a run that gave the adopted answer (the card, not one quote, decides the label)
             key = (r.get("entry_type"), r.get("adopted"))
@@ -84,13 +96,19 @@ def build(src=None):
                                      "proposed": r.get("proposed") or "", "settled_by": r.get("settled_by"), "reason": why or "",
                                      "description": (desc.get(tid) or {}).get("description") or "", "sample": (desc.get(tid) or {}).get("sample") or "",
                                      "quotes": quotes_of(desc.get(tid) or {}, rtasks.get(tid) or {}, ccards.get(tid) or {})}
+            if r.get("entry_type") == "pooled":
+                only_here = sorted(kinds.get(tid, set()) - at_task_level)
+                if only_here:
+                    tasks[f"{rid}|{tid}"].update({"counts_for": only_here, "components": tasks[f"{rid}|{tid}"]["components"] or parts})
     obj = {"note": "task types and labels of team_notes/task_labels.md (26 Nov 2026), from scripts/extraction/task_label.py; outside the release",
            "prompt": prompt, "model": None, "task_types": list(T.TASK_TYPES),
            "labels": {o["code"]: o["label"] for o in T.TASK_LABELS},
            "entry_types": {o["code"]: o["label"] for o in T.ENTRY_TYPES},
            "papers": len(rids) - len(pending), "pending": pending, "tasks": tasks}
     (out / "task_types.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"task_types.json: {len(tasks)} tasks of {len(rids) - len(pending)} papers; {len(pending)} papers pending -> {(out / 'task_types.json').relative_to(ROOT)}")
+    counted = [k for k, t in tasks.items() if t.get("counts_for")]
+    print(f"task_types.json: {len(tasks)} tasks of {len(rids) - len(pending)} papers; {len(pending)} papers pending; {len(counted)} pooled entries of "
+          f"{len({k.split('|')[0] for k in counted})} papers count for a kind of outcome no task of the paper has -> {(out / 'task_types.json').relative_to(ROOT)}")
 
 
 def main():

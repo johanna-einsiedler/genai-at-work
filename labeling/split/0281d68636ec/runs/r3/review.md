@@ -1,6 +1,6 @@
 # Split extraction, a trial — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Four passes run 2026-11-17 06:36 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 41,937 input and 9,772 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:44 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 45,768 input and 9,777 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,121 +8,133 @@ Four passes run 2026-11-17 06:36 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Hidden profile task (city selection) | Groups of 5 decision makers discussed and selected one of three cities to host a sporting event based on asymmetrically distributed information. | 281 groups of 5 decision makers recruited from Prolific | p. 5 ✓ “In this pre-registered experiment (AsPredicted #192061), 1,475 participants were recruited from Prolific and randomly assigned into groups of five decision makers” |
+| T1 | Hidden Profile Task | Groups of 5 decision makers complete a hidden profile task to select a fictional city to host a sporting event, with asymmetric information distribution, communicating via a chat interface for 10 minutes. | 1,475 participants recruited from Prolific into 281 groups | p. 6 ✓ “In this experiment’s hidden profile task, groups were tasked with selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | None | No facilitation | Groups of 5 decision makers | 70 | p. 5 ✓ “No facilitation (“None”, N=70 groups)” | p. 5 ✓ “No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.” |
-| C2 | T1 | yes | no_ai_concurrent | Message | A one-time message encouraging information sharing | Groups of 5 decision makers | 71 | p. 5 ✓ “A one-time message (“Message”, N=71 groups)” | p. 5 ✓ “A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information” |
-| C3 | T1 | yes | no_ai_concurrent | Human | Human facilitation by a sixth participant | Groups of 5 decision makers plus 1 human facilitator | 70 | p. 5 ✓ “Human facilitation (“Human”, N=70 groups)” | p. 5 ✓ “Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.” |
-| T1 | T1 |  |  | LLM | LLM facilitation (GPT-4o) | Groups of 5 decision makers interacting with an LLM facilitator | 70 | p. 5 ✓ “LLM facilitation (“LLM”, N=70 groups)” | p. 5 ✓ “LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.” |
+| C | T1 | yes | no_ai_concurrent | None | No facilitation ('None'), in which a group completed the task without any facilitative support. | Groups of five decision makers | 70 | p. 5 ✓ “No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.” | p. 5 ✓ “No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.” |
+| C2 | T1 | yes | placebo_tool | Message | A one-time message ('Message'), in which the group was shown a message encouraging everyone to share relevant information at the beginning of deliberation. | Groups of five decision makers | 71 | p. 5 ✓ “A one-time message (“Message”, N=71 groups), in which the group was shown a message” | p. 5 ✓ “A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting” |
+| C3 | T1 | yes | no_ai_concurrent | Human | Human facilitation ('Human'), in which a sixth human participant was added to the group to act as a facilitator without access to private task information. | Groups of five decision makers (and a sixth participant acting as facilitator) | 70 | p. 5 ✓ “Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.” | p. 5 ✓ “Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.” |
+| T1 | T1 |  |  | LLM | LLM facilitation ('LLM'), in which an LLM (GPT-4o) acted as a facilitator, sending a message to the group every 90 seconds and responding when addressed. | Groups of five decision makers | 70 | p. 5 ✓ “LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.” | p. 5 ✓ “LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Total number of distinct facts surfaced by a group | count | up | performance | output_count | productivity_time | output | Messages annotated by an LLM to identify all directly or indirectly mentioned facts | p. 7 ✓ “volume of information covered within each group, operationalized as the total number of distinct facts mentioned during the group’s discussion” |
-| O2 | Number of overall messages sent by group members | count | neutral | behaviour |  | other | worker | Count of messages logged by the experimental platform | p. 11 ✓ “average number of overall messages sent by the group members (excluding the facilitators)” |
-| O3 | Discussion fact density | ratio | up | performance | throughput | productivity_time | output | Number of facts surfaced divided by the number of non-facilitator messages | p. 8 ✓ “discussion density, defined as the ratio of facts surfaced to the number of messages sent in the discussion” |
-| O4 | Gini coefficient of coverage across options | index | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Calculated based on the distribution of distinct facts shared across the three city options | p. 8 ✓ “Gini coefficient of each group’s covered information across each of the three options.” |
-| O5 | Minimum number of distinct facts surfaced by an individual member | count | up | performance | dispersion | performance_dispersion | worker | Minimum count of unique facts contributed by a single group member | p. 8 ✓ “minimum and maximum number of distinct facts surfaced by any individual group member” |
-| O6 | Maximum number of distinct facts surfaced by an individual member | count | neutral | performance | dispersion | performance_dispersion | worker | Maximum count of unique facts contributed by a single group member | p. 8 ✓ “minimum and maximum number of distinct facts surfaced by any individual group member” |
-| O7 | Groups achieving full participation | percentage | up | behaviour |  | other | output | Indicator for groups where all members contributed at least one new fact | p. 9 ✓ “whether a group achieves full participation, which we define as whether every member has surfaced at least one new fact” |
-| O8 | Number of messages sent by the facilitator | count | neutral | behaviour |  | other | worker | Count of messages logged by the experimental platform from the facilitator | p. 11 ✓ “Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages” |
-| O9 | Average length of facilitator messages | words | neutral | behaviour |  | other | worker | Word count of messages sent by the facilitator | p. 11 ✓ “average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.” |
-| O10 | Proportion of facilitator messages directly addressing a group member | percentage | neutral | behaviour |  | other | worker | Percentage of facilitator messages containing a direct member tag | p. 12 ✓ “25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68%” |
-| O11 | Proportion of groups selecting the optimal choice (Eldoron) | percentage | up | performance | pass_rate | productivity_quality | output | Self-reported group decision in the exit survey | p. 9 ✓ “actual decision made by the group, defined as the option reported to be the group’s decision by a majority of its members” |
-| O12 | Proportion of groups whose decision would be Eldoron under a UWLM | percentage | up | performance | pass_rate | productivity_quality | output | Calculated based on the facts surfaced during the discussion using a unit-weight linear model | p. 9 ✓ “find the decision the group would make under a unit-weight linear model of decision making.” |
-| O13 | Proportion of groups deviating from UWLM decision for Eldoron | percentage | down | performance | error_count | productivity_quality | output | Discrepancy between the UWLM-prescribed decision based on surfaced facts and the actual decision | p. 13 ✓ “proportion of groups who would have chosen Eldoron under UWLM but did not actually do so” |
-| O14 | Perceived mental demand | scale (1-7) | down | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✓ “The TLX measures perceptions of a workload along six dimensions: mental demand (A)” |
-| O15 | Perceived physical demand | scale (1-7) | down | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✓ “physical demand (B)” |
-| O16 | Perceived temporal demand | scale (1-7) | down | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✓ “temporal demand (C)” |
-| O17 | Perceived performance success | scale (1-7) | up | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✓ “performance (D)” |
-| O18 | Perceived effort | scale (1-7) | down | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✗ “effort (E)” |
-| O19 | Perceived frustration | scale (1-7) | down | subjective |  | secondary_outcome | worker | NASA Task Load Index item evaluated individually post-task and averaged within group | p. 14 ✓ “and frustration (F)” |
-| O20 | Perceived ability to contribute to the discussion | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 9 ✓ “four 5-point Likert scale questions intended to capture commonly-studied facets of group decision-making and discussion quality, namely participation and inclusion” |
-| O21 | Perceived ability to influence the group's decision | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “agency (“I feel that I was able to influence the group’s decision”)” |
-| O22 | Perceived group discussion productivity | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “productivity (“The group’s discussion felt productive”)” |
-| O23 | Perceived structured way of collecting information | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “and structure (“The group had a structured way of collecting and summarizing information to reach a decision”)” |
-| O24 | Proportion preferring to repeat task with the same group | percentage | up | subjective |  | secondary_outcome | worker | Binary choice in post-task survey averaged within group | p. 14 ✓ “Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group” |
-| O25 | Rating of facilitator encouraging information sharing | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “four 5-point Likert scale questions to evaluate the performance of the facilitator, along dimensions of information elicitation” |
-| O26 | Rating of facilitator helping summarize information | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “information synthesis (“The facilitator helped the group summarize the information shared to reach a decision”)” |
-| O27 | Rating of facilitator keeping group focused on task | scale (1-5) | up | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “task focus (“The facilitator was able to keep the group focused on the task”)” |
-| O28 | Rating of facilitator being distracting | scale (1-5) | down | subjective |  | secondary_outcome | worker | Self-reported agreement in post-task survey averaged within group | p. 10 ✓ “and distraction and process interruption (“The facilitator was distracting”)” |
-| O29 | Preference for future facilitation style | percentage | neutral | subjective |  | secondary_outcome | worker | Self-reported categorical choice in post-task survey | p. 15 ✓ “Participants individually reported their preferred facilitation type if they were to hypothetically repeat the task” |
+| O1 | Total number of distinct facts mentioned | facts | up | performance | output_count | productivity_time | worker | each message sent by participants is annotated by GPT-4o to identify all directly or indirectly mentioned facts | p. 7 ✓ “To answer RQ1, our pre-registered primary outcome is the volume of information covered within each group, operationalized as the total number of distinct facts mentioned during the group’s discussion” |
+| O2 | Discussion density (facts surfaced per message) | facts per message | up | performance | throughput | productivity_time | worker | the ratio of facts surfaced to the number of messages sent in the discussion (excluding facilitator messages) | p. 8 ✓ “Discussion density, defined as the ratio of facts surfaced to the number of messages sent in the discussion (excluding facilitator messages), allows us to differentiate between an increase in fact sharing driven by longer conversations” |
+| O3 | Gini coefficient of covered facts across options | Gini coefficient | down | performance | dispersion | performance_dispersion | output | the Gini coefficient of the facts surfaced for each of the three options within a group | p. 8 ✓ “To understand the impact of facilitation on option exploration, we measure the Gini coefficient of the facts surfaced for each of the three options within a group” |
+| O4 | Overall messages sent by the group members | messages | neutral | performance | output_count | productivity_time | worker | the average number of overall messages sent by the group members (excluding the facilitators) | p. 11 ✓ “we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments” |
+| O5 | Minimum number of new facts shared by any group member | facts | up | performance | output_count | productivity_time | worker | measuring the minimum number of new facts added to the discussion by an individual group member | p. 12 ✓ “LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation” |
+| O6 | Maximum number of new facts shared by an individual group member | facts | up | performance | output_count | productivity_time | worker | measuring the maximum number of new facts added to the discussion by an individual group member | p. 12 ✓ “but not the maximum number of new facts shared by an individual (as illustrated in Figures 4A and 4B, respectively).” |
+| O7 | Group achieved full participation | probability | up | behaviour |  | other | worker | whether every member has surfaced at least one new fact not previously mentioned in the discussion | p. 9 ✓ “A distinct but related measure is whether a group achieves full participation, which we define as whether every member has surfaced at least one new fact not previously mentioned in the discussion.” |
+| O8 | Eldoron (the optimal choice) was chosen by the group | probability | up | performance | pass_rate | productivity_quality | output | the option reported to be the group's decision by a majority of its members | p. 9 ✓ “We contrast this normative decision to the actual decision made by the group, defined as the option reported to be the group’s decision by a majority of its members, excluding human facilitators.” |
+| O9 | Eldoron would have been chosen under UWLM | probability | up | performance | pass_rate | productivity_quality | output | the decision the group would make under a unit-weight linear model of decision making based on surfaced facts | p. 9 ✓ “and use these scores to find the decision the group would make under a unit-weight linear model of decision making.” |
+| O10 | Proportion of groups who would have chosen Eldoron under UWLM but did not | probability | down | performance | error_count | productivity_quality | output | the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so | p. 13 ✓ “Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments” |
+| O11 | Mental demand (NASA TLX) | rating | down | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 9 ✓ “Subjective task experience is measured through the NASA Task Load Index [24], a 6-item instrument capturing perceived workload across mental, physical, and temporal demand, as well as performance, effort, and frustration.” |
+| O12 | Physical demand (NASA TLX) | rating | down | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 14 ✓ “The TLX measures perceptions of a workload along six dimensions: mental demand (A), physical demand (B), temporal demand (C), performance (D), effort (E), and frustration (F).” |
+| O13 | Temporal demand (NASA TLX) | rating | down | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation” |
+| O14 | Performance (NASA TLX) | rating | up | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 14 ✓ “and high levels of perceived success in the task assigned to them (Figure 5D).” |
+| O15 | Effort (NASA TLX) | rating | down | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 14 ✓ “Participants individually answered each question on a discrete scale of 1 (“very little”) to 7 (“very much”).” |
+| O16 | Frustration (NASA TLX) | rating | down | subjective |  | secondary_outcome | worker | discrete scale of 1 (“very little”) to 7 (“very much”) | p. 14 ✓ “Responses were averaged within each group, and each scatter marker represents a single group.” |
+| O17 | Perceived ability to contribute to the group discussion | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 10 ✓ “participation and inclusion (“I feel that I was able to contribute to the group discussion”), agency (“I feel that I was able to influence the group’s decision”)” |
+| O18 | Perceived ability to influence the group's decision | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 10 ✓ “productivity (“The group’s discussion felt productive”), and structure (“The group had a structured way of collecting and summarizing information to reach a decision”).” |
+| O19 | Perceived productivity of the group's discussion | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| O20 | Perceived structure of the group | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 15 ✓ “Participants were individually asked to evaluate their group (A-D) and facilitator (E-H) by rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”).” |
+| O21 | Group cohesion | probability | up | subjective |  | secondary_outcome | worker | the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group | p. 10 ✓ “The final item of the group evaluation intended to measure group cohesion, by asking a binary question of whether the participant would hypothetically prefer to repeat the task with the same group or a new, random group.” |
+| O22 | Facilitator encouraged the group to share information | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 10 ✓ “information elicitation (“The facilitator encouraged the group to share information”), information synthesis (“The facilitator helped the group summarize the information shared to reach a decision”)” |
+| O23 | Facilitator helped the group summarize the information shared | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 10 ✓ “task focus (“The facilitator was able to keep the group focused on the task”), and distraction and process interruption (“The facilitator was distracting”).” |
+| O24 | Facilitator was able to keep the group focused on the task | rating | up | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 14 ✓ “In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task (Figure 6E-G, respectively).” |
+| O25 | Facilitator was distracting | rating | down | subjective |  | secondary_outcome | worker | rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”) | p. 16 ✓ “Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting” |
+| O26 | Preferred facilitation type if task were to be repeated | count | neutral | subjective |  | adoption_usage | worker | Participants individually reported their preferred facilitation type if they were to hypothetically repeat the task | p. 10 ✓ “The facilitator evaluation concludes by asking “You completed the task with [no, a human, an AI] facilitator. If you were to repeat the task, which type of facilitation would you prefer?”” |
+| O27 | Number of messages sent by the facilitator | messages | neutral | behaviour |  | productivity_time | worker | human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages | p. 11 ✓ “Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages” |
+| O28 | Length of the facilitator's messages | words | neutral | behaviour |  | other | worker | average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words | p. 11 ✓ “yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.” |
+| O29 | Proportion of facilitator messages that directly addressed a group member | probability | neutral | behaviour |  | other | worker | On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages | p. 12 ✓ “On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared” |
+| O30 | Facilitator directly addressed a group member at least once | probability | neutral | behaviour |  | other | worker | the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so. | p. 12 ✓ “the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), Message versus None on Total number of distinct facts surfaced by a group | p. 11 ✓ “neither the one-time message treatment ... significantly increased the average number of facts shared relative to no facilitation.” |
-| E2 | T1 | C3 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), Human versus None on Total number of distinct facts surfaced by a group | p. 11 ✓ “neither the one-time message treatment ... nor human facilitation ... significantly increased the average number of facts shared relative to no facilitation.” |
-| E3 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), LLM versus None on Total number of distinct facts surfaced by a group | p. 11 ✓ “we find that LLM facilitation increased information sharing relative to all other conditions” |
-| E4 | T1 | T1 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), LLM versus Message on Total number of distinct facts surfaced by a group | p. 11 ✓ “we find that LLM facilitation increased information sharing relative to all other conditions: ... for “Message”” |
-| E5 | T1 | T1 vs C3 | O1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), LLM versus Human on Total number of distinct facts surfaced by a group | p. 11 ✓ “we find that LLM facilitation increased information sharing relative to all other conditions: ... and ... for “Human”.” |
-| E6 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Number of overall messages sent by group members | p. 11 ✓ “we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments” |
-| E7 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), LLM versus None on Discussion fact density | p. 11 ✓ “LLM-facilitated discussions were more information dense than unfacilitated discussions on average” |
-| E8 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Hidden profile task (city selection), LLM versus None on Gini coefficient of coverage across options | p. 11 ✓ “decrease in the average Gini coefficient of covered facts for each city ... hinting that LLM facilitation may encourage groups to more holistically evaluate the decision at hand.” |
-| E9 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Figure 4 | In Hidden profile task (city selection), LLM versus None on Minimum number of distinct facts surfaced by an individual member | p. 12 ✓ “LLM facilitation increased the minimum number of new facts ... shared by any member of the group in comparison to no facilitation” |
-| E10 | T1 | T1 vs C | O5 | groups in which all members contribute at least one fact |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Minimum number of distinct facts surfaced by an individual member, for groups in which all members contribute at least one fact | p. 12 ✓ “When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared” |
-| E11 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 4 | In Hidden profile task (city selection), LLM versus None on Maximum number of distinct facts surfaced by an individual member | p. 12 ✓ “but not the maximum number of new facts shared by an individual (as illustrated in Figures 4A and 4B, respectively).” |
-| E12 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Groups achieving full participation | p. 13 ✓ “while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute” |
-| E13 | T1 | T1 vs C2 | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus Message on Groups achieving full participation | p. 13 ✓ “while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute” |
-| E14 | T1 | T1 vs C3 | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus Human on Groups achieving full participation | p. 13 ✓ “while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute” |
-| E15 | T1 | T1 vs C3 | O8 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus Human on Number of messages sent by the facilitator | p. 11 ✓ “Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages” |
-| E16 | T1 | T1 vs C3 | O9 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus Human on Average length of facilitator messages | p. 11 ✓ “average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.” |
-| E17 | T1 | T1 vs C3 | O10 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus Human on Proportion of facilitator messages directly addressing a group member | p. 12 ✓ “25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared” |
-| E18 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Proportion of groups selecting the optimal choice (Eldoron) | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
-| E19 | T1 | C2 vs C | O11 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Message versus None on Proportion of groups selecting the optimal choice (Eldoron) | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
-| E20 | T1 | C3 vs C | O11 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Human versus None on Proportion of groups selecting the optimal choice (Eldoron) | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
-| E21 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Proportion of groups whose decision would be Eldoron under a UWLM | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups ... and 63% of groups facilitated by an LLM” |
-| E22 | T1 | C2 vs C | O12 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Message versus None on Proportion of groups whose decision would be Eldoron under a UWLM | p. 13 ✓ “48% of groups presented with the one-time message” |
-| E23 | T1 | C3 vs C | O12 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Human versus None on Proportion of groups whose decision would be Eldoron under a UWLM | p. 13 ✓ “47% of groups facilitated by a human” |
-| E24 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Proportion of groups deviating from UWLM decision for Eldoron | p. 13 ✓ “proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments” |
-| E25 | T1 | C2 vs C | O13 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Message versus None on Proportion of groups deviating from UWLM decision for Eldoron | p. 13 ✓ “proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments” |
-| E26 | T1 | C3 vs C | O13 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Human versus None on Proportion of groups deviating from UWLM decision for Eldoron | p. 13 ✓ “proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments” |
-| E27 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived mental demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E28 | T1 | C2 vs C | O14 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived mental demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E29 | T1 | C3 vs C | O14 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived mental demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E30 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived physical demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E31 | T1 | C2 vs C | O15 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived physical demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E32 | T1 | C3 vs C | O15 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived physical demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E33 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived temporal demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E34 | T1 | C2 vs C | O16 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived temporal demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E35 | T1 | C3 vs C | O16 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived temporal demand | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions, with participants reporting generally low levels of mental, physical, and temporal demand” |
-| E36 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived performance success | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E37 | T1 | C2 vs C | O17 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived performance success | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E38 | T1 | C3 vs C | O17 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived performance success | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E39 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived effort | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E40 | T1 | C2 vs C | O18 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived effort | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E41 | T1 | C3 vs C | O18 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived effort | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E42 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), LLM versus None on Perceived frustration | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E43 | T1 | C2 vs C | O19 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Message versus None on Perceived frustration | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E44 | T1 | C3 vs C | O19 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Hidden profile task (city selection), Human versus None on Perceived frustration | p. 14 ✓ “sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions” |
-| E45 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus None on Perceived ability to contribute to the discussion | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E46 | T1 | C2 vs C | O20 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Message versus None on Perceived ability to contribute to the discussion | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E47 | T1 | C3 vs C | O20 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Human versus None on Perceived ability to contribute to the discussion | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E48 | T1 | T1 vs C | O21 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus None on Perceived ability to influence the group's decision | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E49 | T1 | C2 vs C | O21 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Message versus None on Perceived ability to influence the group's decision | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E50 | T1 | C3 vs C | O21 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Human versus None on Perceived ability to influence the group's decision | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E51 | T1 | T1 vs C | O22 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus None on Perceived group discussion productivity | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E52 | T1 | C2 vs C | O22 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Message versus None on Perceived group discussion productivity | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E53 | T1 | C3 vs C | O22 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Human versus None on Perceived group discussion productivity | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E54 | T1 | T1 vs C | O23 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus None on Perceived structured way of collecting information | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E55 | T1 | C2 vs C | O23 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Message versus None on Perceived structured way of collecting information | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E56 | T1 | C3 vs C | O23 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), Human versus None on Perceived structured way of collecting information | p. 14 ✓ “groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure ... with no statistically meaningful differences between conditions.” |
-| E57 | T1 | T1 vs C | O24 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), LLM versus None on Proportion preferring to repeat task with the same group | p. 14 ✓ “Group cohesion ... ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions” |
-| E58 | T1 | C2 vs C | O24 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Message versus None on Proportion preferring to repeat task with the same group | p. 14 ✓ “Group cohesion ... ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions” |
-| E59 | T1 | C3 vs C | O24 | full sample |  | ai_vs_no_ai |  |  | In Hidden profile task (city selection), Human versus None on Proportion preferring to repeat task with the same group | p. 14 ✓ “Group cohesion ... ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions” |
-| E60 | T1 | T1 vs C3 | O25 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus Human on Rating of facilitator encouraging information sharing | p. 16 ✓ “The mean group rating of LLM facilitators was higher for both elicitation” |
-| E61 | T1 | T1 vs C3 | O26 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus Human on Rating of facilitator helping summarize information | p. 16 ✓ “and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)” |
-| E62 | T1 | T1 vs C3 | O27 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus Human on Rating of facilitator keeping group focused on task | p. 14 ✓ “In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task” |
-| E63 | T1 | T1 vs C3 | O28 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Hidden profile task (city selection), LLM versus Human on Rating of facilitator being distracting | p. 16 ✓ “Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting” |
-| E64 | T1 | T1 vs C | O29 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden profile task (city selection), LLM versus None on Preference for future facilitation style | p. 16 ✓ “participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7)” |
-| E65 | T1 | C2 vs C | O29 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden profile task (city selection), Message versus None on Preference for future facilitation style | p. 16 ✓ “participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7)” |
-| E66 | T1 | C3 vs C | O29 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden profile task (city selection), Human versus None on Preference for future facilitation style | p. 16 ✓ “participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7)” |
+| E_O1_C1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 3A | In Hidden Profile Task, LLM vs None on Total number of distinct facts mentioned, for full sample. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions” |
+| E_O1_C2 | T1 | T1 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 3A | In Hidden Profile Task, LLM vs Message on Total number of distinct facts mentioned, for full sample. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: ... for "Message"” |
+| E_O1_C3 | T1 | T1 vs C3 | O1 | full sample |  | ai_vs_no_ai |  | Figure 3A | In Hidden Profile Task, LLM vs Human on Total number of distinct facts mentioned, for full sample. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: ... for "Human".” |
+| E_O2_C1 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 3B | In Hidden Profile Task, LLM vs None on Discussion density (facts surfaced per message), for full sample. | p. 11 ✓ “LLM-facilitated discussions were more information dense than unfacilitated discussions on average ... (t(138) = 3.17)” |
+| E_O2_C2 | T1 | T1 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 3B | In Hidden Profile Task, LLM vs Message on Discussion density (facts surfaced per message), for full sample. | p. 12 ✓ “(B) shows the density of facts in a conversation (# facts surfaced / # messages, excluding facilitator messages). ... Scatter markers each represent a single group.” |
+| E_O2_C3 | T1 | T1 vs C3 | O2 | full sample |  | ai_vs_no_ai |  | Figure 3B | In Hidden Profile Task, LLM vs Human on Discussion density (facts surfaced per message), for full sample. | p. 12 ✓ “(B) shows the density of facts in a conversation (# facts surfaced / # messages, excluding facilitator messages). ... Scatter markers each represent a single group.” |
+| E_O3_C1 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Figure 3C | In Hidden Profile Task, LLM vs None on Gini coefficient of covered facts across options, for full sample. | p. 11 ✓ “decrease in the average Gini coefficient of covered facts for each city ... in groups with no facilitation (t(138) = -2.42)” |
+| E_O3_C2 | T1 | T1 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Figure 3C | In Hidden Profile Task, LLM vs Message on Gini coefficient of covered facts across options, for full sample. | p. 12 ✓ “(C) shows the Gini coefficient of each group’s covered information across each of the three options. Error bars indicate 95% confidence intervals” |
+| E_O3_C3 | T1 | T1 vs C3 | O3 | full sample |  | ai_vs_no_ai |  | Figure 3C | In Hidden Profile Task, LLM vs Human on Gini coefficient of covered facts across options, for full sample. | p. 12 ✓ “(C) shows the Gini coefficient of each group’s covered information across each of the three options. Error bars indicate 95% confidence intervals” |
+| E_O4_C1 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Overall messages sent by the group members, for full sample. | p. 11 ✓ “we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)” |
+| E_O4_C2 | T1 | T1 vs C2 | O4 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Overall messages sent by the group members, for full sample. | p. 11 ✓ “we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)” |
+| E_O4_C3 | T1 | T1 vs C3 | O4 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Overall messages sent by the group members, for full sample. | p. 11 ✓ “we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)” |
+| E_O5_C1 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Figure 4A | In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for full sample. | p. 12 ✓ “LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation” |
+| E_O5_C2 | T1 | T1 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Figure 4A | In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for full sample. | p. 13 ✓ “(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals” |
+| E_O5_C3 | T1 | T1 vs C3 | O5 | full sample |  | ai_vs_no_ai |  | Figure 4A | In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for full sample. | p. 13 ✓ “(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals” |
+| E_O5_C1_sub | T1 | T1 vs C | O5 | groups in which all members contribute at least one fact |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact. | p. 12 ✓ “When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared” |
+| E_O5_C2_sub | T1 | T1 vs C2 | O5 | groups in which all members contribute at least one fact |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact. | p. 12 ✓ “When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared” |
+| E_O5_C3_sub | T1 | T1 vs C3 | O5 | groups in which all members contribute at least one fact |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact. | p. 12 ✓ “When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared” |
+| E_O6_C1 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 4B | In Hidden Profile Task, LLM vs None on Maximum number of new facts shared by an individual group member, for full sample. | p. 12 ✓ “but not the maximum number of new facts shared by an individual (as illustrated in Figures 4A and 4B, respectively).” |
+| E_O6_C2 | T1 | T1 vs C2 | O6 | full sample |  | ai_vs_no_ai |  | Figure 4B | In Hidden Profile Task, LLM vs Message on Maximum number of new facts shared by an individual group member, for full sample. | p. 13 ✓ “(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals” |
+| E_O6_C3 | T1 | T1 vs C3 | O6 | full sample |  | ai_vs_no_ai |  | Figure 4B | In Hidden Profile Task, LLM vs Human on Maximum number of new facts shared by an individual group member, for full sample. | p. 13 ✓ “(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals” |
+| E_O7_C1 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Group achieved full participation, for full sample. | p. 13 ✓ “While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups” |
+| E_O7_C2 | T1 | T1 vs C2 | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Group achieved full participation, for full sample. | p. 13 ✓ “While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups” |
+| E_O7_C3 | T1 | T1 vs C3 | O7 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Group achieved full participation, for full sample. | p. 13 ✓ “While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups” |
+| E_O8_C1 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Eldoron (the optimal choice) was chosen by the group, for full sample. | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
+| E_O8_C2 | T1 | T1 vs C2 | O8 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Eldoron (the optimal choice) was chosen by the group, for full sample. | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
+| E_O8_C3 | T1 | T1 vs C3 | O8 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Eldoron (the optimal choice) was chosen by the group, for full sample. | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |
+| E_O9_C1 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Eldoron would have been chosen under UWLM, for full sample. | p. 13 ✓ “Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |
+| E_O9_C2 | T1 | T1 vs C2 | O9 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Eldoron would have been chosen under UWLM, for full sample. | p. 13 ✓ “Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |
+| E_O9_C3 | T1 | T1 vs C3 | O9 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Eldoron would have been chosen under UWLM, for full sample. | p. 13 ✓ “Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |
+| E_O10_C1 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample. | p. 13 ✓ “Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).” |
+| E_O10_C2 | T1 | T1 vs C2 | O10 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample. | p. 13 ✓ “Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).” |
+| E_O10_C3 | T1 | T1 vs C3 | O10 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample. | p. 13 ✓ “Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).” |
+| E_O11_C1 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Figure 5A | In Hidden Profile Task, LLM vs None on Mental demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O11_C2 | T1 | T1 vs C2 | O11 | full sample |  | ai_vs_no_ai |  | Figure 5A | In Hidden Profile Task, LLM vs Message on Mental demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O11_C3 | T1 | T1 vs C3 | O11 | full sample |  | ai_vs_no_ai |  | Figure 5A | In Hidden Profile Task, LLM vs Human on Mental demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O12_C1 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Figure 5B | In Hidden Profile Task, LLM vs None on Physical demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O12_C2 | T1 | T1 vs C2 | O12 | full sample |  | ai_vs_no_ai |  | Figure 5B | In Hidden Profile Task, LLM vs Message on Physical demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O12_C3 | T1 | T1 vs C3 | O12 | full sample |  | ai_vs_no_ai |  | Figure 5B | In Hidden Profile Task, LLM vs Human on Physical demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O13_C1 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Figure 5C | In Hidden Profile Task, LLM vs None on Temporal demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O13_C2 | T1 | T1 vs C2 | O13 | full sample |  | ai_vs_no_ai |  | Figure 5C | In Hidden Profile Task, LLM vs Message on Temporal demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O13_C3 | T1 | T1 vs C3 | O13 | full sample |  | ai_vs_no_ai |  | Figure 5C | In Hidden Profile Task, LLM vs Human on Temporal demand (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O14_C1 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Figure 5D | In Hidden Profile Task, LLM vs None on Performance (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O14_C2 | T1 | T1 vs C2 | O14 | full sample |  | ai_vs_no_ai |  | Figure 5D | In Hidden Profile Task, LLM vs Message on Performance (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O14_C3 | T1 | T1 vs C3 | O14 | full sample |  | ai_vs_no_ai |  | Figure 5D | In Hidden Profile Task, LLM vs Human on Performance (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O15_C1 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Figure 5E | In Hidden Profile Task, LLM vs None on Effort (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O15_C2 | T1 | T1 vs C2 | O15 | full sample |  | ai_vs_no_ai |  | Figure 5E | In Hidden Profile Task, LLM vs Message on Effort (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O15_C3 | T1 | T1 vs C3 | O15 | full sample |  | ai_vs_no_ai |  | Figure 5E | In Hidden Profile Task, LLM vs Human on Effort (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O16_C1 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Figure 5F | In Hidden Profile Task, LLM vs None on Frustration (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O16_C2 | T1 | T1 vs C2 | O16 | full sample |  | ai_vs_no_ai |  | Figure 5F | In Hidden Profile Task, LLM vs Message on Frustration (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O16_C3 | T1 | T1 vs C3 | O16 | full sample |  | ai_vs_no_ai |  | Figure 5F | In Hidden Profile Task, LLM vs Human on Frustration (NASA TLX), for full sample. | p. 14 ✓ “participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success” |
+| E_O17_C1 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Figure 6A | In Hidden Profile Task, LLM vs None on Perceived ability to contribute to the group discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O17_C2 | T1 | T1 vs C2 | O17 | full sample |  | ai_vs_no_ai |  | Figure 6A | In Hidden Profile Task, LLM vs Message on Perceived ability to contribute to the group discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O17_C3 | T1 | T1 vs C3 | O17 | full sample |  | ai_vs_no_ai |  | Figure 6A | In Hidden Profile Task, LLM vs Human on Perceived ability to contribute to the group discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O18_C1 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Figure 6B | In Hidden Profile Task, LLM vs None on Perceived ability to influence the group's decision, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O18_C2 | T1 | T1 vs C2 | O18 | full sample |  | ai_vs_no_ai |  | Figure 6B | In Hidden Profile Task, LLM vs Message on Perceived ability to influence the group's decision, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O18_C3 | T1 | T1 vs C3 | O18 | full sample |  | ai_vs_no_ai |  | Figure 6B | In Hidden Profile Task, LLM vs Human on Perceived ability to influence the group's decision, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O19_C1 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Figure 6C | In Hidden Profile Task, LLM vs None on Perceived productivity of the group's discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O19_C2 | T1 | T1 vs C2 | O19 | full sample |  | ai_vs_no_ai |  | Figure 6C | In Hidden Profile Task, LLM vs Message on Perceived productivity of the group's discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O19_C3 | T1 | T1 vs C3 | O19 | full sample |  | ai_vs_no_ai |  | Figure 6C | In Hidden Profile Task, LLM vs Human on Perceived productivity of the group's discussion, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O20_C1 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Figure 6D | In Hidden Profile Task, LLM vs None on Perceived structure of the group, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O20_C2 | T1 | T1 vs C2 | O20 | full sample |  | ai_vs_no_ai |  | Figure 6D | In Hidden Profile Task, LLM vs Message on Perceived structure of the group, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O20_C3 | T1 | T1 vs C3 | O20 | full sample |  | ai_vs_no_ai |  | Figure 6D | In Hidden Profile Task, LLM vs Human on Perceived structure of the group, for full sample. | p. 14 ✓ “Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.” |
+| E_O21_C1 | T1 | T1 vs C | O21 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs None on Group cohesion, for full sample. | p. 14 ✓ “Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).” |
+| E_O21_C2 | T1 | T1 vs C2 | O21 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Message on Group cohesion, for full sample. | p. 14 ✓ “Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).” |
+| E_O21_C3 | T1 | T1 vs C3 | O21 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Group cohesion, for full sample. | p. 14 ✓ “Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).” |
+| E_O22_C3 | T1 | T1 vs C3 | O22 | full sample |  | ai_vs_no_ai |  | Figure 6E | In Hidden Profile Task, LLM vs Human on Facilitator encouraged the group to share information, for full sample. | p. 16 ✓ “The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)” |
+| E_O23_C3 | T1 | T1 vs C3 | O23 | full sample |  | ai_vs_no_ai |  | Figure 6F | In Hidden Profile Task, LLM vs Human on Facilitator helped the group summarize the information shared, for full sample. | p. 16 ✓ “The mean group rating of LLM facilitators was higher for both elicitation ... and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)” |
+| E_O24_C3 | T1 | T1 vs C3 | O24 | full sample |  | ai_vs_no_ai |  | Figure 6G | In Hidden Profile Task, LLM vs Human on Facilitator was able to keep the group focused on the task, for full sample. | p. 14 ✓ “In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task (Figure 6E-G, respectively).” |
+| E_O25_C3 | T1 | T1 vs C3 | O25 | full sample |  | ai_vs_no_ai |  | Figure 6H | In Hidden Profile Task, LLM vs Human on Facilitator was distracting, for full sample. | p. 16 ✓ “Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)” |
+| E_O26_C1 | T1 | T1 vs C | O26 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden Profile Task, LLM vs None on Preferred facilitation type if task were to be repeated, for full sample. | p. 16 ✓ “Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.” |
+| E_O26_C2 | T1 | T1 vs C2 | O26 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden Profile Task, LLM vs Message on Preferred facilitation type if task were to be repeated, for full sample. | p. 16 ✓ “Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.” |
+| E_O26_C3 | T1 | T1 vs C3 | O26 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Hidden Profile Task, LLM vs Human on Preferred facilitation type if task were to be repeated, for full sample. | p. 16 ✓ “Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.” |
+| E_O27_C3 | T1 | T1 vs C3 | O27 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Number of messages sent by the facilitator, for full sample. | p. 11 ✓ “human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)” |
+| E_O28_C3 | T1 | T1 vs C3 | O28 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Length of the facilitator's messages, for full sample. | p. 12 ✓ “yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.” |
+| E_O29_C3 | T1 | T1 vs C3 | O29 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Proportion of facilitator messages that directly addressed a group member, for full sample. | p. 12 ✓ “On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared” |
+| E_O30_C3 | T1 | T1 vs C3 | O30 | full sample |  | ai_vs_no_ai |  |  | In Hidden Profile Task, LLM vs Human on Facilitator directly addressed a group member at least once, for full sample. | p. 12 ✓ “the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.” |
 
 ## b. The exhibits as printed
 
@@ -247,442 +259,496 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Hidden profile task (city selection), Message versus None on Total number of distinct facts surfaced by a group
+### E_O1_C1 — In Hidden Profile Task, LLM vs None on Total number of distinct facts mentioned, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 1.32 | 1.32 | mean_difference |  |  |  | 0.066 |  | t(139) = 1.52 |  | p. 11 ✓ “neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.” |  |
+| E_O1_C1_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 2.9 | 2.9 | mean_difference | facts |  |  |  | < 0.001 | t(138) = 3.58 |  | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”” |  |
+| E_O1_C1_2 | supporting | text | Cohen's d standardized difference |  |  |  |  |  |  |  | 0.61 | 0.61 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s d) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.” |  |
 
-*Why E1_1 is the main estimate:* Main text reports the primary contrast for the one-time message vs no facilitation.
+*Why E_O1_C1_1 is the main estimate:* Main estimate of raw mean difference reported in the text.
 
-### E2 — In Hidden profile task (city selection), Human versus None on Total number of distinct facts surfaced by a group
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.43 | 0.43 | mean_difference |  |  |  | 0.31 |  | t(138) = 0.51 |  | p. 11 ✓ “nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.” |  |
-
-*Why E2_1 is the main estimate:* Main text reports the primary contrast for human facilitation vs no facilitation.
-
-### E3 — In Hidden profile task (city selection), LLM versus None on Total number of distinct facts surfaced by a group
+### E_O1_C2 — In Hidden Profile Task, LLM vs Message on Total number of distinct facts mentioned, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 2.9 | 2.9 | mean_difference |  |  |  |  | < 0.001 | t(138) = 3.58 |  | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;” |  |
-| E3_2 | supporting | text | Cohen's d |  |  |  |  |  |  |  | 0.61 | 0.61 | standardized_difference |  |  |  |  |  |  |  | p. 11 ✓ “To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.” |  |
+| E_O1_C2_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 1.58 | 1.58 | mean_difference | facts |  |  | 0.021 |  | t(139) = 2.1 |  | p. 11 ✓ “Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”” |  |
 
-*Why E3_1 is the main estimate:* Main text highlights the significant impact of the LLM vs no facilitation.
+*Why E_O1_C2_1 is the main estimate:* Only estimate of this contrast reported in the text.
 
-### E4 — In Hidden profile task (city selection), LLM versus Message on Total number of distinct facts surfaced by a group
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 1.58 | 1.58 | mean_difference |  |  |  | 0.021 |  | t(139) = 2.1 |  | p. 11 ✓ “Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;” |  |
-
-*Why E4_1 is the main estimate:* Main text reporting the primary contrast of LLM vs Message.
-
-### E5 — In Hidden profile task (city selection), LLM versus Human on Total number of distinct facts surfaced by a group
+### E_O1_C3 — In Hidden Profile Task, LLM vs Human on Total number of distinct facts mentioned, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 2.47 | 2.47 | mean_difference |  |  |  |  | < 0.001 | t(138) = 3.38 |  | p. 11 ✓ “and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.” |  |
+| E_O1_C3_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 2.47 | 2.47 | mean_difference | facts |  |  |  | < 0.001 | t(138) = 3.38 |  | p. 11 ✓ “Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”” |  |
 
-*Why E5_1 is the main estimate:* Main text reporting the primary contrast of LLM vs Human.
+*Why E_O1_C3_1 is the main estimate:* Only estimate of this contrast reported in the text.
 
-### E6 — In Hidden profile task (city selection), LLM versus None on Number of overall messages sent by group members
-
-*No estimate mapped.*
-
-### E7 — In Hidden profile task (city selection), LLM versus None on Discussion fact density
+### E_O2_C1 — In Hidden Profile Task, LLM vs None on Discussion density (facts surfaced per message), for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.067 | 0.067 | mean_difference |  |  | [0.025, 0.109] | 0.002 |  | t(138) = 3.17 |  | p. 11 ✓ “find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)” |  |
+| E_O2_C1_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 0.067 | 0.067 | mean_difference | facts per message |  | [0.025, 0.109] | 0.002 |  | t(138) = 3.17 |  | p. 11 ✓ “Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B” |  |
 
-*Why E7_1 is the main estimate:* Main text reporting the effect on discussion fact density.
+*Why E_O2_C1_1 is the main estimate:* Only estimate of this contrast reported in the text.
 
-### E8 — In Hidden profile task (city selection), LLM versus None on Gini coefficient of coverage across options
+### E_O2_C2 — In Hidden Profile Task, LLM vs Message on Discussion density (facts surfaced per message), for full sample.
+
+*No estimate mapped.*
+
+### E_O2_C3 — In Hidden Profile Task, LLM vs Human on Discussion density (facts surfaced per message), for full sample.
+
+*No estimate mapped.*
+
+### E_O3_C1 — In Hidden Profile Task, LLM vs None on Gini coefficient of covered facts across options, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = -0.05 | -0.05 | mean_difference |  |  | [-0.091, -0.009] | 0.017 |  | t(138) = -2.42 |  | p. 11 ✓ “as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)” |  |
+| E_O3_C1_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | -0.05 | -0.05 | mean_difference | Gini coefficient |  | [-0.091, -0.009] | 0.017 |  | t(138) = -2.42 |  | p. 11 ✓ “Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C” |  |
 
-*Why E8_1 is the main estimate:* Main text reporting the effect on the Gini coefficient across options.
+*Why E_O3_C1_1 is the main estimate:* Only estimate of this contrast reported in the text.
 
-### E9 — In Hidden profile task (city selection), LLM versus None on Minimum number of distinct facts surfaced by an individual member
+### E_O3_C2 — In Hidden Profile Task, LLM vs Message on Gini coefficient of covered facts across options, for full sample.
+
+*No estimate mapped.*
+
+### E_O3_C3 — In Hidden Profile Task, LLM vs Human on Gini coefficient of covered facts across options, for full sample.
+
+*No estimate mapped.*
+
+### E_O4_C1 — In Hidden Profile Task, LLM vs None on Overall messages sent by the group members, for full sample.
+
+*No estimate mapped.*
+
+### E_O4_C2 — In Hidden Profile Task, LLM vs Message on Overall messages sent by the group members, for full sample.
+
+*No estimate mapped.*
+
+### E_O4_C3 — In Hidden Profile Task, LLM vs Human on Overall messages sent by the group members, for full sample.
+
+*No estimate mapped.*
+
+### E_O5_C1 — In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.41 | 0.41 | mean_difference |  |  | [0.145, 0.684] | 0.003 |  | t(138) = 3.04 |  | p. 12 ✓ “LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation (Δ = 0.41, 95% CI [0.145, 0.684], t(138) = 3.04, p = 0.003)” |  |
+| E_O5_C1_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 0.41 | 0.41 | mean_difference | facts |  | [0.145, 0.684] | 0.003 |  | t(138) = 3.04 |  | p. 12 ✓ “Δ = 0.41, 95% CI [0.145, 0.684], t(138) = 3.04, p = 0.003” |  |
 
-*Why E9_1 is the main estimate:* Main text reports the impact of LLM facilitation on the minimum individual contribution.
+*Why E_O5_C1_1 is the main estimate:* Only estimate of this contrast reported in the text.
 
-### E10 — In Hidden profile task (city selection), LLM versus None on Minimum number of distinct facts surfaced by an individual member, for groups in which all members contribute at least one fact
-
-*No estimate mapped.*
-
-### E11 — In Hidden profile task (city selection), LLM versus None on Maximum number of distinct facts surfaced by an individual member
+### E_O5_C2 — In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for full sample.
 
 *No estimate mapped.*
 
-### E12 — In Hidden profile task (city selection), LLM versus None on Groups achieving full participation
+### E_O5_C3 — In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for full sample.
+
+*No estimate mapped.*
+
+### E_O5_C1_sub — In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.
+
+*No estimate mapped.*
+
+### E_O5_C2_sub — In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.
+
+*No estimate mapped.*
+
+### E_O5_C3_sub — In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.
+
+*No estimate mapped.*
+
+### E_O6_C1 — In Hidden Profile Task, LLM vs None on Maximum number of new facts shared by an individual group member, for full sample.
+
+*No estimate mapped.*
+
+### E_O6_C2 — In Hidden Profile Task, LLM vs Message on Maximum number of new facts shared by an individual group member, for full sample.
+
+*No estimate mapped.*
+
+### E_O6_C3 — In Hidden Profile Task, LLM vs Human on Maximum number of new facts shared by an individual group member, for full sample.
+
+*No estimate mapped.*
+
+### E_O7_C1 — In Hidden Profile Task, LLM vs None on Group achieved full participation, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_1 | main | text | per-arm means |  | 39 |  |  | 61 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
+| E_O7_C1_1 | main | text | Percentages of groups achieving full participation by arm |  | 39 |  |  | 61 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
 
-*Why E12_1 is the main estimate:* Text states the means for groups achieving full participation.
+*Why E_O7_C1_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E13 — In Hidden profile task (city selection), LLM versus Message on Groups achieving full participation
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | text | per-arm means |  | 44 |  |  | 61 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
-
-*Why E13_1 is the main estimate:* Text states the means for groups achieving full participation.
-
-### E14 — In Hidden profile task (city selection), LLM versus Human on Groups achieving full participation
+### E_O7_C2 — In Hidden Profile Task, LLM vs Message on Group achieved full participation, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_1 | main | text | per-arm means |  | 47 |  |  | 61 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
+| E_O7_C2_1 | main | text | Percentages of groups achieving full participation by arm |  | 44 |  |  | 61 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
 
-*Why E14_1 is the main estimate:* Text states the means for groups achieving full participation.
+*Why E_O7_C2_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E15 — In Hidden profile task (city selection), LLM versus Human on Number of messages sent by the facilitator
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_1 | main | text | per-arm means and test |  | 9 |  |  | 7 |  |  |  |  |  |  |  |  | 0.007 |  | t(138) = 2.74 |  | p. 11 ✓ “Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)” |  |
-
-*Why E15_1 is the main estimate:* Main text comparing the behaviors of Human and LLM facilitators.
-
-### E16 — In Hidden profile task (city selection), LLM versus Human on Average length of facilitator messages
+### E_O7_C3 — In Hidden Profile Task, LLM vs Human on Group achieved full participation, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_1 | main | text | per-arm means |  | 9 |  |  | 79 |  |  |  |  |  | words |  |  |  |  |  |  | p. 11 ✓ “yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.” |  |
+| E_O7_C3_1 | main | text | Percentages of groups achieving full participation by arm |  | 47 |  |  | 61 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact” |  |
 
-*Why E16_1 is the main estimate:* Main text comparing the message length of Human and LLM facilitators.
+*Why E_O7_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E17 — In Hidden profile task (city selection), LLM versus Human on Proportion of facilitator messages directly addressing a group member
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_1 | main | text | per-arm means |  | 25 |  |  | 68 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 12 ✓ “On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion” |  |
-
-*Why E17_1 is the main estimate:* Main text comparing direct addressing between facilitators.
-
-### E18 — In Hidden profile task (city selection), LLM versus None on Proportion of groups selecting the optimal choice (Eldoron)
+### E_O8_C1 — In Hidden Profile Task, LLM vs None on Eldoron (the optimal choice) was chosen by the group, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_1 | main | text | per-arm means |  | 31 |  |  | 23 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
+| E_O8_C1_1 | main | text | Percentages of groups choosing Eldoron by arm |  | 31 |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
 
-*Why E18_1 is the main estimate:* Text states the means for optimal choice selection.
+*Why E_O8_C1_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E19 — In Hidden profile task (city selection), Message versus None on Proportion of groups selecting the optimal choice (Eldoron)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_1 | main | text | per-arm means |  | 31 |  |  | 21 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
-
-*Why E19_1 is the main estimate:* Text states the means for optimal choice selection.
-
-### E20 — In Hidden profile task (city selection), Human versus None on Proportion of groups selecting the optimal choice (Eldoron)
+### E_O8_C2 — In Hidden Profile Task, LLM vs Message on Eldoron (the optimal choice) was chosen by the group, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_1 | main | text | per-arm means |  | 31 |  |  | 30 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
+| E_O8_C2_1 | main | text | Percentages of groups choosing Eldoron by arm |  | 21 |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
 
-*Why E20_1 is the main estimate:* Text states the means for optimal choice selection.
+*Why E_O8_C2_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E21 — In Hidden profile task (city selection), LLM versus None on Proportion of groups whose decision would be Eldoron under a UWLM
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_1 | main | text | per-arm means |  | 60 |  |  | 63 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
-
-*Why E21_1 is the main estimate:* Text states the means for UWLM-derived optimal selection.
-
-### E22 — In Hidden profile task (city selection), Message versus None on Proportion of groups whose decision would be Eldoron under a UWLM
+### E_O8_C3 — In Hidden Profile Task, LLM vs Human on Eldoron (the optimal choice) was chosen by the group, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_1 | main | text | per-arm means |  | 60 |  |  | 48 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
+| E_O8_C3_1 | main | text | Percentages of groups choosing Eldoron by arm |  | 30 |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM” |  |
 
-*Why E22_1 is the main estimate:* Text states the means for UWLM-derived optimal selection.
+*Why E_O8_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E23 — In Hidden profile task (city selection), Human versus None on Proportion of groups whose decision would be Eldoron under a UWLM
+### E_O9_C1 — In Hidden Profile Task, LLM vs None on Eldoron would have been chosen under UWLM, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_1 | main | text | per-arm means |  | 60 |  |  | 47 |  |  |  |  |  | percentage |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
+| E_O9_C1_1 | main | text | Counterfactual UWLM optimal choices by arm |  | 60 |  |  | 63 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
 
-*Why E23_1 is the main estimate:* Text states the means for UWLM-derived optimal selection.
+*Why E_O9_C1_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E24 — In Hidden profile task (city selection), LLM versus None on Proportion of groups deviating from UWLM decision for Eldoron
-
-*No estimate mapped.*
-
-### E25 — In Hidden profile task (city selection), Message versus None on Proportion of groups deviating from UWLM decision for Eldoron
-
-*No estimate mapped.*
-
-### E26 — In Hidden profile task (city selection), Human versus None on Proportion of groups deviating from UWLM decision for Eldoron
-
-*No estimate mapped.*
-
-### E27 — In Hidden profile task (city selection), LLM versus None on Perceived mental demand
-
-*No estimate mapped.*
-
-### E28 — In Hidden profile task (city selection), Message versus None on Perceived mental demand
-
-*No estimate mapped.*
-
-### E29 — In Hidden profile task (city selection), Human versus None on Perceived mental demand
-
-*No estimate mapped.*
-
-### E30 — In Hidden profile task (city selection), LLM versus None on Perceived physical demand
-
-*No estimate mapped.*
-
-### E31 — In Hidden profile task (city selection), Message versus None on Perceived physical demand
-
-*No estimate mapped.*
-
-### E32 — In Hidden profile task (city selection), Human versus None on Perceived physical demand
-
-*No estimate mapped.*
-
-### E33 — In Hidden profile task (city selection), LLM versus None on Perceived temporal demand
-
-*No estimate mapped.*
-
-### E34 — In Hidden profile task (city selection), Message versus None on Perceived temporal demand
-
-*No estimate mapped.*
-
-### E35 — In Hidden profile task (city selection), Human versus None on Perceived temporal demand
-
-*No estimate mapped.*
-
-### E36 — In Hidden profile task (city selection), LLM versus None on Perceived performance success
-
-*No estimate mapped.*
-
-### E37 — In Hidden profile task (city selection), Message versus None on Perceived performance success
-
-*No estimate mapped.*
-
-### E38 — In Hidden profile task (city selection), Human versus None on Perceived performance success
-
-*No estimate mapped.*
-
-### E39 — In Hidden profile task (city selection), LLM versus None on Perceived effort
-
-*No estimate mapped.*
-
-### E40 — In Hidden profile task (city selection), Message versus None on Perceived effort
-
-*No estimate mapped.*
-
-### E41 — In Hidden profile task (city selection), Human versus None on Perceived effort
-
-*No estimate mapped.*
-
-### E42 — In Hidden profile task (city selection), LLM versus None on Perceived frustration
-
-*No estimate mapped.*
-
-### E43 — In Hidden profile task (city selection), Message versus None on Perceived frustration
-
-*No estimate mapped.*
-
-### E44 — In Hidden profile task (city selection), Human versus None on Perceived frustration
-
-*No estimate mapped.*
-
-### E45 — In Hidden profile task (city selection), LLM versus None on Perceived ability to contribute to the discussion
-
-*No estimate mapped.*
-
-### E46 — In Hidden profile task (city selection), Message versus None on Perceived ability to contribute to the discussion
-
-*No estimate mapped.*
-
-### E47 — In Hidden profile task (city selection), Human versus None on Perceived ability to contribute to the discussion
-
-*No estimate mapped.*
-
-### E48 — In Hidden profile task (city selection), LLM versus None on Perceived ability to influence the group's decision
-
-*No estimate mapped.*
-
-### E49 — In Hidden profile task (city selection), Message versus None on Perceived ability to influence the group's decision
-
-*No estimate mapped.*
-
-### E50 — In Hidden profile task (city selection), Human versus None on Perceived ability to influence the group's decision
-
-*No estimate mapped.*
-
-### E51 — In Hidden profile task (city selection), LLM versus None on Perceived group discussion productivity
-
-*No estimate mapped.*
-
-### E52 — In Hidden profile task (city selection), Message versus None on Perceived group discussion productivity
-
-*No estimate mapped.*
-
-### E53 — In Hidden profile task (city selection), Human versus None on Perceived group discussion productivity
-
-*No estimate mapped.*
-
-### E54 — In Hidden profile task (city selection), LLM versus None on Perceived structured way of collecting information
-
-*No estimate mapped.*
-
-### E55 — In Hidden profile task (city selection), Message versus None on Perceived structured way of collecting information
-
-*No estimate mapped.*
-
-### E56 — In Hidden profile task (city selection), Human versus None on Perceived structured way of collecting information
-
-*No estimate mapped.*
-
-### E57 — In Hidden profile task (city selection), LLM versus None on Proportion preferring to repeat task with the same group
-
-*No estimate mapped.*
-
-### E58 — In Hidden profile task (city selection), Message versus None on Proportion preferring to repeat task with the same group
-
-*No estimate mapped.*
-
-### E59 — In Hidden profile task (city selection), Human versus None on Proportion preferring to repeat task with the same group
-
-*No estimate mapped.*
-
-### E60 — In Hidden profile task (city selection), LLM versus Human on Rating of facilitator encouraging information sharing
+### E_O9_C2 — In Hidden Profile Task, LLM vs Message on Eldoron would have been chosen under UWLM, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E60_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.41 | 0.41 | mean_difference |  |  | [0.22, 0.6] |  | < 0.001 | t(138) = 4.18 |  | p. 16 ✓ “The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)” |  |
+| E_O9_C2_1 | main | text | Counterfactual UWLM optimal choices by arm |  | 48 |  |  | 63 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
 
-*Why E60_1 is the main estimate:* Main text reporting the specific LLM vs Human elicitation contrast.
+*Why E_O9_C2_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E61 — In Hidden profile task (city selection), LLM versus Human on Rating of facilitator helping summarize information
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E61_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.59 | 0.59 | mean_difference |  |  | [0.39, 0.79] |  | < 0.001 | t(138) = 5.87 |  | p. 16 ✓ “and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)” |  |
-
-*Why E61_1 is the main estimate:* Main text reporting the specific LLM vs Human summarization contrast.
-
-### E62 — In Hidden profile task (city selection), LLM versus Human on Rating of facilitator keeping group focused on task
-
-*No estimate mapped.*
-
-### E63 — In Hidden profile task (city selection), LLM versus Human on Rating of facilitator being distracting
+### E_O9_C3 — In Hidden Profile Task, LLM vs Human on Eldoron would have been chosen under UWLM, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E63_1 | main | text | difference in means |  |  |  |  |  |  |  | Δ = 0.38 | 0.38 | mean_difference |  |  | [0.21, 0.56] |  | < 0.001 | t(138) = 4.29 |  | p. 16 ✓ “but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)” |  |
+| E_O9_C3_1 | main | text | Counterfactual UWLM optimal choices by arm |  | 47 |  |  | 63 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM” |  |
 
-*Why E63_1 is the main estimate:* Main text reporting the specific LLM vs Human distracting rating contrast.
+*Why E_O9_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
-### E64 — In Hidden profile task (city selection), LLM versus None on Preference for future facilitation style
-
-*No estimate mapped.*
-
-### E65 — In Hidden profile task (city selection), Message versus None on Preference for future facilitation style
+### E_O10_C1 — In Hidden Profile Task, LLM vs None on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.
 
 *No estimate mapped.*
 
-### E66 — In Hidden profile task (city selection), Human versus None on Preference for future facilitation style
+### E_O10_C2 — In Hidden Profile Task, LLM vs Message on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.
 
 *No estimate mapped.*
+
+### E_O10_C3 — In Hidden Profile Task, LLM vs Human on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.
+
+*No estimate mapped.*
+
+### E_O11_C1 — In Hidden Profile Task, LLM vs None on Mental demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O11_C2 — In Hidden Profile Task, LLM vs Message on Mental demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O11_C3 — In Hidden Profile Task, LLM vs Human on Mental demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O12_C1 — In Hidden Profile Task, LLM vs None on Physical demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O12_C2 — In Hidden Profile Task, LLM vs Message on Physical demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O12_C3 — In Hidden Profile Task, LLM vs Human on Physical demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O13_C1 — In Hidden Profile Task, LLM vs None on Temporal demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O13_C2 — In Hidden Profile Task, LLM vs Message on Temporal demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O13_C3 — In Hidden Profile Task, LLM vs Human on Temporal demand (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O14_C1 — In Hidden Profile Task, LLM vs None on Performance (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O14_C2 — In Hidden Profile Task, LLM vs Message on Performance (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O14_C3 — In Hidden Profile Task, LLM vs Human on Performance (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O15_C1 — In Hidden Profile Task, LLM vs None on Effort (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O15_C2 — In Hidden Profile Task, LLM vs Message on Effort (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O15_C3 — In Hidden Profile Task, LLM vs Human on Effort (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O16_C1 — In Hidden Profile Task, LLM vs None on Frustration (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O16_C2 — In Hidden Profile Task, LLM vs Message on Frustration (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O16_C3 — In Hidden Profile Task, LLM vs Human on Frustration (NASA TLX), for full sample.
+
+*No estimate mapped.*
+
+### E_O17_C1 — In Hidden Profile Task, LLM vs None on Perceived ability to contribute to the group discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O17_C2 — In Hidden Profile Task, LLM vs Message on Perceived ability to contribute to the group discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O17_C3 — In Hidden Profile Task, LLM vs Human on Perceived ability to contribute to the group discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O18_C1 — In Hidden Profile Task, LLM vs None on Perceived ability to influence the group's decision, for full sample.
+
+*No estimate mapped.*
+
+### E_O18_C2 — In Hidden Profile Task, LLM vs Message on Perceived ability to influence the group's decision, for full sample.
+
+*No estimate mapped.*
+
+### E_O18_C3 — In Hidden Profile Task, LLM vs Human on Perceived ability to influence the group's decision, for full sample.
+
+*No estimate mapped.*
+
+### E_O19_C1 — In Hidden Profile Task, LLM vs None on Perceived productivity of the group's discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O19_C2 — In Hidden Profile Task, LLM vs Message on Perceived productivity of the group's discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O19_C3 — In Hidden Profile Task, LLM vs Human on Perceived productivity of the group's discussion, for full sample.
+
+*No estimate mapped.*
+
+### E_O20_C1 — In Hidden Profile Task, LLM vs None on Perceived structure of the group, for full sample.
+
+*No estimate mapped.*
+
+### E_O20_C2 — In Hidden Profile Task, LLM vs Message on Perceived structure of the group, for full sample.
+
+*No estimate mapped.*
+
+### E_O20_C3 — In Hidden Profile Task, LLM vs Human on Perceived structure of the group, for full sample.
+
+*No estimate mapped.*
+
+### E_O21_C1 — In Hidden Profile Task, LLM vs None on Group cohesion, for full sample.
+
+*No estimate mapped.*
+
+### E_O21_C2 — In Hidden Profile Task, LLM vs Message on Group cohesion, for full sample.
+
+*No estimate mapped.*
+
+### E_O21_C3 — In Hidden Profile Task, LLM vs Human on Group cohesion, for full sample.
+
+*No estimate mapped.*
+
+### E_O22_C3 — In Hidden Profile Task, LLM vs Human on Facilitator encouraged the group to share information, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O22_C3_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 0.41 | 0.41 | mean_difference | points |  | [0.22, 0.6] |  | < 0.001 | t(138) = 4.18 |  | p. 16 ✓ “The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)” |  |
+
+*Why E_O22_C3_1 is the main estimate:* Only estimate of this contrast reported in the text.
+
+### E_O23_C3 — In Hidden Profile Task, LLM vs Human on Facilitator helped the group summarize the information shared, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O23_C3_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 0.59 | 0.59 | mean_difference | points |  | [0.39, 0.79] |  | < 0.001 | t(138) = 5.87 |  | p. 16 ✓ “and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)” |  |
+
+*Why E_O23_C3_1 is the main estimate:* Only estimate of this contrast reported in the text.
+
+### E_O24_C3 — In Hidden Profile Task, LLM vs Human on Facilitator was able to keep the group focused on the task, for full sample.
+
+*No estimate mapped.*
+
+### E_O25_C3 — In Hidden Profile Task, LLM vs Human on Facilitator was distracting, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O25_C3_1 | main | text | Raw difference between arms |  |  |  |  |  |  |  | 0.38 | 0.38 | mean_difference | points |  | [0.21, 0.56] |  | < 0.001 | t(138) = 4.29 |  | p. 16 ✓ “but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)” |  |
+
+*Why E_O25_C3_1 is the main estimate:* Only estimate of this contrast reported in the text.
+
+### E_O26_C1 — In Hidden Profile Task, LLM vs None on Preferred facilitation type if task were to be repeated, for full sample.
+
+*No estimate mapped.*
+
+### E_O26_C2 — In Hidden Profile Task, LLM vs Message on Preferred facilitation type if task were to be repeated, for full sample.
+
+*No estimate mapped.*
+
+### E_O26_C3 — In Hidden Profile Task, LLM vs Human on Preferred facilitation type if task were to be repeated, for full sample.
+
+*No estimate mapped.*
+
+### E_O27_C3 — In Hidden Profile Task, LLM vs Human on Number of messages sent by the facilitator, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O27_C3_1 | main | text | Average number of messages sent by facilitator |  | 9 |  |  | 7 |  |  |  |  |  |  |  |  | 0.007 |  | t(138) = 2.74 |  | p. 11 ✓ “Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)” |  |
+
+*Why E_O27_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
+
+### E_O28_C3 — In Hidden Profile Task, LLM vs Human on Length of the facilitator's messages, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O28_C3_1 | main | text | Average message length of facilitator |  | 9 |  |  | 79 |  |  |  |  |  |  |  |  |  |  |  |  | p. 11 ✓ “yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words” |  |
+
+*Why E_O28_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
+
+### E_O29_C3 — In Hidden Profile Task, LLM vs Human on Proportion of facilitator messages that directly addressed a group member, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O29_C3_1 | main | text | Proportion of facilitator messages addressing a group member |  | 25 |  |  | 68 |  |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages” |  |
+
+*Why E_O29_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
+
+### E_O30_C3 — In Hidden Profile Task, LLM vs Human on Facilitator directly addressed a group member at least once, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_O30_C3_1 | main | text | Proportion of facilitators directly addressing a group member at least once |  | 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.” |  |
+
+*Why E_O30_C3_1 is the main estimate:* Only estimate of this contrast reported in the text, derived from stated per-arm levels.
 
 ### Estimands without a number
 
-- E6: Text reports an F-test across treatments but no specific pairwise estimates for LLM vs None on number of overall messages.
-- E10: Text reports an F-test across treatments but no specific pairwise estimates for groups with full participation.
-- E11: Figure 4B shows maximum facts visually but prints no numbers.
-- E24: Text reports an omnibus test for deviations from UWLM but no specific pairwise estimate.
-- E25: Text reports an omnibus test for deviations from UWLM but no specific pairwise estimate.
-- E26: Text reports an omnibus test for deviations from UWLM but no specific pairwise estimate.
-- E27: Figure 5 shows responses as dot plots without printed numbers.
-- E28: Figure 5 shows responses as dot plots without printed numbers.
-- E29: Figure 5 shows responses as dot plots without printed numbers.
-- E30: Figure 5 shows responses as dot plots without printed numbers.
-- E31: Figure 5 shows responses as dot plots without printed numbers.
-- E32: Figure 5 shows responses as dot plots without printed numbers.
-- E33: Figure 5 shows responses as dot plots without printed numbers.
-- E34: Figure 5 shows responses as dot plots without printed numbers.
-- E35: Figure 5 shows responses as dot plots without printed numbers.
-- E36: Figure 5 shows responses as dot plots without printed numbers.
-- E37: Figure 5 shows responses as dot plots without printed numbers.
-- E38: Figure 5 shows responses as dot plots without printed numbers.
-- E39: Figure 5 shows responses as dot plots without printed numbers.
-- E40: Figure 5 shows responses as dot plots without printed numbers.
-- E41: Figure 5 shows responses as dot plots without printed numbers.
-- E42: Figure 5 shows responses as dot plots without printed numbers.
-- E43: Figure 5 shows responses as dot plots without printed numbers.
-- E44: Figure 5 shows responses as dot plots without printed numbers.
-- E45: Figure 6 shows responses as dot plots without printed numbers.
-- E46: Figure 6 shows responses as dot plots without printed numbers.
-- E47: Figure 6 shows responses as dot plots without printed numbers.
-- E48: Figure 6 shows responses as dot plots without printed numbers.
-- E49: Figure 6 shows responses as dot plots without printed numbers.
-- E50: Figure 6 shows responses as dot plots without printed numbers.
-- E51: Figure 6 shows responses as dot plots without printed numbers.
-- E52: Figure 6 shows responses as dot plots without printed numbers.
-- E53: Figure 6 shows responses as dot plots without printed numbers.
-- E54: Figure 6 shows responses as dot plots without printed numbers.
-- E55: Figure 6 shows responses as dot plots without printed numbers.
-- E56: Figure 6 shows responses as dot plots without printed numbers.
-- E57: Text reports cohesion range but no specific LLM vs None contrast is printed.
-- E58: Text reports cohesion range but no specific Message vs None contrast test is printed.
-- E59: Text reports cohesion range but no specific Human vs None contrast test is printed.
-- E62: Figure 6G shows responses for keeping the group focused as dot plots without printed numbers.
-- E64: Figure 7 displays participant preferences for future facilitation but without specific numbers printed.
-- E65: Figure 7 displays participant preferences for future facilitation but without specific numbers printed.
-- E66: Figure 7 displays participant preferences for future facilitation but without specific numbers printed.
+- E_O2_C2: Figure 3B plots outcomes as dots but prints no numbers.
+- E_O2_C3: Figure 3B plots outcomes as dots but prints no numbers.
+- E_O3_C2: Figure 3C plots outcomes as dots but prints no numbers.
+- E_O3_C3: Figure 3C plots outcomes as dots but prints no numbers.
+- E_O4_C1: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O4_C2: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O4_C3: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O5_C2: Figure 4A plots outcomes as dots but prints no numbers.
+- E_O5_C3: Figure 4A plots outcomes as dots but prints no numbers.
+- E_O5_C1_sub: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O5_C2_sub: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O5_C3_sub: The text only reports an omnibus F test for differences across all treatments but provides no pairwise estimates.
+- E_O6_C1: Figure 4B plots outcomes as dots but prints no numbers.
+- E_O6_C2: Figure 4B plots outcomes as dots but prints no numbers.
+- E_O6_C3: Figure 4B plots outcomes as dots but prints no numbers.
+- E_O10_C1: The text only reports an omnibus chi-square test across all treatments but provides no pairwise estimates.
+- E_O10_C2: The text only reports an omnibus chi-square test across all treatments but provides no pairwise estimates.
+- E_O10_C3: The text only reports an omnibus chi-square test across all treatments but provides no pairwise estimates.
+- E_O11_C1: Figure 5A plots outcomes as dots but prints no numbers.
+- E_O11_C2: Figure 5A plots outcomes as dots but prints no numbers.
+- E_O11_C3: Figure 5A plots outcomes as dots but prints no numbers.
+- E_O12_C1: Figure 5B plots outcomes as dots but prints no numbers.
+- E_O12_C2: Figure 5B plots outcomes as dots but prints no numbers.
+- E_O12_C3: Figure 5B plots outcomes as dots but prints no numbers.
+- E_O13_C1: Figure 5C plots outcomes as dots but prints no numbers.
+- E_O13_C2: Figure 5C plots outcomes as dots but prints no numbers.
+- E_O13_C3: Figure 5C plots outcomes as dots but prints no numbers.
+- E_O14_C1: Figure 5D plots outcomes as dots but prints no numbers.
+- E_O14_C2: Figure 5D plots outcomes as dots but prints no numbers.
+- E_O14_C3: Figure 5D plots outcomes as dots but prints no numbers.
+- E_O15_C1: Figure 5E plots outcomes as dots but prints no numbers.
+- E_O15_C2: Figure 5E plots outcomes as dots but prints no numbers.
+- E_O15_C3: Figure 5E plots outcomes as dots but prints no numbers.
+- E_O16_C1: Figure 5F plots outcomes as dots but prints no numbers.
+- E_O16_C2: Figure 5F plots outcomes as dots but prints no numbers.
+- E_O16_C3: Figure 5F plots outcomes as dots but prints no numbers.
+- E_O17_C1: Figure 6A plots outcomes as dots but prints no numbers.
+- E_O17_C2: Figure 6A plots outcomes as dots but prints no numbers.
+- E_O17_C3: Figure 6A plots outcomes as dots but prints no numbers.
+- E_O18_C1: Figure 6B plots outcomes as dots but prints no numbers.
+- E_O18_C2: Figure 6B plots outcomes as dots but prints no numbers.
+- E_O18_C3: Figure 6B plots outcomes as dots but prints no numbers.
+- E_O19_C1: Figure 6C plots outcomes as dots but prints no numbers.
+- E_O19_C2: Figure 6C plots outcomes as dots but prints no numbers.
+- E_O19_C3: Figure 6C plots outcomes as dots but prints no numbers.
+- E_O20_C1: Figure 6D plots outcomes as dots but prints no numbers.
+- E_O20_C2: Figure 6D plots outcomes as dots but prints no numbers.
+- E_O20_C3: Figure 6D plots outcomes as dots but prints no numbers.
+- E_O21_C1: The text reports only min and max values across all conditions and an omnibus F test, with no pairwise estimates.
+- E_O21_C2: The text reports only min and max values across all conditions and an omnibus F test, with no pairwise estimates.
+- E_O21_C3: The text reports only min and max values across all conditions and an omnibus F test, with no pairwise estimates.
+- E_O24_C3: Figure 6G plots outcomes as dots but prints no numbers.
+- E_O26_C1: Figure 7 plots outcomes as a stacked bar chart but prints no numbers.
+- E_O26_C2: Figure 7 plots outcomes as a stacked bar chart but prints no numbers.
+- E_O26_C3: Figure 7 plots outcomes as a stacked bar chart but prints no numbers.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
 | unit_of_analysis | "team" (p. 2 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 1475 (p. 5 ✓) |
 | preregistered | "yes" (p. 2 ✓) |
+| preregistration_id | "AsPredicted #192061" (p. 2 ✓) |
+| also_reported_in | null |
 | incentivized | "no" (p. 5 ✓) |
-| focus_topic | "other" [proposed: group decision making] (p. 2 ✓) |
+| focus_topic | "other" [proposed: group decision-making] (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The unit of analysis is the team (groups of 5 or 6 participants)." |
+| study_notes | "The study focuses on the effects of an LLM meeting facilitator on information aggregation and decision-making within groups." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Hidden profile task (city selection)" |
-| task_label | "evaluation_selection" (p. 6 ✓) |
+| task_name | "Hidden Profile Task" |
+| task_label | "analytical_problem_solving" (p. 6 ✓) |
 | soc_major_group | "11" (p. 30 ✓) |
 | task_structure | "closed" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "A hidden profile task where the optimal choice (Eldoron) can only be uncovered if participants share their privately held facts." |
+| task_notes | "A modified version of the 'Grogan Air' hidden profile task, adapted for selecting an international sporting event host." |
 
 **Arm C**
 
@@ -692,16 +758,17 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 | arm_label | "None" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "participants were recruited from Prolific" (p. 5 ✓) |
+| sample_population | "participants recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
-| arm_description | "No facilitation" (p. 5 ✓) |
-| arm_notes | "70 groups of 5 participants each." |
+| arm_description | "No facilitation ('None'), in which a group completed the task without any facilitative support." (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -712,17 +779,18 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 | arm_id | "C2" |
 | arm_label | "Message" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "participants were recruited from Prolific" (p. 5 ✓) |
+| control_type | "placebo_tool" (p. 5 ✓) |
+| sample_population | "participants recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 71 (p. 5 ✓) |
-| arm_description | "A one-time message encouraging information sharing" (p. 5 ✓) |
-| arm_notes | "71 groups of 5 participants each." |
+| arm_description | "A one-time message ('Message'), in which the group was shown a message encouraging everyone to share relevant information at the beginning of deliberation." (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -734,16 +802,17 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 | arm_label | "Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "participants were recruited from Prolific" (p. 5 ✓) |
+| sample_population | "participants recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
-| arm_description | "Human facilitation by a sixth participant" (p. 5 ✓) |
-| arm_notes | "70 groups, each consisting of 5 decision makers and 1 human facilitator." |
+| arm_description | "Human facilitation ('Human'), in which a sixth human participant was added to the group to act as a facilitator without access to private task information." (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -755,122 +824,98 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 | arm_label | "LLM" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "participants were recruited from Prolific" (p. 5 ✓) |
+| sample_population | "participants recruited from Prolific" (p. 5 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 5 ✓) |
 | sample_expertise | "novice" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["United States"] (p. 5 ✓) |
 | n_arm | 70 (p. 5 ✓) |
-| arm_description | "LLM facilitation (GPT-4o)" (p. 5 ✓) |
-| arm_notes | "70 groups of 5 participants each interacting with the LLM facilitator." |
+| arm_description | "LLM facilitation ('LLM'), in which an LLM (GPT-4o) acted as a facilitator, sending a message to the group every 90 seconds and responding when addressed." (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | "GPT-4o" (p. 5 ✓) |
-| ai_role | "other" [proposed: active facilitator] (p. 5 ✓) |
-| is_agentic | false (p. 27 ✓) |
+| ai_role | "ai_as_counterpart" (p. 5 ✓) |
+| ai_use_required | "required" (p. 6 ✓) |
+| is_agentic | false (p. 25 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 41 result row(s) (17 reference-arm rows, 40 marked main). Quotes found: 123/123.
+1 task(s), 4 arm(s), 45 result row(s) (22 reference-arm rows, 44 marked main). Quotes found: 128/128.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Total number of distinct facts surfaced by a group | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | C2 | C | Total number of distinct facts surfaced by a group | full sample |  | main | ✓ |  |  |  | Δ = 1.32 |  | 0.066 | text |
-| T1 | C3 | C | Total number of distinct facts surfaced by a group | full sample |  | main | ✓ |  |  |  | Δ = 0.43 |  | 0.31 | text |
-| T1 | T1 | C | Total number of distinct facts surfaced by a group | full sample |  | main | ✓ |  |  |  | Δ = 2.9 |  | < 0.001 | text |
-| T1 | T1 | C | Total number of distinct facts surfaced by a group | full sample |  | supporting |  |  |  |  | 0.61 |  |  | text |
-| T1 | C2 |  | Total number of distinct facts surfaced by a group | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Total number of distinct facts surfaced by a group | full sample |  | main | ✓ |  |  |  | Δ = 1.58 |  | 0.021 | text |
-| T1 | C3 |  | Total number of distinct facts surfaced by a group | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C3 | Total number of distinct facts surfaced by a group | full sample |  | main | ✓ |  |  |  | Δ = 2.47 |  | < 0.001 | text |
-| T1 | C |  | Discussion fact density | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Discussion fact density | full sample |  | main | ✓ |  |  |  | Δ = 0.067 |  | 0.002 | text |
-| T1 | C |  | Gini coefficient of coverage across options | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Gini coefficient of coverage across options | full sample |  | main | ✓ |  |  |  | Δ = -0.05 |  | 0.017 | text |
-| T1 | C |  | Minimum number of distinct facts surfaced by an individual member | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Minimum number of distinct facts surfaced by an individual member | full sample |  | main | ✓ |  |  |  | Δ = 0.41 |  | 0.003 | text |
-| T1 | C |  | Groups achieving full participation | full sample |  | reference | ✓ |  | 39 |  |  |  |  | text |
-| T1 | T1 | C | Groups achieving full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
-| T1 | C2 |  | Groups achieving full participation | full sample |  | reference | ✓ |  | 44 |  |  |  |  | text |
-| T1 | T1 | C2 | Groups achieving full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
-| T1 | C3 |  | Groups achieving full participation | full sample |  | reference | ✓ |  | 47 |  |  |  |  | text |
-| T1 | T1 | C3 | Groups achieving full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
+| T1 | C |  | Total number of distinct facts mentioned | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total number of distinct facts mentioned | full sample |  | main | ✓ |  |  |  | 2.9 |  | < 0.001 | text |
+| T1 | T1 | C | Total number of distinct facts mentioned | full sample |  | supporting |  |  |  |  | 0.61 |  |  | text |
+| T1 | C2 |  | Total number of distinct facts mentioned | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Total number of distinct facts mentioned | full sample |  | main | ✓ |  |  |  | 1.58 |  | 0.021 | text |
+| T1 | C3 |  | Total number of distinct facts mentioned | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C3 | Total number of distinct facts mentioned | full sample |  | main | ✓ |  |  |  | 2.47 |  | < 0.001 | text |
+| T1 | C |  | Discussion density (facts surfaced per message) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Discussion density (facts surfaced per message) | full sample |  | main | ✓ |  |  |  | 0.067 |  | 0.002 | text |
+| T1 | C |  | Gini coefficient of covered facts across options | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Gini coefficient of covered facts across options | full sample |  | main | ✓ |  |  |  | -0.05 |  | 0.017 | text |
+| T1 | C |  | Minimum number of new facts shared by any group member | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Minimum number of new facts shared by any group member | full sample |  | main | ✓ |  |  |  | 0.41 |  | 0.003 | text |
+| T1 | C |  | Group achieved full participation | full sample |  | reference | ✓ |  | 39 |  |  |  |  | text |
+| T1 | T1 | C | Group achieved full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
+| T1 | C2 |  | Group achieved full participation | full sample |  | reference | ✓ |  | 44 |  |  |  |  | text |
+| T1 | T1 | C2 | Group achieved full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
+| T1 | C3 |  | Group achieved full participation | full sample |  | reference | ✓ |  | 47 |  |  |  |  | text |
+| T1 | T1 | C3 | Group achieved full participation | full sample |  | main | ✓ |  | 61 |  |  |  |  | text |
+| T1 | C |  | Eldoron (the optimal choice) was chosen by the group | full sample |  | reference | ✓ |  | 31 |  |  |  |  | text |
+| T1 | T1 | C | Eldoron (the optimal choice) was chosen by the group | full sample |  | main | ✓ |  | 23 |  |  |  |  | text |
+| T1 | C2 |  | Eldoron (the optimal choice) was chosen by the group | full sample |  | reference | ✓ |  | 21 |  |  |  |  | text |
+| T1 | T1 | C2 | Eldoron (the optimal choice) was chosen by the group | full sample |  | main | ✓ |  | 23 |  |  |  |  | text |
+| T1 | C3 |  | Eldoron (the optimal choice) was chosen by the group | full sample |  | reference | ✓ |  | 30 |  |  |  |  | text |
+| T1 | T1 | C3 | Eldoron (the optimal choice) was chosen by the group | full sample |  | main | ✓ |  | 23 |  |  |  |  | text |
+| T1 | C |  | Eldoron would have been chosen under UWLM | full sample |  | reference | ✓ |  | 60 |  |  |  |  | text |
+| T1 | T1 | C | Eldoron would have been chosen under UWLM | full sample |  | main | ✓ |  | 63 |  |  |  |  | text |
+| T1 | C2 |  | Eldoron would have been chosen under UWLM | full sample |  | reference | ✓ |  | 48 |  |  |  |  | text |
+| T1 | T1 | C2 | Eldoron would have been chosen under UWLM | full sample |  | main | ✓ |  | 63 |  |  |  |  | text |
+| T1 | C3 |  | Eldoron would have been chosen under UWLM | full sample |  | reference | ✓ |  | 47 |  |  |  |  | text |
+| T1 | T1 | C3 | Eldoron would have been chosen under UWLM | full sample |  | main | ✓ |  | 63 |  |  |  |  | text |
+| T1 | C3 |  | Facilitator encouraged the group to share information | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C3 | Facilitator encouraged the group to share information | full sample |  | main | ✓ |  |  |  | 0.41 |  | < 0.001 | text |
+| T1 | C3 |  | Facilitator helped the group summarize the information shared | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C3 | Facilitator helped the group summarize the information shared | full sample |  | main | ✓ |  |  |  | 0.59 |  | < 0.001 | text |
+| T1 | C3 |  | Facilitator was distracting | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C3 | Facilitator was distracting | full sample |  | main | ✓ |  |  |  | 0.38 |  | < 0.001 | text |
 | T1 | C3 |  | Number of messages sent by the facilitator | full sample |  | reference | ✓ |  | 9 |  |  |  |  | text |
 | T1 | T1 | C3 | Number of messages sent by the facilitator | full sample |  | main | ✓ |  | 7 |  |  |  | 0.007 | text |
-| T1 | C3 |  | Average length of facilitator messages | full sample |  | reference | ✓ |  | 9 |  |  |  |  | text |
-| T1 | T1 | C3 | Average length of facilitator messages | full sample |  | main | ✓ |  | 79 |  |  |  |  | text |
-| T1 | C3 |  | Proportion of facilitator messages directly addressing a group member | full sample |  | reference | ✓ |  | 25 |  |  |  |  | text |
-| T1 | T1 | C3 | Proportion of facilitator messages directly addressing a group member | full sample |  | main | ✓ |  | 68 |  |  |  |  | text |
-| T1 | C |  | Proportion of groups selecting the optimal choice (Eldoron) | full sample |  | reference | ✓ |  | 31 |  |  |  |  | text |
-| T1 | T1 | C | Proportion of groups selecting the optimal choice (Eldoron) | full sample |  | main | ✓ |  | 23 |  |  |  |  | text |
-| T1 | C2 | C | Proportion of groups selecting the optimal choice (Eldoron) | full sample |  | main | ✓ |  | 21 |  |  |  |  | text |
-| T1 | C3 | C | Proportion of groups selecting the optimal choice (Eldoron) | full sample |  | main | ✓ |  | 30 |  |  |  |  | text |
-| T1 | C |  | Proportion of groups whose decision would be Eldoron under a UWLM | full sample |  | reference | ✓ |  | 60 |  |  |  |  | text |
-| T1 | T1 | C | Proportion of groups whose decision would be Eldoron under a UWLM | full sample |  | main | ✓ |  | 63 |  |  |  |  | text |
-| T1 | C2 | C | Proportion of groups whose decision would be Eldoron under a UWLM | full sample |  | main | ✓ |  | 48 |  |  |  |  | text |
-| T1 | C3 | C | Proportion of groups whose decision would be Eldoron under a UWLM | full sample |  | main | ✓ |  | 47 |  |  |  |  | text |
-| T1 | C3 |  | Rating of facilitator encouraging information sharing | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C3 | Rating of facilitator encouraging information sharing | full sample |  | main | ✓ |  |  |  | Δ = 0.41 |  | < 0.001 | text |
-| T1 | C3 |  | Rating of facilitator helping summarize information | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C3 | Rating of facilitator helping summarize information | full sample |  | main | ✓ |  |  |  | Δ = 0.59 |  | < 0.001 | text |
-| T1 | C3 |  | Rating of facilitator being distracting | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C3 | Rating of facilitator being distracting | full sample |  | main | ✓ |  |  |  | Δ = 0.38 |  | < 0.001 | text |
+| T1 | C3 |  | Length of the facilitator's messages | full sample |  | reference | ✓ |  | 9 |  |  |  |  | text |
+| T1 | T1 | C3 | Length of the facilitator's messages | full sample |  | main | ✓ |  | 79 |  |  |  |  | text |
+| T1 | C3 |  | Proportion of facilitator messages that directly addressed a group member | full sample |  | reference | ✓ |  | 25 |  |  |  |  | text |
+| T1 | T1 | C3 | Proportion of facilitator messages that directly addressed a group member | full sample |  | main | ✓ |  | 68 |  |  |  |  | text |
+| T1 | C3 |  | Facilitator directly addressed a group member at least once | full sample |  | reference | ✓ |  | 77 |  |  |  |  | text |
+| T1 | T1 | C3 | Facilitator directly addressed a group member at least once | full sample |  | main | ✓ |  |  |  |  |  |  | text |
 
-### Checks: 0 failing, 54 warnings
+### Checks: 0 failing, 25 warnings
 
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O28
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O25
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O26
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O27
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O28
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O25
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O22
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O26
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O27
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O19
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O29
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O30
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O29
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O25
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O28
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O24
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O22
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O19
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O29
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O27
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O30
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O29
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O25
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O28
+- **info** `estimates[E_O1_C1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O1_C2_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O1_C3_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O2_C1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O3_C1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O5_C1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O22_C3_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O23_C3_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E_O25_C3_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it

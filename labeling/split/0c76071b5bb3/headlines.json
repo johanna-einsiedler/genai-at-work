@@ -3,32 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "C2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E46_text",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O2",
-   "measure": "Average Handle Time",
-   "horizon": "Event time -20 to 20 weeks"
-  },
-  {
    "kind": "employment_hiring",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E31_text",
+   "headline": "est_attrition_tenure_0_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -40,10 +20,10 @@
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O9",
+   "outcome": "o_attrition",
    "measure": "Attrition Likelihood",
    "horizon": null
   },
@@ -53,27 +33,32 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E50_text",
+   "headline": "est_text_sim_hl_full_1",
    "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": true,
+    "full_sample": false,
     "itt": true
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O12",
-   "measure": "Text Similarity, High vs. Low Skill Workers",
-   "horizon": "Calendar time"
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "o_text_sim_hl",
+   "measure": "Across-person text similarity (High vs Low Skill)",
+   "horizon": null
   },
   {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 6,
-   "headline": "est_E5_table3_col7",
+   "candidates": 2,
+   "headline": "est_log_rr_full_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -85,11 +70,11 @@
    "plan": {
     "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
     "named": 2,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "O4",
-   "measure": "Resolution Rate",
+   "outcome": "o_log_rr",
+   "measure": "Log Resolution rate",
    "horizon": null
   },
   {
@@ -97,9 +82,9 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 22,
-   "headline": "est_E1_table2_col6",
-   "rule": "order",
+   "candidates": 18,
+   "headline": "est_rph_full_3",
+   "rule": "claim",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -108,13 +93,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+    "branch": "several numeric claims → most mentioned",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O1",
-   "measure": "Resolutions Per Hour",
+   "outcome": "o_rph",
+   "measure": "Resolutions per hour (RPH)",
    "horizon": null
   },
   {
@@ -122,8 +107,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 3,
-   "headline": "est_E11_table4_col1",
+   "candidates": 4,
+   "headline": "est_agent_sent_full_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -134,22 +119,21 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 2,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 4
    },
-   "outcome": "O6",
-   "measure": "Mean Customer Sentiment",
+   "outcome": "o_agent_sent",
+   "measure": "Mean agent sentiment",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E46_text",
-  "est_E31_text",
-  "est_E50_text",
-  "est_E5_table3_col7",
-  "est_E1_table2_col6",
-  "est_E11_table4_col1"
+  "est_attrition_tenure_0_1",
+  "est_text_sim_hl_full_1",
+  "est_log_rr_full_1",
+  "est_rph_full_3",
+  "est_agent_sent_full_1"
  ],
  "excluded": [],
  "ai_alone_units": []

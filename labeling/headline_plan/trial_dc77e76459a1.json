@@ -1,959 +1,962 @@
 {
  "record_id": "dc77e76459a1",
  "title": "The Unintended Consequences of Censoring Digital Technology - Evidence from Italy's ChatGPT Ban",
- "at": "2026-11-17 16:19",
+ "at": "2026-11-30 23:52",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 28583,
-  "output_tokens": 1909,
-  "thinking_tokens": 11355
+  "input_tokens": 30700,
+  "output_tokens": 2501,
+  "thinking_tokens": 14249
  },
- "cost": 0.216334,
+ "cost": 0.2624,
  "tasks": [
   {
-   "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy",
-   "page": 5,
+   "quote": "public GitHub repositories provide a direct, real-time measurement of labor activity of software and code developers for millions of software and code developers worldwide",
+   "page": 4,
    "task_id": "T1",
-   "name": "GitHub Developer Output",
-   "description": "Analysis of the real-time activity data from GitHub users in Italy, Austria, and France to estimate the effect of the ChatGPT ban on software developers' output.",
-   "sample": "GitHub users in Italy, Austria, and France",
-   "check": "page"
+   "name": "GitHub Output",
+   "description": "Software and code developers' activity on GitHub, including releases, pushes, pulls, and issues, around the time of the ChatGPT ban in Italy.",
+   "sample": "GitHub users in Italy, Austria, and France.",
+   "check": "other_page"
   },
   {
-   "quote": "To examine how Italian ChatGPT users adapt after the ban, we collect daily data from two sources Google Trends and Tor Metrics for all 25 countries in the European Union.",
+   "quote": "we obtain the number of Google searches on the topic of “Virtual Private Networks”.",
    "page": 6,
    "task_id": "T2",
-   "name": "Adaptation to ChatGPT Ban",
-   "description": "Analysis of daily data from Google Trends and Tor Metrics to examine how Italian internet users adapted to the ChatGPT ban using VPNs and Tor to circumvent it.",
-   "sample": "Internet users in Italy and other EU countries",
-   "check": "page"
+   "name": "Google Search of VPN",
+   "description": "Country-level daily Google searches for Virtual Private Networks around the time of the ChatGPT ban.",
+   "sample": "25 countries in the European Union.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we download information on the number of users of Tor, an open-source software for enabling anonymous communication.",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Tor Usage",
+   "description": "Country-level daily usage of Tor standard relays and Tor bridge relays around the time of the ChatGPT ban.",
+   "sample": "25 countries in the European Union.",
+   "check": "other_page"
   }
  ],
  "arms": [
   {
-   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.",
-   "page": 4,
+   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot",
+   "page": 3,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Italy Post-Ban (Reference)",
+   "label": "Italian GitHub users after the ban",
    "is_reference": true,
    "control_type": "no_ai_after",
-   "treatment": "No ChatGPT access due to the ban",
-   "sample": "Italian GitHub users",
+   "treatment": "ChatGPT was blocked by the Italian data protection authority.",
+   "sample": "GitHub users in Italy after April 1st 2023.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy",
-   "page": 5,
+   "page": 4,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Italy Pre-Ban",
+   "label": "GitHub users with access to ChatGPT",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Unrestricted access to ChatGPT",
-   "sample": "Italian GitHub users",
+   "treatment": "Access to ChatGPT without the ban.",
+   "sample": "GitHub users in Italy before the ban, and in Austria and France.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.",
-   "page": 4,
+   "quote": "focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.",
+   "page": 6,
    "arm_id": "C2",
    "task_ids": [
-    "T2"
+    "T2",
+    "T3"
    ],
-   "label": "Italy Post-Ban (Reference)",
+   "label": "Italy after the ChatGPT ban",
    "is_reference": true,
    "control_type": "no_ai_after",
-   "treatment": "No ChatGPT access due to the ban",
-   "sample": "Italian Internet users",
+   "treatment": "The period in Italy when ChatGPT was banned.",
+   "sample": "Internet users in Italy.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "We focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.",
-   "page": 7,
+   "quote": "The counterfactual for the treated unit (Italy) is estimated using an interactive fixed effects model.",
+   "page": 9,
    "arm_id": "T2",
    "task_ids": [
-    "T2"
+    "T2",
+    "T3"
    ],
-   "label": "Italy Pre-Ban",
+   "label": "Unbanned access to ChatGPT",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Unrestricted access to ChatGPT",
-   "sample": "Italian Internet users",
+   "treatment": "Access to ChatGPT (counterfactual without ban).",
+   "sample": "Internet users in Italy before the ban and in other EU countries.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "check": "page"
+   "check": "elsewhere"
   }
  ],
  "outcomes": [
   {
-   "quote": "we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period (hour or day).",
-   "page": 6,
-   "outcome_id": "O_Release",
-   "measure": "Release likelihood",
+   "quote": "we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Release",
    "unit": "indicator",
    "direction": "up",
-   "how_measured": "an indicator variable that switches to one if the user has recorded at least one release event during the respective time period",
+   "how_measured": "recorded by GitHub",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "We also use the (log of) number of total GitHub events by a user, Events",
-   "page": 6,
-   "outcome_id": "O_Events",
-   "measure": "GitHub events",
-   "unit": "log number",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Events",
+   "unit": "log count",
    "direction": "up",
-   "how_measured": "the (log of) number of total GitHub events by a user",
+   "how_measured": "recorded by GitHub",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "an aggregate Output measure based on Holub and Thies (2023), which is the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
-   "page": 6,
-   "outcome_id": "O_Output",
-   "measure": "Aggregate Output",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Output",
    "unit": "count",
    "direction": "up",
-   "how_measured": "the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
+   "how_measured": "recorded by GitHub",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
    "quote": "the sum of Push and Pull events, PushPull",
-   "page": 6,
-   "outcome_id": "O_PushPull",
-   "measure": "Push and Pull events",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "PushPull",
    "unit": "count",
    "direction": "up",
-   "how_measured": "the sum of Push and Pull events",
+   "how_measured": "recorded by GitHub",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
-   "page": 16,
-   "outcome_id": "O_Gollum",
-   "measure": "Gollum events",
+   "quote": "For those type of activities we would not expect an systematic impact of the ban of",
+   "page": 9,
+   "outcome_id": "O5",
+   "measure": "Gollum",
    "unit": "indicator",
    "direction": "neutral",
-   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
-   "page": 16,
-   "outcome_id": "O_Member",
-   "measure": "Member events",
-   "unit": "indicator",
-   "direction": "neutral",
-   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
-   "page": 16,
-   "outcome_id": "O_Public",
-   "measure": "Public events",
-   "unit": "indicator",
-   "direction": "neutral",
-   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Google normalizes the number of searches by the total number of searches in the selected country and period and our outcome measure, therefore, is bounded between 0",
-   "page": 7,
-   "outcome_id": "O_VPN",
-   "measure": "Google queries on the topic of VPNs",
-   "unit": "normalized share",
-   "direction": "neutral",
-   "how_measured": "Google normalizes the number of searches by the total number of searches in the selected country",
-   "finding_type": "adoption_usage",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
    "measure_kind": null,
-   "outcome_class": "behaviour",
+   "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "placebo activity",
    "measure_kind_proposed": null,
-   "model_quote": "Google normalizes the number of searches by the total number of searches in the selected country and our outcome measure, therefore, is bounded between 0 and 1.",
+   "model_quote": "For those type of activities we would not expect an systematic impact of the ban of ChatGPT.",
    "check": "snapped"
   },
   {
-   "quote": "we collect the number of users of “standard” Tor relays... We apply a log transformation to both user numbers.",
-   "page": 7,
-   "outcome_id": "O_TorRelay",
-   "measure": "standard Tor relay users",
-   "unit": "log number",
+   "quote": "The result in Table A.2 show that the implementation has basically a null effect on those activities.",
+   "page": 8,
+   "outcome_id": "O6",
+   "measure": "Member",
+   "unit": "indicator",
    "direction": "neutral",
-   "how_measured": "We apply a log transformation to both user numbers.",
-   "finding_type": "adoption_usage",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
    "measure_kind": null,
-   "outcome_class": "behaviour",
+   "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "placebo activity",
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "elsewhere"
   },
   {
-   "quote": "and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls... We apply a log transformation to both user numbers.",
-   "page": 7,
-   "outcome_id": "O_TorBridge",
-   "measure": "Tor bridge relay users",
-   "unit": "log number",
+   "quote": "While ChatGPT can have effects on GitHub events that require some productive activities",
+   "page": 8,
+   "outcome_id": "O7",
+   "measure": "Public",
+   "unit": "indicator",
    "direction": "neutral",
-   "how_measured": "We apply a log transformation to both user numbers.",
-   "finding_type": "adoption_usage",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "placebo activity",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "First, we obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Google searches on VPN",
+   "unit": "proportion of searches",
+   "direction": "neutral",
+   "how_measured": "Google Trends data",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "circumvention search",
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "other_page"
+  },
+  {
+   "quote": "we collect the number of users of “standard” Tor relays",
+   "page": 6,
+   "outcome_id": "O9",
+   "measure": "Standard Tor relay users",
+   "unit": "log count",
+   "direction": "neutral",
+   "how_measured": "Tor Metrics",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "circumvention usage",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls",
+   "page": 6,
+   "outcome_id": "O10",
+   "measure": "Tor bridge relay users",
+   "unit": "log count",
+   "direction": "neutral",
+   "how_measured": "Tor Metrics",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "circumvention usage",
+   "measure_kind_proposed": null,
+   "check": "other_page"
   }
  ],
  "estimands": [
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "quote": "The results are presented in Table 1.",
    "page": 7,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 03/04.04",
    "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
-   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
-   "page": 8,
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "horizon": "Post 05/06/11.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
-   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
-   "check": "snapped"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Profile created prior 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Profile created prior 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Profile created prior 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Profile created prior 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "Profile created after 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "Profile created after 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "Profile created after 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "Profile created after 2016",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "GitHub Followers <= 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "GitHub Followers <= 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "GitHub Followers <= 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "GitHub Followers <= 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E29",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Events",
+   "outcome_id": "O2",
    "subgroup": "GitHub Followers > 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "GitHub Followers > 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Output",
+   "outcome_id": "O3",
    "subgroup": "GitHub Followers > 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
-   "page": 8,
+   "page": 7,
    "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_PushPull",
+   "outcome_id": "O4",
    "subgroup": "GitHub Followers > 15",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Gollum",
+   "outcome_id": "O5",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E34",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Member",
+   "outcome_id": "O6",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E35",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Public",
+   "outcome_id": "O7",
    "subgroup": "Users with Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E36",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Gollum",
+   "outcome_id": "O5",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E37",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Member",
+   "outcome_id": "O6",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "In Table A.2 we report the result of a placebo test.",
-   "page": 9,
+   "page": 8,
    "estimand_id": "E38",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Public",
+   "outcome_id": "O7",
    "subgroup": "Users w/o Affiliation",
-   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "horizon": "Post 03/04.04",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A.2"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
-   "check": "page"
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
   },
   {
    "quote": "The results are presented in Figure 1 showing a statistically significant drop in release likelihood in the two first business days after the ChatGPT ban was initiated.",
@@ -962,132 +965,132 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Release",
+   "outcome_id": "O1",
    "subgroup": "full sample",
-   "horizon": "daily event study",
+   "horizon": "event study",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 1"
    ],
-   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for full sample, at daily event study",
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, at event study",
    "check": "page"
   },
   {
    "quote": "Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.",
-   "page": 11,
+   "page": 10,
    "estimand_id": "E40",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_VPN",
+   "outcome_id": "O8",
    "subgroup": "full sample",
-   "horizon": "daily event study",
+   "horizon": "event study",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at daily event study",
-   "check": "page"
+   "statement": "In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at event study",
+   "check": "other_page"
   },
   {
-   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
-   "page": 11,
+   "quote": "Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.",
+   "page": 10,
    "estimand_id": "E41",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_VPN",
+   "outcome_id": "O8",
    "subgroup": "full sample",
-   "horizon": "average ATT over the workweek",
+   "horizon": "workweek average",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at average ATT over the workweek",
-   "check": "page"
+   "statement": "In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at workweek average",
+   "check": "other_page"
   },
   {
    "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
-   "page": 11,
+   "page": 10,
    "estimand_id": "E42",
-   "task_id": "T2",
+   "task_id": "T3",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_TorRelay",
+   "outcome_id": "O9",
    "subgroup": "full sample",
-   "horizon": "daily event study",
+   "horizon": "event study",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at daily event study",
-   "check": "page"
-  },
-  {
-   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
-   "page": 12,
-   "estimand_id": "E43",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_TorRelay",
-   "subgroup": "full sample",
-   "horizon": "average ATT over the workweek",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at average ATT over the workweek",
-   "check": "page"
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at event study",
+   "check": "other_page"
   },
   {
    "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
-   "page": 11,
-   "estimand_id": "E44",
-   "task_id": "T2",
+   "page": 10,
+   "estimand_id": "E43",
+   "task_id": "T3",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_TorBridge",
+   "outcome_id": "O10",
    "subgroup": "full sample",
-   "horizon": "daily event study",
+   "horizon": "event study",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at daily event study",
-   "check": "page"
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at event study",
+   "check": "other_page"
   },
   {
-   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
-   "page": 12,
-   "estimand_id": "E45",
-   "task_id": "T2",
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E44",
+   "task_id": "T3",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_TorBridge",
+   "outcome_id": "O9",
    "subgroup": "full sample",
-   "horizon": "average ATT over the workweek",
+   "horizon": "workweek average",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at average ATT over the workweek",
-   "check": "page"
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at workweek average",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E45",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "workweek average",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at workweek average",
+   "check": "other_page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E1",
+   "estimate_id": "est_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "The text focuses on Release likelihood as the main outcome.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1095,7 +1098,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1106,7 +1109,7 @@
    "effect_reported": "0.115",
    "effect_value": 0.115,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.109,
    "ci_low": null,
    "ci_high": null,
@@ -1119,18 +1122,28 @@
    "cell_as_printed": "0.115",
    "se_cell_as_printed": "(0.109)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E2",
+   "estimate_id": "est_2",
    "estimand_id": "E2",
    "role": "main",
-   "why_role": "The text explicitly leads with and interprets this exact result as the main finding for productivity.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1138,9 +1151,9 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.024,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1149,12 +1162,12 @@
    "effect_reported": "-0.012**",
    "effect_value": -0.012,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.005,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "**",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": "user-level",
    "estimand_type": "itt",
@@ -1162,18 +1175,29 @@
    "cell_as_printed": "-0.012**",
    "se_cell_as_printed": "(0.005)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "Considering the mean of Release in the sample of 0.024",
+   "mean_ref_page": 8,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
-   "text_quote": "Considering the mean of Release in the sample of 0.024, the point translates into an approx. 50% reduction in the likelihood that a developer will have a release event recorded on GitHub in the first two business days after the ban.",
-   "text_page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "text_check": "page"
+   "placement_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E3",
+   "estimate_id": "est_3",
    "estimand_id": "E3",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1181,7 +1205,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1192,7 +1216,7 @@
    "effect_reported": "-0.278",
    "effect_value": -0.278,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.295,
    "ci_low": null,
    "ci_high": null,
@@ -1205,18 +1229,28 @@
    "cell_as_printed": "-0.278",
    "se_cell_as_printed": "(0.295)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E4",
+   "estimate_id": "est_4",
    "estimand_id": "E4",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1224,7 +1258,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1235,7 +1269,7 @@
    "effect_reported": "-0.227",
    "effect_value": -0.227,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.207,
    "ci_low": null,
    "ci_high": null,
@@ -1248,18 +1282,28 @@
    "cell_as_printed": "-0.227",
    "se_cell_as_printed": "(0.207)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E5",
+   "estimate_id": "est_5",
    "estimand_id": "E5",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1267,7 +1311,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1278,7 +1322,7 @@
    "effect_reported": "0.005",
    "effect_value": 0.005,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.12,
    "ci_low": null,
    "ci_high": null,
@@ -1291,18 +1335,28 @@
    "cell_as_printed": "0.005",
    "se_cell_as_printed": "(0.120)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E6",
+   "estimate_id": "est_6",
    "estimand_id": "E6",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1310,7 +1364,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1321,7 +1375,7 @@
    "effect_reported": "-0.003",
    "effect_value": -0.003,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.005,
    "ci_low": null,
    "ci_high": null,
@@ -1334,18 +1388,28 @@
    "cell_as_printed": "-0.003",
    "se_cell_as_printed": "(0.005)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E7",
+   "estimate_id": "est_7",
    "estimand_id": "E7",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1353,7 +1417,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1364,7 +1428,7 @@
    "effect_reported": "0.188",
    "effect_value": 0.188,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.221,
    "ci_low": null,
    "ci_high": null,
@@ -1377,18 +1441,28 @@
    "cell_as_printed": "0.188",
    "se_cell_as_printed": "(0.221)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E8",
+   "estimate_id": "est_8",
    "estimand_id": "E8",
    "role": "main",
-   "why_role": "Other columns of the main table are supporting.",
+   "why_role": "Primary results table for this outcome and subgroup.",
    "source": {
     "exhibit": "Table 1",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -1396,7 +1470,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1407,7 +1481,7 @@
    "effect_reported": "0.192",
    "effect_value": 0.192,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.189,
    "ci_low": null,
    "ci_high": null,
@@ -1420,18 +1494,28 @@
    "cell_as_printed": "0.192",
    "se_cell_as_printed": "(0.189)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.115 | -0.012** | -0.278 | -0.227 | 0.005 | -0.003 | 0.188 | 0.192 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "supporting"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E9",
+   "estimate_id": "est_9",
    "estimand_id": "E9",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1439,7 +1523,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1450,7 +1534,7 @@
    "effect_reported": "0.048",
    "effect_value": 0.048,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.09,
    "ci_low": null,
    "ci_high": null,
@@ -1463,18 +1547,29 @@
    "cell_as_printed": "0.048",
    "se_cell_as_printed": "(0.090)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E10",
+   "estimate_id": "est_10",
    "estimand_id": "E10",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1482,7 +1577,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1493,7 +1588,7 @@
    "effect_reported": "-0.003",
    "effect_value": -0.003,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.004,
    "ci_low": null,
    "ci_high": null,
@@ -1506,18 +1601,29 @@
    "cell_as_printed": "-0.003",
    "se_cell_as_printed": "(0.004)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E11",
+   "estimate_id": "est_11",
    "estimand_id": "E11",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1525,7 +1631,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1536,7 +1642,7 @@
    "effect_reported": "0.135",
    "effect_value": 0.135,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.223,
    "ci_low": null,
    "ci_high": null,
@@ -1549,18 +1655,29 @@
    "cell_as_printed": "0.135",
    "se_cell_as_printed": "(0.223)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E12",
+   "estimate_id": "est_12",
    "estimand_id": "E12",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1568,7 +1685,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1579,7 +1696,7 @@
    "effect_reported": "0.073",
    "effect_value": 0.073,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.163,
    "ci_low": null,
    "ci_high": null,
@@ -1592,18 +1709,29 @@
    "cell_as_printed": "0.073",
    "se_cell_as_printed": "(0.163)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users with Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E13",
+   "estimate_id": "est_13",
    "estimand_id": "E13",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1611,7 +1739,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1622,7 +1750,7 @@
    "effect_reported": "0.003",
    "effect_value": 0.003,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.101,
    "ci_low": null,
    "ci_high": null,
@@ -1635,18 +1763,29 @@
    "cell_as_printed": "0.003",
    "se_cell_as_printed": "(0.101)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E14",
+   "estimate_id": "est_14",
    "estimand_id": "E14",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1654,7 +1793,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1665,7 +1804,7 @@
    "effect_reported": "0.000",
    "effect_value": 0.0,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.004,
    "ci_low": null,
    "ci_high": null,
@@ -1678,18 +1817,29 @@
    "cell_as_printed": "0.000",
    "se_cell_as_printed": "(0.004)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E15",
+   "estimate_id": "est_15",
    "estimand_id": "E15",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1697,7 +1847,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1708,7 +1858,7 @@
    "effect_reported": "0.067",
    "effect_value": 0.067,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.175,
    "ci_low": null,
    "ci_high": null,
@@ -1721,18 +1871,29 @@
    "cell_as_printed": "0.067",
    "se_cell_as_printed": "(0.175)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E16",
+   "estimate_id": "est_16",
    "estimand_id": "E16",
    "role": "main",
-   "why_role": "Alternative time horizon in Panel B.",
+   "why_role": "Alternative horizon check (different period).",
    "source": {
     "exhibit": "Table 1",
     "panel": "B: Pre 27/28/29.03 - Post 05/06/11.04",
@@ -1740,7 +1901,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1751,7 +1912,7 @@
    "effect_reported": "0.058",
    "effect_value": 0.058,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.142,
    "ci_low": null,
    "ci_high": null,
@@ -1764,18 +1925,29 @@
    "cell_as_printed": "0.058",
    "se_cell_as_printed": "(0.142)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Users w/o Affiliation",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.048 | -0.003 | 0.135 | 0.073 | 0.003 | 0.000 | 0.067 | 0.058 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
+   "placement_check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E17",
+   "estimate_id": "est_17",
    "estimand_id": "E17",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1783,7 +1955,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1794,7 +1966,7 @@
    "effect_reported": "0.068",
    "effect_value": 0.068,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.144,
    "ci_low": null,
    "ci_high": null,
@@ -1807,18 +1979,28 @@
    "cell_as_printed": "0.068",
    "se_cell_as_printed": "(0.144)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created prior 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E18",
+   "estimate_id": "est_18",
    "estimand_id": "E18",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1826,7 +2008,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1837,12 +2019,12 @@
    "effect_reported": "-0.015**",
    "effect_value": -0.015,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.007,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "**",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": "user-level",
    "estimand_type": "itt",
@@ -1850,18 +2032,28 @@
    "cell_as_printed": "-0.015**",
    "se_cell_as_printed": "(0.007)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created prior 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E19",
+   "estimate_id": "est_19",
    "estimand_id": "E19",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1869,7 +2061,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1880,7 +2072,7 @@
    "effect_reported": "-0.131",
    "effect_value": -0.131,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.461,
    "ci_low": null,
    "ci_high": null,
@@ -1893,18 +2085,28 @@
    "cell_as_printed": "-0.131",
    "se_cell_as_printed": "(0.461)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created prior 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E20",
+   "estimate_id": "est_20",
    "estimand_id": "E20",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1912,7 +2114,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1923,7 +2125,7 @@
    "effect_reported": "-0.082",
    "effect_value": -0.082,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.293,
    "ci_low": null,
    "ci_high": null,
@@ -1936,18 +2138,28 @@
    "cell_as_printed": "-0.082",
    "se_cell_as_printed": "(0.293)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created prior 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E21",
+   "estimate_id": "est_21",
    "estimand_id": "E21",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1955,7 +2167,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1966,7 +2178,7 @@
    "effect_reported": "0.157",
    "effect_value": 0.157,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.16,
    "ci_low": null,
    "ci_high": null,
@@ -1979,18 +2191,28 @@
    "cell_as_printed": "0.157",
    "se_cell_as_printed": "(0.160)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created after 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E22",
+   "estimate_id": "est_22",
    "estimand_id": "E22",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -1998,7 +2220,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2009,7 +2231,7 @@
    "effect_reported": "-0.008",
    "effect_value": -0.008,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.006,
    "ci_low": null,
    "ci_high": null,
@@ -2022,18 +2244,28 @@
    "cell_as_printed": "-0.008",
    "se_cell_as_printed": "(0.006)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created after 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E23",
+   "estimate_id": "est_23",
    "estimand_id": "E23",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -2041,7 +2273,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2052,7 +2284,7 @@
    "effect_reported": "-0.457",
    "effect_value": -0.457,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.326,
    "ci_low": null,
    "ci_high": null,
@@ -2065,18 +2297,28 @@
    "cell_as_printed": "-0.457",
    "se_cell_as_printed": "(0.326)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created after 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E24",
+   "estimate_id": "est_24",
    "estimand_id": "E24",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "Profile created prior 2016 (1-4) / Profile created after 2016 (5-8)",
@@ -2084,7 +2326,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2095,7 +2337,7 @@
    "effect_reported": "-0.404",
    "effect_value": -0.404,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.273,
    "ci_low": null,
    "ci_high": null,
@@ -2108,18 +2350,28 @@
    "cell_as_printed": "-0.404",
    "se_cell_as_printed": "(0.273)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Profile created after 2016",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.068 | -0.015** | -0.131 | -0.082 | 0.157 | -0.008 | -0.457 | -0.404 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E25",
+   "estimate_id": "est_25",
    "estimand_id": "E25",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2127,7 +2379,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2138,7 +2390,7 @@
    "effect_reported": "0.092",
    "effect_value": 0.092,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.158,
    "ci_low": null,
    "ci_high": null,
@@ -2151,18 +2403,28 @@
    "cell_as_printed": "0.092",
    "se_cell_as_printed": "(0.158)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers ≤ 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E26",
+   "estimate_id": "est_26",
    "estimand_id": "E26",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2170,7 +2432,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2181,12 +2443,12 @@
    "effect_reported": "-0.011**",
    "effect_value": -0.011,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.005,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "**",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": "user-level",
    "estimand_type": "itt",
@@ -2194,18 +2456,28 @@
    "cell_as_printed": "-0.011**",
    "se_cell_as_printed": "(0.005)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers ≤ 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E27",
+   "estimate_id": "est_27",
    "estimand_id": "E27",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2213,7 +2485,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2224,12 +2496,12 @@
    "effect_reported": "-0.879*",
    "effect_value": -0.879,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.461,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "*",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": "user-level",
    "estimand_type": "itt",
@@ -2237,18 +2509,28 @@
    "cell_as_printed": "-0.879*",
    "se_cell_as_printed": "(0.461)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers ≤ 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E28",
+   "estimate_id": "est_28",
    "estimand_id": "E28",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2256,7 +2538,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2267,12 +2549,12 @@
    "effect_reported": "-0.601*",
    "effect_value": -0.601,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.322,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "*",
+   "p_reported": null,
    "statistic": null,
    "cluster_level": "user-level",
    "estimand_type": "itt",
@@ -2280,18 +2562,28 @@
    "cell_as_printed": "-0.601*",
    "se_cell_as_printed": "(0.322)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers ≤ 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E29",
+   "estimate_id": "est_29",
    "estimand_id": "E29",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2299,7 +2591,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2310,7 +2602,7 @@
    "effect_reported": "0.131",
    "effect_value": 0.131,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.143,
    "ci_low": null,
    "ci_high": null,
@@ -2323,18 +2615,28 @@
    "cell_as_printed": "0.131",
    "se_cell_as_printed": "(0.143)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers > 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E30",
+   "estimate_id": "est_30",
    "estimand_id": "E30",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2342,7 +2644,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2353,7 +2655,7 @@
    "effect_reported": "-0.011",
    "effect_value": -0.011,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.008,
    "ci_low": null,
    "ci_high": null,
@@ -2366,18 +2668,28 @@
    "cell_as_printed": "-0.011",
    "se_cell_as_printed": "(0.008)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers > 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E31",
+   "estimate_id": "est_31",
    "estimand_id": "E31",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2385,7 +2697,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2396,7 +2708,7 @@
    "effect_reported": "0.359",
    "effect_value": 0.359,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.321,
    "ci_low": null,
    "ci_high": null,
@@ -2409,18 +2721,28 @@
    "cell_as_printed": "0.359",
    "se_cell_as_printed": "(0.321)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers > 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E32",
+   "estimate_id": "est_32",
    "estimand_id": "E32",
    "role": "main",
-   "why_role": "Subsample heterogeneity analysis.",
+   "why_role": "Main estimate for this subgroup from the heterogeneity table.",
    "source": {
     "exhibit": "Table 2",
     "panel": "GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8)",
@@ -2428,7 +2750,7 @@
     "row": "Treat×Post",
     "page": 9
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "difference-in-differences, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2439,7 +2761,7 @@
    "effect_reported": "0.158",
    "effect_value": 0.158,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "count",
    "se": 0.228,
    "ci_low": null,
    "ci_high": null,
@@ -2452,18 +2774,28 @@
    "cell_as_printed": "0.158",
    "se_cell_as_printed": "(0.228)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "GitHub Followers > 15",
+   "placement_page": 9,
    "quote": "Treat×Post | 0.092 | -0.011** | -0.879* | -0.601* | 0.131 | -0.011 | 0.359 | 0.158 |",
    "page": 9,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
-   "role_model": "robustness"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E33",
+   "estimate_id": "est_33",
    "estimand_id": "E33",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2471,7 +2803,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2482,7 +2814,7 @@
    "effect_reported": "-0.001",
    "effect_value": -0.001,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.002,
    "ci_low": null,
    "ci_high": null,
@@ -2495,18 +2827,28 @@
    "cell_as_printed": "-0.001",
    "se_cell_as_printed": "(0.002)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E34",
+   "estimate_id": "est_34",
    "estimand_id": "E34",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2514,7 +2856,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2525,7 +2867,7 @@
    "effect_reported": "-0.001",
    "effect_value": -0.001,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.003,
    "ci_low": null,
    "ci_high": null,
@@ -2538,18 +2880,28 @@
    "cell_as_printed": "-0.001",
    "se_cell_as_printed": "(0.003)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E35",
+   "estimate_id": "est_35",
    "estimand_id": "E35",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2557,7 +2909,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2568,7 +2920,7 @@
    "effect_reported": "-0.000",
    "effect_value": 0.0,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.003,
    "ci_low": null,
    "ci_high": null,
@@ -2581,18 +2933,28 @@
    "cell_as_printed": "-0.000",
    "se_cell_as_printed": "(0.003)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E36",
+   "estimate_id": "est_36",
    "estimand_id": "E36",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2600,7 +2962,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2611,7 +2973,7 @@
    "effect_reported": "-0.001",
    "effect_value": -0.001,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.002,
    "ci_low": null,
    "ci_high": null,
@@ -2624,18 +2986,28 @@
    "cell_as_printed": "-0.001",
    "se_cell_as_printed": "(0.002)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E37",
+   "estimate_id": "est_37",
    "estimand_id": "E37",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2643,7 +3015,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2654,7 +3026,7 @@
    "effect_reported": "0.000",
    "effect_value": 0.0,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.004,
    "ci_low": null,
    "ci_high": null,
@@ -2667,18 +3039,28 @@
    "cell_as_printed": "0.000",
    "se_cell_as_printed": "(0.004)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E38",
+   "estimate_id": "est_38",
    "estimand_id": "E38",
    "role": "main",
-   "why_role": "Placebo test for unrelated outcomes.",
+   "why_role": "Placebo test.",
    "source": {
     "exhibit": "Table A.2",
     "panel": "A: Pre 27/28.03 - Post 03/04.04",
@@ -2686,7 +3068,7 @@
     "row": "Treat×Post",
     "page": 16
    },
-   "specification": "Difference-in-differences with user fixed effects",
+   "specification": "Linear Probability Model, user fixed effects",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2697,7 +3079,7 @@
    "effect_reported": "-0.001",
    "effect_value": -0.001,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "indicator",
    "se": 0.004,
    "ci_low": null,
    "ci_high": null,
@@ -2710,18 +3092,28 @@
    "cell_as_printed": "-0.001",
    "se_cell_as_printed": "(0.004)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treat×Post | -0.001 | -0.001 | -0.000 | -0.001 | 0.000 | -0.001 |",
    "page": 16,
    "text_quote": null,
    "text_page": null,
+   "model_quote": "Treat×Post",
+   "quote_from": "row",
    "check": "page",
    "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E41",
-   "estimand_id": "E41",
+   "estimate_id": "est_39",
+   "estimand_id": "E40",
    "role": "main",
-   "why_role": "The text states this as the main ATT estimate for VPN queries over the workweek.",
+   "why_role": "Text states a specific day's point estimate from the event study.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -2729,7 +3121,57 @@
     "row": null,
     "page": 11
    },
-   "specification": "Interactive fixed effects model (generalized synthetic control)",
+   "specification": "generalized synthetic control method",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "52.2",
+   "effect_value": 52.2,
+   "effect_type": "other",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "dynamic treatment effect",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_removal",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The estimated effect on April 3rd is sizeable: the share of searches on VPNs increases by 52.2 percentage points.",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_40",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Text provides the average effect for the workweek.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "generalized synthetic control method",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2749,10 +3191,18 @@
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "synthetic control estimate",
+   "effect_type_proposed": "average treatment effect on the treated",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "On average, the share of queries on VPNs was 20.6 percentage points higher in Italy over the workweek.",
    "page": 11,
    "text_quote": null,
@@ -2760,10 +3210,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E45",
+   "estimate_id": "est_41",
    "estimand_id": "E45",
    "role": "main",
-   "why_role": "The text states this as the main ATT estimate for Tor bridge users over the workweek.",
+   "why_role": "Text provides the average effect for the workweek.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -2771,7 +3221,7 @@
     "row": null,
     "page": 12
    },
-   "specification": "Interactive fixed effects model (generalized synthetic control)",
+   "specification": "generalized synthetic control method",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2791,10 +3241,18 @@
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "synthetic control estimate",
+   "effect_type_proposed": "average treatment effect on the treated",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "for the entire workweek, with an increase in user numbers–on average–of about 9.4 percentage points",
    "page": 12,
    "text_quote": null,
@@ -2814,13 +3272,10 @@
     ]
    ],
    "outcomes": [
-    "O_Events",
-    "O_Release",
-    "O_Output",
-    "O_PushPull",
-    "O_Gollum",
-    "O_Member",
-    "O_Public"
+    "O2",
+    "O1",
+    "O3",
+    "O4"
    ],
    "estimands": [
     "E1",
@@ -2855,53 +3310,41 @@
     "E30",
     "E31",
     "E32",
-    "E33",
-    "E34",
-    "E35",
-    "E36",
-    "E37",
-    "E38",
     "E39"
    ],
    "estimates": [
-    "est_E1",
-    "est_E2",
-    "est_E3",
-    "est_E4",
-    "est_E5",
-    "est_E6",
-    "est_E7",
-    "est_E8",
-    "est_E9",
-    "est_E10",
-    "est_E11",
-    "est_E12",
-    "est_E13",
-    "est_E14",
-    "est_E15",
-    "est_E16",
-    "est_E17",
-    "est_E18",
-    "est_E19",
-    "est_E20",
-    "est_E21",
-    "est_E22",
-    "est_E23",
-    "est_E24",
-    "est_E25",
-    "est_E26",
-    "est_E27",
-    "est_E28",
-    "est_E29",
-    "est_E30",
-    "est_E31",
-    "est_E32",
-    "est_E33",
-    "est_E34",
-    "est_E35",
-    "est_E36",
-    "est_E37",
-    "est_E38"
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_13",
+    "est_14",
+    "est_15",
+    "est_16",
+    "est_17",
+    "est_18",
+    "est_19",
+    "est_20",
+    "est_21",
+    "est_22",
+    "est_23",
+    "est_24",
+    "est_25",
+    "est_26",
+    "est_27",
+    "est_28",
+    "est_29",
+    "est_30",
+    "est_31",
+    "est_32"
    ],
    "attributes": {
     "level": "individual",
@@ -2925,7 +3368,7 @@
     "arms": [
      {
       "arm_id": "C",
-      "label": "Italy Post-Ban (Reference)",
+      "label": "Italian GitHub users after the ban",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2938,7 +3381,7 @@
      },
      {
       "arm_id": "T1",
-      "label": "Italy Pre-Ban",
+      "label": "GitHub users with access to ChatGPT",
       "is_reference": false,
       "ai_model": "ChatGPT",
       "ai_role": "open_ended_assistance",
@@ -2946,16 +3389,96 @@
       "ai_measure": "adoption",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "GitHub users in Italy",
-      "n_arm": 1786
+      "sample_population": "GitHub users in Austria and France",
+      "n_arm": 8193
      }
     ]
    }
   },
   {
    "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O6",
+    "O7"
+   ],
+   "estimands": [
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38"
+   ],
+   "estimates": [
+    "est_33",
+    "est_34",
+    "est_35",
+    "est_36",
+    "est_37",
+    "est_38"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy, March 27th – April 11th 2023.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "user-level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Italian GitHub users after the ban",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "GitHub users in Italy",
+      "n_arm": 1786
+     },
+     {
+      "arm_id": "T1",
+      "label": "GitHub users with access to ChatGPT",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "GitHub users in Austria and France",
+      "n_arm": 8193
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
    "task": "T2",
-   "category": "adoption_usage",
+   "category": "other",
    "arm_pairs": [
     [
      "T2",
@@ -2963,21 +3486,15 @@
     ]
    ],
    "outcomes": [
-    "O_VPN",
-    "O_TorRelay",
-    "O_TorBridge"
+    "O8"
    ],
    "estimands": [
     "E40",
-    "E41",
-    "E42",
-    "E43",
-    "E44",
-    "E45"
+    "E41"
    ],
    "estimates": [
-    "est_E41",
-    "est_E45"
+    "est_39",
+    "est_40"
    ],
    "attributes": {
     "level": "region_or_country",
@@ -2999,28 +3516,98 @@
     "arms": [
      {
       "arm_id": "C2",
-      "label": "Italy Post-Ban (Reference)",
+      "label": "Italy after the ChatGPT ban",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
       "sample_population_type": "general_population",
-      "sample_expertise": "novice",
-      "sample_population": "Italian ChatGPT users",
+      "sample_expertise": "not_applicable",
+      "sample_population": "users from Italy",
       "n_arm": null
      },
      {
       "arm_id": "T2",
-      "label": "Italy Pre-Ban",
+      "label": "Unbanned access to ChatGPT",
       "is_reference": false,
       "ai_model": "ChatGPT",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "adoption",
       "sample_population_type": "general_population",
-      "sample_expertise": "novice",
-      "sample_population": "Italian ChatGPT users",
+      "sample_expertise": "not_applicable",
+      "sample_population": "all 25 countries in the European Union.",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T3",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O9",
+    "O10"
+   ],
+   "estimands": [
+    "E42",
+    "E43",
+    "E44",
+    "E45"
+   ],
+   "estimates": [
+    "est_41"
+   ],
+   "attributes": {
+    "level": "region_or_country",
+    "unit_size": null,
+    "level_quote": "We conduct our analysis at the country-workday level.",
+    "level_page": 10,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Italy after the ChatGPT ban",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_applicable",
+      "sample_population": "users from Italy",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Unbanned access to ChatGPT",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_applicable",
+      "sample_population": "all 25 countries in the European Union.",
       "n_arm": null
      }
     ]
@@ -3030,15 +3617,27 @@
  "task_evidence": {
   "T1": [
    {
+    "chunk": "P12",
+    "page": 4,
+    "text": "already highlighted the potential of Chatgpt to complement humans in programming in different programming languages. Among other things, ChatGPT is used for debugging and improving written codes by users, for completing missed parts of numerical codes, rewriting available codes in other programming languages, and for parallelizing serial codes. Our paper also relates to the large literature political (Acemoglu and Robinson, 2006) religious (Bénabou et al., 2021; Co¸ sgel et al., 2012) or misaligned incentives within a sector or ﬁrm (Desmet and Parente, 2014; Atkin et al., 2017) lead to resistance against the adoption and diffusion of new technological innovations; by workers whose share of income was reduced due the the arrival of new labour-saving technologies (Caprettini and Voth, 2020).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 119
+   },
+   {
     "chunk": "P17",
     "page": 5,
     "text": "The media hype around the technology might paint a misleading picture of the adoption by companies and individual knowledge workers. As such, the ban might not have any systematic impact on individual productivity. It is also possible, that 3 Data 3.1 GitHub Data We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy, March 27th – April 11th 2023. GitHub is the world’s largest online code hosting platform, used for storing and jointly working on coding projects, so called repositories.",
     "found": true,
     "informs": [
      "what_was_done",
+     "knowledge_education",
      "resources_context",
-     "interdependence",
-     "knowledge_education"
+     "interdependence"
     ],
     "words": 98
    },
@@ -3048,7 +3647,9 @@
     "text": "All modiﬁcations to the GitHub repository are automatically timestamped and stored, and GitHub permits the tracking of any iterations to speciﬁc ﬁles and lines of code. The history of iterations and actions is available for anybody with access to a repository to examine and download. Every action taken by a team member is automatically recorded, keeping details about the kind and substance of the modiﬁcation, the ﬁles and code lines affected, and the date those changes were performed. With GitHub’s history of developing open-source software, a signiﬁcant portion of the repositories are not access restricted, meaning that the information about projects’ activity is available to everyone.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "interdependence",
+     "resources_context"
     ],
     "words": 106
    },
@@ -3071,7 +3672,7 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
-     "knowledge_education"
+     "interdependence"
     ],
     "words": 94
    },
@@ -3082,24 +3683,11 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
+     "resources_context",
      "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 104
-   },
-   {
-    "chunk": "P35",
-    "page": 9,
-    "text": "Period Pre 27/28.03 - Post 03/04.04. Speciﬁcations include user ﬁxed effects. Robust standard errors are clustered on the user-level in parentheses: *p<0.1, ** p<0.5, *** p<0.01. In Table A.2 we report the result of a placebo test. While ChatGPT can have effects on GitHub events that require some productive activities, the writing and debugging of code is a pre-requisite for a stable Release , for other GitHub activities such as Gollum , Member or Public there is no use for ChatGPT. For those type of activities we would not expect an systematic impact of the ban of 8",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "goal_path_specification",
-     "interdependence",
-     "knowledge_education"
-    ],
-    "words": 98
    }
   ],
   "T2": [
@@ -3110,7 +3698,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 108
    },
@@ -3122,9 +3710,35 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
-     "resources_context"
+     "knowledge_education",
+     "resources_context",
+     "interdependence"
     ],
     "words": 111
+   },
+   {
+    "chunk": "P39",
+    "page": 10,
+    "text": "In addition, our results also provide ﬁrst indicative evidence that ChatGPT, despite being only a few months old and still considered to be in beta version, is already systematically used to support software and coding activities. 5 Adaption to the ChatGPT Ban Considering the relatively quick recovery of individual productivity after the implementation of the ChatGPT ban, we now turn our attention towards adaptation behaviour. The simplest way to circumvent the ChatGPT ban is the use of VPN tools or encrypted routing through the Tor network. We conduct our analysis at the country-workday level.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 94
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P23",
+    "page": 6,
+    "text": "Descriptive statistics and a balance test for the GitHub data is presented in Table A.1 in the appendix. 3.2 Google Trends and Tor To examine how Italian ChatGPT users adapt after the ban, we collect daily data from two sources Google Trends and Tor Metrics for all 25 countries in the European Union. Google trends data has already been widely used in economic research as a predictor of human behaviour economic phenomena (Choi and Varian, 2012). For example Böhme et al. (2020) have used Google trends data migration-related google search terms to predict international migration while Ginsberg et al. (2009) have used this data to predict inﬂuenza outbreaks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 108
    },
    {
     "chunk": "P26",
@@ -3133,9 +3747,10 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context",
+     "goal_path_specification",
      "knowledge_education",
-     "goal_path_specification"
+     "resources_context",
+     "interdependence"
     ],
     "words": 141
    },
@@ -3146,8 +3761,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "interdependence"
+     "goal_path_specification"
     ],
     "words": 94
    },
@@ -3157,8 +3771,8 @@
     "text": "for the entire workweek, with an increase in user numbers–on average–of about 9.4 percentage points. This pattern is in line with users resorting to bridge over “standard” relays to minimize the chance of being denied access from ChatGPT, since the former are more difﬁcult to identify by ﬁrewalls. 11 Figure 3: The Effect of the ChatGPT ban on Tor Usage Notes: The dynamic treatment effects estimates for the generalized synthetic control method of Xu (2017) are depicted. The top panel presents the average treatment effect on the log number of “standard” Tor relay users in Italy.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "goal_path_specification"
+     "goal_path_specification",
+     "knowledge_education"
     ],
     "words": 96
    }
@@ -3173,9 +3787,10 @@
     "page": 6,
     "text": "Descriptive statistics and a balance test for the GitHub data is presented in Table A.1 in the appendix.",
     "unit_ids": [
-     "U1"
+     "U1",
+     "U2"
     ],
-    "may_hold": "Descriptive statistics and a balance test"
+    "may_hold": "descriptive statistics and balance test"
    },
    {
     "id": "X2",
@@ -3183,9 +3798,11 @@
     "text": "Figure B.2 in the Appendix provides a graphic illustration of the ﬁnal panel structure.",
     "unit_ids": [
      "U1",
-     "U2"
+     "U2",
+     "U3",
+     "U4"
     ],
-    "may_hold": "Graphic illustration of final panel structure"
+    "may_hold": "graphic illustration of panel structure"
    }
   ]
  },
@@ -3256,45 +3873,41 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_E2",
-    "est_E3",
-    "est_E4",
-    "est_E10",
-    "est_E11",
-    "est_E12"
+    "est_2",
+    "est_10"
    ],
    "coverage": "partial",
-   "why": "The record prints the absolute reductions in output measures (e.g., -0.012 for release likelihood, -0.278 for aggregate output) in the first two business days and their subsequent recovery, but it does not print the computed 50% relative decrease.",
+   "why": "The 50% decrease is a computed quantity from the -0.012 effect and the 0.024 reference mean for releases in est_2; the recovery relies on the near-zero effect in est_10.",
    "number_checks": [
     {
      "number": "50%",
      "value": 50.0,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_E2",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "50%",
      "value": 50.0,
      "from": "I13",
-     "found": "exact",
-     "in": "est_E2",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "two",
      "value": 2.0,
      "from": "I13",
-     "found": "exact",
-     "in": "est_E2",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "3/3",
-   "flag": "every stated number printed, but not called exact"
+   "numbers_found": "0/3",
+   "flag": null
   },
   {
    "id": "A4",
@@ -3313,8 +3926,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E41",
-    "est_E45"
+    "est_39",
+    "est_40",
+    "est_41"
    ],
    "coverage": "consistent",
    "why": null,
@@ -3346,14 +3960,15 @@
    "intro_has_number": false,
    "note": "Classified as a result because it mixes the finding (adaptation) with its interpretation (creates short-term disruptions), matching I17 and I18.",
    "estimate_ids": [
-    "est_E2",
-    "est_E3",
-    "est_E4",
-    "est_E10",
-    "est_E11",
-    "est_E12",
-    "est_E41",
-    "est_E45"
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_10",
+    "est_11",
+    "est_12",
+    "est_39",
+    "est_40",
+    "est_41"
    ],
    "coverage": "consistent",
    "why": null,
@@ -3366,18 +3981,20 @@
  ],
  "atomic_claims": [
   {
-   "id": "c1",
+   "id": "A3_1",
    "sentence_id": "A3",
-   "statement": "output on the GitHub developer task: higher before the ban, as it decreased by 50% after",
+   "statement": "GitHub output was higher with access to ChatGPT compared to after the ban, with output decreasing by around 50% in the first two business days after the ban before recovering.",
    "unit_id": "U1",
    "number": "50%",
    "direction": "better",
-   "subgroup_or_horizon": "in the first two business days after the ban",
+   "subgroup_or_horizon": "first two business days after the ban",
    "intro_ids": [
-    "I13"
+    "I13",
+    "I14"
    ],
    "conclusion_ids": [
-    "D3"
+    "D3",
+    "D4"
    ],
    "source": "abstract",
    "intro": [
@@ -3385,36 +4002,7 @@
      "id": "I13",
      "page": 2,
      "text": "We ﬁnd that the ban of ChatGPT decreased output of Italian GitHub users by around 50% in the ﬁrst two business days after the initiation of the ban."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D3",
-     "page": 13,
-     "text": "We show that the sudden ban of ChatGPT decreased output by Italian users of around 50% in the ﬁrst two days after the ban."
-    }
-   ],
-   "numbers_in_restatements": [
-    "50%",
-    "two"
-   ]
-  },
-  {
-   "id": "c2",
-   "sentence_id": "A3",
-   "statement": "output on the GitHub developer task: no difference before versus after the ban beyond the first two business days",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "null_effect",
-   "subgroup_or_horizon": "after the first two business days",
-   "intro_ids": [
-    "I14"
-   ],
-   "conclusion_ids": [
-    "D4"
-   ],
-   "source": "abstract",
-   "intro": [
+    },
     {
      "id": "I14",
      "page": 2,
@@ -3423,20 +4011,28 @@
    ],
    "conclusion": [
     {
+     "id": "D3",
+     "page": 13,
+     "text": "We show that the sudden ban of ChatGPT decreased output by Italian users of around 50% in the ﬁrst two days after the ban."
+    },
+    {
      "id": "D4",
      "page": 13,
      "text": "We do not ﬁnd any effects on output after that."
     }
    ],
-   "numbers_in_restatements": []
+   "numbers_in_restatements": [
+    "50%",
+    "two"
+   ]
   },
   {
-   "id": "c3",
+   "id": "A4_1",
    "sentence_id": "A4",
-   "statement": "usage of censorship bypassing tools on the adaptation task: lower before the ban",
-   "unit_id": "U2",
+   "statement": "Google searches for censorship bypassing tools like VPNs were lower with unbanned access to ChatGPT compared to the period after the ban.",
+   "unit_id": "U3",
    "number": null,
-   "direction": "worse",
+   "direction": "unclear",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I16"
@@ -3465,18 +4061,18 @@
    ]
   },
   {
-   "id": "c4",
-   "sentence_id": "A5",
-   "statement": "implementation of strategies to bypass restrictions on the adaptation task: lower before the ban",
-   "unit_id": "U2",
+   "id": "A4_2",
+   "sentence_id": "A4",
+   "statement": "Tor usage for censorship bypassing was lower with unbanned access to ChatGPT compared to the period after the ban.",
+   "unit_id": "U4",
    "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": "short-term",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
    "intro_ids": [
     "I16"
    ],
    "conclusion_ids": [
-    "D9"
+    "D6"
    ],
    "source": "abstract",
    "intro": [
@@ -3488,24 +4084,26 @@
    ],
    "conclusion": [
     {
-     "id": "D9",
+     "id": "D6",
      "page": 13,
-     "text": "Sudden bans can be easily circumvented with VPN tools, but these adjustment activities simultaneously distort production processes and negatively impact productivity in professions that rely on the banned technology."
+     "text": "Using Google search trend and Tor data in a synthetic control design we ﬁnd that searches for VPN increases by around 52 percentage points in the days after the ban while the usage of Tor bridges increases by 9.4 percentage points."
     }
    ],
-   "numbers_in_restatements": []
+   "numbers_in_restatements": [
+    "52",
+    "9.4"
+   ]
   },
   {
-   "id": "c5",
+   "id": "A5_1",
    "sentence_id": "A5",
-   "statement": "productivity on the GitHub developer task: higher before the ban, as adaptation activity created short-term disruptions after",
-   "unit_id": "U1",
+   "statement": "Users swiftly implemented strategies to bypass internet restrictions, which created short-term disruptions and hampered productivity.",
+   "unit_id": null,
    "number": null,
-   "direction": "better",
+   "direction": "worse",
    "subgroup_or_horizon": "short-term",
    "intro_ids": [
-    "I17",
-    "I18"
+    "I17"
    ],
    "conclusion_ids": [
     "D5",
@@ -3519,11 +4117,6 @@
      "id": "I17",
      "page": 2,
      "text": "It is likely that the short-term drop in output is a result of users’ adaptation behaviour and their time spent to circumvent the ban rather than on productive activities."
-    },
-    {
-     "id": "I18",
-     "page": 2,
-     "text": "Overall, our ﬁndings reveal that potentially well intended restriction of Internet access, for the purpose of protecting user data and privacy, has unintended, negative consequences on productivity that are short-lived."
     }
    ],
    "conclusion": [
@@ -3608,79 +4201,171 @@
    "text": "Overall, our research highlights the need for policymakers to consider the potential economic cost of digital technology bans before imposing them."
   }
  ],
- "uncovered_units": [],
+ "uncovered_units": [
+  "U2"
+ ],
  "numeric_claims": [
   {
-   "claim_id": "c1",
+   "claim_id": "A3_1",
    "number": "50%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "output on the GitHub developer task: higher before the ban, as it decreased by 50% after"
+   "statement": "GitHub output was higher with access to ChatGPT compared to after the ban, with output decreasing by around 50% in the first two business days after the ban before recovering."
   },
   {
-   "claim_id": "c3/D6",
+   "claim_id": "A4_1/D6",
    "number": "52",
-   "unit_id": "U2",
+   "unit_id": "U3",
    "from": "D6",
    "statement": "Using Google search trend and Tor data in a synthetic control design we ﬁnd that searches for VPN increases by around 52 percentage points in the days after the ban while the usage of Tor bridges increases by 9.4 percentage points."
   },
   {
-   "claim_id": "c3/D6",
+   "claim_id": "A4_1/D6#2",
    "number": "9.4",
-   "unit_id": "U2",
+   "unit_id": "U3",
+   "from": "D6",
+   "statement": "Using Google search trend and Tor data in a synthetic control design we ﬁnd that searches for VPN increases by around 52 percentage points in the days after the ban while the usage of Tor bridges increases by 9.4 percentage points."
+  },
+  {
+   "claim_id": "A4_2/D6",
+   "number": "52",
+   "unit_id": "U4",
+   "from": "D6",
+   "statement": "Using Google search trend and Tor data in a synthetic control design we ﬁnd that searches for VPN increases by around 52 percentage points in the days after the ban while the usage of Tor bridges increases by 9.4 percentage points."
+  },
+  {
+   "claim_id": "A4_2/D6#2",
+   "number": "9.4",
+   "unit_id": "U4",
    "from": "D6",
    "statement": "Using Google search trend and Tor data in a synthetic control design we ﬁnd that searches for VPN increases by around 52 percentage points in the days after the ban while the usage of Tor bridges increases by 9.4 percentage points."
   }
  ],
  "chains": [
   {
-   "claim_id": "c1",
+   "claim_id": "A3_1",
    "number": "50%",
+   "estimate_ids": [
+    "est_2"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect) / mean_ref",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_2",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_2",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The 50% decrease in output is calculated as the absolute ratio of the treatment effect on GitHub releases (-0.012) to the reference mean (0.024) during the first two business days after the ban.",
+   "unit_id": "U1",
+   "claimed_value": 50.0,
+   "verified": true,
+   "computed": 0.5,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_2",
+     "field": "effect_value",
+     "value": -0.012,
+     "source": "Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post",
+     "page": 9
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_2",
+     "field": "mean_ref",
+     "value": 0.024,
+     "source": "Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "A4_1/D6",
+   "number": "52",
+   "estimate_ids": [
+    "est_39"
+   ],
+   "printed_in": null,
+   "formula": "round(effect)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_39",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 52 percentage points increase is the rounded treatment effect of the ban on Google searches for VPNs.",
+   "unit_id": "U3",
+   "claimed_value": 52.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_39",
+     "field": "effect_value",
+     "value": 52.2,
+     "source": "text",
+     "page": 11
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load())], keywords=[])"
+  },
+  {
+   "claim_id": "A4_1/D6#2",
+   "number": "9.4",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The baseline values of the outcomes for the GitHub developer task are not provided, making it impossible to compute the 50% relative decrease.",
-   "unit_id": "U1",
-   "claimed_value": 50.0,
+   "why": "The 9.4 percentage points figure refers to the usage of Tor bridges, which is evaluated under a different unit (Task 3).",
+   "unit_id": "U3",
+   "claimed_value": 9.4,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "c3/D6",
+   "claim_id": "A4_2/D6",
    "number": "52",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The peak increase of 52 percentage points from the daily event study is not among the printed fields of the provided estimates.",
-   "unit_id": "U2",
+   "why": "The 52 percentage points figure refers to Google searches for VPNs, which is evaluated under a different unit (Task 2).",
+   "unit_id": "U4",
    "claimed_value": 52.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "c3/D6",
+   "claim_id": "A4_2/D6#2",
    "number": "9.4",
    "estimate_ids": [
-    "est_E45"
+    "est_41"
    ],
-   "printed_in": "est_E45.effect_reported",
+   "printed_in": "est_41.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The 9.4 percentage points increase is printed exactly as it stands as the estimated effect on Tor bridge relay users.",
-   "unit_id": "U2",
+   "why": "The 9.4 percentage points increase in the usage of Tor bridges is printed directly in the text as estimated.",
+   "unit_id": "U4",
    "claimed_value": 9.4,
    "verified": true,
    "computed": 9.4,
    "cells": [
     {
-     "name": "effect_reported",
-     "estimate_id": "est_E45",
-     "field": "effect_reported",
-     "value": "9.4",
+     "name": "effect_value",
+     "estimate_id": "est_41",
+     "field": "effect_value",
+     "value": 9.4,
      "source": "text",
      "page": 12
     }
@@ -3691,34 +4376,58 @@
   {
    "unit": "U1",
    "claims": [
-    "c1",
-    "c2",
-    "c5"
+    "A3_1"
    ],
    "numeric_claims": [
-    "c1"
+    "A3_1"
    ],
-   "branch": "several claims, one numeric → prefer it → no chain",
-   "main": [],
-   "chain": "c1",
-   "note": "",
-   "aggregate": [
-    "O_Output: Aggregate Output — the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
-    "O_PushPull: Push and Pull events — the sum of Push and Pull events"
-   ]
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "est_2"
+   ],
+   "chain": "A3_1",
+   "note": ""
   },
   {
    "unit": "U2",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_33",
+    "est_34",
+    "est_35",
+    "est_36",
+    "est_37",
+    "est_38"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U3",
    "claims": [
-    "c3",
-    "c4"
+    "A4_1"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → one number in the restatements",
+   "branch": "one claim, not numeric → intro/conclusion give one number",
    "main": [
-    "est_E45"
+    "est_39"
    ],
-   "chain": "c3/D6",
+   "chain": "A4_1/D6",
+   "note": ""
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "A4_2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "main": [
+    "est_41"
+   ],
+   "chain": "A4_2/D6#2",
    "note": ""
   }
  ]

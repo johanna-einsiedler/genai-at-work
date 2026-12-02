@@ -73,7 +73,7 @@ class Page:
         self.by_est = {e["estimand_id"]: e for e in d["estimands"]}
         self.units = {u["id"]: u for u in d["units"]}
         self.decisions = {x["unit"]: x for x in d["decisions"]}
-        self.chains = {c["claim_id"]: c for c in d["chains"]}
+        self.chains = list(d["chains"])                         # a list: in the plans written before 30 Nov 2026 every number of a restatement sentence carries the same claim id, and a dict kept the last
         self.atomic = {a["id"]: a for a in d["atomic_claims"]}
 
     # ---- helpers
@@ -302,7 +302,7 @@ class Page:
     def claim_card(self, a, lead=""):
         u = self.units.get(a.get("unit_id") or "")
         restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
-        chs = [self.chains[k] for k in self.chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        chs = [c for c in self.chains if c["claim_id"] == a["id"] or c["claim_id"].startswith(a["id"] + "/")]
         return (f"<div class='card'>{lead}<div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(self.unit_name(u)) if u else 'no unit fits'}"
                 f" · {E(a.get('direction') or '')}{(' · ' + E(a['subgroup_or_horizon'])) if a.get('subgroup_or_horizon') else ''}</span> "
                 + (f"<span class='chip num'>number: {E(a['number'])}</span>" if a.get("number") else "<span class='chip'>no number</span>") + "</div>"
@@ -326,7 +326,7 @@ class Page:
             f" · {E(x.get('direction') or '')}{(' · ' + E(x['subgroup_or_horizon'])) if x.get('subgroup_or_horizon') else ''} "
             + (f"<span class='chip num'>number: {E(x['number'])}</span>" if x.get("number") else "") + "</li>" for x in atoms)
         restate = "".join(f"<li><code>{E(r['id'])}</code> <span class='mut'>p. {r['page']}</span> {E(r['text'])}</li>" for r in a.get("intro", []) + a.get("conclusion", []))
-        chs = [self.chains[k] for x in atoms for k in self.chains if k == x["id"] or k.startswith(x["id"] + "/")]
+        chs = [c for x in atoms for c in self.chains if c["claim_id"] == x["id"] or c["claim_id"].startswith(x["id"] + "/")]
         return (f"<div class='card'>{lead}<div><b>{E(atoms[0]['id'])}–{E(atoms[-1]['id'])}</b> {E(a['statement'])} "
                 + ("<span class='chip'>no number</span>" if not any(x.get("number") for x in atoms) else "") + "</div>"
                 f"<div class='mut'>one claim, made for {len(atoms)} units:</div><ul>{units}</ul>"
@@ -366,7 +366,7 @@ class Page:
         meas = ", ".join(m for m in (self.outs.get(o, {}).get("measure", "") for o in (u.get("outcomes") or [])[:3]) if m)
         sub = a.get("subgroup_or_horizon")
         head = f"{FT.get(u['category'], u['category'])} in {task}" + (f" · {arms}" if arms else "") + (f" · {meas}" if meas else "") + (f" · {sub}" if sub else "")
-        chs = [self.chains[k] for k in self.chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        chs = [c for c in self.chains if c["claim_id"] == a["id"] or c["claim_id"].startswith(a["id"] + "/")]
         nums = "".join(self.chain_words(ch) for ch in chs)
         x = self.decisions.get(u["id"]) or {}
         ests = "".join(self.est_words(e) for e in (x.get("main") or [])[:2])
@@ -497,7 +497,7 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption</a><a href="../papers.html">Studies</a><a href="../taxonomy.html">Taxonomies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../suggest.html">Feedback</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption</a><a href="../papers.html">Studies</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
 {self.summary_section()}<h2>1 · Task overview</h2>

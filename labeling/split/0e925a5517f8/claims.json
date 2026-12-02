@@ -2,15 +2,15 @@
  "record_id": "0e925a5517f8",
  "title": "AIDev: Studying AI Coding Agents on GitHub",
  "status": "done",
- "at": "2026-11-17 12:27",
+ "at": "2026-11-30 23:23",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 8745,
-  "output_tokens": 1174,
-  "thinking_tokens": 7604
+  "input_tokens": 7839,
+  "output_tokens": 1279,
+  "thinking_tokens": 6172
  },
- "cost": 0.122826,
+ "cost": 0.10509,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -140,20 +140,22 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_4_1_text1",
-    "est_5_3_tbl3",
-    "est_6_3_tbl3",
-    "est_7_3_tbl3"
+    "est_pr_desc_ws_text_pct",
+    "est_pr_desc_ws_t5",
+    "est_test_file_ratio_ws_t5",
+    "est_cochange_ws_t5",
+    "est_cochange_ws_text",
+    "est_prod_cochange_ws_text"
    ],
-   "coverage": "partial",
-   "why": "The record contains the 76.8% increase in PR description length, but it lacks the correlation coefficient r = 0.561.",
+   "coverage": "exact",
+   "why": "76.8% increase in est_pr_desc_ws_text_pct; r = 0.561 in est_pr_desc_ws_t5.",
    "number_checks": [
     {
      "number": "76.8%",
      "value": 76.8,
      "from": "abstract",
      "found": "exact",
-     "in": "est_4_1_text1",
+     "in": "est_pr_desc_ws_text_pct",
      "field": "effect_reported"
     },
     {
@@ -161,14 +163,14 @@
      "value": 0.561,
      "from": "abstract",
      "found": "exact",
-     "in": "est_4_1_text1",
+     "in": "est_pr_desc_ws_text_pct",
      "field": "quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
    "numbers_found": "2/2",
-   "flag": "every stated number printed, but not called exact"
+   "flag": null
   },
   {
    "id": "A7",
@@ -187,9 +189,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1_3_tbl2",
-    "est_2_3_tbl2",
-    "est_3_3_tbl2"
+    "est_pr_size_did_main",
+    "est_files_changed_did_main",
+    "est_commits_pr_did_main",
+    "est_pr_size_ws_t2",
+    "est_files_changed_ws_t2",
+    "est_commits_pr_ws_t2"
    ],
    "coverage": "consistent",
    "why": null,
@@ -216,14 +221,14 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_8_1_tbl4",
-    "est_8_3_tbl4",
-    "est_9_1_tbl4",
-    "est_9_3_tbl4",
-    "est_10_1_tbl4",
-    "est_10_3_tbl4",
-    "est_11_1_tbl4",
-    "est_11_3_tbl4"
+    "est_turnaround_ws_text",
+    "est_inline_comments_ws_text",
+    "est_approval_rate_ws_text",
+    "est_changes_req_ws_t5",
+    "est_turnaround_did_main",
+    "est_inline_comments_did_main",
+    "est_approval_rate_did_main",
+    "est_changes_req_did_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -255,9 +260,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1_3_tbl2",
-    "est_2_3_tbl2",
-    "est_3_3_tbl2"
+    "est_pr_size_did_main",
+    "est_files_changed_did_main",
+    "est_commits_pr_did_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -289,14 +294,14 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_4_3_tbl2",
-    "est_5_3_tbl3",
-    "est_6_3_tbl3",
-    "est_7_3_tbl3",
-    "est_8_3_tbl4",
-    "est_9_3_tbl4",
-    "est_10_3_tbl4",
-    "est_11_3_tbl4"
+    "est_pr_desc_ws_text",
+    "est_test_file_ratio_ws_t5",
+    "est_cochange_ws_text",
+    "est_prod_cochange_ws_text",
+    "est_inline_comments_ws_text",
+    "est_inline_comments_did_main",
+    "est_changes_req_ws_t5",
+    "est_changes_req_did_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -435,84 +440,91 @@
   }
  ],
  "estimates_claimed": {
-  "est_4_1_text1": [
+  "est_pr_desc_ws_text_pct": [
    "A6"
   ],
-  "est_5_3_tbl3": [
+  "est_pr_desc_ws_t5": [
+   "A6"
+  ],
+  "est_test_file_ratio_ws_t5": [
    "A6",
    "A10"
   ],
-  "est_6_3_tbl3": [
+  "est_cochange_ws_t5": [
+   "A6"
+  ],
+  "est_cochange_ws_text": [
    "A6",
    "A10"
   ],
-  "est_7_3_tbl3": [
+  "est_prod_cochange_ws_text": [
    "A6",
    "A10"
   ],
-  "est_1_3_tbl2": [
+  "est_pr_size_did_main": [
    "A7",
    "A9"
   ],
-  "est_2_3_tbl2": [
+  "est_files_changed_did_main": [
    "A7",
    "A9"
   ],
-  "est_3_3_tbl2": [
+  "est_commits_pr_did_main": [
    "A7",
    "A9"
   ],
-  "est_8_1_tbl4": [
+  "est_pr_size_ws_t2": [
+   "A7"
+  ],
+  "est_files_changed_ws_t2": [
+   "A7"
+  ],
+  "est_commits_pr_ws_t2": [
+   "A7"
+  ],
+  "est_turnaround_ws_text": [
    "A8"
   ],
-  "est_8_3_tbl4": [
+  "est_inline_comments_ws_text": [
    "A8",
    "A10"
   ],
-  "est_9_1_tbl4": [
+  "est_approval_rate_ws_text": [
    "A8"
   ],
-  "est_9_3_tbl4": [
+  "est_changes_req_ws_t5": [
    "A8",
    "A10"
   ],
-  "est_10_1_tbl4": [
+  "est_turnaround_did_main": [
    "A8"
   ],
-  "est_10_3_tbl4": [
+  "est_inline_comments_did_main": [
    "A8",
    "A10"
   ],
-  "est_11_1_tbl4": [
+  "est_approval_rate_did_main": [
    "A8"
   ],
-  "est_11_3_tbl4": [
+  "est_changes_req_did_main": [
    "A8",
    "A10"
   ],
-  "est_4_3_tbl2": [
+  "est_pr_desc_ws_text": [
    "A10"
   ]
  },
  "main_unclaimed": [
-  "est_1_1_tbl2",
-  "est_1_2_tbl2",
-  "est_2_1_tbl2",
-  "est_2_2_tbl2",
-  "est_3_1_tbl2",
-  "est_3_2_tbl2",
-  "est_4_2_tbl2",
-  "est_4_4_text",
-  "est_4_5_text",
-  "est_4_6_text",
-  "est_5_1_tbl3",
-  "est_5_2_tbl3",
-  "est_6_2_tbl3",
-  "est_7_2_tbl3",
-  "est_8_2_tbl4",
-  "est_9_2_tbl4",
-  "est_10_2_tbl4",
-  "est_11_2_tbl4"
+  "est_pr_size_ws_t5",
+  "est_files_changed_ws_t5",
+  "est_commits_pr_ws_t5",
+  "est_pr_desc_did_main",
+  "est_pr_desc_ws_low_main",
+  "est_pr_desc_ws_high_main",
+  "est_pr_desc_ws_int_main",
+  "est_test_file_ratio_did_main",
+  "est_cochange_did_main",
+  "est_prod_cochange_did_main"
  ],
  "counts": {
   "sentences": 11,
@@ -521,9 +533,9 @@
   "without_number": 4,
   "intro_gives_number": 0,
   "restated": 5,
-  "exact": 0,
+  "exact": 1,
   "consistent": 4,
-  "partial": 1,
+  "partial": 0,
   "none": 0,
   "numbers_stated": 2,
   "numbers_found": 2

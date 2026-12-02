@@ -2,15 +2,15 @@
  "record_id": "23362b2f0f92",
  "title": "Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance",
  "status": "done",
- "at": "2026-11-17 12:30",
+ "at": "2026-11-30 23:24",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 13138,
-  "output_tokens": 1528,
-  "thinking_tokens": 5957
+  "input_tokens": 22537,
+  "output_tokens": 1530,
+  "thinking_tokens": 7908
  },
- "cost": 0.116096,
+ "cost": 0.15833,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -103,22 +103,20 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E1_main",
-    "E1_rob",
-    "E4_main",
-    "E4_rob",
-    "E7_main",
-    "E7_rob"
+    "E2_main",
+    "E2_supporting",
+    "E3_main",
+    "E4_main"
    ],
    "coverage": "partial",
-   "why": "The 50% increase in ads per worker is a computed ratio (1.925 over 3.85 in E1_rob) that is not printed in the record; the directions for text and image quality are supported.",
+   "why": "The 50% figure for increased ads per worker is a computed relative change based on the effect and reference mean for individual productivity (e.g., 1.925/3.850), and is not printed directly in the estimates.",
    "number_checks": [
     {
      "number": "50%",
      "value": 50.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E1_main",
+     "in": "E2_main",
      "field": "text_quote"
     },
     {
@@ -126,7 +124,7 @@
      "value": 50.0,
      "from": "I34",
      "found": "exact",
-     "in": "E1_main",
+     "in": "E2_main",
      "field": "text_quote"
     },
     {
@@ -160,7 +158,7 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E13_main"
+    "E6_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -203,9 +201,14 @@
    ],
    "intro_has_number": false,
    "note": "The abstract mentions 'view-through duration' while the introduction (I35) refers to 'view-through rates'.",
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record contains treatment effects on field metrics but lacks estimates showing the relationship between text or image quality and click-through rates, view-through duration, or cost-per-click.",
+   "estimate_ids": [
+    "E65_1",
+    "E70_1",
+    "E71_1",
+    "E72_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -236,8 +239,8 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record lists subgroups and outcomes but does not estimate the count of mechanisms as a distinct quantity.",
+   "coverage": "partial",
+   "why": "The number 'three' counts the qualitative mechanisms identified in the study, rather than stating a quantitative statistical estimate.",
    "number_checks": [
     {
      "number": "three",
@@ -286,53 +289,49 @@
    "intro_has_number": true,
    "note": "The abstract states human-AI teams had '18% fewer interpersonal messages', whereas the introduction (I41) states human-human teams sent '18% more social and emotional messages'.",
    "estimate_ids": [
-    "E22_main",
-    "E24_main",
-    "E32_main",
-    "E33_main",
-    "E34_main",
-    "E35_main"
+    "E12_main",
+    "E13_main"
    ],
    "coverage": "partial",
-   "why": "The 25% and 18% are computed from the effects and reference means for the respective message types (e.g., E22_main and E24_main) but are not printed as such.",
+   "why": "The percentages 25% and 18% are computed relative differences based on the estimated fractions and reference means for task-oriented and interpersonal messages (0.090/0.362 and -0.107/0.580 respectively), not printed directly as such in the estimates.",
    "number_checks": [
     {
      "number": "25%",
      "value": 25.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E12_main",
+     "field": "text_quote"
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E13_main",
+     "field": "text_quote"
     },
     {
      "number": "25%",
      "value": 25.0,
      "from": "I40",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E12_main",
+     "field": "text_quote"
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "I41",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E13_main",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/4",
-   "flag": null
+   "numbers_found": "4/4",
+   "flag": "every stated number printed, but not called exact"
   },
   {
    "id": "A9",
@@ -354,18 +353,18 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E26_main",
-    "E28_main"
+    "E19_main",
+    "E20_main"
    ],
    "coverage": "partial",
-   "why": "The 17% and 62% are computed from the effects and reference means in E28_main and E26_main but are not printed as such.",
+   "why": "The percentages 17% and 62% are computed relative changes based on the estimates and their reference means (0.083/0.478 for delegation and -1032.406/1676.458 for copy edits), and are not printed directly in the estimates.",
    "number_checks": [
     {
      "number": "17%",
      "value": 17.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E28_main",
+     "in": "E20_main",
      "field": "text_quote"
     },
     {
@@ -373,7 +372,7 @@
      "value": 62.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E26_main",
+     "in": "E19_main",
      "field": "text_quote"
     },
     {
@@ -381,7 +380,7 @@
      "value": 62.0,
      "from": "I43",
      "found": "exact",
-     "in": "E26_main",
+     "in": "E19_main",
      "field": "text_quote"
     },
     {
@@ -389,7 +388,7 @@
      "value": 17.0,
      "from": "I43",
      "found": "exact",
-     "in": "E28_main",
+     "in": "E20_main",
      "field": "text_quote"
     }
    ],
@@ -415,8 +414,8 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E23_main",
-    "E29_main"
+    "E32_main",
+    "E38_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -448,15 +447,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E5_main",
-    "E6_main",
-    "E8_main",
-    "E9_main",
-    "E11_main",
-    "E12_main"
+    "E42_1",
+    "E44_1",
+    "E46_1",
+    "E52_1",
+    "E54_1",
+    "E56_1",
+    "E60_1",
+    "E61_1",
+    "E63_1"
    ],
-   "coverage": "partial",
-   "why": "The record supports the effects of task-oriented and interpersonal communication on ad quality, but lacks estimates for the association of delegation with text quality, image quality, and output diversity.",
+   "coverage": "consistent",
+   "why": null,
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -747,100 +749,156 @@
   }
  ],
  "estimates_claimed": {
-  "E1_main": [
+  "E2_main": [
    "A4"
   ],
-  "E1_rob": [
+  "E2_supporting": [
+   "A4"
+  ],
+  "E3_main": [
    "A4"
   ],
   "E4_main": [
    "A4"
   ],
-  "E4_rob": [
-   "A4"
-  ],
-  "E7_main": [
-   "A4"
-  ],
-  "E7_rob": [
-   "A4"
-  ],
-  "E13_main": [
+  "E6_main": [
    "A5"
   ],
-  "E22_main": [
-   "A8"
+  "E65_1": [
+   "A6"
   ],
-  "E24_main": [
-   "A8"
+  "E70_1": [
+   "A6"
   ],
-  "E32_main": [
-   "A8"
+  "E71_1": [
+   "A6"
   ],
-  "E33_main": [
-   "A8"
-  ],
-  "E34_main": [
-   "A8"
-  ],
-  "E35_main": [
-   "A8"
-  ],
-  "E26_main": [
-   "A9"
-  ],
-  "E28_main": [
-   "A9"
-  ],
-  "E23_main": [
-   "A10"
-  ],
-  "E29_main": [
-   "A10"
-  ],
-  "E5_main": [
-   "A11"
-  ],
-  "E6_main": [
-   "A11"
-  ],
-  "E8_main": [
-   "A11"
-  ],
-  "E9_main": [
-   "A11"
-  ],
-  "E11_main": [
-   "A11"
+  "E72_1": [
+   "A6"
   ],
   "E12_main": [
+   "A8"
+  ],
+  "E13_main": [
+   "A8"
+  ],
+  "E19_main": [
+   "A9"
+  ],
+  "E20_main": [
+   "A9"
+  ],
+  "E32_main": [
+   "A10"
+  ],
+  "E38_main": [
+   "A10"
+  ],
+  "E42_1": [
+   "A11"
+  ],
+  "E44_1": [
+   "A11"
+  ],
+  "E46_1": [
+   "A11"
+  ],
+  "E52_1": [
+   "A11"
+  ],
+  "E54_1": [
+   "A11"
+  ],
+  "E56_1": [
+   "A11"
+  ],
+  "E60_1": [
+   "A11"
+  ],
+  "E61_1": [
+   "A11"
+  ],
+  "E63_1": [
    "A11"
   ]
  },
  "main_unclaimed": [
-  "E2_main",
-  "E3_main",
+  "E1_main",
+  "E5_main",
+  "E7_main",
+  "E8_main",
+  "E9_main",
   "E10_main",
+  "E11_main",
   "E14_main",
   "E15_main",
   "E16_main",
   "E17_main",
   "E18_main",
-  "E19_main",
-  "E20_main",
   "E21_main",
+  "E22_main",
+  "E23_main",
+  "E24_main",
   "E25_main",
+  "E26_main",
   "E27_main",
+  "E28_main",
+  "E29_main",
   "E30_main",
   "E31_main",
+  "E33_main",
+  "E34_main",
+  "E35_main",
   "E36_main",
   "E37_main",
-  "E38_main",
   "E39_main",
   "E40_main",
-  "E41_main",
-  "E42_main",
-  "E43_main"
+  "E41_1",
+  "E43_1",
+  "E45_1",
+  "E47_1",
+  "E48_1",
+  "E49_1",
+  "E50_1",
+  "E51_1",
+  "E53_1",
+  "E55_1",
+  "E57_1",
+  "E58_1",
+  "E59_1",
+  "E62_1",
+  "E66_1",
+  "E67_1",
+  "E68_1",
+  "E69_1",
+  "E73_1",
+  "E74_1",
+  "E75_1",
+  "E76_1",
+  "E77_1",
+  "E78_1",
+  "E79_1",
+  "E80_1",
+  "E81_1",
+  "E82_1",
+  "E83_1",
+  "E84_1",
+  "E85_1",
+  "E86_1",
+  "E87_1",
+  "E88_1",
+  "E89_1",
+  "E90_1",
+  "E91_1",
+  "E92_1",
+  "E93_1",
+  "E94_1",
+  "E95_1",
+  "E96_1",
+  "E97_1",
+  "E98_1",
+  "E99_1",
+  "E100_1"
  ],
  "counts": {
   "sentences": 12,
@@ -850,10 +908,10 @@
   "intro_gives_number": 1,
   "restated": 8,
   "exact": 0,
-  "consistent": 2,
+  "consistent": 4,
   "partial": 4,
-  "none": 2,
+  "none": 0,
   "numbers_stated": 15,
-  "numbers_found": 6
+  "numbers_found": 10
  }
 }

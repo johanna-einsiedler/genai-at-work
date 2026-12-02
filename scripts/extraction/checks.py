@@ -124,49 +124,73 @@ def verify_quotes(rec, pages, rpages):
 # ------------------------------------------------------------------ numbers in quotes
 
 def _renderings(v):
-    """Ways a number may be printed: as is, with more decimals (0.090), with thousands
-    separators (1,571), as a percentage or a share, absolute value."""
+    """Ways a number may be printed without changing it: as is, padded with zeros (0.090), with thousands separators
+    (1,571), as a percentage of a share or the share of a percentage, the absolute value. A form with fewer decimals than
+    the number has is not one of them: until 30 Nov 2026 the fixed-decimal forms rounded (0.14 gave "0.1", an SE of
+    0.0061 gave "0.01" and was found in "p < 0.01"), which let 184 numbers pass that stand in no quote (the code audit)."""
     out = set()
-    for x in {v, abs(v)}:
-        out |= {f"{x}", f"{x:g}", f"{x:.1f}", f"{x:.2f}", f"{x:.3f}", f"{x:.4f}", f"{x:,}", f"{x:,.1f}", f"{x:,.2f}",
-                f"{x:,.3f}", f"{x * 100:g}", f"{x / 100:g}", f"{x * 100:.1f}", f"{x * 100:.2f}"}
+    for x in ({abs(v), v} if v else {0.0}):                         # a zero has no sign to print ("-0.0" would never be found in "0.000")
+        cands = [(f"{x}", x), (f"{x:g}", x), (f"{x:,}", x)]
+        cands += [(f"{x:.{k}f}", x) for k in (1, 2, 3, 4)] + [(f"{x:,.{k}f}", x) for k in (1, 2, 3)]
+        cands += [(f"{x * 100:g}", x * 100), (f"{x / 100:g}", x / 100), (f"{x * 100:.1f}", x * 100), (f"{x * 100:.2f}", x * 100)]
+        for form, target in cands:
+            try:
+                same = abs(float(form.replace(",", "")) - target) <= 1e-9 * max(1.0, abs(target))
+            except ValueError:
+                same = False
+            if same:
+                out.add(form)
         if float(x).is_integer():
             out |= {str(int(x)), f"{int(x):,}", f"{int(x) / 100:g}"}
-    out = {s.lstrip("0") if s.startswith("0.") and False else s for s in out}
     return {s for s in out if s and s != "."}
 
 
+def _printed(v, text):
+    """Whether a rendering of the number stands in the text as a number of its own: not preceded by a digit, a point or
+    a comma, and not followed by a digit or by a point or comma with a digit (so 0.4 is not found in 10.45, 130 not in
+    0.61130, and 4 not in 4.1 or 4,100: the last two passed until 30 Nov 2026). A dropped leading zero (".45") and a
+    decimal comma count; signs are ignored."""
+    q = text.replace("−", "-").replace("–", "-").replace("\u202f", " ").replace("\xa0", " ")
+    for s in _renderings(float(v)):
+        forms = {s}
+        if s.startswith("0."):
+            forms.add(s[1:])
+        if "." in s:
+            forms.add(s.replace(".", ","))
+        for form in forms:
+            if re.search(r"(?<![\d.,])" + re.escape(form) + r"(?!\d)(?![.,]\d)", q):
+                return True
+    return False
+
+
 def number_in_quote(v, quote):
-    """Whether the number is printed in the quote: a rendering of it bounded by non-digits
-    (so 0.4 is not found in 10.45, and 130 not in 0.61130); signs are ignored."""
+    """Whether the number is printed in the quote (_printed)."""
     if v is None or quote is None:
         return True
-    q = quote.replace("−", "-").replace("–", "-").replace("\u202f", " ").replace("\xa0", " ")
-    for s in _renderings(float(v)):
-        pat = r"(?<![\d.,])" + re.escape(s) + r"(?![\d])"
-        if re.search(pat, q):
-            return True
-        # a leading zero dropped (".45" for 0.45) or a decimal comma
-        if s.startswith("0."):
-            if re.search(r"(?<![\d.,])" + re.escape(s[1:]) + r"(?![\d])", q):
-                return True
-        if "." in s and re.search(r"(?<![\d.,])" + re.escape(s.replace(".", ",")) + r"(?![\d])", q):
-            return True
-    return False
+    return _printed(v, quote)
 
 
 SOFT = {"se", "ci_low", "ci_high", "p_value", "n", "n_obs"}     # printed apart from the quoted cell more often than not
 
 
-def number_on_page(v, page, pages):
+def number_on_page(v, page, pages, rpages=None):
+    """Whether the number is printed on the cited page or a neighbouring one. With the raw pages (`rpages`) it is looked
+    for as a number of its own (_printed); without them, as a run of characters in the folded text, which has no
+    decimal points left and so also finds 0.148 in "10148" (the only form until 30 Nov 2026, with the rounded renderings
+    on top: an SE of 0.148 was "on the page" as "01")."""
     for p in (page, page - 1, page + 1):
+        raw = (rpages or {}).get(p)
+        if raw:
+            if _printed(v, raw):
+                return True
+            continue
         body = pages.get(p, "")
-        if body and any(norm(s) and norm(s) in body for s in _renderings(float(v))):
+        if body and any(norm(s) and len(norm(s)) >= 3 and norm(s) in body for s in _renderings(float(v))):
             return True
     return False
 
 
-def numbers_in_quotes(rec, pages=None):
+def numbers_in_quotes(rec, pages=None, rpages=None):
     issues = []
     for path, holder, qk, pk, backed in quote_sites(rec):
         for v, val in backed:
@@ -175,7 +199,7 @@ def numbers_in_quotes(rec, pages=None):
                 text = text + " \n " + holder[qk + "_cells"]
             if v["type"] in NUMERIC and val is not None and not number_in_quote(val, text):
                 at = path if path.endswith(v["field"]) else f"{path}:{v['field']}"
-                if v["field"] in SOFT and pages is not None and number_on_page(val, int(holder.get(pk) or 0), pages):
+                if v["field"] in SOFT and pages is not None and number_on_page(val, int(holder.get(pk) or 0), pages, rpages):
                     issues.append({"path": at, "code": "number_on_page_not_in_quote", "severity": "warn",
                                    "message": f"{v['field']} = {val} is on the cited page but not in the quote"})
                 elif v["field"] in ("n", "n_obs") and pages is not None:
@@ -543,8 +567,8 @@ def measure_kinds(rec):
     return issues
 
 
-def run_all(rec, quotes, pages=None):
-    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + plausibility(rec) + categories(rec) + measure_kinds(rec) + confidence(rec)
+def run_all(rec, quotes, pages=None, rpages=None):
+    return quote_issues(quotes) + numbers_in_quotes(rec, pages, rpages) + structure(rec) + plausibility(rec) + categories(rec) + measure_kinds(rec) + confidence(rec)
 
 
 def review_reasons(issues):

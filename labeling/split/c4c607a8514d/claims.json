@@ -2,15 +2,15 @@
  "record_id": "c4c607a8514d",
  "title": "Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews",
  "status": "done",
- "at": "2026-11-17 13:08",
+ "at": "2026-11-30 23:31",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 22436,
-  "output_tokens": 787,
-  "thinking_tokens": 5820
+  "input_tokens": 28037,
+  "output_tokens": 794,
+  "thinking_tokens": 5743
  },
- "cost": 0.124156,
+ "cost": 0.134518,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -145,25 +145,26 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "e1_main",
-    "e2_main",
-    "e3_main",
-    "e4_main",
-    "e5_main",
-    "e6_main",
-    "e7_main",
-    "e8_main"
+    "est_job_offer_1",
+    "est_started_job_1",
+    "est_retention_1m_1",
+    "est_retention_2m_1",
+    "est_retention_3m_1",
+    "est_retention_4m_1",
+    "est_handle_time_1",
+    "est_qa_score_1",
+    "est_csat_1"
    ],
    "coverage": "partial",
-   "why": "The record prints the job offer means of 0.087 and 0.0973 (matching the stated 8.70% and 9.73% in e1_main) and the exact p-values for job starts and one-month retention (in e7_main and e8_main). However, it lacks any estimates for the productivity of hired workers (such as average handle time or customer satisfaction). Furthermore, the relative percentage increases stated in the claim (12%, 18%, 19%, 7%, 6%) are computed quantities not directly printed in the supporting estimates.",
+   "why": "The 12% increase is a computed relative effect (0.0104 effect over the 0.087 reference mean in est_job_offer_1) and is not printed as such, although the 8.70% baseline stated in the introduction matches the 0.087 reference mean.",
    "number_checks": [
     {
      "number": "12%",
      "value": 12.0,
      "from": "abstract",
      "found": "exact",
-     "in": "e1_main",
-     "field": "quote"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "8.70%",
@@ -186,125 +187,125 @@
      "value": 12.0,
      "from": "I51",
      "found": "exact",
-     "in": "e1_main",
-     "field": "quote"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "I52",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_3m_1",
+     "field": "text_quote"
     },
     {
      "number": "0.001",
      "value": 0.001,
      "from": "I52",
      "found": "exact",
-     "in": "e1_main",
-     "field": "p_reported"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "2",
      "value": 2.0,
      "from": "I52",
      "found": "exact",
-     "in": "e1_main",
-     "field": "quote"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "19%",
      "value": 19.0,
      "from": "I55",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_2m_1",
+     "field": "text_quote"
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "I55",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_3m_1",
+     "field": "text_quote"
     },
     {
      "number": "two",
      "value": 2.0,
      "from": "I55",
      "found": "exact",
-     "in": "e1_main",
-     "field": "quote"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "three",
      "value": 3.0,
      "from": "I55",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_3m_1",
+     "field": "text_quote"
     },
     {
      "number": "four",
      "value": 4.0,
      "from": "I55",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_4m_1",
+     "field": "text_quote"
     },
     {
      "number": "7%",
      "value": 7.0,
      "from": "I56",
      "found": "rounded",
-     "in": "e2_main",
-     "field": "quote"
+     "in": "est_started_job_1",
+     "field": "text_quote"
     },
     {
      "number": "0.003",
      "value": 0.003,
      "from": "I56",
-     "found": "exact",
-     "in": "e7_main",
-     "field": "p_value"
+     "found": "rounded",
+     "in": "est_job_offer_1",
+     "field": "se"
     },
     {
      "number": "6%",
      "value": 6.0,
      "from": "I56",
      "found": "rounded",
-     "in": "e2_main",
-     "field": "quote"
+     "in": "est_started_job_1",
+     "field": "text_quote"
     },
     {
      "number": "0.025",
      "value": 0.025,
      "from": "I56",
-     "found": "exact",
-     "in": "e8_main",
-     "field": "p_value"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "one",
      "value": 1.0,
      "from": "I56",
      "found": "rounded",
-     "in": "e1_main",
-     "field": "effect_reported"
+     "in": "est_job_offer_1",
+     "field": "text_quote"
     },
     {
      "number": "three",
      "value": 3.0,
      "from": "I62",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_retention_3m_1",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "10/18",
+   "numbers_found": "15/18",
    "flag": null
   },
   {
@@ -344,14 +345,14 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "e14_main",
-    "e15_main",
-    "e16_main",
-    "e18_main",
-    "e19_main",
-    "e20_main",
-    "e21_main",
-    "e22_main"
+    "est_topic_coverage_1",
+    "est_topic_order_1",
+    "est_guideline_similarity_1",
+    "est_distance_intro_1",
+    "est_follow_up_no_spec_1",
+    "est_follow_up_spec_fig3",
+    "est_unique_info_topic_text",
+    "est_unique_info_follow_text"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1355,91 +1356,130 @@
   }
  ],
  "estimates_claimed": {
-  "e1_main": [
+  "est_job_offer_1": [
    "A5"
   ],
-  "e2_main": [
+  "est_started_job_1": [
    "A5"
   ],
-  "e3_main": [
+  "est_retention_1m_1": [
    "A5"
   ],
-  "e4_main": [
+  "est_retention_2m_1": [
    "A5"
   ],
-  "e5_main": [
+  "est_retention_3m_1": [
    "A5"
   ],
-  "e6_main": [
+  "est_retention_4m_1": [
    "A5"
   ],
-  "e7_main": [
+  "est_handle_time_1": [
    "A5"
   ],
-  "e8_main": [
+  "est_qa_score_1": [
    "A5"
   ],
-  "e14_main": [
+  "est_csat_1": [
+   "A5"
+  ],
+  "est_topic_coverage_1": [
    "A6"
   ],
-  "e15_main": [
+  "est_topic_order_1": [
    "A6"
   ],
-  "e16_main": [
+  "est_guideline_similarity_1": [
    "A6"
   ],
-  "e18_main": [
+  "est_distance_intro_1": [
    "A6"
   ],
-  "e19_main": [
+  "est_follow_up_no_spec_1": [
    "A6"
   ],
-  "e20_main": [
+  "est_follow_up_spec_fig3": [
    "A6"
   ],
-  "e21_main": [
+  "est_unique_info_topic_text": [
    "A6"
   ],
-  "e22_main": [
+  "est_unique_info_follow_text": [
    "A6"
   ]
  },
  "main_unclaimed": [
-  "e9_main",
-  "e10_main",
-  "e11_main",
-  "e12_main",
-  "e13_main",
-  "e31_main",
-  "e34_main",
-  "e35_main",
-  "e36_main",
-  "e37_main",
-  "e38_main",
-  "e39_main",
-  "e40_main",
-  "e41_main",
-  "e42_main",
-  "e43_main",
-  "e44_main",
-  "e45_main",
-  "e46_main",
-  "e47_main",
-  "e48_main",
-  "e49_main",
-  "e50_main",
-  "e51_main",
-  "e52_main",
-  "e53_main",
-  "e54_main",
-  "e55_main",
-  "e56_main",
-  "e57_main",
-  "e58_main",
-  "e59_main",
-  "e60_main",
-  "e61_main",
-  "e62_main"
+  "est_started_job_acc_1",
+  "est_retention_1m_acc_1",
+  "est_retention_2m_acc_1",
+  "est_retention_3m_acc_1",
+  "est_retention_4m_acc_1",
+  "est_voluntary_separation_1",
+  "est_distance_source_1",
+  "est_distance_location_1",
+  "est_distance_mot_goals_1",
+  "est_distance_mot_shifting_1",
+  "est_distance_mot_age_1",
+  "est_distance_mot_training_1",
+  "est_distance_mot_vacation_1",
+  "est_distance_mot_other_1",
+  "est_distance_education_1",
+  "est_distance_compensation_1",
+  "est_distance_employment_1",
+  "est_distance_rehire_1",
+  "est_distance_availability_1",
+  "est_distance_data_verif_1",
+  "est_distance_needs_1",
+  "est_distance_profiling_1",
+  "est_distance_further_1",
+  "est_distance_referral_1",
+  "est_distance_closing_1",
+  "est_follow_up_no_subs_fig3",
+  "est_follow_up_subs_fig3",
+  "est_exchanges_fig4",
+  "est_vocab_richness_fig4",
+  "est_syntactic_complexity_fig4",
+  "est_discourse_marker_fig4",
+  "est_style_match_fig4",
+  "est_filler_word_fig4",
+  "est_applicant_questions_fig4",
+  "est_backchannel_cue_fig4",
+  "est_interview_score_text",
+  "est_justification_sentiment_text",
+  "est_weight_interview_tab2_1",
+  "est_weight_language_tab2_1",
+  "est_weight_analytical_tab2_1",
+  "est_weight_interview_le_1",
+  "est_weight_language_le_1",
+  "est_weight_analytical_le_1",
+  "est_weight_interview_gt_1",
+  "est_weight_language_gt_1",
+  "est_weight_analytical_gt_1",
+  "est_comprehensive_1",
+  "est_acceptance_text",
+  "est_acceptance_chosen_human_text",
+  "est_acceptance_chosen_ai_assigned_text",
+  "est_acceptance_chosen_text",
+  "est_nps_text",
+  "est_knowledge_company_text",
+  "est_knowledge_role_text",
+  "est_time_valued_text",
+  "est_relevant_questions_text",
+  "est_recruiter_quality_index_text",
+  "est_stress_text",
+  "est_comfort_text",
+  "est_naturalness_text",
+  "est_interview_quality_index_text",
+  "est_follow_up_survey_text",
+  "est_fairness_text",
+  "est_open_feedback_sentiment_text",
+  "est_language_score_chosen_controls",
+  "est_analytical_score_chosen_controls",
+  "est_language_score_chosen_ai_controls",
+  "est_analytical_score_chosen_ai_controls",
+  "est_language_score_chosen_human_controls",
+  "est_analytical_score_chosen_human_controls",
+  "est_recruiter_offer_rate"
  ],
  "counts": {
   "sentences": 7,
@@ -1453,6 +1493,6 @@
   "partial": 1,
   "none": 0,
   "numbers_stated": 18,
-  "numbers_found": 10
+  "numbers_found": 15
  }
 }

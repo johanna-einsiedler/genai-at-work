@@ -1,6 +1,6 @@
 # Split extraction, a trial — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 127,257 input and 72,634 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 107,850 input and 51,976 output tokens, about $0.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,51 +8,50 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Collaborative English Translation | Groups of three students collaborated to translate a 500-word business text within a 90-minute time limit. The control group used standard tools (online dictionaries, terminology databases), while the experimental group used the same traditional tools plus a shared ChatGPT-4 account. | 372 English major students (undergraduates and graduates) | p. 12 ✓ “A total of 372 students were recruited and randomly assigned to 124 three-person collaborative groups.” |
+| T1 | Collaborative English translation | Collaborative translation of a 500-word business text by 3-person teams. | 124 three-person collaborative groups of university students | p. 13 ✓ “The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control Group | Traditional tools (online dictionaries, terminology databases) | 62 collaborative teams of three students each | 186 | p. 12 ✓ “The control group (62 teams), representing traditional human-human collaboration...” | p. 12 ✓ “The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.” |
-| T1 | T1 |  |  | Experimental Group | ChatGPT-4 and traditional tools | 62 collaborative teams of three students each | 186 | p. 12 ✓ “In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model...” | p. 12 ✓ “In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account...” |
+| C | T1 | yes | no_ai_concurrent | Control Group | permitted to use only standard tools such as online dictionaries and terminology databases | 62 teams | 62 | p. 12 ✓ “The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.” | p. 12 ✓ “The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.” |
+| T1 | T1 |  |  | Experimental Group | provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account | 62 teams | 62 | p. 12 ✓ “In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.” | p. 12 ✓ “In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Translation Quality Score | Score | up | performance | rating | productivity_quality | output | Evaluated by independent experts based on fidelity, fluency, terminology accuracy, and pragmatic style appropriateness. | p. 18 ✓ “To investigate the impact of the human-AI collaborative model on objective learning outcomes, an independent-samples t-test was conducted on the final translation quality scores.” |
-| O2 | Perceived Collaboration Efficiency | Score (1-5 Likert scale) | up | subjective |  | secondary_outcome | worker | Post-task questionnaire using well-established scales. | p. 16 ✓ “This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.” |
-| O3 | Task Satisfaction | Score (1-5 Likert scale) | up | subjective |  | secondary_outcome | worker | Post-task questionnaire using well-established scales. | p. 16 ✓ “This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.” |
-| O4 | Cognitive Load (Post-Task) | Score (1-5 Likert scale) | down | subjective |  | secondary_outcome | worker | Post-task questionnaire using well-established scales. | p. 16 ✓ “This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.” |
-| O5 | Momentary Cognitive Load | Score (1-7 Likert scale) | down | subjective |  | secondary_outcome | worker | Single-item momentary scale administered every 15 minutes during the task. | p. 16 ✓ “To capture the dynamic changes in cognitive resource allocation, a single-item momentary cognitive load scale was also administered every 15 minutes during the task.” |
-| O6 | Decisions based on peer consultation | Percentage | neutral | behaviour |  | other | worker | Coded 'ultimate basis' for each key translation decision in the audio transcripts. | p. 23 ✓ “To quantify this dynamic, we coded the ”ultimate basis” for each key translation decision in the audio transcripts and categorized them into three categories...” |
-| O7 | Decisions based on external resources | Percentage | neutral | behaviour |  | other | worker | Coded 'ultimate basis' for each key translation decision in the audio transcripts. | p. 23 ✓ “To quantify this dynamic, we coded the ”ultimate basis” for each key translation decision in the audio transcripts and categorized them into three categories...” |
-| O8 | Variance in Translation Quality Score | Variance | down | performance | dispersion | performance_dispersion | output | Dispersion of translation quality scores. | p. 18 ✓ “Notably, despite the lack of a significant difference in mean scores, we observed slightly less variance in the experimental group’s scores than the control group...” |
+| O1 | Translation quality | Score on a rubric | up | performance | rating | productivity_quality | output | anonymously and independently rated by two experienced business English translation teachers based on a rubric | p. 15 ✗ “The quality of the submitted translations was anonymously and independently rated by two experienced business English translation teachers based on a rubric encompassing four dimensions: fidelity, fluency, terminology accuracy, and pragmatic style appropriateness.” |
+| O2 | Perceived Collaboration Efficiency | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | post-task questionnaire | p. 16 ✓ “This questionnaire used well-established scales to measure the key constructs of perceived collaborative efficiency, task satisfaction, and overall cognitive load.” |
+| O3 | Task Satisfaction | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | post-task questionnaire | p. 19 ✓ “Table 3 Comparison of Collaborative Experience Questionnaire Scores Between Groups Dimension Control Group (H-H) (M ± SD) Experimental Group (H-H-AI) (M ± SD) t-statistic p-value Perceived Collaboration Efficiency 3.52 ± 0.81 4.41 ± 0.75 6.89 p < 0.001 Task Satisfaction” |
+| O4 | Cognitive Load | 5-point Likert scale | down | subjective |  | secondary_outcome | worker | post-task questionnaire | p. 19 ✓ “Meanwhile, no significant difference was found between the two groups on the dimension of ”’Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.” |
+| O5 | Momentary Cognitive Load | 7-point scale | down | subjective |  | secondary_outcome | worker | single-item scale administered every 15 minutes | p. 16 ✓ “To capture the dynamic changes in cognitive resource allocation, a single-item momentary cognitive load scale was also administered every 15 minutes during the task.” |
+| O6 | Frequency of decisions based on peer consultation | Percentage of decisions | neutral | behaviour |  | other | worker | coded the ultimate basis for each key translation decision in the audio transcripts | p. 23 ✓ “To quantify this dynamic, we coded the ”’ultimate basis” for each key translation decision in the audio transcripts and categorized them into three categories: ”’peer consultation,” ”’external resources,” and ”’AI suggestions.”” |
+| O7 | Frequency of decisions based on external resources | Percentage of decisions | neutral | behaviour |  | other | worker | coded the ultimate basis for each key translation decision in the audio transcripts | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”’peer consultation” (58.7%) and ”’external resources” (41.3%).” |
+| O8 | Frequency of decisions based on AI suggestions | Percentage of decisions | neutral | behaviour |  | adoption_usage | worker | coded the ultimate basis for each key translation decision in the audio transcripts | p. 23 ✓ “However, in the experimental group, ”’AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Collaborative English Translation, Experimental Group versus Control Group on Translation Quality Score, for full sample | p. 18 ✓ “The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9)...” |
-| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for full sample | p. 19 ✓ “As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).” |
-| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English Translation, Experimental Group versus Control Group on Task Satisfaction, for full sample | p. 19 ✓ “As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).” |
-| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English Translation, Experimental Group versus Control Group on Cognitive Load (Post-Task), for full sample | p. 19 ✓ “Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.” |
-| E5 | T1 | T1 vs C | O5 | full sample | 15 min | ai_vs_no_ai |  | Fig. 6 | In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 15 min | p. 26 ✓ “The temporal trajectory of mental effort, captured through these intervals, is illustrated in Fig. 6.” |
-| E6 | T1 | T1 vs C | O5 | full sample | 30 min | ai_vs_no_ai |  | Fig. 6 | In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 30 min | p. 26 ✓ “While both groups exhibit a peak in cognitive load during the mid-task phase (30–45 minutes)...” |
-| E7 | T1 | T1 vs C | O5 | full sample | 45 min | ai_vs_no_ai |  | Fig. 6 | In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 45 min | p. 26 ✓ “While both groups exhibit a peak in cognitive load during the mid-task phase (30–45 minutes)...” |
-| E8 | T1 | T1 vs C | O5 | full sample | 60 min | ai_vs_no_ai |  | Fig. 6 | In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 60 min | p. 26 ✓ “The temporal trajectory of mental effort, captured through these intervals, is illustrated in Fig. 6.” |
-| E9 | T1 | T1 vs C | O2 | Male |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male | p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.” |
-| E10 | T1 | T1 vs C | O2 | Female |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Female | p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.” |
-| E11 | T1 | T1 vs C | O2 | Male vs Female |  | interaction |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male vs Female | p. 27 ✗ “Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366...” |
-| E12 | T1 | T1 vs C | O2 | Third-year undergraduate students |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate students | p. 28 ✓ “The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened...” |
-| E13 | T1 | T1 vs C | O2 | Fourth-year undergraduate students |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Fourth-year undergraduate students | p. 28 ✓ “...progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year...” |
-| E14 | T1 | T1 vs C | O2 | First-year graduate |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for First-year graduate | p. 28 ✓ “...and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).” |
-| E15 | T1 | T1 vs C | O2 | Second-year graduate |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Second-year graduate | p. 28 ✓ “...and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).” |
-| E16 | T1 | T1 vs C | O2 | Third-year undergraduate vs Fourth-year undergraduate vs First-year graduate vs Second-year graduate |  | interaction |  | Table 6, Table 4 | In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate vs Fourth-year undergraduate vs First-year graduate vs Second-year graduate | p. 28 ✓ “In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001...” |
-| E17 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Collaborative English Translation, Experimental Group versus Control Group on Decisions based on peer consultation, for full sample | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) ... However, in the experimental group, ... ”peer consultation” dropped significantly to 28.4%...” |
-| E18 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Collaborative English Translation, Experimental Group versus Control Group on Decisions based on external resources, for full sample | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%).” |
-| E19 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Collaborative English Translation, Experimental Group versus Control Group on Variance in Translation Quality Score, for full sample | p. 18 ✓ “Notably, despite the lack of a significant difference in mean scores, we observed slightly less variance in the experimental group’s scores than the control group...” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Collaborative English translation, Experimental Group versus Control Group on Translation quality. | p. 18 ✓ “The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437.” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency. | p. 19 ✓ “As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”’Perceived Collaboration Efficiency” and ”’Task Satisfaction” (p < 0.01).” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English translation, Experimental Group versus Control Group on Task Satisfaction. | p. 16 ✓ “To explore learners’ subjective perceptions, all participants completed a post-task questionnaire on their collaborative experience.” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 3, Table 2 | In Collaborative English translation, Experimental Group versus Control Group on Cognitive Load. | p. 20 ✓ “This quantitative finding was also confirmed by qualitative interviews.” |
+| E5 | T1 | T1 vs C | O5 | full sample | T1 (15 min) | ai_vs_no_ai |  | Fig. 6 | In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T1 (15 min). | p. 25 ✓ “To further explore the process differences between the two collaborative models, we conducted a dynamic analysis of learners’ perceived cognitive ACCEPTED” |
+| E6 | T1 | T1 vs C | O5 | full sample | T2 (30 min) | ai_vs_no_ai |  | Fig. 6 | In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T2 (30 min). | p. 26 ✓ “While both groups exhibit a peak in cognitive load during the mid-task phase (30–45 minutes), the experimental group appears to display a distinct "U-shaped" adaptation curve.” |
+| E7 | T1 | T1 vs C | O5 | full sample | T3 (45 min) | ai_vs_no_ai |  | Fig. 6 | In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T3 (45 min). | p. 26 ✓ “The temporal trajectory of mental effort, captured through these intervals, is illustrated in Fig. 6.” |
+| E8 | T1 | T1 vs C | O5 | full sample | T4 (60 min) | ai_vs_no_ai |  | Fig. 6 | In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T4 (60 min). | p. 26 ✓ “However, once the "human-human-AI" collaborative protocol was tentatively established, their reported cognitive load rapidly decreased, suggesting a stabilization at a lower level (M ≈ 3.0-3.5).” |
+| E9 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on peer consultation. | p. 23 ✓ “Second, the introduction of the LLM triggered a more fundamental shift in knowledge authority.” |
+| E10 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on external resources. | p. 23 ✓ “while ”’peer consultation” dropped significantly to 28.4%, and the use of ”’external resources” also dropped to 21.2%.” |
+| E11 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on AI suggestions. | p. 24 ✓ “Fig. 4 Distribution of Knowledge Authority Sources in Decision-Making.” |
+| E12 | T1 | T1 vs C | O2 | Male |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male. | p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.” |
+| E13 | T1 | T1 vs C | O2 | Female |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Female. | p. 28 ✓ “This consistent trend across groups indicates that the positive impact of the LLM intervention on perceived collaboration efficiency was stable and not moderated by the biological sex of the participants.” |
+| E14 | T1 | T1 vs C | O2 | Male vs Female |  | interaction |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male vs Female. | p. 27 ✗ “Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.” |
+| E15 | T1 | T1 vs C | O2 | Third-year undergraduate students |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate students. | p. 28 ✓ “The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)” |
+| E16 | T1 | T1 vs C | O2 | Fourth-year undergraduate students |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Fourth-year undergraduate students. | p. 28 ✓ “but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).” |
+| E17 | T1 | T1 vs C | O2 | First-year graduate |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for First-year graduate. | p. 28 ✓ “While the control group’s perceived efficiency remained relatively stable and moderate across all four grade levels, the experimental group exhibited a clear progressive trajectory.” |
+| E18 | T1 | T1 vs C | O2 | Second-year graduate |  | ai_vs_no_ai |  | Table 6, Table 4 | In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Second-year graduate. | p. 28 ✓ “This finding suggests that more advanced students, particularly graduates, were better able to leverage the LLM as a sophisticated collaborative partner, thereby maximizing its perceived efficiency benefits through superior evaluative agency.” |
 
 ## b. The exhibits as printed
 
@@ -300,7 +299,7 @@ Dynamic Changes in Perceived Cognitive Load by Group and Proficiency.
 - p. 26 ✓ “As shown in Table 5, the strong positive correlation ($r = 0.74, p < .001$) provides robust evidence for the construct validity of our tracking method.” — Correlation for construct validity of cognitive load tracking.
 - p. 26 ✓ “Furthermore, a pilot study ($N = 30$) confirmed high temporal stability (test-retest $r = 0.81$), suggesting that the 15-minute intervals effectively captured cognitive fluctuations without inducing significant survey fatigue or response bias.” — Pilot study sample size and test-retest correlation.
 - p. 26 ✓ “In the early stages (0-15 minutes), their load was highest (M ≈ 5.5), which may potentially reflect the "interaction tax" of simultaneously negotiating with peers and mastering prompt engineering for the LLM.” — Cognitive load in the early stages for the experimental group.
-- p. 27 ✓ “human-human-AI" collaborative protocol was tentatively established, their reported cognitive load rapidly decreased, suggesting a stabilization at a lower level (M ≈ 3.0-3.5” — Stabilized cognitive load level for the experimental group.
+- p. 27 ✓ “However, once the "human-human-AI" collaborative protocol was tentatively established, their reported cognitive load rapidly decreased, suggesting a stabilization at a lower level (M ≈ 3.0-3.5).” — Stabilized cognitive load level for the experimental group.
 - p. 27 ✗ “Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.” — ANOVA interaction effect for condition and gender.
 - p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.” — Mean scores for males and females in the experimental group.
 - p. 28 ✓ “In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.” — ANOVA interaction effect for condition and grade level.
@@ -309,147 +308,149 @@ Dynamic Changes in Perceived Cognitive Load by Group and Proficiency.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Collaborative English Translation, Experimental Group versus Control Group on Translation Quality Score, for full sample
+### E1 — In Collaborative English translation, Experimental Group versus Control Group on Translation quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1 | main | text | Comparison of translation quality scores using independent t-test |  | 84.5 | 5.9 |  | 85.2 | 5.4 |  | 0.12 | 0.12 | standardized_difference |  |  |  | 0.437 |  | t(122) = 0.78 |  | p. 18 ✓ “The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437. The calculated Cohen’s d was 0.12” |  |
+| E1_main | main | text | Raw difference in means |  | 84.5 | 5.9 |  | 85.2 | 5.4 |  |  |  |  |  |  |  | 0.437 | p = .437 | t(122) = 0.78 |  | p. 18 ✓ “The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437.” |  |
+| E1_d | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.12 | 0.12 | standardized_difference | SDs |  |  |  |  |  |  | p. 18 ✓ “The calculated Cohen’s d was 0.12, representing a negligible effect size (Cohen, 1988).” |  |
 
-*Why est_E1 is the main estimate:* Primary estimate of objective performance reported in the main text.
+*Why E1_main is the main estimate:* The text states this primary outcome comparison directly.
 
-### E2 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Perceived Collaboration Efficiency | Independent samples t-test on perceived collaboration efficiency |  | 3.52 | 0.81 |  | 4.41 | 0.75 |  |  |  |  |  |  |  |  | p < 0.001 | 6.89 |  | p. 19 ✓ “Perceived Collaboration Efficiency \| 3.52 ± 0.81 \| 4.41 ± 0.75 \| 6.89 \| p < 0.001” |  |
-| est_E2_2 | supporting | Table 6, col 2ph, row Group (Main) | Two-way ANOVA controlling for gender |  |  |  |  |  |  |  | 0.109 | 0.109 | other |  |  |  |  | <.001 | 45.12 |  | p. 28 ✓ “Group (Main) \| 45.12 \| (1, 368) \| <.001 \| 0.109” |  |
-| est_E2_3 | supporting | Table 6, col 2ph, row Group (Main) | Two-way ANOVA controlling for grade level |  |  |  |  |  |  |  | 0.126 | 0.126 | other |  |  |  |  | <.001 | 52.34 |  | p. 28 ✓ “Group (Main) \| 52.34 \| (1, 364) \| <.001 \| 0.126” |  |
-
-*Why est_E2_1 is the main estimate:* Primary subjective outcome reported in the main results table.
-
-### E3 — In Collaborative English Translation, Experimental Group versus Control Group on Task Satisfaction, for full sample
+### E2 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3 | main | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Task Satisfaction | Independent samples t-test on task satisfaction |  | 3.61 | 0.93 |  | 4.55 | 0.68 |  |  |  |  |  |  |  |  | p < 0.001 | 7.52 |  | p. 19 ✓ “Task Satisfaction \| 3.61 ± 0.93 \| 4.55 ± 0.68 \| 7.52 \| p < 0.001” |  |
+| E2_main | main | Table 3, row Perceived Collaboration Efficiency | Raw difference in means |  | 3.52 | 0.81 |  | 4.41 | 0.75 |  |  |  |  |  |  |  |  | p < 0.001 | 6.89 |  | p. 19 ✓ “Perceived Collaboration Efficiency \| 3.52 ± 0.81 \| 4.41 ± 0.75 \| 6.89 \| p < 0.001” |  |
 
-*Why est_E3 is the main estimate:* Primary subjective outcome reported in the main results table.
+*Why E2_main is the main estimate:* Main text table reporting primary subjective outcomes.
 
-### E4 — In Collaborative English Translation, Experimental Group versus Control Group on Cognitive Load (Post-Task), for full sample
+### E3 — In Collaborative English translation, Experimental Group versus Control Group on Task Satisfaction.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Cognitive Load | Independent samples t-test on cognitive load |  | 2.84 | 1.05 |  | 2.77 | 1.12 |  |  |  |  |  |  |  | 0.65 | p = 0.65 | 0.45 |  | p. 19 ✓ “Cognitive Load \| 2.84 ± 1.05 \| 2.77 ± 1.12 \| 0.45 \| p = 0.65” |  |
+| E3_main | main | Table 3, row Task Satisfaction | Raw difference in means |  | 3.61 | 0.93 |  | 4.55 | 0.68 |  |  |  |  |  |  |  |  | p < 0.001 | 7.52 |  | p. 19 ✓ “Task Satisfaction \| 3.61 ± 0.93 \| 4.55 ± 0.68 \| 7.52 \| p < 0.001” |  |
 
-*Why est_E4 is the main estimate:* Primary subjective outcome reported in the main results table.
+*Why E3_main is the main estimate:* Main text table reporting primary subjective outcomes.
 
-### E5 — In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 15 min
+### E4 — In Collaborative English translation, Experimental Group versus Control Group on Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_main | main | Table 3, row Cognitive Load | Raw difference in means |  | 2.84 | 1.05 |  | 2.77 | 1.12 |  |  |  |  |  |  |  | 0.65 | p = 0.65 | 0.45 |  | p. 19 ✓ “Cognitive Load \| 2.84 ± 1.05 \| 2.77 ± 1.12 \| 0.45 \| p = 0.65” |  |
+
+*Why E4_main is the main estimate:* Main text table reporting primary subjective outcomes.
+
+### E5 — In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T1 (15 min).
 
 *No estimate mapped.*
 
-### E6 — In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 30 min
+### E6 — In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T2 (30 min).
 
 *No estimate mapped.*
 
-### E7 — In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 45 min
+### E7 — In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T3 (45 min).
 
 *No estimate mapped.*
 
-### E8 — In Collaborative English Translation, Experimental Group versus Control Group on Momentary Cognitive Load, for full sample, at 60 min
+### E8 — In Collaborative English translation, Experimental Group versus Control Group on Momentary Cognitive Load, at T4 (60 min).
 
 *No estimate mapped.*
 
-### E9 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male
+### E9 — In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on peer consultation.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9 | main | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Male | Comparison within Male subgroup |  | 3.55 | 0.85 |  | 4.51 | 0.78 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Male \| 3.55 ± 0.85 \| 4.51 ± 0.78 \| Group (Main) \| 45.12 \| (1, 368) \| <.001 \| 0.109” | p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase” |
+| E9_main | main | text | Comparison of percentages per arm |  | 58.7 |  |  | 28.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.” |  |
 
-*Why est_E9 is the main estimate:* Subgroup analysis check
+*Why E9_main is the main estimate:* The text reports the key numbers for decision authority outcomes.
 
-### E10 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Female
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Female | Comparison within Female subgroup |  | 3.58 | 0.9 |  | 4.56 | 0.72 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Female \| 3.58 ± 0.90 \| 4.56 ± 0.72 \| Gender (Main) \| 0.45 \| (1, 368) \| 0.503 \| 0.001” | p. 28 ✓ “The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase” |
-
-*Why est_E10 is the main estimate:* Subgroup analysis check
-
-### E11 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male vs Female
+### E10 — In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on external resources.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11 | main | Table 6, panel Gender, col 2ph, row Group × Gender | Two-way ANOVA interaction effect |  |  |  |  |  |  |  | 0.002 | 0.002 | other |  |  |  | 0.366 |  | 0.82 |  | p. 28 ✓ “Gender \| \| \| Group × Gender \| 0.82 \| (1, 368) \| 0.366 \| 0.002” | p. 27 ✗ “Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.” |
+| E10_main | main | text | Comparison of percentages per arm |  | 41.3 |  |  | 21.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.” |  |
 
-*Why est_E11 is the main estimate:* Interaction effect for subgroup differences.
+*Why E10_main is the main estimate:* The text reports the key numbers for decision authority outcomes.
 
-### E12 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate students
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12 | main | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Third-year undergraduate students | Comparison within Third-year undergraduates |  | 3.5 | 0.83 |  | 3.8 | 0.79 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Third-year undergraduate students \| 3.50 ± 0.83 \| 3.80 ± 0.79 \| Group (Main) \| 52.34 \| (1, 364) \| <.001 \| 0.126” | p. 28 ✓ “The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)” |
-
-*Why est_E12 is the main estimate:* Subgroup analysis check
-
-### E13 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Fourth-year undergraduate students
+### E11 — In Collaborative English translation, Experimental Group versus Control Group on Frequency of decisions based on AI suggestions.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13 | main | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Fourth-year undergraduate students | Comparison within Fourth-year undergraduates |  | 3.55 | 0.81 |  | 4.2 | 0.75 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Fourth-year undergraduate students \| 3.55 ± 0.81 \| 4.20 ± 0.75 \| Grade (Main) \| 8.12 \| (3, 364) \| <.001 \| 0.063” | p. 28 ✓ “this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)” |
+| E11_main | main | text | Comparison of percentages per arm |  |  |  |  | 50.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.” |  |
 
-*Why est_E13 is the main estimate:* Subgroup analysis check
+*Why E11_main is the main estimate:* The text reports the key numbers for decision authority outcomes.
 
-### E14 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for First-year graduate
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14 | main | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row First-year graduate | Comparison within First-year graduates |  | 3.6 | 0.92 |  | 4.7 | 0.85 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “First-year graduate \| 3.60 ± 0.92 \| 4.70 ± 0.85 \| \| \| \| \|” | p. 28 ✓ “and was most pronounced for first-year (4.70 vs. 3.60)” |
-
-*Why est_E14 is the main estimate:* Subgroup analysis check
-
-### E15 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Second-year graduate
+### E12 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15 | main | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Second-year graduate | Comparison within Second-year graduates |  | 3.65 | 0.95 |  | 4.95 | 0.65 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Second-year graduate \| 3.65 ± 0.95 \| 4.95 ± 0.65 \| \| \| \| \|” | p. 28 ✓ “and second-year graduate student (4.95 vs. 3.65)” |
+| E12_rob | main | Table 6, panel Gender, row Male | Raw difference in means within subgroup |  | 3.55 | 0.85 |  | 4.51 | 0.78 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Male \| 3.55 ± 0.85 \| 4.51 ± 0.78 \| Group (Main) \| 45.12 \| (1, 368) \| <.001 \| 0.109” |  |
 
-*Why est_E15 is the main estimate:* Subgroup analysis check
+*Why E12_rob is the main estimate:* Subgroup analysis reported in a secondary table.
 
-### E16 — In Collaborative English Translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate vs Fourth-year undergraduate vs First-year graduate vs Second-year graduate
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16 | main | Table 6, panel Grade Level, col 2ph, row Group × Grade | Two-way ANOVA interaction effect |  |  |  |  |  |  |  | 0.093 | 0.093 | other |  |  |  |  | <.001 | 12.45 |  | p. 28 ✓ “Grade Level \| \| \| Group × Grade \| 12.45 \| (3, 364) \| <.001 \| 0.093” | p. 28 ✓ “a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093” |
-
-*Why est_E16 is the main estimate:* Interaction effect for subgroup differences.
-
-### E17 — In Collaborative English Translation, Experimental Group versus Control Group on Decisions based on peer consultation, for full sample
+### E13 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Female.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17 | main | text | Percentage of decisions based on peer consultation |  | 58.7 |  |  | 28.4 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.” |  |
+| E13_rob | main | Table 6, panel Gender, row Female | Raw difference in means within subgroup |  | 3.58 | 0.9 |  | 4.56 | 0.72 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Female \| 3.58 ± 0.90 \| 4.56 ± 0.72 \| Gender (Main) \| 0.45 \| (1, 368) \| 0.503 \| 0.001” |  |
 
-*Why est_E17 is the main estimate:* Descriptive behavioral outcome reported in the text.
+*Why E13_rob is the main estimate:* Subgroup analysis reported in a secondary table.
 
-### E18 — In Collaborative English Translation, Experimental Group versus Control Group on Decisions based on external resources, for full sample
+### E14 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Male vs Female.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18 | main | text | Percentage of decisions based on external resources |  | 41.3 |  |  | 21.2 |  |  |  |  |  | percent |  |  |  |  |  |  | p. 23 ✓ “In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.” |  |
+| E14_rob | main | Table 6, panel Gender, col 2ph, row Gender | ANOVA interaction term |  |  |  |  |  |  |  | 0.002 | 0.002 | other | partial eta-squared |  |  | 0.366 | 0.366 | 0.82 |  | p. 28 ✓ “Gender \|  \|  \| Group × Gender \| 0.82 \| (1, 368) \| 0.366 \| 0.002” |  |
 
-*Why est_E18 is the main estimate:* Descriptive behavioral outcome reported in the text.
+*Why E14_rob is the main estimate:* Interaction test for subgroup heterogeneity.
 
-### E19 — In Collaborative English Translation, Experimental Group versus Control Group on Variance in Translation Quality Score, for full sample
+### E15 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Third-year undergraduate students.
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_rob | main | Table 6, panel Grade Level, row Third-year undergraduate students | Raw difference in means within subgroup |  | 3.5 | 0.83 |  | 3.8 | 0.79 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Third-year undergraduate students \| 3.50 ± 0.83 \| 3.80 ± 0.79 \| Group (Main) \| 52.34 \| (1, 364) \| <.001 \| 0.126” |  |
+
+*Why E15_rob is the main estimate:* Subgroup analysis reported in a secondary table.
+
+### E16 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Fourth-year undergraduate students.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_rob | main | Table 6, panel Grade Level, row Fourth-year undergraduate students | Raw difference in means within subgroup |  | 3.55 | 0.81 |  | 4.2 | 0.75 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Fourth-year undergraduate students \| 3.55 ± 0.81 \| 4.20 ± 0.75 \| Grade (Main) \| 8.12 \| (3, 364) \| <.001 \| 0.063” |  |
+
+*Why E16_rob is the main estimate:* Subgroup analysis reported in a secondary table.
+
+### E17 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for First-year graduate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_rob | main | Table 6, panel Grade Level, row First-year graduate | Raw difference in means within subgroup |  | 3.6 | 0.92 |  | 4.7 | 0.85 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “First-year graduate \| 3.60 ± 0.92 \| 4.70 ± 0.85 \|  \|  \|  \|  \|  \|” |  |
+
+*Why E17_rob is the main estimate:* Subgroup analysis reported in a secondary table.
+
+### E18 — In Collaborative English translation, Experimental Group versus Control Group on Perceived Collaboration Efficiency, for Second-year graduate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_rob | main | Table 6, panel Grade Level, row Second-year graduate | Raw difference in means within subgroup |  | 3.65 | 0.95 |  | 4.95 | 0.65 |  |  |  |  |  |  |  |  |  |  |  | p. 28 ✓ “Second-year graduate \| 3.65 ± 0.95 \| 4.95 ± 0.65 \|  \|  \|  \|  \|  \|” |  |
+
+*Why E18_rob is the main estimate:* Subgroup analysis reported in a secondary table.
 
 ### Estimands without a number
 
-- E5: Figure 6 is a line graph tracking momentary cognitive load across time points, but does not print the numerical values for the group comparisons.
-- E6: Figure 6 is a line graph without printed values for the group comparisons at 30 min.
-- E7: Figure 6 is a line graph without printed values for the group comparisons at 45 min.
-- E8: Figure 6 is a line graph without printed values for the group comparisons at 60 min.
-- E19: Figure 3 is a box plot, and while the text notes 'slightly less variance', no numerical variance values or statistical tests for variance are reported.
+- E5: Fig. 6 prints no numbers for the specific treatment vs control comparison at T1.
+- E6: Fig. 6 prints no numbers for the specific treatment vs control comparison at T2.
+- E7: Fig. 6 prints no numbers for the specific treatment vs control comparison at T3.
+- E8: Fig. 6 prints no numbers for the specific treatment vs control comparison at T4.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 6, row 'Group (Main)' under Gender: Main effect of AI treatment on Perceived Collaboration Efficiency, in ANOVA with Gender
+- Table 6, row 'Gender (Main)': Main effect of Gender on Perceived Collaboration Efficiency
+- Table 6, row 'Group × Grade': Interaction effect between AI treatment and Grade Level on Perceived Collaboration Efficiency
+- Table 6, row 'Group (Main)' under Grade Level: Main effect of AI treatment on Perceived Collaboration Efficiency, in ANOVA with Grade Level
+- Table 6, row 'Grade (Main)': Main effect of Grade Level on Perceived Collaboration Efficiency
 
 ## d. Study, task and arm variables
 
@@ -460,30 +461,32 @@ Dynamic Changes in Perceived Cognitive Load by Group and Proficiency.
 | identification_strategy | "random_assignment" (p. 12 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
 | unit_of_analysis | "team" (p. 12 ✓) |
-| data_source | ["experimental_data"] (p. 12 ✓) |
+| data_source | ["experimental_data"] (p. 13 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 372 (p. 12 ✓) |
-| preregistered | "not_stated" (p. 42 ✓) |
-| incentivized | "not_stated" (p. 12 ✓) |
-| focus_topic | "other" [proposed: learning_collaboration] (p. 5 ✓) |
-| focus_topic_secondary | ["productivity"] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The study examines groups of three students in a laboratory setting translating a text, comparing a control group with traditional tools against an experimental group with ChatGPT-4." |
+| sample_size | 372 (p. 11 ✓) |
+| preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "other" [proposed: collaborative learning processes and outcomes] (p. 11 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 11 ✓) |
+| study_notes | "The study focuses on evaluating the impact of providing ChatGPT to 3-person student teams engaged in a collaborative translation task." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Collaborative English Translation" |
+| task_name | "Collaborative English translation" |
 | task_label | "translation" (p. 13 ✓) |
 | soc_major_group | "27" (p. 13 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 15 ✗) |
 | task_embodiment | "remote" (p. 13 ✓) |
-| task_notes | null |
+| task_notes | "The task involved teams of 3 students collaboratively translating a business text." |
 
 **Arm C**
 
@@ -498,11 +501,12 @@ Dynamic Changes in Perceived Cognitive Load by Group and Proficiency.
 | sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
-| n_arm | 186 (p. 12 ✓) |
-| arm_description | "Traditional tools (online dictionaries, terminology databases)" (p. 12 ✓) |
-| arm_notes | null |
+| n_arm | 62 (p. 12 ✓) |
+| arm_description | "permitted to use only standard tools such as online dictionaries and terminology databases" (p. 12 ✓) |
+| arm_notes | "62 groups of 3 students each, resulting in 186 subjects." |
 | ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
+| ai_role | "none" |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -519,86 +523,79 @@ Dynamic Changes in Perceived Cognitive Load by Group and Proficiency.
 | sample_expertise | "intermediate" (p. 11 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 11 ✓) |
 | countries | ["China"] (p. 2 ✓) |
-| n_arm | 186 (p. 12 ✓) |
-| arm_description | "ChatGPT-4 and traditional tools" (p. 12 ✓) |
-| arm_notes | null |
+| n_arm | 62 (p. 12 ✓) |
+| arm_description | "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account" (p. 12 ✓) |
+| arm_notes | "62 groups of 3 students each, resulting in 186 subjects." |
 | ai_model | "GPT-4o (May 2024)" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 24 ✓) |
+| ai_use_required | "not_stated" (p. 12 ✓) |
+| is_agentic | false (p. 24 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 30 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 87/87.
+1 task(s), 2 arm(s), 29 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 81/82.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Translation Quality Score | full sample |  | reference | ✓ |  | 84.5 | 5.9 |  |  |  | text |
-| T1 | T1 | C | Translation Quality Score | full sample |  | main | ✓ |  | 85.2 | 5.4 | 0.12 |  | 0.437 | text |
-| T1 | C |  | Perceived Collaboration Efficiency | full sample |  | reference | ✓ |  | 3.52 | 0.81 |  |  |  | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Perceived Collaboration Efficiency |
-| T1 | T1 | C | Perceived Collaboration Efficiency | full sample |  | main | ✓ |  | 4.41 | 0.75 |  |  | p < 0.001 | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Perceived Collaboration Efficiency |
-| T1 | T1 | C | Perceived Collaboration Efficiency | full sample |  | supporting |  |  |  |  | 0.109 |  | <.001 | Table 6, col 2ph, row Group (Main) |
-| T1 | T1 | C | Perceived Collaboration Efficiency | full sample |  | supporting |  |  |  |  | 0.126 |  | <.001 | Table 6, col 2ph, row Group (Main) |
-| T1 | C |  | Task Satisfaction | full sample |  | reference | ✓ |  | 3.61 | 0.93 |  |  |  | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Task Satisfaction |
-| T1 | T1 | C | Task Satisfaction | full sample |  | main | ✓ |  | 4.55 | 0.68 |  |  | p < 0.001 | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Task Satisfaction |
-| T1 | C |  | Cognitive Load (Post-Task) | full sample |  | reference | ✓ |  | 2.84 | 1.05 |  |  |  | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Cognitive Load |
-| T1 | T1 | C | Cognitive Load (Post-Task) | full sample |  | main | ✓ |  | 2.77 | 1.12 |  |  | 0.65 | Table 3, col Experimental Group (H-H-AI) (M ± SD), row Cognitive Load |
-| T1 | C |  | Perceived Collaboration Efficiency | Male |  | reference | ✓ |  | 3.55 | 0.85 |  |  |  | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Male |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Male |  | main | ✓ |  | 4.51 | 0.78 |  |  |  | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Male |
-| T1 | C |  | Perceived Collaboration Efficiency | Female |  | reference | ✓ |  | 3.58 | 0.9 |  |  |  | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Female |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Female |  | main | ✓ |  | 4.56 | 0.72 |  |  |  | Table 6, panel Gender, col Experimental Group (H-H-AI) (M ± SD), row Female |
-| T1 | C |  | Perceived Collaboration Efficiency | Male vs Female |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Gender, col 2ph, row Group × Gender |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Male vs Female |  | main | ✓ |  |  |  | 0.002 |  | 0.366 | Table 6, panel Gender, col 2ph, row Group × Gender |
-| T1 | C |  | Perceived Collaboration Efficiency | Third-year undergraduate students |  | reference | ✓ |  | 3.5 | 0.83 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Third-year undergraduate students |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Third-year undergraduate students |  | main | ✓ |  | 3.8 | 0.79 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Third-year undergraduate students |
-| T1 | C |  | Perceived Collaboration Efficiency | Fourth-year undergraduate students |  | reference | ✓ |  | 3.55 | 0.81 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Fourth-year undergraduate students |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Fourth-year undergraduate students |  | main | ✓ |  | 4.2 | 0.75 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Fourth-year undergraduate students |
-| T1 | C |  | Perceived Collaboration Efficiency | First-year graduate |  | reference | ✓ |  | 3.6 | 0.92 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row First-year graduate |
-| T1 | T1 | C | Perceived Collaboration Efficiency | First-year graduate |  | main | ✓ |  | 4.7 | 0.85 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row First-year graduate |
-| T1 | C |  | Perceived Collaboration Efficiency | Second-year graduate |  | reference | ✓ |  | 3.65 | 0.95 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Second-year graduate |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | main | ✓ |  | 4.95 | 0.65 |  |  |  | Table 6, panel Grade Level, col Experimental Group (H-H-AI) (M ± SD), row Second-year graduate |
-| T1 | C |  | Perceived Collaboration Efficiency | Third-year undergraduate vs Fourth-year undergraduate vs First-year graduate vs Second-year graduate |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Grade Level, col 2ph, row Group × Grade |
-| T1 | T1 | C | Perceived Collaboration Efficiency | Third-year undergraduate vs Fourth-year undergraduate vs First-year graduate vs Second-year graduate |  | main | ✓ |  |  |  | 0.093 |  | <.001 | Table 6, panel Grade Level, col 2ph, row Group × Grade |
-| T1 | C |  | Decisions based on peer consultation | full sample |  | reference | ✓ |  | 58.7 |  |  |  |  | text |
-| T1 | T1 | C | Decisions based on peer consultation | full sample |  | main | ✓ |  | 28.4 |  |  |  |  | text |
-| T1 | C |  | Decisions based on external resources | full sample |  | reference | ✓ |  | 41.3 |  |  |  |  | text |
-| T1 | T1 | C | Decisions based on external resources | full sample |  | main | ✓ |  | 21.2 |  |  |  |  | text |
+| T1 | C |  | Translation quality | full sample |  | reference | ✓ |  | 84.5 | 5.9 |  |  |  | text |
+| T1 | T1 | C | Translation quality | full sample |  | main | ✓ |  | 85.2 | 5.4 |  |  | 0.437 | text |
+| T1 | T1 | C | Translation quality | full sample |  | supporting |  |  |  |  | 0.12 |  |  | text |
+| T1 | C |  | Perceived Collaboration Efficiency | full sample |  | reference | ✓ |  | 3.52 | 0.81 |  |  |  | Table 3, row Perceived Collaboration Efficiency |
+| T1 | T1 | C | Perceived Collaboration Efficiency | full sample |  | main | ✓ |  | 4.41 | 0.75 |  |  | p < 0.001 | Table 3, row Perceived Collaboration Efficiency |
+| T1 | C |  | Task Satisfaction | full sample |  | reference | ✓ |  | 3.61 | 0.93 |  |  |  | Table 3, row Task Satisfaction |
+| T1 | T1 | C | Task Satisfaction | full sample |  | main | ✓ |  | 4.55 | 0.68 |  |  | p < 0.001 | Table 3, row Task Satisfaction |
+| T1 | C |  | Cognitive Load | full sample |  | reference | ✓ |  | 2.84 | 1.05 |  |  |  | Table 3, row Cognitive Load |
+| T1 | T1 | C | Cognitive Load | full sample |  | main | ✓ |  | 2.77 | 1.12 |  |  | 0.65 | Table 3, row Cognitive Load |
+| T1 | C |  | Frequency of decisions based on peer consultation | full sample |  | reference | ✓ |  | 58.7 |  |  |  |  | text |
+| T1 | T1 | C | Frequency of decisions based on peer consultation | full sample |  | main | ✓ |  | 28.4 |  |  |  |  | text |
+| T1 | C |  | Frequency of decisions based on external resources | full sample |  | reference | ✓ |  | 41.3 |  |  |  |  | text |
+| T1 | T1 | C | Frequency of decisions based on external resources | full sample |  | main | ✓ |  | 21.2 |  |  |  |  | text |
+| T1 | C |  | Frequency of decisions based on AI suggestions | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Frequency of decisions based on AI suggestions | full sample |  | main | ✓ |  | 50.4 |  |  |  |  | text |
+| T1 | C |  | Perceived Collaboration Efficiency | Male |  | reference | ✓ |  | 3.55 | 0.85 |  |  |  | Table 6, panel Gender, row Male |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Male |  | main | ✓ |  | 4.51 | 0.78 |  |  |  | Table 6, panel Gender, row Male |
+| T1 | C |  | Perceived Collaboration Efficiency | Female |  | reference | ✓ |  | 3.58 | 0.9 |  |  |  | Table 6, panel Gender, row Female |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Female |  | main | ✓ |  | 4.56 | 0.72 |  |  |  | Table 6, panel Gender, row Female |
+| T1 | C |  | Perceived Collaboration Efficiency | Male vs Female |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Gender, col 2ph, row Gender |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Male vs Female |  | main | ✓ |  |  |  | 0.002 |  | 0.366 | Table 6, panel Gender, col 2ph, row Gender |
+| T1 | C |  | Perceived Collaboration Efficiency | Third-year undergraduate students |  | reference | ✓ |  | 3.5 | 0.83 |  |  |  | Table 6, panel Grade Level, row Third-year undergraduate students |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Third-year undergraduate students |  | main | ✓ |  | 3.8 | 0.79 |  |  |  | Table 6, panel Grade Level, row Third-year undergraduate students |
+| T1 | C |  | Perceived Collaboration Efficiency | Fourth-year undergraduate students |  | reference | ✓ |  | 3.55 | 0.81 |  |  |  | Table 6, panel Grade Level, row Fourth-year undergraduate students |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Fourth-year undergraduate students |  | main | ✓ |  | 4.2 | 0.75 |  |  |  | Table 6, panel Grade Level, row Fourth-year undergraduate students |
+| T1 | C |  | Perceived Collaboration Efficiency | First-year graduate |  | reference | ✓ |  | 3.6 | 0.92 |  |  |  | Table 6, panel Grade Level, row First-year graduate |
+| T1 | T1 | C | Perceived Collaboration Efficiency | First-year graduate |  | main | ✓ |  | 4.7 | 0.85 |  |  |  | Table 6, panel Grade Level, row First-year graduate |
+| T1 | C |  | Perceived Collaboration Efficiency | Second-year graduate |  | reference | ✓ |  | 3.65 | 0.95 |  |  |  | Table 6, panel Grade Level, row Second-year graduate |
+| T1 | T1 | C | Perceived Collaboration Efficiency | Second-year graduate |  | main | ✓ |  | 4.95 | 0.65 |  |  |  | Table 6, panel Grade Level, row Second-year graduate |
 
-### Checks: 2 failing, 8 warnings
+### Checks: 1 failing, 14 warnings
 
-- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 186 does not appear in its quote
-- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 186 does not appear in its quote
-- **warn** `estimates[est_E2_2]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 6', 'panel': None, 'column': '2ph', 'row': 'Group (Main)', 'page': 28}
-- **warn** `estimates[est_E2_3]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 6', 'panel': None, 'column': '2ph', 'row': 'Group (Main)', 'page': 28}
-- **warn** `estimates[est_E16]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 6', 'panel': 'Grade Level', 'column': '2ph', 'row': 'Group × Grade', 'page': 28}
+- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 15): "The quality of the submitted translations was anonymously and independently rated by two experienced business English tr"
 - **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “Control Group (H-H) (M ± SD)” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 6].panels[0].rows[3]` exhibit_row_unreferenced: row “Grade Level” of Table 6 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Experimental Group (H-H-AI) (M ± SD)” of Table 3 is never cited although the panel is in use
+- **info** `exhibits[Table 6].panels[0].rows[3]` exhibit_row_unreferenced: row “Grade Level” of Table 6 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 6].panels[0].header[1]` exhibit_column_unreferenced: column “Control Group (H-H) (M ± SD)” of Table 6 is never cited although the panel is in use
+- **warn** `exhibits[Table 6].panels[0].header[2]` exhibit_column_unreferenced: column “Experimental Group (H-H-AI) (M ± SD)” of Table 6 is never cited although the panel is in use
 - **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Source of Variation” of Table 6 is never cited although the panel is in use
 - **warn** `exhibits[Table 6].panels[0].header[4]` exhibit_column_unreferenced: column “F” of Table 6 is never cited although the panel is in use
+- **info** `estimates[E12_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E13_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E14_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E15_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E16_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E17_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E18_rob]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
-- estimands: 19 in both runs, 0 only here, 0 only in r2
-- estimates: 5 stable, 11 with a differing field, 0 without a counterpart in r2, 9 extra in r2
-- design cells equal: study 13/14, tasks 4/4, arms 16/16
-- design cells over 0 runs and the primary: 31 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- estimands: 18 in both runs, 0 only here, 0 only in r2
+- estimates: 15 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 4/4, arms 16/16
+- design cells over 0 runs and the primary: 32 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_E1: run r2 gives n_obs=124
-- `tasks[0].results[4]`: estimate est_E2_2: run r2 gives role=robustness
-- `tasks[0].results[5]`: estimate est_E2_3: run r2 gives role=robustness
-- `tasks[0].results[11]`: estimate est_E9: run r2 gives role=supporting
-- `tasks[0].results[13]`: estimate est_E10: run r2 gives role=supporting
-- `tasks[0].results[15]`: estimate est_E11: run r2 gives role=supporting
-- `tasks[0].results[17]`: estimate est_E12: run r2 gives role=supporting
-- `tasks[0].results[19]`: estimate est_E13: run r2 gives role=supporting
-- `tasks[0].results[21]`: estimate est_E14: run r2 gives role=supporting
-- `tasks[0].results[23]`: estimate est_E15: run r2 gives role=supporting
-- `tasks[0].results[25]`: estimate est_E16: run r2 gives role=supporting
-- `study.focus_topic_secondary`: ('productivity',) by 2 of 3 readings; also () (1)
 - `tasks[0].task_embodiment`: 'remote' by 2 of 3 readings; also co_present (1)

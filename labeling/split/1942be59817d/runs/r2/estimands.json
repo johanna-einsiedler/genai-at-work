@@ -1,22 +1,22 @@
 {
  "tasks": [
   {
-   "quote": "within a controlled behavioral laboratory setting (see Supplementary Materials3), we sought to elucidate the dynamics of generative AI integration and team performance",
-   "page": 8,
+   "quote": "observational samples from 122 teams, each completing two tasks",
+   "page": 11,
    "task_id": "T1",
-   "name": "Content generating and strategy development tasks (Teams)",
-   "description": "122 teams of 3-5 participants collaboratively completed two professional tasks: a content generation task and a strategy development task.",
-   "sample": "122 teams of working professionals and students",
-   "model_quote": "In our first experiment, conducted within a controlled behavioral laboratory setting, we sought to elucidate the dynamics of generative AI integration and team performance",
+   "name": "Experiment I tasks",
+   "description": "pooled over a content generation task and a strategy development task for teams",
+   "sample": "435 working professionals spanning various industries... in addition to college students",
+   "model_quote": "The dataset comprised 244 observational samples from 122 teams, each completing two tasks.",
    "check": "snapped"
   },
   {
-   "quote": "In this phase, individuals paired with AI undertook the same tasks as those performed by teams, adhering to identical evaluation standards.",
+   "quote": "we employed OLS regression on a dataset that included 139 individuals from Experiment II and 122 teams from Experiment I",
    "page": 11,
    "task_id": "T2",
-   "name": "Content generating and strategy development tasks (Individuals)",
-   "description": "139 individuals completed the same two professional tasks (content generation and strategy development) as in Experiment I.",
-   "sample": "139 individual participants",
+   "name": "Pooled experiments",
+   "description": "pooled over T1 and a replication of the same work with individual participants",
+   "sample": "139 individuals from Experiment II and 122 teams from Experiment I",
    "check": "page"
   }
  ],
@@ -29,14 +29,14 @@
     "T1",
     "T2"
    ],
-   "label": "Human-Only Team",
+   "label": "human-only team condition",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "teams operated without AI assistance",
-   "sample": "teams of participants",
-   "n": 42,
-   "n_quote": "Human-Only Team (N=42)",
-   "n_page": 34,
+   "sample": "working professionals spanning various industries... in addition to college students",
+   "n": 142,
+   "n_quote": "the human-only team condition (142 participants)",
+   "n_page": 26,
    "check": "page",
    "n_check": "page"
   },
@@ -47,14 +47,14 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Single-AI Team",
+   "label": "single-AI team condition",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "team was provided with only a single ChatGPT 4.0 touchpoint",
-   "sample": "teams of participants",
-   "n": 41,
-   "n_quote": "Single-AI Team (N=41)",
-   "n_page": 34,
+   "treatment": "the team was provided with only a single ChatGPT4.0 touchpoint",
+   "sample": "working professionals spanning various industries... in addition to college students",
+   "n": 150,
+   "n_quote": "the single-AI team condition (150 participants, with only a single ChatGPT 4.0 touchpoint).",
+   "n_page": 26,
    "check": "page",
    "n_check": "page"
   },
@@ -65,51 +65,50 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Multiple-AI Team",
+   "label": "multiple-AI team condition",
    "is_reference": false,
    "control_type": null,
-   "treatment": "team was provided with as many ChatGPT 4.0 touchpoints as there were team members",
-   "sample": "teams of participants",
-   "n": 39,
-   "n_quote": "Multiple-AI Team (N=39)",
-   "n_page": 34,
+   "treatment": "the team was provided with as many ChatGPT4.0 touchpoints as there were team members",
+   "sample": "working professionals spanning various industries... in addition to college students",
+   "n": 143,
+   "n_quote": "the multiple-AI team condition (143 participants, with as many ChatGPT 4.0 touchpoints as team members)",
+   "n_page": 26,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "Teams equipped with AI assistance, either as a single AI or multiple AIs, consistently outperformed teams without AI assistance.",
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs",
    "page": 12,
    "arm_id": "C3",
    "task_ids": [
     "T1",
     "T2"
    ],
-   "label": "AI Team (Single & Multiple)",
+   "label": "AI team (Single & Multiple)",
    "is_reference": true,
    "control_type": "other_ai",
    "treatment": "teams equipped with AI assistance, either as a single AI or multiple AIs",
-   "sample": "AI-assisted teams",
-   "n": 80,
-   "n_quote": "N 80",
-   "n_page": 53,
-   "check": "page",
-   "n_check": "empty"
+   "sample": "working professionals spanning various industries... in addition to college students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "In this phase, individuals paired with AI undertook the same tasks as those performed by teams, adhering to identical evaluation standards. We enlisted a diverse cohort of 139 participants",
+   "quote": "In this phase, individuals paired with AI undertook the same tasks as those performed by teams",
    "page": 11,
    "arm_id": "T2",
    "task_ids": [
     "T2"
    ],
-   "label": "Individual-AI Pair",
+   "label": "Individual-AI pair",
    "is_reference": false,
    "control_type": null,
-   "treatment": "individuals paired with AI; a single human participant with a single generative AI touchpoint",
-   "sample": "individual participants",
+   "treatment": "individuals paired with AI undertook the same tasks as those performed by teams",
+   "sample": "a diverse cohort of 139 participants",
    "n": 139,
-   "n_quote": "Individual-AI Pair (N=139)",
-   "n_page": 36,
+   "n_quote": "We enlisted a diverse cohort of 139 participants to our behavior lab.",
+   "n_page": 11,
    "check": "page",
    "n_check": "page"
   }
@@ -119,10 +118,10 @@
    "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten",
    "page": 10,
    "outcome_id": "O1",
-   "measure": "Overall quality",
-   "unit": "1-10 scale",
+   "measure": "overall quality",
+   "unit": "scale from 1 to 10",
    "direction": "up",
-   "how_measured": "rated by six independent human judges",
+   "how_measured": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -132,13 +131,13 @@
    "check": "page"
   },
   {
-   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten",
-   "page": 10,
+   "quote": "Models 3 and 5 reveal that AI positively influences both the novelty (β = 0.344, p < .05) and usefulness",
+   "page": 12,
    "outcome_id": "O2",
-   "measure": "Novelty",
-   "unit": "1-10 scale",
+   "measure": "novelty",
+   "unit": "scale from 1 to 10",
    "direction": "up",
-   "how_measured": "rated by six independent human judges",
+   "how_measured": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -148,13 +147,13 @@
    "check": "page"
   },
   {
-   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), rated on a scale from one to ten",
-   "page": 10,
+   "quote": "The reliability of the evaluations was confirmed with Cronbach’s alpha values of 0.770, 0.766, and 0.759 for overall quality, novelty, and usefulness, respectively.",
+   "page": 11,
    "outcome_id": "O3",
-   "measure": "Usefulness",
-   "unit": "1-10 scale",
+   "measure": "usefulness",
+   "unit": "scale from 1 to 10",
    "direction": "up",
-   "how_measured": "rated by six independent human judges",
+   "how_measured": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -167,10 +166,10 @@
    "quote": "we also examined task efficiency across different conditions, with task completion time serving as the dependent variable.",
    "page": 17,
    "outcome_id": "O4",
-   "measure": "Task completion time",
-   "unit": "time",
+   "measure": "task completion time",
+   "unit": null,
    "direction": "down",
-   "how_measured": "tracked during the experiment",
+   "how_measured": "task completion time serving as the dependent variable",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -183,10 +182,10 @@
    "quote": "participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction",
    "page": 10,
    "outcome_id": "O5",
-   "measure": "Team coordination",
+   "measure": "Team Coordination",
    "unit": "scale",
    "direction": "up",
-   "how_measured": "post-experiment questionnaire",
+   "how_measured": "participants filled out a post-experiment questionnaire to capture their perceptions towards team processes",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -196,10 +195,10 @@
    "check": "page"
   },
   {
-   "quote": "participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction",
-   "page": 10,
+   "quote": "Specifically, AI teams significantly enhanced team potency (β = 0.313, p < .05) and team satisfaction",
+   "page": 20,
    "outcome_id": "O6",
-   "measure": "Team potency",
+   "measure": "Team Potency",
    "unit": "scale",
    "direction": "up",
    "how_measured": "post-experiment questionnaire",
@@ -212,10 +211,10 @@
    "check": "page"
   },
   {
-   "quote": "participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction",
-   "page": 10,
+   "quote": "while their effects on team coordination (β = 0.010, p > .10) and team information elaboration (β = 0.105, p > .10) were not significant.",
+   "page": 20,
    "outcome_id": "O7",
-   "measure": "Team information elaboration",
+   "measure": "Team Information Elaboration",
    "unit": "scale",
    "direction": "up",
    "how_measured": "post-experiment questionnaire",
@@ -228,10 +227,10 @@
    "check": "page"
   },
   {
-   "quote": "participants filled out a post-experiment questionnaire to capture their perceptions towards team processes, including team coordination, potency, information elaboration and satisfaction",
-   "page": 10,
+   "quote": "These findings underscore that generative AI integration significantly boosts team morale by enhancing members’ shared perceptions of confidence and satisfaction",
+   "page": 20,
    "outcome_id": "O8",
-   "measure": "Team satisfaction",
+   "measure": "Team Satisfaction",
    "unit": "scale",
    "direction": "up",
    "how_measured": "post-experiment questionnaire",
@@ -246,9 +245,9 @@
  ],
  "estimands": [
   {
-   "quote": "Figure 3 presents the regression coefficients and 95% confidence intervals for AI integration on team performance, including the human-only condition for comparison.",
+   "quote": "Model 2 indicates a significant enhancement in overall quality when AI is utilized",
    "page": 12,
-   "estimand_id": "E1",
+   "estimand_id": "E_O1_1",
    "task_id": "T1",
    "arm_id": "C3",
    "vs_arm_id": "C",
@@ -258,66 +257,37 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1 Appendix B",
-    "Figure 3",
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 8"
+    "Table 1",
+    "Figure 3"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Overall quality, for full sample.",
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "Figure 3 presents the regression coefficients and 95% confidence intervals for AI integration on team performance, including the human-only condition for comparison.",
-   "page": 12,
-   "estimand_id": "E2",
-   "task_id": "T1",
+   "quote": "The effects between AI teams (single & multiple) are similar to those in Figure 2.",
+   "page": 16,
+   "estimand_id": "E_O1_2",
+   "task_id": "T2",
    "arm_id": "C3",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1 Appendix B",
-    "Figure 3",
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 8"
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Novelty, for full sample.",
+   "statement": "In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "Figure 3 presents the regression coefficients and 95% confidence intervals for AI integration on team performance, including the human-only condition for comparison.",
+   "quote": "Specifically, single-AI team and multiple-AI team conditions demonstrated superior performance in overall quality",
    "page": 12,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "C3",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1 Appendix B",
-    "Figure 3",
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 8"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
-   "page": 13,
-   "estimand_id": "E4",
+   "estimand_id": "E_O1_3",
    "task_id": "T1",
    "arm_id": "C2",
    "vs_arm_id": "C",
@@ -327,51 +297,16 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2 Appendix B"
+    "Table 2",
+    "Figure 2"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Single-AI Team versus Human-Only Team on Overall quality, for full sample.",
+   "statement": "In Experiment I tasks, single-AI team condition versus human-only team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
-   "page": 13,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Single-AI Team versus Human-Only Team on Novelty, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
-   "page": 13,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Single-AI Team versus Human-Only Team on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
-   "page": 13,
-   "estimand_id": "E7",
+   "quote": "AI-assisted teams consistently outperformed human-only teams across all performance dimensions.",
+   "page": 6,
+   "estimand_id": "E_O1_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -381,51 +316,16 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2 Appendix B"
+    "Table 2",
+    "Figure 2"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Human-Only Team on Overall quality, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus human-only team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
+   "quote": "our analysis reveals that the presence of multiple AIs did not substantially change the overall quality of outcomes (β = -0.020, p > .10)",
    "page": 13,
-   "estimand_id": "E8",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Human-Only Team on Novelty, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "This suggests that the benefits of AI assistance do not scale additively with the number of generative AI units integrated into a team",
-   "page": 13,
-   "estimand_id": "E9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Human-Only Team on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 4 presents the regression coefficients and 95% confidence intervals for AI integration structures—particularly the use of single versus multiple AIs—on team performance.",
-   "page": 13,
-   "estimand_id": "E10",
+   "estimand_id": "E_O1_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -435,231 +335,519 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3 Appendix B",
-    "Table 4 Appendix B",
+    "Table 3",
     "Figure 4",
+    "Table 4",
     "Figure 5"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Overall quality, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "Figure 4 presents the regression coefficients and 95% confidence intervals for AI integration structures—particularly the use of single versus multiple AIs—on team performance.",
-   "page": 13,
-   "estimand_id": "E11",
+   "quote": "the interaction between multiple AI units and team IQ had a notable positive impact on Overall (β = 0.279, p < .10)",
+   "page": 15,
+   "estimand_id": "E_O1_6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
-   "outcome_id": "O2",
+   "outcome_id": "O1",
+   "subgroup": "high Team IQ vs low Team IQ",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team IQ vs low Team IQ.",
+   "check": "page"
+  },
+  {
+   "quote": "enhancing Overall (β = 0.288, p < .05), Novelty (β = 0.235, p < .10), and Usefulness (β = 0.252, p < .10)",
+   "page": 15,
+   "estimand_id": "E_O1_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "high Team size vs low Team size",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team size vs low Team size.",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, the interaction with team familiarity also yielded positive effects on Overall (β = 0.248, p < .10)",
+   "page": 15,
+   "estimand_id": "E_O1_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "high Team familiarity vs low Team familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on overall quality, for high Team familiarity vs low Team familiarity.",
+   "check": "not_found"
+  },
+  {
+   "quote": "individual-AI pairs showed a notable underperformance across all metrics, with negative impacts on Overall (β = -0.378, p < .05)",
+   "page": 16,
+   "estimand_id": "E_O1_9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "dose",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3 Appendix B",
-    "Table 4 Appendix B",
-    "Figure 4",
-    "Figure 5"
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10",
+    "Table 11",
+    "Figure 7",
+    "Figure 1"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Novelty, for full sample.",
+   "statement": "In Pooled experiments, Individual-AI pair versus human-only team condition on overall quality.",
    "check": "page"
   },
   {
-   "quote": "Figure 4 presents the regression coefficients and 95% confidence intervals for AI integration structures—particularly the use of single versus multiple AIs—on team performance.",
-   "page": 13,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3 Appendix B",
-    "Table 4 Appendix B",
-    "Figure 4",
-    "Figure 5"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "by team IQ",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Overall quality, for by team IQ.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
-   "subgroup": "by team IQ",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Novelty, for by team IQ.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "by team IQ",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Usefulness, for by team IQ.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "by team size",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Overall quality, for by team size.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
-   "subgroup": "by team size",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Novelty, for by team size.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "by team size",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Usefulness, for by team size.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "by team familiarity",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Overall quality, for by team familiarity.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
-   "subgroup": "by team familiarity",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Novelty, for by team familiarity.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 6 showcases margin plots with 95% confidence intervals, illustrating the performance outcomes from the interaction between internal resource variables—such as team IQ, team familiarity, and team size—and multiple AI integrations.",
-   "page": 15,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "by team familiarity",
-   "horizon": null,
-   "contrast_type": "dose",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5 Appendix B",
-    "Figure 6"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Usefulness, for by team familiarity.",
-   "check": "page"
-  },
-  {
-   "quote": "As detailed in Table 7 in Appendix B, we first compare the differences in task completion time between AI teams and human-only teams.",
+   "quote": "individual-AI pairs exhibited a significantly greater likelihood of exceptionally low performance when compared to AI teams",
    "page": 17,
-   "estimand_id": "E22",
+   "estimand_id": "E_O1_10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "individual_ai_vs_team_ai",
+   "exhibits": [
+    "Table 12",
+    "Figure 2"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on overall quality.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "explaining additional 3.7% variance in performance.",
+   "page": 12,
+   "estimand_id": "E_O2_1",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "While AI teams (single- and multiple-AI conditions) still shows significant positive impacts on Overall (β = 0.422, p < .01), Novelty (β = 0.372, p > .05)",
+   "page": 18,
+   "estimand_id": "E_O2_2",
+   "task_id": "T2",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "teams equipped with AI assistance, either as a single AI or multiple AIs, consistently outperformed teams without AI assistance.",
+   "page": 12,
+   "estimand_id": "E_O2_3",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Experiment I tasks, single-AI team condition versus human-only team condition on novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "In the chart, blue represents the Overall dimension, red represents the Novelty dimension, and green represents the Usefulness dimension.",
+   "page": 27,
+   "estimand_id": "E_O2_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus human-only team condition on novelty.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while there was a slight increase in novelty (β = 0.052, p > .10) and a more noticeable improvement in usefulness",
+   "page": 13,
+   "estimand_id": "E_O2_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4",
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "For team IQ and team familiarity, the interaction is significant at p < .10",
+   "page": 31,
+   "estimand_id": "E_O2_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "high Team IQ vs low Team IQ",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team IQ vs low Team IQ.",
+   "check": "page"
+  },
+  {
+   "quote": "indicating that larger teams could more effectively utilize additional AI touchpoints to boost these performance metrics.",
+   "page": 15,
+   "estimand_id": "E_O2_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "high Team size vs low Team size",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team size vs low Team size.",
+   "check": "page"
+  },
+  {
+   "quote": "Novelty (β = 0.275, p < .10), and Usefulness (β = 0.278, p < .05), underscoring the advantage that well-acquainted teams have",
+   "page": 16,
+   "estimand_id": "E_O2_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "high Team familiarity vs low Team familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on novelty, for high Team familiarity vs low Team familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "Novelty (β = -0.410, p < .01), and Usefulness (β = -0.438, p < .01).",
+   "page": 16,
+   "estimand_id": "E_O2_9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10",
+    "Table 11",
+    "Figure 7",
+    "Figure 1"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus human-only team condition on novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "individual-AI pairs show no significant impacts on Overall (β = -0.153, p > .10), Novelty (β = -0.173, p > .10)",
+   "page": 18,
+   "estimand_id": "E_O2_10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "individual_ai_vs_team_ai",
+   "exhibits": [
+    "Table 12",
+    "Figure 2"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on novelty.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "and usefulness (β = 0.250, p < .10), explaining an additional 2.5% and 1.4% variance in outcomes, respectively.",
+   "page": 12,
+   "estimand_id": "E_O3_1",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on usefulness.",
+   "check": "not_found"
+  },
+  {
+   "quote": "and Usefulness (β = 0.251, p < .10).",
+   "page": 18,
+   "estimand_id": "E_O3_2",
+   "task_id": "T2",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Pooled experiments, AI team (Single & Multiple) versus human-only team condition on usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, in terms of novelty and usefulness, AI-assisted teams exhibited higher mean scores, indicating that the integration of AI",
+   "page": 12,
+   "estimand_id": "E_O3_3",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Experiment I tasks, single-AI team condition versus human-only team condition on usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "The red vertical line at zero value serves as a reference line. The horizontal lines represent 95% confidence intervals.",
+   "page": 28,
+   "estimand_id": "E_O3_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus human-only team condition on usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "and a more noticeable improvement in usefulness (β = 0.092, p > .10), these effects did not achieve statistical significance",
+   "page": 13,
+   "estimand_id": "E_O3_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4",
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "and Usefulness (β = 0.243, p < .10), suggesting that teams with superior cognitive resources are better equipped",
+   "page": 15,
+   "estimand_id": "E_O3_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "high Team IQ vs low Team IQ",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team IQ vs low Team IQ.",
+   "check": "page"
+  },
+  {
+   "quote": "and Usefulness (β = 0.252, p < .10), indicating that larger teams could more effectively utilize additional AI touchpoints",
+   "page": 15,
+   "estimand_id": "E_O3_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "high Team size vs low Team size",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team size vs low Team size.",
+   "check": "page"
+  },
+  {
+   "quote": "and Usefulness (β = 0.278, p < .05), underscoring the advantage that well-acquainted teams have in integrating and leveraging multiple AI units.",
+   "page": 16,
+   "estimand_id": "E_O3_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "high Team familiarity vs low Team familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 6"
+   ],
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on usefulness, for high Team familiarity vs low Team familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "This suggests that individual-AI pairs are less effective than both human-only and AI-enhanced team settings.",
+   "page": 16,
+   "estimand_id": "E_O3_9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8",
+    "Table 9",
+    "Table 10",
+    "Table 11",
+    "Figure 7",
+    "Figure 1"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus human-only team condition on usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "and Usefulness (β = -0.188, p > .10).",
+   "page": 18,
+   "estimand_id": "E_O3_10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "individual_ai_vs_team_ai",
+   "exhibits": [
+    "Table 12",
+    "Figure 2"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus AI team (Single & Multiple) on usefulness.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results indicate no significant difference in task completion time between AI teams and human-only teams (β = 0.037, p > .10).",
+   "page": 17,
+   "estimand_id": "E_O4_1",
    "task_id": "T1",
    "arm_id": "C3",
    "vs_arm_id": "C",
@@ -669,16 +857,16 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7 Appendix B",
-    "Table 8 Appendix B"
+    "Table 7",
+    "Table 8"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Task completion time, for full sample.",
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on task completion time.",
    "check": "page"
   },
   {
-   "quote": "As detailed in Table 7 in Appendix B, we first compare the differences in task completion time between AI teams and human-only teams.",
+   "quote": "The results suggest that multiple-AI teams take more time to complete tasks, indicating relatively lower efficiency compared to single-AI teams",
    "page": 17,
-   "estimand_id": "E23",
+   "estimand_id": "E_O4_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -688,15 +876,33 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7 Appendix B"
+    "Table 7"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Task completion time, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on task completion time.",
    "check": "page"
   },
   {
-   "quote": "The results, as detailed in Table 16 in Appendix B, indicate that compared to human-only teams, AI teams (single- and multiple-AI conditions) had varying impacts on these team processes.",
+   "quote": "the individual-AI pair condition demonstrated significantly higher efficiency, completing tasks in less time (Model 3, β = -0.659, p < .01).",
+   "page": 18,
+   "estimand_id": "E_O4_3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Pooled experiments, Individual-AI pair versus human-only team condition on task completion time.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while their effects on team coordination (β = 0.010, p > .10)",
    "page": 20,
-   "estimand_id": "E24",
+   "estimand_id": "E_O5_1",
    "task_id": "T1",
    "arm_id": "C3",
    "vs_arm_id": "C",
@@ -706,69 +912,15 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 16 Appendix B"
+    "Table 16"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Team coordination, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results, as detailed in Table 16 in Appendix B, indicate that compared to human-only teams, AI teams (single- and multiple-AI conditions) had varying impacts on these team processes.",
-   "page": 20,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "C3",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 16 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Team potency, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results, as detailed in Table 16 in Appendix B, indicate that compared to human-only teams, AI teams (single- and multiple-AI conditions) had varying impacts on these team processes.",
-   "page": 20,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "C3",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 16 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Team information elaboration, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results, as detailed in Table 16 in Appendix B, indicate that compared to human-only teams, AI teams (single- and multiple-AI conditions) had varying impacts on these team processes.",
-   "page": 20,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "C3",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 16 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Teams), AI Team (Single & Multiple) versus Human-Only Team on Team satisfaction, for full sample.",
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Coordination.",
    "check": "page"
   },
   {
    "quote": "According to the results in Table 17 in Appendix B, no significant differences were found in team dynamics.",
    "page": 20,
-   "estimand_id": "E28",
+   "estimand_id": "E_O5_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -778,15 +930,33 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 17 Appendix B"
+    "Table 17"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Team coordination, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Coordination.",
    "check": "page"
   },
   {
-   "quote": "According to the results in Table 17 in Appendix B, no significant differences were found in team dynamics.",
+   "quote": "Specifically, AI teams significantly enhanced team potency (β = 0.313, p < .05)",
    "page": 20,
-   "estimand_id": "E29",
+   "estimand_id": "E_O6_1",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Potency.",
+   "check": "page"
+  },
+  {
+   "quote": "This suggests that the benefits of generative AI in team dynamics may not additively increase with the number of AIs involved",
+   "page": 20,
+   "estimand_id": "E_O6_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -796,15 +966,33 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 17 Appendix B"
+    "Table 17"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Team potency, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Potency.",
    "check": "page"
   },
   {
-   "quote": "According to the results in Table 17 in Appendix B, no significant differences were found in team dynamics.",
+   "quote": "and team information elaboration (β = 0.105, p > .10) were not significant.",
    "page": 20,
-   "estimand_id": "E30",
+   "estimand_id": "E_O7_1",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Information Elaboration.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the additional integration of multiple AIs, as compared to a single AI, does not yield significant differences in the evaluated team processes.",
+   "page": 20,
+   "estimand_id": "E_O7_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -814,15 +1002,33 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 17 Appendix B"
+    "Table 17"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Team information elaboration, for full sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Information Elaboration.",
    "check": "page"
   },
   {
-   "quote": "According to the results in Table 17 in Appendix B, no significant differences were found in team dynamics.",
+   "quote": "and team satisfaction (β = 0.266, p < .10),",
    "page": 20,
-   "estimand_id": "E31",
+   "estimand_id": "E_O8_1",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Experiment I tasks, AI team (Single & Multiple) versus human-only team condition on Team Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "We further examined the differences between single and multiple AI teams.",
+   "page": 20,
+   "estimand_id": "E_O8_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -832,262 +1038,50 @@
    "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 17 Appendix B"
+    "Table 17"
    ],
-   "statement": "In Content generating and strategy development tasks (Teams), Multiple-AI Team versus Single-AI Team on Team satisfaction, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 8 illustrates the regression coefficients and 95% confidence intervals comparing the performance of individual-AI pairs with AI teams (single & multiple) and human-only teams, setting the human-only team condition as the baseline",
-   "page": 16,
-   "estimand_id": "E32",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 7",
-    "Figure 8",
-    "Figure 1 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Overall quality, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 8 illustrates the regression coefficients and 95% confidence intervals comparing the performance of individual-AI pairs with AI teams (single & multiple) and human-only teams, setting the human-only team condition as the baseline",
-   "page": 16,
-   "estimand_id": "E33",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 7",
-    "Figure 8",
-    "Figure 1 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Novelty, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 8 illustrates the regression coefficients and 95% confidence intervals comparing the performance of individual-AI pairs with AI teams (single & multiple) and human-only teams, setting the human-only team condition as the baseline",
-   "page": 16,
-   "estimand_id": "E34",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 6 Appendix B",
-    "Table 9 Appendix B",
-    "Table 10 Appendix B",
-    "Figure 7",
-    "Figure 8",
-    "Figure 1 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 2 in Appendix B further illustrated that individual-AI pairs exhibited a significantly greater likelihood of exceptionally low performance when compared to AI teams",
-   "page": 17,
-   "estimand_id": "E35",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7",
-    "Figure 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Overall quality, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 2 in Appendix B further illustrated that individual-AI pairs exhibited a significantly greater likelihood of exceptionally low performance when compared to AI teams",
-   "page": 17,
-   "estimand_id": "E36",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7",
-    "Figure 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Novelty, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 2 in Appendix B further illustrated that individual-AI pairs exhibited a significantly greater likelihood of exceptionally low performance when compared to AI teams",
-   "page": 17,
-   "estimand_id": "E37",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7",
-    "Figure 2 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Usefulness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "As detailed in Table 7 in Appendix B, we first compare the differences in task completion time between AI teams and human-only teams.",
-   "page": 17,
-   "estimand_id": "E38",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Task completion time, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E39",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Overall quality, for CEM Sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E40",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Novelty, for CEM Sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E41",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus Human-Only Team on Usefulness, for CEM Sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E42",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O1",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Overall quality, for CEM Sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E43",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O2",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Novelty, for CEM Sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results above are similar robust (details shown in Table 11 and Table 12 in Appendix B).",
-   "page": 19,
-   "estimand_id": "E44",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C3",
-   "outcome_id": "O3",
-   "subgroup": "CEM Sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12 Appendix B"
-   ],
-   "statement": "In Content generating and strategy development tasks (Individuals), Individual-AI Pair versus AI Team (Single & Multiple) on Usefulness, for CEM Sample.",
+   "statement": "In Experiment I tasks, multiple-AI team condition versus single-AI team condition on Team Satisfaction.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "The bar graphs represent specific scores when the moderating variable takes different values (mean +/- SD) under specific experimental conditions (single-AI team or multiple-AI team).",
+   "page": 31,
+   "label": "high Team IQ vs low Team IQ",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team IQ as moderating variables ... when the moderating variable takes different values (mean +/- SD)",
+   "ordered_by": "Team IQ",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Likewise, the interaction with team size was significant, enhancing Overall (β = 0.288, p < .05), Novelty (β = 0.235, p < .10), and Usefulness (β = 0.252, p < .10)",
+   "page": 15,
+   "label": "high Team size vs low Team size",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team size as moderating variables ... when the moderating variable takes different values (mean +/- SD)",
+   "ordered_by": "Team size",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, the interaction with team familiarity also yielded",
+   "page": 15,
+   "label": "high Team familiarity vs low Team familiarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team familiarity as moderating variables ... when the moderating variable takes different values (mean +/- SD)",
+   "ordered_by": "Team familiarity",
+   "position": "high",
+   "model_quote": "Furthermore, the interaction with team familiarity also yielded positive effects on Overall",
+   "check": "snapped"
+  }
+ ],
+ "horizons": []
 }

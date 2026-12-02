@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-17 06:49 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 83,272 input and 10,241 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:32 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 87,018 input and 17,227 output tokens, about $0.38. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,131 +8,160 @@ Four passes run 2026-11-17 06:49 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Automated Job Interviews | Applicants for customer service jobs have their job interview conducted by a human recruiter or an AI voice agent, or choose between them. Recruiters then evaluate the interview and post-test scores (language and analytical, measured unaided) to make hiring decisions. Job performance (average handle time, quality assurance, customer satisfaction) of hired applicants is also measured later as unaided work. | 67,056 eligible applicants for entry-level customer service jobs in the Philippines | p. 2 ✓ “Applicants who pass an initial screening are randomly assigned to be interviewed by a human recruiter ( Human interviewer condition) or by an AI voice agent ( AI interviewer).” |
+| T1 | Job interview and recruitment process | Applicants go through a recruitment process including a job interview, followed by an assessment and a hiring decision. | Applicants for entry-level customer service jobs | p. 3 ✓ “Applicants were randomly assigned to be interviewed by either human recruiters or AI voice agents” |
+| T2 | Customer service work | Workers handle customer service requests and are evaluated on performance metrics. | Hired applicants | p. 12 ✓ “After completing training, applicants begin regular employment with the client.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Human Interviewer | Assigned to be interviewed by a human recruiter following structured guidelines. | Applicants assigned to human interview | 13557 | p. 14 ✓ “13,557 applications (20.22%) were randomized into the Human Interviewer condition” | p. 13 ✓ “In the Human Interviewer condition, applicants are interviewed by a human recruiter.” |
-| T1 | T1 |  |  | AI Interviewer | Assigned to be interviewed by an AI voice agent following the same structured guidelines. | Applicants assigned to AI interview | 40103 | p. 14 ✓ “40,103 applications (59.81%) were randomized into the AI Interviewer condition” | p. 13 ✓ “In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.” |
-| T2 | T1 |  |  | Choice of Interviewer | Offered the choice between a human recruiter and the AI voice agent upon receiving the interview invitation. | Applicants allowed to choose their interviewer | 13396 | p. 14 ✓ “13,396 (19.98%) into the Choice of Interviewer condition” | p. 13 ✓ “Lastly, in theChoice of Interviewercondition, applicants can choose whether a human or an AI voice agent will interview them.” |
-| C2 | T1 | yes | none | Descriptive baseline for Choice | None (dummy reference for descriptive outcome) | Applicants allowed to choose their interviewer |  |  | p. 36 ✓ “in both modes, most applicants prefer to interview with an AI voice agent instead of a human recruiter.” |
+| C | T1 | yes | no_ai_concurrent | Human Interviewer | Interviewed by a human recruiter | Applicants for entry-level customer service jobs | 13557 | p. 14 ✓ “13,557 applications (20.22%) were randomized into the Human Interviewer condition” | p. 13 ✓ “In the Human Interviewer condition, applicants are interviewed by a human recruiter.” |
+| T1 | T1 |  |  | AI Interviewer | Interviewed by an AI voice agent | Applicants for entry-level customer service jobs | 40103 | p. 14 ✓ “40,103 applications (59.81%) were randomized into the AI Interviewer condition” | p. 13 ✓ “In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.” |
+| T2 | T1 |  |  | Choice of Interviewer | Choice between a human recruiter and an AI voice agent | Applicants for entry-level customer service jobs | 13396 | p. 14 ✓ “and 13,396 (19.98%) into the Choice of Interviewer condition” | p. 13 ✓ “in the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.” |
+| C2 | T2 | yes | no_ai_concurrent | Hired from Human Interviewer | Regular customer service work after being hired through a human-led interview | Hired applicants |  |  | p. 19 ✓ “the Human Interviewer condition” |
+| T3 | T2 |  |  | Hired from AI Interviewer | Regular customer service work after being hired through an AI-led interview | Hired applicants |  |  | p. 19 ✓ “workers hired in the AI Interviewer condition” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| o_offer | Received job offer | Percentage | up | labour_market |  | employment_hiring | worker | Recruiter's decision in the system | p. 22 ✓ “whether an application led to a job offer” |
-| o_start | Started job | Percentage | up | labour_market |  | employment_hiring | worker | Company records | p. 16 ✓ “The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job” |
-| o_ret_1m | Employed after one month | Percentage | up | labour_market |  | employment_hiring | worker | Company records | p. 16 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” |
-| o_ret_2m | Employed after two months | Percentage | up | labour_market |  | employment_hiring | worker | Company records | p. 17 ✓ “the likelihood that applicants are still employed is 19% higher after two months” |
-| o_ret_3m | Employed after three months | Percentage | up | labour_market |  | employment_hiring | worker | Company records | p. 17 ✓ “the likelihood that applicants are still employed is... 18% higher after three months” |
-| o_ret_4m | Employed after four months | Percentage | up | labour_market |  | employment_hiring | worker | Company records | p. 17 ✓ “the likelihood that applicants are still employed is... 19% higher after four months” |
-| o_accept | Accepted job offer | Percentage | up | labour_market |  | employment_hiring | worker | Applicant response to offer | p. 34 ✓ “In total, of the 6,319 job offers made, applicants accepted 5,854, implying a 92.64% acceptance rate.” |
-| o_vol_sep | Voluntary separation fraction | Percentage | neutral | labour_market |  | employment_hiring | worker | Reason for separation in company records | p. 18 ✓ “Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition.” |
-| o_topics_cov | Percentage of topics covered | Percentage | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | NLP analysis of transcript | p. 23 ✓ “the percentage of topics covered, i.e., how many out of all topics the recruiter covered” |
-| o_topic_order | Correlation actual with guideline topic order | Kendall's tau | up | performance | other | productivity_quality | output | NLP analysis of transcript sequence | p. 23 ✓ “the correlation of the actual with guideline topic order (using Kendall’s τ), measuring how closely recruiters followed the guideline topic order” |
-| o_sim_quest | Similarity actual with guideline questions | Cosine similarity | up | performance | other | productivity_quality | output | NLP text embedding distance | p. 23 ✓ “the similarity of the actual with guideline questions, measuring how closely recruiters phrased questions following the guidelines.” |
-| o_dist_quest | Distance between average and actual recruiter question | Distance score | down | performance | other | productivity_quality | output | NLP text embedding distance | p. 24 ✓ “we compute the distance between each recruiter’s question embedding and the centroid embedding of all recruiters for that topic” |
-| o_followup | Likelihood that interviewer next move is follow-up question | Percentage | neutral | behaviour |  | other | output | NLP analysis of conversational moves | p. 27 ✓ “the likelihood that an interviewer poses an Adaptive follow-up question depending on whether the applicant’s response showed a specificity deficit or a substantive deficit.” |
-| o_info_elements | Mean number of unique information elements elicited per interview | Count | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | NLP analysis of transcript | p. 26 ✓ “number of unique information elements elicited, which measures the number of distinct information elements for which the interview collected sufficient information.” |
-| o_vocab_rich | Vocabulary richness score | Score | up | performance | rating | productivity_quality | worker | NLP analysis of transcript | p. 28 ✓ “(1) vocabulary richness” |
-| o_syn_comp | Syntactic complexity score | Score | up | performance | rating | productivity_quality | worker | NLP analysis of transcript | p. 28 ✓ “(2) syntactic complexity” |
-| o_disc_mark | Discourse marker frequency | Frequency | neutral | performance | throughput | productivity_time | worker | NLP analysis of transcript | p. 28 ✓ “(3) frequency of discourse markers (sequential, causal, and clarifying words)” |
-| o_ls_match | Linguistic style match Index | Index | neutral | performance | other | productivity_quality | worker | NLP analysis of transcript | p. 28 ✓ “(8) an index of linguistic style matching between the interviewer and the applicant.” |
-| o_filler | Filler word frequency | Frequency | down | performance | throughput | productivity_time | worker | NLP analysis of transcript | p. 28 ✓ “(4) frequency of filler words” |
-| o_num_quest | Number of questions by applicant | Count | neutral | behaviour |  | other | worker | NLP analysis of transcript | p. 28 ✓ “(7) the number of questions posed by the applicant.” |
-| o_backchannel | Backchannel cue frequency | Frequency | down | performance | throughput | productivity_time | worker | NLP analysis of transcript | p. 28 ✓ “(5) frequency of backchannel cues (short cues indicating attention or agreement).” |
-| o_exchanges | Number of exchanges interviewer-applicant | Count | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | NLP analysis of transcript | p. 28 ✓ “(6) the number of exchanges between the interviewer and the applicant” |
-| o_int_score | Interview score | 1 to 3 scale | up | performance | rating | productivity_quality | output | Recruiter's rating | p. 30 ✓ “we observe the interview score (1,2,3) with which a recruiter rated an applicant’s interview performance.” |
-| o_int_sent | Sentiment of interview justification (positive) | Percentage | up | performance | rating | productivity_quality | output | NLP sentiment analysis | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition.” |
-| o_comprehensive | Interview is comprehensive | Percentage | up | performance | pass_rate | productivity_quality | output | NLP analysis of transcript | p. 83 ✓ “We find that the largest share of interviews is classified as comprehensive interviews” |
-| o_screen_out | Interview resulted in Screen-out | Percentage | down | performance | error_count | productivity_quality | output | NLP analysis of transcript | p. 83 ✓ “In total, 7% of AI and 25% of human interviews are Screen-outs, in which the interview is ended by the recruiter because the applicant does not meet certain requirements.” |
-| o_disengaged | Interview resulted in Disengaged interaction | Percentage | down | behaviour |  | other | output | NLP analysis of transcript | p. 83 ✓ “Instances of Disengaged interactions, where applicants are unresponsive, distracted, or disinterested” |
-| o_nps | Net promoter score | 1-10 scale | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 34 ✓ “the NPS – how applicants rate their propensity to recommend the recruiting firm to a friend” |
-| o_rec_know_comp | Perceived recruiter knowledgeable about the company | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm” |
-| o_rec_know_role | Perceived recruiter knowledgeable about the role | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 37 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm” |
-| o_time_valued | Perceived time was valued | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “the extent to which applicants felt their time was valued by the recruiter” |
-| o_quest_rel | Perceived relevance of interview questions | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “the perceived relevance of the interview questions, with applicants rating the AI voice agent as asking slightly more relevant questions” |
-| o_rec_qual_idx | Perceived recruiter quality index | Index | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “The index of perceived recruiter quality, which averages the individual items” |
-| o_stress | Interview perceived as stressful | Score | down | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful” |
-| o_comfort | Interview perceived as comfortable | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful and more comfortable” |
-| o_natural | Interview perceived as natural | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural” |
-| o_int_qual_idx | Perceived interview quality index | Index | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “index of perceived interview quality for human-led interviews than for AI-led interviews” |
-| o_flow | Perceived follow-up flow | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly” |
-| o_freq_feed | Perceived frequency of feedback | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly” |
-| o_fairness | Perceived fairness of interview | Score | up | subjective |  | secondary_outcome | worker | Applicant survey | p. 35 ✓ “asked to rate the fairness of their interview, applicants rate it similarly across both treatments” |
-| o_open_pos | Positive sentiment in open-ended feedback | Percentage | up | subjective |  | secondary_outcome | worker | NLP sentiment analysis of survey | p. 37 ✓ “the likelihood that applicants express a positive sentiment is higher in the 23The analysis was conducted on” |
-| o_choice_ai | Choice of Interviewer (AI = 1) | Binary | neutral | behaviour |  | adoption_usage | worker | Applicant choice in system | p. 36 ✓ “in both modes, most applicants prefer to interview with an AI voice agent instead of a human recruiter.” |
-| o_offer_rate_recruiter | Average job offer rate (%) | Percentage | neutral | labour_market |  | employment_hiring | worker | Recruiter's decision in the system | p. 33 ✓ “we calculate the average offer rate of each recruiter, separately for the Human Interviewer and AI Interviewer conditions.” |
+| out_job_offer | Received job offer | indicator | up | labour_market |  | employment_hiring | worker | firm records | p. 16 ✓ “We first examine whether applicants receive a job offer” |
+| out_started_job | Started job | indicator | up | labour_market |  | employment_hiring | worker | firm records | p. 16 ✓ “The same pattern appears for job starts” |
+| out_retention | Employed after | indicator | up | labour_market |  | employment_hiring | worker | firm records | p. 12 ✓ “retention rate among applicants, as the client firms compensate them for hires who remain employed” |
+| out_voluntary_separation | Separation was voluntary | indicator | neutral | labour_market |  | employment_hiring | worker | firm records | p. 18 ✓ “whether separation was voluntary (i.e., initiated by the employee) or involuntary” |
+| out_handle_time | Average handle time | minutes | down | performance | duration | productivity_time | worker | system data | p. 19 ✓ “The first is average handle time, the average number of minutes a worker spends handling a customer request from start to finish.” |
+| out_qa_score | Quality assurance | score (0-100) | up | performance | rating | productivity_quality | worker | employer review | p. 19 ✓ “The second is the quality assurance score (between 0 and 100), the employer’s assessment of a worker’s quality in handling customer requests” |
+| out_csat | Customer satisfaction | score (0-100) | up | performance | rating | productivity_quality | recipient | customer feedback | p. 19 ✓ “The third is the customer satisfaction score (between 0 and 100), which measures customer feedback elicited after a request.” |
+| out_topic_coverage | Percentage of topics covered | percentage | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | AI transcript analysis | p. 23 ✓ “the percentage of topics covered, i.e., how many out of all topics the recruiter covered” |
+| out_topic_order | Correlation of actual with guideline topic order | Kendall's tau | up | performance | other | other | output | AI transcript analysis | p. 23 ✓ “the correlation of the actual with guideline topic order (using Kendall’s τ), measuring how closely recruiters followed the guideline topic order” |
+| out_guideline_similarity | Similarity of actual with guideline questions | cosine similarity | up | performance | other | other | output | AI transcript analysis | p. 23 ✓ “the similarity of the actual with guideline questions, measuring how closely recruiters phrased questions following the guidelines.” |
+| out_distance_score | Distance between average and actual recruiter question | distance score | neutral | performance | dispersion | performance_dispersion | output | AI transcript analysis | p. 24 ✓ “we compute the distance between each recruiter’s question embedding and the centroid embedding of all recruiters for that topic” |
+| out_follow_up_rate | Likelihood that interviewer next move is follow-up question | indicator | neutral | behaviour |  | other | worker | AI transcript analysis | p. 27 ✓ “we compare, across treatments, the likelihood that an interviewer poses an Adaptive follow-up question depending on whether the applicant’s response showed a specificity deficit or a substantive deficit.” |
+| out_unique_info | Number of unique information elements elicited | count | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | AI transcript analysis | p. 26 ✓ “we construct the variable number of unique information elements elicited, which measures the number of distinct information elements for which the interview collected sufficient information.” |
+| out_exchanges | Number of exchanges interviewer-applicant | count | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | AI transcript analysis | p. 28 ✓ “the number of exchanges between the interviewer and the applicant” |
+| out_vocab_richness | Vocabulary richness score | score | up | performance | rating | productivity_quality | worker | AI transcript analysis | p. 28 ✓ “vocabulary richness” |
+| out_syntactic_complexity | Syntactic complexity score | score | up | performance | rating | productivity_quality | worker | AI transcript analysis | p. 28 ✓ “syntactic complexity” |
+| out_discourse_marker | Discourse marker frequency | frequency | neutral | behaviour |  | other | worker | AI transcript analysis | p. 28 ✓ “frequency of discourse markers (sequential, causal, and clarifying words)” |
+| out_style_match | Linguistic style match index | index | neutral | behaviour |  | other | worker | AI transcript analysis | p. 28 ✓ “an index of linguistic style matching between the interviewer and the applicant.” |
+| out_filler_word | Filler word frequency | frequency | down | behaviour |  | other | worker | AI transcript analysis | p. 28 ✓ “frequency of filler words” |
+| out_applicant_questions | Number of questions by applicant | count | neutral | behaviour |  | other | worker | AI transcript analysis | p. 28 ✓ “the number of questions posed by the applicant.” |
+| out_backchannel_cue | Backchannel cue frequency | frequency | neutral | behaviour |  | other | worker | AI transcript analysis | p. 28 ✓ “frequency of backchannel cues (short cues indicating attention or agreement).” |
+| out_interview_score | Interview score by recruiter | score (1-3) | up | performance | rating | productivity_quality | output | recruiter rating | p. 22 ✓ “the score (1, 2, 3) with which recruiters rate applicants’ interview performance” |
+| out_justification_sentiment | Positive sentiment in interview justification | fraction | up | performance | rating | productivity_quality | output | AI transcript analysis | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment” |
+| out_weight_interview | Predictive weight of interview score on job offer | coefficient | neutral | behaviour |  | other | worker | regression | p. 31 ✓ “the interview score is significantly less predictive.” |
+| out_weight_language | Predictive weight of language test score on job offer | coefficient | neutral | behaviour |  | other | worker | regression | p. 31 ✓ “The language score is significantly more predictive of offers in AI Interviewer” |
+| out_weight_analytical | Predictive weight of analytical test score on job offer | coefficient | neutral | behaviour |  | other | worker | regression | p. 32 ✓ “Analytical test score (std.) × AI Interviewer” |
+| out_comprehensive | Interview is comprehensive | indicator | up | performance | pass_rate | productivity_quality | output | AI transcript analysis | p. 83 ✓ “We find that the largest share of interviews is classified as comprehensive interviews” |
+| out_acceptance | Accepted job offer | indicator | up | behaviour |  | adoption_usage | worker | firm records | p. 34 ✓ “influence their decision about whether to accept a job offer.” |
+| out_nps | Net promoter score | score (1-10) | up | subjective |  | secondary_outcome | worker | applicant survey | p. 34 ✓ “the NPS – how applicants rate their propensity to recommend the recruiting firm to a friend” |
+| out_knowledge_company | Recruiter knowledgeable about company | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm” |
+| out_knowledge_role | Recruiter knowledgeable about role | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test) or the role” |
+| out_time_valued | Time valued during recruitment process | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “the extent to which applicants felt their time was valued by the recruiter” |
+| out_relevant_questions | Questions relevant to job | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “the perceived relevance of the interview questions, with applicants rating the AI voice agent as asking slightly more relevant questions” |
+| out_recruiter_quality_index | Perceived recruiter quality index | index | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “The index of perceived recruiter quality, which averages the individual items” |
+| out_stress | Interview stressful | score | down | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful” |
+| out_comfort | Interview comfortable | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “and more comfortable” |
+| out_naturalness | Interview natural | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural” |
+| out_interview_quality_index | Perceived interview quality index | index | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “This results in a higher index of perceived interview quality” |
+| out_follow_up_survey | Follow-up flow and frequency of feedback | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “When asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly” |
+| out_fairness | Interview fair | score | up | subjective |  | secondary_outcome | worker | applicant survey | p. 35 ✓ “When asked to rate the fairness of their interview, applicants rate it similarly across both treatments” |
+| out_open_feedback_sentiment | Positive sentiment in open-ended survey response | fraction | up | subjective |  | secondary_outcome | worker | AI transcript analysis | p. 35 ✓ “We use sentiment analysis to classify whether applicants express negative, positive, or neutral sentiment in their text.” |
+| out_language_score | Language test score | score (1-6) | up | performance | rating | productivity_quality | worker | standardized test | p. 11 ✓ “The language component assesses applicants’ writing and reading capabilities in English through classic language testing tasks.” |
+| out_analytical_score | Analytical test score | score (0-100) | up | performance | rating | productivity_quality | worker | standardized test | p. 11 ✓ “The quantitative skill component consists of three individual parts: attention to detail, verbal reasoning, and numerical ability.” |
+| out_recruiter_offer_rate | Average job offer rate (recruiter level) | percentage | up | behaviour |  | other | worker | firm records | p. 33 ✓ “we calculate the average offer rate of each recruiter, separately for the Human Interviewer and AI Interviewer conditions.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| e1 | T1 | T1 vs C | o_offer | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5, Table B.10 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Full sample | p. 16 ✓ “applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer” |
-| e2 | T1 | T1 vs C | o_start | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Started job, for Full sample | p. 16 ✓ “The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job” |
-| e3 | T1 | T1 vs C | o_ret_1m | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after one month, for Full sample | p. 16 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” |
-| e4 | T1 | T1 vs C | o_ret_2m | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after two months, for Full sample | p. 17 ✓ “the likelihood that applicants are still employed is 19% higher after two months” |
-| e5 | T1 | T1 vs C | o_ret_3m | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after three months, for Full sample | p. 17 ✓ “the likelihood that applicants are still employed is... 18% higher after three months” |
-| e6 | T1 | T1 vs C | o_ret_4m | Full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after four months, for Full sample | p. 17 ✓ “the likelihood that applicants are still employed is... 19% higher after four months” |
-| e7 | T1 | T1 vs C | o_start | Applicants who accepted an offer |  | ai_vs_no_ai |  | Table B.6, Figure A.3 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Started job, for Applicants who accepted an offer | p. 17 ✓ “Among applicants who accepted an offer, 68.84% inHuman Interviewer and 73.36% in AI Interviewer successfully start their job.” |
-| e8 | T1 | T1 vs C | o_ret_1m | Applicants who accepted an offer |  | ai_vs_no_ai |  | Table B.6, Figure A.3 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after one month, for Applicants who accepted an offer | p. 17 ✓ “After one month, 60.60% and 64.32%, respectively, are still employed.” |
-| e9 | T1 | T1 vs C | o_ret_2m | Applicants who accepted an offer |  | ai_vs_no_ai |  | Table B.6, Figure A.3 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after two months, for Applicants who accepted an offer | p. 18 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed” |
-| e10 | T1 | T1 vs C | o_ret_3m | Applicants who accepted an offer |  | ai_vs_no_ai |  | Table B.6, Figure A.3 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after three months, for Applicants who accepted an offer | p. 18 ✓ “after three months, these numbers are 53.71% and 56.96%” |
-| e11 | T1 | T1 vs C | o_ret_4m | Applicants who accepted an offer |  | ai_vs_no_ai |  | Table B.6, Figure A.3 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after four months, for Applicants who accepted an offer | p. 18 ✓ “after four months, they are 53.26% and 56.60%” |
-| e12 | T1 | T1 vs C | o_accept | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Accepted job offer, for Full sample | p. 5 ✓ “Applicants accept job offers with similar likelihoods in the AI Interviewer condition relative to the Human Interviewer condition.” |
-| e13 | T1 | T1 vs C | o_vol_sep | Hired applicants |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Voluntary separation fraction, for Hired applicants | p. 18 ✓ “Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition.” |
-| e14 | T1 | T1 vs C | o_topics_cov | Full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Percentage of topics covered, for Full sample | p. 23 ✓ “we find that an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference” |
-| e15 | T1 | T1 vs C | o_topic_order | Full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Correlation actual with guideline topic order, for Full sample | p. 23 ✓ “While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer” |
-| e16 | T1 | T1 vs C | o_sim_quest | Full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Similarity actual with guideline questions, for Full sample | p. 23 ✓ “The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference” |
-| e17 | T1 | T1 vs C | o_dist_quest | Full sample |  | ai_vs_no_ai |  | Table B.8 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Full sample | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
-| e18 | T1 | T1 vs C | o_followup | Responses with no specificity deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with no specificity deficit | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient” |
-| e19 | T1 | T1 vs C | o_followup | Responses with a specificity deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with a specificity deficit | p. 27 ✓ “For insufficient answers, we find no difference between AI and human interviewers for substantive deficit (p = 0.69), and only a small, albeit statistically significant, difference for specificity deficit” |
-| e20 | T1 | T1 vs C | o_followup | Responses with no substantive deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with no substantive deficit | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient” |
-| e21 | T1 | T1 vs C | o_followup | Responses with a substantive deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with a substantive deficit | p. 27 ✓ “For insufficient answers, we find no difference between AI and human interviewers for substantive deficit” |
-| e22 | T1 | T1 vs C | o_info_elements | Full sample |  | ai_vs_no_ai |  | Figure 3, Figure A.5 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Mean number of unique information elements elicited per interview, for Full sample | p. 27 ✓ “the AI voice agent elicits significantly more unique information elements, both at the initial stage and when including the adaptive stage” |
-| e23 | T1 | T1 vs C | o_vocab_rich | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Vocabulary richness score, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e24 | T1 | T1 vs C | o_syn_comp | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Syntactic complexity score, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e25 | T1 | T1 vs C | o_disc_mark | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Discourse marker frequency, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e26 | T1 | T1 vs C | o_ls_match | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Linguistic style match Index, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e27 | T1 | T1 vs C | o_filler | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Filler word frequency, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e28 | T1 | T1 vs C | o_num_quest | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Number of questions by applicant, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e29 | T1 | T1 vs C | o_backchannel | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Backchannel cue frequency, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e30 | T1 | T1 vs C | o_exchanges | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Number of exchanges interviewer-applicant, for Full sample | p. 29 ✓ “the average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance” |
-| e31 | T1 | T1 vs C | o_int_score | Full sample |  | ai_vs_no_ai |  | Figure A.8 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Full sample | p. 30 ✓ “On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference” |
-| e32 | T1 | T1 vs C | o_int_score | Walk-in mode |  | ai_vs_no_ai |  | Figure A.8 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Walk-in mode | p. 30 ✓ “We find that higher scores inAI Interviewer are driven exclusively by a higher frequency of score 2 rather than score 1” |
-| e33 | T1 | T1 vs C | o_int_score | Remote mode |  | ai_vs_no_ai |  | Figure A.8 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Remote mode | p. 30 ✓ “We find that higher scores inAI Interviewer are driven exclusively by a higher frequency of score 2 rather than score 1” |
-| e34 | T1 | T1 vs C | o_int_sent | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Sentiment of interview justification (positive), for Full sample | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition.” |
-| e35 | T1 | T1 vs C | o_comprehensive | Full sample |  | ai_vs_no_ai |  | Figure A.7, Table B.17 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview is comprehensive, for Full sample | p. 83 ✓ “In total, 42% of interviews conducted by the AI voice agent and 39% of interviews conducted by a human recruiter are classified in this way.” |
-| e36 | T1 | T1 vs C | o_screen_out | Full sample |  | ai_vs_no_ai |  | Figure A.7 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview resulted in Screen-out, for Full sample | p. 83 ✓ “In total, 7% of AI and 25% of human interviews are Screen-outs, in which the interview is ended by the recruiter because the applicant does not meet certain requirements.” |
-| e37 | T1 | T1 vs C | o_disengaged | Full sample |  | ai_vs_no_ai |  | Figure A.7 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview resulted in Disengaged interaction, for Full sample | p. 83 ✓ “Instances of Disengaged interactions, where applicants are unresponsive, distracted, or disinterested, account for 12% and 9% of interviews, respectively” |
-| e38 | T1 | T1 vs C | o_nps | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Net promoter score, for Full sample | p. 36 ✓ “We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the” |
-| e39 | T1 | T1 vs C | o_rec_know_comp | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter knowledgeable about the company, for Full sample | p. 35 ✓ “there were no significant differences in how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm” |
-| e40 | T1 | T1 vs C | o_rec_know_role | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter knowledgeable about the role, for Full sample | p. 37 ✓ “there were no significant differences in how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm” |
-| e41 | T1 | T1 vs C | o_time_valued | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived time was valued, for Full sample | p. 35 ✓ “there were no significant differences in... the extent to which applicants felt their time was valued by the recruiter” |
-| e42 | T1 | T1 vs C | o_quest_rel | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived relevance of interview questions, for Full sample | p. 35 ✓ “The only notable difference is in the perceived relevance of the interview questions, with applicants rating the AI voice agent as asking slightly more relevant questions” |
-| e43 | T1 | T1 vs C | o_rec_qual_idx | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter quality index, for Full sample | p. 35 ✓ “The index of perceived recruiter quality, which averages the individual items, also shows no difference between treatments” |
-| e44 | T1 | T1 vs C | o_stress | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as stressful, for Full sample | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful” |
-| e45 | T1 | T1 vs C | o_comfort | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as comfortable, for Full sample | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful and more comfortable” |
-| e46 | T1 | T1 vs C | o_natural | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as natural, for Full sample | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural” |
-| e47 | T1 | T1 vs C | o_int_qual_idx | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived interview quality index, for Full sample | p. 35 ✓ “This results in a higher index of perceived interview quality for human-led interviews than for AI-led interviews” |
-| e48 | T1 | T1 vs C | o_flow | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived follow-up flow, for Full sample | p. 35 ✓ “asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly” |
-| e49 | T1 | T1 vs C | o_freq_feed | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived frequency of feedback, for Full sample | p. 35 ✓ “asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly” |
-| e50 | T1 | T1 vs C | o_fairness | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived fairness of interview, for Full sample | p. 35 ✓ “asked to rate the fairness of their interview, applicants rate it similarly across both treatments” |
-| e51 | T1 | T1 vs C | o_open_pos | Full sample |  | ai_vs_no_ai |  |  | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Positive sentiment in open-ended feedback, for Full sample | p. 37 ✓ “the likelihood that applicants express a positive sentiment is higher in the 23The analysis was conducted on” |
-| e52 | T1 | T1 vs C | o_offer | By interview score (std.) |  | interaction |  | Table 2, Table B.10 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By interview score (std.) | p. 31 ✓ “The language score is significantly more predictive of offers in AI Interviewer, while the interview score is significantly less predictive.” |
-| e53 | T1 | T1 vs C | o_offer | By language test score (std.) |  | interaction |  | Table 2, Table B.10 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By language test score (std.) | p. 31 ✓ “The language score is significantly more predictive of offers in AI Interviewer, while the interview score is significantly less predictive.” |
-| e54 | T1 | T1 vs C | o_offer | By analytical test score (std.) |  | interaction |  | Table 2, Table B.10 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By analytical test score (std.) | p. 31 ✓ “The language score is significantly more predictive of offers in AI Interviewer, while the interview score is significantly less predictive.” |
-| e55 | T1 | T1 vs C | o_offer | Recruiters who consider interview <= test (survey), by interview score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by interview score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e56 | T1 | T1 vs C | o_offer | Recruiters who consider interview <= test (survey), by language test score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by language test score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e57 | T1 | T1 vs C | o_offer | Recruiters who consider interview <= test (survey), by analytical test score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by analytical test score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e58 | T1 | T1 vs C | o_offer | Recruiters who consider interview > test (survey), by interview score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by interview score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e59 | T1 | T1 vs C | o_offer | Recruiters who consider interview > test (survey), by language test score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by language test score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e60 | T1 | T1 vs C | o_offer | Recruiters who consider interview > test (survey), by analytical test score (std.) |  | interaction |  | Table B.11 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by analytical test score (std.) | p. 33 ✓ “We indeed find that the interaction of treatment with interview score is more negative (and only statistically significant) for recruiters who consider the interview as more important than the standardized scores.” |
-| e61 | T1 | T2 vs C2 | o_choice_ai | By perceived impact of AI on applicant |  | association |  | Table B.14 | In Automated Job Interviews, Choice of Interviewer versus Descriptive baseline for Choice on Choice of Interviewer (AI = 1), for By perceived impact of AI on applicant | p. 37 ✓ “Regressing the interview choice on the survey item, we find that the item predicts the choices” |
-| e62 | T1 | T1 vs C | o_offer_rate_recruiter | By number of applications assigned to recruiter |  | interaction |  | Table E.1 | In Automated Job Interviews, AI Interviewer versus Human Interviewer on Average job offer rate (%), for By number of applications assigned to recruiter | p. 88 ✓ “Hence, the negative association of the number of applications with offer rates is less pronounced in the AI Interviewer condition relative to the Human Interviewer condition.” |
+| est_job_offer | T1 | T1 vs C | out_job_offer | full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5, Table B.10 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Received job offer | p. 16 ✓ “The likelihood of receiving a job offer is 8.70% in the Human Interviewer condition (1,179 out of 13,557 applicants) and 9.73% in the AI Interviewer condition” |
+| est_started_job | T1 | T1 vs C | out_started_job | full sample |  | ai_vs_no_ai |  | Figure 1, Table B.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Started job | p. 16 ✓ “The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job” |
+| est_retention_1m | T1 | T1 vs C | out_retention | full sample | one month | ai_vs_no_ai |  | Figure 1, Table B.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at one month | p. 16 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” |
+| est_retention_2m | T1 | T1 vs C | out_retention | full sample | two months | ai_vs_no_ai |  | Figure 1, Table B.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at two months | p. 17 ✓ “The positive effect persists over longer horizons (Panels D–F): the likelihood that applicants are still employed is 19% higher after two months” |
+| est_retention_3m | T1 | T1 vs C | out_retention | full sample | three months | ai_vs_no_ai |  | Figure 1, Table B.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at three months | p. 17 ✓ “18% higher after three months” |
+| est_retention_4m | T1 | T1 vs C | out_retention | full sample | four months | ai_vs_no_ai |  | Figure 1, Table B.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at four months | p. 17 ✓ “and 19% higher after four months (p < 0.001, p < 0.001, and p < 0.001, respectively, two-sample proportion tests).” |
+| est_started_job_acc | T1 | T1 vs C | out_started_job | applicants who accepted an offer |  | ai_vs_no_ai |  | Figure A.3, Table B.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Started job, for applicants who accepted an offer | p. 17 ✓ “Among applicants who accepted an offer, 68.84% in Human Interviewer and 73.36% in AI Interviewer successfully start their job.” |
+| est_retention_1m_acc | T1 | T1 vs C | out_retention | applicants who accepted an offer | one month | ai_vs_no_ai |  | Figure A.3, Table B.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at one month | p. 17 ✓ “After one month, 60.60% and 64.32%, respectively, are still employed.” |
+| est_retention_2m_acc | T1 | T1 vs C | out_retention | applicants who accepted an offer | two months | ai_vs_no_ai |  | Figure A.3, Table B.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at two months | p. 18 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed” |
+| est_retention_3m_acc | T1 | T1 vs C | out_retention | applicants who accepted an offer | three months | ai_vs_no_ai |  | Figure A.3, Table B.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at three months | p. 18 ✓ “after three months, these numbers are 53.71% and 56.96% ( p = 0.057)” |
+| est_retention_4m_acc | T1 | T1 vs C | out_retention | applicants who accepted an offer | four months | ai_vs_no_ai |  | Figure A.3, Table B.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at four months | p. 18 ✓ “and after four months, they are 53.26% and 56.60% ( p = 0.050).” |
+| est_voluntary_separation | T2 | T3 vs C2 | out_voluntary_separation | full sample |  | ai_vs_no_ai |  |  | In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Separation was voluntary | p. 18 ✓ “58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition.” |
+| est_handle_time | T2 | T3 vs C2 | out_handle_time | full sample |  | ai_vs_no_ai |  | Table 1 | In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Average handle time | p. 19 ✓ “Workers in the AI Interviewer condition take slightly longer to handle requests” |
+| est_qa_score | T2 | T3 vs C2 | out_qa_score | full sample |  | ai_vs_no_ai |  | Table 1 | In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Quality assurance | p. 20 ✓ “The dependent variable in (3)-(4) is a monthly quality assurance score (from 0 to 100) by the employer about the worker” |
+| est_csat | T2 | T3 vs C2 | out_csat | full sample |  | ai_vs_no_ai |  | Table 1 | In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Customer satisfaction | p. 19 ✓ “while customers are also slightly more likely to be satisfied.” |
+| est_topic_coverage | T1 | T1 vs C | out_topic_coverage | full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Percentage of topics covered | p. 23 ✓ “an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%” |
+| est_topic_order | T1 | T1 vs C | out_topic_order | full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Correlation of actual with guideline topic order | p. 23 ✓ “While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer” |
+| est_guideline_similarity | T1 | T1 vs C | out_guideline_similarity | full sample |  | ai_vs_no_ai |  | Figure 2, Figure A.4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Similarity of actual with guideline questions | p. 23 ✓ “The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer” |
+| est_distance_intro | T1 | T1 vs C | out_distance_score | Introduction |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Introduction | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_source | T1 | T1 vs C | out_distance_score | Source verification |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Source verification | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_location | T1 | T1 vs C | out_distance_score | Location and commute |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Location and commute | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_goals | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Motivation and goals |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Motivation and goals | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_shifting | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Shifting schedule |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Shifting schedule | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_age | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Age verification |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Age verification | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_training | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Training |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Training | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_vacation | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Planned vacation |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Planned vacation | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_mot_other | T1 | T1 vs C | out_distance_score | Motivation & attrition risks – Other |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Other | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_education | T1 | T1 vs C | out_distance_score | Education verification |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Education verification | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_compensation | T1 | T1 vs C | out_distance_score | Compensation expectations |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Compensation expectations | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_employment | T1 | T1 vs C | out_distance_score | Employment history |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Employment history | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_rehire | T1 | T1 vs C | out_distance_score | Re-hire eligibility check |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Re-hire eligibility check | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_availability | T1 | T1 vs C | out_distance_score | Availability |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Availability | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_data_verif | T1 | T1 vs C | out_distance_score | Data verification |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Data verification | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_needs | T1 | T1 vs C | out_distance_score | Needs assessment |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Needs assessment | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_profiling | T1 | T1 vs C | out_distance_score | Profiling |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Profiling | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_further | T1 | T1 vs C | out_distance_score | Further procedure |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Further procedure | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_referral | T1 | T1 vs C | out_distance_score | Wrap-up & referrals – Referral |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Wrap-up & referrals – Referral | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_distance_closing | T1 | T1 vs C | out_distance_score | Wrap-up & referrals – Closing |  | ai_vs_no_ai |  | Table B.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Wrap-up & referrals – Closing | p. 24 ✓ “Across nearly all topics, we find that the distance is significantly lower for the AI Interviewer than for the Human Interviewer” |
+| est_follow_up_no_spec | T1 | T1 vs C | out_follow_up_rate | responses with no specificity deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with no specificity deficit | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient” |
+| est_follow_up_spec | T1 | T1 vs C | out_follow_up_rate | responses with specificity deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with specificity deficit | p. 27 ✓ “only a small, albeit statistically significant, difference for specificity deficit” |
+| est_follow_up_no_subs | T1 | T1 vs C | out_follow_up_rate | responses with no substantive deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with no substantive deficit | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient” |
+| est_follow_up_subs | T1 | T1 vs C | out_follow_up_rate | responses with substantive deficit |  | ai_vs_no_ai |  | Figure 3, Figure A.6 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with substantive deficit | p. 27 ✓ “we find no difference between AI and human interviewers for substantive deficit” |
+| est_unique_info_topic | T1 | T1 vs C | out_unique_info | topic-opening questions only |  | ai_vs_no_ai |  | Figure 3, Figure A.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of unique information elements elicited, for topic-opening questions only | p. 27 ✓ “In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview... In AI Interviewer, the corresponding numbers are 13.02” |
+| est_unique_info_follow | T1 | T1 vs C | out_unique_info | topic-opening and follow-up questions |  | ai_vs_no_ai |  | Figure 3, Figure A.5 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of unique information elements elicited, for topic-opening and follow-up questions | p. 27 ✓ “including Adaptive follow-up questions increases this number to 10.06... In AI Interviewer, the corresponding numbers are... 14.67” |
+| est_exchanges | T1 | T1 vs C | out_exchanges | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of exchanges interviewer-applicant | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly for six of the eight features” |
+| est_vocab_richness | T1 | T1 vs C | out_vocab_richness | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Vocabulary richness score | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_syntactic_complexity | T1 | T1 vs C | out_syntactic_complexity | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Syntactic complexity score | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_discourse_marker | T1 | T1 vs C | out_discourse_marker | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Discourse marker frequency | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_style_match | T1 | T1 vs C | out_style_match | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Linguistic style match index | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_filler_word | T1 | T1 vs C | out_filler_word | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Filler word frequency | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_applicant_questions | T1 | T1 vs C | out_applicant_questions | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of questions by applicant | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_backchannel_cue | T1 | T1 vs C | out_backchannel_cue | full sample |  | ai_vs_no_ai |  | Figure 4 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Backchannel cue frequency | p. 29 ✓ “As shown in Panel B of Figure 4, the average scores differ significantly” |
+| est_interview_score | T1 | T1 vs C | out_interview_score | full sample |  | ai_vs_no_ai |  | Figure A.8 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview score by recruiter | p. 30 ✓ “On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference” |
+| est_justification_sentiment | T1 | T1 vs C | out_justification_sentiment | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Positive sentiment in interview justification | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer” |
+| est_weight_interview | T1 | T1 vs C | out_weight_interview | full sample |  | ai_vs_no_ai |  | Table 2, Table B.10 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer | p. 31 ✓ “the interview score is significantly less predictive.” |
+| est_weight_language | T1 | T1 vs C | out_weight_language | full sample |  | ai_vs_no_ai |  | Table 2, Table B.10 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer | p. 31 ✓ “The language score is significantly more predictive of offers in AI Interviewer” |
+| est_weight_analytical | T1 | T1 vs C | out_weight_analytical | full sample |  | ai_vs_no_ai |  | Table 2, Table B.10 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer | p. 32 ✓ “Analytical test score (std.) × AI Interviewer” |
+| est_weight_interview_le | T1 | T1 vs C | out_weight_interview | recruiters who consider interview <= test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer, for recruiters who consider interview <= test (survey) | p. 62 ✓ “Interview score (std.) × AI Interviewer” |
+| est_weight_language_le | T1 | T1 vs C | out_weight_language | recruiters who consider interview <= test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer, for recruiters who consider interview <= test (survey) | p. 62 ✓ “Language test score (std.) × AI Interviewer” |
+| est_weight_analytical_le | T1 | T1 vs C | out_weight_analytical | recruiters who consider interview <= test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer, for recruiters who consider interview <= test (survey) | p. 62 ✓ “Analytical test score (std.) × AI Interviewer” |
+| est_weight_interview_gt | T1 | T1 vs C | out_weight_interview | recruiters who consider interview > test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer, for recruiters who consider interview > test (survey) | p. 62 ✓ “Interview score (std.) × AI Interviewer” |
+| est_weight_language_gt | T1 | T1 vs C | out_weight_language | recruiters who consider interview > test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer, for recruiters who consider interview > test (survey) | p. 62 ✓ “Language test score (std.) × AI Interviewer” |
+| est_weight_analytical_gt | T1 | T1 vs C | out_weight_analytical | recruiters who consider interview > test (survey) |  | ai_vs_no_ai |  | Table B.11 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer, for recruiters who consider interview > test (survey) | p. 62 ✓ “Analytical test score (std.) × AI Interviewer” |
+| est_comprehensive | T1 | T1 vs C | out_comprehensive | full sample |  | ai_vs_no_ai |  | Figure A.7, Table B.17 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview is comprehensive | p. 83 ✓ “We find that the largest share of interviews is classified as comprehensive interviews” |
+| est_acceptance | T1 | T1 vs C | out_acceptance | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Accepted job offer | p. 34 ✓ “we cannot reject the equality of acceptance rates between the two treatments at the 5% level” |
+| est_acceptance_chosen_human | T1 | T2 vs C | out_acceptance | chosen human vs assigned human |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Accepted job offer, for chosen human vs assigned human | p. 34 ✓ “We find no significant differences in acceptance rates when comparing the Human Interviewer condition with applicants who selected the human interviewer” |
+| est_acceptance_chosen_ai_assigned | T1 | T2 vs T1 | out_acceptance | chosen AI vs assigned AI |  | other |  |  | In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Accepted job offer, for chosen AI vs assigned AI | p. 34 ✓ “or the AI Interviewer condition with those who selected the AI voice agent” |
+| est_acceptance_chosen | T1 | T2 vs C | out_acceptance | chosen AI vs chosen human |  | association |  |  | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Accepted job offer, for chosen AI vs chosen human | p. 34 ✓ “Similarly, we find no significant difference in acceptance rates between applicants who chose the human interviewer and those who chose the AI voice agent” |
+| est_nps | T1 | T1 vs C | out_nps | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Net promoter score | p. 36 ✓ “We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the” |
+| est_knowledge_company | T1 | T1 vs C | out_knowledge_company | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Recruiter knowledgeable about company | p. 35 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test)” |
+| est_knowledge_role | T1 | T1 vs C | out_knowledge_role | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Recruiter knowledgeable about role | p. 35 ✓ “how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test) or the role (p = 0.11, t-test)” |
+| est_time_valued | T1 | T1 vs C | out_time_valued | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Time valued during recruitment process | p. 35 ✓ “the extent to which applicants felt their time was valued by the recruiter (p = 0.24, t-test).” |
+| est_relevant_questions | T1 | T1 vs C | out_relevant_questions | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Questions relevant to job | p. 35 ✓ “with applicants rating the AI voice agent as asking slightly more relevant questions (p = 0.044, t-test).” |
+| est_recruiter_quality_index | T1 | T1 vs C | out_recruiter_quality_index | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Perceived recruiter quality index | p. 35 ✓ “The index of perceived recruiter quality, which averages the individual items, also shows no difference between treatments (p = 0.92, t-test).” |
+| est_stress | T1 | T1 vs C | out_stress | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview stressful | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful” |
+| est_comfort | T1 | T1 vs C | out_comfort | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview comfortable | p. 35 ✓ “and more comfortable” |
+| est_naturalness | T1 | T1 vs C | out_naturalness | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview natural | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural ( p = 0.014, t-test).” |
+| est_interview_quality_index | T1 | T1 vs C | out_interview_quality_index | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Perceived interview quality index | p. 35 ✓ “This results in a higher index of perceived interview quality for human-led interviews than for AI-led interviews ( p = 0.076, t-test).” |
+| est_follow_up_survey | T1 | T1 vs C | out_follow_up_survey | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Follow-up flow and frequency of feedback | p. 35 ✓ “When asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly (follow-up flow: p = 0.78, frequency of feedback: p = 0.25, t-test).” |
+| est_fairness | T1 | T1 vs C | out_fairness | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview fair | p. 35 ✓ “When asked to rate the fairness of their interview, applicants rate it similarly across both treatments (p = 0.68, t-test).” |
+| est_open_feedback_sentiment | T1 | T1 vs C | out_open_feedback_sentiment | full sample |  | ai_vs_no_ai |  |  | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Positive sentiment in open-ended survey response | p. 35 ✗ “the likelihood that applicants express a positive sentiment is higher in the AI Interviewer condition (p = 0.005, two-sample test of proportion).” |
+| est_language_score_chosen | T1 | T2 vs C | out_language_score | chosen AI vs chosen human |  | association |  | Table B.15, Figure A.11 | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Language test score, for chosen AI vs chosen human | p. 65 ✓ “Has chosen AI” |
+| est_analytical_score_chosen | T1 | T2 vs C | out_analytical_score | chosen AI vs chosen human |  | association |  | Table B.15, Figure A.11 | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Analytical test score, for chosen AI vs chosen human | p. 65 ✓ “Has chosen AI” |
+| est_language_score_chosen_ai | T1 | T2 vs T1 | out_language_score | chosen AI vs assigned AI |  | other |  | Table B.16 | In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Language test score, for chosen AI vs assigned AI | p. 66 ✓ “Has chosen AI” |
+| est_analytical_score_chosen_ai | T1 | T2 vs T1 | out_analytical_score | chosen AI vs assigned AI |  | other |  | Table B.16 | In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Analytical test score, for chosen AI vs assigned AI | p. 66 ✓ “Has chosen AI” |
+| est_language_score_chosen_human | T1 | T2 vs C | out_language_score | chosen human vs assigned human |  | ai_vs_no_ai |  | Table B.16 | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Language test score, for chosen human vs assigned human | p. 66 ✓ “Has chosen human” |
+| est_analytical_score_chosen_human | T1 | T2 vs C | out_analytical_score | chosen human vs assigned human |  | ai_vs_no_ai |  | Table B.16 | In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Analytical test score, for chosen human vs assigned human | p. 66 ✓ “Has chosen human” |
+| est_recruiter_offer_rate | T1 | T1 vs C | out_recruiter_offer_rate | full sample |  | ai_vs_no_ai |  | Table E.1 | In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Average job offer rate (recruiter level) | p. 88 ✓ “Number of applications assigned to recruiter × AI Interviewer” |
 
 ## b. The exhibits as printed
 
@@ -811,9 +840,9 @@ Distribution of standardized test scores depending on applicants’ choice of in
 
 ### Numbers stated in the text
 
-- p. 5 ✓ “We conducted our natural field experiment in partnership with a recruitment firm2 involving 70,884 applications for entry-level customer service jobs” — Total applications in the experiment
+- p. 5 ✓ “We conducted our natural field experiment in partnership with a recruitment firm involving 70,884 applications for entry-level customer service jobs.” — Total applications in the experiment
 - p. 5 ✓ “We find that applicants in the Human Interviewer condition receive a job offer in 8.70% of cases, compared with 9.73% in the AI Interviewer condition – a 12% higher likelihood of receiving a job offer.” — Job offer rates across conditions
-- p. 5 ✓ “Among all applicants randomized into either treatment, applicants in the AI Interviewer condition also have an 18% higher likelihood of starting their job (p < 0.001) and an 18% higher likelihood of having an employment spell lasting at least 2PSG Global Solutions” — Job start and retention rates
+- p. 5 ✓ “Among all applicants randomized into either treatment, applicants in the AI Interviewer condition also have an 18% higher likelihood of starting their job (p < 0.001) and an 18% higher likelihood of having an employment spell lasting at least one month ( p < 0.001).” — Job start and retention rates
 - p. 6 ✓ “These positive effects persist at longer horizons: applicants are 19% more likely to be employed after two months, 18% after three months, and 19% after four months.” — Longer horizon employment likelihoods
 - p. 6 ✓ “Conditional on accepting an offer, applicants in the AI Interviewer condition have a 7% higher likelihood of starting their job (p = 0.003) and a 6% higher likelihood of still being employed after one month (p = 0.025), showing that the increases in retention are not solely driven by offer-stage selection.” — Job start and retention conditional on accepting offer
 - p. 6 ✓ “In addition, 96% of recruiters state in our recruiter survey that they consider interview performance at least as important as test scores in their offer decisions.” — Recruiter survey on importance of interview performance
@@ -894,558 +923,794 @@ Distribution of standardized test scores depending on applicants’ choice of in
 
 ## c. The estimates mapped to the estimands
 
-### e1 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Full sample
+### est_job_offer — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Received job offer
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e1_main | main | text | Raw difference in proportions | 13557 | 0.087 |  | 40103 | 0.0973 |  | 53660 | 1.03 percentage point | 0.0103 | mean_difference | percentage points |  |  |  | <0.001 |  |  | p. 18 ✓ “Thus, applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer ( p < 0.001, two-sample proportion test).” | p. 18 ✓ “Thus, applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer ( p < 0.001, two-sample proportion test).” |
-| e1_rob1 | robustness | Table B.5, panel Panel A, col (1), row AI Interviewer | OLS without controls |  | 0.087 |  |  |  |  | 53660 | 0.0104*** | 0.0104 | mean_difference |  | 0.0028 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101” |  |
-| e1_rob2 | robustness | Table B.5, panel Panel A, col (2), row AI Interviewer | OLS with controls and applicant-level clustering |  | 0.087 |  |  |  |  | 52367 | 0.0101*** | 0.0101 | mean_difference |  | 0.0026 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101∗∗∗ 0.0101” |  |
-| e1_rob3 | robustness | Table B.5, panel Panel A, col (3), row AI Interviewer | OLS with controls and recruiter-level clustering |  | 0.087 |  |  |  |  | 52367 | 0.0101*** | 0.0101 | mean_difference |  | 0.0037 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101∗∗∗ 0.0101” |  |
+| est_job_offer_1 | main | Table B.5, panel Panel A, col Received job offer (1), row AI Interviewer | OLS without controls |  | 0.087 |  |  |  |  | 53660 | 0.0104*** | 0.0104 | regression_coefficient | proportion | 0.0028 |  |  |  |  | Applicant | p. 59 ✓ “0.0104***” | p. 18 ✓ “Thus, applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer ( p < 0.001, two-sample proportion test).” |
+| est_job_offer_2 | robustness | Table B.5, panel Panel A, col Received job offer (2), row AI Interviewer | OLS with controls and FE |  | 0.087 |  |  |  |  | 52367 | 0.0101*** | 0.0101 | regression_coefficient | proportion | 0.0026 |  |  |  |  | Applicant | p. 59 ✓ “0.0101***” |  |
+| est_job_offer_3 | robustness | Table B.5, panel Panel A, col Received job offer (3), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.087 |  |  |  |  | 52367 | 0.0101*** | 0.0101 | regression_coefficient | proportion | 0.0037 |  |  |  |  | Recruiter | p. 59 ✓ “0.0101***” |  |
 
-*Why e1_main is the main estimate:* The authors lead with the raw percentage point difference in the main text.
+*Why est_job_offer_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e2 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Started job, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e2_main | main | text | Raw difference in proportions | 13557 | 0.0565 |  | 40103 | 0.0671 |  | 53660 |  | 0.0106 | mean_difference | percentage points |  |  |  | <0.001 |  |  | p. 18 ✓ “The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job (p < 0.001, two-sample proportion test).” | p. 18 ✓ “The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job (p < 0.001, two-sample proportion test).” |
-| e2_rob1 | robustness | Table B.5, panel Panel A, col (4), row AI Interviewer | OLS without controls |  | 0.0565 |  |  |  |  | 53660 | 0.0106*** | 0.0106 | mean_difference |  | 0.0023 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101” |  |
-| e2_rob2 | robustness | Table B.5, panel Panel A, col (5), row AI Interviewer | OLS with controls and applicant clustering |  | 0.0571 |  |  |  |  | 52367 | 0.0102*** | 0.0102 | mean_difference |  | 0.0023 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101” |  |
-| e2_rob3 | robustness | Table B.5, panel Panel A, col (6), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.0571 |  |  |  |  | 52367 | 0.0102*** | 0.0102 | mean_difference |  | 0.0032 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0104∗∗∗ 0.0101” |  |
-
-*Why e2_main is the main estimate:* The authors lead with the raw proportion difference in the main text.
-
-### e3 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after one month, for Full sample
+### est_started_job — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Started job
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e3_main | main | text | Raw difference in proportions |  | 0.0498 |  |  | 0.0589 |  |  |  | 0.0091 | mean_difference | percentage points |  |  |  |  |  |  | p. 18 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” | p. 18 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” |
-| e3_rob1 | robustness | Table B.5, panel Panel A, col (7), row AI Interviewer | OLS without controls |  | 0.0498 |  |  |  |  | 53660 | 0.0091*** | 0.0091 | mean_difference |  | 0.0022 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0.0081” |  |
-| e3_rob2 | robustness | Table B.5, panel Panel A, col (8), row AI Interviewer | OLS with controls and applicant clustering |  | 0.0504 |  |  |  |  | 52367 | 0.0088*** | 0.0088 | mean_difference |  | 0.0021 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
-| e3_rob3 | robustness | Table B.5, panel Panel A, col (9), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.0504 |  |  |  |  | 52367 | 0.0088*** | 0.0088 | mean_difference |  | 0.0031 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
+| est_started_job_1 | main | Table B.5, panel Panel A, col Started job (4), row AI Interviewer | OLS without controls |  | 0.0565 |  |  |  |  | 53660 | 0.0106*** | 0.0106 | regression_coefficient | proportion | 0.0023 |  |  |  |  | Applicant | p. 59 ✓ “0.0106***” | p. 18 ✓ “5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job (p < 0.001, two-sample proportion test).” |
+| est_started_job_2 | robustness | Table B.5, panel Panel A, col Started job (5), row AI Interviewer | OLS with controls and FE |  | 0.0571 |  |  |  |  | 52367 | 0.0102*** | 0.0102 | regression_coefficient | proportion | 0.0023 |  |  |  |  | Applicant | p. 59 ✓ “0.0102***” |  |
+| est_started_job_3 | robustness | Table B.5, panel Panel A, col Started job (6), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.0571 |  |  |  |  | 52367 | 0.0102*** | 0.0102 | regression_coefficient | proportion | 0.0032 |  |  |  |  | Recruiter | p. 59 ✓ “0.0102***” |  |
 
-*Why e3_main is the main estimate:* The authors present the raw difference in means in the main text.
+*Why est_started_job_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e4 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after two months, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e4_main | main | Table B.5, panel Panel B, col (1), row AI Interviewer | OLS without controls |  | 0.0463 |  |  |  |  | 53660 | 0.0087*** | 0.0087 | mean_difference |  | 0.0021 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
-| e4_rob1 | robustness | Table B.5, panel Panel B, col (2), row AI Interviewer | OLS with controls and applicant clustering |  | 0.0469 |  |  |  |  | 52367 | 0.0081*** | 0.0081 | mean_difference |  | 0.0021 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0.0081” |  |
-| e4_rob2 | robustness | Table B.5, panel Panel B, col (3), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.0469 |  |  |  |  | 52367 | 0.0081*** | 0.0081 | mean_difference |  | 0.003 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0.0081” |  |
-
-*Why e4_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e5 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after three months, for Full sample
+### est_retention_1m — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at one month
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e5_main | main | Table B.5, panel Panel B, col (4), row AI Interviewer | OLS without controls |  | 0.0442 |  |  |  |  | 53660 | 0.0081*** | 0.0081 | mean_difference |  | 0.0021 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0.0081” |  |
-| e5_rob1 | robustness | Table B.5, panel Panel B, col (5), row AI Interviewer | OLS with controls and applicant clustering |  | 0.0448 |  |  |  |  | 52367 | 0.0076*** | 0.0076 | mean_difference |  | 0.002 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0” |  |
-| e5_rob2 | robustness | Table B.5, panel Panel B, col (6), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.0448 |  |  |  |  | 52367 | 0.0076*** | 0.0076 | mean_difference |  | 0.0028 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
+| est_retention_1m_1 | main | Table B.5, panel Panel A, col Employed after one month (7), row AI Interviewer | OLS without controls |  | 0.0498 |  |  |  |  | 53660 | 0.0091*** | 0.0091 | regression_coefficient | proportion | 0.0022 |  |  |  |  | Applicant | p. 59 ✓ “0.0091***” | p. 18 ✓ “One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.” |
+| est_retention_1m_2 | robustness | Table B.5, panel Panel A, col Employed after one month (8), row AI Interviewer | OLS with controls and FE |  | 0.0504 |  |  |  |  | 52367 | 0.0088*** | 0.0088 | regression_coefficient | proportion | 0.0021 |  |  |  |  | Applicant | p. 59 ✓ “0.0088***” |  |
+| est_retention_1m_3 | robustness | Table B.5, panel Panel A, col Employed after one month (9), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.0504 |  |  |  |  | 52367 | 0.0088*** | 0.0088 | regression_coefficient | proportion | 0.0031 |  |  |  |  | Recruiter | p. 59 ✓ “0.0088***” |  |
 
-*Why e5_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_retention_1m_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e6 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after four months, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e6_main | main | Table B.5, panel Panel B, col (7), row AI Interviewer | OLS without controls |  | 0.0438 |  |  |  |  | 53660 | 0.0082*** | 0.0082 | mean_difference |  | 0.0021 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
-| e6_rob1 | robustness | Table B.5, panel Panel B, col (8), row AI Interviewer | OLS with controls and applicant clustering |  | 0.0444 |  |  |  |  | 52367 | 0.0077*** | 0.0077 | mean_difference |  | 0.002 |  |  |  |  | applicant | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081∗∗∗ 0” |  |
-| e6_rob2 | robustness | Table B.5, panel Panel B, col (9), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.0444 |  |  |  |  | 52367 | 0.0077*** | 0.0077 | mean_difference |  | 0.0026 |  |  |  |  | recruiter | p. 59 ✓ “AI Interviewer 0.0087∗∗∗ 0.0081” |  |
-
-*Why e6_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e7 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Started job, for Applicants who accepted an offer
+### est_retention_2m — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at two months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e7_main | main | text | Raw difference in proportions for applicants who accepted offer |  | 0.6884 |  |  | 0.7336 |  |  |  | 0.0452 | mean_difference | percentage points |  |  | 0.003 |  |  |  | p. 19 ✓ “Among applicants who accepted an offer, 68.84% in Human Interviewer and 73.36% in AI Interviewer successfully start their job.” | p. 6 ✓ “Conditional on accepting an offer, applicants in the AI Interviewer condition have a 7% higher likelihood of starting their job (p = 0.003)” |
-| e7_rob1 | robustness | Table B.6, panel Panel A, col (4), row AI Interviewer | OLS without controls |  | 0.6884 |  |  |  |  | 4708 | 0.0452*** | 0.0452 | mean_difference |  | 0.0158 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0452∗∗∗ 0.0364” |  |
-| e7_rob2 | robustness | Table B.6, panel Panel A, col (5), row AI Interviewer | OLS with controls and applicant clustering |  | 0.6962 |  |  |  |  | 4575 | 0.0364** | 0.0364 | mean_difference |  | 0.0156 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” |  |
-| e7_rob3 | robustness | Table B.6, panel Panel A, col (6), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.6962 |  |  |  |  | 4575 | 0.0364* | 0.0364 | mean_difference |  | 0.0219 |  |  |  |  | recruiter | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” |  |
+| est_retention_2m_1 | main | Table B.5, panel Panel B, col Employed after two months (1), row AI Interviewer | OLS without controls |  | 0.0463 |  |  |  |  | 53660 | 0.0087*** | 0.0087 | regression_coefficient | proportion | 0.0021 |  |  |  |  | Applicant | p. 59 ✓ “0.0087***” | p. 18 ✓ “These positive effects persist at longer horizons: applicants are 19% more likely to be employed after two months” |
+| est_retention_2m_2 | robustness | Table B.5, panel Panel B, col Employed after two months (2), row AI Interviewer | OLS with controls and FE |  | 0.0469 |  |  |  |  | 52367 | 0.0081*** | 0.0081 | regression_coefficient | proportion | 0.0021 |  |  |  |  | Applicant | p. 59 ✓ “0.0081***” |  |
+| est_retention_2m_3 | robustness | Table B.5, panel Panel B, col Employed after two months (3), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.0469 |  |  |  |  | 52367 | 0.0081*** | 0.0081 | regression_coefficient | proportion | 0.003 |  |  |  |  | Recruiter | p. 59 ✓ “0.0081***” |  |
 
-*Why e7_main is the main estimate:* The authors lead with the raw percentage point difference in the main text.
+*Why est_retention_2m_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e8 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after one month, for Applicants who accepted an offer
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e8_main | main | text | Raw difference in proportions for applicants who accepted offer |  | 0.606 |  |  | 0.6432 |  |  |  | 0.0372 | mean_difference | percentage points |  |  | 0.025 |  |  |  | p. 19 ✓ “After one month, 60.60% and 64.32%, respectively, are still employed.” | p. 6 ✓ “and a 6% higher likelihood of still being employed after one month (p = 0.025)” |
-| e8_rob1 | robustness | Table B.6, panel Panel A, col (7), row AI Interviewer | OLS without controls |  | 0.606 |  |  |  |  | 4708 | 0.0372** | 0.0372 | mean_difference |  | 0.0167 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” |  |
-| e8_rob2 | robustness | Table B.6, panel Panel A, col (8), row AI Interviewer | OLS with controls and applicant clustering |  | 0.6132 |  |  |  |  | 4575 | 0.0351** | 0.0351 | mean_difference |  | 0.0166 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326∗ 0.0326” |  |
-| e8_rob3 | robustness | Table B.6, panel Panel A, col (9), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.6132 |  |  |  |  | 4575 | 0.0351* | 0.0351 | mean_difference |  | 0.0194 |  |  |  |  | recruiter | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” |  |
-
-*Why e8_main is the main estimate:* The authors lead with the raw percentage point difference in the main text.
-
-### e9 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after two months, for Applicants who accepted an offer
+### est_retention_3m — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at three months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e9_main | main | Table B.6, panel Panel B, col (1), row AI Interviewer | OLS without controls |  | 0.5634 |  |  |  |  | 4708 | 0.0359** | 0.0359 | mean_difference |  | 0.017 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326∗ 0” | p. 20 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034)” |
-| e9_rob1 | robustness | Table B.6, panel Panel B, col (2), row AI Interviewer | OLS with controls and applicant clustering |  | 0.5708 |  |  |  |  | 4575 | 0.0326* | 0.0326 | mean_difference |  | 0.017 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326∗ 0.0326” |  |
-| e9_rob2 | robustness | Table B.6, panel Panel B, col (3), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.5708 |  |  |  |  | 4575 | 0.0326 | 0.0326 | mean_difference |  | 0.0201 |  |  |  |  | recruiter | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326∗ 0.0326” |  |
+| est_retention_3m_1 | main | Table B.5, panel Panel B, col Employed after three months (4), row AI Interviewer | OLS without controls |  | 0.0442 |  |  |  |  | 53660 | 0.0081*** | 0.0081 | regression_coefficient | proportion | 0.0021 |  |  |  |  | Applicant | p. 59 ✓ “0.0081***” | p. 18 ✓ “18% after three months” |
+| est_retention_3m_2 | robustness | Table B.5, panel Panel B, col Employed after three months (5), row AI Interviewer | OLS with controls and FE |  | 0.0448 |  |  |  |  | 52367 | 0.0076*** | 0.0076 | regression_coefficient | proportion | 0.002 |  |  |  |  | Applicant | p. 59 ✓ “0.0076***” |  |
+| est_retention_3m_3 | robustness | Table B.5, panel Panel B, col Employed after three months (6), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.0448 |  |  |  |  | 52367 | 0.0076*** | 0.0076 | regression_coefficient | proportion | 0.0028 |  |  |  |  | Recruiter | p. 59 ✓ “0.0076***” |  |
 
-*Why e9_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_retention_3m_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e10 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after three months, for Applicants who accepted an offer
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e10_main | main | Table B.6, panel Panel B, col (4), row AI Interviewer | OLS without controls |  | 0.5371 |  |  |  |  | 4708 | 0.0325* | 0.0325 | mean_difference |  | 0.0171 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” | p. 20 ✓ “after three months, these numbers are 53.71% and 56.96% ( p = 0.057)” |
-| e10_rob1 | robustness | Table B.6, panel Panel B, col (5), row AI Interviewer | OLS with controls and applicant clustering |  | 0.5443 |  |  |  |  | 4575 | 0.0287* | 0.0287 | mean_difference |  | 0.0171 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0452∗∗∗ 0.0364” |  |
-| e10_rob2 | robustness | Table B.6, panel Panel B, col (6), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.5443 |  |  |  |  | 4575 | 0.0287 | 0.0287 | mean_difference |  | 0.0183 |  |  |  |  | recruiter | p. 60 ✓ “AI Interviewer 0.0452∗∗∗ 0.0364” |  |
-
-*Why e10_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e11 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Employed after four months, for Applicants who accepted an offer
+### est_retention_4m — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, at four months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e11_main | main | Table B.6, panel Panel B, col (7), row AI Interviewer | OLS without controls |  | 0.5326 |  |  |  |  | 4708 | 0.0334* | 0.0334 | mean_difference |  | 0.0171 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0359∗∗ 0.0326” | p. 20 ✓ “and after four months, they are 53.26% and 56.60% ( p = 0.050)” |
-| e11_rob1 | robustness | Table B.6, panel Panel B, col (8), row AI Interviewer | OLS with controls and applicant clustering |  | 0.5396 |  |  |  |  | 4575 | 0.0297* | 0.0297 | mean_difference |  | 0.0172 |  |  |  |  | applicant | p. 60 ✓ “AI Interviewer 0.0452∗∗∗ 0.0364” |  |
-| e11_rob2 | robustness | Table B.6, panel Panel B, col (9), row AI Interviewer | OLS with controls and recruiter clustering |  | 0.5396 |  |  |  |  | 4575 | 0.0297* | 0.0297 | mean_difference |  | 0.0172 |  |  |  |  | recruiter | p. 60 ✓ “AI Interviewer 0.0452∗∗∗ 0.0364” |  |
+| est_retention_4m_1 | main | Table B.5, panel Panel B, col Employed after four months (7), row AI Interviewer | OLS without controls |  | 0.0438 |  |  |  |  | 53660 | 0.0082*** | 0.0082 | regression_coefficient | proportion | 0.0021 |  |  |  |  | Applicant | p. 59 ✓ “0.0082***” | p. 18 ✓ “and 19% after four months.” |
+| est_retention_4m_2 | robustness | Table B.5, panel Panel B, col Employed after four months (8), row AI Interviewer | OLS with controls and FE |  | 0.0444 |  |  |  |  | 52367 | 0.0077*** | 0.0077 | regression_coefficient | proportion | 0.002 |  |  |  |  | Applicant | p. 59 ✓ “0.0077***” |  |
+| est_retention_4m_3 | robustness | Table B.5, panel Panel B, col Employed after four months (9), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.0444 |  |  |  |  | 52367 | 0.0077*** | 0.0077 | regression_coefficient | proportion | 0.0026 |  |  |  |  | Recruiter | p. 59 ✓ “0.0077***” |  |
 
-*Why e11_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_retention_4m_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e12 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Accepted job offer, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e12_main | main | text | Raw difference in proportions |  | 0.9364 |  |  | 0.9214 |  |  |  | -0.015 | mean_difference | percentage points |  |  | 0.086 |  |  |  | p. 34 ✓ “In Human Interviewer, the acceptance rate is 93.64%. The rate is slightly lower in AI Interviewer, at 92.14%. ... (p = 0.086, two-sample proportion test).” | p. 34 ✓ “In Human Interviewer, the acceptance rate is 93.64%. The rate is slightly lower in AI Interviewer, at 92.14%. ... (p = 0.086, two-sample proportion test).” |
-
-*Why e12_main is the main estimate:* The only estimate for this outcome, stated in the main text.
-
-### e13 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Voluntary separation fraction, for Hired applicants
+### est_started_job_acc — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Started job, for applicants who accepted an offer
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e13_main | main | text | Raw difference in proportions |  | 0.5825 |  |  | 0.5881 |  |  |  | 0.0056 | mean_difference | percentage points |  |  | 0.95 |  |  |  | p. 20 ✓ “Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition. ... (p = 0.95, two-sample proportion test).” | p. 20 ✓ “Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition. ... (p = 0.95, two-sample proportion test).” |
+| est_started_job_acc_1 | main | Table B.6, panel Panel A, col Started job (4), row AI Interviewer | OLS without controls |  | 0.6884 |  |  |  |  | 4708 | 0.0452*** | 0.0452 | regression_coefficient | proportion | 0.0158 |  |  |  |  | Applicant | p. 60 ✓ “0.0452***” | p. 19 ✓ “Among applicants who accepted an offer, 68.84% in Human Interviewer and 73.36% in AI Interviewer successfully start their job.” |
+| est_started_job_acc_2 | robustness | Table B.6, panel Panel A, col Started job (5), row AI Interviewer | OLS with controls and FE |  | 0.6962 |  |  |  |  | 4575 | 0.0364** | 0.0364 | regression_coefficient | proportion | 0.0156 |  |  |  |  | Applicant | p. 60 ✓ “0.0364**” |  |
+| est_started_job_acc_3 | robustness | Table B.6, panel Panel A, col Started job (6), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.6962 |  |  |  |  | 4575 | 0.0364* | 0.0364 | regression_coefficient | proportion | 0.0219 |  |  |  |  | Recruiter | p. 60 ✓ “0.0364*” |  |
 
-*Why e13_main is the main estimate:* The only estimate for this outcome, stated in the main text.
+*Why est_started_job_acc_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e14 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Percentage of topics covered, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e14_main | main | text | Raw difference in means |  | 0.38 |  |  | 0.45 |  |  |  | 0.07 | mean_difference | percentage points |  |  |  | <0.001 |  |  | p. 25 ✓ “an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference ( p < 0.001, two-sample t-test).” | p. 25 ✓ “an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference ( p < 0.001, two-sample t-test).” |
-
-*Why e14_main is the main estimate:* The authors state the quantitative comparison in the main text.
-
-### e15 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Correlation actual with guideline topic order, for Full sample
+### est_retention_1m_acc — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at one month
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e15_main | main | text | Raw difference in means |  | 0.33 |  |  | 0.53 |  |  |  | 0.2 | mean_difference |  |  |  |  | <0.001 |  |  | p. 25 ✓ “While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer (p < 0.001, two-sample t-test).” | p. 25 ✓ “While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer (p < 0.001, two-sample t-test).” |
+| est_retention_1m_acc_1 | main | Table B.6, panel Panel A, col Employed after one month (7), row AI Interviewer | OLS without controls |  | 0.606 |  |  |  |  | 4708 | 0.0372** | 0.0372 | regression_coefficient | proportion | 0.0167 |  |  |  |  | Applicant | p. 60 ✓ “0.0372**” | p. 19 ✓ “After one month, 60.60% and 64.32%, respectively, are still employed.” |
+| est_retention_1m_acc_2 | robustness | Table B.6, panel Panel A, col Employed after one month (8), row AI Interviewer | OLS with controls and FE |  | 0.6132 |  |  |  |  | 4575 | 0.0351** | 0.0351 | regression_coefficient | proportion | 0.0166 |  |  |  |  | Applicant | p. 60 ✓ “0.0351**” |  |
+| est_retention_1m_acc_3 | robustness | Table B.6, panel Panel A, col Employed after one month (9), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.6132 |  |  |  |  | 4575 | 0.0351* | 0.0351 | regression_coefficient | proportion | 0.0194 |  |  |  |  | Recruiter | p. 60 ✓ “0.0351*” |  |
 
-*Why e15_main is the main estimate:* The authors state the quantitative comparison in the main text.
+*Why est_retention_1m_acc_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e16 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Similarity actual with guideline questions, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e16_main | main | text | Raw difference in means |  | 0.43 |  |  | 0.59 |  |  |  | 0.16 | mean_difference |  |  |  |  | <0.001 |  |  | p. 25 ✓ “The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference (p < 0.001, two-sample t-test).” | p. 25 ✓ “The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference (p < 0.001, two-sample t-test).” |
-
-*Why e16_main is the main estimate:* The authors state the quantitative comparison in the main text.
-
-### e17 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Full sample
-
-*No estimate mapped.*
-
-### e18 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with no specificity deficit
+### est_retention_2m_acc — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at two months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e18_main | main | Figure 3, panel Panel A | Difference in proportions |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | <0.001 |  |  | p. 51 ✓ “Panel A: No specificity deficit 0.0 0” |  |
+| est_retention_2m_acc_1 | main | Table B.6, panel Panel B, col Employed after two months (1), row AI Interviewer | OLS without controls |  | 0.5634 |  |  |  |  | 4708 | 0.0359** | 0.0359 | regression_coefficient | proportion | 0.017 |  |  |  |  | Applicant | p. 60 ✓ “0.0359**” | p. 20 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034);” |
+| est_retention_2m_acc_2 | robustness | Table B.6, panel Panel B, col Employed after two months (2), row AI Interviewer | OLS with controls and FE |  | 0.5708 |  |  |  |  | 4575 | 0.0326* | 0.0326 | regression_coefficient | proportion | 0.017 |  |  |  |  | Applicant | p. 60 ✓ “0.0326*” |  |
+| est_retention_2m_acc_3 | robustness | Table B.6, panel Panel B, col Employed after two months (3), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.5708 |  |  |  |  | 4575 | 0.0326 | 0.0326 | regression_coefficient | proportion | 0.0201 |  |  |  |  | Recruiter | p. 60 ✓ “0.0326” |  |
 
-*Why e18_main is the main estimate:* The p-value is printed in the figure notes.
+*Why est_retention_2m_acc_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e19 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with a specificity deficit
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e19_main | main | Figure 3, panel Panel A | Difference in proportions |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | <0.001 |  |  | p. 51 ✓ “Panel A: No specificity deficit 0.0 0” |  |
-
-*Why e19_main is the main estimate:* The p-value is printed in the figure notes.
-
-### e20 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with no substantive deficit
+### est_retention_3m_acc — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at three months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e20_main | main | Figure 3, panel Panel B | Difference in proportions |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | <0.001 |  |  | p. 51 ✓ “Panel C: No substantive deficit 0.0 0” |  |
+| est_retention_3m_acc_1 | main | Table B.6, panel Panel B, col Employed after three months (4), row AI Interviewer | OLS without controls |  | 0.5371 |  |  |  |  | 4708 | 0.0325* | 0.0325 | regression_coefficient | proportion | 0.0171 |  |  |  |  | Applicant | p. 60 ✓ “0.0325*” | p. 20 ✓ “after three months, these numbers are 53.71% and 56.96% ( p = 0.057);” |
+| est_retention_3m_acc_2 | robustness | Table B.6, panel Panel B, col Employed after three months (5), row AI Interviewer | OLS with controls and FE |  | 0.5443 |  |  |  |  | 4575 | 0.0287* | 0.0287 | regression_coefficient | proportion | 0.0171 |  |  |  |  | Applicant | p. 60 ✓ “0.0287*” |  |
+| est_retention_3m_acc_3 | robustness | Table B.6, panel Panel B, col Employed after three months (6), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.5443 |  |  |  |  | 4575 | 0.0287 | 0.0287 | regression_coefficient | proportion | 0.0183 |  |  |  |  | Recruiter | p. 60 ✓ “0.0287” |  |
 
-*Why e20_main is the main estimate:* The p-value is printed in the figure notes.
+*Why est_retention_3m_acc_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e21 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for Responses with a substantive deficit
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e21_main | main | Figure 3, panel Panel B | Difference in proportions |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.692 |  |  |  | p. 27 ✗ “Panel B p-value (Substantive deficit): p = 0.692” |  |
-
-*Why e21_main is the main estimate:* The p-value is printed in the figure notes.
-
-### e22 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Mean number of unique information elements elicited per interview, for Full sample
+### est_retention_4m_acc — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Employed after, for applicants who accepted an offer, at four months
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e22_main | main | text | Raw difference in means |  | 10.06 |  |  | 14.67 |  |  |  | 4.61 | mean_difference |  |  |  |  | <0.001 |  |  | p. 27 ✓ “In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview; including Adaptive follow-up questions increases this number to 10.06. In AI Interviewer, the corresponding numbers are 13.02 and 14.67.” | p. 27 ✓ “the AI voice agent elicits significantly more unique information elements, both at the initial stage and when including the adaptive stage (p < 0.001).” |
+| est_retention_4m_acc_1 | main | Table B.6, panel Panel B, col Employed after four months (7), row AI Interviewer | OLS without controls |  | 0.5326 |  |  |  |  | 4708 | 0.0334* | 0.0334 | regression_coefficient | proportion | 0.0171 |  |  |  |  | Applicant | p. 60 ✓ “0.0334*” | p. 20 ✓ “and after four months, they are 53.26% and 56.60% ( p = 0.050).” |
+| est_retention_4m_acc_2 | robustness | Table B.6, panel Panel B, col Employed after four months (8), row AI Interviewer | OLS with controls and FE |  | 0.5396 |  |  |  |  | 4575 | 0.0297* | 0.0297 | regression_coefficient | proportion | 0.0172 |  |  |  |  | Applicant | p. 60 ✓ “0.0297*” |  |
+| est_retention_4m_acc_3 | robustness | Table B.6, panel Panel B, col Employed after four months (9), row AI Interviewer | OLS with controls and FE, clustered by recruiter |  | 0.5396 |  |  |  |  | 4575 | 0.0297* | 0.0297 | regression_coefficient | proportion | 0.0172 |  |  |  |  | Recruiter | p. 60 ✓ “0.0297*” |  |
 
-*Why e22_main is the main estimate:* The authors state the quantitative comparison in the main text.
+*Why est_retention_4m_acc_1 is the main estimate:* Quoted in text as the main raw difference.
 
-### e23 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Vocabulary richness score, for Full sample
-
-*No estimate mapped.*
-
-### e24 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Syntactic complexity score, for Full sample
-
-*No estimate mapped.*
-
-### e25 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Discourse marker frequency, for Full sample
-
-*No estimate mapped.*
-
-### e26 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Linguistic style match Index, for Full sample
-
-*No estimate mapped.*
-
-### e27 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Filler word frequency, for Full sample
-
-*No estimate mapped.*
-
-### e28 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Number of questions by applicant, for Full sample
-
-*No estimate mapped.*
-
-### e29 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Backchannel cue frequency, for Full sample
-
-*No estimate mapped.*
-
-### e30 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Number of exchanges interviewer-applicant, for Full sample
-
-*No estimate mapped.*
-
-### e31 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Full sample
+### est_voluntary_separation — In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Separation was voluntary
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e31_main | main | text | Raw difference in means |  | 1.9 |  |  | 2.01 |  |  |  | 0.11 | mean_difference |  |  |  |  | <0.001 |  |  | p. 31 ✓ “On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference ( p < 0.001, two-sample t-test).” | p. 31 ✓ “On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference ( p < 0.001, two-sample t-test).” |
+| est_voluntary_separation_1 | main | text | Difference of means |  | 0.5825 |  |  | 0.5881 |  |  |  |  |  |  |  |  |  | p = 0.95 |  |  | p. 20 ✓ “Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition. ... Hence, there is no difference in separation reasons between conditions (p = 0.95, two-sample proportion test).” |  |
 
-*Why e31_main is the main estimate:* The authors state the quantitative comparison in the main text.
+*Why est_voluntary_separation_1 is the main estimate:* Main estimate in text
 
-### e32 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Walk-in mode
-
-*No estimate mapped.*
-
-### e33 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview score, for Remote mode
-
-*No estimate mapped.*
-
-### e34 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Sentiment of interview justification (positive), for Full sample
+### est_handle_time — In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Average handle time
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e34_main | main | text | Raw difference in proportions |  | 0.24 |  |  | 0.31 |  |  |  | 0.07 | mean_difference | percentage points |  |  |  | <0.001 |  |  | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition. This difference is statistically significant ( p < 0.001, two-sample test of proportions).” | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition. This difference is statistically significant ( p < 0.001, two-sample test of proportions).” |
+| est_handle_time_1 | main | Table 1, col Average handle time (minutes) (1), row AI Interviewer | OLS with client FE |  | 23.992 |  |  |  |  | 7560 | 1.519 | 1.519 | regression_coefficient | minutes | 1.027 |  |  |  |  | Worker | p. 22 ✓ “1.519” |  |
+| est_handle_time_2 | supporting | Table 1, col Average handle time (minutes) (2), row AI Interviewer | OLS with client, month and tenure FE |  | 23.992 |  |  |  |  | 7560 | 1.332 | 1.332 | regression_coefficient | minutes | 1.005 |  |  |  |  | Worker | p. 22 ✓ “1.332” |  |
 
-*Why e34_main is the main estimate:* The only estimate for this outcome, stated in the main text.
+*Why est_handle_time_1 is the main estimate:* First column in the main table.
 
-### e35 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview is comprehensive, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e35_main | main | Table B.17, col (1), row Direct AI Interview | OLS without controls |  | 0.3879 |  |  |  |  | 29221 | 0.0299*** | 0.0299 | mean_difference |  | 0.0116 |  |  |  |  | applicant | p. 69 ✓ “Direct AI Interview 0.0299∗∗∗ 0.0482∗∗∗ (0.0116” |  |
-| e35_rob1 | robustness | Table B.17, col (2), row Direct AI Interview | OLS with controls and fixed effects |  | 0.388 |  |  |  |  | 28785 | 0.0482*** | 0.0482 | mean_difference |  | 0.0099 |  |  |  |  | applicant | p. 69 ✓ “Direct AI Interview 0.0299∗∗∗ 0.0482∗∗∗ (0.0116” |  |
-
-*Why e35_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e36 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview resulted in Screen-out, for Full sample
+### est_qa_score — In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Quality assurance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e36_main | main | text | Raw difference in proportions |  | 0.25 |  |  | 0.07 |  |  |  | -0.18 | mean_difference | percentage points |  |  |  |  |  |  | p. 83 ✓ “In total, 7% of AI and 25% of human interviews are Screen-outs” | p. 83 ✓ “In total, 7% of AI and 25% of human interviews are Screen-outs” |
+| est_qa_score_1 | main | Table 1, col Quality assurance (0-100) (3), row AI Interviewer | OLS with client FE |  | 86.265 |  |  |  |  | 4512 | -0.293 | -0.293 | regression_coefficient | score | 0.535 |  |  |  |  | Worker | p. 22 ✓ “-0.293” |  |
+| est_qa_score_2 | supporting | Table 1, col Quality assurance (0-100) (4), row AI Interviewer | OLS with client, month and tenure FE |  | 86.265 |  |  |  |  | 4512 | -0.318 | -0.318 | regression_coefficient | score | 0.516 |  |  |  |  | Worker | p. 22 ✓ “-0.318” |  |
 
-*Why e36_main is the main estimate:* The only estimate for this outcome, stated in the main text.
+*Why est_qa_score_1 is the main estimate:* First column in the main table.
 
-### e37 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview resulted in Disengaged interaction, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e37_main | main | Figure A.7 | Raw difference in proportions |  | 0.07 |  |  | 0.12 |  |  |  | 0.05 | mean_difference | percentage points |  |  |  |  |  |  | p. 52 ✓ “Disengaged Interaction (Human Interviewer): 7% Disengaged Interaction (AI Interviewer): 12%” |  |
-
-*Why e37_main is the main estimate:* The only estimate for this outcome, from Figure A.7 labels.
-
-### e38 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Net promoter score, for Full sample
+### est_csat — In Customer service work, Hired from AI Interviewer versus Hired from Human Interviewer on Customer satisfaction
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e38_main | main | text | Raw difference in means |  | 8.84 |  |  | 8.97 |  |  |  | 0.13 | mean_difference |  |  |  | 0.25 |  |  |  | p. 36 ✓ “average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the” | p. 36 ✓ “average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the” |
+| est_csat_1 | main | Table 1, col Customer satisfaction (0-100) (5), row AI Interviewer | OLS with client FE |  | 66.946 |  |  |  |  | 3877 | 1.618 | 1.618 | regression_coefficient | score | 0.99 |  |  |  |  | Worker | p. 22 ✓ “1.618” |  |
+| est_csat_2 | supporting | Table 1, col Customer satisfaction (0-100) (6), row AI Interviewer | OLS with client, month and tenure FE |  | 66.946 |  |  |  |  | 3877 | 1.444 | 1.444 | regression_coefficient | score | 0.971 |  |  |  |  | Worker | p. 22 ✓ “1.444” |  |
 
-*Why e38_main is the main estimate:* The only estimate for this outcome, stated in the main text.
+*Why est_csat_1 is the main estimate:* First column in the main table.
 
-### e39 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter knowledgeable about the company, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e39_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.58 |  |  |  | p. 35 ✓ “no significant differences in how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test)” | p. 35 ✓ “no significant differences in how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test)” |
-
-*Why e39_main is the main estimate:* Only the p-value is reported in the text.
-
-### e40 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter knowledgeable about the role, for Full sample
+### est_topic_coverage — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Percentage of topics covered
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e40_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.11 |  |  |  | p. 35 ✓ “or the role (p = 0.11, t-test)” | p. 35 ✓ “or the role (p = 0.11, t-test)” |
+| est_topic_coverage_1 | main | text | Difference of means |  | 0.38 |  |  | 0.45 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 25 ✓ “an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference ( p < 0.001, two-sample t-test).” |  |
 
-*Why e40_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_topic_coverage_1 is the main estimate:* Main estimate in text
 
-### e41 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived time was valued, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e41_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.24 |  |  |  | p. 35 ✓ “applicants felt their time was valued by the recruiter (p = 0.24, t-test).” | p. 35 ✓ “applicants felt their time was valued by the recruiter (p = 0.24, t-test).” |
-
-*Why e41_main is the main estimate:* Only the p-value is reported in the text.
-
-### e42 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived relevance of interview questions, for Full sample
+### est_topic_order — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Correlation of actual with guideline topic order
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e42_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.044 |  |  |  | p. 35 ✓ “applicants rating the AI voice agent as asking slightly more relevant questions (p = 0.044, t-test).” | p. 35 ✓ “applicants rating the AI voice agent as asking slightly more relevant questions (p = 0.044, t-test).” |
+| est_topic_order_1 | main | text | Difference of means |  | 0.33 |  |  | 0.53 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 25 ✓ “While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer (p < 0.001, two-sample t-test).” |  |
 
-*Why e42_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_topic_order_1 is the main estimate:* Main estimate in text
 
-### e43 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived recruiter quality index, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e43_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.92 |  |  |  | p. 35 ✓ “index of perceived recruiter quality... shows no difference between treatments (p = 0.92, t-test).” | p. 35 ✓ “index of perceived recruiter quality... shows no difference between treatments (p = 0.92, t-test).” |
-
-*Why e43_main is the main estimate:* Only the p-value is reported in the text.
-
-### e44 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as stressful, for Full sample
+### est_guideline_similarity — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Similarity of actual with guideline questions
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e44_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.65 |  |  |  | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful ... (stressful: p = 0.65 ... t-test)” | p. 35 ✓ “applicants rate interviews conducted with the AI voice agent as slightly less stressful ... (stressful: p = 0.65 ... t-test)” |
+| est_guideline_similarity_1 | main | text | Difference of means |  | 0.43 |  |  | 0.59 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 25 ✓ “The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference (p < 0.001, two-sample t-test).” |  |
 
-*Why e44_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_guideline_similarity_1 is the main estimate:* Main estimate in text
 
-### e45 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as comfortable, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e45_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.69 |  |  |  | p. 35 ✓ “(comfortable: p = 0.69, t-test)” | p. 35 ✓ “(comfortable: p = 0.69, t-test)” |
-
-*Why e45_main is the main estimate:* Only the p-value is reported in the text.
-
-### e46 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Interview perceived as natural, for Full sample
+### est_distance_intro — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Introduction
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e46_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.014 |  |  |  | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural ( p = 0.014, t-test).” | p. 35 ✓ “applicants rate the interview experience with the AI voice agent as significantly less natural ( p = 0.014, t-test).” |
+| est_distance_intro_1 | main | Table B.8, col AI Interviewer distance score (2), row Introduction | Difference of means |  | 0.217 |  |  | 0.103 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.103” |  |
 
-*Why e46_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_distance_intro_1 is the main estimate:* Main table for distance outcomes
 
-### e47 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived interview quality index, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e47_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.076 |  |  |  | p. 35 ✓ “higher index of perceived interview quality for human-led interviews than for AI-led interviews ( p = 0.076, t-test).” | p. 35 ✓ “higher index of perceived interview quality for human-led interviews than for AI-led interviews ( p = 0.076, t-test).” |
-
-*Why e47_main is the main estimate:* Only the p-value is reported in the text.
-
-### e48 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived follow-up flow, for Full sample
+### est_distance_source — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Source verification
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e48_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.78 |  |  |  | p. 37 ✓ “follow-up flow: p = 0.78, frequency” | p. 37 ✓ “follow-up flow: p = 0.78, frequency” |
+| est_distance_source_1 | main | Table B.8, col AI Interviewer distance score (2), row Source verification | Difference of means |  | 0.364 |  |  | 0.486 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.486” |  |
 
-*Why e48_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_distance_source_1 is the main estimate:* Main table for distance outcomes
 
-### e49 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived frequency of feedback, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e49_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.25 |  |  |  | p. 35 ✓ “(frequency of feedback: p = 0.25, t-test)” | p. 35 ✓ “(frequency of feedback: p = 0.25, t-test)” |
-
-*Why e49_main is the main estimate:* Only the p-value is reported in the text.
-
-### e50 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Perceived fairness of interview, for Full sample
+### est_distance_location — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Location and commute
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e50_main | main | text | Difference in means |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.68 |  |  |  | p. 35 ✓ “applicants rate it similarly across both treatments (p = 0.68, t-test).” | p. 35 ✓ “applicants rate it similarly across both treatments (p = 0.68, t-test).” |
+| est_distance_location_1 | main | Table B.8, col AI Interviewer distance score (2), row Location and commute | Difference of means |  | 0.288 |  |  | 0.166 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.166” |  |
 
-*Why e50_main is the main estimate:* Only the p-value is reported in the text.
+*Why est_distance_location_1 is the main estimate:* Main table for distance outcomes
 
-### e51 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Positive sentiment in open-ended feedback, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e51_main | main | text | Raw difference in proportions |  | 0.52 |  |  | 0.71 |  |  |  | 0.19 | mean_difference | percentage points |  |  | 0.005 |  |  |  | p. 35 ✓ “in AI Interviewer 71% of the responses have a positive... In contrast, in the Human Interviewer condition, 52%... positive... (p = 0.005, two-sample test of proportion).” | p. 35 ✓ “in AI Interviewer 71% of the responses have a positive... In contrast, in the Human Interviewer condition, 52%... positive... (p = 0.005, two-sample test of proportion).” |
-
-*Why e51_main is the main estimate:* The only estimate for this outcome, stated in the main text.
-
-### e52 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By interview score (std.)
+### est_distance_mot_goals — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Motivation and goals
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e52_main | main | Table 2, col (1), row Interview score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 9965 | -0.047*** | -0.047 | interaction |  | 0.012 |  |  |  |  | applicant | p. 34 ✓ “Interview score (std.) × AI Interviewer −0.047∗∗∗ −0.029∗∗ (0.012” |  |
-| e52_rob1 | robustness | Table 2, col (2), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 9864 | -0.029** | -0.029 | interaction |  | 0.012 |  |  |  |  | applicant | p. 34 ✓ “Interview score (std.) × AI Interviewer −0.047∗∗∗ −0.029∗∗ (0.012” |  |
-| e52_rob2 | robustness | Table B.10, col (1), row Interview score (std.) × AI Interviewer | OLS without controls (full sample) |  |  |  |  |  |  | 12934 | -0.038*** | -0.038 | interaction |  | 0.011 |  |  |  |  | applicant | p. 63 ✓ “Interview score (std.) × AI Interviewer −0.038∗∗∗ −0.026∗∗ (0.011” |  |
-| e52_rob3 | robustness | Table B.10, col (2), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects (full sample) |  |  |  |  |  |  | 12732 | -0.026** | -0.026 | interaction |  | 0.011 |  |  |  |  | applicant | p. 63 ✓ “Interview score (std.) × AI Interviewer −0.038∗∗∗ −0.026∗∗ (0.011” |  |
+| est_distance_mot_goals_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Motivation and goals | Difference of means |  | 0.332 |  |  | 0.091 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.091” |  |
 
-*Why e52_main is the main estimate:* First column of the main text table showing the interaction.
+*Why est_distance_mot_goals_1 is the main estimate:* Main table for distance outcomes
 
-### e53 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By language test score (std.)
+### est_distance_mot_shifting — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Shifting schedule
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e53_main | main | Table 2, col (1), row Language test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 9965 | 0.028** | 0.028 | interaction |  | 0.012 |  |  |  |  | applicant | p. 34 ✓ “Language test score (std.) × AI Interviewer 0.028∗∗ 0.022∗ (0.012” |  |
-| e53_rob1 | robustness | Table 2, col (2), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 9864 | 0.022* | 0.022 | interaction |  | 0.011 |  |  |  |  | applicant | p. 34 ✓ “Language test score (std.) × AI Interviewer 0.028∗∗ 0.022∗ (0.012” |  |
-| e53_rob2 | robustness | Table B.10, col (1), row Language test score (std.) × AI Interviewer | OLS without controls (full sample) |  |  |  |  |  |  | 12934 | 0.015 | 0.015 | interaction |  | 0.011 |  |  |  |  | applicant | p. 63 ✓ “Language test score (std.) × AI Interviewer 0.015 0.015 (0.011” |  |
-| e53_rob3 | robustness | Table B.10, col (2), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects (full sample) |  |  |  |  |  |  | 12732 | 0.015 | 0.015 | interaction |  | 0.01 |  |  |  |  | applicant | p. 63 ✓ “Language test score (std.) × AI Interviewer 0.015 0.015 (0” |  |
+| est_distance_mot_shifting_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Shifting schedule | Difference of means |  | 0.189 |  |  | 0.046 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.046” |  |
 
-*Why e53_main is the main estimate:* First column of the main text table showing the interaction.
+*Why est_distance_mot_shifting_1 is the main estimate:* Main table for distance outcomes
 
-### e54 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for By analytical test score (std.)
+### est_distance_mot_age — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Age verification
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e54_main | main | Table 2, col (1), row Analytical test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 9965 | -0.003 | -0.003 | interaction |  | 0.012 |  |  |  |  | applicant | p. 34 ✓ “Analytical test score (std.) × AI Interviewer −0.003 0.001 (0.012” |  |
-| e54_rob1 | robustness | Table 2, col (2), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 9864 | 0.001 | 0.001 | interaction |  | 0.012 |  |  |  |  | applicant | p. 34 ✓ “Analytical test score (std.) × AI Interviewer −0.003 0.001 (0.012” |  |
-| e54_rob2 | robustness | Table B.10, col (1), row Analytical test score (std.) × AI Interviewer | OLS without controls (full sample) |  |  |  |  |  |  | 12934 | -0.003 | -0.003 | interaction |  | 0.011 |  |  |  |  | applicant | p. 63 ✓ “Analytical test score (std.) × AI Interviewer −0.003 0.001 (0.011” |  |
-| e54_rob3 | robustness | Table B.10, col (2), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects (full sample) |  |  |  |  |  |  | 12732 | 0.001 | 0.001 | interaction |  | 0.011 |  |  |  |  | applicant | p. 63 ✓ “Analytical test score (std.) × AI Interviewer −0.003 0.001 (0.011” |  |
+| est_distance_mot_age_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Age verification | Difference of means |  | 0.33 |  |  | 0.041 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.041” |  |
 
-*Why e54_main is the main estimate:* First column of the main text table showing the interaction.
+*Why est_distance_mot_age_1 is the main estimate:* Main table for distance outcomes
 
-### e55 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by interview score (std.)
+### est_distance_mot_training — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Training
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e55_main | main | Table B.11, col (1), row Interview score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 4574 | -0.021 | -0.021 | interaction |  | 0.018 |  |  |  |  | applicant | p. 64 ✓ “Interview score (std.) × AI Interviewer −0.021 −0.024 −0.086” |  |
-| e55_rob1 | robustness | Table B.11, col (2), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 4538 | -0.024 | -0.024 | interaction |  | 0.017 |  |  |  |  | applicant | p. 64 ✓ “Interview score (std.) × AI Interviewer −0.021 −0.024 −0.086” |  |
+| est_distance_mot_training_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Training | Difference of means |  | 0.248 |  |  | 0.027 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.027” |  |
 
-*Why e55_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_distance_mot_training_1 is the main estimate:* Main table for distance outcomes
 
-### e56 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by language test score (std.)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e56_main | main | Table B.11, col (1), row Language test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 4574 | 0.042** | 0.042 | interaction |  | 0.017 |  |  |  |  | applicant | p. 64 ✓ “Language test score (std.) × AI Interviewer 0.042∗∗ 0.036” |  |
-| e56_rob1 | robustness | Table B.11, col (2), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 4538 | 0.036** | 0.036 | interaction |  | 0.016 |  |  |  |  | applicant | p. 64 ✓ “Language test score (std.) × AI Interviewer 0.042∗∗ 0.036∗∗ 0.045” |  |
-
-*Why e56_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e57 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview <= test (survey), by analytical test score (std.)
+### est_distance_mot_vacation — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Planned vacation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e57_main | main | Table B.11, col (1), row Analytical test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 4574 | -0.001 | -0.001 | interaction |  | 0.018 |  |  |  |  | applicant | p. 64 ✓ “Analytical test score (std.) × AI Interviewer −0.001 0.006” |  |
-| e57_rob1 | robustness | Table B.11, col (2), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 4538 | 0.006 | 0.006 | interaction |  | 0.017 |  |  |  |  | applicant | p. 64 ✓ “Analytical test score (std.) × AI Interviewer −0.001 0.006 0.026” |  |
+| est_distance_mot_vacation_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Planned vacation | Difference of means |  | 0.101 |  |  | 0.031 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.031” |  |
 
-*Why e57_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_distance_mot_vacation_1 is the main estimate:* Main table for distance outcomes
 
-### e58 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by interview score (std.)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e58_main | main | Table B.11, col (3), row Interview score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 2147 | -0.086*** | -0.086 | interaction |  | 0.029 |  |  |  |  | applicant | p. 64 ✓ “Interview score (std.) × AI Interviewer −0.021 −0.024 −0.086∗∗∗ −0” |  |
-| e58_rob1 | robustness | Table B.11, col (4), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 2091 | -0.059* | -0.059 | interaction |  | 0.031 |  |  |  |  | applicant | p. 64 ✓ “Interview score (std.) × AI Interviewer −0.021 −0.024” |  |
-
-*Why e58_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e59 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by language test score (std.)
+### est_distance_mot_other — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Motivation & attrition risks – Other
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e59_main | main | Table B.11, col (3), row Language test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 2147 | 0.045 | 0.045 | interaction |  | 0.031 |  |  |  |  | applicant | p. 64 ✓ “Language test score (std.) × AI Interviewer 0.042∗∗ 0.036” |  |
-| e59_rob1 | robustness | Table B.11, col (4), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 2091 | 0.038 | 0.038 | interaction |  | 0.032 |  |  |  |  | applicant | p. 64 ✓ “Language test score (std.) × AI Interviewer 0.042∗∗ 0.036” |  |
+| est_distance_mot_other_1 | main | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Other | Difference of means |  | 0.341 |  |  | 0.118 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.118” |  |
 
-*Why e59_main is the main estimate:* First column of appendix table representing the raw difference.
+*Why est_distance_mot_other_1 is the main estimate:* Main table for distance outcomes
 
-### e60 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Received job offer, for Recruiters who consider interview > test (survey), by analytical test score (std.)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e60_main | main | Table B.11, col (3), row Analytical test score (std.) × AI Interviewer | OLS without controls |  |  |  |  |  |  | 2147 | 0.026 | 0.026 | interaction |  | 0.032 |  |  |  |  | applicant | p. 64 ✓ “Analytical test score (std.) × AI Interviewer −0.001 0.006 0.026 0” |  |
-| e60_rob1 | robustness | Table B.11, col (4), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  |  |  |  |  |  | 2091 | 0.031 | 0.031 | interaction |  | 0.031 |  |  |  |  | applicant | p. 64 ✓ “Analytical test score (std.) × AI Interviewer −0.001 0.006” |  |
-
-*Why e60_main is the main estimate:* First column of appendix table representing the raw difference.
-
-### e61 — In Automated Job Interviews, Choice of Interviewer versus Descriptive baseline for Choice on Choice of Interviewer (AI = 1), for By perceived impact of AI on applicant
+### est_distance_education — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Education verification
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e61_main | main | Table B.14, col (1), row Perceived impact of AI on applicant (direction) | OLS without controls |  |  |  |  |  |  | 186 | 0.058 | 0.058 | regression_coefficient |  | 0.04 |  |  |  |  | applicant | p. 66 ✓ “Perceived impact of AI on applicant (direction) 0.058 0.108 ∗∗ (0.040” |  |
-| e61_rob1 | robustness | Table B.14, col (2), row Perceived impact of AI on applicant (direction) | OLS with controls and fixed effects |  |  |  |  |  |  | 177 | 0.108** | 0.108 | regression_coefficient |  | 0.043 |  |  |  |  | applicant | p. 66 ✓ “Perceived impact of AI on applicant (direction) 0.058 0.108 ∗∗ (0.040” |  |
+| est_distance_education_1 | main | Table B.8, col AI Interviewer distance score (2), row Education verification | Difference of means |  | 0.187 |  |  | 0.089 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.089” |  |
 
-*Why e61_main is the main estimate:* First column of the appendix table for this outcome.
+*Why est_distance_education_1 is the main estimate:* Main table for distance outcomes
 
-### e62 — In Automated Job Interviews, AI Interviewer versus Human Interviewer on Average job offer rate (%), for By number of applications assigned to recruiter
+### est_distance_compensation — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Compensation expectations
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| e62_main | main | Table E.1, col (2), row Number of applications assigned to recruiter × AI Interviewer | OLS with interaction term |  |  |  |  |  |  | 224 | 0.00007** | 7e-05 | interaction |  | 3e-05 |  |  |  |  | recruiter | p. 88 ✓ “Number of applications assigned to recruiter × AI Interviewer \| 0.00007** \| (0.00003)” |  |
+| est_distance_compensation_1 | main | Table B.8, col AI Interviewer distance score (2), row Compensation expectations | Difference of means |  | 0.208 |  |  | 0.035 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.035” |  |
 
-*Why e62_main is the main estimate:* The only column in the table showing the relevant interaction effect.
+*Why est_distance_compensation_1 is the main estimate:* Main table for distance outcomes
 
-### Estimands without a number
+### est_distance_employment — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Employment history
 
-- e17: Table B.8 splits the distance score by topic but does not report an overall estimate for the full sample.
-- e23: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e24: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e25: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e26: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e27: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e28: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e29: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e30: Figure 4 shows distributions in box plots but prints no numerical effect estimates or means.
-- e32: Figure A.8 prints the score distribution percentages by arm for this mode but no numerical treatment effect or mean score.
-- e33: Figure A.8 prints the score distribution percentages by arm for this mode but no numerical treatment effect or mean score.
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_employment_1 | main | Table B.8, col AI Interviewer distance score (2), row Employment history | Difference of means |  | 0.272 |  |  | 0.141 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.141” |  |
 
-### Effect estimates in the exhibits that belong to no estimand
+*Why est_distance_employment_1 is the main estimate:* Main table for distance outcomes
 
-- Table 1, Rows AI Interviewer, Columns 1 to 6: Effect of AI Interviewer on job performance (average handle time, quality assurance, customer satisfaction) among hired applicants
-- Table B.7, Rows Interview score, Sentiment, Columns 1 to 6: Association between interview variables and receiving a job offer in the Human Interviewer condition
-- Table B.8, Columns 2 to 4, all rows: Treatment differences in semantic distance of recruiter questions from the average, reported separately by topic rather than overall
-- Table B.9, All columns and rows: Association of applicant response deficits and information collection with job offer and retention outcomes
-- Table B.15, All columns: Differences in test scores between applicants who chose the AI interviewer versus those who chose the human interviewer
-- Table B.16, Panel A and B, all columns: Differences in test scores between choosing an interviewer and being assigned to that interviewer
+### est_distance_rehire — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Re-hire eligibility check
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_rehire_1 | main | Table B.8, col AI Interviewer distance score (2), row Re-hire eligibility check | Difference of means |  | 0.27 |  |  | 0.041 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.041” |  |
+
+*Why est_distance_rehire_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_availability — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Availability
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_availability_1 | main | Table B.8, col AI Interviewer distance score (2), row Availability | Difference of means |  | 0.276 |  |  | 0.099 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.099” |  |
+
+*Why est_distance_availability_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_data_verif — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Data verification
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_data_verif_1 | main | Table B.8, col AI Interviewer distance score (2), row Data verification | Difference of means |  | 0.254 |  |  | 0.095 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.095” |  |
+
+*Why est_distance_data_verif_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_needs — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Needs assessment
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_needs_1 | main | Table B.8, col AI Interviewer distance score (2), row Needs assessment | Difference of means |  | 0.36 |  |  | 0.462 |  |  |  |  |  |  |  |  |  | p < 0.05 |  |  | p. 61 ✓ “0.462” |  |
+
+*Why est_distance_needs_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_profiling — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Profiling
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_profiling_1 | main | Table B.8, col AI Interviewer distance score (2), row Profiling | Difference of means |  | 0.445 |  |  | 0.283 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.283” |  |
+
+*Why est_distance_profiling_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_further — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Further procedure
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_further_1 | main | Table B.8, col AI Interviewer distance score (2), row Further procedure | Difference of means |  | 0.326 |  |  | 0.064 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.064” |  |
+
+*Why est_distance_further_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_referral — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Wrap-up & referrals – Referral
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_referral_1 | main | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Referral | Difference of means |  | 0.341 |  |  | 0.412 |  |  |  |  |  |  |  |  |  | p > 0.10 |  |  | p. 61 ✓ “0.412” |  |
+
+*Why est_distance_referral_1 is the main estimate:* Main table for distance outcomes
+
+### est_distance_closing — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Distance between average and actual recruiter question, for Wrap-up & referrals – Closing
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_distance_closing_1 | main | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Closing | Difference of means |  | 0.301 |  |  | 0.191 |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 61 ✓ “0.191” |  |
+
+*Why est_distance_closing_1 is the main estimate:* Main table for distance outcomes
+
+### est_follow_up_no_spec — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with no specificity deficit
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_follow_up_no_spec_1 | main | text | Difference of means |  |  |  |  |  |  |  |  |  |  |  |  |  |  | p < 0.001 |  |  | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient, i.e., without either a specificity deficit or a substantive deficit (p < 0.001).” |  |
+
+*Why est_follow_up_no_spec_1 is the main estimate:* Main estimate in text
+
+### est_follow_up_spec — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with specificity deficit
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_follow_up_spec_fig3 | main | text | Difference in follow-up rate after responses with specificity deficit |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 27 ✓ “For insufficient answers, we find no difference between AI and human interviewers for substantive deficit (p = 0.69), and only a small, albeit statistically significant, difference for specificity deficit (p < 0.001).” |  |
+
+*Why est_follow_up_spec_fig3 is the main estimate:* Main text report of this test
+
+### est_follow_up_no_subs — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with no substantive deficit
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_follow_up_no_subs_fig3 | main | text | Difference in follow-up rate after responses with no substantive deficit |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 27 ✓ “human interviewers have a significantly higher Adaptive follow-up rate for answers classified as sufficient, i.e., without either a specificity deficit or a substantive deficit (p < 0.001).” |  |
+
+*Why est_follow_up_no_subs_fig3 is the main estimate:* Main text report of this test
+
+### est_follow_up_subs — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Likelihood that interviewer next move is follow-up question, for responses with substantive deficit
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_follow_up_subs_fig3 | main | text | Difference in follow-up rate after responses with substantive deficit |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.69 |  |  |  | p. 27 ✓ “For insufficient answers, we find no difference between AI and human interviewers for substantive deficit (p = 0.69)” |  |
+
+*Why est_follow_up_subs_fig3 is the main estimate:* Main text report of this test
+
+### est_unique_info_topic — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of unique information elements elicited, for topic-opening questions only
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_unique_info_topic_text | main | text | Means comparison for topic-opening questions |  | 8.26 |  |  | 13.02 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 27 ✓ “In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview... In AI Interviewer, the corresponding numbers are 13.02...” | p. 27 ✓ “The AI voice agent elicits significantly more unique information elements, both at the initial stage and when including the adaptive stage (p < 0.001).” |
+
+*Why est_unique_info_topic_text is the main estimate:* Main text report of means
+
+### est_unique_info_follow — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of unique information elements elicited, for topic-opening and follow-up questions
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_unique_info_follow_text | main | text | Means comparison for topic-opening and follow-up questions |  | 10.06 |  |  | 14.67 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 27 ✓ “including Adaptive follow-up questions increases this number to 10.06. In AI Interviewer, the corresponding numbers are 13.02 and 14.67.” | p. 27 ✓ “The AI voice agent elicits significantly more unique information elements, both at the initial stage and when including the adaptive stage (p < 0.001).” |
+
+*Why est_unique_info_follow_text is the main estimate:* Main text report of means
+
+### est_exchanges — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of exchanges interviewer-applicant
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_exchanges_fig4 | main | Figure 4, panel Panel B, row Number of exchanges interviewer-applicant | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_exchanges_fig4 is the main estimate:* Report of significance in figure
+
+### est_vocab_richness — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Vocabulary richness score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_vocab_richness_fig4 | main | Figure 4, panel Panel B, row Vocabulary richness score | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ns. |  |  | p. 32 ✗ “ns.” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_vocab_richness_fig4 is the main estimate:* Report of significance in figure
+
+### est_syntactic_complexity — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Syntactic complexity score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_syntactic_complexity_fig4 | main | Figure 4, panel Panel B, row Syntactic complexity score | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_syntactic_complexity_fig4 is the main estimate:* Report of significance in figure
+
+### est_discourse_marker — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Discourse marker frequency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_discourse_marker_fig4 | main | Figure 4, panel Panel B, row Discourse marker frequency | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_discourse_marker_fig4 is the main estimate:* Report of significance in figure
+
+### est_style_match — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Linguistic style match index
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_style_match_fig4 | main | Figure 4, panel Panel B, row Linguistic style match Index | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_style_match_fig4 is the main estimate:* Report of significance in figure
+
+### est_filler_word — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Filler word frequency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_filler_word_fig4 | main | Figure 4, panel Panel B, row Filler word frequency | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_filler_word_fig4 is the main estimate:* Report of significance in figure
+
+### est_applicant_questions — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Number of questions by applicant
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_applicant_questions_fig4 | main | Figure 4, panel Panel B, row Number of questions by applicant | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ns. |  |  | p. 32 ✗ “ns.” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_applicant_questions_fig4 is the main estimate:* Report of significance in figure
+
+### est_backchannel_cue — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Backchannel cue frequency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_backchannel_cue_fig4 | main | Figure 4, panel Panel B, row Backchannel cue frequency | Test of differences in distributions |  |  |  |  |  |  |  |  |  |  |  |  |  |  | *** |  |  | p. 32 ✗ “***” | p. 28 ✓ “The average scores differ significantly for six of the eight features, and we reject the equality of distributions in every instance ( p < 0.01, Kolmogorov–Smirnov test, Bonferroni corrected).” |
+
+*Why est_backchannel_cue_fig4 is the main estimate:* Report of significance in figure
+
+### est_interview_score — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview score by recruiter
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_interview_score_text | main | text | Means comparison of interview scores |  | 1.9 |  |  | 2.01 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 31 ✓ “On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference ( p < 0.001, two-sample t-test).” |  |
+
+*Why est_interview_score_text is the main estimate:* Main text report of means
+
+### est_justification_sentiment — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Positive sentiment in interview justification
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_justification_sentiment_text | main | text | Difference in percentage of positive sentiment |  | 24.0 |  |  | 31.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 31 ✓ “We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition.” | p. 31 ✓ “This difference is statistically significant ( p < 0.001, two-sample test of proportions).” |
+
+*Why est_justification_sentiment_text is the main estimate:* Main text report of difference
+
+### est_weight_interview — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_interview_tab2_1 | main | Table 2, col Job Offer Made (1), row Interview score (std.) × AI Interviewer | OLS without controls |  | 0.38 |  |  |  |  | 9965 | -0.047*** | -0.047 | interaction | outcome_units | 0.012 |  |  | *** |  | applicant level | p. 34 ✓ “-0.047***” |  |
+| est_weight_interview_tab2_2 | supporting | Table 2, col Job Offer Made (2), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.38 |  |  |  |  | 9864 | -0.029** | -0.029 | interaction | outcome_units | 0.012 |  |  | ** |  | applicant level | p. 34 ✓ “-0.029**” |  |
+| est_weight_interview_tabB10_1 | robustness | Table B.10, col Job Offer Made (1), row Interview score (std.) × AI Interviewer | OLS without controls on full sample |  | 0.38 |  |  |  |  | 12934 | -0.038*** | -0.038 | interaction | outcome_units | 0.011 |  |  | *** |  | applicant level | p. 63 ✓ “-0.038***” |  |
+| est_weight_interview_tabB10_2 | robustness | Table B.10, col Job Offer Made (2), row Interview score (std.) × AI Interviewer | OLS with controls on full sample |  | 0.37 |  |  |  |  | 12732 | -0.026** | -0.026 | interaction | outcome_units | 0.011 |  |  | ** |  | applicant level | p. 63 ✓ “-0.026**” |  |
+
+*Why est_weight_interview_tab2_1 is the main estimate:* First column without controls
+
+### est_weight_language — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_language_tab2_1 | main | Table 2, col Job Offer Made (1), row Language test score (std.) × AI Interviewer | OLS without controls |  | 0.38 |  |  |  |  | 9965 | 0.028** | 0.028 | interaction | outcome_units | 0.012 |  |  | ** |  | applicant level | p. 34 ✓ “0.028**” |  |
+| est_weight_language_tab2_2 | supporting | Table 2, col Job Offer Made (2), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.38 |  |  |  |  | 9864 | 0.022* | 0.022 | interaction | outcome_units | 0.011 |  |  | * |  | applicant level | p. 34 ✓ “0.022*” |  |
+| est_weight_language_tabB10_1 | robustness | Table B.10, col Job Offer Made (1), row Language test score (std.) × AI Interviewer | OLS without controls on full sample |  | 0.38 |  |  |  |  | 12934 | 0.015 | 0.015 | interaction | outcome_units | 0.011 |  |  |  |  | applicant level | p. 63 ✓ “0.015” |  |
+| est_weight_language_tabB10_2 | robustness | Table B.10, col Job Offer Made (2), row Language test score (std.) × AI Interviewer | OLS with controls on full sample |  | 0.37 |  |  |  |  | 12732 | 0.015 | 0.015 | interaction | outcome_units | 0.01 |  |  |  |  | applicant level | p. 63 ✓ “0.015” |  |
+
+*Why est_weight_language_tab2_1 is the main estimate:* First column without controls
+
+### est_weight_analytical — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_analytical_tab2_1 | main | Table 2, col Job Offer Made (1), row Analytical test score (std.) × AI Interviewer | OLS without controls |  | 0.38 |  |  |  |  | 9965 | -0.003 | -0.003 | interaction | outcome_units | 0.012 |  |  |  |  | applicant level | p. 34 ✓ “-0.003” |  |
+| est_weight_analytical_tab2_2 | supporting | Table 2, col Job Offer Made (2), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.38 |  |  |  |  | 9864 | 0.001 | 0.001 | interaction | outcome_units | 0.012 |  |  |  |  | applicant level | p. 34 ✓ “0.001” |  |
+| est_weight_analytical_tabB10_1 | robustness | Table B.10, col Job Offer Made (1), row Analytical test score (std.) × AI Interviewer | OLS without controls on full sample |  | 0.38 |  |  |  |  | 12934 | -0.003 | -0.003 | interaction | outcome_units | 0.011 |  |  |  |  | applicant level | p. 63 ✓ “-0.003” |  |
+| est_weight_analytical_tabB10_2 | robustness | Table B.10, col Job Offer Made (2), row Analytical test score (std.) × AI Interviewer | OLS with controls on full sample |  | 0.37 |  |  |  |  | 12732 | 0.001 | 0.001 | interaction | outcome_units | 0.011 |  |  |  |  | applicant level | p. 63 ✓ “0.001” |  |
+
+*Why est_weight_analytical_tab2_1 is the main estimate:* First column without controls
+
+### est_weight_interview_le — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer, for recruiters who consider interview <= test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_interview_le_1 | main | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Interview score (std.) × AI Interviewer | OLS without controls |  | 0.32 |  |  |  |  | 4574 | -0.021 | -0.021 | interaction | outcome_units | 0.018 |  |  |  |  | applicant level | p. 64 ✓ “-0.021” |  |
+| est_weight_interview_le_2 | supporting | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.32 |  |  |  |  | 4538 | -0.024 | -0.024 | interaction | outcome_units | 0.017 |  |  |  |  | applicant level | p. 64 ✓ “-0.024” |  |
+
+*Why est_weight_interview_le_1 is the main estimate:* First column without controls
+
+### est_weight_language_le — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer, for recruiters who consider interview <= test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_language_le_1 | main | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Language test score (std.) × AI Interviewer | OLS without controls |  | 0.32 |  |  |  |  | 4574 | 0.042** | 0.042 | interaction | outcome_units | 0.017 |  |  | ** |  | applicant level | p. 64 ✓ “0.042**” |  |
+| est_weight_language_le_2 | supporting | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.32 |  |  |  |  | 4538 | 0.036** | 0.036 | interaction | outcome_units | 0.016 |  |  | ** |  | applicant level | p. 64 ✓ “0.036**” |  |
+
+*Why est_weight_language_le_1 is the main estimate:* First column without controls
+
+### est_weight_analytical_le — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer, for recruiters who consider interview <= test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_analytical_le_1 | main | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Analytical test score (std.) × AI Interviewer | OLS without controls |  | 0.32 |  |  |  |  | 4574 | -0.001 | -0.001 | interaction | outcome_units | 0.018 |  |  |  |  | applicant level | p. 64 ✓ “-0.001” |  |
+| est_weight_analytical_le_2 | supporting | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.32 |  |  |  |  | 4538 | 0.006 | 0.006 | interaction | outcome_units | 0.017 |  |  |  |  | applicant level | p. 64 ✓ “0.006” |  |
+
+*Why est_weight_analytical_le_1 is the main estimate:* First column without controls
+
+### est_weight_interview_gt — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of interview score on job offer, for recruiters who consider interview > test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_interview_gt_1 | main | Table B.11, col Recruiters who consider interview > test (survey) (3), row Interview score (std.) × AI Interviewer | OLS without controls |  | 0.42 |  |  |  |  | 2147 | -0.086*** | -0.086 | interaction | outcome_units | 0.029 |  |  | *** |  | applicant level | p. 64 ✓ “-0.086***” |  |
+| est_weight_interview_gt_2 | supporting | Table B.11, col Recruiters who consider interview > test (survey) (4), row Interview score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.41 |  |  |  |  | 2091 | -0.059* | -0.059 | interaction | outcome_units | 0.031 |  |  | * |  | applicant level | p. 64 ✓ “-0.059*” |  |
+
+*Why est_weight_interview_gt_1 is the main estimate:* First column without controls
+
+### est_weight_language_gt — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of language test score on job offer, for recruiters who consider interview > test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_language_gt_1 | main | Table B.11, col Recruiters who consider interview > test (survey) (3), row Language test score (std.) × AI Interviewer | OLS without controls |  | 0.42 |  |  |  |  | 2147 | 0.045 | 0.045 | interaction | outcome_units | 0.031 |  |  |  |  | applicant level | p. 64 ✓ “0.045” |  |
+| est_weight_language_gt_2 | supporting | Table B.11, col Recruiters who consider interview > test (survey) (4), row Language test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.41 |  |  |  |  | 2091 | 0.038 | 0.038 | interaction | outcome_units | 0.032 |  |  |  |  | applicant level | p. 64 ✓ “0.038” |  |
+
+*Why est_weight_language_gt_1 is the main estimate:* First column without controls
+
+### est_weight_analytical_gt — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Predictive weight of analytical test score on job offer, for recruiters who consider interview > test (survey)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_weight_analytical_gt_1 | main | Table B.11, col Recruiters who consider interview > test (survey) (3), row Analytical test score (std.) × AI Interviewer | OLS without controls |  | 0.42 |  |  |  |  | 2147 | 0.026 | 0.026 | interaction | outcome_units | 0.032 |  |  |  |  | applicant level | p. 64 ✓ “0.026” |  |
+| est_weight_analytical_gt_2 | supporting | Table B.11, col Recruiters who consider interview > test (survey) (4), row Analytical test score (std.) × AI Interviewer | OLS with controls and fixed effects |  | 0.41 |  |  |  |  | 2091 | 0.031 | 0.031 | interaction | outcome_units | 0.031 |  |  |  |  | applicant level | p. 64 ✓ “0.031” |  |
+
+*Why est_weight_analytical_gt_1 is the main estimate:* First column without controls
+
+### est_comprehensive — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview is comprehensive
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_comprehensive_1 | main | Table B.17, col Interview is comprehensive (1), row Direct AI Interview | OLS without controls |  | 0.3879 |  |  |  |  | 29221 | 0.0299*** | 0.0299 | mean_difference | outcome_units | 0.0116 |  |  | *** |  | applicant level | p. 69 ✓ “0.0299***” |  |
+| est_comprehensive_2 | supporting | Table B.17, col Interview is comprehensive (2), row Direct AI Interview | OLS with controls and fixed effects |  | 0.388 |  |  |  |  | 28785 | 0.0482*** | 0.0482 | mean_difference | outcome_units | 0.0099 |  |  | *** |  | applicant level | p. 69 ✓ “0.0482***” |  |
+
+*Why est_comprehensive_1 is the main estimate:* First column without controls
+
+### est_acceptance — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Accepted job offer
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_acceptance_text | main | text | Means comparison of acceptance rates |  | 93.64 |  |  | 92.14 |  |  |  |  |  |  |  |  | 0.086 |  |  |  | p. 34 ✓ “In Human Interviewer, the acceptance rate is 93.64%. The rate is slightly lower in AI Interviewer, at 92.14%.” | p. 34 ✓ “we cannot reject the equality of acceptance rates between the two treatments at the 5% level (p = 0.086, two-sample proportion test).” |
+
+*Why est_acceptance_text is the main estimate:* Main text report of means and test
+
+### est_acceptance_chosen_human — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Accepted job offer, for chosen human vs assigned human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_acceptance_chosen_human_text | main | text | Means comparison of acceptance rates |  | 93.64 |  |  | 92.73 |  |  |  |  |  |  |  |  | 0.55 |  |  |  | p. 34 ✓ “In the Choice of interviewer condition, 92.73% of applicants who chose the human interviewer accepted an offer” | p. 34 ✓ “We find no significant differences in acceptance rates when comparing the Human Interviewer condition with applicants who selected the human interviewer ... (Human: p = 0.55...” |
+
+*Why est_acceptance_chosen_human_text is the main estimate:* Main text report of means and test
+
+### est_acceptance_chosen_ai_assigned — In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Accepted job offer, for chosen AI vs assigned AI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_acceptance_chosen_ai_assigned_text | main | text | Means comparison of acceptance rates |  | 92.14 |  |  | 92.57 |  |  |  |  |  |  |  |  | 0.67 |  |  |  | p. 34 ✓ “92.57% of those who chose the AI interviewer.” | p. 34 ✓ “or the AI Interviewer condition with those who selected the AI voice agent (Human: p = 0.55; AI: p = 0.67; two-sample test of proportions).” |
+
+*Why est_acceptance_chosen_ai_assigned_text is the main estimate:* Main text report of means and test
+
+### est_acceptance_chosen — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Accepted job offer, for chosen AI vs chosen human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_acceptance_chosen_text | main | text | Means comparison of acceptance rates |  | 92.73 |  |  | 92.57 |  |  |  |  |  |  |  |  | 0.92 |  |  |  | p. 34 ✓ “Similarly, we find no significant difference in acceptance rates between applicants who chose the human interviewer and those who chose the AI voice agent ( p = 0.92, two-sample test of proportions).” |  |
+
+*Why est_acceptance_chosen_text is the main estimate:* Main text report of means and test
+
+### est_nps — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Net promoter score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_nps_text | main | text | Means comparison of NPS |  | 8.84 |  |  | 8.97 |  |  |  |  |  |  |  |  | 0.25 |  |  |  | p. 36 ✓ “We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the” | p. 35 ✓ “AI voice agents yield a small and insignificant increase in the NPS score (p = 0.25, t-test).” |
+
+*Why est_nps_text is the main estimate:* Main text report of means and test
+
+### est_knowledge_company — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Recruiter knowledgeable about company
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_knowledge_company_text | main | text | Means comparison test of knowledge about company |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.58 |  |  |  | p. 35 ✓ “there were no significant differences in how knowledgeable applicants thought the recruiter was when giving information and answering questions about the firm (p = 0.58, t-test)” |  |
+
+*Why est_knowledge_company_text is the main estimate:* Main text report of this test
+
+### est_knowledge_role — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Recruiter knowledgeable about role
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_knowledge_role_text | main | text | Means comparison test of knowledge about role |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.11 |  |  |  | p. 35 ✓ “or the role (p = 0.11, t-test)” |  |
+
+*Why est_knowledge_role_text is the main estimate:* Main text report of this test
+
+### est_time_valued — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Time valued during recruitment process
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_time_valued_text | main | text | Means comparison test of time valued |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.24 |  |  |  | p. 35 ✓ “and in the extent to which applicants felt their time was valued by the recruiter (p = 0.24, t-test).” |  |
+
+*Why est_time_valued_text is the main estimate:* Main text report of this test
+
+### est_relevant_questions — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Questions relevant to job
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_relevant_questions_text | main | text | Means comparison test of relevant questions |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.044 |  |  |  | p. 35 ✓ “The only notable difference is in the perceived relevance of the interview questions, with applicants rating the AI voice agent as asking slightly more relevant questions (p = 0.044, t-test).” |  |
+
+*Why est_relevant_questions_text is the main estimate:* Main text report of this test
+
+### est_recruiter_quality_index — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Perceived recruiter quality index
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_recruiter_quality_index_text | main | text | Means comparison test of recruiter quality index |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.92 |  |  |  | p. 35 ✓ “The index of perceived recruiter quality, which averages the individual items, also shows no difference between treatments (p = 0.92, t-test).” |  |
+
+*Why est_recruiter_quality_index_text is the main estimate:* Main text report of this test
+
+### est_stress — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview stressful
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_stress_text | main | text | Means comparison test of stress |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.65 |  |  |  | p. 35 ✓ “(stressful: p = 0.65, comfortable: p = 0.69, t-test)” |  |
+
+*Why est_stress_text is the main estimate:* Main text report of this test
+
+### est_comfort — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview comfortable
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_comfort_text | main | text | Means comparison test of comfort |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.69 |  |  |  | p. 35 ✓ “(stressful: p = 0.65, comfortable: p = 0.69, t-test)” |  |
+
+*Why est_comfort_text is the main estimate:* Main text report of this test
+
+### est_naturalness — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview natural
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_naturalness_text | main | text | Means comparison test of naturalness |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.014 |  |  |  | p. 35 ✓ “In terms of naturalness, applicants rate the interview experience with the AI voice agent as significantly less natural ( p = 0.014, t-test).” |  |
+
+*Why est_naturalness_text is the main estimate:* Main text report of this test
+
+### est_interview_quality_index — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Perceived interview quality index
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_interview_quality_index_text | main | text | Means comparison test of interview quality index |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.076 |  |  |  | p. 35 ✓ “This results in a higher index of perceived interview quality for human-led interviews than for AI-led interviews ( p = 0.076, t-test).” |  |
+
+*Why est_interview_quality_index_text is the main estimate:* Main text report of this test
+
+### est_follow_up_survey — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Follow-up flow and frequency of feedback
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_follow_up_survey_text | main | text | t-test |  |  |  |  |  |  |  |  |  | mean_difference | score |  |  | 0.78 | 0.78 |  |  | p. 35 ✓ “When asked about the follow-up flow and the frequency of feedback, the applicants in both treatments rate their experience similarly (follow-up flow: p = 0.78, frequency of feedback: p = 0.25, t-test).” |  |
+
+*Why est_follow_up_survey_text is the main estimate:* Only estimate reported for this estimand.
+
+### est_fairness — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Interview fair
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_fairness_text | main | text | t-test |  |  |  |  |  |  |  |  |  | mean_difference | score |  |  | 0.68 | 0.68 |  |  | p. 35 ✓ “When asked to rate the fairness of their interview, applicants rate it similarly across both treatments (p = 0.68, t-test).” |  |
+
+*Why est_fairness_text is the main estimate:* Only estimate reported for this estimand.
+
+### est_open_feedback_sentiment — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Positive sentiment in open-ended survey response
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_open_feedback_sentiment_text | main | text | Difference in proportions |  | 52 |  |  | 71 |  |  |  |  | mean_difference | percent |  |  | 0.005 | 0.005 |  |  | p. 35 ✗ “We find that of those applicants who provide a response, in AI Interviewer 71% of the responses have a positive... In contrast, in the Human Interviewer condition, 52%... exhibit positive... sentiment, respectively... The likelihood that applicants express a positive sentiment is higher in the AI Interviewer condition (p = 0.005, two-sample test of proportion).” |  |
+
+*Why est_open_feedback_sentiment_text is the main estimate:* Only estimate reported for this estimand.
+
+### est_language_score_chosen — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Language test score, for chosen AI vs chosen human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_language_score_chosen_raw | supporting | Table B.15, col (1), row Has chosen AI | OLS without controls |  | 3.37 |  |  | 3.14 |  | 3377 | -0.227*** | -0.227 | regression_coefficient | score | 0.04 |  |  | < 0.001 |  | applicant | p. 67 ✓ “Has chosen AI	-0.227***	-0.170***	-2.228***	-1.665**” | p. 37 ✓ “Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test... In contrast, applicants who chose the human interviewer obtained higher test scores of 3.37... (p < 0.001 and p = 0.001, respectively, t-tests).” |
+| est_language_score_chosen_controls | main | Table B.15, col (2), row Has chosen AI | OLS with controls |  | 3.37 |  |  |  |  | 3318 | -0.170*** | -0.17 | regression_coefficient | score | 0.044 |  |  |  |  | applicant | p. 67 ✓ “Has chosen AI	-0.227***	-0.170***	-2.228***	-1.665**” |  |
+
+*Why est_language_score_chosen_controls is the main estimate:* First specification in the table that carries controls.
+
+### est_analytical_score_chosen — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Analytical test score, for chosen AI vs chosen human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_analytical_score_chosen_raw | supporting | Table B.15, col (3), row Has chosen AI | OLS without controls |  | 49.77 |  |  | 47.54 |  | 3435 | -2.228*** | -2.228 | regression_coefficient | score | 0.689 |  |  | 0.001 |  | applicant | p. 67 ✓ “Has chosen AI	-0.227***	-0.170***	-2.228***	-1.665**” | p. 37 ✓ “Applicants who selected the AI voice agent scored an average of... 47.54 (out of 100) on the analytical test. In contrast, applicants who chose the human interviewer obtained higher test scores of... 49.77 on the language and analytical tests, respectively... (p < 0.001 and p = 0.001, respectively, t-tests).” |
+| est_analytical_score_chosen_controls | main | Table B.15, col (4), row Has chosen AI | OLS with controls |  | 49.82 |  |  |  |  | 3374 | -1.665** | -1.665 | regression_coefficient | score | 0.775 |  |  |  |  | applicant | p. 67 ✓ “Has chosen AI	-0.227***	-0.170***	-2.228***	-1.665**” |  |
+
+*Why est_analytical_score_chosen_controls is the main estimate:* First specification in the table that carries controls.
+
+### est_language_score_chosen_ai — In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Language test score, for chosen AI vs assigned AI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_language_score_chosen_ai_raw | supporting | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (1), row Has chosen AI | OLS without controls |  | 3.18 |  |  |  |  | 13857 | -0.040* | -0.04 | regression_coefficient | score | 0.022 |  |  |  |  | applicant | p. 68 ✓ “Has chosen AI	-0.040*	-0.005	-1.179***	-0.686*” |  |
+| est_language_score_chosen_ai_controls | main | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (2), row Has chosen AI | OLS with controls |  | 3.18 |  |  |  |  | 13601 | -0.005 | -0.005 | regression_coefficient | score | 0.022 |  |  |  |  | applicant | p. 68 ✓ “Has chosen AI	-0.040*	-0.005	-1.179***	-0.686*” |  |
+
+*Why est_language_score_chosen_ai_controls is the main estimate:* Preferred specification with controls.
+
+### est_analytical_score_chosen_ai — In Job interview and recruitment process, Choice of Interviewer versus AI Interviewer on Analytical test score, for chosen AI vs assigned AI
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_analytical_score_chosen_ai_raw | supporting | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (3), row Has chosen AI | OLS without controls |  | 48.72 |  |  |  |  | 14120 | -1.179*** | -1.179 | regression_coefficient | score | 0.374 |  |  |  |  | applicant | p. 68 ✓ “Has chosen AI	-0.040*	-0.005	-1.179***	-0.686*” |  |
+| est_analytical_score_chosen_ai_controls | main | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (4), row Has chosen AI | OLS with controls |  | 48.62 |  |  |  |  | 13861 | -0.686* | -0.686 | regression_coefficient | score | 0.376 |  |  |  |  | applicant | p. 68 ✓ “Has chosen AI	-0.040*	-0.005	-1.179***	-0.686*” |  |
+
+*Why est_analytical_score_chosen_ai_controls is the main estimate:* Preferred specification with controls.
+
+### est_language_score_chosen_human — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Language test score, for chosen human vs assigned human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_language_score_chosen_human_raw | supporting | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (1), row Has chosen human | OLS without controls |  | 3.27 |  |  |  |  | 3672 | 0.099 ** | 0.099 | regression_coefficient | score | 0.039 |  |  |  |  | applicant | p. 68 ✓ “Has chosen human	0.099 **	0.036	0.598	-0.091” |  |
+| est_language_score_chosen_human_controls | main | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (2), row Has chosen human | OLS with controls |  | 3.26 |  |  |  |  | 3583 | 0.036 | 0.036 | regression_coefficient | score | 0.04 |  |  |  |  | applicant | p. 68 ✓ “Has chosen human	0.099 **	0.036	0.598	-0.091” |  |
+
+*Why est_language_score_chosen_human_controls is the main estimate:* Preferred specification with controls.
+
+### est_analytical_score_chosen_human — In Job interview and recruitment process, Choice of Interviewer versus Human Interviewer on Analytical test score, for chosen human vs assigned human
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_analytical_score_chosen_human_raw | supporting | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (3), row Has chosen human | OLS without controls |  | 49.17 |  |  |  |  | 3740 | 0.598 | 0.598 | regression_coefficient | score | 0.683 |  |  |  |  | applicant | p. 68 ✓ “Has chosen human	0.099 **	0.036	0.598	-0.091” |  |
+| est_analytical_score_chosen_human_controls | main | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (4), row Has chosen human | OLS with controls |  | 49.11 |  |  |  |  | 3649 | -0.091 | -0.091 | regression_coefficient | score | 0.713 |  |  |  |  | applicant | p. 68 ✓ “Has chosen human	0.099 **	0.036	0.598	-0.091” |  |
+
+*Why est_analytical_score_chosen_human_controls is the main estimate:* Preferred specification with controls.
+
+### est_recruiter_offer_rate — In Job interview and recruitment process, AI Interviewer versus Human Interviewer on Average job offer rate (recruiter level)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_recruiter_offer_rate | main | Table E.1, col (2), row AI Interviewer | OLS |  |  |  |  |  |  | 224 | 0.01862 | 0.01862 | regression_coefficient | proportion | 0.0215 |  |  |  |  | recruiter | p. 88 ✓ “AI Interviewer		0.01862” |  |
+
+*Why est_recruiter_offer_rate is the main estimate:* The only specification that includes the treatment assignment variable for this outcome.
+
+*Pass c was asked in 3 request(s) of 39, 39, 10 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 18 ✓) |
 | research_design | "field_rct" (p. 4 ✓) |
-| identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data", "private_admin_data"] (p. 5 ✓) |
-| period_start_year | 2025 (p. 14 ✓) |
+| identification_strategy | "random_assignment" (p. 14 ✓) |
+| experimental_design | "across_person" (p. 14 ✓) |
+| unit_of_analysis | "individual" (p. 14 ✓) |
+| data_source | ["experimental_data", "private_admin_data", "worker_household_survey", "firm_survey"] (p. 5 ✓) |
+| period_start_year | 2025 (p. 16 ✓) |
 | period_start_month | 3 |
-| period_end_year | 2025 (p. 14 ✓) |
+| period_end_year | 2025 (p. 16 ✓) |
 | period_end_month | 6 |
-| sample_size | 67056 (p. 14 ✓) |
+| sample_size | 67056 (p. 16 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
-| incentivized | "yes" (p. 11 ✓) |
-| focus_topic | "productivity" (p. 4 ✓) |
-| focus_topic_secondary | ["other"] [proposed: hiring outcomes] (p. 5 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The applicants are the primary unit measured. The task they are subjected to is an automated job interview evaluated subsequently by recruiters." |
+| preregistration_id | "AEA RCT Registry (#15385)" (p. 3 ✓) |
+| also_reported_in | null |
+| incentivized | "not_stated" (p. 17 ✓) |
+| focus_topic | "substitute_complement" (p. 8 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 40 ✓) |
+| focus_dimension | ["supply"] (p. 8 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Automated Job Interviews" |
-| task_label | "other" [proposed: interviewing / information collection] (p. 7 ✓) |
-| soc_major_group | "13" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 13 ✗) |
-| task_notes | "Reversed design: AI automates the information collection phase of the job interview, replacing the recruiter. Outcomes are evaluated primarily based on the applicant's subsequent hiring and retention metrics." |
+| task_name | "Job interview and recruitment process" |
+| task_label | "other" [proposed: conducting job interviews] (p. 40 ✓) |
+| soc_major_group | "13" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 13 ✓) |
+| task_embodiment | "remote" (p. 15 ✓) |
+| task_notes | "Reversed design: the AI voice agent replaces the human recruiter in conducting the job interview. The applicants are the recipients of the work. Note that human recruiters still evaluate all interviews." |
 
 **Arm C**
 
@@ -1455,16 +1720,17 @@ Distribution of standardized test scores depending on applicants’ choice of in
 | arm_label | "Human Interviewer" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "applications for entry-level customer service jobs" (p. 5 ✓) |
-| sample_population_type | "general_population" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
+| sample_population | "Applicants for entry-level customer service jobs" (p. 4 ✓) |
+| sample_population_type | "recipients" (p. 4 ✓) |
+| sample_expertise | "not_applicable" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Philippines"] (p. 11 ✓) |
 | n_arm | 13557 (p. 14 ✓) |
-| arm_description | "Assigned to be interviewed by a human recruiter following structured guidelines." (p. 13 ✓) |
+| arm_description | "Interviewed by a human recruiter" (p. 13 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 13 ✓) |
+| ai_role | "none" (p. 15 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1476,18 +1742,19 @@ Distribution of standardized test scores depending on applicants’ choice of in
 | arm_label | "AI Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applications for entry-level customer service jobs" (p. 5 ✓) |
-| sample_population_type | "general_population" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
+| sample_population | "Applicants for entry-level customer service jobs" (p. 4 ✓) |
+| sample_population_type | "recipients" (p. 4 ✓) |
+| sample_expertise | "not_applicable" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Philippines"] (p. 11 ✓) |
 | n_arm | 40103 (p. 14 ✓) |
-| arm_description | "Assigned to be interviewed by an AI voice agent following the same structured guidelines." (p. 13 ✓) |
+| arm_description | "Interviewed by an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "AI voice agent" (p. 7 ✓) |
-| ai_role | "ai_only" (p. 6 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "AI voice agent" (p. 15 ✓) |
+| ai_role | "ai_only" (p. 15 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 **Arm T2**
 
@@ -1497,316 +1764,418 @@ Distribution of standardized test scores depending on applicants’ choice of in
 | arm_label | "Choice of Interviewer" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
-| sample_population | "applications for entry-level customer service jobs" (p. 5 ✓) |
-| sample_population_type | "general_population" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
+| sample_population | "Applicants for entry-level customer service jobs" (p. 4 ✓) |
+| sample_population_type | "recipients" (p. 4 ✓) |
+| sample_expertise | "not_applicable" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Philippines"] (p. 11 ✓) |
 | n_arm | 13396 (p. 14 ✓) |
-| arm_description | "Offered the choice between a human recruiter and the AI voice agent upon receiving the interview invitation." (p. 13 ✓) |
+| arm_description | "Choice between a human recruiter and an AI voice agent" (p. 13 ✓) |
 | arm_notes | null |
-| ai_model | "AI voice agent" (p. 7 ✓) |
-| ai_role | "ai_only" (p. 6 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "AI voice agent" (p. 15 ✓) |
+| ai_role | "ai_only" (p. 15 ✓) |
+| ai_use_required | "optional" (p. 15 ✓) |
+| is_agentic | true (p. 8 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "Customer service work" |
+| task_label | "customer_interaction" (p. 4 ✗) |
+| soc_major_group | "43" (p. 11 ✓) |
+| task_structure | "open_ended" (p. 21 ✓) |
+| task_embodiment | "remote" (p. 11 ✓) |
+| task_notes | "Measures on-the-job performance of applicants hired after the recruitment process." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Descriptive baseline for Choice" |
+| arm_label | "Hired from Human Interviewer" |
 | is_baseline | true |
-| control_type | "none" (p. 36 ✓) |
-| sample_population | "applications for entry-level customer service jobs" (p. 5 ✓) |
-| sample_population_type | "general_population" (p. 5 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Philippines"] (p. 9 ✓) |
-| n_arm | null (p. 36 ✓) |
-| arm_description | "None (dummy reference for descriptive outcome)" (p. 36 ✓) |
+| control_type | "no_ai_concurrent" (p. 19 ✓) |
+| sample_population | "hired workers" (p. 21 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 21 ✓) |
+| sample_expertise | "expert" (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Philippines"] (p. 11 ✓) |
+| n_arm | null (p. 19 ✓) |
+| arm_description | "Regular customer service work after being hired through a human-led interview" (p. 19 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 13 ✓) |
+| ai_role | "none" (p. 21 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Hired from AI Interviewer" |
+| is_baseline | false |
+| control_type | null (p. 19 ✓) |
+| sample_population | "hired workers" (p. 21 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 21 ✓) |
+| sample_expertise | "expert" (p. 21 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Philippines"] (p. 11 ✓) |
+| n_arm | null (p. 19 ✓) |
+| arm_description | "Regular customer service work after being hired through an AI-led interview" (p. 19 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 21 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 146 result row(s) (51 reference-arm rows, 102 marked main). Quotes found: 296/305.
+2 task(s), 5 arm(s), 223 result row(s) (88 reference-arm rows, 170 marked main). Quotes found: 438/442.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Received job offer | Full sample |  | reference | ✓ | 13557 | 0.087 |  |  |  |  | text |
-| T1 | T1 | C | Received job offer | Full sample |  | main | ✓ | 40103 | 0.0973 |  | 1.03 percentage point |  | <0.001 | text |
-| T1 | T1 | C | Received job offer | Full sample |  | robustness |  |  |  |  | 0.0104*** | 0.0028 |  | Table B.5, panel Panel A, col (1), row AI Interviewer |
-| T1 | T1 | C | Received job offer | Full sample |  | robustness |  |  |  |  | 0.0101*** | 0.0026 |  | Table B.5, panel Panel A, col (2), row AI Interviewer |
-| T1 | T1 | C | Received job offer | Full sample |  | robustness |  |  |  |  | 0.0101*** | 0.0037 |  | Table B.5, panel Panel A, col (3), row AI Interviewer |
-| T1 | C |  | Started job | Full sample |  | reference | ✓ | 13557 | 0.0565 |  |  |  |  | text |
-| T1 | T1 | C | Started job | Full sample |  | main | ✓ | 40103 | 0.0671 |  |  |  | <0.001 | text |
-| T1 | T1 | C | Started job | Full sample |  | robustness |  |  |  |  | 0.0106*** | 0.0023 |  | Table B.5, panel Panel A, col (4), row AI Interviewer |
-| T1 | T1 | C | Started job | Full sample |  | robustness |  |  |  |  | 0.0102*** | 0.0023 |  | Table B.5, panel Panel A, col (5), row AI Interviewer |
-| T1 | T1 | C | Started job | Full sample |  | robustness |  |  |  |  | 0.0102*** | 0.0032 |  | Table B.5, panel Panel A, col (6), row AI Interviewer |
-| T1 | C |  | Employed after one month | Full sample |  | reference | ✓ |  | 0.0498 |  |  |  |  | text |
-| T1 | T1 | C | Employed after one month | Full sample |  | main | ✓ |  | 0.0589 |  |  |  |  | text |
-| T1 | T1 | C | Employed after one month | Full sample |  | robustness |  |  |  |  | 0.0091*** | 0.0022 |  | Table B.5, panel Panel A, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after one month | Full sample |  | robustness |  |  |  |  | 0.0088*** | 0.0021 |  | Table B.5, panel Panel A, col (8), row AI Interviewer |
-| T1 | T1 | C | Employed after one month | Full sample |  | robustness |  |  |  |  | 0.0088*** | 0.0031 |  | Table B.5, panel Panel A, col (9), row AI Interviewer |
-| T1 | C |  | Employed after two months | Full sample |  | reference | ✓ |  | 0.0463 |  |  |  |  | Table B.5, panel Panel B, col (1), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Full sample |  | main | ✓ |  |  |  | 0.0087*** | 0.0021 |  | Table B.5, panel Panel B, col (1), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Full sample |  | robustness |  |  |  |  | 0.0081*** | 0.0021 |  | Table B.5, panel Panel B, col (2), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Full sample |  | robustness |  |  |  |  | 0.0081*** | 0.003 |  | Table B.5, panel Panel B, col (3), row AI Interviewer |
-| T1 | C |  | Employed after three months | Full sample |  | reference | ✓ |  | 0.0442 |  |  |  |  | Table B.5, panel Panel B, col (4), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Full sample |  | main | ✓ |  |  |  | 0.0081*** | 0.0021 |  | Table B.5, panel Panel B, col (4), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Full sample |  | robustness |  |  |  |  | 0.0076*** | 0.002 |  | Table B.5, panel Panel B, col (5), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Full sample |  | robustness |  |  |  |  | 0.0076*** | 0.0028 |  | Table B.5, panel Panel B, col (6), row AI Interviewer |
-| T1 | C |  | Employed after four months | Full sample |  | reference | ✓ |  | 0.0438 |  |  |  |  | Table B.5, panel Panel B, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Full sample |  | main | ✓ |  |  |  | 0.0082*** | 0.0021 |  | Table B.5, panel Panel B, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Full sample |  | robustness |  |  |  |  | 0.0077*** | 0.002 |  | Table B.5, panel Panel B, col (8), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Full sample |  | robustness |  |  |  |  | 0.0077*** | 0.0026 |  | Table B.5, panel Panel B, col (9), row AI Interviewer |
-| T1 | C |  | Started job | Applicants who accepted an offer |  | reference | ✓ |  | 0.6884 |  |  |  |  | text |
-| T1 | T1 | C | Started job | Applicants who accepted an offer |  | main | ✓ |  | 0.7336 |  |  |  | 0.003 | text |
-| T1 | T1 | C | Started job | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0452*** | 0.0158 |  | Table B.6, panel Panel A, col (4), row AI Interviewer |
-| T1 | T1 | C | Started job | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0364** | 0.0156 |  | Table B.6, panel Panel A, col (5), row AI Interviewer |
-| T1 | T1 | C | Started job | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0364* | 0.0219 |  | Table B.6, panel Panel A, col (6), row AI Interviewer |
-| T1 | C |  | Employed after one month | Applicants who accepted an offer |  | reference | ✓ |  | 0.606 |  |  |  |  | text |
-| T1 | T1 | C | Employed after one month | Applicants who accepted an offer |  | main | ✓ |  | 0.6432 |  |  |  | 0.025 | text |
-| T1 | T1 | C | Employed after one month | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0372** | 0.0167 |  | Table B.6, panel Panel A, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after one month | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0351** | 0.0166 |  | Table B.6, panel Panel A, col (8), row AI Interviewer |
-| T1 | T1 | C | Employed after one month | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0351* | 0.0194 |  | Table B.6, panel Panel A, col (9), row AI Interviewer |
-| T1 | C |  | Employed after two months | Applicants who accepted an offer |  | reference | ✓ |  | 0.5634 |  |  |  |  | Table B.6, panel Panel B, col (1), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Applicants who accepted an offer |  | main | ✓ |  |  |  | 0.0359** | 0.017 |  | Table B.6, panel Panel B, col (1), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0326* | 0.017 |  | Table B.6, panel Panel B, col (2), row AI Interviewer |
-| T1 | T1 | C | Employed after two months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0326 | 0.0201 |  | Table B.6, panel Panel B, col (3), row AI Interviewer |
-| T1 | C |  | Employed after three months | Applicants who accepted an offer |  | reference | ✓ |  | 0.5371 |  |  |  |  | Table B.6, panel Panel B, col (4), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Applicants who accepted an offer |  | main | ✓ |  |  |  | 0.0325* | 0.0171 |  | Table B.6, panel Panel B, col (4), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0287* | 0.0171 |  | Table B.6, panel Panel B, col (5), row AI Interviewer |
-| T1 | T1 | C | Employed after three months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0287 | 0.0183 |  | Table B.6, panel Panel B, col (6), row AI Interviewer |
-| T1 | C |  | Employed after four months | Applicants who accepted an offer |  | reference | ✓ |  | 0.5326 |  |  |  |  | Table B.6, panel Panel B, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Applicants who accepted an offer |  | main | ✓ |  |  |  | 0.0334* | 0.0171 |  | Table B.6, panel Panel B, col (7), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0297* | 0.0172 |  | Table B.6, panel Panel B, col (8), row AI Interviewer |
-| T1 | T1 | C | Employed after four months | Applicants who accepted an offer |  | robustness |  |  |  |  | 0.0297* | 0.0172 |  | Table B.6, panel Panel B, col (9), row AI Interviewer |
-| T1 | C |  | Accepted job offer | Full sample |  | reference | ✓ |  | 0.9364 |  |  |  |  | text |
-| T1 | T1 | C | Accepted job offer | Full sample |  | main | ✓ |  | 0.9214 |  |  |  | 0.086 | text |
-| T1 | C |  | Voluntary separation fraction | Hired applicants |  | reference | ✓ |  | 0.5825 |  |  |  |  | text |
-| T1 | T1 | C | Voluntary separation fraction | Hired applicants |  | main | ✓ |  | 0.5881 |  |  |  | 0.95 | text |
-| T1 | C |  | Percentage of topics covered | Full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | text |
-| T1 | T1 | C | Percentage of topics covered | Full sample |  | main | ✓ |  | 0.45 |  |  |  | <0.001 | text |
-| T1 | C |  | Correlation actual with guideline topic order | Full sample |  | reference | ✓ |  | 0.33 |  |  |  |  | text |
-| T1 | T1 | C | Correlation actual with guideline topic order | Full sample |  | main | ✓ |  | 0.53 |  |  |  | <0.001 | text |
-| T1 | C |  | Similarity actual with guideline questions | Full sample |  | reference | ✓ |  | 0.43 |  |  |  |  | text |
-| T1 | T1 | C | Similarity actual with guideline questions | Full sample |  | main | ✓ |  | 0.59 |  |  |  | <0.001 | text |
-| T1 | C |  | Likelihood that interviewer next move is follow-up question | Responses with no specificity deficit |  | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Panel A |
-| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | Responses with no specificity deficit |  | main | ✓ |  |  |  |  |  | <0.001 | Figure 3, panel Panel A |
-| T1 | C |  | Likelihood that interviewer next move is follow-up question | Responses with a specificity deficit |  | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Panel A |
-| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | Responses with a specificity deficit |  | main | ✓ |  |  |  |  |  | <0.001 | Figure 3, panel Panel A |
-| T1 | C |  | Likelihood that interviewer next move is follow-up question | Responses with no substantive deficit |  | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Panel B |
-| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | Responses with no substantive deficit |  | main | ✓ |  |  |  |  |  | <0.001 | Figure 3, panel Panel B |
-| T1 | C |  | Likelihood that interviewer next move is follow-up question | Responses with a substantive deficit |  | reference | ✓ |  |  |  |  |  |  | Figure 3, panel Panel B |
-| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | Responses with a substantive deficit |  | main | ✓ |  |  |  |  |  | 0.692 | Figure 3, panel Panel B |
-| T1 | C |  | Mean number of unique information elements elicited per interview | Full sample |  | reference | ✓ |  | 10.06 |  |  |  |  | text |
-| T1 | T1 | C | Mean number of unique information elements elicited per interview | Full sample |  | main | ✓ |  | 14.67 |  |  |  | <0.001 | text |
-| T1 | C |  | Interview score | Full sample |  | reference | ✓ |  | 1.9 |  |  |  |  | text |
-| T1 | T1 | C | Interview score | Full sample |  | main | ✓ |  | 2.01 |  |  |  | <0.001 | text |
-| T1 | C |  | Sentiment of interview justification (positive) | Full sample |  | reference | ✓ |  | 0.24 |  |  |  |  | text |
-| T1 | T1 | C | Sentiment of interview justification (positive) | Full sample |  | main | ✓ |  | 0.31 |  |  |  | <0.001 | text |
-| T1 | C |  | Interview is comprehensive | Full sample |  | reference | ✓ |  | 0.3879 |  |  |  |  | Table B.17, col (1), row Direct AI Interview |
-| T1 | T1 | C | Interview is comprehensive | Full sample |  | main | ✓ |  |  |  | 0.0299*** | 0.0116 |  | Table B.17, col (1), row Direct AI Interview |
-| T1 | T1 | C | Interview is comprehensive | Full sample |  | robustness |  |  |  |  | 0.0482*** | 0.0099 |  | Table B.17, col (2), row Direct AI Interview |
-| T1 | C |  | Interview resulted in Screen-out | Full sample |  | reference | ✓ |  | 0.25 |  |  |  |  | text |
-| T1 | T1 | C | Interview resulted in Screen-out | Full sample |  | main | ✓ |  | 0.07 |  |  |  |  | text |
-| T1 | C |  | Interview resulted in Disengaged interaction | Full sample |  | reference | ✓ |  | 0.07 |  |  |  |  | Figure A.7 |
-| T1 | T1 | C | Interview resulted in Disengaged interaction | Full sample |  | main | ✓ |  | 0.12 |  |  |  |  | Figure A.7 |
-| T1 | C |  | Net promoter score | Full sample |  | reference | ✓ |  | 8.84 |  |  |  |  | text |
-| T1 | T1 | C | Net promoter score | Full sample |  | main | ✓ |  | 8.97 |  |  |  | 0.25 | text |
-| T1 | C |  | Perceived recruiter knowledgeable about the company | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived recruiter knowledgeable about the company | Full sample |  | main | ✓ |  |  |  |  |  | 0.58 | text |
-| T1 | C |  | Perceived recruiter knowledgeable about the role | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived recruiter knowledgeable about the role | Full sample |  | main | ✓ |  |  |  |  |  | 0.11 | text |
-| T1 | C |  | Perceived time was valued | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived time was valued | Full sample |  | main | ✓ |  |  |  |  |  | 0.24 | text |
-| T1 | C |  | Perceived relevance of interview questions | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived relevance of interview questions | Full sample |  | main | ✓ |  |  |  |  |  | 0.044 | text |
-| T1 | C |  | Perceived recruiter quality index | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived recruiter quality index | Full sample |  | main | ✓ |  |  |  |  |  | 0.92 | text |
-| T1 | C |  | Interview perceived as stressful | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Interview perceived as stressful | Full sample |  | main | ✓ |  |  |  |  |  | 0.65 | text |
-| T1 | C |  | Interview perceived as comfortable | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Interview perceived as comfortable | Full sample |  | main | ✓ |  |  |  |  |  | 0.69 | text |
-| T1 | C |  | Interview perceived as natural | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Interview perceived as natural | Full sample |  | main | ✓ |  |  |  |  |  | 0.014 | text |
-| T1 | C |  | Perceived interview quality index | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived interview quality index | Full sample |  | main | ✓ |  |  |  |  |  | 0.076 | text |
-| T1 | C |  | Perceived follow-up flow | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived follow-up flow | Full sample |  | main | ✓ |  |  |  |  |  | 0.78 | text |
-| T1 | C |  | Perceived frequency of feedback | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived frequency of feedback | Full sample |  | main | ✓ |  |  |  |  |  | 0.25 | text |
-| T1 | C |  | Perceived fairness of interview | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived fairness of interview | Full sample |  | main | ✓ |  |  |  |  |  | 0.68 | text |
-| T1 | C |  | Positive sentiment in open-ended feedback | Full sample |  | reference | ✓ |  | 0.52 |  |  |  |  | text |
-| T1 | T1 | C | Positive sentiment in open-ended feedback | Full sample |  | main | ✓ |  | 0.71 |  |  |  | 0.005 | text |
-| T1 | C |  | Received job offer | By interview score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By interview score (std.) |  | main | ✓ |  |  |  | -0.047*** | 0.012 |  | Table 2, col (1), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By interview score (std.) |  | robustness |  |  |  |  | -0.029** | 0.012 |  | Table 2, col (2), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By interview score (std.) |  | robustness |  |  |  |  | -0.038*** | 0.011 |  | Table B.10, col (1), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By interview score (std.) |  | robustness |  |  |  |  | -0.026** | 0.011 |  | Table B.10, col (2), row Interview score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | By language test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By language test score (std.) |  | main | ✓ |  |  |  | 0.028** | 0.012 |  | Table 2, col (1), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By language test score (std.) |  | robustness |  |  |  |  | 0.022* | 0.011 |  | Table 2, col (2), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By language test score (std.) |  | robustness |  |  |  |  | 0.015 | 0.011 |  | Table B.10, col (1), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By language test score (std.) |  | robustness |  |  |  |  | 0.015 | 0.01 |  | Table B.10, col (2), row Language test score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | By analytical test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By analytical test score (std.) |  | main | ✓ |  |  |  | -0.003 | 0.012 |  | Table 2, col (1), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By analytical test score (std.) |  | robustness |  |  |  |  | 0.001 | 0.012 |  | Table 2, col (2), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By analytical test score (std.) |  | robustness |  |  |  |  | -0.003 | 0.011 |  | Table B.10, col (1), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | By analytical test score (std.) |  | robustness |  |  |  |  | 0.001 | 0.011 |  | Table B.10, col (2), row Analytical test score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview <= test (survey), by interview score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (1), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by interview score (std.) |  | main | ✓ |  |  |  | -0.021 | 0.018 |  | Table B.11, col (1), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by interview score (std.) |  | robustness |  |  |  |  | -0.024 | 0.017 |  | Table B.11, col (2), row Interview score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview <= test (survey), by language test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (1), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by language test score (std.) |  | main | ✓ |  |  |  | 0.042** | 0.017 |  | Table B.11, col (1), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by language test score (std.) |  | robustness |  |  |  |  | 0.036** | 0.016 |  | Table B.11, col (2), row Language test score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview <= test (survey), by analytical test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (1), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by analytical test score (std.) |  | main | ✓ |  |  |  | -0.001 | 0.018 |  | Table B.11, col (1), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview <= test (survey), by analytical test score (std.) |  | robustness |  |  |  |  | 0.006 | 0.017 |  | Table B.11, col (2), row Analytical test score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview > test (survey), by interview score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (3), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by interview score (std.) |  | main | ✓ |  |  |  | -0.086*** | 0.029 |  | Table B.11, col (3), row Interview score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by interview score (std.) |  | robustness |  |  |  |  | -0.059* | 0.031 |  | Table B.11, col (4), row Interview score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview > test (survey), by language test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (3), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by language test score (std.) |  | main | ✓ |  |  |  | 0.045 | 0.031 |  | Table B.11, col (3), row Language test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by language test score (std.) |  | robustness |  |  |  |  | 0.038 | 0.032 |  | Table B.11, col (4), row Language test score (std.) × AI Interviewer |
-| T1 | C |  | Received job offer | Recruiters who consider interview > test (survey), by analytical test score (std.) |  | reference | ✓ |  |  |  |  |  |  | Table B.11, col (3), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by analytical test score (std.) |  | main | ✓ |  |  |  | 0.026 | 0.032 |  | Table B.11, col (3), row Analytical test score (std.) × AI Interviewer |
-| T1 | T1 | C | Received job offer | Recruiters who consider interview > test (survey), by analytical test score (std.) |  | robustness |  |  |  |  | 0.031 | 0.031 |  | Table B.11, col (4), row Analytical test score (std.) × AI Interviewer |
-| T1 | C2 |  | Choice of Interviewer (AI = 1) | By perceived impact of AI on applicant |  | reference | ✓ |  |  |  |  |  |  | Table B.14, col (1), row Perceived impact of AI on applicant (direction) |
-| T1 | T2 | C2 | Choice of Interviewer (AI = 1) | By perceived impact of AI on applicant |  | main | ✓ |  |  |  | 0.058 | 0.04 |  | Table B.14, col (1), row Perceived impact of AI on applicant (direction) |
-| T1 | T2 | C2 | Choice of Interviewer (AI = 1) | By perceived impact of AI on applicant |  | robustness |  |  |  |  | 0.108** | 0.043 |  | Table B.14, col (2), row Perceived impact of AI on applicant (direction) |
-| T1 | C |  | Average job offer rate (%) | By number of applications assigned to recruiter |  | reference | ✓ |  |  |  |  |  |  | Table E.1, col (2), row Number of applications assigned to recruiter × AI Interviewer |
-| T1 | T1 | C | Average job offer rate (%) | By number of applications assigned to recruiter |  | main | ✓ |  |  |  | 0.00007** | 3e-05 |  | Table E.1, col (2), row Number of applications assigned to recruiter × AI Interviewer |
+| T1 | C |  | Received job offer | full sample |  | reference | ✓ |  | 0.087 |  |  |  |  | Table B.5, panel Panel A, col Received job offer (1), row AI Interviewer |
+| T1 | T1 | C | Received job offer | full sample |  | main | ✓ |  |  |  | 0.0104*** | 0.0028 |  | Table B.5, panel Panel A, col Received job offer (1), row AI Interviewer |
+| T1 | T1 | C | Received job offer | full sample |  | robustness |  |  |  |  | 0.0101*** | 0.0026 |  | Table B.5, panel Panel A, col Received job offer (2), row AI Interviewer |
+| T1 | T1 | C | Received job offer | full sample |  | robustness |  |  |  |  | 0.0101*** | 0.0037 |  | Table B.5, panel Panel A, col Received job offer (3), row AI Interviewer |
+| T1 | C |  | Started job | full sample |  | reference | ✓ |  | 0.0565 |  |  |  |  | Table B.5, panel Panel A, col Started job (4), row AI Interviewer |
+| T1 | T1 | C | Started job | full sample |  | main | ✓ |  |  |  | 0.0106*** | 0.0023 |  | Table B.5, panel Panel A, col Started job (4), row AI Interviewer |
+| T1 | T1 | C | Started job | full sample |  | robustness |  |  |  |  | 0.0102*** | 0.0023 |  | Table B.5, panel Panel A, col Started job (5), row AI Interviewer |
+| T1 | T1 | C | Started job | full sample |  | robustness |  |  |  |  | 0.0102*** | 0.0032 |  | Table B.5, panel Panel A, col Started job (6), row AI Interviewer |
+| T1 | C |  | Employed after | full sample | one month | reference | ✓ |  | 0.0498 |  |  |  |  | Table B.5, panel Panel A, col Employed after one month (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | one month | main | ✓ |  |  |  | 0.0091*** | 0.0022 |  | Table B.5, panel Panel A, col Employed after one month (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | one month | robustness |  |  |  |  | 0.0088*** | 0.0021 |  | Table B.5, panel Panel A, col Employed after one month (8), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | one month | robustness |  |  |  |  | 0.0088*** | 0.0031 |  | Table B.5, panel Panel A, col Employed after one month (9), row AI Interviewer |
+| T1 | C |  | Employed after | full sample | two months | reference | ✓ |  | 0.0463 |  |  |  |  | Table B.5, panel Panel B, col Employed after two months (1), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | two months | main | ✓ |  |  |  | 0.0087*** | 0.0021 |  | Table B.5, panel Panel B, col Employed after two months (1), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | two months | robustness |  |  |  |  | 0.0081*** | 0.0021 |  | Table B.5, panel Panel B, col Employed after two months (2), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | two months | robustness |  |  |  |  | 0.0081*** | 0.003 |  | Table B.5, panel Panel B, col Employed after two months (3), row AI Interviewer |
+| T1 | C |  | Employed after | full sample | three months | reference | ✓ |  | 0.0442 |  |  |  |  | Table B.5, panel Panel B, col Employed after three months (4), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | three months | main | ✓ |  |  |  | 0.0081*** | 0.0021 |  | Table B.5, panel Panel B, col Employed after three months (4), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | three months | robustness |  |  |  |  | 0.0076*** | 0.002 |  | Table B.5, panel Panel B, col Employed after three months (5), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | three months | robustness |  |  |  |  | 0.0076*** | 0.0028 |  | Table B.5, panel Panel B, col Employed after three months (6), row AI Interviewer |
+| T1 | C |  | Employed after | full sample | four months | reference | ✓ |  | 0.0438 |  |  |  |  | Table B.5, panel Panel B, col Employed after four months (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | four months | main | ✓ |  |  |  | 0.0082*** | 0.0021 |  | Table B.5, panel Panel B, col Employed after four months (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | four months | robustness |  |  |  |  | 0.0077*** | 0.002 |  | Table B.5, panel Panel B, col Employed after four months (8), row AI Interviewer |
+| T1 | T1 | C | Employed after | full sample | four months | robustness |  |  |  |  | 0.0077*** | 0.0026 |  | Table B.5, panel Panel B, col Employed after four months (9), row AI Interviewer |
+| T1 | C |  | Started job | applicants who accepted an offer |  | reference | ✓ |  | 0.6884 |  |  |  |  | Table B.6, panel Panel A, col Started job (4), row AI Interviewer |
+| T1 | T1 | C | Started job | applicants who accepted an offer |  | main | ✓ |  |  |  | 0.0452*** | 0.0158 |  | Table B.6, panel Panel A, col Started job (4), row AI Interviewer |
+| T1 | T1 | C | Started job | applicants who accepted an offer |  | robustness |  |  |  |  | 0.0364** | 0.0156 |  | Table B.6, panel Panel A, col Started job (5), row AI Interviewer |
+| T1 | T1 | C | Started job | applicants who accepted an offer |  | robustness |  |  |  |  | 0.0364* | 0.0219 |  | Table B.6, panel Panel A, col Started job (6), row AI Interviewer |
+| T1 | C |  | Employed after | applicants who accepted an offer | one month | reference | ✓ |  | 0.606 |  |  |  |  | Table B.6, panel Panel A, col Employed after one month (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | one month | main | ✓ |  |  |  | 0.0372** | 0.0167 |  | Table B.6, panel Panel A, col Employed after one month (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | one month | robustness |  |  |  |  | 0.0351** | 0.0166 |  | Table B.6, panel Panel A, col Employed after one month (8), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | one month | robustness |  |  |  |  | 0.0351* | 0.0194 |  | Table B.6, panel Panel A, col Employed after one month (9), row AI Interviewer |
+| T1 | C |  | Employed after | applicants who accepted an offer | two months | reference | ✓ |  | 0.5634 |  |  |  |  | Table B.6, panel Panel B, col Employed after two months (1), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | two months | main | ✓ |  |  |  | 0.0359** | 0.017 |  | Table B.6, panel Panel B, col Employed after two months (1), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | two months | robustness |  |  |  |  | 0.0326* | 0.017 |  | Table B.6, panel Panel B, col Employed after two months (2), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | two months | robustness |  |  |  |  | 0.0326 | 0.0201 |  | Table B.6, panel Panel B, col Employed after two months (3), row AI Interviewer |
+| T1 | C |  | Employed after | applicants who accepted an offer | three months | reference | ✓ |  | 0.5371 |  |  |  |  | Table B.6, panel Panel B, col Employed after three months (4), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | three months | main | ✓ |  |  |  | 0.0325* | 0.0171 |  | Table B.6, panel Panel B, col Employed after three months (4), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | three months | robustness |  |  |  |  | 0.0287* | 0.0171 |  | Table B.6, panel Panel B, col Employed after three months (5), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | three months | robustness |  |  |  |  | 0.0287 | 0.0183 |  | Table B.6, panel Panel B, col Employed after three months (6), row AI Interviewer |
+| T1 | C |  | Employed after | applicants who accepted an offer | four months | reference | ✓ |  | 0.5326 |  |  |  |  | Table B.6, panel Panel B, col Employed after four months (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | four months | main | ✓ |  |  |  | 0.0334* | 0.0171 |  | Table B.6, panel Panel B, col Employed after four months (7), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | four months | robustness |  |  |  |  | 0.0297* | 0.0172 |  | Table B.6, panel Panel B, col Employed after four months (8), row AI Interviewer |
+| T1 | T1 | C | Employed after | applicants who accepted an offer | four months | robustness |  |  |  |  | 0.0297* | 0.0172 |  | Table B.6, panel Panel B, col Employed after four months (9), row AI Interviewer |
+| T1 | C |  | Percentage of topics covered | full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | text |
+| T1 | T1 | C | Percentage of topics covered | full sample |  | main | ✓ |  | 0.45 |  |  |  | p < 0.001 | text |
+| T1 | C |  | Correlation of actual with guideline topic order | full sample |  | reference | ✓ |  | 0.33 |  |  |  |  | text |
+| T1 | T1 | C | Correlation of actual with guideline topic order | full sample |  | main | ✓ |  | 0.53 |  |  |  | p < 0.001 | text |
+| T1 | C |  | Similarity of actual with guideline questions | full sample |  | reference | ✓ |  | 0.43 |  |  |  |  | text |
+| T1 | T1 | C | Similarity of actual with guideline questions | full sample |  | main | ✓ |  | 0.59 |  |  |  | p < 0.001 | text |
+| T1 | C |  | Distance between average and actual recruiter question | Introduction |  | reference | ✓ |  | 0.217 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Introduction |
+| T1 | T1 | C | Distance between average and actual recruiter question | Introduction |  | main | ✓ |  | 0.103 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Introduction |
+| T1 | C |  | Distance between average and actual recruiter question | Source verification |  | reference | ✓ |  | 0.364 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Source verification |
+| T1 | T1 | C | Distance between average and actual recruiter question | Source verification |  | main | ✓ |  | 0.486 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Source verification |
+| T1 | C |  | Distance between average and actual recruiter question | Location and commute |  | reference | ✓ |  | 0.288 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Location and commute |
+| T1 | T1 | C | Distance between average and actual recruiter question | Location and commute |  | main | ✓ |  | 0.166 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Location and commute |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Motivation and goals |  | reference | ✓ |  | 0.332 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Motivation and goals |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Motivation and goals |  | main | ✓ |  | 0.091 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Motivation and goals |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Shifting schedule |  | reference | ✓ |  | 0.189 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Shifting schedule |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Shifting schedule |  | main | ✓ |  | 0.046 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Shifting schedule |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Age verification |  | reference | ✓ |  | 0.33 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Age verification |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Age verification |  | main | ✓ |  | 0.041 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Age verification |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Training |  | reference | ✓ |  | 0.248 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Training |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Training |  | main | ✓ |  | 0.027 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Training |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Planned vacation |  | reference | ✓ |  | 0.101 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Planned vacation |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Planned vacation |  | main | ✓ |  | 0.031 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Planned vacation |
+| T1 | C |  | Distance between average and actual recruiter question | Motivation & attrition risks – Other |  | reference | ✓ |  | 0.341 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Other |
+| T1 | T1 | C | Distance between average and actual recruiter question | Motivation & attrition risks – Other |  | main | ✓ |  | 0.118 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Motivation & attrition risks – Other |
+| T1 | C |  | Distance between average and actual recruiter question | Education verification |  | reference | ✓ |  | 0.187 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Education verification |
+| T1 | T1 | C | Distance between average and actual recruiter question | Education verification |  | main | ✓ |  | 0.089 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Education verification |
+| T1 | C |  | Distance between average and actual recruiter question | Compensation expectations |  | reference | ✓ |  | 0.208 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Compensation expectations |
+| T1 | T1 | C | Distance between average and actual recruiter question | Compensation expectations |  | main | ✓ |  | 0.035 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Compensation expectations |
+| T1 | C |  | Distance between average and actual recruiter question | Employment history |  | reference | ✓ |  | 0.272 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Employment history |
+| T1 | T1 | C | Distance between average and actual recruiter question | Employment history |  | main | ✓ |  | 0.141 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Employment history |
+| T1 | C |  | Distance between average and actual recruiter question | Re-hire eligibility check |  | reference | ✓ |  | 0.27 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Re-hire eligibility check |
+| T1 | T1 | C | Distance between average and actual recruiter question | Re-hire eligibility check |  | main | ✓ |  | 0.041 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Re-hire eligibility check |
+| T1 | C |  | Distance between average and actual recruiter question | Availability |  | reference | ✓ |  | 0.276 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Availability |
+| T1 | T1 | C | Distance between average and actual recruiter question | Availability |  | main | ✓ |  | 0.099 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Availability |
+| T1 | C |  | Distance between average and actual recruiter question | Data verification |  | reference | ✓ |  | 0.254 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Data verification |
+| T1 | T1 | C | Distance between average and actual recruiter question | Data verification |  | main | ✓ |  | 0.095 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Data verification |
+| T1 | C |  | Distance between average and actual recruiter question | Needs assessment |  | reference | ✓ |  | 0.36 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Needs assessment |
+| T1 | T1 | C | Distance between average and actual recruiter question | Needs assessment |  | main | ✓ |  | 0.462 |  |  |  | p < 0.05 | Table B.8, col AI Interviewer distance score (2), row Needs assessment |
+| T1 | C |  | Distance between average and actual recruiter question | Profiling |  | reference | ✓ |  | 0.445 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Profiling |
+| T1 | T1 | C | Distance between average and actual recruiter question | Profiling |  | main | ✓ |  | 0.283 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Profiling |
+| T1 | C |  | Distance between average and actual recruiter question | Further procedure |  | reference | ✓ |  | 0.326 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Further procedure |
+| T1 | T1 | C | Distance between average and actual recruiter question | Further procedure |  | main | ✓ |  | 0.064 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Further procedure |
+| T1 | C |  | Distance between average and actual recruiter question | Wrap-up & referrals – Referral |  | reference | ✓ |  | 0.341 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Referral |
+| T1 | T1 | C | Distance between average and actual recruiter question | Wrap-up & referrals – Referral |  | main | ✓ |  | 0.412 |  |  |  | p > 0.10 | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Referral |
+| T1 | C |  | Distance between average and actual recruiter question | Wrap-up & referrals – Closing |  | reference | ✓ |  | 0.301 |  |  |  |  | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Closing |
+| T1 | T1 | C | Distance between average and actual recruiter question | Wrap-up & referrals – Closing |  | main | ✓ |  | 0.191 |  |  |  | p < 0.001 | Table B.8, col AI Interviewer distance score (2), row Wrap-up & referrals – Closing |
+| T1 | C |  | Likelihood that interviewer next move is follow-up question | responses with no specificity deficit |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | responses with no specificity deficit |  | main | ✓ |  |  |  |  |  | p < 0.001 | text |
+| T1 | C |  | Likelihood that interviewer next move is follow-up question | responses with specificity deficit |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | responses with specificity deficit |  | main | ✓ |  |  |  |  |  | <0.001 | text |
+| T1 | C |  | Likelihood that interviewer next move is follow-up question | responses with no substantive deficit |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | responses with no substantive deficit |  | main | ✓ |  |  |  |  |  | <0.001 | text |
+| T1 | C |  | Likelihood that interviewer next move is follow-up question | responses with substantive deficit |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Likelihood that interviewer next move is follow-up question | responses with substantive deficit |  | main | ✓ |  |  |  |  |  | 0.69 | text |
+| T1 | C |  | Number of unique information elements elicited | topic-opening questions only |  | reference | ✓ |  | 8.26 |  |  |  |  | text |
+| T1 | T1 | C | Number of unique information elements elicited | topic-opening questions only |  | main | ✓ |  | 13.02 |  |  |  | <0.001 | text |
+| T1 | C |  | Number of unique information elements elicited | topic-opening and follow-up questions |  | reference | ✓ |  | 10.06 |  |  |  |  | text |
+| T1 | T1 | C | Number of unique information elements elicited | topic-opening and follow-up questions |  | main | ✓ |  | 14.67 |  |  |  | <0.001 | text |
+| T1 | C |  | Number of exchanges interviewer-applicant | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Number of exchanges interviewer-applicant |
+| T1 | T1 | C | Number of exchanges interviewer-applicant | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Number of exchanges interviewer-applicant |
+| T1 | C |  | Vocabulary richness score | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Vocabulary richness score |
+| T1 | T1 | C | Vocabulary richness score | full sample |  | main | ✓ |  |  |  |  |  | ns. | Figure 4, panel Panel B, row Vocabulary richness score |
+| T1 | C |  | Syntactic complexity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Syntactic complexity score |
+| T1 | T1 | C | Syntactic complexity score | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Syntactic complexity score |
+| T1 | C |  | Discourse marker frequency | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Discourse marker frequency |
+| T1 | T1 | C | Discourse marker frequency | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Discourse marker frequency |
+| T1 | C |  | Linguistic style match index | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Linguistic style match Index |
+| T1 | T1 | C | Linguistic style match index | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Linguistic style match Index |
+| T1 | C |  | Filler word frequency | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Filler word frequency |
+| T1 | T1 | C | Filler word frequency | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Filler word frequency |
+| T1 | C |  | Number of questions by applicant | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Number of questions by applicant |
+| T1 | T1 | C | Number of questions by applicant | full sample |  | main | ✓ |  |  |  |  |  | ns. | Figure 4, panel Panel B, row Number of questions by applicant |
+| T1 | C |  | Backchannel cue frequency | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure 4, panel Panel B, row Backchannel cue frequency |
+| T1 | T1 | C | Backchannel cue frequency | full sample |  | main | ✓ |  |  |  |  |  | *** | Figure 4, panel Panel B, row Backchannel cue frequency |
+| T1 | C |  | Interview score by recruiter | full sample |  | reference | ✓ |  | 1.9 |  |  |  |  | text |
+| T1 | T1 | C | Interview score by recruiter | full sample |  | main | ✓ |  | 2.01 |  |  |  | <0.001 | text |
+| T1 | C |  | Positive sentiment in interview justification | full sample |  | reference | ✓ |  | 24.0 |  |  |  |  | text |
+| T1 | T1 | C | Positive sentiment in interview justification | full sample |  | main | ✓ |  | 31.0 |  |  |  | <0.001 | text |
+| T1 | C |  | Predictive weight of interview score on job offer | full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | Table 2, col Job Offer Made (1), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | full sample |  | main | ✓ |  |  |  | -0.047*** | 0.012 | *** | Table 2, col Job Offer Made (1), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | full sample |  | supporting |  |  |  |  | -0.029** | 0.012 | ** | Table 2, col Job Offer Made (2), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | full sample |  | robustness |  |  |  |  | -0.038*** | 0.011 | *** | Table B.10, col Job Offer Made (1), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | full sample |  | robustness |  |  |  |  | -0.026** | 0.011 | ** | Table B.10, col Job Offer Made (2), row Interview score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of language test score on job offer | full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | Table 2, col Job Offer Made (1), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | full sample |  | main | ✓ |  |  |  | 0.028** | 0.012 | ** | Table 2, col Job Offer Made (1), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | full sample |  | supporting |  |  |  |  | 0.022* | 0.011 | * | Table 2, col Job Offer Made (2), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | full sample |  | robustness |  |  |  |  | 0.015 | 0.011 |  | Table B.10, col Job Offer Made (1), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | full sample |  | robustness |  |  |  |  | 0.015 | 0.01 |  | Table B.10, col Job Offer Made (2), row Language test score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of analytical test score on job offer | full sample |  | reference | ✓ |  | 0.38 |  |  |  |  | Table 2, col Job Offer Made (1), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | full sample |  | main | ✓ |  |  |  | -0.003 | 0.012 |  | Table 2, col Job Offer Made (1), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | full sample |  | supporting |  |  |  |  | 0.001 | 0.012 |  | Table 2, col Job Offer Made (2), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | full sample |  | robustness |  |  |  |  | -0.003 | 0.011 |  | Table B.10, col Job Offer Made (1), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | full sample |  | robustness |  |  |  |  | 0.001 | 0.011 |  | Table B.10, col Job Offer Made (2), row Analytical test score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of interview score on job offer | recruiters who consider interview <= test (survey) |  | reference | ✓ |  | 0.32 |  |  |  |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | recruiters who consider interview <= test (survey) |  | main | ✓ |  |  |  | -0.021 | 0.018 |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | recruiters who consider interview <= test (survey) |  | supporting |  |  |  |  | -0.024 | 0.017 |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Interview score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of language test score on job offer | recruiters who consider interview <= test (survey) |  | reference | ✓ |  | 0.32 |  |  |  |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | recruiters who consider interview <= test (survey) |  | main | ✓ |  |  |  | 0.042** | 0.017 | ** | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | recruiters who consider interview <= test (survey) |  | supporting |  |  |  |  | 0.036** | 0.016 | ** | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Language test score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of analytical test score on job offer | recruiters who consider interview <= test (survey) |  | reference | ✓ |  | 0.32 |  |  |  |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | recruiters who consider interview <= test (survey) |  | main | ✓ |  |  |  | -0.001 | 0.018 |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (1), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | recruiters who consider interview <= test (survey) |  | supporting |  |  |  |  | 0.006 | 0.017 |  | Table B.11, col Recruiters who consider interview ≤ test (survey) (2), row Analytical test score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of interview score on job offer | recruiters who consider interview > test (survey) |  | reference | ✓ |  | 0.42 |  |  |  |  | Table B.11, col Recruiters who consider interview > test (survey) (3), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | recruiters who consider interview > test (survey) |  | main | ✓ |  |  |  | -0.086*** | 0.029 | *** | Table B.11, col Recruiters who consider interview > test (survey) (3), row Interview score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of interview score on job offer | recruiters who consider interview > test (survey) |  | supporting |  |  |  |  | -0.059* | 0.031 | * | Table B.11, col Recruiters who consider interview > test (survey) (4), row Interview score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of language test score on job offer | recruiters who consider interview > test (survey) |  | reference | ✓ |  | 0.42 |  |  |  |  | Table B.11, col Recruiters who consider interview > test (survey) (3), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | recruiters who consider interview > test (survey) |  | main | ✓ |  |  |  | 0.045 | 0.031 |  | Table B.11, col Recruiters who consider interview > test (survey) (3), row Language test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of language test score on job offer | recruiters who consider interview > test (survey) |  | supporting |  |  |  |  | 0.038 | 0.032 |  | Table B.11, col Recruiters who consider interview > test (survey) (4), row Language test score (std.) × AI Interviewer |
+| T1 | C |  | Predictive weight of analytical test score on job offer | recruiters who consider interview > test (survey) |  | reference | ✓ |  | 0.42 |  |  |  |  | Table B.11, col Recruiters who consider interview > test (survey) (3), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | recruiters who consider interview > test (survey) |  | main | ✓ |  |  |  | 0.026 | 0.032 |  | Table B.11, col Recruiters who consider interview > test (survey) (3), row Analytical test score (std.) × AI Interviewer |
+| T1 | T1 | C | Predictive weight of analytical test score on job offer | recruiters who consider interview > test (survey) |  | supporting |  |  |  |  | 0.031 | 0.031 |  | Table B.11, col Recruiters who consider interview > test (survey) (4), row Analytical test score (std.) × AI Interviewer |
+| T1 | C |  | Interview is comprehensive | full sample |  | reference | ✓ |  | 0.3879 |  |  |  |  | Table B.17, col Interview is comprehensive (1), row Direct AI Interview |
+| T1 | T1 | C | Interview is comprehensive | full sample |  | main | ✓ |  |  |  | 0.0299*** | 0.0116 | *** | Table B.17, col Interview is comprehensive (1), row Direct AI Interview |
+| T1 | T1 | C | Interview is comprehensive | full sample |  | supporting |  |  |  |  | 0.0482*** | 0.0099 | *** | Table B.17, col Interview is comprehensive (2), row Direct AI Interview |
+| T1 | C |  | Accepted job offer | full sample |  | reference | ✓ |  | 93.64 |  |  |  |  | text |
+| T1 | T1 | C | Accepted job offer | full sample |  | main | ✓ |  | 92.14 |  |  |  | 0.086 | text |
+| T1 | C |  | Accepted job offer | chosen human vs assigned human |  | reference | ✓ |  | 93.64 |  |  |  |  | text |
+| T1 | T2 | C | Accepted job offer | chosen human vs assigned human |  | main | ✓ |  | 92.73 |  |  |  | 0.55 | text |
+| T1 | T1 |  | Accepted job offer | chosen AI vs assigned AI |  | reference | ✓ |  | 92.14 |  |  |  |  | text |
+| T1 | T2 | T1 | Accepted job offer | chosen AI vs assigned AI |  | main | ✓ |  | 92.57 |  |  |  | 0.67 | text |
+| T1 | C |  | Accepted job offer | chosen AI vs chosen human |  | reference | ✓ |  | 92.73 |  |  |  |  | text |
+| T1 | T2 | C | Accepted job offer | chosen AI vs chosen human |  | main | ✓ |  | 92.57 |  |  |  | 0.92 | text |
+| T1 | C |  | Net promoter score | full sample |  | reference | ✓ |  | 8.84 |  |  |  |  | text |
+| T1 | T1 | C | Net promoter score | full sample |  | main | ✓ |  | 8.97 |  |  |  | 0.25 | text |
+| T1 | C |  | Recruiter knowledgeable about company | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Recruiter knowledgeable about company | full sample |  | main | ✓ |  |  |  |  |  | 0.58 | text |
+| T1 | C |  | Recruiter knowledgeable about role | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Recruiter knowledgeable about role | full sample |  | main | ✓ |  |  |  |  |  | 0.11 | text |
+| T1 | C |  | Time valued during recruitment process | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Time valued during recruitment process | full sample |  | main | ✓ |  |  |  |  |  | 0.24 | text |
+| T1 | C |  | Questions relevant to job | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Questions relevant to job | full sample |  | main | ✓ |  |  |  |  |  | 0.044 | text |
+| T1 | C |  | Perceived recruiter quality index | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Perceived recruiter quality index | full sample |  | main | ✓ |  |  |  |  |  | 0.92 | text |
+| T1 | C |  | Interview stressful | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interview stressful | full sample |  | main | ✓ |  |  |  |  |  | 0.65 | text |
+| T1 | C |  | Interview comfortable | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interview comfortable | full sample |  | main | ✓ |  |  |  |  |  | 0.69 | text |
+| T1 | C |  | Interview natural | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interview natural | full sample |  | main | ✓ |  |  |  |  |  | 0.014 | text |
+| T1 | C |  | Perceived interview quality index | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Perceived interview quality index | full sample |  | main | ✓ |  |  |  |  |  | 0.076 | text |
+| T1 | C |  | Follow-up flow and frequency of feedback | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Follow-up flow and frequency of feedback | full sample |  | main | ✓ |  |  |  |  |  | 0.78 | text |
+| T1 | C |  | Interview fair | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interview fair | full sample |  | main | ✓ |  |  |  |  |  | 0.68 | text |
+| T1 | C |  | Positive sentiment in open-ended survey response | full sample |  | reference | ✓ |  | 52 |  |  |  |  | text |
+| T1 | T1 | C | Positive sentiment in open-ended survey response | full sample |  | main | ✓ |  | 71 |  |  |  | 0.005 | text |
+| T1 | C |  | Language test score | chosen AI vs chosen human |  | reference |  |  | 3.37 |  |  |  |  | Table B.15, col (1), row Has chosen AI |
+| T1 | T2 | C | Language test score | chosen AI vs chosen human |  | supporting |  |  | 3.14 |  | -0.227*** | 0.04 | < 0.001 | Table B.15, col (1), row Has chosen AI |
+| T1 | T2 | C | Language test score | chosen AI vs chosen human |  | main | ✓ |  |  |  | -0.170*** | 0.044 |  | Table B.15, col (2), row Has chosen AI |
+| T1 | C |  | Analytical test score | chosen AI vs chosen human |  | reference |  |  | 49.77 |  |  |  |  | Table B.15, col (3), row Has chosen AI |
+| T1 | T2 | C | Analytical test score | chosen AI vs chosen human |  | supporting |  |  | 47.54 |  | -2.228*** | 0.689 | 0.001 | Table B.15, col (3), row Has chosen AI |
+| T1 | T2 | C | Analytical test score | chosen AI vs chosen human |  | main | ✓ |  |  |  | -1.665** | 0.775 |  | Table B.15, col (4), row Has chosen AI |
+| T1 | T1 |  | Language test score | chosen AI vs assigned AI |  | reference |  |  | 3.18 |  |  |  |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (1), row Has chosen AI |
+| T1 | T2 | T1 | Language test score | chosen AI vs assigned AI |  | supporting |  |  |  |  | -0.040* | 0.022 |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (1), row Has chosen AI |
+| T1 | T2 | T1 | Language test score | chosen AI vs assigned AI |  | main | ✓ |  |  |  | -0.005 | 0.022 |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (2), row Has chosen AI |
+| T1 | T1 |  | Analytical test score | chosen AI vs assigned AI |  | reference |  |  | 48.72 |  |  |  |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (3), row Has chosen AI |
+| T1 | T2 | T1 | Analytical test score | chosen AI vs assigned AI |  | supporting |  |  |  |  | -1.179*** | 0.374 |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (3), row Has chosen AI |
+| T1 | T2 | T1 | Analytical test score | chosen AI vs assigned AI |  | main | ✓ |  |  |  | -0.686* | 0.376 |  | Table B.16, panel Panel A: Choice of AI versus assigned AI interviewer, col (4), row Has chosen AI |
+| T1 | C |  | Language test score | chosen human vs assigned human |  | reference |  |  | 3.27 |  |  |  |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (1), row Has chosen human |
+| T1 | T2 | C | Language test score | chosen human vs assigned human |  | supporting |  |  |  |  | 0.099 ** | 0.039 |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (1), row Has chosen human |
+| T1 | T2 | C | Language test score | chosen human vs assigned human |  | main | ✓ |  |  |  | 0.036 | 0.04 |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (2), row Has chosen human |
+| T1 | C |  | Analytical test score | chosen human vs assigned human |  | reference |  |  | 49.17 |  |  |  |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (3), row Has chosen human |
+| T1 | T2 | C | Analytical test score | chosen human vs assigned human |  | supporting |  |  |  |  | 0.598 | 0.683 |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (3), row Has chosen human |
+| T1 | T2 | C | Analytical test score | chosen human vs assigned human |  | main | ✓ |  |  |  | -0.091 | 0.713 |  | Table B.16, panel Panel B: Choice of human versus assigned human interviewer, col (4), row Has chosen human |
+| T1 | C |  | Average job offer rate (recruiter level) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table E.1, col (2), row AI Interviewer |
+| T1 | T1 | C | Average job offer rate (recruiter level) | full sample |  | main | ✓ |  |  |  | 0.01862 | 0.0215 |  | Table E.1, col (2), row AI Interviewer |
+| T2 | C2 |  | Separation was voluntary | full sample |  | reference | ✓ |  | 0.5825 |  |  |  |  | text |
+| T2 | T3 | C2 | Separation was voluntary | full sample |  | main | ✓ |  | 0.5881 |  |  |  | p = 0.95 | text |
+| T2 | C2 |  | Average handle time | full sample |  | reference | ✓ |  | 23.992 |  |  |  |  | Table 1, col Average handle time (minutes) (1), row AI Interviewer |
+| T2 | T3 | C2 | Average handle time | full sample |  | main | ✓ |  |  |  | 1.519 | 1.027 |  | Table 1, col Average handle time (minutes) (1), row AI Interviewer |
+| T2 | T3 | C2 | Average handle time | full sample |  | supporting |  |  |  |  | 1.332 | 1.005 |  | Table 1, col Average handle time (minutes) (2), row AI Interviewer |
+| T2 | C2 |  | Quality assurance | full sample |  | reference | ✓ |  | 86.265 |  |  |  |  | Table 1, col Quality assurance (0-100) (3), row AI Interviewer |
+| T2 | T3 | C2 | Quality assurance | full sample |  | main | ✓ |  |  |  | -0.293 | 0.535 |  | Table 1, col Quality assurance (0-100) (3), row AI Interviewer |
+| T2 | T3 | C2 | Quality assurance | full sample |  | supporting |  |  |  |  | -0.318 | 0.516 |  | Table 1, col Quality assurance (0-100) (4), row AI Interviewer |
+| T2 | C2 |  | Customer satisfaction | full sample |  | reference | ✓ |  | 66.946 |  |  |  |  | Table 1, col Customer satisfaction (0-100) (5), row AI Interviewer |
+| T2 | T3 | C2 | Customer satisfaction | full sample |  | main | ✓ |  |  |  | 1.618 | 0.99 |  | Table 1, col Customer satisfaction (0-100) (5), row AI Interviewer |
+| T2 | T3 | C2 | Customer satisfaction | full sample |  | supporting |  |  |  |  | 1.444 | 0.971 |  | Table 1, col Customer satisfaction (0-100) (6), row AI Interviewer |
 
-### Checks: 61 failing, 297 warnings
+### Checks: 50 failing, 329 warnings
 
-- **fail** `tasks[0].task_embodiment` quote_not_found: quote not found in the PDF text (p. 13): "in both modes, the phone call takes place via phone."
-- **fail** `tasks[0].results[60].stats` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[60].effect` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[62].stats` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[62].effect` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[64].stats` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[64].effect` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel A p-value (No specificity deficit): p < 0.001; Panel A p-value (Specificity deficit): p < 0.001; Panel B"
-- **fail** `tasks[0].results[66].stats` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel B p-value (Substantive deficit): p = 0.692"
-- **fail** `tasks[0].results[66].effect` quote_not_found: quote not found in the PDF text (p. 27): "Figure 3: Panel B p-value (Substantive deficit): p = 0.692"
+- **fail** `tasks[1].task_label` quote_not_found: quote not found in the PDF text (p. 4): "Workers handle customer service requests and are evaluated on performance metrics."
+- **fail** `tasks[0].results[190].stats` quote_not_found: quote not found in the PDF text (p. 35): "We find that of those applicants who provide a response, in AI Interviewer 71% of the responses have a positive... In co"
+- **fail** `tasks[0].results[191].stats` quote_not_found: quote not found in the PDF text (p. 35): "We find that of those applicants who provide a response, in AI Interviewer 71% of the responses have a positive... In co"
+- **fail** `tasks[0].results[191].effect` quote_not_found: quote not found in the PDF text (p. 35): "We find that of those applicants who provide a response, in AI Interviewer 71% of the responses have a positive... In co"
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.087 does not appear in its quote
-- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 0.0973 does not appear in its quote
-- **fail** `tasks[0].results[6].effect:effect_value` number_not_in_quote: effect_value = 0.0106 does not appear in its quote
-- **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = 0.0106 does not appear in its quote
-- **fail** `tasks[0].results[8].effect:effect_value` number_not_in_quote: effect_value = 0.0102 does not appear in its quote
-- **fail** `tasks[0].results[9].effect:effect_value` number_not_in_quote: effect_value = 0.0102 does not appear in its quote
-- **fail** `tasks[0].results[11].effect:effect_value` number_not_in_quote: effect_value = 0.0091 does not appear in its quote
-- **fail** `tasks[0].results[12].effect:effect_value` number_not_in_quote: effect_value = 0.0091 does not appear in its quote
-- **fail** `tasks[0].results[13].effect:effect_value` number_not_in_quote: effect_value = 0.0088 does not appear in its quote
-- **fail** `tasks[0].results[14].effect:effect_value` number_not_in_quote: effect_value = 0.0088 does not appear in its quote
-- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 0.0463 does not appear in its quote
-- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 0.0442 does not appear in its quote
-- **fail** `tasks[0].results[21].effect:effect_value` number_not_in_quote: effect_value = 0.0076 does not appear in its quote
-- **fail** `tasks[0].results[22].effect:effect_value` number_not_in_quote: effect_value = 0.0076 does not appear in its quote
-- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 0.0438 does not appear in its quote
-- **fail** `tasks[0].results[24].effect:effect_value` number_not_in_quote: effect_value = 0.0082 does not appear in its quote
-- **fail** `tasks[0].results[25].effect:effect_value` number_not_in_quote: effect_value = 0.0077 does not appear in its quote
-- **fail** `tasks[0].results[26].effect:effect_value` number_not_in_quote: effect_value = 0.0077 does not appear in its quote
-- **fail** `tasks[0].results[28].effect:effect_value` number_not_in_quote: effect_value = 0.0452 does not appear in its quote
-- **fail** `tasks[0].results[30].effect:effect_value` number_not_in_quote: effect_value = 0.0364 does not appear in its quote
-- **fail** `tasks[0].results[31].effect:effect_value` number_not_in_quote: effect_value = 0.0364 does not appear in its quote
-- **fail** `tasks[0].results[33].effect:effect_value` number_not_in_quote: effect_value = 0.0372 does not appear in its quote
-- **fail** `tasks[0].results[34].effect:effect_value` number_not_in_quote: effect_value = 0.0372 does not appear in its quote
-- **fail** `tasks[0].results[35].effect:effect_value` number_not_in_quote: effect_value = 0.0351 does not appear in its quote
-- **fail** `tasks[0].results[36].effect:effect_value` number_not_in_quote: effect_value = 0.0351 does not appear in its quote
-- **fail** `tasks[0].results[42].effect:effect_value` number_not_in_quote: effect_value = 0.0325 does not appear in its quote
-- **fail** `tasks[0].results[43].effect:effect_value` number_not_in_quote: effect_value = 0.0287 does not appear in its quote
-- **fail** `tasks[0].results[44].effect:effect_value` number_not_in_quote: effect_value = 0.0287 does not appear in its quote
-- **fail** `tasks[0].results[46].effect:effect_value` number_not_in_quote: effect_value = 0.0334 does not appear in its quote
-- **fail** `tasks[0].results[47].effect:effect_value` number_not_in_quote: effect_value = 0.0297 does not appear in its quote
-- **fail** `tasks[0].results[48].effect:effect_value` number_not_in_quote: effect_value = 0.0297 does not appear in its quote
-- **fail** `tasks[0].results[50].effect:effect_value` number_not_in_quote: effect_value = -0.015 does not appear in its quote
-- **fail** `tasks[0].results[52].effect:effect_value` number_not_in_quote: effect_value = 0.0056 does not appear in its quote
-- **fail** `tasks[0].results[54].effect:effect_value` number_not_in_quote: effect_value = 0.07 does not appear in its quote
-- **fail** `tasks[0].results[56].effect:effect_value` number_not_in_quote: effect_value = 0.2 does not appear in its quote
-- **fail** `tasks[0].results[58].effect:effect_value` number_not_in_quote: effect_value = 0.16 does not appear in its quote
-- **fail** `tasks[0].results[68].effect:effect_value` number_not_in_quote: effect_value = 4.61 does not appear in its quote
-- **fail** `tasks[0].results[70].effect:effect_value` number_not_in_quote: effect_value = 0.11 does not appear in its quote
-- **fail** `tasks[0].results[72].effect:effect_value` number_not_in_quote: effect_value = 0.07 does not appear in its quote
-- **fail** `tasks[0].results[73].stats:mean` number_not_in_quote: mean = 0.3879 does not appear in its quote
-- **fail** `tasks[0].results[77].effect:effect_value` number_not_in_quote: effect_value = -0.18 does not appear in its quote
-- **fail** `tasks[0].results[78].stats:mean` number_not_in_quote: mean = 0.07 does not appear in its quote
-- **fail** `tasks[0].results[79].effect:effect_value` number_not_in_quote: effect_value = 0.05 does not appear in its quote
-- **fail** `tasks[0].results[81].effect:effect_value` number_not_in_quote: effect_value = 0.13 does not appear in its quote
-- **fail** `tasks[0].results[107].effect:effect_value` number_not_in_quote: effect_value = 0.19 does not appear in its quote
-- **fail** `tasks[0].results[134].effect:effect_value` number_not_in_quote: effect_value = -0.059 does not appear in its quote
-- **fail** `tasks[0].results[136].effect:effect_value` number_not_in_quote: effect_value = 0.045 does not appear in its quote
-- **fail** `tasks[0].results[137].effect:effect_value` number_not_in_quote: effect_value = 0.038 does not appear in its quote
-- **fail** `tasks[0].results[140].effect:effect_value` number_not_in_quote: effect_value = 0.031 does not appear in its quote
-- **fail** `tasks[0].results[145].effect:effect_value` number_not_in_quote: effect_value = 7e-05 does not appear in its quote
-- **fail** `estimates[e62_main]` source_cell_mismatch: effect 7e-05 is not printed in the cited cell “0.00007**” (Table E.1, row “Number of applications assigned to recruiter × AI Interviewer”, column “(2)”)
-- **fail** `estimates[e62_main]` effect_reported_mismatch: effect_value 7e-05 is not in effect_reported “0.00007**”
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 13557 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 40103 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 53660 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.0028 is on the cited page but not in the quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.0463 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 0.0442 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 0.0438 does not appear in its quote
+- **fail** `tasks[0].results[50].stats:mean` number_not_in_quote: mean = 0.217 does not appear in its quote
+- **fail** `tasks[0].results[52].stats:mean` number_not_in_quote: mean = 0.364 does not appear in its quote
+- **fail** `tasks[0].results[54].stats:mean` number_not_in_quote: mean = 0.288 does not appear in its quote
+- **fail** `tasks[0].results[56].stats:mean` number_not_in_quote: mean = 0.332 does not appear in its quote
+- **fail** `tasks[0].results[58].stats:mean` number_not_in_quote: mean = 0.189 does not appear in its quote
+- **fail** `tasks[0].results[60].stats:mean` number_not_in_quote: mean = 0.33 does not appear in its quote
+- **fail** `tasks[0].results[62].stats:mean` number_not_in_quote: mean = 0.248 does not appear in its quote
+- **fail** `tasks[0].results[64].stats:mean` number_not_in_quote: mean = 0.101 does not appear in its quote
+- **fail** `tasks[0].results[66].stats:mean` number_not_in_quote: mean = 0.341 does not appear in its quote
+- **fail** `tasks[0].results[68].stats:mean` number_not_in_quote: mean = 0.187 does not appear in its quote
+- **fail** `tasks[0].results[70].stats:mean` number_not_in_quote: mean = 0.208 does not appear in its quote
+- **fail** `tasks[0].results[72].stats:mean` number_not_in_quote: mean = 0.272 does not appear in its quote
+- **fail** `tasks[0].results[74].stats:mean` number_not_in_quote: mean = 0.27 does not appear in its quote
+- **fail** `tasks[0].results[76].stats:mean` number_not_in_quote: mean = 0.276 does not appear in its quote
+- **fail** `tasks[0].results[78].stats:mean` number_not_in_quote: mean = 0.254 does not appear in its quote
+- **fail** `tasks[0].results[80].stats:mean` number_not_in_quote: mean = 0.36 does not appear in its quote
+- **fail** `tasks[0].results[82].stats:mean` number_not_in_quote: mean = 0.445 does not appear in its quote
+- **fail** `tasks[0].results[84].stats:mean` number_not_in_quote: mean = 0.326 does not appear in its quote
+- **fail** `tasks[0].results[86].stats:mean` number_not_in_quote: mean = 0.341 does not appear in its quote
+- **fail** `tasks[0].results[88].stats:mean` number_not_in_quote: mean = 0.301 does not appear in its quote
+- **fail** `tasks[0].results[122].stats:mean` number_not_in_quote: mean = 0.38 does not appear in its quote
+- **fail** `tasks[0].results[127].stats:mean` number_not_in_quote: mean = 0.38 does not appear in its quote
+- **fail** `tasks[0].results[132].stats:mean` number_not_in_quote: mean = 0.38 does not appear in its quote
+- **fail** `tasks[0].results[137].stats:mean` number_not_in_quote: mean = 0.32 does not appear in its quote
+- **fail** `tasks[0].results[140].stats:mean` number_not_in_quote: mean = 0.32 does not appear in its quote
+- **fail** `tasks[0].results[143].stats:mean` number_not_in_quote: mean = 0.32 does not appear in its quote
+- **fail** `tasks[0].results[146].stats:mean` number_not_in_quote: mean = 0.42 does not appear in its quote
+- **fail** `tasks[0].results[149].stats:mean` number_not_in_quote: mean = 0.42 does not appear in its quote
+- **fail** `tasks[0].results[152].stats:mean` number_not_in_quote: mean = 0.42 does not appear in its quote
+- **fail** `tasks[0].results[155].stats:mean` number_not_in_quote: mean = 0.3879 does not appear in its quote
+- **fail** `tasks[0].results[160].stats:mean` number_not_in_quote: mean = 93.64 does not appear in its quote
+- **fail** `tasks[0].results[162].stats:mean` number_not_in_quote: mean = 92.14 does not appear in its quote
+- **fail** `tasks[0].results[164].stats:mean` number_not_in_quote: mean = 92.73 does not appear in its quote
+- **fail** `tasks[0].results[165].stats:mean` number_not_in_quote: mean = 92.57 does not appear in its quote
+- **fail** `tasks[0].results[198].stats:mean` number_not_in_quote: mean = 3.18 does not appear in its quote
+- **fail** `tasks[0].results[201].stats:mean` number_not_in_quote: mean = 48.72 does not appear in its quote
+- **fail** `tasks[0].results[204].stats:mean` number_not_in_quote: mean = 3.27 does not appear in its quote
+- **fail** `tasks[0].results[207].stats:mean` number_not_in_quote: mean = 49.17 does not appear in its quote
+- **fail** `tasks[0].results[211].effect:se` number_not_in_quote: se = 0.0215 does not appear in its quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 23.992 does not appear in its quote
+- **fail** `tasks[1].results[5].stats:mean` number_not_in_quote: mean = 86.265 does not appear in its quote
+- **fail** `tasks[1].results[8].stats:mean` number_not_in_quote: mean = 66.946 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0028 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.0026 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.0026 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.0037 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 13557 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 40103 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` n_not_in_quote: n_obs = 53660 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.0023 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.0023 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.0032 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.0022 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.0037 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.0023 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.0023 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.0032 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.0022 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.0031 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
 - **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
 - **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.0031 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
 - **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.0028 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
 - **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.0028 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 53660 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.0021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.0026 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 52367 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.0026 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.0158 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.0156 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.0219 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.0158 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.0167 is on the cited page but not in the quote
 - **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.0156 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.0166 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.0219 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.0167 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.0194 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
 - **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.0166 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.0194 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.0201 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 4708 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.0171 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.0171 is on the cited page but not in the quote
 - **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 4575 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.0201 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.0183 is on the cited page but not in the quote
 - …

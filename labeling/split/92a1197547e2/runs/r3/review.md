@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and labour productivity: A quasi experiment on coding (92a1197547e2)
 
-Four passes run 2026-11-17 11:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 29,352 input and 14,598 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:38 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 33,232 input and 15,671 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,80 +8,109 @@ Four passes run 2026-11-17 11:48 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | CodeFuse quasi-experiment | Programmers did their software development work either with or without the CodeFuse generative AI tool over a 12-week period. Usage logs and a follow-up survey were also analysed. | 1219 programmers at Ant Group | p. 2 ✓ “We conducted a controlled experiment to measure the productivity impact of using CodeFuse, an LLM introduced to assist with coding specific programmer teams.” |
+| T1 | Programmers' regular work | Programmers' daily work producing lines of code and completing programming tasks, observed over 12 weeks, with interactions with the CodeFuse LLM recorded. | 1219 programmers | p. 2 ✓ “We conducted a controlled experiment to measure the productivity impact of using CodeFuse, an LLM introduced to assist with coding specific programmer teams.” |
+| T2 | Ex-post survey of programmers | A survey among programmers who had used CodeFuse, assessing their satisfaction and perceived usefulness of the tool across different tasks. | 459 programmers | p. 6 ✓ “We conducted a survey among programmers who had used CodeFuse.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group | Worked without access to CodeFuse | Programmers in other departments | 884 | p. 2 ✓ “At the same time, we also analysed a control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.” | p. 2 ✓ “At the same time, we also analysed a control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.” |
-| T1 | T1 |  |  | Treatment group | Received precise instructions and access to CodeFuse LLM | Programmers in two specific departments | 335 | p. 2 ✓ “A treatment group of 335 programmers, belonging to two specific departments, was informed and received precise instructions about the new LLM” | p. 2 ✓ “A treatment group of 335 programmers, belonging to two specific departments, was informed and received precise instructions about the new LLM” |
-| C2 | T1 | yes | other_ai | Model version 1 | Used Model Version 1 of CodeFuse | Programmers in the treatment group |  |  | p. 6 ✓ “Specifically, the model underwent three iterations (Model Version 1, 2, and 3)” |
-| T2 | T1 |  |  | Model version 2 | Used Model Version 2 of CodeFuse | Programmers in the treatment group |  |  | p. 7 ✓ “Model version 2” |
-| T3 | T1 |  |  | Model version 3 | Used Model Version 3 of CodeFuse | Programmers in the treatment group |  |  | p. 7 ✓ “Model version 3” |
-| C3 | T1 | yes | other_ai | User interface version 1 | Used User Interface Version 1 of CodeFuse | Programmers in the treatment group |  |  | p. 6 ✓ “while the user interface evolved through four versions (UI Version 1 – 4).” |
-| T4 | T1 |  |  | User interface version 2 | Used User Interface Version 2 of CodeFuse | Programmers in the treatment group |  |  | p. 7 ✓ “User interface version 2” |
-| T5 | T1 |  |  | User interface version 3 | Used User Interface Version 3 of CodeFuse | Programmers in the treatment group |  |  | p. 7 ✓ “User interface version 3” |
-| T6 | T1 |  |  | User interface version 4 | Used User Interface Version 4 of CodeFuse | Programmers in the treatment group |  |  | p. 7 ✓ “User interface version 4” |
+| C | T1 | yes | no_ai_concurrent | Control group | Did not receive information about or access to CodeFuse. | control group programmers | 884 | p. 2 ✓ “control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.” | p. 2 ✓ “control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.” |
+| T1 | T1 |  |  | Treatment group | Received precise instructions about the new LLM and started to use the CodeFuse. | treatment group programmers | 335 | p. 2 ✓ “A treatment group of 335 programmers, belonging to two specific departments” | p. 2 ✓ “A treatment group of 335 programmers, belonging to two specific departments, was informed and received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse during this period.” |
+| C2 | T1 | yes | none | Treated group reference | Access to CodeFuse without comparison condition. | treatment group programmers | 335 | p. 2 ✓ “A treatment group of 335 programmers, belonging to two specific departments” | p. 2 ✓ “We identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity.” |
+| C3 | T1 | yes | other_ai | Model Version 1 | CodeFuse Model Version 1 | programmers using CodeFuse |  |  | p. 6 ✓ “Specifically, the model underwent three iterations (Model Version 1, 2, and 3), while the user interface evolved through four versions (UI Version 1 – 4).” |
+| T2 | T1 |  |  | Model Version 2 | CodeFuse Model Version 2 | programmers using CodeFuse |  |  | p. 6 ✓ “First, the capability of the underlying model may affect user uptake — less powerful models may generate less relevant suggestions, leading to lower acceptance.” |
+| T3 | T1 |  |  | Model Version 3 | CodeFuse Model Version 3 | programmers using CodeFuse |  |  | p. 6 ✓ “Higher version numbers correspond to newer releases, with improvements either in model quality or in user interface usability.” |
+| C4 | T1 | yes | other_ai | UI Version 1 | CodeFuse User Interface Version 1 | programmers using CodeFuse |  |  | p. 6 ✓ “Second, the user interface design may play a critical role: a more intuitive and efficient interface could encourage greater engagement” |
+| T4 | T1 |  |  | UI Version 2 | CodeFuse User Interface Version 2 | programmers using CodeFuse |  |  | p. 7 ✓ “Model version and User interface version indicate the version number of CodeFuse ’ s underlying LLM and interface, respectively.” |
+| T5 | T1 |  |  | UI Version 3 | CodeFuse User Interface Version 3 | programmers using CodeFuse |  |  | p. 6 ✓ “upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
+| T6 | T1 |  |  | UI Version 4 | CodeFuse User Interface Version 4 | programmers using CodeFuse |  |  | p. 6 ✓ “enhancements to the user interface had a larger effect — particularly among junior programmers.” |
+| C5 | T2 | yes | none | Survey reference | Programmers who had used CodeFuse answering a survey. | surveyed programmers | 459 | p. 6 ✓ “We received responses from 459 programmers, including 265 senior and 194 junior developers.” | p. 6 ✓ “We received responses from 459 programmers, including 265 senior and 194 junior developers.” |
+| T7 | T2 |  |  | Survey participants | Programmers who had used CodeFuse answering a survey. | surveyed programmers | 459 | p. 6 ✓ “We received responses from 459 programmers” | p. 6 ✓ “The survey focused on user satisfaction and the tool ’ s contribution to programming tasks.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Lines of output code (log) | log lines | up | performance | output_count | productivity_time | worker | system logs | p. 3 ✓ “Our key dependent variable is the volume of lines of code, which is an important indicator of work output for programmers in a tech company.” |
-| O2 | Number of lines of code directly suggested by CodeFuse | lines | up | performance | output_count | productivity_time | worker | system logs | p. 4 ✓ “the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse” |
-| O3 | Number of words suggested by CodeFuse and used in code | words | up | performance | output_count | productivity_time | worker | system logs | p. 4 ✓ “(ii) the number of words suggested by CodeFuse and used in code” |
-| O4 | Log (AI code lines requested) | log lines | neutral | behaviour |  | adoption_usage | worker | system logs | p. 5 ✓ “Dependent variable: Log (AI code lines requested)” |
-| O5 | Number of requests per user | requests | neutral | behaviour |  | adoption_usage | worker | system logs | p. 5 ✓ “The number of requests per user is determined by the average number of times a programmer... has requested assistance from the LLM” |
-| O6 | Acceptance rate | % | neutral | behaviour |  | adoption_usage | worker | system logs | p. 5 ✓ “The acceptance rate represents the proportion of these requests for which a programmer has accepted the suggestions offered by the LLM application” |
-| O7 | Reading time | milliseconds per line | down | behaviour |  | productivity_time | worker | system logs | p. 4 ✓ “Reading time is the time needed for the programmer to read the CodeFuse suggestion, normalized by the number of rows in the specific programme.” |
-| O8 | Number of tasks completed | tasks | up | performance | output_count | productivity_time | worker | system logs | p. 7 ✓ “Number of tasks completed. This metric captures the actual number of programming tasks assigned and completed.” |
-| O9 | Pull code lines requested | lines | up | performance | output_count | productivity_time | worker | system logs | p. 7 ✓ “Pull code lines requested . This measures the amount of external code pulled from remote repositories (e.g., GitHub, GitLab) into the local environment.” |
-| O10 | Commit code lines requested | lines | up | performance | output_count | productivity_time | worker | system logs | p. 8 ✓ “Commit code lines requested. This tracks the number of lines saved to the local repository (i.e., “ committed ” )” |
-| O11 | Satisfaction with CodeFuse | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | survey | p. 6 ✓ “Panel A reports the results on the level of satisfaction with the CodeFuse application, which is rated on a scale from 1 (lowest) to 7 (highest).” |
-| O12 | Code directly contributed by CodeFuse | % | neutral | subjective |  | adoption_usage | worker | survey | p. 6 ✓ “We also asked a subset of survey participants to estimate the share of their weekly code output that was directly generated by CodeFuse” |
-| O13 | Perceived usefulness of CodeFuse by task | % | up | subjective |  | secondary_outcome | worker | survey | p. 6 ✗ “Panel C reports the result on the perceived usefulness of CodeFuse across specific programming tasks.” |
+| out_1 | Lines of output code | log count | up | performance | output_count | productivity_time | worker | extracted from version control or code logs | p. 3 ✓ “Our key dependent variable is the volume of lines of code, which is an important indicator of work output for programmers in a tech company.” |
+| out_2 | Number of requests to the LLM | count | neutral | behaviour |  | adoption_usage | worker | logged LLM requests | p. 5 ✓ “The number of requests per user is determined by the average number of times a programmer, categorised by years of work experience, has requested assistance from the LLM” |
+| out_3 | Acceptance rate of suggestions | proportion | up | behaviour |  | adoption_usage | worker | AI application comparing suggested lines with final output | p. 5 ✓ “The acceptance rate represents the proportion of these requests for which a programmer has accepted the suggestions offered by the LLM application with less than 50% human modification.” |
+| out_4 | Reading time per line | time per line | down | performance | duration | productivity_time | worker | time from receiving code suggestion to accepting or rejecting it | p. 5 ✓ “Reading time is the time needed for the programmer to read the CodeFuse suggestion, normalized by the number of rows in the specific program.” |
+| out_5 | Words suggested by CodeFuse and used in code | count | up | performance | output_count | productivity_time | worker | number of words incorporated into code | p. 4 ✓ “Generated text measures how many words the AI helped to write in the program code.” |
+| out_6 | Lines of code directly suggested by CodeFuse | count | up | performance | output_count | productivity_time | worker | logged code from LLM suggestions | p. 4 ✓ “This panel reports the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse” |
+| out_7 | Tasks completed | count | up | performance | output_count | productivity_time | worker | tracker of assigned and completed programming units | p. 7 ✓ “Number of tasks completed. This metric captures the actual number of programming tasks assigned and completed.” |
+| out_8 | Pull code lines requested | count | up | performance | output_count | productivity_time | worker | lines pulled from remote repositories | p. 7 ✓ “This measures the amount of external code pulled from remote repositories (e.g., GitHub, GitLab) into the local environment.” |
+| out_9 | Commit code lines requested | count | up | performance | output_count | productivity_time | worker | lines committed to local repository | p. 8 ✓ “This tracks the number of lines saved to the local repository (i.e., “ committed ” ), reflecting meaningful progress and organization of code over time.” |
+| out_10 | Satisfaction with CodeFuse | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | self-reported survey | p. 6 ✓ “Panel A reports the results on the level of satisfaction with the CodeFuse application, which is rated on a scale from 1 (lowest) to 7 (highest).” |
+| out_11 | Code directly contributed by CodeFuse | percentage | neutral | subjective |  | adoption_usage | worker | self-reported survey estimate | p. 6 ✓ “We also asked a subset of survey participants to estimate the share of their weekly code output that was directly generated by CodeFuse” |
+| out_12 | Perceived usefulness - Assist with programming roadblocks | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 7 ✓ “Respondents could select multiple tasks for which they found CodeFuse helpful; as a result, percentages are not mutually exclusive and may exceed 100%.” |
+| out_13 | Perceived usefulness - Help read and understand code | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 7 ✓ “The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%) and for reading and understanding code (44%).” |
+| out_14 | Perceived usefulness - Improve test coverage and code quality | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 6 ✗ “Panel C reports the result on the perceived usefulness of CodeFuse across specific programming tasks.” |
+| out_15 | Perceived usefulness - Quickly identify and fix bugs | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 7 ✓ “In contrast, only 22% found it helpful for identifying and fixing bugs, and just 16% found it useful for supporting creative coding tasks.” |
+| out_16 | Perceived usefulness - Handle simple programming tasks | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 7 ✓ “Respondents were asked to indicate whether they found CodeFuse helpful for various tasks.” |
+| out_17 | Perceived usefulness - Support creative coding tasks | percentage | up | subjective |  | secondary_outcome | worker | self-reported survey selection | p. 7 ✓ “These findings suggest that CodeFuse is currently more effective for routine or well-defined programming tasks than for complex or creative activities.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | All sample |  | ai_vs_no_ai |  | Table 1, Graph 1, Table 7 | In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for All sample. | p. 4 ✓ “Based on a difference-in-differences analysis to evaluate the effects on labour productivity between two groups of programmers: those with access to CodeFuse (treatment group) and those without (control group).” |
-| E2 | T1 | T1 vs C | O1 | Junior programmers |  | ai_vs_no_ai |  | Graph 2 | In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Junior programmers. | p. 5 ✓ “Junior programmers (left panel) are defined as those with up to one year of experience. Senior programmers (right panel) have more than one year of experience.” |
-| E3 | T1 | T1 vs C | O1 | Senior programmers |  | ai_vs_no_ai |  | Graph 2 | In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Senior programmers. | p. 5 ✓ “Junior programmers (left panel) are defined as those with up to one year of experience. Senior programmers (right panel) have more than one year of experience.” |
-| E4 | T1 | T1 vs C | O2 | All sample |  | ai_vs_no_ai |  | Graph 1 | In CodeFuse quasi-experiment, Treatment group versus Control group on Number of lines of code directly suggested by CodeFuse, for All sample. | p. 4 ✓ “This panel reports the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse” |
-| E5 | T1 | T1 vs C | O3 | All sample |  | ai_vs_no_ai |  | Graph 1 | In CodeFuse quasi-experiment, Treatment group versus Control group on Number of words suggested by CodeFuse and used in code, for All sample. | p. 4 ✓ “This panel reports the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse, (ii) the number of words suggested by CodeFuse and used in code” |
-| E6 | T1 | T1 vs C | O4 | Senior vs junior programmers |  | ai_vs_no_ai |  | Table 2 | In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for Senior vs junior programmers. | p. 4 ✓ “The results presented in Table 2 confirm the diff-in-diff analysis. We use both the senior programmer dummy (column I) and a more granular measure of seniority given by the number of working years (column II).” |
-| E7 | T1 | T1 vs C | O4 | By working years |  | ai_vs_no_ai |  | Table 2 | In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for By working years. | p. 4 ✓ “The results presented in Table 2 confirm the diff-in-diff analysis. We use both the senior programmer dummy (column I) and a more granular measure of seniority given by the number of working years (column II).” |
-| E8 | T1 | T1 vs C | O5 | By working years |  | ai_vs_no_ai |  | Graph 3 | In CodeFuse quasi-experiment, Treatment group versus Control group on Number of requests per user, for By working years. | p. 5 ✓ “The number of requests per user is determined by the average number of times a programmer, categorised by years of work experience, has requested assistance” |
-| E9 | T1 | T1 vs C | O6 | By working years |  | ai_vs_no_ai |  | Graph 3, Table 3 | In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for By working years. | p. 4 ✓ “In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.” |
-| E10 | T1 | T1 vs C | O6 | Complex vs simple tasks |  | ai_vs_no_ai |  | Graph 3, Table 3 | In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Complex vs simple tasks. | p. 4 ✓ “In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.” |
-| E11 | T1 | T1 vs C | O6 | Senior vs junior programmers |  | ai_vs_no_ai |  | Table 3 | In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Senior vs junior programmers. | p. 4 ✓ “In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.” |
-| E12 | T1 | T1 vs C | O7 | Complex vs simple tasks |  | ai_vs_no_ai |  | Table 4 | In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Complex vs simple tasks. | p. 5 ✓ “time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II” |
-| E13 | T1 | T1 vs C | O7 | Senior vs junior programmers |  | ai_vs_no_ai |  | Table 4 | In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Senior vs junior programmers. | p. 5 ✓ “time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II” |
-| E14 | T1 | T1 vs C | O7 | By working years |  | ai_vs_no_ai |  | Table 4 | In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for By working years. | p. 5 ✓ “time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II” |
-| E15 | T1 | T2 vs C2 | O6 | All sample |  | ai_variant |  | Table 5 | In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for All sample. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E16 | T1 | T3 vs C2 | O6 | All sample |  | ai_variant |  | Table 5 | In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for All sample. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E17 | T1 | T2 vs C2 | O6 | Senior vs junior programmers |  | interaction |  | Table 5 | In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for Senior vs junior programmers. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E18 | T1 | T3 vs C2 | O6 | Senior vs junior programmers |  | interaction |  | Table 5 | In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for Senior vs junior programmers. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E19 | T1 | T4 vs C3 | O6 | All sample |  | ai_variant |  | Table 5 | In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for All sample. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E20 | T1 | T5 vs C3 | O6 | All sample |  | ai_variant |  | Table 5 | In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for All sample. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E21 | T1 | T6 vs C3 | O6 | All sample |  | ai_variant |  | Table 5 | In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for All sample. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E22 | T1 | T4 vs C3 | O6 | Senior vs junior programmers |  | interaction |  | Table 5 | In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E23 | T1 | T5 vs C3 | O6 | Senior vs junior programmers |  | interaction |  | Table 5 | In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E24 | T1 | T6 vs C3 | O6 | Senior vs junior programmers |  | interaction |  | Table 5 | In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers. | p. 6 ✓ “As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
-| E25 | T1 | T1 vs C | O8 | All sample |  | ai_vs_no_ai |  | Table 7 | In CodeFuse quasi-experiment, Treatment group versus Control group on Number of tasks completed, for All sample. | p. 8 ✓ “We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust” |
-| E26 | T1 | T1 vs C | O9 | All sample |  | ai_vs_no_ai |  | Table 7 | In CodeFuse quasi-experiment, Treatment group versus Control group on Pull code lines requested, for All sample. | p. 8 ✓ “We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust” |
-| E27 | T1 | T1 vs C | O10 | All sample |  | ai_vs_no_ai |  | Table 7 | In CodeFuse quasi-experiment, Treatment group versus Control group on Commit code lines requested, for All sample. | p. 8 ✓ “We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust” |
-| E28 | T1 | T1 vs C | O11 | All sample |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for All sample. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E29 | T1 | T1 vs C | O11 | Senior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Senior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E30 | T1 | T1 vs C | O11 | Junior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Junior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E31 | T1 | T1 vs C | O12 | All sample |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for All sample. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E32 | T1 | T1 vs C | O12 | Senior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Senior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E33 | T1 | T1 vs C | O12 | Junior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Junior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E34 | T1 | T1 vs C | O13 | All sample |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for All sample. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E35 | T1 | T1 vs C | O13 | Senior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Senior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
-| E36 | T1 | T1 vs C | O13 | Junior programmers |  | ai_vs_no_ai |  | Table 6 | In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Junior programmers. | p. 6 ✓ “The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application” |
+| est_1 | T1 | T1 vs C | out_1 | full sample | Post-treatment | ai_vs_no_ai |  | Table 1, Graph 1, Table 7 | In Programmers' regular work, Treatment group versus Control group on Lines of output code, at Post-treatment. | p. 2 ✓ “The results suggest that LLMs can boost productivity for programmers.” |
+| est_2 | T1 | T1 vs C | out_1 | Junior programmers | Post-treatment | ai_vs_no_ai |  | Graph 2 | In Programmers' regular work, Treatment group versus Control group on Lines of output code, for Junior programmers, at Post-treatment. | p. 2 ✓ “productivity increases only among junior programmers.” |
+| est_3 | T1 | T1 vs C | out_1 | Senior programmers | Post-treatment | ai_vs_no_ai |  | Graph 2 | In Programmers' regular work, Treatment group versus Control group on Lines of output code, for Senior programmers, at Post-treatment. | p. 4 ✓ “In contrast, the impact on more senior employees is positive but not statistically significant.” |
+| est_4 | T1 | T1 vs C2 | out_6 | full sample |  | other |  | Graph 1 | In Programmers' regular work, Treatment group versus Treated group reference on Lines of code directly suggested by CodeFuse. | p. 2 ✓ “Roughly one third of this increase can be attributed to the code lines generated by the LLM directly” |
+| est_5 | T1 | T1 vs C2 | out_5 | full sample |  | other |  | Graph 1 | In Programmers' regular work, Treatment group versus Treated group reference on Words suggested by CodeFuse and used in code. | p. 3 ✓ “The results reported in the right panel of Graph 1 indicate that direct LLM output contributes only to a 11%-18% increase in productivity” |
+| est_6 | T1 | T1 vs C2 | out_2 | Senior programmers vs Junior programmers |  | association |  | Graph 3, Table 2 | In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Senior programmers vs Junior programmers. | p. 4 ✓ “From the first column, we can see that senior programmers solicit AI advice approximately 70% less frequently than junior programmers.” |
+| est_7 | T1 | T1 vs C2 | out_2 | 1 additional working year |  | association |  | Table 2 | In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for 1 additional working year. | p. 4 ✓ “From the second column, we observe that help requests decline with years of experience.” |
+| est_8 | T1 | T1 vs C2 | out_3 | full sample |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions. | p. 4 ✓ “The blue line indicates that between 15% and 20% of the time (right scale), programmers, regardless of their seniority, used the suggestions of CodeFuse.” |
+| est_9 | T1 | T1 vs C2 | out_3 | Senior programmers vs Junior programmers |  | association |  | Graph 3, Table 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 4 ✓ “We detect only a 2% lower acceptance rate for senior programmers.” |
+| est_10 | T1 | T1 vs C2 | out_3 | 1 additional working year |  | association |  | Table 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for 1 additional working year. | p. 4 ✓ “Moreover, when we consider a more granular measure of work experience (number of working years), the difference is not statistically significant and the acceptance rate is similar” |
+| est_11 | T1 | T1 vs C2 | out_3 | Complex tasks vs Simple tasks |  | association |  | Graph 3, Table 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Complex tasks vs Simple tasks. | p. 4 ✓ “This result is also confirmed by the regression in Table 3 : the acceptance rate for complex tasks is only 2.1–3.1% lower than for simpler ones.” |
+| est_12 | T1 | T1 vs C2 | out_4 | Senior programmers vs Junior programmers |  | association |  | Table 4 | In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for Senior programmers vs Junior programmers. | p. 5 ✓ “The results show no substantial differences in attention levels among programmers of varying experience.” |
+| est_13 | T1 | T1 vs C2 | out_4 | 1 additional working year |  | association |  | Table 4 | In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for 1 additional working year. | p. 5 ✓ “time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II” |
+| est_14 | T1 | T1 vs C2 | out_4 | Complex tasks vs Simple tasks |  | association |  | Table 4 | In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for Complex tasks vs Simple tasks. | p. 5 ✓ “Each observation corresponds to a task.” |
+| est_15 | T1 | T2 vs C3 | out_3 | Junior programmers |  | ai_variant |  | Table 5 | In Programmers' regular work, Model Version 2 versus Model Version 1 on Acceptance rate of suggestions, for Junior programmers. | p. 6 ✓ “As reported in Table 5 , upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.” |
+| est_16 | T1 | T2 vs C3 | out_3 | Senior programmers vs Junior programmers |  | interaction |  | Table 5 | In Programmers' regular work, Model Version 2 versus Model Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 7 ✓ “Interaction terms test for heterogeneous effects between junior and senior programmers.” |
+| est_17 | T1 | T3 vs C3 | out_3 | Junior programmers |  | ai_variant |  | Table 5 | In Programmers' regular work, Model Version 3 versus Model Version 1 on Acceptance rate of suggestions, for Junior programmers. | p. 7 ✓ “Model version 3” |
+| est_18 | T1 | T3 vs C3 | out_3 | Senior programmers vs Junior programmers |  | interaction |  | Table 5 | In Programmers' regular work, Model Version 3 versus Model Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 7 ✓ “Model version 3 * Senior programmer (0/1)” |
+| est_19 | T1 | T4 vs C4 | out_3 | Junior programmers |  | ai_variant |  | Table 5 | In Programmers' regular work, UI Version 2 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers. | p. 7 ✓ “User interface version 2” |
+| est_20 | T1 | T4 vs C4 | out_3 | Senior programmers vs Junior programmers |  | interaction |  | Table 5 | In Programmers' regular work, UI Version 2 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 7 ✓ “User interface version 2 * Senior programmer (0/1)” |
+| est_21 | T1 | T5 vs C4 | out_3 | Junior programmers |  | ai_variant |  | Table 5 | In Programmers' regular work, UI Version 3 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers. | p. 7 ✓ “User interface version 3” |
+| est_22 | T1 | T5 vs C4 | out_3 | Senior programmers vs Junior programmers |  | interaction |  | Table 5 | In Programmers' regular work, UI Version 3 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 7 ✓ “User interface version 3 * Senior programmer (0/1)” |
+| est_23 | T1 | T6 vs C4 | out_3 | Junior programmers |  | ai_variant |  | Table 5 | In Programmers' regular work, UI Version 4 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers. | p. 7 ✓ “User interface version 4” |
+| est_24 | T1 | T6 vs C4 | out_3 | Senior programmers vs Junior programmers |  | interaction |  | Table 5 | In Programmers' regular work, UI Version 4 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers. | p. 7 ✓ “User interface version 4 * Senior programmer (0/1)” |
+| est_25 | T1 | T1 vs C | out_7 | full sample | Post-treatment | ai_vs_no_ai |  | Table 7 | In Programmers' regular work, Treatment group versus Control group on Tasks completed, at Post-treatment. | p. 8 ✓ “The log-linear estimates indicate that CodeFuse increased tasks completed” |
+| est_26 | T1 | T1 vs C | out_8 | full sample | Post-treatment | ai_vs_no_ai |  | Table 7 | In Programmers' regular work, Treatment group versus Control group on Pull code lines requested, at Post-treatment. | p. 8 ✓ “and pull code lines requested by approximately 22%” |
+| est_27 | T1 | T1 vs C | out_9 | full sample | Post-treatment | ai_vs_no_ai |  | Table 7 | In Programmers' regular work, Treatment group versus Control group on Commit code lines requested, at Post-treatment. | p. 8 ✓ “and commit code lines requested by 42%.” |
+| est_28 | T2 | T7 vs C5 | out_10 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse. | p. 6 ✓ “The overall average score was 5.74.” |
+| est_29 | T2 | T7 vs C5 | out_10 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse, for Senior programmers. | p. 6 ✓ “Senior programmers reported only a slightly lower satisfaction level (5.72) compared to junior programmers (5.77).” |
+| est_30 | T2 | T7 vs C5 | out_10 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse, for Junior programmers. | p. 6 ✓ “These similar scores indicate that senior developers value CodeFuse ’ s functionality as much as their junior counterparts” |
+| est_31 | T2 | T7 vs C5 | out_11 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse. | p. 6 ✓ “On average, programmers reported that 17.8% of their code was produced by the tool.” |
+| est_32 | T2 | T7 vs C5 | out_11 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse, for Senior programmers. | p. 6 ✓ “Specifically, the figure was 16.9% for senior programmers” |
+| est_33 | T2 | T7 vs C5 | out_11 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse, for Junior programmers. | p. 6 ✓ “and 18.7% for junior programmers.” |
+| est_34 | T2 | T7 vs C5 | out_12 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks. | p. 7 ✓ “Assist with programming roadblocks” |
+| est_35 | T2 | T7 vs C5 | out_12 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks, for Senior programmers. | p. 7 ✗ “Assist with programming roadblocks (Senior programmers)” |
+| est_36 | T2 | T7 vs C5 | out_12 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks, for Junior programmers. | p. 7 ✗ “Assist with programming roadblocks (Junior programmers)” |
+| est_37 | T2 | T7 vs C5 | out_13 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code. | p. 7 ✓ “Help read and understand code” |
+| est_38 | T2 | T7 vs C5 | out_13 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code, for Senior programmers. | p. 7 ✓ “Disaggregating the results by experience level reveals a notable difference in one area: reading and understanding code.” |
+| est_39 | T2 | T7 vs C5 | out_13 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code, for Junior programmers. | p. 7 ✓ “Half of junior programmers reported this feature as helpful, compared to only 40% of senior programmers.” |
+| est_40 | T2 | T7 vs C5 | out_14 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality. | p. 7 ✓ “Improve test coverage and code quality” |
+| est_41 | T2 | T7 vs C5 | out_14 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality, for Senior programmers. | p. 7 ✗ “Improve test coverage and code quality (Senior programmers)” |
+| est_42 | T2 | T7 vs C5 | out_14 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality, for Junior programmers. | p. 7 ✗ “Improve test coverage and code quality (Junior programmers)” |
+| est_43 | T2 | T7 vs C5 | out_15 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs. | p. 7 ✓ “Quickly identify and fix bugs” |
+| est_44 | T2 | T7 vs C5 | out_15 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs, for Senior programmers. | p. 7 ✗ “Quickly identify and fix bugs (Senior programmers)” |
+| est_45 | T2 | T7 vs C5 | out_15 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs, for Junior programmers. | p. 7 ✗ “Quickly identify and fix bugs (Junior programmers)” |
+| est_46 | T2 | T7 vs C5 | out_16 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks. | p. 7 ✓ “Handle simple programming tasks” |
+| est_47 | T2 | T7 vs C5 | out_16 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks, for Senior programmers. | p. 7 ✗ “Handle simple programming tasks (Senior programmers)” |
+| est_48 | T2 | T7 vs C5 | out_16 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks, for Junior programmers. | p. 7 ✗ “Handle simple programming tasks (Junior programmers)” |
+| est_49 | T2 | T7 vs C5 | out_17 | full sample |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks. | p. 7 ✓ “Support creative coding tasks” |
+| est_50 | T2 | T7 vs C5 | out_17 | Senior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks, for Senior programmers. | p. 7 ✗ “Support creative coding tasks (Senior programmers)” |
+| est_51 | T2 | T7 vs C5 | out_17 | Junior programmers |  | other |  | Table 6 | In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks, for Junior programmers. | p. 7 ✗ “Support creative coding tasks (Junior programmers)” |
+| est_52 | T1 | T1 vs C2 | out_2 | Junior programmers |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Junior programmers. | p. 4 ✓ “It is around 900 for programmers with less than two years of experience over the 8-week period” |
+| est_53 | T1 | T1 vs C2 | out_2 | Senior programmers |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Senior programmers. | p. 4 ✓ “For more experienced programmers (with more than 5 years), the number is roughly half, around 450” |
+| est_54 | T1 | T1 vs C2 | out_3 | Junior programmers |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Junior programmers. | p. 4 ✓ “Acceptance rate analysis reveals minimal differences between junior and senior programmers.” |
+| est_55 | T1 | T1 vs C2 | out_3 | Senior programmers |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Senior programmers. | p. 4 ✓ “conditional on consultation, seniors’ acceptance of the LLM’s suggestions is comparable to that of juniors.” |
+| est_56 | T1 | T1 vs C2 | out_3 | Simple tasks |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Simple tasks. | p. 4 ✓ “Simple tasks (red histograms) refer to those that can be instructed with a one-line command” |
+| est_57 | T1 | T1 vs C2 | out_3 | Complex tasks |  | other |  | Graph 3 | In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Complex tasks. | p. 4 ✓ “while complex tasks (blue histograms) require several lines of prompt commands and necessitate more creativity.” |
 
 ## b. The exhibits as printed
 
@@ -341,303 +370,462 @@ Note: 1 The number of requests per user is determined by the average number of t
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for All sample.
+### est_1 — In Programmers' regular work, Treatment group versus Control group on Lines of output code, at Post-treatment.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1.1 | main | Table 7, col Log-linear model: Code output, row Post*Treat | Log-linear diff-in-diff with time and user fixed effects |  |  |  |  |  |  | 8533 | 0.552*** | 0.552 | difference_in_differences | log points | 0.103 |  |  | *** |  |  | p. 8 ✓ “Post*Treat 0.552*** (0.103)” | p. 7 ✓ “The estimated coefficient on the treatment variable is 0.283, which corresponds to a 33% increase in coding output” |
-| E1.2 | robustness | Table 7, col Poisson: Code output, row Post*Treat | Poisson diff-in-diff with time and user fixed effects |  |  |  |  |  |  | 9324 | 0.283*** | 0.283 | difference_in_differences | log points | 0.078 |  |  | *** |  |  | p. 8 ✓ “Post*Treat 0.283*** (0.078)” | p. 7 ✓ “The estimated coefficient on the treatment variable is 0.283” |
-| E1.3 | supporting | Table 1, col A. Treatment group Mean / B. Control group Mean, row Change (b)-(a) | Raw difference in pre and post means per arm |  | -0.2 |  |  | 0.33 |  |  |  |  |  |  |  |  |  |  |  |  | p. 3 ✓ “Change (b)-(a)  0.33    -0.20” |  |
+| est_1_1 | main | Table 7, col Log-linear model: Code output, row Post*Treat | Log-linear difference-in-differences |  | 6.44 |  |  |  |  | 8533 | 0.552*** | 0.552 | difference_in_differences | log_points | 0.103 |  |  | *** |  |  | p. 8 ✓ “0.552***” | p. 3 ✓ “Our findings show that the use of the LLM increased code output by 55% on average” |
+| est_1_2 | robustness | Table 7, col Poisson: Code output, row Post*Treat | Poisson difference-in-differences |  |  |  |  |  |  | 9324 | 0.283*** | 0.283 | difference_in_differences | Poisson coefficient | 0.078 |  |  | *** |  |  | p. 8 ✓ “0.283***” | p. 7 ✓ “The estimated coefficient on the treatment variable is 0.283, which corresponds to a 33% increase in coding output” |
 
-*Why E1.1 is the main estimate:* The text highlights the 55% increase in productivity, which corresponds to the log-linear diff-in-diff coefficient in this column.
+*Why est_1_1 is the main estimate:* Main log-linear difference-in-differences specification reported in the text.
 
-### E2 — In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Junior programmers.
+### est_2 — In Programmers' regular work, Treatment group versus Control group on Lines of output code, for Junior programmers, at Post-treatment.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2.1 | main | text | Diff-in-diff for junior programmers |  |  |  |  |  |  |  | 67% | 67 | percent_change | percent |  |  |  |  |  |  | p. 4 ✓ “The results of this test, reported in Graph 2 , show that the positive effect of Gen AI on productivity is especially marked among entry-level or junior staff, with a 67% increase in code volume.” |  |
+| est_2_1 | main | text | Difference-in-differences analysis for junior programmers |  |  |  |  |  |  |  | 67 | 67.0 | difference_in_differences | percent |  |  |  |  |  |  | p. 4 ✓ “The results of this test, reported in Graph 2, show that the positive effect of Gen AI on productivity is especially marked among entry-level or junior staff, with a 67% increase in code volume.” |  |
 
-*Why E2.1 is the main estimate:* It is the only reported estimate of the effect size for junior programmers.
+*Why est_2_1 is the main estimate:* Only quantitative estimate reported for this subgroup.
 
-### E3 — In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Senior programmers.
+### est_3 — In Programmers' regular work, Treatment group versus Control group on Lines of output code, for Senior programmers, at Post-treatment.
 
 *No estimate mapped.*
 
-### E4 — In CodeFuse quasi-experiment, Treatment group versus Control group on Number of lines of code directly suggested by CodeFuse, for All sample.
+### est_4 — In Programmers' regular work, Treatment group versus Treated group reference on Lines of code directly suggested by CodeFuse.
 
 *No estimate mapped.*
 
-### E5 — In CodeFuse quasi-experiment, Treatment group versus Control group on Number of words suggested by CodeFuse and used in code, for All sample.
+### est_5 — In Programmers' regular work, Treatment group versus Treated group reference on Words suggested by CodeFuse and used in code.
 
 *No estimate mapped.*
 
-### E6 — In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for Senior vs junior programmers.
+### est_6 — In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6.1 | main | Table 2, col (I), row Senior programmer (0/1 dummy) | Regression of log requests on senior dummy and log code lines |  |  |  |  |  |  | 3350 | – 0.643 *** | -0.643 | regression_coefficient | log points | 0.181 |  |  | *** |  |  | p. 5 ✓ “Senior programmer (0/1 dummy) – 0.643 ***” | p. 4 ✓ “From the first column, we can see that senior programmers solicit AI advice approximately 70% less frequently than junior programmers.” |
+| est_6_1 | main | Table 2, col (I), row Senior programmer (0/1 dummy) | OLS regression with program size controls |  |  |  |  |  |  | 3350 | – 0.643 *** | -0.643 | regression_coefficient | log_points | 0.181 |  |  | *** |  |  | p. 5 ✓ “– 0.643 ***” | p. 4 ✓ “From the first column, we can see that senior programmers solicit AI advice approximately 70% less frequently than junior programmers.” |
 
-*Why E6.1 is the main estimate:* First column comparing senior to junior requests.
+*Why est_6_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E7 — In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for By working years.
+### est_7 — In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for 1 additional working year.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7.1 | main | Table 2, col (II), row Number of working years | Regression of log requests on working years and log code lines |  |  |  |  |  |  | 3350 | – 0.093 *** | -0.093 | regression_coefficient | log points | 0.044 |  |  | *** |  |  | p. 5 ✓ “Number of working years  – 0.093 ***” | p. 4 ✓ “With each additional year of programming experience, the reliance on AI-generated code advice decreases by 13%.” |
+| est_7_1 | main | Table 2, col (II), row Number of working years | OLS regression with program size controls |  |  |  |  |  |  | 3350 | – 0.093 *** | -0.093 | regression_coefficient | log_points | 0.044 |  |  | *** |  |  | p. 5 ✓ “– 0.093 ***” | p. 4 ✓ “With each additional year of programming experience, the reliance on AI-generated code advice decreases by 13%.” |
 
-*Why E7.1 is the main estimate:* Main specification showing requests by working years continuous variable.
+*Why est_7_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E8 — In CodeFuse quasi-experiment, Treatment group versus Control group on Number of requests per user, for By working years.
+### est_8 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions.
 
 *No estimate mapped.*
 
-### E9 — In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for By working years.
+### est_9 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9.1 | main | Table 3, col (III), row Number of working years | Regression of acceptance rate on working years with time and language fixed effects |  |  |  |  |  |  | 561320 | – 0.002 | -0.002 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 6 ✓ “Number of working years   – 0.002” |  |
-| E9.2 | supporting | Table 3, col (IV), row Number of working years | Regression of acceptance rate on working years, with reading time and generated text |  |  |  |  |  |  | 481763 | – 0.003 | -0.003 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 6 ✓ “Number of working years ​ ​ – 0.002 – 0.003” |  |
+| est_9_1 | main | Table 3, col (I), row Senior programmer (0/1) | OLS regression with time and language fixed effects |  |  |  |  |  |  | 561320 | – 0.019** | -0.019 | regression_coefficient | proportion | 0.007 |  |  | ** |  |  | p. 6 ✓ “– 0.019**” |  |
+| est_9_2 | robustness | Table 3, col (II), row Senior programmer (0/1) | OLS regression with complex tasks control |  |  |  |  |  |  | 561320 | – 0.019** | -0.019 | regression_coefficient | proportion | 0.007 |  |  | ** |  |  | p. 6 ✓ “– 0.019**” |  |
 
-*Why E9.1 is the main estimate:* Primary column capturing the effect of working years before adding further task-level covariates.
+*Why est_9_1 is the main estimate:* Base specification in Table 3.
 
-### E10 — In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Complex vs simple tasks.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10.1 | main | Table 3, col (II), row Complex tasks 1 | Regression of acceptance rate on complex tasks and senior programmer dummy |  |  |  |  |  |  | 561320 | – 0.021*** | -0.021 | regression_coefficient |  | 0.004 |  |  | *** |  |  | p. 6 ✓ “Complex tasks 1  – 0.021***” | p. 4 ✓ “This result is also confirmed by the regression in Table 3 : the acceptance rate for complex tasks is only 2.1–3.1% lower than for simpler ones.” |
-| E10.2 | supporting | Table 3, col (III), row Complex tasks 1 | Regression of acceptance rate on complex tasks and working years |  |  |  |  |  |  | 561320 | – 0.021** | -0.021 | regression_coefficient |  | 0.004 |  |  | ** |  |  | p. 6 ✓ “Complex tasks 1   – 0.021**” |  |
-| E10.3 | supporting | Table 3, col (IV), row Complex tasks 1 | Regression with complex tasks, working years, reading time, and generated text |  |  |  |  |  |  | 481763 | – 0.031*** | -0.031 | regression_coefficient |  | 0.003 |  |  | *** |  |  | p. 6 ✓ “Complex tasks 1    – 0.031***” |  |
-
-*Why E10.1 is the main estimate:* The base column for complex tasks effect without additional seniority continuous variable.
-
-### E11 — In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Senior vs junior programmers.
+### est_10 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for 1 additional working year.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11.1 | main | Table 3, col (I), row Senior programmer (0/1) | Regression of acceptance rate on senior dummy |  |  |  |  |  |  | 561320 | – 0.019** | -0.019 | regression_coefficient |  | 0.007 |  |  | ** |  |  | p. 6 ✓ “Senior programmer (0/1) – 0.019**” | p. 4 ✓ “We detect only a 2% lower acceptance rate for senior programmers.” |
-| E11.2 | supporting | Table 3, col (II), row Senior programmer (0/1) | Regression of acceptance rate on senior dummy and complex tasks |  |  |  |  |  |  | 561320 | – 0.019** | -0.019 | regression_coefficient |  | 0.007 |  |  | ** |  |  | p. 6 ✓ “Senior programmer (0/1)  – 0.019**” |  |
+| est_10_1 | main | Table 3, col (III), row Number of working years | OLS regression with complex tasks and fixed effects |  |  |  |  |  |  | 561320 | – 0.002 | -0.002 | regression_coefficient | proportion | 0.002 |  |  |  |  |  | p. 6 ✓ “– 0.002” |  |
+| est_10_2 | robustness | Table 3, col (IV), row Number of working years | OLS regression with extensive controls |  |  |  |  |  |  | 481763 | – 0.003 | -0.003 | regression_coefficient | proportion | 0.002 |  |  |  |  |  | p. 6 ✓ “– 0.003” |  |
 
-*Why E11.1 is the main estimate:* Primary column evaluating senior programmer effect on acceptance rate.
+*Why est_10_1 is the main estimate:* Base specification for working years.
 
-### E12 — In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Complex vs simple tasks.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12.1 | main | Table 4, col (I), row Complex tasks 2 | Regression of reading time on complex tasks and senior dummy |  |  |  |  |  |  | 561320 | -50.60 | -50.6 | regression_coefficient | milliseconds per line | 61.3 |  |  |  |  |  | p. 6 ✓ “Complex tasks 2 -50.60” |  |
-| E12.2 | supporting | Table 4, col (II), row Complex tasks 2 | Regression of reading time on complex tasks and working years |  |  |  |  |  |  | 561320 | -49.30 | -49.3 | regression_coefficient | milliseconds per line | 61.36 |  |  |  |  |  | p. 6 ✓ “Complex tasks 2  -49.30” |  |
-
-*Why E12.1 is the main estimate:* Column focusing on senior programmer classification.
-
-### E13 — In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Senior vs junior programmers.
+### est_11 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Complex tasks vs Simple tasks.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13.1 | main | Table 4, col (I), row Senior programmer (0/1) | Regression of reading time on senior dummy |  |  |  |  |  |  | 561320 | 38.82 | 38.82 | regression_coefficient | milliseconds per line | 180.59 |  |  |  |  |  | p. 6 ✓ “Senior programmer (0/1) 38.82” |  |
+| est_11_1 | main | Table 3, col (II), row Complex tasks 1 | OLS regression with senior dummy and fixed effects |  |  |  |  |  |  | 561320 | – 0.021*** | -0.021 | regression_coefficient | proportion | 0.004 |  |  | *** |  |  | p. 6 ✓ “– 0.021***” | p. 4 ✓ “This result is also confirmed by the regression in Table 3 : the acceptance rate for complex tasks is only 2.1–3.1% lower than for simpler ones.” |
+| est_11_2 | robustness | Table 3, col (III), row Complex tasks 1 | OLS regression with working years and fixed effects |  |  |  |  |  |  | 561320 | – 0.021** | -0.021 | regression_coefficient | proportion | 0.004 |  |  | ** |  |  | p. 6 ✓ “– 0.021**” |  |
+| est_11_3 | robustness | Table 3, col (IV), row Complex tasks 1 | OLS regression with extensive controls |  |  |  |  |  |  | 481763 | – 0.031*** | -0.031 | regression_coefficient | proportion | 0.003 |  |  | *** |  |  | p. 6 ✓ “– 0.031***” |  |
 
-*Why E13.1 is the main estimate:* Only specification testing senior dummy on reading time.
+*Why est_11_1 is the main estimate:* Base specification for task complexity.
 
-### E14 — In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for By working years.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14.1 | main | Table 4, col (II), row Number of working years | Regression of reading time on working years |  |  |  |  |  |  | 561320 | -39.85 | -39.85 | regression_coefficient | milliseconds per line | 63.06 |  |  |  |  |  | p. 6 ✓ “Number of working years  -39.85” |  |
-
-*Why E14.1 is the main estimate:* Only specification testing continuous working years on reading time.
-
-### E15 — In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for All sample.
+### est_12 — In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15.1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 | Regression of acceptance rate on model version, senior dummy, and interaction |  |  |  |  |  |  | 816710 | 0.0101*** | 0.0101 | regression_coefficient |  | 0.00168 |  |  | *** |  |  | p. 7 ✓ “Model version 2 0.0101***” |  |
+| est_12_1 | main | Table 4, col (I), row Senior programmer (0/1) | OLS regression with complex tasks and fixed effects |  |  |  |  |  |  | 561320 | 38.82 | 38.82 | regression_coefficient | milliseconds | 180.59 |  |  |  |  |  | p. 6 ✓ “38.82” |  |
 
-*Why E15.1 is the main estimate:* Model 2 standalone effect in the acceptance regression model.
+*Why est_12_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E16 — In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for All sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16.1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 | Regression of acceptance rate on model version, senior dummy, and interaction |  |  |  |  |  |  | 816710 | 0.0331*** | 0.0331 | regression_coefficient |  | 0.00149 |  |  | *** |  |  | p. 7 ✓ “Model version 3 0.0331***” |  |
-
-*Why E16.1 is the main estimate:* Model 3 standalone effect.
-
-### E17 — In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for Senior vs junior programmers.
+### est_13 — In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for 1 additional working year.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17.1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) | Interaction term for model version 2 and senior dummy |  |  |  |  |  |  | 816710 | – 0.00569** | -0.00569 | interaction |  | 0.00239 |  |  | ** |  |  | p. 7 ✓ “Model version 2 * Senior programmer (0/1) – 0.00569**” |  |
+| est_13_1 | main | Table 4, col (II), row Number of working years | OLS regression with complex tasks and fixed effects |  |  |  |  |  |  | 561320 | -39.85 | -39.85 | regression_coefficient | milliseconds | 63.06 |  |  |  |  |  | p. 6 ✓ “-39.85” |  |
 
-*Why E17.1 is the main estimate:* The interaction component.
+*Why est_13_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E18 — In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for Senior vs junior programmers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18.1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 * Senior programmer (0/1) | Interaction term for model version 3 and senior dummy |  |  |  |  |  |  | 816710 | – 0.0138*** | -0.0138 | interaction |  | 0.00214 |  |  | *** |  |  | p. 7 ✓ “Model version 3 * Senior programmer (0/1) – 0.0138***” |  |
-
-*Why E18.1 is the main estimate:* The interaction component.
-
-### E19 — In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for All sample.
+### est_14 — In Programmers' regular work, Treatment group versus Treated group reference on Reading time per line, for Complex tasks vs Simple tasks.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 | Regression of acceptance rate on UI version, senior dummy, and interaction |  |  |  |  |  |  | 541082 | 0.0865*** | 0.0865 | regression_coefficient |  | 0.00317 |  |  | *** |  |  | p. 7 ✓ “User interface version 2 0.0865***” |  |
+| est_14_1 | main | Table 4, col (I), row Complex tasks 2 | OLS regression with senior dummy |  |  |  |  |  |  | 561320 | -50.60 | -50.6 | regression_coefficient | milliseconds | 61.3 |  |  |  |  |  | p. 6 ✓ “-50.60” |  |
+| est_14_2 | robustness | Table 4, col (II), row Complex tasks 2 | OLS regression with working years |  |  |  |  |  |  | 561320 | -49.30 | -49.3 | regression_coefficient | milliseconds | 61.36 |  |  |  |  |  | p. 6 ✓ “-49.30” |  |
 
-*Why E19.1 is the main estimate:* UI version 2 standalone effect.
+*Why est_14_1 is the main estimate:* Base specification in Table 4.
 
-### E20 — In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for All sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 | Regression of acceptance rate on UI version, senior dummy, and interaction |  |  |  |  |  |  | 541082 | 0.0675*** | 0.0675 | regression_coefficient |  | 0.00298 |  |  | *** |  |  | p. 7 ✓ “User interface version 3 0.0675***” |  |
-
-*Why E20.1 is the main estimate:* UI version 3 standalone effect.
-
-### E21 — In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for All sample.
+### est_15 — In Programmers' regular work, Model Version 2 versus Model Version 1 on Acceptance rate of suggestions, for Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 | Regression of acceptance rate on UI version, senior dummy, and interaction |  |  |  |  |  |  | 541082 | 0.101*** | 0.101 | regression_coefficient |  | 0.00302 |  |  | *** |  |  | p. 7 ✓ “User interface version 4 0.101***” |  |
+| est_15_1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 | Regression with interaction term evaluated at base category (Junior programmers) |  | 0.167 |  |  |  |  | 816710 | 0.0101*** | 0.0101 | regression_coefficient | proportion | 0.00168 |  |  | *** |  |  | p. 7 ✓ “0.0101***” |  |
 
-*Why E21.1 is the main estimate:* UI version 4 standalone effect.
+*Why est_15_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E22 — In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) | Interaction term for UI version 2 and senior dummy |  |  |  |  |  |  | 541082 | – 0.0188*** | -0.0188 | interaction |  | 0.00447 |  |  | *** |  |  | p. 7 ✓ “User interface version 2 * Senior programmer (0/1) – 0.0188***” |  |
-
-*Why E22.1 is the main estimate:* Interaction component for UI version 2.
-
-### E23 — In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.
+### est_16 — In Programmers' regular work, Model Version 2 versus Model Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 * Senior programmer (0/1) | Interaction term for UI version 3 and senior dummy |  |  |  |  |  |  | 541082 | – 0.00783* | -0.00783 | interaction |  | 0.00411 |  |  | * |  |  | p. 7 ✓ “User interface version 3 * Senior programmer (0/1) – 0.00783*” |  |
+| est_16_1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) | Interaction coefficient |  |  |  |  |  |  | 816710 | – 0.00569** | -0.00569 | interaction | proportion | 0.00239 |  |  | ** |  |  | p. 7 ✓ “– 0.00569**” |  |
 
-*Why E23.1 is the main estimate:* Interaction component for UI version 3.
+*Why est_16_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E24 — In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24.1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 * Senior programmer (0/1) | Interaction term for UI version 4 and senior dummy |  |  |  |  |  |  | 541082 | – 0.00975** | -0.00975 | interaction |  | 0.00421 |  |  | ** |  |  | p. 7 ✓ “User interface version 4 * Senior programmer (0/1) – 0.00975**” |  |
-
-*Why E24.1 is the main estimate:* Interaction component for UI version 4.
-
-### E25 — In CodeFuse quasi-experiment, Treatment group versus Control group on Number of tasks completed, for All sample.
+### est_17 — In Programmers' regular work, Model Version 3 versus Model Version 1 on Acceptance rate of suggestions, for Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25.1 | main | Table 7, col Log-linear model: Tasks, row Post*Treat | Log-linear diff-in-diff for tasks with fixed effects |  |  |  |  |  |  | 8911 | 0.220*** | 0.22 | difference_in_differences | log points | 0.043 |  |  | *** |  |  | p. 8 ✓ “Post*Treat  0.220***” | p. 8 ✓ “The log-linear estimates indicate that CodeFuse increased tasks completed and pull code lines requested by approximately 22%” |
-| E25.2 | robustness | Table 7, col Poisson: Tasks, row Post*Treat | Poisson diff-in-diff for tasks with fixed effects |  |  |  |  |  |  | 7511 | 0.125* | 0.125 | difference_in_differences | log points | 0.05 |  |  | * |  |  | p. 8 ✓ “Post*Treat     0.125*” | p. 8 ✓ “The Poisson model yields qualitatively similar results, with estimated increases of 13%” |
+| est_17_1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 | Regression with interaction term evaluated at base category (Junior programmers) |  | 0.167 |  |  |  |  | 816710 | 0.0331*** | 0.0331 | regression_coefficient | proportion | 0.00149 |  |  | *** |  |  | p. 7 ✓ “0.0331***” |  |
 
-*Why E25.1 is the main estimate:* Log-linear model is featured in text as the main robust alternative metrics model.
+*Why est_17_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E26 — In CodeFuse quasi-experiment, Treatment group versus Control group on Pull code lines requested, for All sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26.1 | main | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat | Log-linear diff-in-diff for pull code lines requested |  |  |  |  |  |  | 9611 | 0.225*** | 0.225 | difference_in_differences | log points | 0.051 |  |  | *** |  |  | p. 8 ✓ “Post*Treat   0.225***” | p. 8 ✓ “and pull code lines requested by approximately 22%” |
-| E26.2 | robustness | Table 7, col Poisson: Pull code lines requested, row Post*Treat | Poisson diff-in-diff for pull code lines requested |  |  |  |  |  |  | 9548 | 0.162** | 0.162 | difference_in_differences | log points | 0.044 |  |  | ** |  |  | p. 8 ✓ “Post*Treat      0.162**” | p. 8 ✓ “18%, and 20%, respectively” |
-
-*Why E26.1 is the main estimate:* Log-linear model is the primary framework discussed.
-
-### E27 — In CodeFuse quasi-experiment, Treatment group versus Control group on Commit code lines requested, for All sample.
+### est_18 — In Programmers' regular work, Model Version 3 versus Model Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27.1 | main | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat | Log-linear diff-in-diff for commit code lines requested |  |  |  |  |  |  | 9807 | 0.423*** | 0.423 | difference_in_differences | log points | 0.043 |  |  | *** |  |  | p. 8 ✓ “Post*Treat    0.423***” | p. 8 ✓ “and commit code lines requested by 42%” |
-| E27.2 | robustness | Table 7, col Poisson: Commit code lines requested, row Post*Treat | Poisson diff-in-diff for commit code lines requested |  |  |  |  |  |  | 9954 | 0.186*** | 0.186 | difference_in_differences | log points | 0.04 |  |  | *** |  |  | p. 8 ✓ “Post*Treat       0.186***” | p. 8 ✓ “and 20%, respectively” |
+| est_18_1 | main | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 * Senior programmer (0/1) | Interaction coefficient |  |  |  |  |  |  | 816710 | – 0.0138*** | -0.0138 | interaction | proportion | 0.00214 |  |  | *** |  |  | p. 7 ✓ “– 0.0138***” |  |
 
-*Why E27.1 is the main estimate:* Main specification.
+*Why est_18_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E28 — In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for All sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28.1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col All sample | Survey unweighted mean |  |  |  |  | 5.74 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “5.74” |  |
-
-*Why E28.1 is the main estimate:* Descriptive survey mean level for all sample.
-
-### E29 — In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Senior programmers.
+### est_19 — In Programmers' regular work, UI Version 2 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29.1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Senior programmers | Survey unweighted mean |  |  |  |  | 5.72 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “5.72” | p. 6 ✓ “Senior programmers reported only a slightly lower satisfaction level (5.72)” |
+| est_19_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 | Regression with interaction term evaluated at base category (Junior programmers) |  | 0.132 |  |  |  |  | 541082 | 0.0865*** | 0.0865 | regression_coefficient | proportion | 0.00317 |  |  | *** |  |  | p. 7 ✓ “0.0865***” |  |
 
-*Why E29.1 is the main estimate:* Descriptive survey mean level for senior programmers.
+*Why est_19_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E30 — In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Junior programmers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30.1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Junior programmers | Survey unweighted mean |  |  |  |  | 5.77 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “5.77” | p. 6 ✓ “compared to junior programmers (5.77).” |
-
-*Why E30.1 is the main estimate:* Descriptive survey mean level for junior programmers.
-
-### E31 — In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for All sample.
+### est_20 — In Programmers' regular work, UI Version 2 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31.1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample | Survey unweighted mean |  |  |  |  | 17.83 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “17.83” | p. 7 ✓ “On average, programmers reported that 17.8% of their code was produced by the tool.” |
+| est_20_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) | Interaction coefficient |  |  |  |  |  |  | 541082 | – 0.0188*** | -0.0188 | interaction | proportion | 0.00447 |  |  | *** |  |  | p. 7 ✓ “– 0.0188***” |  |
 
-*Why E31.1 is the main estimate:* Survey outcome on self-reported generated code contribution.
+*Why est_20_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E32 — In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Senior programmers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32.1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers | Survey unweighted mean |  |  |  |  | 16.91 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “16.91” | p. 7 ✓ “Specifically, the figure was 16.9% for senior programmers” |
-
-*Why E32.1 is the main estimate:* Survey outcome on self-reported generated code contribution for seniors.
-
-### E33 — In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Junior programmers.
+### est_21 — In Programmers' regular work, UI Version 3 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33.1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers | Survey unweighted mean |  |  |  |  | 18.71 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “18.71” | p. 7 ✓ “and 18.7% for junior programmers.” |
+| est_21_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 | Regression with interaction term evaluated at base category (Junior programmers) |  | 0.132 |  |  |  |  | 541082 | 0.0675*** | 0.0675 | regression_coefficient | proportion | 0.00298 |  |  | *** |  |  | p. 7 ✓ “0.0675***” |  |
 
-*Why E33.1 is the main estimate:* Survey outcome on self-reported generated code contribution for juniors.
+*Why est_21_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E34 — In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for All sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34.1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks | Survey unweighted mean proportion |  |  |  |  | 56.21 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Handle simple programming tasks 57.74 54.12 56.21” | p. 7 ✓ “The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%)” |
-
-*Why E34.1 is the main estimate:* First row item for perceived usefulness scale.
-
-### E35 — In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Senior programmers.
+### est_22 — In Programmers' regular work, UI Version 3 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35.1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks | Survey unweighted mean proportion |  |  |  |  | 57.74 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Handle simple programming tasks 57.74” |  |
+| est_22_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 * Senior programmer (0/1) | Interaction coefficient |  |  |  |  |  |  | 541082 | – 0.00783* | -0.00783 | interaction | proportion | 0.00411 |  |  | * |  |  | p. 7 ✓ “– 0.00783*” |  |
 
-*Why E35.1 is the main estimate:* First row item for perceived usefulness scale, senior sample.
+*Why est_22_1 is the main estimate:* Only estimate of this specific contrast.
 
-### E36 — In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Junior programmers.
+### est_23 — In Programmers' regular work, UI Version 4 versus UI Version 1 on Acceptance rate of suggestions, for Junior programmers.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36.1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks | Survey unweighted mean proportion |  |  |  |  | 54.12 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Handle simple programming tasks 57.74 54.12” |  |
+| est_23_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 | Regression with interaction term evaluated at base category (Junior programmers) |  | 0.132 |  |  |  |  | 541082 | 0.101*** | 0.101 | regression_coefficient | proportion | 0.00302 |  |  | *** |  |  | p. 7 ✓ “0.101***” |  |
 
-*Why E36.1 is the main estimate:* First row item for perceived usefulness scale, junior sample.
+*Why est_23_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_24 — In Programmers' regular work, UI Version 4 versus UI Version 1 on Acceptance rate of suggestions, for Senior programmers vs Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_24_1 | main | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 * Senior programmer (0/1) | Interaction coefficient |  |  |  |  |  |  | 541082 | – 0.00975** | -0.00975 | interaction | proportion | 0.00421 |  |  | ** |  |  | p. 7 ✓ “– 0.00975**” |  |
+
+*Why est_24_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_25 — In Programmers' regular work, Treatment group versus Control group on Tasks completed, at Post-treatment.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_25_1 | main | Table 7, col Log-linear model: Tasks, row Post*Treat | Log-linear difference-in-differences |  |  |  |  |  |  | 8911 | 0.220*** | 0.22 | difference_in_differences | log_points | 0.043 |  |  | *** |  |  | p. 8 ✓ “0.220***” | p. 8 ✓ “The log-linear estimates indicate that CodeFuse increased tasks completed and pull code lines requested by approximately 22%” |
+| est_25_2 | robustness | Table 7, col Poisson: Tasks, row Post*Treat | Poisson difference-in-differences |  |  |  |  |  |  | 7511 | 0.125* | 0.125 | difference_in_differences | Poisson coefficient | 0.05 |  |  | * |  |  | p. 8 ✓ “0.125*” | p. 8 ✓ “The Poisson model yields qualitatively similar results, with estimated increases of 13%, 18%, and 20%, respectively” |
+
+*Why est_25_1 is the main estimate:* Main log-linear specification.
+
+### est_26 — In Programmers' regular work, Treatment group versus Control group on Pull code lines requested, at Post-treatment.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26_1 | main | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat | Log-linear difference-in-differences |  |  |  |  |  |  | 9611 | 0.225*** | 0.225 | difference_in_differences | log_points | 0.051 |  |  | *** |  |  | p. 8 ✓ “0.225***” | p. 8 ✓ “The log-linear estimates indicate that CodeFuse increased tasks completed and pull code lines requested by approximately 22%” |
+| est_26_2 | robustness | Table 7, col Poisson: Pull code lines requested, row Post*Treat | Poisson difference-in-differences |  |  |  |  |  |  | 9548 | 0.162** | 0.162 | difference_in_differences | Poisson coefficient | 0.044 |  |  | ** |  |  | p. 8 ✓ “0.162**” | p. 8 ✓ “The Poisson model yields qualitatively similar results, with estimated increases of 13%, 18%, and 20%, respectively” |
+
+*Why est_26_1 is the main estimate:* Main log-linear specification.
+
+### est_27 — In Programmers' regular work, Treatment group versus Control group on Commit code lines requested, at Post-treatment.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27_1 | main | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat | Log-linear difference-in-differences |  |  |  |  |  |  | 9807 | 0.423*** | 0.423 | difference_in_differences | log_points | 0.043 |  |  | *** |  |  | p. 8 ✓ “0.423***” | p. 8 ✓ “and commit code lines requested by 42%” |
+| est_27_2 | robustness | Table 7, col Poisson: Commit code lines requested, row Post*Treat | Poisson difference-in-differences |  |  |  |  |  |  | 9954 | 0.186*** | 0.186 | difference_in_differences | Poisson coefficient | 0.04 |  |  | *** |  |  | p. 8 ✓ “0.186***” | p. 8 ✓ “The Poisson model yields qualitatively similar results, with estimated increases of 13%, 18%, and 20%, respectively” |
+
+*Why est_27_1 is the main estimate:* Main log-linear specification.
+
+### est_28 — In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28_1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col All sample | Survey descriptive mean |  |  |  | 459 | 5.74 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “5.74” |  |
+
+*Why est_28_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_29 — In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_29_1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Senior programmers | Survey descriptive mean |  |  |  | 265 | 5.72 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “5.72” | p. 6 ✓ “Senior programmers reported only a slightly lower satisfaction level (5.72) compared to junior programmers (5.77).” |
+
+*Why est_29_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_30 — In Ex-post survey of programmers, Survey participants versus Survey reference on Satisfaction with CodeFuse, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_30_1 | main | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Junior programmers | Survey descriptive mean |  |  |  | 194 | 5.77 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “5.77” | p. 6 ✓ “Senior programmers reported only a slightly lower satisfaction level (5.72) compared to junior programmers (5.77).” |
+
+*Why est_30_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_31 — In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_31_1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample | Survey descriptive mean |  |  |  | 283 | 17.83 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “17.83” | p. 7 ✓ “On average, programmers reported that 17.8% of their code was produced by the tool.” |
+
+*Why est_31_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_32 — In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_32_1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers | Survey descriptive mean |  |  |  | 139 | 16.91 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “16.91” | p. 7 ✓ “Specifically, the figure was 16.9% for senior programmers and 18.7% for junior programmers.” |
+
+*Why est_32_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_33 — In Ex-post survey of programmers, Survey participants versus Survey reference on Code directly contributed by CodeFuse, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_33_1 | main | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers | Survey descriptive mean |  |  |  | 144 | 18.71 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “18.71” | p. 7 ✓ “Specifically, the figure was 16.9% for senior programmers and 18.7% for junior programmers.” |
+
+*Why est_33_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_34 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_34_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Assist with programming roadblocks | Survey descriptive mean |  |  |  | 459 | 31.37 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “31.37” |  |
+
+*Why est_34_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_35 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_35_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Assist with programming roadblocks | Survey descriptive mean |  |  |  | 265 | 31.32 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “31.32” |  |
+
+*Why est_35_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_36 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Assist with programming roadblocks, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_36_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Assist with programming roadblocks | Survey descriptive mean |  |  |  | 194 | 31.44 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “31.44” |  |
+
+*Why est_36_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_37 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_37_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Help read and understand code | Survey descriptive mean |  |  |  | 459 | 44.44 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “44.44” | p. 7 ✓ “The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%) and for reading and understanding code (44%).” |
+
+*Why est_37_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_38 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_38_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Help read and understand code | Survey descriptive mean |  |  |  | 265 | 40.38 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “40.38” | p. 7 ✓ “Half of junior programmers reported this feature as helpful, compared to only 40% of senior programmers.” |
+
+*Why est_38_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_39 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Help read and understand code, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_39_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Help read and understand code | Survey descriptive mean |  |  |  | 194 | 50.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “50.00” | p. 7 ✓ “Half of junior programmers reported this feature as helpful, compared to only 40% of senior programmers.” |
+
+*Why est_39_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_40 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_40_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Improve test coverage and code quality | Survey descriptive mean |  |  |  | 459 | 34.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “34.20” |  |
+
+*Why est_40_1 is the main estimate:* Only estimate of this specific contrast.
+
+### est_41 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_41_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Improve test coverage and code quality | Descriptive survey result |  |  |  | 265 | 31.7 |  | 265 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “31.70” |  |
+
+*Why est_41_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_42 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Improve test coverage and code quality, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_42_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Improve test coverage and code quality | Descriptive survey result |  |  |  | 194 | 37.63 |  | 194 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “37.63” |  |
+
+*Why est_42_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_43 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_43_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Quickly identify and fix bugs | Descriptive survey result |  |  |  | 459 | 22.22 |  | 459 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “22.22” | p. 7 ✓ “In contrast, only 22% found it helpful for identifying and fixing bugs, and just 16% found it useful for supporting creative coding tasks.” |
+
+*Why est_43_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_44 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_44_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Quickly identify and fix bugs | Descriptive survey result |  |  |  | 265 | 21.89 |  | 265 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “21.89” |  |
+
+*Why est_44_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_45 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Quickly identify and fix bugs, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_45_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Quickly identify and fix bugs | Descriptive survey result |  |  |  | 194 | 22.68 |  | 194 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “22.68” |  |
+
+*Why est_45_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_46 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_46_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks | Descriptive survey result |  |  |  | 459 | 56.21 |  | 459 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “56.21” | p. 7 ✓ “The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%) and for reading and understanding code (44%).” |
+
+*Why est_46_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_47 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_47_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks | Descriptive survey result |  |  |  | 265 | 57.74 |  | 265 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “57.74” |  |
+
+*Why est_47_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_48 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Handle simple programming tasks, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_48_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks | Descriptive survey result |  |  |  | 194 | 54.12 |  | 194 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “54.12” |  |
+
+*Why est_48_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_49 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_49_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Support creative coding tasks | Descriptive survey result |  |  |  | 459 | 15.69 |  | 459 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “15.69” | p. 7 ✓ “In contrast, only 22% found it helpful for identifying and fixing bugs, and just 16% found it useful for supporting creative coding tasks.” |
+
+*Why est_49_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_50 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks, for Senior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_50_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Support creative coding tasks | Descriptive survey result |  |  |  | 265 | 16.6 |  | 265 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “16.60” |  |
+
+*Why est_50_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_51 — In Ex-post survey of programmers, Survey participants versus Survey reference on Perceived usefulness - Support creative coding tasks, for Junior programmers.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_51_1 | main | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Support creative coding tasks | Descriptive survey result |  |  |  | 194 | 14.43 |  | 194 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “14.43” |  |
+
+*Why est_51_1 is the main estimate:* Main survey results descriptive statistics.
+
+### est_52 — In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Junior programmers.
+
+*No estimate mapped.*
+
+### est_53 — In Programmers' regular work, Treatment group versus Treated group reference on Number of requests to the LLM, for Senior programmers.
+
+*No estimate mapped.*
+
+### est_54 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Junior programmers.
+
+*No estimate mapped.*
+
+### est_55 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Senior programmers.
+
+*No estimate mapped.*
+
+### est_56 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Simple tasks.
+
+*No estimate mapped.*
+
+### est_57 — In Programmers' regular work, Treatment group versus Treated group reference on Acceptance rate of suggestions, for Complex tasks.
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E3: Graph 2 shows the effect for senior programmers, but it does not print the specific numbers, and the text only mentions it is positive but not statistically significant without supplying the value.
-- E4: Graph 1 right panel plots the direct CodeFuse suggestion output effects on productivity, but no numbers are printed. The text offers a combined range '11%-18%' without assigning values to the specific metrics.
-- E5: Graph 1 plots this outcome without specific numbers. The text uses a joint range (11-18%) for lines vs words but does not uniquely specify the exact number.
-- E8: Graph 3 plots requests by working years with bars, but no precise estimates for the causal contrast are provided either in the graph or the text (only descriptive averages are stated in text).
+- est_3: The text states 'the impact on more senior employees is positive but not statistically significant' without providing an exact number.
+- est_4: Graph 1 reports results without labels, and the text gives a combined range (11-18%) for lines and words together, not a specific estimate for lines alone.
+- est_5: Graph 1 reports results without labels, and the text gives a combined range (11-18%) for lines and words together, not a specific estimate for words alone.
+- est_8: Graph 3 reports results without labels, and the text gives a range (between 15% and 20%) rather than an exact point estimate.
+- est_52: Graph 3 prints no explicit numbers for Junior programmers.
+- est_53: Graph 3 prints no explicit numbers for Senior programmers.
+- est_54: Graph 3 prints no explicit numbers for the acceptance rate of Junior programmers.
+- est_55: Graph 3 prints no explicit numbers for the acceptance rate of Senior programmers.
+- est_56: Graph 3 prints no explicit numbers for the acceptance rate on Simple tasks.
+- est_57: Graph 3 prints no explicit numbers for the acceptance rate on Complex tasks.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 1, row Change (b)-(a), column A. Treatment group Mean: Pre-post change in log lines of code for the treatment group.
+- Table 1, row Change (b)-(a), column B. Control group Mean: Pre-post change in log lines of code for the control group.
+- Table 1, row Change (b)-(a), column C. All sample Mean: Pre-post change in log lines of code for the entire sample.
+- Table 5, Panel A, row Senior programmer (0/1): Difference in acceptance rate between Senior and Junior programmers using Model 1.
+- Table 5, Panel B, row Senior programmer (0/1): Difference in acceptance rate between Senior and Junior programmers using UI version 1.
+
+*Pass c was asked in 2 request(s) of 40, 17 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "natural_experiment" (p. 2 ✓) |
+| research_design | "quasi_experiment" (p. 2 ✓) |
 | identification_strategy | "difference_in_differences" (p. 3 ✓) |
-| experimental_design | "across_person" (p. 8 ✓) |
+| experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 3 ✓) |
 | data_source | ["private_admin_data", "worker_household_survey"] (p. 2 ✓) |
 | period_start_year | 2023 (p. 2 ✓) |
@@ -646,23 +834,25 @@ Note: 1 The number of requests per user is determined by the average number of t
 | period_end_month | 11 |
 | sample_size | 1219 (p. 2 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study evaluates a staged rollout of a generative AI coding tool. The treatment group consists of programmers given early access to the tool." |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper uses a quasi-experiment to analyze the introduction of the CodeFuse LLM at Ant Group on programmers' coding output and efficiency." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "software development work" |
+| task_name | "completing programming tasks" |
 | task_label | "programming" (p. 2 ✓) |
 | soc_major_group | "15" (p. 2 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
-| task_embodiment | "remote" (p. 2 ✓) |
-| task_notes | null |
+| task_structure | "open_ended" (p. 2 ✗) |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | "Programmers' regular work, observed through logs over weeks." |
 
 **Arm C**
 
@@ -672,16 +862,17 @@ Note: 1 The number of requests per user is determined by the average number of t
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "programmers working in other departments" (p. 2 ✓) |
+| sample_population | "control group of 884 programmers working in other departments" (p. 2 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
 | n_arm | 884 (p. 2 ✓) |
-| arm_description | "Worked without access to CodeFuse" (p. 2 ✓) |
-| arm_notes | null |
+| arm_description | "Did not receive information about or access to CodeFuse." (p. 2 ✓) |
+| arm_notes | "The control group doing their regular jobs without the new LLM." |
 | ai_model | null |
 | ai_role | "none" (p. 2 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -693,17 +884,18 @@ Note: 1 The number of requests per user is determined by the average number of t
 | arm_label | "Treatment group" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "programmers, belonging to two specific departments" (p. 2 ✓) |
+| sample_population | "treatment group of 335 programmers" (p. 2 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 2 ✓) |
 | sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
 | n_arm | 335 (p. 2 ✓) |
-| arm_description | "Received precise instructions and access to CodeFuse LLM" (p. 2 ✓) |
+| arm_description | "Received precise instructions about the new LLM and started to use the CodeFuse." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "CodeFuse" (p. 2 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm C2**
@@ -711,285 +903,403 @@ Note: 1 The number of requests per user is determined by the average number of t
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Model version 1" |
+| arm_label | "Treated group reference" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 6 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
-| n_arm | null (p. 6 ✓) |
-| arm_description | "Used Model Version 1 of CodeFuse" (p. 6 ✓) |
+| control_type | "none" (p. 2 ✓) |
+| sample_population | "treatment group of 335 programmers" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | 335 (p. 2 ✓) |
+| arm_description | "Access to CodeFuse without comparison condition." (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | "CodeFuse Model Version 1" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "Model version 2" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Used Model Version 2 of CodeFuse" (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "CodeFuse Model Version 2" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
-**Arm T3**
-
-| field | value |
-|---|---|
-| arm_id | "T3" |
-| arm_label | "Model version 3" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Used Model Version 3 of CodeFuse" (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "CodeFuse Model Version 3" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "CodeFuse" (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm C3**
 
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "User interface version 1" |
+| arm_label | "Model Version 1" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 6 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
 | n_arm | null (p. 6 ✓) |
-| arm_description | "Used User Interface Version 1 of CodeFuse" (p. 6 ✓) |
+| arm_description | "CodeFuse Model Version 1" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "CodeFuse UI Version 1" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
+| ai_model | "Model Version 1" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "Model Version 2" |
+| is_baseline | false |
+| control_type | null (p. 6 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "CodeFuse Model Version 2" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "Model Version 2" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Model Version 3" |
+| is_baseline | false |
+| control_type | null (p. 6 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "CodeFuse Model Version 3" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "Model Version 3" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "UI Version 1" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 6 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "CodeFuse User Interface Version 1" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "UI Version 1" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm T4**
 
 | field | value |
 |---|---|
 | arm_id | "T4" |
-| arm_label | "User interface version 2" |
+| arm_label | "UI Version 2" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
 | n_arm | null (p. 7 ✓) |
-| arm_description | "Used User Interface Version 2 of CodeFuse" (p. 7 ✓) |
+| arm_description | "CodeFuse User Interface Version 2" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "CodeFuse UI Version 2" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "UI Version 2" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm T5**
 
 | field | value |
 |---|---|
 | arm_id | "T5" |
-| arm_label | "User interface version 3" |
+| arm_label | "UI Version 3" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Used User Interface Version 3 of CodeFuse" (p. 7 ✓) |
+| control_type | null (p. 6 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "CodeFuse User Interface Version 3" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "CodeFuse UI Version 3" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "UI Version 3" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm T6**
 
 | field | value |
 |---|---|
 | arm_id | "T6" |
-| arm_label | "User interface version 4" |
+| arm_label | "UI Version 4" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "programmers" (p. 6 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["China"] (p. 2 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Used User Interface Version 4 of CodeFuse" (p. 7 ✓) |
+| control_type | null (p. 6 ✓) |
+| sample_population | "individual code suggestions" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "CodeFuse User Interface Version 4" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "CodeFuse UI Version 4" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 2 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "UI Version 4" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "ex-post survey of programmers" |
+| task_label | null |
+| soc_major_group | "not_applicable" (p. 6 ✓) |
+| task_structure | null |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "A subjective survey without a standard work product task structure." |
+
+**Arm C5**
+
+| field | value |
+|---|---|
+| arm_id | "C5" |
+| arm_label | "Survey reference" |
+| is_baseline | true |
+| control_type | "none" (p. 6 ✓) |
+| sample_population | "programmers who had used CodeFuse" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | 459 (p. 6 ✓) |
+| arm_description | "Programmers who had used CodeFuse answering a survey." (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "CodeFuse" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
+
+**Arm T7**
+
+| field | value |
+|---|---|
+| arm_id | "T7" |
+| arm_label | "Survey participants" |
+| is_baseline | false |
+| control_type | null (p. 6 ✓) |
+| sample_population | "programmers who had used CodeFuse" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["China"] (p. 3 ✓) |
+| n_arm | 459 (p. 6 ✓) |
+| arm_description | "Programmers who had used CodeFuse answering a survey." (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "CodeFuse" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 9 arm(s), 68 result row(s) (26 reference-arm rows, 58 marked main). Quotes found: 234/234.
+2 task(s), 12 arm(s), 97 result row(s) (41 reference-arm rows, 88 marked main). Quotes found: 328/330.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Lines of output code (log) | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Code output, row Post*Treat |
-| T1 | T1 | C | Lines of output code (log) | All sample |  | main | ✓ |  |  |  | 0.552*** | 0.103 | *** | Table 7, col Log-linear model: Code output, row Post*Treat |
-| T1 | T1 | C | Lines of output code (log) | All sample |  | robustness |  |  |  |  | 0.283*** | 0.078 | *** | Table 7, col Poisson: Code output, row Post*Treat |
-| T1 | T1 | C | Lines of output code (log) | All sample |  | supporting |  |  | 0.33 |  |  |  |  | Table 1, col A. Treatment group Mean / B. Control group Mean, row Change (b)-(a) |
-| T1 | C |  | Lines of output code (log) | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Lines of output code (log) | Junior programmers |  | main | ✓ |  |  |  | 67% |  |  | text |
-| T1 | C |  | Log (AI code lines requested) | Senior vs junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (I), row Senior programmer (0/1 dummy) |
-| T1 | T1 | C | Log (AI code lines requested) | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.643 *** | 0.181 | *** | Table 2, col (I), row Senior programmer (0/1 dummy) |
-| T1 | C |  | Log (AI code lines requested) | By working years |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (II), row Number of working years |
-| T1 | T1 | C | Log (AI code lines requested) | By working years |  | main | ✓ |  |  |  | – 0.093 *** | 0.044 | *** | Table 2, col (II), row Number of working years |
-| T1 | C |  | Acceptance rate | By working years |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (III), row Number of working years |
-| T1 | T1 | C | Acceptance rate | By working years |  | main | ✓ |  |  |  | – 0.002 | 0.002 |  | Table 3, col (III), row Number of working years |
-| T1 | T1 | C | Acceptance rate | By working years |  | supporting |  |  |  |  | – 0.003 | 0.002 |  | Table 3, col (IV), row Number of working years |
-| T1 | C |  | Acceptance rate | Complex vs simple tasks |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (II), row Complex tasks 1 |
-| T1 | T1 | C | Acceptance rate | Complex vs simple tasks |  | main | ✓ |  |  |  | – 0.021*** | 0.004 | *** | Table 3, col (II), row Complex tasks 1 |
-| T1 | T1 | C | Acceptance rate | Complex vs simple tasks |  | supporting |  |  |  |  | – 0.021** | 0.004 | ** | Table 3, col (III), row Complex tasks 1 |
-| T1 | T1 | C | Acceptance rate | Complex vs simple tasks |  | supporting |  |  |  |  | – 0.031*** | 0.003 | *** | Table 3, col (IV), row Complex tasks 1 |
-| T1 | C |  | Acceptance rate | Senior vs junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (I), row Senior programmer (0/1) |
-| T1 | T1 | C | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.019** | 0.007 | ** | Table 3, col (I), row Senior programmer (0/1) |
-| T1 | T1 | C | Acceptance rate | Senior vs junior programmers |  | supporting |  |  |  |  | – 0.019** | 0.007 | ** | Table 3, col (II), row Senior programmer (0/1) |
-| T1 | C |  | Reading time | Complex vs simple tasks |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (I), row Complex tasks 2 |
-| T1 | T1 | C | Reading time | Complex vs simple tasks |  | main | ✓ |  |  |  | -50.60 | 61.3 |  | Table 4, col (I), row Complex tasks 2 |
-| T1 | T1 | C | Reading time | Complex vs simple tasks |  | supporting |  |  |  |  | -49.30 | 61.36 |  | Table 4, col (II), row Complex tasks 2 |
-| T1 | C |  | Reading time | Senior vs junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (I), row Senior programmer (0/1) |
-| T1 | T1 | C | Reading time | Senior vs junior programmers |  | main | ✓ |  |  |  | 38.82 | 180.59 |  | Table 4, col (I), row Senior programmer (0/1) |
-| T1 | C |  | Reading time | By working years |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (II), row Number of working years |
-| T1 | T1 | C | Reading time | By working years |  | main | ✓ |  |  |  | -39.85 | 63.06 |  | Table 4, col (II), row Number of working years |
-| T1 | C2 |  | Acceptance rate | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 |
-| T1 | T2 | C2 | Acceptance rate | All sample |  | main | ✓ |  |  |  | 0.0101*** | 0.00168 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 |
-| T1 | T3 | C2 | Acceptance rate | All sample |  | main | ✓ |  |  |  | 0.0331*** | 0.00149 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 |
-| T1 | C2 |  | Acceptance rate | Senior vs junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) |
-| T1 | T2 | C2 | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.00569** | 0.00239 | ** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) |
-| T1 | T3 | C2 | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.0138*** | 0.00214 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 * Senior programmer (0/1) |
-| T1 | C3 |  | Acceptance rate | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 |
-| T1 | T4 | C3 | Acceptance rate | All sample |  | main | ✓ |  |  |  | 0.0865*** | 0.00317 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 |
-| T1 | T5 | C3 | Acceptance rate | All sample |  | main | ✓ |  |  |  | 0.0675*** | 0.00298 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 |
-| T1 | T6 | C3 | Acceptance rate | All sample |  | main | ✓ |  |  |  | 0.101*** | 0.00302 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 |
-| T1 | C3 |  | Acceptance rate | Senior vs junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) |
-| T1 | T4 | C3 | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.0188*** | 0.00447 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) |
-| T1 | T5 | C3 | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.00783* | 0.00411 | * | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 * Senior programmer (0/1) |
-| T1 | T6 | C3 | Acceptance rate | Senior vs junior programmers |  | main | ✓ |  |  |  | – 0.00975** | 0.00421 | ** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 * Senior programmer (0/1) |
-| T1 | C |  | Number of tasks completed | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Tasks, row Post*Treat |
-| T1 | T1 | C | Number of tasks completed | All sample |  | main | ✓ |  |  |  | 0.220*** | 0.043 | *** | Table 7, col Log-linear model: Tasks, row Post*Treat |
-| T1 | T1 | C | Number of tasks completed | All sample |  | robustness |  |  |  |  | 0.125* | 0.05 | * | Table 7, col Poisson: Tasks, row Post*Treat |
-| T1 | C |  | Pull code lines requested | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat |
-| T1 | T1 | C | Pull code lines requested | All sample |  | main | ✓ |  |  |  | 0.225*** | 0.051 | *** | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat |
-| T1 | T1 | C | Pull code lines requested | All sample |  | robustness |  |  |  |  | 0.162** | 0.044 | ** | Table 7, col Poisson: Pull code lines requested, row Post*Treat |
-| T1 | C |  | Commit code lines requested | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat |
-| T1 | T1 | C | Commit code lines requested | All sample |  | main | ✓ |  |  |  | 0.423*** | 0.043 | *** | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat |
-| T1 | T1 | C | Commit code lines requested | All sample |  | robustness |  |  |  |  | 0.186*** | 0.04 | *** | Table 7, col Poisson: Commit code lines requested, row Post*Treat |
-| T1 | C |  | Satisfaction with CodeFuse | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col All sample |
-| T1 | T1 | C | Satisfaction with CodeFuse | All sample |  | main | ✓ |  | 5.74 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col All sample |
-| T1 | C |  | Satisfaction with CodeFuse | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Senior programmers |
-| T1 | T1 | C | Satisfaction with CodeFuse | Senior programmers |  | main | ✓ |  | 5.72 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Senior programmers |
-| T1 | C |  | Satisfaction with CodeFuse | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Junior programmers |
-| T1 | T1 | C | Satisfaction with CodeFuse | Junior programmers |  | main | ✓ |  | 5.77 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1   7) 1, col Junior programmers |
-| T1 | C |  | Code directly contributed by CodeFuse | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample |
-| T1 | T1 | C | Code directly contributed by CodeFuse | All sample |  | main | ✓ |  | 17.83 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample |
-| T1 | C |  | Code directly contributed by CodeFuse | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers |
-| T1 | T1 | C | Code directly contributed by CodeFuse | Senior programmers |  | main | ✓ |  | 16.91 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers |
-| T1 | C |  | Code directly contributed by CodeFuse | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers |
-| T1 | T1 | C | Code directly contributed by CodeFuse | Junior programmers |  | main | ✓ |  | 18.71 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers |
-| T1 | C |  | Perceived usefulness of CodeFuse by task | All sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks |
-| T1 | T1 | C | Perceived usefulness of CodeFuse by task | All sample |  | main | ✓ |  | 56.21 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks |
-| T1 | C |  | Perceived usefulness of CodeFuse by task | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks |
-| T1 | T1 | C | Perceived usefulness of CodeFuse by task | Senior programmers |  | main | ✓ |  | 57.74 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks |
-| T1 | C |  | Perceived usefulness of CodeFuse by task | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
-| T1 | T1 | C | Perceived usefulness of CodeFuse by task | Junior programmers |  | main | ✓ |  | 54.12 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
+| T1 | C |  | Lines of output code | full sample | Post-treatment | reference | ✓ |  | 6.44 |  |  |  |  | Table 7, col Log-linear model: Code output, row Post*Treat |
+| T1 | T1 | C | Lines of output code | full sample | Post-treatment | main | ✓ |  |  |  | 0.552*** | 0.103 | *** | Table 7, col Log-linear model: Code output, row Post*Treat |
+| T1 | T1 | C | Lines of output code | full sample | Post-treatment | robustness |  |  |  |  | 0.283*** | 0.078 | *** | Table 7, col Poisson: Code output, row Post*Treat |
+| T1 | C |  | Lines of output code | Junior programmers | Post-treatment | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Lines of output code | Junior programmers | Post-treatment | main | ✓ |  |  |  | 67 |  |  | text |
+| T1 | C2 |  | Number of requests to the LLM | Senior programmers vs Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (I), row Senior programmer (0/1 dummy) |
+| T1 | T1 | C2 | Number of requests to the LLM | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.643 *** | 0.181 | *** | Table 2, col (I), row Senior programmer (0/1 dummy) |
+| T1 | C2 |  | Number of requests to the LLM | 1 additional working year |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (II), row Number of working years |
+| T1 | T1 | C2 | Number of requests to the LLM | 1 additional working year |  | main | ✓ |  |  |  | – 0.093 *** | 0.044 | *** | Table 2, col (II), row Number of working years |
+| T1 | C2 |  | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (I), row Senior programmer (0/1) |
+| T1 | T1 | C2 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.019** | 0.007 | ** | Table 3, col (I), row Senior programmer (0/1) |
+| T1 | T1 | C2 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | robustness |  |  |  |  | – 0.019** | 0.007 | ** | Table 3, col (II), row Senior programmer (0/1) |
+| T1 | C2 |  | Acceptance rate of suggestions | 1 additional working year |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (III), row Number of working years |
+| T1 | T1 | C2 | Acceptance rate of suggestions | 1 additional working year |  | main | ✓ |  |  |  | – 0.002 | 0.002 |  | Table 3, col (III), row Number of working years |
+| T1 | T1 | C2 | Acceptance rate of suggestions | 1 additional working year |  | robustness |  |  |  |  | – 0.003 | 0.002 |  | Table 3, col (IV), row Number of working years |
+| T1 | C2 |  | Acceptance rate of suggestions | Complex tasks vs Simple tasks |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (II), row Complex tasks 1 |
+| T1 | T1 | C2 | Acceptance rate of suggestions | Complex tasks vs Simple tasks |  | main | ✓ |  |  |  | – 0.021*** | 0.004 | *** | Table 3, col (II), row Complex tasks 1 |
+| T1 | T1 | C2 | Acceptance rate of suggestions | Complex tasks vs Simple tasks |  | robustness |  |  |  |  | – 0.021** | 0.004 | ** | Table 3, col (III), row Complex tasks 1 |
+| T1 | T1 | C2 | Acceptance rate of suggestions | Complex tasks vs Simple tasks |  | robustness |  |  |  |  | – 0.031*** | 0.003 | *** | Table 3, col (IV), row Complex tasks 1 |
+| T1 | C2 |  | Reading time per line | Senior programmers vs Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (I), row Senior programmer (0/1) |
+| T1 | T1 | C2 | Reading time per line | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | 38.82 | 180.59 |  | Table 4, col (I), row Senior programmer (0/1) |
+| T1 | C2 |  | Reading time per line | 1 additional working year |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (II), row Number of working years |
+| T1 | T1 | C2 | Reading time per line | 1 additional working year |  | main | ✓ |  |  |  | -39.85 | 63.06 |  | Table 4, col (II), row Number of working years |
+| T1 | C2 |  | Reading time per line | Complex tasks vs Simple tasks |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (I), row Complex tasks 2 |
+| T1 | T1 | C2 | Reading time per line | Complex tasks vs Simple tasks |  | main | ✓ |  |  |  | -50.60 | 61.3 |  | Table 4, col (I), row Complex tasks 2 |
+| T1 | T1 | C2 | Reading time per line | Complex tasks vs Simple tasks |  | robustness |  |  |  |  | -49.30 | 61.36 |  | Table 4, col (II), row Complex tasks 2 |
+| T1 | C3 |  | Acceptance rate of suggestions | Junior programmers |  | reference | ✓ |  | 0.167 |  |  |  |  | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 |
+| T1 | T2 | C3 | Acceptance rate of suggestions | Junior programmers |  | main | ✓ |  |  |  | 0.0101*** | 0.00168 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 |
+| T1 | C3 |  | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) |
+| T1 | T2 | C3 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.00569** | 0.00239 | ** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 2 * Senior programmer (0/1) |
+| T1 | T3 | C3 | Acceptance rate of suggestions | Junior programmers |  | main | ✓ |  |  |  | 0.0331*** | 0.00149 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 |
+| T1 | T3 | C3 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.0138*** | 0.00214 | *** | Table 5, panel Panel A: Model version, col Dependent variable: Acceptance rate, row Model version 3 * Senior programmer (0/1) |
+| T1 | C4 |  | Acceptance rate of suggestions | Junior programmers |  | reference | ✓ |  | 0.132 |  |  |  |  | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 |
+| T1 | T4 | C4 | Acceptance rate of suggestions | Junior programmers |  | main | ✓ |  |  |  | 0.0865*** | 0.00317 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 |
+| T1 | C4 |  | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) |
+| T1 | T4 | C4 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.0188*** | 0.00447 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 2 * Senior programmer (0/1) |
+| T1 | T5 | C4 | Acceptance rate of suggestions | Junior programmers |  | main | ✓ |  |  |  | 0.0675*** | 0.00298 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 |
+| T1 | T5 | C4 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.00783* | 0.00411 | * | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 3 * Senior programmer (0/1) |
+| T1 | T6 | C4 | Acceptance rate of suggestions | Junior programmers |  | main | ✓ |  |  |  | 0.101*** | 0.00302 | *** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 |
+| T1 | T6 | C4 | Acceptance rate of suggestions | Senior programmers vs Junior programmers |  | main | ✓ |  |  |  | – 0.00975** | 0.00421 | ** | Table 5, panel Panel B: User interface, col Dependent variable: Acceptance rate, row User interface version 4 * Senior programmer (0/1) |
+| T1 | C |  | Tasks completed | full sample | Post-treatment | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Tasks, row Post*Treat |
+| T1 | T1 | C | Tasks completed | full sample | Post-treatment | main | ✓ |  |  |  | 0.220*** | 0.043 | *** | Table 7, col Log-linear model: Tasks, row Post*Treat |
+| T1 | T1 | C | Tasks completed | full sample | Post-treatment | robustness |  |  |  |  | 0.125* | 0.05 | * | Table 7, col Poisson: Tasks, row Post*Treat |
+| T1 | C |  | Pull code lines requested | full sample | Post-treatment | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat |
+| T1 | T1 | C | Pull code lines requested | full sample | Post-treatment | main | ✓ |  |  |  | 0.225*** | 0.051 | *** | Table 7, col Log-linear model: Pull code lines requested, row Post*Treat |
+| T1 | T1 | C | Pull code lines requested | full sample | Post-treatment | robustness |  |  |  |  | 0.162** | 0.044 | ** | Table 7, col Poisson: Pull code lines requested, row Post*Treat |
+| T1 | C |  | Commit code lines requested | full sample | Post-treatment | reference | ✓ |  |  |  |  |  |  | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat |
+| T1 | T1 | C | Commit code lines requested | full sample | Post-treatment | main | ✓ |  |  |  | 0.423*** | 0.043 | *** | Table 7, col Log-linear model: Commit code lines requested, row Post*Treat |
+| T1 | T1 | C | Commit code lines requested | full sample | Post-treatment | robustness |  |  |  |  | 0.186*** | 0.04 | *** | Table 7, col Poisson: Commit code lines requested, row Post*Treat |
+| T2 | C5 |  | Satisfaction with CodeFuse | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col All sample |
+| T2 | T7 | C5 | Satisfaction with CodeFuse | full sample |  | main | ✓ | 459 | 5.74 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col All sample |
+| T2 | C5 |  | Satisfaction with CodeFuse | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Senior programmers |
+| T2 | T7 | C5 | Satisfaction with CodeFuse | Senior programmers |  | main | ✓ | 265 | 5.72 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Senior programmers |
+| T2 | C5 |  | Satisfaction with CodeFuse | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Junior programmers |
+| T2 | T7 | C5 | Satisfaction with CodeFuse | Junior programmers |  | main | ✓ | 194 | 5.77 |  |  |  |  | Table 6, panel Panel A: Satisfaction with CodeFuse (1 7) 1, col Junior programmers |
+| T2 | C5 |  | Code directly contributed by CodeFuse | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample |
+| T2 | T7 | C5 | Code directly contributed by CodeFuse | full sample |  | main | ✓ | 283 | 17.83 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col All sample |
+| T2 | C5 |  | Code directly contributed by CodeFuse | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers |
+| T2 | T7 | C5 | Code directly contributed by CodeFuse | Senior programmers |  | main | ✓ | 139 | 16.91 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Senior programmers |
+| T2 | C5 |  | Code directly contributed by CodeFuse | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers |
+| T2 | T7 | C5 | Code directly contributed by CodeFuse | Junior programmers |  | main | ✓ | 144 | 18.71 |  |  |  |  | Table 6, panel Panel B: Code directly contributed by CodeFuse (%) 2, col Junior programmers |
+| T2 | C5 |  | Perceived usefulness - Assist with programming roadblocks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Assist with programming roadblocks |
+| T2 | T7 | C5 | Perceived usefulness - Assist with programming roadblocks | full sample |  | main | ✓ | 459 | 31.37 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Assist with programming roadblocks |
+| T2 | C5 |  | Perceived usefulness - Assist with programming roadblocks | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Assist with programming roadblocks |
+| T2 | T7 | C5 | Perceived usefulness - Assist with programming roadblocks | Senior programmers |  | main | ✓ | 265 | 31.32 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Assist with programming roadblocks |
+| T2 | C5 |  | Perceived usefulness - Assist with programming roadblocks | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Assist with programming roadblocks |
+| T2 | T7 | C5 | Perceived usefulness - Assist with programming roadblocks | Junior programmers |  | main | ✓ | 194 | 31.44 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Assist with programming roadblocks |
+| T2 | C5 |  | Perceived usefulness - Help read and understand code | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Help read and understand code |
+| T2 | T7 | C5 | Perceived usefulness - Help read and understand code | full sample |  | main | ✓ | 459 | 44.44 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Help read and understand code |
+| T2 | C5 |  | Perceived usefulness - Help read and understand code | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Help read and understand code |
+| T2 | T7 | C5 | Perceived usefulness - Help read and understand code | Senior programmers |  | main | ✓ | 265 | 40.38 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Help read and understand code |
+| T2 | C5 |  | Perceived usefulness - Help read and understand code | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Help read and understand code |
+| T2 | T7 | C5 | Perceived usefulness - Help read and understand code | Junior programmers |  | main | ✓ | 194 | 50.0 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Help read and understand code |
+| T2 | C5 |  | Perceived usefulness - Improve test coverage and code quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Improve test coverage and code quality |
+| T2 | T7 | C5 | Perceived usefulness - Improve test coverage and code quality | full sample |  | main | ✓ | 459 | 34.2 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Improve test coverage and code quality |
+| T2 | C5 |  | Perceived usefulness - Improve test coverage and code quality | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Improve test coverage and code quality |
+| T2 | T7 | C5 | Perceived usefulness - Improve test coverage and code quality | Senior programmers |  | main | ✓ | 265 | 31.7 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Improve test coverage and code quality |
+| T2 | C5 |  | Perceived usefulness - Improve test coverage and code quality | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Improve test coverage and code quality |
+| T2 | T7 | C5 | Perceived usefulness - Improve test coverage and code quality | Junior programmers |  | main | ✓ | 194 | 37.63 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Improve test coverage and code quality |
+| T2 | C5 |  | Perceived usefulness - Quickly identify and fix bugs | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Quickly identify and fix bugs |
+| T2 | T7 | C5 | Perceived usefulness - Quickly identify and fix bugs | full sample |  | main | ✓ | 459 | 22.22 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Quickly identify and fix bugs |
+| T2 | C5 |  | Perceived usefulness - Quickly identify and fix bugs | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Quickly identify and fix bugs |
+| T2 | T7 | C5 | Perceived usefulness - Quickly identify and fix bugs | Senior programmers |  | main | ✓ | 265 | 21.89 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Quickly identify and fix bugs |
+| T2 | C5 |  | Perceived usefulness - Quickly identify and fix bugs | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Quickly identify and fix bugs |
+| T2 | T7 | C5 | Perceived usefulness - Quickly identify and fix bugs | Junior programmers |  | main | ✓ | 194 | 22.68 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Quickly identify and fix bugs |
+| T2 | C5 |  | Perceived usefulness - Handle simple programming tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks |
+| T2 | T7 | C5 | Perceived usefulness - Handle simple programming tasks | full sample |  | main | ✓ | 459 | 56.21 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Handle simple programming tasks |
+| T2 | C5 |  | Perceived usefulness - Handle simple programming tasks | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks |
+| T2 | T7 | C5 | Perceived usefulness - Handle simple programming tasks | Senior programmers |  | main | ✓ | 265 | 57.74 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Handle simple programming tasks |
+| T2 | C5 |  | Perceived usefulness - Handle simple programming tasks | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
+| T2 | T7 | C5 | Perceived usefulness - Handle simple programming tasks | Junior programmers |  | main | ✓ | 194 | 54.12 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
+| T2 | C5 |  | Perceived usefulness - Support creative coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Support creative coding tasks |
+| T2 | T7 | C5 | Perceived usefulness - Support creative coding tasks | full sample |  | main | ✓ | 459 | 15.69 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col All sample, row Support creative coding tasks |
+| T2 | C5 |  | Perceived usefulness - Support creative coding tasks | Senior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Support creative coding tasks |
+| T2 | T7 | C5 | Perceived usefulness - Support creative coding tasks | Senior programmers |  | main | ✓ | 265 | 16.6 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Senior programmers, row Support creative coding tasks |
+| T2 | C5 |  | Perceived usefulness - Support creative coding tasks | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Support creative coding tasks |
+| T2 | T7 | C5 | Perceived usefulness - Support creative coding tasks | Junior programmers |  | main | ✓ | 194 | 14.43 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Support creative coding tasks |
 
-### Checks: 0 failing, 303 warnings
+### Checks: 4 failing, 375 warnings
 
+- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 2): "completing programming tasks"
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 2): "completing programming tasks"
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 0.167 does not appear in its quote
+- **fail** `tasks[0].results[32].stats:mean` number_not_in_quote: mean = 0.132 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 8533 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.103 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 9324 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 3350 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.181 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 3350 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.078 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 3350 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.181 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 3350 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 481763 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` n_not_in_quote: n_obs = 561320 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 481763 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 61.3 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 481763 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 481763 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 180.59 is on the cited page but not in the quote
 - **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 61.36 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 63.06 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 180.59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 63.06 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.00168 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 61.3 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 561320 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 61.36 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.00168 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.00149 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.00239 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.00149 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.00239 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 816710 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.00214 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.00317 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.00214 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.00317 is on the cited page but not in the quote
 - **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.00298 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.00447 is on the cited page but not in the quote
 - **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.00302 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.00298 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.00411 is on the cited page but not in the quote
 - **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.00447 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.00302 is on the cited page but not in the quote
 - **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.00411 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 541082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.00421 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 8911 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 7511 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 9611 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.051 is on the cited page but not in the quote
-- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 9548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[46].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 9807 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 9954 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.04 is on the cited page but not in the quote
-- **warn** `exhibits[Table 1].panels[3].header[1]` exhibit_column_unreferenced: column “A. Treatment group Obs” of Table 1 Change (b)-(a) is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[3].header[3]` exhibit_column_unreferenced: column “A. Treatment group Std. Dev.” of Table 1 Change (b)-(a) is never cited although the panel is in use
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.00421 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 8911 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 7511 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 9611 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:se` number_on_page_not_in_quote: se = 0.051 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 9548 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.044 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 9807 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 9954 is on the cited page but not in the quote
 - …

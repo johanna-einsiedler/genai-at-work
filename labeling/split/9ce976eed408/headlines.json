@@ -3,37 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "other",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "est_1",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "several claims, one numeric → prefer it → printed",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O1",
-   "measure": "Physician task load (PTL)",
-   "horizon": "Follow-up"
-  },
-  {
    "kind": "productivity_time",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 4,
-   "headline": "est_4",
+   "headline": "E3_main",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -57,8 +32,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 7,
-   "headline": "est_10",
+   "candidates": 9,
+   "headline": "E1_main",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -73,8 +48,8 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O7",
-   "measure": "PFI: overall burnout",
+   "outcome": "O1",
+   "measure": "Physician task load (PTL)",
    "horizon": "Follow-up"
   },
   {
@@ -82,8 +57,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C2",
-   "candidates": 9,
-   "headline": "est_14",
+   "candidates": 11,
+   "headline": "E13_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -93,14 +68,39 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, one numeric → prefer it → no chain",
-    "named": 0,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 11,
+    "in_tier": 11
    },
    "outcome": "O11",
-   "measure": "Proportion of generated summaries interacted with",
-   "horizon": "Month 1"
+   "measure": "Summaries interacted with",
+   "horizon": "month 1"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C2",
+   "candidates": 1,
+   "headline": "E32_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O24",
+   "measure": "Adverse patient safety events or near-misses",
+   "horizon": null
   },
   {
    "kind": "secondary_outcome",
@@ -108,7 +108,7 @@
    "arm": "T1",
    "vs_arm": "C2",
    "candidates": 5,
-   "headline": "est_23",
+   "headline": "E24_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -123,17 +123,17 @@
     "in_record": 0,
     "in_tier": 0
    },
-   "outcome": "O14",
-   "measure": "System usability scale (SUS)",
-   "horizon": null
+   "outcome": "O16",
+   "measure": "System Usability Scale (SUS)",
+   "horizon": "Follow-up"
   }
  ],
  "headlines": [
-  "est_1",
-  "est_4",
-  "est_10",
-  "est_14",
-  "est_23"
+  "E3_main",
+  "E1_main",
+  "E13_main",
+  "E32_main",
+  "E24_main"
  ],
  "excluded": [],
  "ai_alone_units": []

@@ -1,55 +1,37 @@
 {
  "record_id": "0127d35cdad2",
  "title": "When Influencers Delegate Replies: How Social AI Agents Shape User Engagement",
- "at": "2026-11-17 15:31",
+ "at": "2026-11-30 23:39",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 49858,
-  "output_tokens": 3987,
-  "thinking_tokens": 15365
+  "input_tokens": 36715,
+  "output_tokens": 2984,
+  "thinking_tokens": 8657
  },
- "cost": 0.33194,
+ "cost": 0.213122,
  "tasks": [
   {
    "quote": "To assess the impact of receiving an AI reply, we track both groups’ commenting behaviors on posts published by the same influencer throughout the observation window.",
    "page": 9,
    "task_id": "T1",
-   "name": "User Commenting Behavior Tracking",
-   "description": "Users who commented on an influencer's first-day post were tracked to count the number of posts from the same influencer they commented on each day.",
-   "sample": "Users commenting on influencers' first-day posts on Weibo",
+   "name": "User engagement with influencer posts",
+   "description": "Users who commented on an influencer's first-day post with the AI agent feature activated, tracked over time for their engagement.",
+   "sample": "Users who commented on influencers' first-day posts on Weibo",
    "check": "page"
   },
   {
-   "quote": "we conduct an influencer-level DID analysis comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts",
+   "quote": "we conduct an influencer-level DID analysis comparing content creation patterns between adopting influencers and a matched set of nonadopters",
    "page": 14,
    "task_id": "T2",
-   "name": "Influencer Content Creation Tracking",
-   "description": "Influencers' content creation patterns were compared between those who adopted the AI agent and a matched set of nonadopters.",
-   "sample": "Influencers on Weibo",
-   "check": "page"
-  },
-  {
-   "quote": "we identified 91 influencers who activated the feature in January–February 2025, well after the initial launch, and replicated our analysis for this later-adopting cohort.",
-   "page": 10,
-   "task_id": "T3",
-   "name": "User Commenting Behavior Tracking (Later-adopting cohort)",
-   "description": "Replication of the main analysis with influencers who activated the AI agent feature in January-February 2025.",
-   "sample": "Users commenting on later-adopting influencers' first-day posts",
-   "check": "table_cells"
-  },
-  {
-   "quote": "we analyzed posts published by the same influencers several months later (November–December 2024), when audiences had become familiar with AI replies.",
-   "page": 13,
-   "task_id": "T4",
-   "name": "User Commenting Behavior Tracking (Several months later)",
-   "description": "Analysis of posts published by the same influencers several months later to test if the engagement effect persists after novelty wears off.",
-   "sample": "Users commenting on influencers' posts several months later",
+   "name": "Influencer content creation",
+   "description": "Influencers who adopted the AI agent feature compared to matched nonadopters, tracked for their content creation productivity.",
+   "sample": "Top influencers on Weibo",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "while those who commented on the same post but never received an AI reply throughout the observation period serve as the control group.",
+   "quote": "treatment group, while those who commented on the same post but never received an AI reply throughout the observation period",
    "page": 9,
    "arm_id": "C",
    "task_ids": [
@@ -59,11 +41,12 @@
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on the first-day post but never received an AI reply",
+   "sample": "Users who commented on the same post but never received an AI reply",
    "n": 21407,
    "n_quote": "This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users.",
    "n_page": 9,
-   "check": "page",
+   "model_quote": "the control group consists of users who commented on the same post but never received an AI reply throughout the observation period",
+   "check": "snapped",
    "n_check": "page"
   },
   {
@@ -77,7 +60,7 @@
    "is_reference": false,
    "control_type": null,
    "treatment": "Received an AI reply from the influencer's social AI agent",
-   "sample": "Users who commented on the first-day post and received an AI reply",
+   "sample": "Users who commented on first-day posts and received an AI reply",
    "n": 1238,
    "n_quote": "This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users.",
    "n_page": 9,
@@ -92,10 +75,10 @@
    "task_ids": [
     "T2"
    ],
-   "label": "Non-adopting influencers",
+   "label": "Matched nonadopters",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Did not adopt the AI agent",
+   "treatment": "Did not adopt the AI agent feature",
    "sample": "Matched set of nonadopting influencers",
    "n": null,
    "n_quote": null,
@@ -103,8 +86,8 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters",
-   "page": 14,
+   "quote": "adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies",
+   "page": 15,
    "arm_id": "T2",
    "task_ids": [
     "T2"
@@ -112,76 +95,8 @@
    "label": "Adopting influencers",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Adopted the AI agent",
-   "sample": "Influencers who adopted the AI agent",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect",
-   "page": 11,
-   "arm_id": "C3",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "Control users (later cohort)",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on later-adopting influencers' first-day posts but never received an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect",
-   "page": 11,
-   "arm_id": "T3",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "Treated users (later cohort)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Received an AI reply",
-   "sample": "Users who commented on later-adopting influencers' first-day posts and received an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency (Table I.2 in the Online Appendix)",
-   "page": 13,
-   "arm_id": "C4",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Control users (later posts)",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on later posts but did not receive an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency",
-   "page": 13,
-   "arm_id": "T4",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Treated users (later posts)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Received an AI reply",
-   "sample": "Users who received AI replies on later posts",
+   "treatment": "Adopted the AI agent feature",
+   "sample": "Influencers who activated the AI agent feature",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -192,7 +107,7 @@
   {
    "quote": "Our outcome variable, CommentedPosts, captures user commenting behavior, measured by the daily number of posts from an influencer that a user comments on.",
    "page": 9,
-   "outcome_id": "O_CommentedPosts",
+   "outcome_id": "O_commented_posts",
    "measure": "CommentedPosts",
    "unit": "posts per day",
    "direction": "up",
@@ -201,66 +116,66 @@
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts, which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
+   "quote": "Using this classification, we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts",
    "page": 14,
-   "outcome_id": "O_CommentedSponsoredPosts",
+   "outcome_id": "O_sponsored_posts",
    "measure": "CommentedSponsoredPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of sponsored posts a user comments on each day",
+   "how_measured": "capture the number of sponsored posts a user comments on",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts, which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
+   "quote": "which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
    "page": 14,
-   "outcome_id": "O_CommentedNonSponsoredPosts",
+   "outcome_id": "O_nonsponsored_posts",
    "measure": "CommentedNonSponsoredPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of nonsponsored posts a user comments on each day",
+   "how_measured": "capture the number of nonsponsored posts a user comments on",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct the variable RepostedPosts, capturing the number of posts a user reposts from the influencer each day",
+   "quote": "the variable RepostedPosts, capturing the number of posts a user reposts from the influencer each day",
    "page": 14,
-   "outcome_id": "O_RepostedPosts",
+   "outcome_id": "O_reposted_posts",
    "measure": "RepostedPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of posts a user reposts from the influencer each day",
+   "how_measured": "capturing the number of posts a user reposts from the influencer each day",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts",
    "page": 14,
-   "outcome_id": "O_OriginalPosts",
+   "outcome_id": "O_original_posts",
    "measure": "Original posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of original posts produced by the influencer",
+   "how_measured": "number of original posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -270,13 +185,13 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts",
+   "quote": "(b) video posts, and (c) promotional posts they produced.",
    "page": 14,
-   "outcome_id": "O_VideoPosts",
+   "outcome_id": "O_video_posts",
    "measure": "Video posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of video posts produced by the influencer",
+   "how_measured": "number of video posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -286,47 +201,31 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts",
-   "page": 14,
-   "outcome_id": "O_PromotionalPosts",
+   "quote": "reflected in higher frequencies of all three post types.",
+   "page": 15,
+   "outcome_id": "O_promotional_posts",
    "measure": "Promotional posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of promotional posts produced by the influencer",
+   "how_measured": "number of promotional posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "we transform our outcome into a binary variable, and find that receiving an AI reply significantly increases commenting likelihood as well",
-   "page": 10,
-   "outcome_id": "O_CommentingLikelihood",
-   "measure": "Commenting likelihood",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "binary variable indicating whether the user commented",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
    "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 2 presents the estimation results. Columns (1) and (2) report findings based on the full sample",
+   "quote": "Table 2 presents the estimation results.",
    "page": 9,
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
+   "outcome_id": "O_commented_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -334,182 +233,125 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts.",
    "check": "page"
   },
   {
-   "quote": "Table 4 presents the results when replacing AIReply with AIReplyContentRelevance and AIReplyStyleAlignment in model (1).",
-   "page": 11,
-   "estimand_id": "E2",
+   "quote": "first, receiving an AI reply has a more pronounced positive effect on engagement for fans",
+   "page": 13,
+   "estimand_id": "E_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply content relevance",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply content relevance.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Table 4 presents the results when replacing AIReply with AIReplyContentRelevance and AIReplyStyleAlignment in model (1).",
-   "page": 11,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply style alignment",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply style alignment.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "We replace AIReply with AIReplyLatency in model (1) and include a squared term of AIReplyLatency to capture potential nonlinearity. As shown in Table 4",
-   "page": 11,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply latency",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply latency.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Table 5 presents results from the full sample... receiving an AI reply has a more pronounced positive effect on engagement for fans",
-   "page": 12,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "loyal fans vs. non-loyal fans",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "loyal fan vs non-fan",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for loyal fans vs. non-loyal fans.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for loyal fan vs non-fan.",
+   "check": "page"
   },
   {
-   "quote": "Table 5 presents results from the full sample... the effect diminishes for commercialized influencers",
-   "page": 12,
-   "estimand_id": "E6",
+   "quote": "Second, the effect diminishes for commercialized influencers, as users may interpret AI replies from these accounts as a commercial strategy",
+   "page": 13,
+   "estimand_id": "E_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "commercialized vs. non-commercialized influencers",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "commercialized vs non-commercialized influencer",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for commercialized vs. non-commercialized influencers.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for commercialized vs non-commercialized influencer.",
+   "check": "page"
   },
   {
-   "quote": "Table 5 presents results from the full sample... receiving an AI reply has a weaker effect for technology influencers compared with nontechnology influencers",
-   "page": 12,
-   "estimand_id": "E7",
+   "quote": "Third, receiving an AI reply has a weaker effect for technology influencers compared with nontechnology influencers",
+   "page": 13,
+   "estimand_id": "E_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "tech vs. non-tech influencers",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "technology vs non-technology influencer",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for tech vs. non-tech influencers.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for technology vs non-technology influencer.",
+   "check": "page"
   },
   {
    "quote": "The negative coefficient of the interaction term AIReply × InfluencerPrevReplyRate indicates that the treatment effect is stronger when influencers have low previous reply rates",
    "page": 13,
-   "estimand_id": "E8",
+   "estimand_id": "E_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "variation in influencer prior reply rate",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "high vs low influencer previous reply rate",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for variation in influencer prior reply rate.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for high vs low influencer previous reply rate.",
    "check": "page"
   },
   {
-   "quote": "In addition, the coefficient of AIReply × InfluencerReplied is also negative. When influencer-authored replies are present in the focal post’s comments, AI replies’ engagement boosting effect weakens",
+   "quote": "In addition, the coefficient of AIReply × InfluencerReplied is also negative.",
    "page": 13,
-   "estimand_id": "E9",
+   "estimand_id": "E_6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "influencer replied vs. did not reply in focal post",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "influencer personally replied vs did not reply in focal post",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for influencer replied vs. did not reply in focal post.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for influencer personally replied vs did not reply in focal post.",
    "check": "page"
   },
   {
-   "quote": "Results in column (6) of Table 5 also show that AI reply effectiveness weakens as AI replies become more prevalent in the focal post’s comment section",
+   "quote": "Results in column (6) of Table 5 also show that AI reply effectiveness weakens as AI replies become more prevalent",
    "page": 13,
-   "estimand_id": "E10",
+   "estimand_id": "E_7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "variation in AI reply prevalence",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "high vs low AI reply prevalence",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for variation in AI reply prevalence.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for high vs low AI reply prevalence.",
    "check": "page"
   },
   {
    "quote": "Results in Table 6 show that the coefficients of AIReply are positive and statistically significant for both types of content",
    "page": 14,
-   "estimand_id": "E11",
+   "estimand_id": "E_8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedSponsoredPosts",
+   "outcome_id": "O_sponsored_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -517,17 +359,17 @@
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedSponsoredPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedSponsoredPosts.",
    "check": "page"
   },
   {
-   "quote": "Results in Table 6 show that the coefficients of AIReply are positive and statistically significant for both types of content",
+   "quote": "suggesting that receiving an AI reply boosts user engagement with influencer posts regardless of sponsorship",
    "page": 14,
-   "estimand_id": "E12",
+   "estimand_id": "E_9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedNonSponsoredPosts",
+   "outcome_id": "O_nonsponsored_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -535,17 +377,17 @@
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedNonSponsoredPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedNonSponsoredPosts.",
    "check": "page"
   },
   {
-   "quote": "As shown in Table 7, the coefficients on AIReply are positive and statistically significant across all specifications.",
+   "quote": "As shown in Table 7 , the coefficients on AIReply are positive and statistically significant across all specifications.",
    "page": 14,
-   "estimand_id": "E13",
+   "estimand_id": "E_10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_RepostedPosts",
+   "outcome_id": "O_reposted_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -553,17 +395,17 @@
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on RepostedPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on RepostedPosts.",
    "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
    "page": 15,
-   "estimand_id": "E14",
+   "estimand_id": "E_11",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_OriginalPosts",
+   "outcome_id": "O_original_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -571,18 +413,17 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Original posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Original posts.",
+   "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "demonstrating the additional value of AI agent adoption.",
    "page": 15,
-   "estimand_id": "E15",
+   "estimand_id": "E_12",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_VideoPosts",
+   "outcome_id": "O_video_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -590,18 +431,17 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Video posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Video posts.",
+   "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "adopting the AI agent significantly increases influencers’ content productivity",
    "page": 15,
-   "estimand_id": "E16",
+   "estimand_id": "E_13",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_PromotionalPosts",
+   "outcome_id": "O_promotional_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -609,113 +449,16 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Promotional posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
-  },
-  {
-   "quote": "we transform our outcome into a binary variable, and find that receiving an AI reply significantly increases commenting likelihood as well",
-   "page": 10,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentingLikelihood",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on Commenting likelihood, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect of receiving an AI reply on subsequent engagement",
-   "page": 11,
-   "estimand_id": "E18",
-   "task_id": "T3",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking (Later-adopting cohort), Treated users (later cohort) versus Control users (later cohort) on CommentedPosts, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "we conduct a subsample analysis focusing exclusively on posts where no human replies from influencers are present. Table E.7 in the Online Appendix shows that receiving an AI reply significantly increases user commenting behavior",
-   "page": 11,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "posts without human replies",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for posts without human replies.",
-   "check": "page"
-  },
-  {
-   "quote": "we examined whether users who received a second AI reply from the same influencer still demonstrated increased engagement with the focal influencers.",
-   "page": 13,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "users receiving a second AI reply",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for users receiving a second AI reply.",
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency",
-   "page": 13,
-   "estimand_id": "E21",
-   "task_id": "T4",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking (Several months later), Treated users (later posts) versus Control users (later posts) on CommentedPosts, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "we also conducted subsample analyses comparing treatment effects based on whether the influencer’s human replies precede AI replies.",
-   "page": 13,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "AI reply preceded vs. followed human reply",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for AI reply preceded vs. followed human reply.",
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Promotional posts.",
    "check": "page"
   }
  ],
  "estimates": [
   {
    "estimate_id": "E1_1",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "supporting",
-   "why_role": "Specification without user controls.",
+   "why_role": "Full sample estimate without user controls.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -723,9 +466,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "Full sample, without user controls",
+   "specification": "TWFE, full sample without user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -733,7 +476,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.1074***",
    "effect_value": 0.1074,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0207,
    "ci_low": null,
@@ -747,17 +490,26 @@
    "cell_as_printed": "0.1074***",
    "se_cell_as_printed": "(0.0207)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.1074***",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E1_2",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "main",
-   "why_role": "Referred to as the main magnitude in the text.",
+   "why_role": "The full-sample estimate with the paper's preferred controls, quoted in the text.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -765,9 +517,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, full sample with user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -775,7 +527,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.1046***",
    "effect_value": 0.1046,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0206,
    "ci_low": null,
@@ -789,18 +541,27 @@
    "cell_as_printed": "0.1046***",
    "se_cell_as_printed": "(0.0206)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.1074*** | 0.1046***",
    "page": 9,
-   "text_quote": "In terms of magnitude, based on the full sample estimation, treated users comment on approximately 0.1 more posts per day compared with control users, which translates to a 41% increase relative to the baseline average of 0.255 posts commented per day in the pretreatment period.",
+   "text_quote": "treated users comment on approximately 0.1 more posts per day compared with control users",
    "text_page": 10,
    "check": "page",
-   "text_check": "page"
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E1_3",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
+   "why_role": "Alternative matching sample (PSM) without user controls.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -808,9 +569,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "PSM matched sample, without user controls",
+   "specification": "TWFE on PSM sample, without user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -818,7 +579,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0982***",
    "effect_value": 0.0982,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0236,
    "ci_low": null,
@@ -832,17 +593,26 @@
    "cell_as_printed": "0.0982***",
    "se_cell_as_printed": "(0.0236)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982***",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E1_4",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check with user controls.",
+   "why_role": "Alternative matching sample (PSM) with user controls.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -850,9 +620,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "PSM matched sample, with user controls",
+   "specification": "TWFE on PSM sample, with user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -860,7 +630,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0962***",
    "effect_value": 0.0962,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0234,
    "ci_low": null,
@@ -874,17 +644,26 @@
    "cell_as_printed": "0.0962***",
    "se_cell_as_printed": "(0.0234)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962***",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E1_5",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
+   "why_role": "Alternative matching sample (CEM) without user controls.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -892,9 +671,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "CEM matched sample, without user controls",
+   "specification": "TWFE on CEM sample, without user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -902,7 +681,7 @@
    "n_obs": 88040,
    "effect_reported": "0.1630***",
    "effect_value": 0.163,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0329,
    "ci_low": null,
@@ -916,17 +695,26 @@
    "cell_as_printed": "0.1630***",
    "se_cell_as_printed": "(0.0329)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630***",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E1_6",
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check with user controls.",
+   "why_role": "Alternative matching sample (CEM) with user controls.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
@@ -934,9 +722,9 @@
     "row": "AIReply",
     "page": 9
    },
-   "specification": "CEM matched sample, with user controls",
+   "specification": "TWFE on CEM sample, with user controls",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.255,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -944,7 +732,7 @@
    "n_obs": 88040,
    "effect_reported": "0.1598***",
    "effect_value": 0.1598,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0325,
    "ci_low": null,
@@ -958,395 +746,77 @@
    "cell_as_printed": "0.1598***",
    "se_cell_as_printed": "(0.0325)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "AIReply | 0.1074*** | 0.1046*** | 0.0982*** | 0.0962*** | 0.1630*** | 0.1598***",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E1_7",
+   "estimand_id": "E_1",
+   "role": "supporting",
+   "why_role": "Relative change stated alongside the main raw difference in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": 0.255,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "41%",
+   "effect_value": 41,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "baseline average of 0.255 posts commented per day in the pretreatment period",
+   "mean_ref_page": 10,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "which translates to a 41% increase relative to the baseline average",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
    "estimate_id": "E2_1",
-   "estimand_id": "E2",
+   "estimand_id": "E_2",
    "role": "main",
-   "why_role": "Full sample estimate preferred by the authors.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(1)",
-    "row": "AIReplyContentRelevance",
-    "page": 11
-   },
-   "specification": "Full sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1403990,
-   "effect_reported": "0.1735***",
-   "effect_value": 0.1735,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.0332,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.1735***",
-   "se_cell_as_printed": "(0.0332)",
-   "sign_as_printed": null,
-   "quote": "AIReplyContentRelevance | 0.1735*** |  |  | 0.1720*** |  |  | 0.2259*** |  |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E2_2",
-   "estimand_id": "E2",
-   "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(4)",
-    "row": "AIReplyContentRelevance",
-    "page": 11
-   },
-   "specification": "PSM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 199950,
-   "effect_reported": "0.1720***",
-   "effect_value": 0.172,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.0388,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.1720***",
-   "se_cell_as_printed": "(0.0388)",
-   "sign_as_printed": null,
-   "quote": "AIReplyContentRelevance | 0.1735*** |  |  | 0.1720*** |  |  | 0.2259*** |  |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E2_3",
-   "estimand_id": "E2",
-   "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(7)",
-    "row": "AIReplyContentRelevance",
-    "page": 11
-   },
-   "specification": "CEM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 88040,
-   "effect_reported": "0.2259***",
-   "effect_value": 0.2259,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.0488,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.2259***",
-   "se_cell_as_printed": "(0.0488)",
-   "sign_as_printed": null,
-   "quote": "AIReplyContentRelevance | 0.1735*** |  |  | 0.1720*** |  |  | 0.2259*** |  |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E3_1",
-   "estimand_id": "E3",
-   "role": "main",
-   "why_role": "Full sample estimate preferred by the authors.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(2)",
-    "row": "AIReplyStyleAlignment",
-    "page": 11
-   },
-   "specification": "Full sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1403990,
-   "effect_reported": "0.2797***",
-   "effect_value": 0.2797,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.0711,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.2797***",
-   "se_cell_as_printed": "(0.0711)",
-   "sign_as_printed": null,
-   "quote": "AIReplyStyleAlignment |  | 0.2797*** |  |  | 0.2486*** |  |  | 0.3144*** |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E3_2",
-   "estimand_id": "E3",
-   "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(5)",
-    "row": "AIReplyStyleAlignment",
-    "page": 11
-   },
-   "specification": "PSM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 199950,
-   "effect_reported": "0.2486***",
-   "effect_value": 0.2486,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.077,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.2486***",
-   "se_cell_as_printed": "(0.0770)",
-   "sign_as_printed": null,
-   "quote": "AIReplyStyleAlignment |  | 0.2797*** |  |  | 0.2486*** |  |  | 0.3144*** |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E3_3",
-   "estimand_id": "E3",
-   "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(8)",
-    "row": "AIReplyStyleAlignment",
-    "page": 11
-   },
-   "specification": "CEM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 88040,
-   "effect_reported": "0.3144***",
-   "effect_value": 0.3144,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.0751,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.3144***",
-   "se_cell_as_printed": "(0.0751)",
-   "sign_as_printed": null,
-   "quote": "AIReplyStyleAlignment |  | 0.2797*** |  |  | 0.2486*** |  |  | 0.3144*** |  |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E4_1",
-   "estimand_id": "E4",
-   "role": "main",
-   "why_role": "Full sample estimate preferred by the authors.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(3)",
-    "row": "AIReplyLatency",
-    "page": 11
-   },
-   "specification": "Full sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 1403990,
-   "effect_reported": "0.6505***",
-   "effect_value": 0.6505,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.2407,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.01",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.6505***",
-   "se_cell_as_printed": "(0.2407)",
-   "sign_as_printed": null,
-   "quote": "AIReplyLatency |  |  | 0.6505*** |  |  | 0.6953** |  |  | 0.8639** |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E4_2",
-   "estimand_id": "E4",
-   "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(6)",
-    "row": "AIReplyLatency",
-    "page": 11
-   },
-   "specification": "PSM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 199950,
-   "effect_reported": "0.6953**",
-   "effect_value": 0.6953,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.2808,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.05",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.6953**",
-   "se_cell_as_printed": "(0.2808)",
-   "sign_as_printed": null,
-   "quote": "AIReplyLatency |  |  | 0.6505*** |  |  | 0.6953** |  |  | 0.8639** |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E4_3",
-   "estimand_id": "E4",
-   "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "(9)",
-    "row": "AIReplyLatency",
-    "page": 11
-   },
-   "specification": "CEM matched sample, with user controls",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 88040,
-   "effect_reported": "0.8639**",
-   "effect_value": 0.8639,
-   "effect_type": "regression_coefficient",
-   "effect_units": "posts per day",
-   "se": 0.4008,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<0.05",
-   "statistic": null,
-   "cluster_level": "user",
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.8639**",
-   "se_cell_as_printed": "(0.4008)",
-   "sign_as_printed": null,
-   "quote": "AIReplyLatency |  |  | 0.6505*** |  |  | 0.6953** |  |  | 0.8639** |",
-   "page": 11,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "E5_1",
-   "estimand_id": "E5",
-   "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1354,7 +824,7 @@
     "row": "AIReply × UserIsFan",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with UserIsFan",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1377,18 +847,27 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.0988***",
    "se_cell_as_printed": "(0.0379)",
-   "sign_as_printed": null,
-   "quote": "AIReply × UserIsFan | 0.0988*** |  |  |  |  |  |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "loyalty of fan vs non-fan subgroup difference",
+   "placement_page": 12,
+   "quote": "AIReply × UserIsFan | 0.0988***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "not_found"
   },
   {
-   "estimate_id": "E6_1",
-   "estimand_id": "E6",
+   "estimate_id": "E3_1",
+   "estimand_id": "E_3",
    "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1396,7 +875,7 @@
     "row": "AIReply × InfluencerCommercialized",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with InfluencerCommercialized",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1419,18 +898,27 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.1320***",
    "se_cell_as_printed": "(0.0476)",
-   "sign_as_printed": null,
-   "quote": "AIReply × InfluencerCommercialized |  | 0.1320*** |  |  |  |  |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "commercialized vs non-commercialized influencer",
+   "placement_page": 12,
+   "quote": "AIReply × InfluencerCommercialized |  | 0.1320***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "not_found"
   },
   {
-   "estimate_id": "E7_1",
-   "estimand_id": "E7",
+   "estimate_id": "E4_1",
+   "estimand_id": "E_4",
    "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1438,7 +926,7 @@
     "row": "AIReply × TechInfluencer",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with TechInfluencer",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1461,18 +949,28 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.2133***",
    "se_cell_as_printed": "(0.0410)",
-   "sign_as_printed": null,
-   "quote": "AIReply × TechInfluencer |  |  | 0.2133*** |  |  |  |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "nontechnol ogy influencers",
+   "placement_page": 13,
+   "quote": "AIReply × TechInfluencer |  |  | 0.2133***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "model_placement_quote": "technology vs non-technology influencer",
+   "placement_check": "snapped"
   },
   {
-   "estimate_id": "E8_1",
-   "estimand_id": "E8",
+   "estimate_id": "E5_1",
+   "estimand_id": "E_5",
    "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1480,7 +978,7 @@
     "row": "AIReply × InfluencerPrevReplyRate",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with InfluencerPrevReplyRate",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1503,18 +1001,27 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.2503***",
    "se_cell_as_printed": "(0.0859)",
-   "sign_as_printed": null,
-   "quote": "AIReply × InfluencerPrevReplyRate |  |  |  | 0.2503*** |  |  |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "influencer previous reply rate interaction",
+   "placement_page": 12,
+   "quote": "AIReply × InfluencerPrevReplyRate |  |  |  | 0.2503***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "not_found"
   },
   {
-   "estimate_id": "E9_1",
-   "estimand_id": "E9",
+   "estimate_id": "E6_1",
+   "estimand_id": "E_6",
    "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1522,7 +1029,7 @@
     "row": "AIReply × InfluencerReplied",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with InfluencerReplied",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1545,18 +1052,28 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.1553***",
    "se_cell_as_printed": "(0.0441)",
-   "sign_as_printed": null,
-   "quote": "AIReply × InfluencerReplied |  |  |  |  | 0.1553*** |  |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "influ encer personally replied in the focal post",
+   "placement_page": 12,
+   "quote": "AIReply × InfluencerReplied |  |  |  |  | 0.1553***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "model_placement_quote": "influencer personally replied vs did not reply in focal post",
+   "placement_check": "snapped"
   },
   {
-   "estimate_id": "E10_1",
-   "estimand_id": "E10",
+   "estimate_id": "E7_1",
+   "estimand_id": "E_7",
    "role": "main",
-   "why_role": "Main interaction contrast reported in the table.",
+   "why_role": "Main interaction specification.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1564,7 +1081,7 @@
     "row": "AIReply × AIReplyPrevalence",
     "page": 12
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE, interaction with AIReplyPrevalence",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1587,18 +1104,27 @@
    "effect_type_proposed": null,
    "cell_as_printed": "0.0004***",
    "se_cell_as_printed": "(0.0000)",
-   "sign_as_printed": null,
-   "quote": "AIReply × AIReplyPrevalence |  |  |  |  |  | 0.0004*** |",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "prevalence of AI reply in focal post interaction",
+   "placement_page": 12,
+   "quote": "AIReply × AIReplyPrevalence |  |  |  |  |  | 0.0004***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "not_found"
   },
   {
-   "estimate_id": "E11_1",
-   "estimand_id": "E11",
+   "estimate_id": "E8_1",
+   "estimand_id": "E_8",
    "role": "main",
-   "why_role": "Full sample estimate preferred by the authors.",
+   "why_role": "Full sample estimate for sponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1606,7 +1132,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE on sponsored posts, full sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1616,7 +1142,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.0461***",
    "effect_value": 0.0461,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0101,
    "ci_low": null,
@@ -1630,17 +1156,25 @@
    "cell_as_printed": "0.0461***",
    "se_cell_as_printed": "(0.0101)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E11_2",
-   "estimand_id": "E11",
+   "estimate_id": "E8_2",
+   "estimand_id": "E_8",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
+   "why_role": "Alternative matching sample (PSM) for sponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1648,7 +1182,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "PSM matched sample, with user controls",
+   "specification": "TWFE on sponsored posts, PSM sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1658,7 +1192,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0386***",
    "effect_value": 0.0386,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0116,
    "ci_low": null,
@@ -1672,17 +1206,25 @@
    "cell_as_printed": "0.0386***",
    "se_cell_as_printed": "(0.0116)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461*** | 0.0386***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E11_3",
-   "estimand_id": "E11",
+   "estimate_id": "E8_3",
+   "estimand_id": "E_8",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
+   "why_role": "Alternative matching sample (CEM) for sponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1690,7 +1232,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "CEM matched sample, with user controls",
+   "specification": "TWFE on sponsored posts, CEM sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1700,7 +1242,7 @@
    "n_obs": 88040,
    "effect_reported": "0.0747***",
    "effect_value": 0.0747,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0142,
    "ci_low": null,
@@ -1714,17 +1256,25 @@
    "cell_as_printed": "0.0747***",
    "se_cell_as_printed": "(0.0142)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E12_1",
-   "estimand_id": "E12",
+   "estimate_id": "E9_1",
+   "estimand_id": "E_9",
    "role": "main",
-   "why_role": "Full sample estimate preferred by the authors.",
+   "why_role": "Full sample estimate for nonsponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1732,7 +1282,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE on nonsponsored posts, full sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1742,7 +1292,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.0585***",
    "effect_value": 0.0585,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0129,
    "ci_low": null,
@@ -1756,17 +1306,25 @@
    "cell_as_printed": "0.0585***",
    "se_cell_as_printed": "(0.0129)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E12_2",
-   "estimand_id": "E12",
+   "estimate_id": "E9_2",
+   "estimand_id": "E_9",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
+   "why_role": "Alternative matching sample (PSM) for nonsponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1774,7 +1332,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "PSM matched sample, with user controls",
+   "specification": "TWFE on nonsponsored posts, PSM sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1784,7 +1342,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0576***",
    "effect_value": 0.0576,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0144,
    "ci_low": null,
@@ -1798,17 +1356,25 @@
    "cell_as_printed": "0.0576***",
    "se_cell_as_printed": "(0.0144)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E12_3",
-   "estimand_id": "E12",
+   "estimate_id": "E9_3",
+   "estimand_id": "E_9",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
+   "why_role": "Alternative matching sample (CEM) for nonsponsored posts.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1816,7 +1382,7 @@
     "row": "AIReply",
     "page": 14
    },
-   "specification": "CEM matched sample, with user controls",
+   "specification": "TWFE on nonsponsored posts, CEM sample",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1826,7 +1392,7 @@
    "n_obs": 88040,
    "effect_reported": "0.0850***",
    "effect_value": 0.085,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0214,
    "ci_low": null,
@@ -1840,17 +1406,25 @@
    "cell_as_printed": "0.0850***",
    "se_cell_as_printed": "(0.0214)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0461*** | 0.0386*** | 0.0747*** | 0.0585*** | 0.0576*** | 0.0850***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E13_1",
-   "estimand_id": "E13",
-   "role": "supporting",
-   "why_role": "Specification presented alongside main.",
+   "estimate_id": "E10_1",
+   "estimand_id": "E_10",
+   "role": "main",
+   "why_role": "Full sample estimate for reposts.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -1858,9 +1432,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE on reposted posts, full sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1868,7 +1442,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.0438***",
    "effect_value": 0.0438,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0144,
    "ci_low": null,
@@ -1882,17 +1456,27 @@
    "cell_as_printed": "0.0438***",
    "se_cell_as_printed": "(0.0144)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438***",
    "page": 15,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
+   "text_quote": "Users who receive an AI reply repost approximately 0.04 more posts per day",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E13_2",
-   "estimand_id": "E13",
-   "role": "main",
-   "why_role": "Referred to as the main magnitude in the text.",
+   "estimate_id": "E10_2",
+   "estimand_id": "E_10",
+   "role": "supporting",
+   "why_role": "Full sample estimate for reposts with different controls.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -1900,9 +1484,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "Full sample, with user controls",
+   "specification": "TWFE on reposted posts, full sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1910,7 +1494,7 @@
    "n_obs": 1403990,
    "effect_reported": "0.0403***",
    "effect_value": 0.0403,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0141,
    "ci_low": null,
@@ -1924,18 +1508,26 @@
    "cell_as_printed": "0.0403***",
    "se_cell_as_printed": "(0.0141)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438*** | 0.0403***",
    "page": 15,
-   "text_quote": "Users who receive an AI reply repost approximately 0.04 more posts per day—an increase of 43% from the pretreatment average of 0.09 posts.",
-   "text_page": 14,
+   "text_quote": null,
+   "text_page": null,
    "check": "page",
-   "text_check": "page"
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E13_3",
-   "estimand_id": "E13",
+   "estimate_id": "E10_3",
+   "estimand_id": "E_10",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
+   "why_role": "Alternative matching sample (PSM).",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -1943,9 +1535,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "PSM matched sample, with user controls",
+   "specification": "TWFE on reposted posts, PSM sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1953,7 +1545,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0444***",
    "effect_value": 0.0444,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.015,
    "ci_low": null,
@@ -1967,17 +1559,26 @@
    "cell_as_printed": "0.0444***",
    "se_cell_as_printed": "(0.0150)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E13_4",
-   "estimand_id": "E13",
+   "estimate_id": "E10_4",
+   "estimand_id": "E_10",
    "role": "robustness",
-   "why_role": "Matched sample (PSM) check.",
+   "why_role": "Alternative matching sample (PSM).",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -1985,9 +1586,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "PSM matched sample, with user controls",
+   "specification": "TWFE on reposted posts, PSM sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1995,7 +1596,7 @@
    "n_obs": 199950,
    "effect_reported": "0.0420***",
    "effect_value": 0.042,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0147,
    "ci_low": null,
@@ -2009,17 +1610,26 @@
    "cell_as_printed": "0.0420***",
    "se_cell_as_printed": "(0.0147)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E13_5",
-   "estimand_id": "E13",
+   "estimate_id": "E10_5",
+   "estimand_id": "E_10",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
+   "why_role": "Alternative matching sample (CEM).",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -2027,9 +1637,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "CEM matched sample, with user controls",
+   "specification": "TWFE on reposted posts, CEM sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -2037,7 +1647,7 @@
    "n_obs": 88040,
    "effect_reported": "0.0693***",
    "effect_value": 0.0693,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0192,
    "ci_low": null,
@@ -2051,17 +1661,26 @@
    "cell_as_printed": "0.0693***",
    "se_cell_as_printed": "(0.0192)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E13_6",
-   "estimand_id": "E13",
+   "estimate_id": "E10_6",
+   "estimand_id": "E_10",
    "role": "robustness",
-   "why_role": "Matched sample (CEM) check.",
+   "why_role": "Alternative matching sample (CEM).",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -2069,9 +1688,9 @@
     "row": "AIReply",
     "page": 15
    },
-   "specification": "CEM matched sample, with user controls",
+   "specification": "TWFE on reposted posts, CEM sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 0.09,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -2079,7 +1698,7 @@
    "n_obs": 88040,
    "effect_reported": "0.0646***",
    "effect_value": 0.0646,
-   "effect_type": "regression_coefficient",
+   "effect_type": "difference_in_differences",
    "effect_units": "posts per day",
    "se": 0.0185,
    "ci_low": null,
@@ -2093,17 +1712,77 @@
    "cell_as_printed": "0.0646***",
    "se_cell_as_printed": "(0.0185)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646*** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIReply | 0.0438*** | 0.0403*** | 0.0444*** | 0.0420*** | 0.0693*** | 0.0646***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "E14_1",
-   "estimand_id": "E14",
+   "estimate_id": "E10_7",
+   "estimand_id": "E_10",
+   "role": "supporting",
+   "why_role": "Relative change stated alongside the main raw difference in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": 0.09,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "43%",
+   "effect_value": 43,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "pretreatment average of 0.09 posts",
+   "mean_ref_page": 14,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "an increase of 43% from the pretreatment average",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E11_1",
+   "estimand_id": "E_11",
    "role": "main",
-   "why_role": "First robust DID estimator presented.",
+   "why_role": "Preferred estimator (SUNAB) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2111,7 +1790,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "SUNAB estimator",
+   "specification": "SUNAB estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2122,7 +1801,7 @@
    "effect_reported": "1.3369***",
    "effect_value": 1.3369,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.5097,
    "ci_low": null,
    "ci_high": null,
@@ -2130,22 +1809,30 @@
    "p_reported": "<0.01",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "1.3369***",
    "se_cell_as_printed": "(0.5097)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E14_2",
-   "estimand_id": "E14",
-   "role": "supporting",
-   "why_role": "Alternative robust DID estimator.",
+   "estimate_id": "E11_2",
+   "estimand_id": "E_11",
+   "role": "robustness",
+   "why_role": "Alternative estimator (CSDID) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2153,7 +1840,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "CSDID estimator",
+   "specification": "CSDID estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2164,7 +1851,7 @@
    "effect_reported": "1.3369***",
    "effect_value": 1.3369,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.5309,
    "ci_low": null,
    "ci_high": null,
@@ -2172,22 +1859,30 @@
    "p_reported": "<0.01",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "1.3369***",
    "se_cell_as_printed": "(0.5309)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369*** | 1.3369***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E15_1",
-   "estimand_id": "E15",
+   "estimate_id": "E12_1",
+   "estimand_id": "E_12",
    "role": "main",
-   "why_role": "First robust DID estimator presented.",
+   "why_role": "Preferred estimator (SUNAB) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2195,7 +1890,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "SUNAB estimator",
+   "specification": "SUNAB estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2206,7 +1901,7 @@
    "effect_reported": "0.6686***",
    "effect_value": 0.6686,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.2528,
    "ci_low": null,
    "ci_high": null,
@@ -2214,22 +1909,30 @@
    "p_reported": "<0.01",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.6686***",
    "se_cell_as_printed": "(0.2528)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E15_2",
-   "estimand_id": "E15",
-   "role": "supporting",
-   "why_role": "Alternative robust DID estimator.",
+   "estimate_id": "E12_2",
+   "estimand_id": "E_12",
+   "role": "robustness",
+   "why_role": "Alternative estimator (CSDID) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2237,7 +1940,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "CSDID estimator",
+   "specification": "CSDID estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2248,7 +1951,7 @@
    "effect_reported": "0.6686***",
    "effect_value": 0.6686,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.2572,
    "ci_low": null,
    "ci_high": null,
@@ -2256,22 +1959,30 @@
    "p_reported": "<0.01",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.6686***",
    "se_cell_as_printed": "(0.2572)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686***",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E16_1",
-   "estimand_id": "E16",
+   "estimate_id": "E13_1",
+   "estimand_id": "E_13",
    "role": "main",
-   "why_role": "First robust DID estimator presented.",
+   "why_role": "Preferred estimator (SUNAB) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2279,7 +1990,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "SUNAB estimator",
+   "specification": "SUNAB estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2290,7 +2001,7 @@
    "effect_reported": "0.1645**",
    "effect_value": 0.1645,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.0667,
    "ci_low": null,
    "ci_high": null,
@@ -2298,22 +2009,30 @@
    "p_reported": "<0.05",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.1645**",
    "se_cell_as_printed": "(0.0667)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645**",
    "page": 15,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "E16_2",
-   "estimand_id": "E16",
-   "role": "supporting",
-   "why_role": "Alternative robust DID estimator.",
+   "estimate_id": "E13_2",
+   "estimand_id": "E_13",
+   "role": "robustness",
+   "why_role": "Alternative estimator (CSDID) for staggered adoption.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -2321,7 +2040,7 @@
     "row": "AIAgentAdoption",
     "page": 15
    },
-   "specification": "CSDID estimator",
+   "specification": "CSDID estimator for influencer content creation",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -2332,7 +2051,7 @@
    "effect_reported": "0.1645**",
    "effect_value": 0.1645,
    "effect_type": "difference_in_differences",
-   "effect_units": "posts",
+   "effect_units": "posts per period",
    "se": 0.0708,
    "ci_low": null,
    "ci_high": null,
@@ -2340,12 +2059,20 @@
    "p_reported": "<0.05",
    "statistic": null,
    "cluster_level": "influencer",
-   "estimand_type": "not_applicable",
+   "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": "0.1645**",
    "se_cell_as_printed": "(0.0708)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645** |",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AIAgentAdoption | 1.3369*** | 1.3369*** | 0.6686*** | 0.6686*** | 0.1645** | 0.1645**",
    "page": 15,
    "text_quote": null,
    "text_page": null,
@@ -2364,30 +2091,22 @@
     ]
    ],
    "outcomes": [
-    "O_CommentedPosts",
-    "O_CommentedSponsoredPosts",
-    "O_CommentedNonSponsoredPosts",
-    "O_RepostedPosts",
-    "O_CommentingLikelihood"
+    "O_commented_posts",
+    "O_sponsored_posts",
+    "O_nonsponsored_posts",
+    "O_reposted_posts"
    ],
    "estimands": [
-    "E1",
-    "E2",
-    "E3",
-    "E4",
-    "E5",
-    "E6",
-    "E7",
-    "E8",
-    "E9",
-    "E10",
-    "E11",
-    "E12",
-    "E13",
-    "E17",
-    "E19",
-    "E20",
-    "E22"
+    "E_1",
+    "E_2",
+    "E_3",
+    "E_4",
+    "E_5",
+    "E_6",
+    "E_7",
+    "E_8",
+    "E_9",
+    "E_10"
    ],
    "estimates": [
     "E1_1",
@@ -2396,33 +2115,26 @@
     "E1_4",
     "E1_5",
     "E1_6",
+    "E1_7",
     "E2_1",
-    "E2_2",
-    "E2_3",
     "E3_1",
-    "E3_2",
-    "E3_3",
     "E4_1",
-    "E4_2",
-    "E4_3",
     "E5_1",
     "E6_1",
     "E7_1",
     "E8_1",
+    "E8_2",
+    "E8_3",
     "E9_1",
+    "E9_2",
+    "E9_3",
     "E10_1",
-    "E11_1",
-    "E11_2",
-    "E11_3",
-    "E12_1",
-    "E12_2",
-    "E12_3",
-    "E13_1",
-    "E13_2",
-    "E13_3",
-    "E13_4",
-    "E13_5",
-    "E13_6"
+    "E10_2",
+    "E10_3",
+    "E10_4",
+    "E10_5",
+    "E10_6",
+    "E10_7"
    ],
    "attributes": {
     "level": "individual",
@@ -2454,21 +2166,21 @@
       "is_agentic": null,
       "ai_measure": null,
       "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users who commented on the same post but did not receive a reply",
+      "sample_expertise": "not_applicable",
+      "sample_population": "users who commented on the same post but did not receive a reply.",
       "n_arm": 21407
      },
      {
       "arm_id": "T1",
       "label": "Treated users",
       "is_reference": false,
-      "ai_model": "social AI agent on Weibo",
+      "ai_model": "Weibo's social AI agent",
       "ai_role": "ai_only",
       "is_agentic": true,
       "ai_measure": "adoption",
       "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users whose comments on a given influencer’s post received an AI reply",
+      "sample_expertise": "not_applicable",
+      "sample_population": "users whose comments on a given influencer's post received an AI reply",
       "n_arm": 1238
      }
     ]
@@ -2485,22 +2197,22 @@
     ]
    ],
    "outcomes": [
-    "O_OriginalPosts",
-    "O_VideoPosts",
-    "O_PromotionalPosts"
+    "O_original_posts",
+    "O_video_posts",
+    "O_promotional_posts"
    ],
    "estimands": [
-    "E14",
-    "E15",
-    "E16"
+    "E_11",
+    "E_12",
+    "E_13"
    ],
    "estimates": [
-    "E14_1",
-    "E14_2",
-    "E15_1",
-    "E15_2",
-    "E16_1",
-    "E16_2"
+    "E11_1",
+    "E11_2",
+    "E12_1",
+    "E12_2",
+    "E13_1",
+    "E13_2"
    ],
    "attributes": {
     "level": "individual",
@@ -2524,7 +2236,7 @@
     "arms": [
      {
       "arm_id": "C2",
-      "label": "Non-adopting influencers",
+      "label": "Matched nonadopters",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2532,149 +2244,21 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "a matched set of nonadopters",
+      "sample_population": "matched set of nonadopters",
       "n_arm": null
      },
      {
       "arm_id": "T2",
       "label": "Adopting influencers",
       "is_reference": false,
-      "ai_model": "social AI agent on Weibo",
-      "ai_role": "other",
+      "ai_model": "Weibo's social AI agent",
+      "ai_role": "ai_acts_human_oversees",
       "is_agentic": true,
       "ai_measure": "adoption",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
       "sample_population": "adopting influencers",
       "n_arm": 225
-     }
-    ]
-   }
-  },
-  {
-   "id": "U3",
-   "task": "T3",
-   "category": "other",
-   "arm_pairs": [
-    [
-     "T3",
-     "C3"
-    ]
-   ],
-   "outcomes": [
-    "O_CommentedPosts"
-   ],
-   "estimands": [
-    "E18"
-   ],
-   "estimates": [],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
-    "level_page": 3,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "worker"
-    ],
-    "estimand_types": [
-     "None"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C3",
-      "label": "Control users (later cohort)",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users who did not receive an AI reply in the later cohort",
-      "n_arm": null
-     },
-     {
-      "arm_id": "T3",
-      "label": "Treated users (later cohort)",
-      "is_reference": false,
-      "ai_model": "social AI agent on Weibo",
-      "ai_role": "ai_only",
-      "is_agentic": true,
-      "ai_measure": "adoption",
-      "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users who received an AI reply in the later cohort",
-      "n_arm": null
-     }
-    ]
-   }
-  },
-  {
-   "id": "U4",
-   "task": "T4",
-   "category": "other",
-   "arm_pairs": [
-    [
-     "T4",
-     "C4"
-    ]
-   ],
-   "outcomes": [
-    "O_CommentedPosts"
-   ],
-   "estimands": [
-    "E21"
-   ],
-   "estimates": [],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
-    "level_page": 3,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "worker"
-    ],
-    "estimand_types": [
-     "None"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C4",
-      "label": "Control users (later posts)",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users who did not receive an AI reply on later posts",
-      "n_arm": null
-     },
-     {
-      "arm_id": "T4",
-      "label": "Treated users (later posts)",
-      "is_reference": false,
-      "ai_model": "social AI agent on Weibo",
-      "ai_role": "ai_only",
-      "is_agentic": true,
-      "ai_measure": "adoption",
-      "sample_population_type": "recipients",
-      "sample_expertise": "novice",
-      "sample_population": "users who received AI replies on these later posts",
-      "n_arm": null
      }
     ]
    }
@@ -2688,7 +2272,8 @@
     "text": "underexplored. Accordingly, we explore the following research questions: 1. How does receiving a reply from an influencer’s social AI agent impact user engagement? What are the mechanisms through which these AI replies influence user engagement? We leverage the July 2024 rollout of a social AI agent feature on Weibo, which allows influencers to activate LLM-powered agents that automatically generate and send a single reply to some users’ comments. By focus ing on the day each influencer activates the social AI agent—when their audiences are unlikely to anticipate AI replies—we obtain plausibly exogenous variation in who receives an AI reply.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "resources_context"
     ],
     "words": 99
    },
@@ -2698,11 +2283,10 @@
     "text": "Our treatment group consists of users whose comments on a given influencer’s post received an AI reply, whereas the control group consists of users who commented on the same post but did not receive a reply. Within-post checks reveal no systematic differences in observable characteristics of users or their comments between the treatment and control group (see Online Appendix E.5). We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
     "found": true,
     "informs": [
+     "what_was_done",
      "knowledge_education",
      "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
+     "interdependence"
     ],
     "words": 90
    },
@@ -2722,20 +2306,9 @@
     "text": "Influencers consti tute an important component of Weibo’s ecosystem, actively contributing content and engaging with their followers. In our sample, influencers publish an average of 10 posts per day. 4 Collectively, they engage an esti mated 300 million active followers on the platform. 5 To facilitate influencer interactions with their audiences, Weibo launched a social AI agent feature in 2024, 6 designed to automatically generate one-shot replies on behalf of an influencer to certain user comments under their posts. 7 These AI replies are posted from the influ encer’s account.",
     "found": true,
     "informs": [
-     "resources_context",
      "what_was_done"
     ],
     "words": 90
-   },
-   {
-    "chunk": "P48",
-    "page": 7,
-    "text": "To ensure transparency, each AI reply is marked with a clear “AI Agent” tag next to the account name. Figure 2 provides an example. This label ing allows audiences to easily recognize the reply as AI-generated while still associating it with the influen cer’s identity. 8 In its announcement, Weibo states that “The AI agent reads all comments, but it does not reply to every one,” 9 without disclosing the criteria used to select which com ments receive AI replies. In our sample, only 5.5% users received AI replies. 10 Although the selection mechanism is unknown, our empirical analysis (see Table E.4 in Online Appendix E) shows no significant differences in observable characteristics between comments or users that received AI replies and those that did not.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 126
    },
    {
     "chunk": "P53",
@@ -2753,8 +2326,9 @@
     "text": "treatment group, while those who commented on the same post but never received an AI reply throughout the observation period serve as the control group. We select first-day posts to construct our sample because receiving an AI reply on the first day represents an unexpected, exogenous shock to users. To assess the impact of receiving an AI reply, we track both groups’ commenting behaviors on posts published by the same influencer throughout the observation window. This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users. We then construct a user-day panel spanning July 1 to August 31, 2024, cap turing the daily count of posts from the same influencer that each user commented on.",
     "found": true,
     "informs": [
-     "interdependence",
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
     ],
     "words": 118
    },
@@ -2771,13 +2345,23 @@
   ],
   "T2": [
    {
+    "chunk": "P46",
+    "page": 7,
+    "text": "Their automated nature also allows for timely response at scale, surpassing human speed, especially in handling large volumes of user com ments. Therefore, we propose the following hypothesis for empirical testing. Hypothesis 2. The positive effect of receiving an AI reply on user engagement is stronger when (a) AI reply’s content relevance is higher, (b) AI reply’s stylistic alignment is higher, and (c) AI reply timing is moderate rather than extremely fast or slow. Research Context and Data 4.1. Research Context Our data come from Weibo, one of the most popular social media platforms in China, with 260 million daily active users as of 2024 (Statista 2024 ).",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
     "chunk": "P50",
     "page": 8,
     "text": "July 1 through August 31, 2024, focusing on influencers who activated the AI agent feature during this period and user engagement with them. This window is selected because it captures the first phase of broader adoption after the initial limited trial, during which the feature may not have been fully stabilized. Data Collection We begin our data collection by identifying influencers who activated the AI agent feature between July 1 and August 31, 2024. Specifically, we utilize Weibo’s Influ encer Rankings, 12 which are weekly updated lists of top influencers across various domains, including fashion, beauty, sports, and others.",
     "found": true,
     "informs": [
-     "resources_context",
-     "what_was_done"
+     "what_was_done",
+     "resources_context"
     ],
     "words": 99
    },
@@ -2787,20 +2371,22 @@
     "text": "By monitoring these rank ings over four consecutive weeks in August 2024, we compile a data set of 17,359 top influencers. Notably, only high-profile influencers with substantial reach, such as at least 300,000 total post views in a month, are eligible for the AI agent feature. As such, not all influen cers in the rankings are qualified for adoption. Qualified influencers can choose whether to adopt this feature or not. Beyond this binary adoption decision, influencers have no control over the generation process of individ ual AI replies, including the comment selection rule or content editing.",
     "found": true,
     "informs": [
+     "what_was_done",
      "knowledge_education",
-     "resources_context"
+     "goal_path_specification",
+     "interdependence"
     ],
     "words": 96
    },
    {
-    "chunk": "P93",
-    "page": 14,
-    "text": "Users who receive an AI reply repost approximately 0.04 more posts per day—an increase of 43% from the pretreatment average of 0.09 posts. These results indicate that the effects of receiving an AI reply extend beyond conversational engagement to broader content-sharing behavior, re inforcing the role of social AI agents in sustaining influencer-audience relationships at scale. Effect on Influencers’ Content Creation Given that AI agents were designed to facilitate user interaction management for influencers, an important follow-up question is whether AI agent adoption moti vates influencers to create more content in response to the engagement boost from AI replies.",
+    "chunk": "P52",
+    "page": 8,
+    "text": "Details about the AI agent’s operation process and technology are provided in Online Appen dix B. We compare observable characteristics between adopt ing influencers and nonadopters using a logistic regres sion, with results shown in Table C.1 in Online Appendix C. Aside from follow-related and influence-related metrics, which are part of the platform’s eligibility crite ria, we found no significant differences across other char acteristics. We then collect their posts published between May 1 and August 31, 2024, along with all associated comments and replies. These datasets together allow us to identify whether an influencer has activated the fea ture and to determine the first day a comment under one of their posts received an AI reply, which we then use as a proxy for the feature activation date.",
     "found": true,
     "informs": [
      "what_was_done"
     ],
-    "words": 99
+    "words": 129
    },
    {
     "chunk": "P94",
@@ -2808,105 +2394,11 @@
     "text": "Answer to this question is important because it could indicate addi tional value of AI agents: if adoption increases influencer content production, both audiences and the platform benefit through increased content supply. To test this, we conduct an influencer-level DID analysis comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts they produced. Details about our data collection and match ing are listed in Online Appendix K. Because influencers adopted the AI agent at different times, we employ two heterogeneity-robust DID estimators: one proposed by Sun and Abraham ( 2021 ) (SUNAB) and the other by Callaway and Sant’Anna ( 2021 ) (CSDID).",
     "found": true,
     "informs": [
-     "knowledge_education",
+     "what_was_done",
      "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
+     "interdependence"
     ],
     "words": 119
-   }
-  ],
-  "T3": [
-   {
-    "chunk": "P11",
-    "page": 3,
-    "text": "Our treatment group consists of users whose comments on a given influencer’s post received an AI reply, whereas the control group consists of users who commented on the same post but did not receive a reply. Within-post checks reveal no systematic differences in observable characteristics of users or their comments between the treatment and control group (see Online Appendix E.5). We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
-    ],
-    "words": 90
-   },
-   {
-    "chunk": "P55",
-    "page": 9,
-    "text": "treatment group, while those who commented on the same post but never received an AI reply throughout the observation period serve as the control group. We select first-day posts to construct our sample because receiving an AI reply on the first day represents an unexpected, exogenous shock to users. To assess the impact of receiving an AI reply, we track both groups’ commenting behaviors on posts published by the same influencer throughout the observation window. This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users. We then construct a user-day panel spanning July 1 to August 31, 2024, cap turing the daily count of posts from the same influencer that each user commented on.",
-    "found": true,
-    "informs": [
-     "interdependence",
-     "what_was_done"
-    ],
-    "words": 118
-   },
-   {
-    "chunk": "P66",
-    "page": 10,
-    "text": "Furthermore, one might worry that the observed effect is specific to early adopters whose audiences may have been uniquely receptive to AI agents. To examine the generalizability, we identified 91 influencers who activated the feature in January–February 2025, well Table 3. Summary of Robustness Checks Robustness check Description Table/figure Event study analysis Tests parallel pretrend assumptions and examines the duration of treatment effect. Figure E.1 Heterogeneity-robust estimators Employs alternative estimators developed by Callaway and Sant’Anna ( 2021 ) and Sun and Abraham ( 2021 ) that accommodate treatment effect heterogeneity in staggered adoption designs.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
-    ],
-    "words": 94
-   }
-  ],
-  "T4": [
-   {
-    "chunk": "P11",
-    "page": 3,
-    "text": "Our treatment group consists of users whose comments on a given influencer’s post received an AI reply, whereas the control group consists of users who commented on the same post but did not receive a reply. Within-post checks reveal no systematic differences in observable characteristics of users or their comments between the treatment and control group (see Online Appendix E.5). We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
-    ],
-    "words": 90
-   },
-   {
-    "chunk": "P55",
-    "page": 9,
-    "text": "treatment group, while those who commented on the same post but never received an AI reply throughout the observation period serve as the control group. We select first-day posts to construct our sample because receiving an AI reply on the first day represents an unexpected, exogenous shock to users. To assess the impact of receiving an AI reply, we track both groups’ commenting behaviors on posts published by the same influencer throughout the observation window. This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users. We then construct a user-day panel spanning July 1 to August 31, 2024, cap turing the daily count of posts from the same influencer that each user commented on.",
-    "found": true,
-    "informs": [
-     "interdependence",
-     "what_was_done"
-    ],
-    "words": 118
-   },
-   {
-    "chunk": "P84",
-    "page": 13,
-    "text": "To test this, we examined whether users who received a second AI reply from the same influencer still demonstrated increased engagement with the focal influencers. Regression results in Table I.1 in the Online Appendix show that receiving a second AI reply continues to pro duce a significant increase in users’ commenting fre quency, indicating that the engagement-boosting effect persists beyond the initial hype. Second, if the observed effect is due to novelty, the engagement increase will likely dissipate once users become accustomed to the feature. To examine this possi bility, we analyzed posts published by the same influen cers several months later (November–December 2024), when audiences had become familiar with AI replies.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
-    ],
-    "words": 112
-   },
-   {
-    "chunk": "P85",
-    "page": 13,
-    "text": "Using TWFE estimations, we found that users who received AI replies on these later posts still experienced a significant increase in their commenting frequency (Table I.2 in the Online Appendix), indicating that AI replies’ engagement-boosting effect persists even after audiences are used to the existence of AI agents. Overall, these results indicate that the observed effect is not merely a novelty artifact. Rather, audiences continue to value AI replies even when the feature becomes commonplace, therefore the engagement benefits of delegated social interaction persist beyond initial hype. Additional Analysis 6.1.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 90
    }
   ]
  },
@@ -2919,11 +2411,9 @@
     "page": 3,
     "text": "Within-post checks reveal no systematic differences in observable characteristics of users or their comments between the treatment and control group (see Online Appendix E.5).",
     "unit_ids": [
-     "U1",
-     "U3",
-     "U4"
+     "U1"
     ],
-    "may_hold": "balance checks for treatment and control groups"
+    "may_hold": "observable characteristics checks"
    },
    {
     "id": "X2",
@@ -2932,7 +2422,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "empirical analysis of observable characteristics"
+    "may_hold": "selection mechanism checks"
    },
    {
     "id": "X3",
@@ -2941,7 +2431,7 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "logistic regression comparing adopting and nonadopting influencers"
+    "may_hold": "AI agent operation details and influencer characteristics comparison"
    },
    {
     "id": "X4",
@@ -2950,7 +2440,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "definitions and summary statistics for key variables"
+    "may_hold": "variable definitions and summary statistics"
    },
    {
     "id": "X5",
@@ -2986,7 +2476,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "results of alternative DID estimators"
+    "may_hold": "results using alternative DID estimators"
    },
    {
     "id": "X9",
@@ -2995,7 +2485,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Poisson models results"
+    "may_hold": "Poisson model results"
    },
    {
     "id": "X10",
@@ -3004,7 +2494,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "binary outcome results for commenting likelihood"
+    "may_hold": "binary outcome variable results"
    },
    {
     "id": "X11",
@@ -3022,7 +2512,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "results showing AI agents do not target by observables"
+    "may_hold": "checks for AI targeting based on observable characteristics"
    },
    {
     "id": "X13",
@@ -3031,16 +2521,16 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "additional details and results"
+    "may_hold": "further details and results"
    },
    {
     "id": "X14",
     "page": 11,
     "text": "Results in Table E.6 in the Online Appendix continue to show a significant positive effect of receiving an AI reply on subsequent engage ment, indicating that the effect generalizes across broader influencer populations on the platform.",
     "unit_ids": [
-     "U3"
+     "U1"
     ],
-    "may_hold": "results testing generalizability across broader influencer populations"
+    "may_hold": "results generalizing across broader influencer populations"
    },
    {
     "id": "X15",
@@ -3058,7 +2548,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "details for measuring variables"
+    "may_hold": "details for measuring AI reply relevance and style alignment"
    },
    {
     "id": "X17",
@@ -3076,40 +2566,42 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "results testing timing relative to human replies"
+    "may_hold": "results analyzing the timing of AI vs human replies"
    },
    {
     "id": "X19",
     "page": 13,
     "text": "To empirically investi gate this possibility, we conducted two complementary analyses that address the novelty concern from different perspectives, with details in Online Appendix I. First, if novelty were the driving mechanism, we would expect the engagement boost to be short-lived and diminish with subsequent AI interactions.",
     "unit_ids": [
-     "U4"
+     "U1"
     ],
-    "may_hold": "details of complementary analyses addressing novelty concern"
+    "may_hold": "complementary analyses addressing the novelty concern"
    },
    {
     "id": "X20",
     "page": 13,
     "text": "Regression results in Table I.1 in the Online Appendix show that receiving a second AI reply continues to pro duce a significant increase in users’ commenting fre quency, indicating that the engagement-boosting effect persists beyond the initial hype.",
     "unit_ids": [
-     "U4"
+     "U1"
     ],
-    "may_hold": "regression results for a second AI reply"
+    "may_hold": "results on receiving a second AI reply"
    },
    {
     "id": "X21",
     "page": 13,
     "text": "Using TWFE estimations, we found that users who received AI replies on these later posts still experienced a significant increase in their commenting frequency (Table I.2 in the Online Appendix), indicating that AI replies’ engagement-boosting effect persists even after audiences are used to the existence of AI agents.",
     "unit_ids": [
-     "U4"
+     "U1"
     ],
-    "may_hold": "TWFE estimations on later posts"
+    "may_hold": "TWFE estimations for later posts"
    },
    {
     "id": "X22",
     "page": 13,
     "text": "Details on model configuration and classification validation are in Online Appendix J. To manage scale, we apply this classifier to a random 1% sample of all comments posted by users in the entire observation window.",
-    "unit_ids": [],
+    "unit_ids": [
+     "U1"
+    ],
     "may_hold": "model configuration and classification validation"
    },
    {
@@ -3119,21 +2611,21 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "data collection and matching details for influencers"
+    "may_hold": "influencer data collection and matching details"
    },
    {
     "id": "X24",
     "page": 17,
     "text": "4 For details, see Online Appendix A. 5 For details, see https:/ /www.statista.com/statistics/1307469/china- influencer-post-frequency-by-platform/.",
     "unit_ids": [],
-    "may_hold": "details on influencer post frequency"
+    "may_hold": "influencer post frequency details"
    },
    {
     "id": "X25",
     "page": 17,
     "text": "8 One concern is users’ potential misattribution of AI replies to influencers despite the AI tag; however, our survey (N � 300) shows that 83% of respondents correctly recognized the replies as AI gen erated (see Online Appendix B for details).",
     "unit_ids": [],
-    "may_hold": "survey results on AI recognition"
+    "may_hold": "survey results on user misattribution of AI replies"
    },
    {
     "id": "X26",
@@ -3142,14 +2634,16 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "clarifications on the number of adopting influencers"
+    "may_hold": "clarifications regarding the low number of adopting influencers"
    },
    {
     "id": "X27",
     "page": 17,
     "text": "16 Table D.1 in the Online Appendix lists summary statistics for the three constructs.",
-    "unit_ids": [],
-    "may_hold": "summary statistics for the three constructs"
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "summary statistics for constructs"
    }
   ]
  },
@@ -3251,21 +2745,24 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
+    "E1_1",
     "E1_2",
-    "E2_1",
-    "E3_1",
-    "E4_1"
+    "E1_3",
+    "E1_4",
+    "E1_5",
+    "E1_6",
+    "E1_7"
    ],
    "coverage": "partial",
-   "why": "the 41% increase is computed from a baseline not printed in the record",
+   "why": "The record contains an exact match for the 41% increase in subsequent commenting in E1_7, but it lacks any estimates for the moderating effects of content relevance, stylistic alignment, and reply timeliness.",
    "number_checks": [
     {
      "number": "41%",
      "value": 41.0,
      "from": "I41",
      "found": "exact",
-     "in": "E1_2",
-     "field": "text_quote"
+     "in": "E1_7",
+     "field": "effect_reported"
     },
     {
      "number": "three",
@@ -3298,9 +2795,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E5_1",
-    "E6_1",
-    "E7_1"
+    "E2_1",
+    "E3_1",
+    "E4_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -3327,9 +2824,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E8_1",
-    "E9_1",
-    "E10_1"
+    "E5_1",
+    "E6_1",
+    "E7_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -3361,12 +2858,25 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
+    "E8_1",
+    "E8_2",
+    "E8_3",
+    "E9_1",
+    "E9_2",
+    "E9_3",
+    "E10_1",
+    "E10_2",
+    "E10_3",
+    "E10_4",
+    "E10_5",
+    "E10_6",
+    "E10_7",
     "E11_1",
+    "E11_2",
     "E12_1",
-    "E13_2",
-    "E14_1",
-    "E15_1",
-    "E16_1"
+    "E12_2",
+    "E13_1",
+    "E13_2"
    ],
    "coverage": "consistent",
    "why": null,
@@ -3394,18 +2904,21 @@
  ],
  "atomic_claims": [
   {
-   "id": "A5_main",
+   "id": "c1",
    "sentence_id": "A5",
-   "statement": "Receiving an AI reply significantly increases a user's commenting behavior on the influencer's subsequent posts.",
+   "statement": "Receiving an AI reply results in a higher amount of user commenting on subsequent influencer posts, especially when the AI replies amplify the influencer's social presence.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": null,
+   "subgroup_or_horizon": "when AI replies amplify an influencer's social presence",
    "intro_ids": [
-    "I41"
+    "I41",
+    "I50"
    ],
    "conclusion_ids": [
-    "D2"
+    "D2",
+    "D4",
+    "D25"
    ],
    "source": "abstract",
    "intro": [
@@ -3413,40 +2926,6 @@
      "id": "I41",
      "page": 3,
      "text": "We find that receiving an AI reply signif icantly increases user engagement, with treated users exhibiting a 41% increase in subsequent commenting activity compared with their counterfactuals in the control group."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D2",
-     "page": 15,
-     "text": "Using a staggered DID design, we find that receiving an AI reply significantly increases the number of posts a user comments on, indi cating enhanced engagement with the influencer."
-    }
-   ],
-   "numbers_in_restatements": [
-    "41%"
-   ]
-  },
-  {
-   "id": "A5_sub",
-   "sentence_id": "A5",
-   "statement": "The increase in subsequent user commenting is particularly strong when the AI replies exhibit high content relevance, stylistic alignment, and timeliness.",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": "high content relevance, stylistic alignment, and reply timeliness",
-   "intro_ids": [
-    "I49",
-    "I50"
-   ],
-   "conclusion_ids": [
-    "D4"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I49",
-     "page": 3,
-     "text": "Based on this perspective, we focus on three key reply features that enhance social presence: content relevance (Han et al. 2015 ), style alignment (van Hooijdonk 2021 ), and timeliness (Park and Sundar 2015 )."
     },
     {
      "id": "I50",
@@ -3456,31 +2935,40 @@
    ],
    "conclusion": [
     {
+     "id": "D2",
+     "page": 15,
+     "text": "Using a staggered DID design, we find that receiving an AI reply significantly increases the number of posts a user comments on, indi cating enhanced engagement with the influencer."
+    },
+    {
      "id": "D4",
      "page": 15,
      "text": "Mechanism tests reveal that the effect is driven by the AI agent’s ability to simulate the influencer’s social presence through relevant, style-aligned, and timely AI replies."
+    },
+    {
+     "id": "D25",
+     "page": 16,
+     "text": "We demonstrate that delegating replies to AI agents can increase user engage ment, thereby enriching the influencer literature with an AI-mediated mode of relationship management."
     }
    ],
    "numbers_in_restatements": [
-    "three"
+    "41%"
    ]
   },
   {
-   "id": "A6_het",
+   "id": "c2",
    "sentence_id": "A6",
-   "statement": "The engagement gains from AI replies are stronger among loyal followers but weaker for commercialized influencers and influencers in the technology domain.",
+   "statement": "The increase in user engagement from receiving an AI reply is greater for loyal followers and smaller for commercialized influencers or those in the technology domain.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "loyal followers; commercialized and technology influencers",
+   "subgroup_or_horizon": "loyal followers vs. commercialized and technology influencers",
    "intro_ids": [
     "I43",
     "I51"
    ],
    "conclusion_ids": [
     "D5",
-    "D34",
-    "D39"
+    "D34"
    ],
    "source": "abstract",
    "intro": [
@@ -3505,38 +2993,26 @@
      "id": "D34",
      "page": 16,
      "text": "Moreover, the benefits of AI delega tion are context dependent, with diminished effective ness observed among influencers with commercialized accounts, technology-focused content or high reply rates."
-    },
-    {
-     "id": "D39",
-     "page": 16,
-     "text": "Additionally, because AI replies are most effective among loyal followers, platforms should enable influencers to target by audience segment to tailor delegation strategies to specific user groups."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "A7_het",
+   "id": "c3",
    "sentence_id": "A7",
-   "statement": "The increase in user engagement is amplified when the influencer rarely replied to users previously or when fewer AI replies are present under the focal post.",
+   "statement": "The positive effect on user engagement is amplified when influencers previously rarely replied or when there are fewer AI replies under the focal post.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "influencers with rare previous replies; posts with fewer AI replies",
+   "subgroup_or_horizon": "influencers who rarely replied previously or fewer AI replies under post",
    "intro_ids": [
-    "I43",
     "I52"
    ],
    "conclusion_ids": [
-    "D5",
     "D34"
    ],
    "source": "abstract",
    "intro": [
-    {
-     "id": "I43",
-     "page": 3,
-     "text": "We also uncover heterogeneous treatment effects based on influencer–user relationship and the influencer’s inter action behavior."
-    },
     {
      "id": "I52",
      "page": 3,
@@ -3544,11 +3020,6 @@
     }
    ],
    "conclusion": [
-    {
-     "id": "D5",
-     "page": 15,
-     "text": "We also find heterogeneous treatment effects based on influencer’s own interaction behavior and influencer-user relationship, highlighting the impor tance of contextual factors in shaping the effectiveness of AI delegation."
-    },
     {
      "id": "D34",
      "page": 16,
@@ -3558,19 +3029,20 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "A8_spon",
+   "id": "c4",
    "sentence_id": "A8",
-   "statement": "The positive effect of receiving an AI reply on user engagement extends to both sponsored and nonsponsored posts.",
+   "statement": "The increase in user engagement extends to more commenting on both sponsored and nonsponsored posts, as well as an increase in user reposting behavior.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "sponsored and nonsponsored posts",
+   "subgroup_or_horizon": null,
    "intro_ids": [
     "I44"
    ],
    "conclusion_ids": [
     "D6",
-    "D32"
+    "D32",
+    "D33"
    ],
    "source": "abstract",
    "intro": [
@@ -3590,38 +3062,6 @@
      "id": "D32",
      "page": 16,
      "text": "Notably, the positive effects of receiving an AI reply are not limited to nonsponsored, organic posts but also extend to sponsored content from influencers, sug gesting that social AI agents could support influencer monetization by sustaining audience engagement in commercial contexts."
-    }
-   ],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "A8_repost",
-   "sentence_id": "A8",
-   "statement": "Receiving an AI reply also increases users' reposting behavior.",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I44"
-   ],
-   "conclusion_ids": [
-    "D6",
-    "D33"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I44",
-     "page": 3,
-     "text": "In addition, the positive effect of receiv ing an AI reply holds for both sponsored and non- sponsored posts from influencers and extends to user reposting behavior, underscoring the broader value of social AI agents in enhancing user engagement."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D6",
-     "page": 15,
-     "text": "Furthermore, additional analyses suggest that the positive effect on user comments holds for both sponsored and nonsponsored posts, highlighting the strategic value of AI delegation in influencer marketing and that the effect also extends to user reposting behavior, indicating a broader impact on overall user engagement."
     },
     {
      "id": "D33",
@@ -3632,9 +3072,9 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "A8_influencer",
+   "id": "c5",
    "sentence_id": "A8",
-   "statement": "Influencers post more frequently after they adopt social AI agents.",
+   "statement": "Influencer content creation is higher, with influencers posting more frequently after adopting AI agents.",
    "unit_id": "U2",
    "number": null,
    "direction": "better",
@@ -3990,125 +3430,74 @@
    "text": "Future studies could build on our work and explore AI agent effective ness across these diverse interaction contexts."
   }
  ],
- "uncovered_units": [
-  "U3",
-  "U4"
- ],
+ "uncovered_units": [],
  "numeric_claims": [
   {
-   "claim_id": "A5_main/I41",
+   "claim_id": "c1/I41",
    "number": "41%",
    "unit_id": "U1",
    "from": "I41",
    "statement": "We find that receiving an AI reply signif icantly increases user engagement, with treated users exhibiting a 41% increase in subsequent commenting activity compared with their counterfactuals in the control group."
-  },
-  {
-   "claim_id": "A5_sub/I49",
-   "number": "three",
-   "unit_id": "U1",
-   "from": "I49",
-   "statement": "Based on this perspective, we focus on three key reply features that enhance social presence: content relevance (Han et al. 2015 ), style alignment (van Hooijdonk 2021 ), and timeliness (Park and Sundar 2015 )."
   }
  ],
  "chains": [
   {
-   "claim_id": "A5_main/I41",
+   "claim_id": "c1/I41",
    "number": "41%",
    "estimate_ids": [
-    "E1_2"
+    "E1_7"
    ],
-   "printed_in": null,
+   "printed_in": "E1_7.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The 41% relative increase is calculated by dividing the absolute main effect on commenting activity (0.1046) by the control group baseline mean, which is not provided in the given estimates.",
+   "why": "The 41% increase is explicitly reported in the text as the percentage change in commenting activity.",
    "unit_id": "U1",
    "claimed_value": 41.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A5_sub/I49",
-   "number": "three",
-   "estimate_ids": [
-    "E2_1",
-    "E3_1",
-    "E4_1"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number three is a simple count of the analyzed reply features (content relevance, style alignment, and latency) and is not derived from any quantitative estimate fields.",
-   "unit_id": "U1",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
+   "verified": true,
+   "computed": 41.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E1_7",
+     "field": "effect_value",
+     "value": 41,
+     "source": "text",
+     "page": 10
+    }
+   ]
   }
  ],
  "decisions": [
   {
    "unit": "U1",
    "claims": [
-    "A5_main",
-    "A5_sub",
-    "A6_het",
-    "A7_het",
-    "A8_spon",
-    "A8_repost"
+    "c1",
+    "c2",
+    "c3",
+    "c4"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "several claims, none numeric → one number in the restatements",
    "main": [
-    "E1_2",
-    "E2_1",
-    "E3_1",
-    "E4_1",
-    "E5_1",
-    "E6_1",
-    "E7_1",
-    "E8_1",
-    "E9_1",
-    "E10_1",
-    "E11_1",
-    "E12_1",
-    "E13_2"
+    "E1_7"
    ],
-   "chain": null,
+   "chain": "c1/I41",
    "note": ""
   },
   {
    "unit": "U2",
    "claims": [
-    "A8_influencer"
+    "c5"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "E14_1",
-    "E15_1",
-    "E16_1"
+    "E11_1",
+    "E12_1",
+    "E13_1"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
-  },
-  {
-   "unit": "U3",
-   "claims": [],
-   "numeric_claims": [],
-   "branch": "no claim in the abstract or the discussion → results lead",
-   "main": [],
-   "chain": null,
-   "note": "no headline claim anywhere; the specification the results section leads with"
-  },
-  {
-   "unit": "U4",
-   "claims": [],
-   "numeric_claims": [],
-   "branch": "no claim in the abstract or the discussion → results lead",
-   "main": [],
-   "chain": null,
-   "note": "no headline claim anywhere; the specification the results section leads with"
   }
  ]
 }

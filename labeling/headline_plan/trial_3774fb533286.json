@@ -1,0 +1,3429 @@
+{
+ "record_id": "3774fb533286",
+ "title": "AI-enabled workforce: performance improvements in public sector tasks of varying innovative work behavior",
+ "at": "2026-11-30 23:54",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 52685,
+  "output_tokens": 4495,
+  "thinking_tokens": 13983
+ },
+ "cost": 0.327106,
+ "tasks": [
+  {
+   "quote": "Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties",
+   "page": 11,
+   "task_id": "T1",
+   "name": "Traffic violation processing (simple tasks)",
+   "description": "Employees manually review AI-generated or manually gathered files for traffic violations, validate facts and legal articles, and make penalty decisions.",
+   "sample": "102 AI-assisted and 102 non-AI-assisted employees",
+   "check": "page"
+  },
+  {
+   "quote": "Human officers arriving at the scene are responsible for collecting witness testimonies, verifying the accuracy of AI-identified elements, supplementing missing information due to blind spots",
+   "page": 11,
+   "task_id": "T2",
+   "name": "Traffic accident handling (complex tasks)",
+   "description": "Employees collect witness testimonies, verify visual/physical evidence, and confirm or revise liability assessments for traffic accidents.",
+   "sample": "102 AI-assisted and 102 non-AI-assisted employees",
+   "check": "not_found"
+  },
+  {
+   "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+   "page": 11,
+   "task_id": "T3",
+   "name": "Pooled over T1 and T2",
+   "description": "Pooled over T1 and T2 to evaluate the overall impact of AI assistance and the moderating effect of task complexity.",
+   "sample": "408 employees across simple and complex tasks",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "non-AI-assisted simple task group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Employees independently performed the full traffic violation processing process, including video review and legal matching, without AI assistance.",
+   "sample": "Employees handling simple tasks without AI",
+   "n": 102,
+   "n_quote": "non-AI-assisted simple task group 102",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the traffic violation task, the AI system automatically detects common infractions (e.g. illegal turns, red-light violations) by analysing surveillance feeds and generates structured case files",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted simple task group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Received automated detection of infractions, structured case files with video evidence, and initial legal code matches.",
+   "sample": "Employees handling simple tasks with AI",
+   "n": 102,
+   "n_quote": "AI-assisted simple task group 102",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "employees in the non-AI (manual) condition must manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies",
+   "page": 11,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "non-AI-assisted complex task group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Employees manually gathered all relevant data for accidents from scratch, including physical details, oral testimonies, and written reports without algorithmic support.",
+   "sample": "Employees handling complex tasks without AI",
+   "n": 102,
+   "n_quote": "non-AI-assisted complex task group 102",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "upon receiving an accident report, the AI system automatically retrieves surrounding surveillance footage and uses image recognition to identify key visual indicators",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "AI-assisted complex task group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Received automated retrieval of surveillance footage, image recognition for vehicle positions, and system-recommended liability assessments.",
+   "sample": "Employees handling complex tasks with AI",
+   "n": 102,
+   "n_quote": "AI-assisted complex task group 102",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "while manual groups performed all steps independently. This ensured a meaningful and realistic contrast between automation-supported and traditional workflows",
+   "page": 12,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "non-AI-assisted overall/pooled group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Employees completed their assigned tasks (simple or complex) entirely manually without the support of the AI system.",
+   "sample": "All employees in the non-AI conditions",
+   "n": 204,
+   "n_quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "All employees assigned to AI-assisted groups received standardized training before the experiment, including system interface walkthroughs, case-based simulations, and hands-on exercises.",
+   "page": 12,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI-assisted overall/pooled group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Employees completed their assigned tasks (simple or complex) with the support of the AI decision-support system.",
+   "sample": "All employees in the AI conditions",
+   "n": 204,
+   "n_quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Based on these, a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Work Performance",
+   "unit": "1-5 rating",
+   "direction": "up",
+   "how_measured": "Rated by a panel of three senior evaluators based on the final case handled, evaluating task process execution, evidence handling, judgement accuracy, procedural compliance, and efficiency.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Supervisors evaluated IWB at the end of the experiment based on employees’ cumulative behaviour throughout the treatment period, capturing responses to the assigned AI condition.",
+   "page": 14,
+   "outcome_id": "O2",
+   "measure": "Innovative Work Behaviour",
+   "unit": "1-5 rating",
+   "direction": "up",
+   "how_measured": "Supervisors assessed cumulative behavior across process innovation, method innovation, and problem-solving innovation on a five-point scale.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "innovative work behaviour",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).",
+   "page": 17,
+   "estimand_id": "E1",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 5",
+    "Table 6",
+    "Figure 2",
+    "Figure 7"
+   ],
+   "statement": "In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "complex task vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Figure 4"
+   ],
+   "statement": "In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Work Performance, for complex task vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "We further conducted subgroup analyses by estimating separate models for simple and complex tasks (Models 5 and 6).",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "The results showed that employees with AI assistance outperformed those without in both task types (β complex tasks = 1.255; β simple tasks = 0.574, p < 0.01).",
+   "page": 17,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance.",
+   "check": "near_page"
+  },
+  {
+   "quote": "As shown in Figure 6, employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ10 = 0.66, p < 0.01)",
+   "page": 20,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Figure 6",
+    "Figure 7"
+   ],
+   "statement": "In Pooled over T1 and T2, AI-assisted overall/pooled group versus non-AI-assisted overall/pooled group on Innovative Work Behaviour.",
+   "check": "page"
+  },
+  {
+   "quote": "For simple tasks, we estimated Models 5, 8, and 11, while for complex tasks, we used Models 6, 9, and 12.",
+   "page": 20,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Innovative Work Behaviour.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas in complex tasks, IWB serves as a partial mediator (Model 6: β = 1.255, p < 0.01; Model 12: β = 1.105, p < 0.01)",
+   "page": 20,
+   "estimand_id": "E7",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Innovative Work Behaviour.",
+   "check": "page"
+  },
+  {
+   "quote": "In line with our hypothesis, we expected the effect of AI assistance to be more pronounced among employees with greater potential for improvement.",
+   "page": 19,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-skilled employees",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for high-skilled employees.",
+   "check": "page"
+  },
+  {
+   "quote": "To test this, we used the variation in work skills within the employee population.",
+   "page": 19,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled employees",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled employees.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks",
+   "page": 19,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled vs high-skilled",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic violation processing (simple tasks), AI-assisted simple task group versus non-AI-assisted simple task group on Work Performance, for low-skilled vs high-skilled.",
+   "check": "page"
+  },
+  {
+   "quote": "We then selected 204 employees from both the top and bottom halves of the ranking and randomly assigned them to the four experimental groups, ensuring skill levels were balanced across conditions.",
+   "page": 19,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "high-skilled employees",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for high-skilled employees.",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, task complexity had a more substantial moderating effect on low-skilled employees.",
+   "page": 19,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled employees",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled employees.",
+   "check": "page"
+  },
+  {
+   "quote": "These results strengthen the validity of our core hypothesis, suggesting that AI improves performance by reducing cognitive load and fostering innovative behaviour",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled vs high-skilled",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic accident handling (complex tasks), AI-assisted complex task group versus non-AI-assisted complex task group on Work Performance, for low-skilled vs high-skilled.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_e1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The text explicitly states that Model 2 tests the main effect of AI assistance on work performance.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 2 All",
+    "row": "AI Assistance",
+    "page": 18
+   },
+   "specification": "OLS with demographic controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.916***",
+   "effect_value": 0.916,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.111,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.916***",
+   "se_cell_as_printed": "(0.111)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.916***",
+   "page": 18,
+   "text_quote": "Specifically, Model 2 tests the main effect of AI assistance on work performance, finding that AI assistance significantly enhances performance (β = 0.916, p < 0.01).",
+   "text_page": 17,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_e1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Model 3 is presented as a reduced model to verify the robustness of the main effect.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 3 All",
+    "row": "AI Assistance",
+    "page": 18
+   },
+   "specification": "OLS with controls and task complexity",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.915***",
+   "effect_value": 0.915,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.11,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.915***",
+   "se_cell_as_printed": "(0.110)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.915***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_e1_3",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "A raw mean difference reported in the text to describe overall performance.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Raw difference of means",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.01,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.93",
+   "effect_value": 0.93,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "1%",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Employees who received AI assistance performed significantly better, with an average score of 4.01, outperforming those in the no-AI group by 0.93 points (a statistically significant difference at the 1% level).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e1_4",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Bootstrap analysis estimating the total effect.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Obs.Coeff.",
+    "row": "Total Effect",
+    "page": 22
+   },
+   "specification": "Bootstrap analysis of total effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.916",
+   "effect_value": 0.916,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.115,
+   "ci_low": 0.677,
+   "ci_high": 1.14,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.916",
+   "se_cell_as_printed": "0.115",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Total Effect | 0.916",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e1_5",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Direct effect of AI assistance on work performance, controlling for the mediator (Innovative Work Behaviour).",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Work Performance",
+    "column": "Model 10 All",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS controlling for mediator",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.664***",
+   "effect_value": 0.664,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.111,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.664***",
+   "se_cell_as_printed": "(0.111)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.664***",
+   "page": 21,
+   "text_quote": "When IWB is included in the regression model (Model 10), the direct effect of AI assistance on work performance remains significant (β = 0.664, p < 0.01)",
+   "text_page": 20,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_e1_6",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Bootstrap analysis estimating the direct effect.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Obs.Coeff.",
+    "row": "Direct Effect",
+    "page": 22
+   },
+   "specification": "Bootstrap analysis of direct effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.664",
+   "effect_value": 0.664,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.117,
+   "ci_low": 0.423,
+   "ci_high": 0.892,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.664",
+   "se_cell_as_printed": "0.117",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Direct Effect | 0.664",
+   "page": 22,
+   "text_quote": "Specifically, the direct effect coefficient of AI assistance on employee performance is 0.664",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_e2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The interaction coefficient in the main regression model, specifically testing the moderation by task complexity.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 4 All",
+    "row": "AI Assistance * Task Complexity",
+    "page": 18
+   },
+   "specification": "OLS with interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.674***",
+   "effect_value": 0.674,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.217,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.674***",
+   "se_cell_as_printed": "(0.217)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance * Task Complexity | 0.674***",
+   "page": 18,
+   "text_quote": "Model 4, which includes both main and interaction effects, shows that task complexity negatively impacts performance (β = −0.612, p < 0.01), while AI assistance has a more pronounced effect in complex tasks compared to simple tasks (β = 0.674, p < 0.01).",
+   "text_page": 17,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_e3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Subgroup analysis explicitly testing the effect of AI on performance in simple tasks.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 5 Simple Task",
+    "row": "AI Assistance",
+    "page": 18
+   },
+   "specification": "OLS with demographic controls in simple task sub-sample",
+   "n_ref": null,
+   "mean_ref": 3.34,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.574***",
+   "effect_value": 0.574,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.157,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.574***",
+   "se_cell_as_printed": "(0.157)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted simple task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted simple task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.574***",
+   "page": 18,
+   "text_quote": "The results showed that employees with AI assistance outperformed those without in both task types (βcomplex tasks = 1.255; βsimple tasks = 0.574, p < 0.01).",
+   "text_page": 17,
+   "check": "table_cells",
+   "text_check": "near_page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "The main effect coefficient for AI Assistance in the interaction model reflects the effect in simple tasks.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 4 All",
+    "row": "AI Assistance",
+    "page": 18
+   },
+   "specification": "OLS with interaction term",
+   "n_ref": null,
+   "mean_ref": 3.34,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.579***",
+   "effect_value": 0.579,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.154,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.579***",
+   "se_cell_as_printed": "(0.154)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted simple task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted simple task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.579***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e3_3",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Raw difference between arms in simple tasks, as stated in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Raw difference of means",
+   "n_ref": null,
+   "mean_ref": 3.34,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.62",
+   "effect_value": 0.62,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted simple task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted simple task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ3 = 1.26) compared to simple tasks (Δ2 = 0.62).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e3_4",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Direct effect of AI in simple tasks, controlling for the mediator.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Work Performance",
+    "column": "Model 11 Simple Task",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS controlling for mediator",
+   "n_ref": null,
+   "mean_ref": 3.34,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.152",
+   "effect_value": 0.152,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.156,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.152",
+   "se_cell_as_printed": "(0.156)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted simple task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted simple task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.152",
+   "page": 21,
+   "text_quote": "The results showed that in simple tasks, IWB fully mediates the relationship between AI assistance and work performance (Model 5: β = 0.574, p < 0.01; Model 11: β = 0.152, p > 0.1)",
+   "text_page": 20,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Subgroup analysis explicitly testing the effect of AI on performance in complex tasks.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 6 Complex Task",
+    "row": "AI Assistance",
+    "page": 18
+   },
+   "specification": "OLS with demographic controls in complex task sub-sample",
+   "n_ref": null,
+   "mean_ref": 2.81,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "1.255***",
+   "effect_value": 1.255,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.152,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.255***",
+   "se_cell_as_printed": "(0.152)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted complex task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted complex task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 1.255***",
+   "page": 18,
+   "text_quote": "The results showed that employees with AI assistance outperformed those without in both task types (βcomplex tasks = 1.255; βsimple tasks = 0.574, p < 0.01).",
+   "text_page": 17,
+   "check": "table_cells",
+   "text_check": "near_page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e4_2",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Raw difference between arms in complex tasks, as stated in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Raw difference of means",
+   "n_ref": null,
+   "mean_ref": 2.81,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.26",
+   "effect_value": 1.26,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted complex task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted complex task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ3 = 1.26) compared to simple tasks (Δ2 = 0.62).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e4_3",
+   "estimand_id": "E4",
+   "role": "robustness",
+   "why_role": "Direct effect of AI in complex tasks, controlling for the mediator.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Work Performance",
+    "column": "Model 12 Complex Task",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS controlling for mediator",
+   "n_ref": null,
+   "mean_ref": 2.81,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "1.105***",
+   "effect_value": 1.105,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.15,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.105***",
+   "se_cell_as_printed": "(0.150)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row non-AI-assisted complex task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted complex task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 1.105***",
+   "page": 21,
+   "text_quote": "whereas in complex tasks, IWB serves as a partial mediator (Model 6: β = 1.255, p < 0.01; Model 12: β = 1.105, p < 0.01)",
+   "text_page": 20,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "The main regression model evaluating the effect of AI on Innovative Work Behaviour in the pooled sample.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Innovative Work Behaviour",
+    "column": "Model 7 All",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS with demographic controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 408,
+   "effect_reported": "0.656***",
+   "effect_value": 0.656,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.095,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.656***",
+   "se_cell_as_printed": "(0.095)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.656***",
+   "page": 21,
+   "text_quote": "Specifically, AI assistance significantly improves both work performance (Model 2: β = 0.916, p < 0.01) and IWB (Model 7: β = 0.656, p < 0.01).",
+   "text_page": 20,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_e5_2",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Raw difference between arms in Innovative Work Behaviour, as stated in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 20
+   },
+   "specification": "Raw difference of means",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.66",
+   "effect_value": 0.66,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As shown in Figure 6, employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ10 = 0.66, p < 0.01)",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Subgroup analysis explicitly testing the effect of AI on IWB in simple tasks.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Innovative Work Behaviour",
+    "column": "Model 8 Simple Task",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS with demographic controls in simple task sub-sample",
+   "n_ref": null,
+   "mean_ref": 3.13,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.863***",
+   "effect_value": 0.863,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.136,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.863***",
+   "se_cell_as_printed": "(0.136)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel Innovative work behaviour, row non-AI-assisted simple task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted simple task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.863***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Subgroup analysis explicitly testing the effect of AI on IWB in complex tasks.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Innovative Work Behaviour",
+    "column": "Model 9 Complex Task",
+    "row": "AI Assistance",
+    "page": 21
+   },
+   "specification": "OLS with demographic controls in complex task sub-sample",
+   "n_ref": null,
+   "mean_ref": 3.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.441***",
+   "effect_value": 0.441,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.132,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.441***",
+   "se_cell_as_printed": "(0.132)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel Innovative work behaviour, row non-AI-assisted complex task group, column Mean",
+   "mean_ref_quote": "non-AI-assisted complex task group",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AI Assistance | 0.441***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_e8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "The only numeric estimate provided for high-skilled employees in simple tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Raw difference of means for subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.45",
+   "effect_value": 0.45,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "The only numeric estimate provided for low-skilled employees in simple tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Raw difference of means for subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.78",
+   "effect_value": 0.78,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "The only numeric estimate provided for high-skilled employees in complex tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Raw difference of means for subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.04",
+   "effect_value": 1.04,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_e12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "The only numeric estimate provided for low-skilled employees in complex tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Raw difference of means for subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.47",
+   "effect_value": 1.47,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ8 = 0.78 vs. Δ6 = 0.45) and complex tasks ((Δ9 = 1.47 vs. Δ7 = 1.04).",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E2"
+   ],
+   "estimates": [
+    "est_e1_1",
+    "est_e1_2",
+    "est_e1_3",
+    "est_e1_4",
+    "est_e1_5",
+    "est_e1_6",
+    "est_e2_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and docu mentation without AI assistance.",
+    "level_page": 11,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "non-AI-assisted overall/pooled group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "those in the no-AI group",
+      "n_arm": 204
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI-assisted overall/pooled group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Employees who received AI assistance",
+      "n_arm": 204
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E3",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "estimates": [
+    "est_e3_1",
+    "est_e3_2",
+    "est_e3_3",
+    "est_e3_4",
+    "est_e8_1",
+    "est_e9_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and docu mentation without AI assistance.",
+    "level_page": 11,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "non-AI-assisted simple task group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "In the manual group, employees",
+      "n_arm": 102
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted simple task group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the AI-assisted groups",
+      "n_arm": 102
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E4",
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "estimates": [
+    "est_e4_1",
+    "est_e4_2",
+    "est_e4_3",
+    "est_e11_1",
+    "est_e12_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and docu mentation without AI assistance.",
+    "level_page": 11,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "non-AI-assisted complex task group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the non-AI (manual) condition",
+      "n_arm": 102
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-assisted complex task group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the AI-assisted groups",
+      "n_arm": 102
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T3",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T3",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E5"
+   ],
+   "estimates": [
+    "est_e5_1",
+    "est_e5_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score.",
+    "level_page": 14,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "non-AI-assisted overall/pooled group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "those in the no-AI group",
+      "n_arm": 204
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI-assisted overall/pooled group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "Employees who received AI assistance",
+      "n_arm": 204
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E6"
+   ],
+   "estimates": [
+    "est_e6_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score.",
+    "level_page": 14,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "non-AI-assisted simple task group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "In the manual group, employees",
+      "n_arm": 102
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted simple task group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the AI-assisted groups",
+      "n_arm": 102
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T2",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E7"
+   ],
+   "estimates": [
+    "est_e7_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score.",
+    "level_page": 14,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "non-AI-assisted complex task group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the non-AI (manual) condition",
+      "n_arm": 102
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-assisted complex task group",
+      "is_reference": false,
+      "ai_model": "an advanced AI-based traffic management system",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "employees in the AI-assisted groups",
+      "n_arm": 102
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P41",
+    "page": 11,
+    "text": "In the traffic violation task, the AI system automatically detects common infractions (e.g. illegal turns, red-light violations) by analysing surveillance feeds and generates structured case files, including annotated video evidence and an initial legal code match. Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties within the regulatory range pro vided by the system. All official sanction documents must be drafted and issued by the employee. In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and docu mentation without AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P42",
+    "page": 11,
+    "text": "To define task complexity, we apply the Job Characteristics Model (Hackman and Oldham 1980 ), which assesses complexity along five dimen sions: skill variety, task identity, task significance, autonomy, and feedback. Using this framework, we found clear structural differences between the two task types in our study. The traffic accident handling task was classified as complex, as it requires high skill variety (e.g. integrating verbal testimony, physical evidence, and insights from AI-supported visual analysis), strong task identity (officers manage cases from start to finish), high task signifi cance (affecting legal accountability and road safety), substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or 2659",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P52",
+    "page": 14,
+    "text": "In real-world enforcement, employees often face situations that deviate from standard procedures, requiring not only routine knowledge but also creative adaptation. Following Janssen ( 2000 ), supervisors assessed IWB along three dimensions: process innovation (e.g. reorganizing workflows to improve efficiency), method innovation (e.g. combining oral testimony with video analysis to improve accuracy), and problem-solving innovation (e.g. reconstructing accident scenes using indirect evidence when surveillance is incomplete). Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score. Standardized evaluation forms with detailed behavioural anchors ( Appendix B ) ensured scoring consistency, and internal reliability was high ( α = 0.889).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P80",
+    "page": 23,
+    "text": "processes such as information retrieval, evidence labelling, legal cross- referencing, and preliminary liability assessment. This reduction was not merely a matter of saving time; it freed limited working memory resources, allowing employees to devote greater attention to intrinsic load (e.g. inter preting complex evidence, exercising discretion) and germane load (e.g. developing and integrating context-specific cognitive schemas). The mediat ing role of IWB corroborates this mechanism: once routine burdens were alleviated, employees were better able to generate, promote, and implement novel solutions (Janssen 2000 ). In contrast, in low-complexity tasks such as traffic violation processing, AI’s suggestions largely overlapped with employ ees’ existing procedural knowledge, offering limited additional relief and fewer opportunities for germane processing, thus producing smaller perfor mance gains.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P122",
+    "page": 32,
+    "text": "Appendix A2 : Task 2-Traffic Violation Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Incorrect penalty; Documentation failure Major procedural failure: Misjudgement or omission of violation; incorrect citation of legal provisions; serious errors or absence of documentation; substantial delay in case handling (exceeding deadline by more than 50%).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 58
+   },
+   {
+    "chunk": "P123",
+    "page": 33,
+    "text": "Score Evaluation Label Core Dimensions Standardized Rating Language 2 Needs Improvement Incomplete fact-checking; Legal application error; Time overrun Significant issues: Insufficient review of video evidence; incomplete documentation of involved parties; improper application of legal articles; insufficient justification for penalties or flawed documentation; slight delay (10–50%). 3 Acceptable/ Standard Legal accuracy; Minor documentation flaws; Procedural completeness Acceptable performance: Accurate identification of violation; penalties are generally appropriate; documentation is mostly complete but may have minor formatting issues; task completed on time. 4 Good Performance Full procedure execution; Clear reasoning; Above- average efficiency Standard-compliant performance: All violation elements are well verified; penalties are appropriate and justified; documentation is of good quality; displays ability to proactively supplement missing details; task completed 10–20% ahead of deadline.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P124",
+    "page": 33,
+    "text": "5 Outstanding Consistent legal reasoning; Perfect documentation; High responsiveness Outstanding performance: Able to resolve ambiguous or incomplete cases with clarity; procedures are fully followed; documentation is professional and well- structured; task completed more than 20% ahead of schedule, demonstrating both speed and quality. Appendix B. Innovative Work Behavior Rating Form Dimension 1-Process Innovation :Whether the employee improves, adjusts, or rede signs work processes to better handle cases. 1 (Very Poor) Rigidly follows procedures without adjustments, even when inefficient or inappropriate [Accident] Insists on full written statements from both parties in minor fender benders instead of proposing phone mediation; [Violation] Submits blurry surveillance footage through standard channels without proactively obtaining supplemental evidence 2 (Poor) Rarely adapts procedures, executes mechanically despite clear mismatches [Accident] Fails to streamline unclear responsibility cases, still follows rigid steps (e.g. testimony → diagram); [Violation] Handles foreign parking violators without integrating translation, causing repeated communication 3 (Moderate) Occasionally rearranges tasks (e.g. document order), but overall process remains unchanged [Accident] Prioritizes liability determination based on statements before completing minor details to accelerate process; [Violation] Uploads photo evidence early to speed up onsite ticket issuance 2681",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 186
+   },
+   {
+    "chunk": "P125",
+    "page": 34,
+    "text": "4 (Good) Frequently adjusts task sequences or documentation according to context to improve efficiency [Accident] Suggests merging statements in multi-party crashes to reduce duplication; [Violation] Adjusts the sequence of patrol and ticketing on weekends to alleviate congestion. 5 (Excellent) Proactively redesigns workflow or proposes new processes adopted by peers or supervisors [Accident] Creates a “Rapid Mediation Template” for handling minor traffic incidents; [Violation] Designs a checklist for batch processing of parking violations to speed up handling during busy hours. Dimension 2-Method Innovation:Whether the employee uses or develops new techniques, strategies, or tools to improve performance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P126",
+    "page": 34,
+    "text": "1 (Very Poor) Only uses default tools and methods, even when suboptimal [Accident] Determines liability based only on vehicle damage position, ignoring footage or trajectory analysis; [Violation] Relies on visual judgement for illegal parking without using zoning maps 2 (Poor) Occasionally tries alternatives but lacks proficiency or systematization [Accident] Checks driving routes via phone GPS but doesn’t cross-check with statements; [Violation] Attempts to use handheld printer for tickets but often fails due to improper handling 3 (Moderate) Uses contextual techniques but still relies mainly on standard methods [Accident] Retrieves data from the in-car dashcam to examine sudden braking; [Violation] Refers to heatmaps of common violation spots to plan patrol routes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P127",
+    "page": 34,
+    "text": "4 (Good) Integrates multiple technical tools to support judgements or improve speed [Accident] Combines skid mark measurements and vehicle idle time to identify collision point; [Violation] Cross- validates parking area geofencing with visual observation to confirm violation 5 (Excellent) Independently develops new techniques or significantly improves existing ones with reusability [Accident] Designs a standardized template to visualize vehicle trajectories for accident reporting; [Violation] Creates a structured SOP for categorizing and processing different types of parking violations. Dimension 3-Problem-Solving Innovation:Whether the employee creatively solves ambiguous, atypical, or challenging problems. 1 (Very Poor) Relies entirely on standard operations or external help when faced with complexity [Accident] When multiple parties shift blame at the scene, records passively without resolution; [Violation] Encounters unlicensed driver and avoids immediate handling by citing unclear jurisdiction 2682",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P128",
+    "page": 35,
+    "text": "2 (Poor) Tends to avoid ambiguous problems, choosing the simplest path [Accident] Marks both parties equally liable when statements conflict without deeper investigation; [Violation] Pushes foreign violation cases to the office without attempting mediation due to lack of translators 3 (Moderate) Can handle complex tasks with guidance, but offers only basic responses [Accident] Makes conservative liability judgements based on vehicle positioning when lacking witness testimony; [Violation] Takes evidence photos of suspicious licence plates and defers to investigators 4 (Good) Effectively identifies and flexibly addresses non-standard problems with clear reasoning [Accident] Refutes preliminary judgement by analysing travel direction and collision angle; [Violation] Traces frequent violations back to a commercial fleet that regularly places vehicles in restricted areas 5 (Excellent) Independently solves novel or highly uncertain problems with outstanding outcomes [Accident] Cross-references surrounding streetlight logs to verify the actual accident time; [Violation] Suggests designating certain streets as high-risk areas based on repeated patrol observations.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 152
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P39",
+    "page": 11,
+    "text": "a core department responsible for maintaining social stability and ensuring public safety, its primary functions include policing, criminal case manage ment, and traffic enforcement. The traffic division has recently deployed an advanced AI-based traffic management system that is deeply embedded in its operational processes, functioning as a decision-support tool rather than an autonomous agent. The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing. In the traffic accident task, upon receiving an accident report, the AI system automatically retrieves surround ing surveillance footage and uses image recognition to identify key visual indicators such as vehicle positions, debris locations, and collision points.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P40",
+    "page": 11,
+    "text": "These AI-supported visual analyses help officers in assessing the accident. Human officers arriving at the scene are responsible for collecting witness testimonies, verifying the accuracy of AI-identified elements (e.g. vehicle trajectories, physical evidence), supplementing missing information due to blind spots in camera coverage, and ultimately confirming or revising the system’s recommended liability assessment based on contextual evidence and domain knowledge. By contrast, employees in the non-AI (manual) condition must manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals, and writing full-length incident reports without algorithmic support.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P42",
+    "page": 11,
+    "text": "To define task complexity, we apply the Job Characteristics Model (Hackman and Oldham 1980 ), which assesses complexity along five dimen sions: skill variety, task identity, task significance, autonomy, and feedback. Using this framework, we found clear structural differences between the two task types in our study. The traffic accident handling task was classified as complex, as it requires high skill variety (e.g. integrating verbal testimony, physical evidence, and insights from AI-supported visual analysis), strong task identity (officers manage cases from start to finish), high task signifi cance (affecting legal accountability and road safety), substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or 2659",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P52",
+    "page": 14,
+    "text": "In real-world enforcement, employees often face situations that deviate from standard procedures, requiring not only routine knowledge but also creative adaptation. Following Janssen ( 2000 ), supervisors assessed IWB along three dimensions: process innovation (e.g. reorganizing workflows to improve efficiency), method innovation (e.g. combining oral testimony with video analysis to improve accuracy), and problem-solving innovation (e.g. reconstructing accident scenes using indirect evidence when surveillance is incomplete). Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score. Standardized evaluation forms with detailed behavioural anchors ( Appendix B ) ensured scoring consistency, and internal reliability was high ( α = 0.889).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P80",
+    "page": 23,
+    "text": "processes such as information retrieval, evidence labelling, legal cross- referencing, and preliminary liability assessment. This reduction was not merely a matter of saving time; it freed limited working memory resources, allowing employees to devote greater attention to intrinsic load (e.g. inter preting complex evidence, exercising discretion) and germane load (e.g. developing and integrating context-specific cognitive schemas). The mediat ing role of IWB corroborates this mechanism: once routine burdens were alleviated, employees were better able to generate, promote, and implement novel solutions (Janssen 2000 ). In contrast, in low-complexity tasks such as traffic violation processing, AI’s suggestions largely overlapped with employ ees’ existing procedural knowledge, offering limited additional relief and fewer opportunities for germane processing, thus producing smaller perfor mance gains.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P120",
+    "page": 32,
+    "text": "Appendices Appendix A1 : Task 1-Traffic Accident Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Judgement error; Response inefficiency Major case-handling failure: Misjudgement of liability or omission of critical evidence leading to administrative appeal or review rejection; severe procedural violations (e.g. missing witness statements, skipping mandatory on-site inspection); significant delay in completion (exceeding statutory time limit by more than 50%). 2 Needs Improvement Partial procedural flaw; Disputed logic; Low task efficiency Noticeable case flaws: Disputed or weak reasoning in liability determination; low completeness in reconstructing the incident scene; omission of key procedures (e.g. incomplete vehicle documentation); task exceeded deadline by 10–50%.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P121",
+    "page": 32,
+    "text": "3 Acceptable/ Standard Compliance met; Limited evidence completeness; Minor procedural flaws Adequate performance: Liability determination is basically accurate; procedures are generally followed; minor evidence gaps or procedural flaws exist but do not affect overall conclusion; task completed within deadline. 4 Good Performance Strong compliance; Clear reasoning; Timely execution Solid and efficient performance: Comprehensive integration of scene data, testimonies, and physical evidence; logic is clear and procedural compliance is ensured; documentation is well-structured; task completed 10–20% ahead of schedule. 5 Outstanding Full compliance; Judgement excellence; High efficiency & adaptability Excellent performance: Demonstrates accurate and coherent judgement even under uncertain or complex case conditions; all evidence and procedures are complete; documentation is rigorous and logical; task completed more than 20% ahead of schedule with outstanding quality and efficiency.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 126
+   },
+   {
+    "chunk": "P124",
+    "page": 33,
+    "text": "5 Outstanding Consistent legal reasoning; Perfect documentation; High responsiveness Outstanding performance: Able to resolve ambiguous or incomplete cases with clarity; procedures are fully followed; documentation is professional and well- structured; task completed more than 20% ahead of schedule, demonstrating both speed and quality. Appendix B. Innovative Work Behavior Rating Form Dimension 1-Process Innovation :Whether the employee improves, adjusts, or rede signs work processes to better handle cases. 1 (Very Poor) Rigidly follows procedures without adjustments, even when inefficient or inappropriate [Accident] Insists on full written statements from both parties in minor fender benders instead of proposing phone mediation; [Violation] Submits blurry surveillance footage through standard channels without proactively obtaining supplemental evidence 2 (Poor) Rarely adapts procedures, executes mechanically despite clear mismatches [Accident] Fails to streamline unclear responsibility cases, still follows rigid steps (e.g. testimony → diagram); [Violation] Handles foreign parking violators without integrating translation, causing repeated communication 3 (Moderate) Occasionally rearranges tasks (e.g. document order), but overall process remains unchanged [Accident] Prioritizes liability determination based on statements before completing minor details to accelerate process; [Violation] Uploads photo evidence early to speed up onsite ticket issuance 2681",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 186
+   },
+   {
+    "chunk": "P125",
+    "page": 34,
+    "text": "4 (Good) Frequently adjusts task sequences or documentation according to context to improve efficiency [Accident] Suggests merging statements in multi-party crashes to reduce duplication; [Violation] Adjusts the sequence of patrol and ticketing on weekends to alleviate congestion. 5 (Excellent) Proactively redesigns workflow or proposes new processes adopted by peers or supervisors [Accident] Creates a “Rapid Mediation Template” for handling minor traffic incidents; [Violation] Designs a checklist for batch processing of parking violations to speed up handling during busy hours. Dimension 2-Method Innovation:Whether the employee uses or develops new techniques, strategies, or tools to improve performance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P126",
+    "page": 34,
+    "text": "1 (Very Poor) Only uses default tools and methods, even when suboptimal [Accident] Determines liability based only on vehicle damage position, ignoring footage or trajectory analysis; [Violation] Relies on visual judgement for illegal parking without using zoning maps 2 (Poor) Occasionally tries alternatives but lacks proficiency or systematization [Accident] Checks driving routes via phone GPS but doesn’t cross-check with statements; [Violation] Attempts to use handheld printer for tickets but often fails due to improper handling 3 (Moderate) Uses contextual techniques but still relies mainly on standard methods [Accident] Retrieves data from the in-car dashcam to examine sudden braking; [Violation] Refers to heatmaps of common violation spots to plan patrol routes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P127",
+    "page": 34,
+    "text": "4 (Good) Integrates multiple technical tools to support judgements or improve speed [Accident] Combines skid mark measurements and vehicle idle time to identify collision point; [Violation] Cross- validates parking area geofencing with visual observation to confirm violation 5 (Excellent) Independently develops new techniques or significantly improves existing ones with reusability [Accident] Designs a standardized template to visualize vehicle trajectories for accident reporting; [Violation] Creates a structured SOP for categorizing and processing different types of parking violations. Dimension 3-Problem-Solving Innovation:Whether the employee creatively solves ambiguous, atypical, or challenging problems. 1 (Very Poor) Relies entirely on standard operations or external help when faced with complexity [Accident] When multiple parties shift blame at the scene, records passively without resolution; [Violation] Encounters unlicensed driver and avoids immediate handling by citing unclear jurisdiction 2682",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P128",
+    "page": 35,
+    "text": "2 (Poor) Tends to avoid ambiguous problems, choosing the simplest path [Accident] Marks both parties equally liable when statements conflict without deeper investigation; [Violation] Pushes foreign violation cases to the office without attempting mediation due to lack of translators 3 (Moderate) Can handle complex tasks with guidance, but offers only basic responses [Accident] Makes conservative liability judgements based on vehicle positioning when lacking witness testimony; [Violation] Takes evidence photos of suspicious licence plates and defers to investigators 4 (Good) Effectively identifies and flexibly addresses non-standard problems with clear reasoning [Accident] Refutes preliminary judgement by analysing travel direction and collision angle; [Violation] Traces frequent violations back to a commercial fleet that regularly places vehicles in restricted areas 5 (Excellent) Independently solves novel or highly uncertain problems with outstanding outcomes [Accident] Cross-references surrounding streetlight logs to verify the actual accident time; [Violation] Suggests designating certain streets as high-risk areas based on repeated patrol observations.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 152
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P39",
+    "page": 11,
+    "text": "a core department responsible for maintaining social stability and ensuring public safety, its primary functions include policing, criminal case manage ment, and traffic enforcement. The traffic division has recently deployed an advanced AI-based traffic management system that is deeply embedded in its operational processes, functioning as a decision-support tool rather than an autonomous agent. The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing. In the traffic accident task, upon receiving an accident report, the AI system automatically retrieves surround ing surveillance footage and uses image recognition to identify key visual indicators such as vehicle positions, debris locations, and collision points.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P40",
+    "page": 11,
+    "text": "These AI-supported visual analyses help officers in assessing the accident. Human officers arriving at the scene are responsible for collecting witness testimonies, verifying the accuracy of AI-identified elements (e.g. vehicle trajectories, physical evidence), supplementing missing information due to blind spots in camera coverage, and ultimately confirming or revising the system’s recommended liability assessment based on contextual evidence and domain knowledge. By contrast, employees in the non-AI (manual) condition must manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals, and writing full-length incident reports without algorithmic support.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P41",
+    "page": 11,
+    "text": "In the traffic violation task, the AI system automatically detects common infractions (e.g. illegal turns, red-light violations) by analysing surveillance feeds and generates structured case files, including annotated video evidence and an initial legal code match. Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties within the regulatory range pro vided by the system. All official sanction documents must be drafted and issued by the employee. In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and docu mentation without AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P42",
+    "page": 11,
+    "text": "To define task complexity, we apply the Job Characteristics Model (Hackman and Oldham 1980 ), which assesses complexity along five dimen sions: skill variety, task identity, task significance, autonomy, and feedback. Using this framework, we found clear structural differences between the two task types in our study. The traffic accident handling task was classified as complex, as it requires high skill variety (e.g. integrating verbal testimony, physical evidence, and insights from AI-supported visual analysis), strong task identity (officers manage cases from start to finish), high task signifi cance (affecting legal accountability and road safety), substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or 2659",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P52",
+    "page": 14,
+    "text": "In real-world enforcement, employees often face situations that deviate from standard procedures, requiring not only routine knowledge but also creative adaptation. Following Janssen ( 2000 ), supervisors assessed IWB along three dimensions: process innovation (e.g. reorganizing workflows to improve efficiency), method innovation (e.g. combining oral testimony with video analysis to improve accuracy), and problem-solving innovation (e.g. reconstructing accident scenes using indirect evidence when surveillance is incomplete). Each dimension was rated on a five-point scale, and the average formed the employee’s final IWB score. Standardized evaluation forms with detailed behavioural anchors ( Appendix B ) ensured scoring consistency, and internal reliability was high ( α = 0.889).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P80",
+    "page": 23,
+    "text": "processes such as information retrieval, evidence labelling, legal cross- referencing, and preliminary liability assessment. This reduction was not merely a matter of saving time; it freed limited working memory resources, allowing employees to devote greater attention to intrinsic load (e.g. inter preting complex evidence, exercising discretion) and germane load (e.g. developing and integrating context-specific cognitive schemas). The mediat ing role of IWB corroborates this mechanism: once routine burdens were alleviated, employees were better able to generate, promote, and implement novel solutions (Janssen 2000 ). In contrast, in low-complexity tasks such as traffic violation processing, AI’s suggestions largely overlapped with employ ees’ existing procedural knowledge, offering limited additional relief and fewer opportunities for germane processing, thus producing smaller perfor mance gains.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P120",
+    "page": 32,
+    "text": "Appendices Appendix A1 : Task 1-Traffic Accident Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Judgement error; Response inefficiency Major case-handling failure: Misjudgement of liability or omission of critical evidence leading to administrative appeal or review rejection; severe procedural violations (e.g. missing witness statements, skipping mandatory on-site inspection); significant delay in completion (exceeding statutory time limit by more than 50%). 2 Needs Improvement Partial procedural flaw; Disputed logic; Low task efficiency Noticeable case flaws: Disputed or weak reasoning in liability determination; low completeness in reconstructing the incident scene; omission of key procedures (e.g. incomplete vehicle documentation); task exceeded deadline by 10–50%.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P121",
+    "page": 32,
+    "text": "3 Acceptable/ Standard Compliance met; Limited evidence completeness; Minor procedural flaws Adequate performance: Liability determination is basically accurate; procedures are generally followed; minor evidence gaps or procedural flaws exist but do not affect overall conclusion; task completed within deadline. 4 Good Performance Strong compliance; Clear reasoning; Timely execution Solid and efficient performance: Comprehensive integration of scene data, testimonies, and physical evidence; logic is clear and procedural compliance is ensured; documentation is well-structured; task completed 10–20% ahead of schedule. 5 Outstanding Full compliance; Judgement excellence; High efficiency & adaptability Excellent performance: Demonstrates accurate and coherent judgement even under uncertain or complex case conditions; all evidence and procedures are complete; documentation is rigorous and logical; task completed more than 20% ahead of schedule with outstanding quality and efficiency.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 126
+   },
+   {
+    "chunk": "P122",
+    "page": 32,
+    "text": "Appendix A2 : Task 2-Traffic Violation Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Incorrect penalty; Documentation failure Major procedural failure: Misjudgement or omission of violation; incorrect citation of legal provisions; serious errors or absence of documentation; substantial delay in case handling (exceeding deadline by more than 50%).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 58
+   },
+   {
+    "chunk": "P123",
+    "page": 33,
+    "text": "Score Evaluation Label Core Dimensions Standardized Rating Language 2 Needs Improvement Incomplete fact-checking; Legal application error; Time overrun Significant issues: Insufficient review of video evidence; incomplete documentation of involved parties; improper application of legal articles; insufficient justification for penalties or flawed documentation; slight delay (10–50%). 3 Acceptable/ Standard Legal accuracy; Minor documentation flaws; Procedural completeness Acceptable performance: Accurate identification of violation; penalties are generally appropriate; documentation is mostly complete but may have minor formatting issues; task completed on time. 4 Good Performance Full procedure execution; Clear reasoning; Above- average efficiency Standard-compliant performance: All violation elements are well verified; penalties are appropriate and justified; documentation is of good quality; displays ability to proactively supplement missing details; task completed 10–20% ahead of deadline.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P124",
+    "page": 33,
+    "text": "5 Outstanding Consistent legal reasoning; Perfect documentation; High responsiveness Outstanding performance: Able to resolve ambiguous or incomplete cases with clarity; procedures are fully followed; documentation is professional and well- structured; task completed more than 20% ahead of schedule, demonstrating both speed and quality. Appendix B. Innovative Work Behavior Rating Form Dimension 1-Process Innovation :Whether the employee improves, adjusts, or rede signs work processes to better handle cases. 1 (Very Poor) Rigidly follows procedures without adjustments, even when inefficient or inappropriate [Accident] Insists on full written statements from both parties in minor fender benders instead of proposing phone mediation; [Violation] Submits blurry surveillance footage through standard channels without proactively obtaining supplemental evidence 2 (Poor) Rarely adapts procedures, executes mechanically despite clear mismatches [Accident] Fails to streamline unclear responsibility cases, still follows rigid steps (e.g. testimony → diagram); [Violation] Handles foreign parking violators without integrating translation, causing repeated communication 3 (Moderate) Occasionally rearranges tasks (e.g. document order), but overall process remains unchanged [Accident] Prioritizes liability determination based on statements before completing minor details to accelerate process; [Violation] Uploads photo evidence early to speed up onsite ticket issuance 2681",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 186
+   },
+   {
+    "chunk": "P125",
+    "page": 34,
+    "text": "4 (Good) Frequently adjusts task sequences or documentation according to context to improve efficiency [Accident] Suggests merging statements in multi-party crashes to reduce duplication; [Violation] Adjusts the sequence of patrol and ticketing on weekends to alleviate congestion. 5 (Excellent) Proactively redesigns workflow or proposes new processes adopted by peers or supervisors [Accident] Creates a “Rapid Mediation Template” for handling minor traffic incidents; [Violation] Designs a checklist for batch processing of parking violations to speed up handling during busy hours. Dimension 2-Method Innovation:Whether the employee uses or develops new techniques, strategies, or tools to improve performance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P126",
+    "page": 34,
+    "text": "1 (Very Poor) Only uses default tools and methods, even when suboptimal [Accident] Determines liability based only on vehicle damage position, ignoring footage or trajectory analysis; [Violation] Relies on visual judgement for illegal parking without using zoning maps 2 (Poor) Occasionally tries alternatives but lacks proficiency or systematization [Accident] Checks driving routes via phone GPS but doesn’t cross-check with statements; [Violation] Attempts to use handheld printer for tickets but often fails due to improper handling 3 (Moderate) Uses contextual techniques but still relies mainly on standard methods [Accident] Retrieves data from the in-car dashcam to examine sudden braking; [Violation] Refers to heatmaps of common violation spots to plan patrol routes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P127",
+    "page": 34,
+    "text": "4 (Good) Integrates multiple technical tools to support judgements or improve speed [Accident] Combines skid mark measurements and vehicle idle time to identify collision point; [Violation] Cross- validates parking area geofencing with visual observation to confirm violation 5 (Excellent) Independently develops new techniques or significantly improves existing ones with reusability [Accident] Designs a standardized template to visualize vehicle trajectories for accident reporting; [Violation] Creates a structured SOP for categorizing and processing different types of parking violations. Dimension 3-Problem-Solving Innovation:Whether the employee creatively solves ambiguous, atypical, or challenging problems. 1 (Very Poor) Relies entirely on standard operations or external help when faced with complexity [Accident] When multiple parties shift blame at the scene, records passively without resolution; [Violation] Encounters unlicensed driver and avoids immediate handling by citing unclear jurisdiction 2682",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P128",
+    "page": 35,
+    "text": "2 (Poor) Tends to avoid ambiguous problems, choosing the simplest path [Accident] Marks both parties equally liable when statements conflict without deeper investigation; [Violation] Pushes foreign violation cases to the office without attempting mediation due to lack of translators 3 (Moderate) Can handle complex tasks with guidance, but offers only basic responses [Accident] Makes conservative liability judgements based on vehicle positioning when lacking witness testimony; [Violation] Takes evidence photos of suspicious licence plates and defers to investigators 4 (Good) Effectively identifies and flexibly addresses non-standard problems with clear reasoning [Accident] Refutes preliminary judgement by analysing travel direction and collision angle; [Violation] Traces frequent violations back to a commercial fleet that regularly places vehicles in restricted areas 5 (Excellent) Independently solves novel or highly uncertain problems with outstanding outcomes [Accident] Cross-references surrounding streetlight logs to verify the actual accident time; [Violation] Suggests designating certain streets as high-risk areas based on repeated patrol observations.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 152
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 13,
+    "text": "Using standar dized rating forms ( Appendix A1 for traffic accidents; A2 for traffic violations) developed in consultation with the bureau’s appraisal division, the panel assessed five core dimensions: task process execution, evidence handling, judgement accuracy, procedural compliance, and efficiency.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "performance rating forms"
+   },
+   {
+    "id": "X2",
+    "page": 14,
+    "text": "Standardized evaluation forms with detailed behavioural anchors ( Appendix B ) ensured scoring consistency, and internal reliability was high ( α = 0.889).",
+    "unit_ids": [
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "IWB evaluation forms"
+   },
+   {
+    "id": "X3",
+    "page": 17,
+    "text": "The regression models are detailed in appendix c , while the results are summarized in Table 3 .",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "detailed regression models"
+   },
+   {
+    "id": "X4",
+    "page": 26,
+    "text": "Journal of Public Administration Research & Theory 21 (Supplement 3): i301–i319. https://doi. org/10.1093/jopart/mur026 .",
+    "unit_ids": [],
+    "may_hold": "journal reference"
+   },
+   {
+    "id": "X5",
+    "page": 26,
+    "text": "Journal of Public Administration Research & Theory 21 (Supplement 3): i363–i380. https://doi.org/10.1093/jopart/ mur031 .",
+    "unit_ids": [],
+    "may_hold": "journal reference"
+   },
+   {
+    "id": "X6",
+    "page": 32,
+    "text": "Appendices Appendix A1 : Task 1-Traffic Accident Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Judgement error; Response inefficiency Major case-handling failure: Misjudgement of liability or omission of critical evidence leading to administrative appeal or review rejection; severe procedural violations (e.g. missing witness statements, skipping mandatory on-site inspection); significant delay in completion (exceeding statutory time limit by more than 50%).",
+    "unit_ids": [
+     "U1",
+     "U3"
+    ],
+    "may_hold": "accident performance rating table"
+   },
+   {
+    "id": "X7",
+    "page": 32,
+    "text": "Appendix A2 : Task 2-Traffic Violation Handling Standardized Performance Rating Table Score Evaluation Label Core Dimensions Standardized Rating Language 1 Severely Inadequate Compliance failure; Incorrect penalty; Documentation failure Major procedural failure: Misjudgement or omission of violation; incorrect citation of legal provisions; serious errors or absence of documentation; substantial delay in case handling (exceeding deadline by more than 50%).",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "violation performance rating table"
+   },
+   {
+    "id": "X8",
+    "page": 33,
+    "text": "4 Good Performance Full procedure execution; Clear reasoning; Above- average efficiency Standard-compliant performance: All violation elements are well verified; penalties are appropriate and justified; documentation is of good quality; displays ability to proactively supplement missing details; task completed 10–20% ahead of deadline.",
+    "unit_ids": [],
+    "may_hold": "appendix text"
+   },
+   {
+    "id": "X9",
+    "page": 33,
+    "text": "Appendix B. Innovative Work Behavior Rating Form Dimension 1-Process Innovation :Whether the employee improves, adjusts, or rede signs work processes to better handle cases.",
+    "unit_ids": [
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "IWB rating form"
+   },
+   {
+    "id": "X10",
+    "page": 35,
+    "text": "Appendix C: Regression Model Table This appendix contains a detailed list of the regression models used in the analysis.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "list of regression models"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 67 (1933 of 703 characters)",
+  "page": 2,
+  "lines": [
+   36,
+   67
+  ],
+  "text": "As Artificial Intelligence (AI) spreads in the public sector, its role in enhancing job performance merits attention. Framing AI as augmentation rather than automation, this study draws on Cognitive Load Theory to examine AI’s value as a cognitive partner. A field experiment with 408 employees in a Southwest China public security bureau used a 2 × 2 factorial design (AI vs. no AI; simple vs. complex tasks). Results show AI assistance significantly improves performance by fostering innovative work behavior, with stronger effects under complex tasks. Findings advance theory on human-AI collaboration and guide managers in leveraging AI. © 2025 Informa UK Limited, trading as Taylor & Francis Group."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "As Artificial Intelligence (AI) spreads in the public sector, its role in enhancing job performance merits attention.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "Framing AI as augmentation rather than automation, this study draws on Cognitive Load Theory to examine AI’s value as a cognitive partner.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "A field experiment with 408 employees in a Southwest China public security bureau used a 2 × 2 factorial design (AI vs. no AI; simple vs. complex tasks).",
+   "kind": "method",
+   "numbers": [
+    "408",
+    "2",
+    "2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "Results show AI assistance significantly improves performance by fostering innovative work behavior, with stronger effects under complex tasks.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "This study demonstrates that AI assistance significantly improves public sector employee performance, with effects especially pronounced in complex tasks."
+    },
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "First, it identifies IWB as the core psychological mechanism through which AI enhances performance, shifting the focus from automation to cognitive stimula tion."
+    },
+    {
+     "id": "I28",
+     "page": 4,
+     "text": "This advances micro-level theorization in public administration by explaining how AI works, not just whether it works.Second, the study refines the task-AI fit framework by showing that AI’s value is contin gent on task complexity."
+    },
+    {
+     "id": "I29",
+     "page": 4,
+     "text": "In high-discretion, cognitively demanding tasks, AI enables employees to process information more effectively and engage in adaptive problem-solving, while in routine tasks, its impact is modest.Third, it provides practical guidance for public man agers."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_e1_1",
+    "est_e1_5",
+    "est_e1_6",
+    "est_e2_1",
+    "est_e3_1",
+    "est_e4_1",
+    "est_e5_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "Findings advance theory on human-AI collaboration and guide managers in leveraging AI. © 2025 Informa UK Limited, trading as Taylor & Francis Group.",
+   "kind": "implication",
+   "numbers": [
+    "2025"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A4",
+   "statement": "AI assistance significantly improves overall work performance.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D52"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "This study demonstrates that AI assistance significantly improves public sector employee performance, with effects especially pronounced in complex tasks."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 21,
+     "text": "Discussion Our findings show that AI assistance improves public sector employee performance, with the largest gains in complex tasks."
+    },
+    {
+     "id": "D52",
+     "page": 25,
+     "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A4",
+   "statement": "AI assistance fosters overall innovative work behavior.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D34",
+    "D52"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "First, it identifies IWB as the core psychological mechanism through which AI enhances performance, shifting the focus from automation to cognitive stimula tion."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 22,
+     "text": "do not stem from automation alone, but from the stimulation of IWB that AI enables by freeing cognitive resources for higher-order reasoning and pro blem solving."
+    },
+    {
+     "id": "D34",
+     "page": 24,
+     "text": "First, our results suggest that AI’s value extends beyond automation to include its potential to stimulate IWB, espe cially in complex tasks requiring higher-order cognition."
+    },
+    {
+     "id": "D52",
+     "page": 25,
+     "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A4",
+   "statement": "The improvement in work performance from AI assistance is stronger under complex tasks.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "complex tasks",
+   "intro_ids": [
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D52"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "This study demonstrates that AI assistance significantly improves public sector employee performance, with effects especially pronounced in complex tasks."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 21,
+     "text": "Discussion Our findings show that AI assistance improves public sector employee performance, with the largest gains in complex tasks."
+    },
+    {
+     "id": "D52",
+     "page": 25,
+     "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D17",
+   "statement": "In low-complexity tasks such as traffic violation processing, AI produced smaller performance gains by offering limited additional relief and fewer opportunities for germane processing.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I29"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I29",
+     "page": 4,
+     "text": "In high-discretion, cognitively demanding tasks, AI enables employees to process information more effectively and engage in adaptive problem-solving, while in routine tasks, its impact is modest.Third, it provides practical guidance for public man agers."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D16",
+   "statement": "Once routine burdens were alleviated by AI, employees were better able to generate, promote, and implement novel solutions, demonstrating the mediating role of innovative work behaviour.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27",
+    "I113"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D30",
+    "D31",
+    "D51",
+    "D52"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "First, it identifies IWB as the core psychological mechanism through which AI enhances performance, shifting the focus from automation to cognitive stimula tion."
+    },
+    {
+     "id": "I113",
+     "page": 10,
+     "text": "Based on this rationale, we propose the following hypothesis: H3 : Public sector employee IWB has a significant mediating effect on the relationship between AI assistance and work performance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 22,
+     "text": "do not stem from automation alone, but from the stimulation of IWB that AI enables by freeing cognitive resources for higher-order reasoning and pro blem solving."
+    },
+    {
+     "id": "D30",
+     "page": 24,
+     "text": "Fourth, by identifying the partial mediating role of IWB in the AI- performance relationship, this study shifts the scholarly conversation from whether AI is effective to how and why it is effective, directly responding to calls to uncover the behavioural and cognitive micro-foundations of digital innovation in government (Meijer and Bekkers 2015 )."
+    },
+    {
+     "id": "D31",
+     "page": 24,
+     "text": "The findings indicate that AI’s performance advantages do not stem solely from speed or consis tency gains through automation; rather, they arise from the technology’s ability to reduce extraneous load, release cognitive resources, and enable employees to engage in innovative behaviours that translate new insights into higher-quality execution."
+    },
+    {
+     "id": "D51",
+     "page": 25,
+     "text": "We hypothesized that AI assistance would improve performance, have stronger effects in complex tasks, and that IWB would partially mediate this relationship."
+    },
+    {
+     "id": "D52",
+     "page": 25,
+     "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D34",
+   "statement": "AI's value includes its potential to stimulate innovative work behaviour (IWB), especially in complex tasks requiring higher-order cognition.",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27",
+    "I113"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D16",
+    "D30",
+    "D31",
+    "D51",
+    "D52"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "First, it identifies IWB as the core psychological mechanism through which AI enhances performance, shifting the focus from automation to cognitive stimula tion."
+    },
+    {
+     "id": "I113",
+     "page": 10,
+     "text": "Based on this rationale, we propose the following hypothesis: H3 : Public sector employee IWB has a significant mediating effect on the relationship between AI assistance and work performance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 22,
+     "text": "do not stem from automation alone, but from the stimulation of IWB that AI enables by freeing cognitive resources for higher-order reasoning and pro blem solving."
+    },
+    {
+     "id": "D16",
+     "page": 23,
+     "text": "The mediat ing role of IWB corroborates this mechanism: once routine burdens were alleviated, employees were better able to generate, promote, and implement novel solutions (Janssen 2000 )."
+    },
+    {
+     "id": "D30",
+     "page": 24,
+     "text": "Fourth, by identifying the partial mediating role of IWB in the AI- performance relationship, this study shifts the scholarly conversation from whether AI is effective to how and why it is effective, directly responding to calls to uncover the behavioural and cognitive micro-foundations of digital innovation in government (Meijer and Bekkers 2015 )."
+    },
+    {
+     "id": "D31",
+     "page": 24,
+     "text": "The findings indicate that AI’s performance advantages do not stem solely from speed or consis tency gains through automation; rather, they arise from the technology’s ability to reduce extraneous load, release cognitive resources, and enable employees to engage in innovative behaviours that translate new insights into higher-quality execution."
+    },
+    {
+     "id": "D51",
+     "page": 25,
+     "text": "We hypothesized that AI assistance would improve performance, have stronger effects in complex tasks, and that IWB would partially mediate this relationship."
+    },
+    {
+     "id": "D52",
+     "page": 25,
+     "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 21,
+   "text": "Discussion Our findings show that AI assistance improves public sector employee performance, with the largest gains in complex tasks."
+  },
+  {
+   "id": "D2",
+   "page": 21,
+   "text": "Crucially, these gains Table 5."
+  },
+  {
+   "id": "D3",
+   "page": 21,
+   "text": "Regression results of the mediating effect of creativity."
+  },
+  {
+   "id": "D4",
+   "page": 21,
+   "text": "All p-values are adjusted for multiple testing using the Romano- Wolf procedure (RW-adj p)."
+  },
+  {
+   "id": "D5",
+   "page": 21,
+   "text": "PUBLIC MANAGEMENT REVIEW 2669"
+  },
+  {
+   "id": "D6",
+   "page": 22,
+   "text": "do not stem from automation alone, but from the stimulation of IWB that AI enables by freeing cognitive resources for higher-order reasoning and pro blem solving."
+  },
+  {
+   "id": "D7",
+   "page": 22,
+   "text": "Below we connect these patterns to the theoretical arguments developed earlier, unpack the mechanisms and boundary conditions, and outline implications for research and practice."
+  },
+  {
+   "id": "D8",
+   "page": 22,
+   "text": "Theoretical implications First, the findings of this study provide empirical evidence for extending CLT to AI-enabled public sector work."
+  },
+  {
+   "id": "D9",
+   "page": 22,
+   "text": "The results demonstrate that AI can purposefully reshape the allocation structure of intrinsic, extraneous, and germane cognitive load Sweller ( 1988 ); Chandler and Sweller ( 1991 ); F. Paas, Renkl, and Sweller ( 2003 ), thereby altering employees’ work strategies and performance."
+  },
+  {
+   "id": "D10",
+   "page": 22,
+   "text": "In the complex traffic accident handling task, AI substantially reduced extraneous load by automating low-value but time-intensive Table 6."
+  },
+  {
+   "id": "D11",
+   "page": 22,
+   "text": "Results of Bootstrap analysis."
+  },
+  {
+   "id": "D12",
+   "page": 22,
+   "text": "Boot SE Bootstrapping Effect Ratio Bias-corrected 95% CI Percentile 95% Lower Upper Lower Upper Total Effect 0.916 0.115 0.677 1.140 0.678 1.145 100% Indirect Effect 0.252 0.051 0.166 0.366 0.162 0.362 27.51% Direct Effect 0.664 0.117 0.423 0.892 0.423 0.892 72.49% Figure 7."
+  },
+  {
+   "id": "D13",
+   "page": 22,
+   "text": "Summary of causal mediation analysis results."
+  },
+  {
+   "id": "D14",
+   "page": 23,
+   "text": "processes such as information retrieval, evidence labelling, legal cross- referencing, and preliminary liability assessment."
+  },
+  {
+   "id": "D15",
+   "page": 23,
+   "text": "This reduction was not merely a matter of saving time; it freed limited working memory resources, allowing employees to devote greater attention to intrinsic load (e.g. inter preting complex evidence, exercising discretion) and germane load (e.g. developing and integrating context-specific cognitive schemas)."
+  },
+  {
+   "id": "D16",
+   "page": 23,
+   "text": "The mediat ing role of IWB corroborates this mechanism: once routine burdens were alleviated, employees were better able to generate, promote, and implement novel solutions (Janssen 2000 )."
+  },
+  {
+   "id": "D17",
+   "page": 23,
+   "text": "In contrast, in low-complexity tasks such as traffic violation processing, AI’s suggestions largely overlapped with employ ees’ existing procedural knowledge, offering limited additional relief and fewer opportunities for germane processing, thus producing smaller perfor mance gains."
+  },
+  {
+   "id": "D18",
+   "page": 23,
+   "text": "These differential effects reflect CLT’s predicted nonlinear load-performance relationship (Sweller, Ayres, and Kalyuga 2011 ) and define an important boundary condition: when baseline extraneous load is already low, the marginal utility of AI support diminishes substantially."
+  },
+  {
+   "id": "D19",
+   "page": 23,
+   "text": "Second, the study clarifies AI’s functional positioning in human-AI col laboration, emphasizing its value as a cognitive augmentation partner rather than a complete substitute."
+  },
+  {
+   "id": "D20",
+   "page": 23,
+   "text": "In high-discretion public sector tasks, employees often need to integrate diverse and ambiguous information to reach judge ments."
+  },
+  {
+   "id": "D21",
+   "page": 23,
+   "text": "If AI is perceived as a ‘black box’ replacing human decision-making, it can trigger algorithm aversion (Dietvorst, Simmons, and Massey 2015 ; Keppeler 2024 )."
+  },
+  {
+   "id": "D22",
+   "page": 23,
+   "text": "Our intervention addressed this challenge through three measures: visualizing AI reasoning logic, framing AI as a supportive tool rather than a decision-maker, and enabling employees to compare AI out puts with their own edits in real time."
+  },
+  {
+   "id": "D23",
+   "page": 23,
+   "text": "These measures effectively mitigated resistance, allowing employees to absorb and apply AI suggestions while retaining final judgement authority."
+  },
+  {
+   "id": "D24",
+   "page": 23,
+   "text": "This process not only validates the augmentation-over-automation perspective in human-AI collaboration (Brynjolfsson and McAfee 2014 ) but also enriches research on trust and transparency, demonstrating that factors such as institutional framing, inter face design, and human control – rather than accuracy alone – critically shape AI adoption and its performance effects (Faraj, Pachidi, and Sayegh 2018 ; Schuetz and Venkatesh 2020 )."
+  },
+  {
+   "id": "D25",
+   "page": 23,
+   "text": "Third, the study refines the concept of task-AI fit by revealing the con textual dependency of AI’s value creation."
+  },
+  {
+   "id": "D26",
+   "page": 23,
+   "text": "The substantial performance gains in high-complexity contexts indicate that value maximization occurs when AI and humans form a relationship of cognitive complementarity: AI removes low-value information processing, provides structured cues, and supports pattern recognition, while humans apply contextualized judgement under uncertainty."
+  },
+  {
+   "id": "D27",
+   "page": 23,
+   "text": "This deepens contingency-based perspectives on com plexity and performance in public administration (O’Toole and Meier 2015 ) and offers theoretical support for differentiated AI deployment strategies- PUBLIC MANAGEMENT REVIEW 2671"
+  },
+  {
+   "id": "D28",
+   "page": 24,
+   "text": "returns vary systematically across task types, meaning that deployment should be selective and context-specific."
+  },
+  {
+   "id": "D29",
+   "page": 24,
+   "text": "Moreover, the larger benefits observed among lower-skill employees suggest a resource substitution effect: by providing additional cues, structure, and feedback, AI compensates for underdeveloped individual schemas, thereby more strongly stimulat ing IWB."
+  },
+  {
+   "id": "D30",
+   "page": 24,
+   "text": "Fourth, by identifying the partial mediating role of IWB in the AI- performance relationship, this study shifts the scholarly conversation from whether AI is effective to how and why it is effective, directly responding to calls to uncover the behavioural and cognitive micro-foundations of digital innovation in government (Meijer and Bekkers 2015 )."
+  },
+  {
+   "id": "D31",
+   "page": 24,
+   "text": "The findings indicate that AI’s performance advantages do not stem solely from speed or consis tency gains through automation; rather, they arise from the technology’s ability to reduce extraneous load, release cognitive resources, and enable employees to engage in innovative behaviours that translate new insights into higher-quality execution."
+  },
+  {
+   "id": "D32",
+   "page": 24,
+   "text": "This discovery not only links CLT with digital governance research in public administration but also lays the theoretical groundwork for future investigations into AI’s behavioural mechanisms under varying institutional and task contexts."
+  },
+  {
+   "id": "D33",
+   "page": 24,
+   "text": "Practical implications The findings of this study offer evidence that can guide public sector organiza tions considering AI-assisted systems."
+  },
+  {
+   "id": "D34",
+   "page": 24,
+   "text": "First, our results suggest that AI’s value extends beyond automation to include its potential to stimulate IWB, espe cially in complex tasks requiring higher-order cognition."
+  },
+  {
+   "id": "D35",
+   "page": 24,
+   "text": "By reducing routine burdens, AI may allow employees to focus on creative and analytical reason ing, which could position AI as a cognitive partner rather than a decision substitute."
+  },
+  {
+   "id": "D36",
+   "page": 24,
+   "text": "Second, the benefits of AI appear to be most pronounced in tasks that demand high cognitive effort, such as multi-source evidence integration, pattern recognition, and interpretive reasoning, where AI helps reduce extra neous cognitive load and enhances task performance."
+  },
+  {
+   "id": "D37",
+   "page": 24,
+   "text": "Based on these findings, we recommend a selective deployment strategy that focuses on tasks with the greatest potential for cognitive complementarity and encourages localized trials and staged evaluations."
+  },
+  {
+   "id": "D38",
+   "page": 24,
+   "text": "Third, to maximize the value of AI, organizations may need to reconsider performance metrics, focusing on adaptability, initia tive, and value-added problem-solving rather than speed or output volume alone."
+  },
+  {
+   "id": "D39",
+   "page": 24,
+   "text": "Finally, the study points to the importance of a task-sensitive, beha viour-focused, and system-aware approach to AI adoption, ensuring that AI is used where it can enhance human judgement, support adaptive behaviour, and lead to meaningful public service improvements."
+  },
+  {
+   "id": "D40",
+   "page": 24,
+   "text": "When implemented in the right contexts with thoughtful institutional design, AI may serve as a catalyst for both individual and organizational capacity building."
+  },
+  {
+   "id": "D41",
+   "page": 25,
+   "text": "Limitations and future research Despite its contributions, this study has several limitations that suggest directions for future research."
+  },
+  {
+   "id": "D42",
+   "page": 25,
+   "text": "First, although we theorize that AI may reduce cognitive load and stimulate IWB, we did not directly measure psychological mechanisms such as perceived surveillance, decision fatigue, or resistance."
+  },
+  {
+   "id": "D43",
+   "page": 25,
+   "text": "Future research should incorporate psychometric or physiological measures to better capture both the enabling and potentially adverse effects of AI."
+  },
+  {
+   "id": "D44",
+   "page": 25,
+   "text": "Second, the study was conducted in a single public security bureau in Southwest China, which may limit external validity."
+  },
+  {
+   "id": "D45",
+   "page": 25,
+   "text": "Organizational culture, leadership norms, and technology readiness vary across jurisdictions and countries, and cross-regional or international replications are needed to assess the robustness and transferability of our findings."
+  },
+  {
+   "id": "D46",
+   "page": 25,
+   "text": "Third, while our findings suggest performance gains from AI, they do not preclude the possibility of trade-offs, such as over-reliance on algorithmic outputs, loss of procedural flexibility, or errors induced by automation."
+  },
+  {
+   "id": "D47",
+   "page": 25,
+   "text": "Additionally, the short duration of the study (30 days) limits our understanding of the long- term effects."
+  },
+  {
+   "id": "D48",
+   "page": 25,
+   "text": "Future research should explore whether the improvements in performance and IWB are sustainable over a longer period and whether any negative trade-offs emerge over time."
+  },
+  {
+   "id": "D49",
+   "page": 25,
+   "text": "Conclusion This study examined how AI assistance affects employee performance in public sector settings, focusing on the cognitive and behavioural mechanisms underlying these effects."
+  },
+  {
+   "id": "D50",
+   "page": 25,
+   "text": "Drawing on CLT, we conducted a field experiment in a municipal public security bureau, collecting performance data from employ ees handling both complex traffic accident cases and simple traffic violation cases."
+  },
+  {
+   "id": "D51",
+   "page": 25,
+   "text": "We hypothesized that AI assistance would improve performance, have stronger effects in complex tasks, and that IWB would partially mediate this relationship."
+  },
+  {
+   "id": "D52",
+   "page": 25,
+   "text": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  },
+  {
+   "id": "D53",
+   "page": 25,
+   "text": "These findings extend CLT into the context of AI-enabled public work, clarify AI’s role as a cognitive augmenta tion tool rather than a decision-making substitute, and refine task-AI fit theory by identifying cognitive complementarity as a core mechanism."
+  },
+  {
+   "id": "D54",
+   "page": 25,
+   "text": "This study advances understanding of how AI’s benefits materialize through changes in cognitive load and work behaviour, providing a theoretical basis for future research on human-AI collaboration in public administration."
+  }
+ ],
+ "uncovered_units": [
+  "U2",
+  "U5",
+  "U6"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D52",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "D52",
+   "statement": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  },
+  {
+   "claim_id": "C2/D52",
+   "number": "three",
+   "unit_id": "U4",
+   "from": "D52",
+   "statement": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  },
+  {
+   "claim_id": "C3/D52",
+   "number": "three",
+   "unit_id": "U3",
+   "from": "D52",
+   "statement": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  },
+  {
+   "claim_id": "d2/D52",
+   "number": "three",
+   "unit_id": "U5",
+   "from": "D52",
+   "statement": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  },
+  {
+   "claim_id": "d3/D52",
+   "number": "three",
+   "unit_id": "U6",
+   "from": "D52",
+   "statement": "The results supported all three hypotheses, showing that AI improved performance most when tasks were cognitively demanding, reduced extraneous load, and fostered IWB."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D52",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a count of hypotheses in the paper and does not derive from the printed effect estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D52",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a count of hypotheses in the paper and does not derive from the printed effect estimates.",
+   "unit_id": "U4",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D52",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a count of hypotheses in the paper and does not derive from the printed effect estimates.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/D52",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a count of hypotheses in the paper and does not derive from the printed effect estimates.",
+   "unit_id": "U5",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/D52",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a count of hypotheses in the paper and does not derive from the printed effect estimates.",
+   "unit_id": "U6",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e1_1",
+    "est_e2_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e3_1",
+    "est_e8_1",
+    "est_e9_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e4_1",
+    "est_e11_1",
+    "est_e12_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e5_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d2"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e6_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d3"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_e7_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

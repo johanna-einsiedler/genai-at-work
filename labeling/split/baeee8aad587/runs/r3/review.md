@@ -1,6 +1,6 @@
 # Split extraction, a trial — If ChatGPT can do it, where is my creativity? generative AI boosts performance but diminishes experience in creative writing (baeee8aad587)
 
-Four passes run 2026-11-17 11:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 39,875 input and 10,122 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:33 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 43,590 input and 13,191 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,145 +8,147 @@ Four passes run 2026-11-17 11:44 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Creative writing task and surveys | Participants described uses for a hypothetical printer from 2097 within a 10-minute limit. The task was flanked by pre-task and post-task surveys measuring their perceptions of creative writing and generative AI. | Current students studying at a university in the United Kingdom | p. 5 ✓ “The creative writing task involved describing uses for a hypothetical "printer that can print anything in 2097" within a 10-min time limit by writing a short piece (approx. 100 words), "to best demonstrate their creativity and writing quality".” |
+| T1 | Creative writing task | Describing uses for a hypothetical printer that can print anything in 2097 within a 10-minute time limit by writing a short piece. | 225 current students studying at a university in the UK | p. 5 ✓ “The creative writing task involved describing uses for a hypothetical "printer that can print anything in 2097" within a 10-min time limit by writing a short piece (approx. 100 words)” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control condition | Participants were forbidden from using ChatGPT for the task. | Current students studying at a university in the United Kingdom |  |  | p. 5 ✓ “the control condition (these participants were forbidden from using ChatGPT for the task)” |
-| T1 | T1 |  |  | AI condition | Participants were explicitly asked to make sure they used ChatGPT for the task. | Current students studying at a university in the United Kingdom |  |  | p. 5 ✓ “the experimental condition or ‘AI group’ (these participants were explicitly asked to make sure they used ChatGPT for the task).” |
-| C2 | T1 | yes | no_ai_concurrent | Human-only dyad | Participants who did not use ChatGPT or any other digital tools for the task. | Current students studying at a university in the United Kingdom |  |  | p. 6 ✓ “Human-only (participants who did not use ChatGPT or any other digital tools for the task)” |
-| T2 | T1 |  |  | AI-only dyad | Participants who entirely relied on ChatGPT to complete the task. | Current students studying at a university in the United Kingdom |  |  | p. 6 ✓ “AI-only (participants who entirely relied on ChatGPT to complete the task)” |
-| T3 | T1 |  |  | AI-led dyad | Participants who primarily relied on ChatGPT to complete the task. | Current students studying at a university in the United Kingdom |  |  | p. 6 ✓ “AI-led (participants who primarily relied on ChatGPT to complete the task)” |
-| T4 | T1 |  |  | Human-AI-dyadic | Participants who interacted actively with ChatGPT during the task. | Current students studying at a university in the United Kingdom |  |  | p. 7 ✗ “Human-AI-dyadic (participants who interacted actively with ChatGPT during the task).” |
+| C | T1 | yes | no_ai_concurrent | Control | forbidden from using ChatGPT for the task | students randomly assigned to the control condition |  |  | p. 5 ✓ “the control condition (these participants were forbidden from using ChatGPT for the task)” |
+| T1 | T1 |  |  | AI | explicitly asked to make sure they used ChatGPT for the task | students randomly assigned to the AI condition |  |  | p. 5 ✓ “the experimental condition or ‘AI group’ (these participants were explicitly asked to make sure they used ChatGPT for the task)” |
+| C2 | T1 | yes | no_ai_concurrent | Human-only dyad | did not use ChatGPT or any other digital tools for the task | participants who did not use ChatGPT or any other digital tools for the task |  |  | p. 6 ✓ “Human-only (participants who did not use ChatGPT or any other digital tools for the task)” |
+| T2 | T1 |  |  | AI-only dyad | entirely relied on ChatGPT to complete the task | participants who entirely relied on ChatGPT to complete the task |  |  | p. 6 ✓ “AI-only (participants who entirely relied on ChatGPT to complete the task)” |
+| T3 | T1 |  |  | AI-led dyad | primarily relied on ChatGPT to complete the task | participants who primarily relied on ChatGPT to complete the task |  |  | p. 6 ✓ “AI-led (participants who primarily relied on ChatGPT to complete the task)” |
+| T4 | T1 |  |  | Human-AI-dyadic | interacted actively with ChatGPT during the task | participants who interacted actively with ChatGPT during the task |  |  | p. 6 ✗ “Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Frequency of creativity | number of different uses | up | performance | output_count | productivity_time | output | Total number of different uses of the printer, automatically counted using large language models | p. 5 ✓ “Fluency (quantity of ideas) indicated by the total number of different uses of the printer” |
-| O2 | Flexibility of creativity | number of unique conceptual domains | up | performance | other | productivity_quality | output | Total number of unique conceptual domains represented by the generated uses, automatically counted using large language models | p. 5 ✓ “Flexibility (variety/quality of ideas) indicated by the total number of unique conceptual domains represented by these uses.” |
-| O3 | Inaccuracy of writing | number of grammar mistakes | down | performance | error_count | productivity_quality | output | Assessed using Grammarly by counting the number of detected grammar mistakes | p. 5 ✓ “We evaluated the inaccuracy by counting the number of grammar mistakes (including spelling, grammar, and punctuation)” |
-| O4 | Unclarity of writing | number of clarity suggestions | down | performance | error_count | productivity_quality | output | Assessed using Grammarly by counting the number of suggestions for word choice, sentence structure, and tone adjustments | p. 5 ✓ “unclarity (the number of suggestions for word choice, sentence structure, tone adjustments) detected by Grammarly.” |
-| O5 | Writing time | time spent | down | performance | duration | productivity_time | worker | Time spent by the participant to complete the writing task | p. 5 ✓ “using frequency, flexibility, inaccuracy, unclarity, and writing time, as the dependent variable.” |
-| O6 | Change in perceived value of creative writing | points on a 5-point Likert scale | up | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 7 ✓ “the perceived enjoyment and value of creativity and writing also declined significantly in the AI condition.” |
-| O7 | Change in enjoyment of creative writing | points on a 5-point Likert scale | up | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 7 ✓ “the perceived enjoyment and value of creativity and writing also declined significantly in the AI condition.” |
-| O8 | Change in intellectual difficulty of creative writing | points on a 5-point Likert scale | down | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 7 ✓ “both the required effort and perceived difficulty for creative writing decreased significantly after using ChatGPT” |
-| O9 | Change in effort required for creative writing | points on a 5-point Likert scale | down | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 7 ✓ “both the required effort and perceived difficulty for creative writing decreased significantly after using ChatGPT” |
-| O10 | Change in trust in AI for creative writing | points on a 5-point Likert scale | up | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 8 ✓ “participants who used ChatGPT during the task displayed increased trust and moral acceptance of AI afterward.” |
-| O11 | Change in moral acceptance of AI for creative writing | points on a 5-point Likert scale | up | subjective |  | secondary_outcome | worker | Difference in participant ratings before and after the task on a 5-point Likert scale | p. 8 ✓ “participants who used ChatGPT during the task displayed increased trust and moral acceptance of AI afterward.” |
-| O12 | Increase in moral acceptance with transparency | points on a 5-point Likert scale | up | subjective |  | secondary_outcome | worker | Difference between moral acceptance ratings with and without transparency | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition” |
+| O1 | frequency of creativity | number of different uses | up | performance | output_count | productivity_time | output | total number of different uses of the printer | p. 5 ✓ “Fluency (quantity of ideas) indicated by the total number of different uses of the printer” |
+| O2 | flexibility of creativity | number of unique conceptual domains | up | performance | other | productivity_quality | output | total number of unique conceptual domains represented by these uses | p. 5 ✓ “Flexibility (variety/quality of ideas) indicated by the total number of unique conceptual domains represented by these uses.” |
+| O3 | inaccuracy of writing | number of grammar mistakes | down | performance | error_count | productivity_quality | output | counting the number of grammar mistakes detected by Grammarly | p. 5 ✓ “inaccuracy by counting the number of grammar mistakes (including spelling, grammar, and punctuation)” |
+| O4 | unclarity of writing | number of suggestions | down | performance | error_count | productivity_quality | output | number of suggestions for word choice, sentence structure, tone adjustments detected by Grammarly | p. 5 ✓ “unclarity (the number of suggestions for word choice, sentence structure, tone adjustments)” |
+| O5 | writing time | time | down | performance | duration | productivity_time | worker | time spent for completing the writing | p. 6 ✓ “writing time: time spent for completing the writing” |
+| O6 | differential perceived value of creativity and writing | difference in scale points | up | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 7 ✓ “perceived enjoyment and value of creativity and writing also declined significantly in the AI condition.” |
+| O7 | differential perceived enjoyment of creativity and writing | difference in scale points | up | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 8 ✓ “changes in perceived value... and enjoyment... were not statistically significant.” |
+| O8 | differential intellectual difficulty of creating and writing | difference in scale points | down | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 7 ✓ “perceived difficulty for creative writing decreased significantly after using ChatGPT to complete the task.” |
+| O9 | differential required effort for creating and writing | difference in scale points | down | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 7 ✓ “the required effort and perceived difficulty for creative writing decreased significantly after using ChatGPT to complete the task.” |
+| O10 | differential trust in using AI for creative writing | difference in scale points | up | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 5 ✓ “trust in, and moral acceptance of, using generative AI for creative writing tasks.” |
+| O11 | differential moral acceptance in using AI for creative writing | difference in scale points | up | subjective |  | secondary_outcome | worker | difference in participant ratings in the pre-task survey to the post-task survey | p. 8 ✓ “the mean difference (before and after the task) in moral acceptance in the control group decreased by −0.73” |
+| O12 | increase in moral acceptance (with vs. without transparency) | difference in scale points | up | subjective |  | secondary_outcome | worker | difference between moral acceptance with transparency and without transparency | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition” |
+| O13 | group-level flexibility of creativity | score | up | performance | other | output_diversity | output | extent of creative thinking by collections of participants that share a characteristic | p. 7 ✓ “groups using ChatGPT generally demonstrate higher creativity in terms of flexibility across various conditions” |
+| O14 | group-level frequency of creativity | score | up | performance | output_count | productivity_time | output | frequency of creativity performance at the group-level | p. 5 ✓ “calculated the frequency of creativity performance at the group-level to compare it with individual-level performance” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Frequency of creativity, for Full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
-| E2 | T1 | T1 vs C | O1 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Frequency of creativity, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E3 | T1 | T1 vs C | O1 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Frequency of creativity, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E4 | T1 | T1 vs C | O1 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Frequency of creativity, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E5 | T1 | T1 vs C | O1 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Frequency of creativity, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E6 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Flexibility of creativity, for Full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
-| E7 | T1 | T1 vs C | O2 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Flexibility of creativity, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E8 | T1 | T1 vs C | O2 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Flexibility of creativity, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E9 | T1 | T1 vs C | O2 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Flexibility of creativity, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E10 | T1 | T1 vs C | O2 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Flexibility of creativity, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E11 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Inaccuracy of writing, for Full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
-| E12 | T1 | T1 vs C | O3 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Inaccuracy of writing, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E13 | T1 | T1 vs C | O3 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Inaccuracy of writing, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E14 | T1 | T1 vs C | O3 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Inaccuracy of writing, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E15 | T1 | T1 vs C | O3 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Inaccuracy of writing, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E16 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Unclarity of writing, for Full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
-| E17 | T1 | T1 vs C | O4 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Unclarity of writing, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E18 | T1 | T1 vs C | O4 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Unclarity of writing, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E19 | T1 | T1 vs C | O4 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Unclarity of writing, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E20 | T1 | T1 vs C | O4 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Unclarity of writing, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E21 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Writing time, for Full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
-| E22 | T1 | T1 vs C | O5 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Writing time, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E23 | T1 | T1 vs C | O5 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Writing time, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E24 | T1 | T1 vs C | O5 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Writing time, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E25 | T1 | T1 vs C | O5 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C on Writing time, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time” |
-| E26 | T1 | T1 vs C | O1 | Age |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E27 | T1 | T1 vs C | O2 | Age |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E28 | T1 | T1 vs C | O3 | Age |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E29 | T1 | T1 vs C | O4 | Age |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E30 | T1 | T1 vs C | O5 | Age |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E31 | T1 | T1 vs C | O1 | Gender |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E32 | T1 | T1 vs C | O2 | Gender |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E33 | T1 | T1 vs C | O3 | Gender |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E34 | T1 | T1 vs C | O4 | Gender |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E35 | T1 | T1 vs C | O5 | Gender |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E36 | T1 | T1 vs C | O1 | Ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E37 | T1 | T1 vs C | O2 | Ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E38 | T1 | T1 vs C | O3 | Ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E39 | T1 | T1 vs C | O4 | Ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E40 | T1 | T1 vs C | O5 | Ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E41 | T1 | T1 vs C | O1 | Socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E42 | T1 | T1 vs C | O2 | Socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E43 | T1 | T1 vs C | O3 | Socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E44 | T1 | T1 vs C | O4 | Socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E45 | T1 | T1 vs C | O5 | Socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E46 | T1 | T1 vs C | O1 | Degree |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E47 | T1 | T1 vs C | O2 | Degree |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E48 | T1 | T1 vs C | O3 | Degree |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E49 | T1 | T1 vs C | O4 | Degree |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E50 | T1 | T1 vs C | O5 | Degree |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E51 | T1 | T1 vs C | O1 | Subject |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Frequency of creativity, for Subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E52 | T1 | T1 vs C | O2 | Subject |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Flexibility of creativity, for Subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E53 | T1 | T1 vs C | O3 | Subject |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Inaccuracy of writing, for Subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E54 | T1 | T1 vs C | O4 | Subject |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Unclarity of writing, for Subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E55 | T1 | T1 vs C | O5 | Subject |  | ai_vs_no_ai |  | Figure 3 | In T1, T1 versus C on Writing time, for Subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions. As shown in Fig. 3” |
-| E56 | T1 | T2 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T2 versus C_HAI on Frequency of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E57 | T1 | T3 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T3 versus C_HAI on Frequency of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E58 | T1 | T4 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T4 versus C_HAI on Frequency of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E59 | T1 | T2 vs C2 | O2 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T2 versus C_HAI on Flexibility of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E60 | T1 | T3 vs C2 | O2 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T3 versus C_HAI on Flexibility of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E61 | T1 | T4 vs C2 | O2 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T4 versus C_HAI on Flexibility of creativity, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E62 | T1 | T2 vs C2 | O3 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T2 versus C_HAI on Inaccuracy of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E63 | T1 | T3 vs C2 | O3 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T3 versus C_HAI on Inaccuracy of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E64 | T1 | T4 vs C2 | O3 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T4 versus C_HAI on Inaccuracy of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E65 | T1 | T2 vs C2 | O4 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T2 versus C_HAI on Unclarity of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E66 | T1 | T3 vs C2 | O4 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T3 versus C_HAI on Unclarity of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E67 | T1 | T4 vs C2 | O4 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T4 versus C_HAI on Unclarity of writing, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E68 | T1 | T2 vs C2 | O5 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T2 versus C_HAI on Writing time, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E69 | T1 | T3 vs C2 | O5 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T3 versus C_HAI on Writing time, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E70 | T1 | T4 vs C2 | O5 | Full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, T4 versus C_HAI on Writing time, for Full sample | p. 7 ✓ “As shown in Fig. 4, we found that participants demonstrated the lowest levels of creativity, writing quality, and time efficiency in the Human-only dyad condition compared to the other conditions” |
-| E71 | T1 | T1 vs C | O1 | Task Treatment group (Group-level) |  | ai_vs_no_ai |  | Figure 5 | In T1, T1 versus C on Frequency of creativity, for Task Treatment group (Group-level) | p. 7 ✓ “Fig. 5 suggests that groups using ChatGPT generally demonstrate higher creativity in terms of flexibility across various conditions, while results for frequency are more varied” |
-| E72 | T1 | T1 vs C | O2 | Task Treatment group (Group-level) |  | ai_vs_no_ai |  | Figure 5 | In T1, T1 versus C on Flexibility of creativity, for Task Treatment group (Group-level) | p. 7 ✓ “Fig. 5 suggests that groups using ChatGPT generally demonstrate higher creativity in terms of flexibility across various conditions, while results for frequency are more varied” |
-| E73 | T1 | T1 vs C | O1 | Combinations of English proficiency and prior experience (Group-level) |  | ai_vs_no_ai |  | Figure 5 | In T1, T1 versus C on Frequency of creativity, for Combinations of English proficiency and prior experience (Group-level) | p. 7 ✓ “Fig. 5 suggests that groups using ChatGPT generally demonstrate higher creativity in terms of flexibility across various conditions, while results for frequency are more varied” |
-| E74 | T1 | T1 vs C | O2 | Combinations of English proficiency and prior experience (Group-level) |  | ai_vs_no_ai |  | Figure 5 | In T1, T1 versus C on Flexibility of creativity, for Combinations of English proficiency and prior experience (Group-level) | p. 7 ✓ “Fig. 5 suggests that groups using ChatGPT generally demonstrate higher creativity in terms of flexibility across various conditions, while results for frequency are more varied” |
-| E75 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in perceived value of creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E76 | T1 | T1 vs C | O6 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in perceived value of creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E77 | T1 | T1 vs C | O6 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in perceived value of creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E78 | T1 | T1 vs C | O6 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in perceived value of creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E79 | T1 | T1 vs C | O6 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in perceived value of creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E80 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in enjoyment of creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E81 | T1 | T1 vs C | O7 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in enjoyment of creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E82 | T1 | T1 vs C | O7 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in enjoyment of creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E83 | T1 | T1 vs C | O7 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in enjoyment of creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E84 | T1 | T1 vs C | O7 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in enjoyment of creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E85 | T1 | T1 vs C | O8 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E86 | T1 | T1 vs C | O8 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E87 | T1 | T1 vs C | O8 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E88 | T1 | T1 vs C | O8 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E89 | T1 | T1 vs C | O8 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E90 | T1 | T1 vs C | O9 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in effort required for creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E91 | T1 | T1 vs C | O9 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in effort required for creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E92 | T1 | T1 vs C | O9 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in effort required for creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E93 | T1 | T1 vs C | O9 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in effort required for creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E94 | T1 | T1 vs C | O9 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in effort required for creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E95 | T1 | T1 vs C | O10 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in trust in AI for creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E96 | T1 | T1 vs C | O10 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in trust in AI for creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E97 | T1 | T1 vs C | O10 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in trust in AI for creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E98 | T1 | T1 vs C | O10 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in trust in AI for creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E99 | T1 | T1 vs C | O10 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in trust in AI for creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E100 | T1 | T1 vs C | O11 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Full sample | p. 5 ✓ “The same analysis was repeated for all four groups, as well as across groups.” |
-| E101 | T1 | T1 vs C | O11 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E102 | T1 | T1 vs C | O11 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E103 | T1 | T1 vs C | O11 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
-| E104 | T1 | T1 vs C | O11 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
-| E105 | T1 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Increase in moral acceptance with transparency, for Full sample | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition (M = 1.83, SE = 0.12) compared to the AI condition” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on frequency of creativity, for full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on flexibility of creativity, for full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on inaccuracy of writing, for full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on unclarity of writing, for full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
+| E5 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on writing time, for full sample | p. 5 ✓ “Significant performance differences between the AI and control conditions were observed in most of the participant groups, and also when analysed independently of the P. Mei et al. Computers” |
+| E6 | T1 | T1 vs C | O1 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on frequency of creativity, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E7 | T1 | T1 vs C | O2 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on flexibility of creativity, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E8 | T1 | T1 vs C | O3 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on inaccuracy of writing, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E9 | T1 | T1 vs C | O4 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on unclarity of writing, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E10 | T1 | T1 vs C | O5 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on writing time, for Group 1 (Non-Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E11 | T1 | T1 vs C | O1 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on frequency of creativity, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E12 | T1 | T1 vs C | O2 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on flexibility of creativity, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E13 | T1 | T1 vs C | O3 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on inaccuracy of writing, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E14 | T1 | T1 vs C | O4 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on unclarity of writing, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E15 | T1 | T1 vs C | O5 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on writing time, for Group 2 (Native, Inexperienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E16 | T1 | T1 vs C | O1 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on frequency of creativity, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E17 | T1 | T1 vs C | O2 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on flexibility of creativity, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E18 | T1 | T1 vs C | O3 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on inaccuracy of writing, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E19 | T1 | T1 vs C | O4 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on unclarity of writing, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E20 | T1 | T1 vs C | O5 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on writing time, for Group 3 (Non-Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E21 | T1 | T1 vs C | O1 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on frequency of creativity, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E22 | T1 | T1 vs C | O2 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on flexibility of creativity, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E23 | T1 | T1 vs C | O3 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on inaccuracy of writing, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E24 | T1 | T1 vs C | O4 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on unclarity of writing, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E25 | T1 | T1 vs C | O5 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 2 | In T1, AI versus Control on writing time, for Group 4 (Native, Experienced) | p. 6 ✓ “As shown in Fig. 2, for most groups, participants in the AI condition outperformed those in the control condition on frequency, flexibility, accuracy, and clarity, while they also spent less time completing the task.” |
+| E26 | T1 | T1 vs C | O1 | age |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E27 | T1 | T1 vs C | O2 | age |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E28 | T1 | T1 vs C | O3 | age |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E29 | T1 | T1 vs C | O4 | age |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E30 | T1 | T1 vs C | O5 | age |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for age | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E31 | T1 | T1 vs C | O1 | gender |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E32 | T1 | T1 vs C | O2 | gender |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E33 | T1 | T1 vs C | O3 | gender |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E34 | T1 | T1 vs C | O4 | gender |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E35 | T1 | T1 vs C | O5 | gender |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for gender | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E36 | T1 | T1 vs C | O1 | ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E37 | T1 | T1 vs C | O2 | ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E38 | T1 | T1 vs C | O3 | ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E39 | T1 | T1 vs C | O4 | ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E40 | T1 | T1 vs C | O5 | ethnicity |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for ethnicity | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E41 | T1 | T1 vs C | O1 | socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E42 | T1 | T1 vs C | O2 | socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E43 | T1 | T1 vs C | O3 | socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E44 | T1 | T1 vs C | O4 | socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E45 | T1 | T1 vs C | O5 | socioeconomic status |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for socioeconomic status | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E46 | T1 | T1 vs C | O1 | degree |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E47 | T1 | T1 vs C | O2 | degree |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E48 | T1 | T1 vs C | O3 | degree |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E49 | T1 | T1 vs C | O4 | degree |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E50 | T1 | T1 vs C | O5 | degree |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for degree | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E51 | T1 | T1 vs C | O1 | subject |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on frequency of creativity, for subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E52 | T1 | T1 vs C | O2 | subject |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on flexibility of creativity, for subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E53 | T1 | T1 vs C | O3 | subject |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on inaccuracy of writing, for subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E54 | T1 | T1 vs C | O4 | subject |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on unclarity of writing, for subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E55 | T1 | T1 vs C | O5 | subject |  | ai_vs_no_ai |  | Figure 3 | In T1, AI versus Control on writing time, for subject | p. 6 ✓ “Across the remaining 21 demographic subgroups, we compared participants’ performance in both the AI and control conditions.” |
+| E56 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-only dyad versus Human-only dyad on frequency of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E57 | T1 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-only dyad versus Human-only dyad on flexibility of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E58 | T1 | T2 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-only dyad versus Human-only dyad on inaccuracy of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E59 | T1 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-only dyad versus Human-only dyad on unclarity of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E60 | T1 | T2 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-only dyad versus Human-only dyad on writing time, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E61 | T1 | T3 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-led dyad versus Human-only dyad on frequency of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E62 | T1 | T3 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-led dyad versus Human-only dyad on flexibility of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E63 | T1 | T3 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-led dyad versus Human-only dyad on inaccuracy of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E64 | T1 | T3 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-led dyad versus Human-only dyad on unclarity of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E65 | T1 | T3 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, AI-led dyad versus Human-only dyad on writing time, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E66 | T1 | T4 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, Human-AI-dyadic versus Human-only dyad on frequency of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E67 | T1 | T4 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, Human-AI-dyadic versus Human-only dyad on flexibility of creativity, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E68 | T1 | T4 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, Human-AI-dyadic versus Human-only dyad on inaccuracy of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E69 | T1 | T4 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, Human-AI-dyadic versus Human-only dyad on unclarity of writing, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E70 | T1 | T4 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Figure 4 | In T1, Human-AI-dyadic versus Human-only dyad on writing time, for full sample | p. 7 ✓ “Performance was highest in the AI-only condition, followed by the AI-led and Human-AI-dyadic conditions” |
+| E71 | T1 | T1 vs C | O6 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived value of creativity and writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E72 | T1 | T1 vs C | O7 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E73 | T1 | T1 vs C | O8 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E74 | T1 | T1 vs C | O9 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential required effort for creating and writing, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E75 | T1 | T1 vs C | O6 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived value of creativity and writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E76 | T1 | T1 vs C | O7 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E77 | T1 | T1 vs C | O8 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E78 | T1 | T1 vs C | O9 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential required effort for creating and writing, for Group 2 (Native, Inexperienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E79 | T1 | T1 vs C | O6 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived value of creativity and writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E80 | T1 | T1 vs C | O7 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E81 | T1 | T1 vs C | O8 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E82 | T1 | T1 vs C | O9 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential required effort for creating and writing, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “The changes in perception for creative writing showed a similar pattern in Groups 1 (Non-native, Inexperienced), 2 (Native, Inexperienced), and 3 (Non-native, Experienced).” |
+| E83 | T1 | T1 vs C | O6 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived value of creativity and writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
+| E84 | T1 | T1 vs C | O7 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
+| E85 | T1 | T1 vs C | O8 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
+| E86 | T1 | T1 vs C | O9 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential required effort for creating and writing, for Group 4 (Native, Experienced) | p. 7 ✓ “However, the above perception changes were not found in Group 4 (Native, Experienced).” |
+| E87 | T1 | T1 vs C | O10 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential trust in using AI for creative writing, for Group 1 (Non-Native, Inexperienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E88 | T1 | T1 vs C | O11 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 1 (Non-Native, Inexperienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E89 | T1 | T1 vs C | O10 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential trust in using AI for creative writing, for Group 2 (Native, Inexperienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E90 | T1 | T1 vs C | O11 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 2 (Native, Inexperienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E91 | T1 | T1 vs C | O10 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential trust in using AI for creative writing, for Group 3 (Non-Native, Experienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E92 | T1 | T1 vs C | O11 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 3 (Non-Native, Experienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E93 | T1 | T1 vs C | O10 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential trust in using AI for creative writing, for Group 4 (Native, Experienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E94 | T1 | T1 vs C | O11 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 6 | In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 4 (Native, Experienced) | p. 8 ✓ “Participants’ moral judgements changed consistently across all 4 participant groups.” |
+| E95 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  |  | In T1, AI versus Control on increase in moral acceptance (with vs. without transparency), for full sample | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition (M = 1.83, SE = 0.12) compared to the AI condition” |
+| E96 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level flexibility of creativity, for full sample | p. 7 ✓ “The most pronounced difference is observed in the Task Treatment group (Grp 9 in Fig. 5), where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |
+| E97 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level frequency of creativity, for full sample | p. 7 ✓ “The most pronounced difference is observed in the Task Treatment group (Grp 9 in Fig. 5), where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |
+| E98 | T1 | T1 vs C | O13 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level flexibility of creativity, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E99 | T1 | T1 vs C | O14 | Group 1 (Non-Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level frequency of creativity, for Group 1 (Non-Native, Inexperienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E100 | T1 | T1 vs C | O13 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level flexibility of creativity, for Group 2 (Native, Inexperienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E101 | T1 | T1 vs C | O14 | Group 2 (Native, Inexperienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level frequency of creativity, for Group 2 (Native, Inexperienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E102 | T1 | T1 vs C | O13 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level flexibility of creativity, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E103 | T1 | T1 vs C | O14 | Group 3 (Non-Native, Experienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level frequency of creativity, for Group 3 (Non-Native, Experienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E104 | T1 | T1 vs C | O13 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level flexibility of creativity, for Group 4 (Native, Experienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
+| E105 | T1 | T1 vs C | O14 | Group 4 (Native, Experienced) |  | ai_vs_no_ai |  | Figure 5 | In T1, AI versus Control on group-level frequency of creativity, for Group 4 (Native, Experienced) | p. 7 ✓ “When breaking down the groups into different combinations of English proficiency and prior experience with ChatGPT, higher flexibility scores were found in all AI conditions” |
 
 ## b. The exhibits as printed
 
@@ -212,597 +214,590 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on Frequency of creativity, for Full sample
+### E1 — In T1, AI versus Control on frequency of creativity, for full sample
 
 *No estimate mapped.*
 
-### E2 — In T1, T1 versus C on Frequency of creativity, for Group 1 (Non-Native, Inexperienced)
+### E2 — In T1, AI versus Control on flexibility of creativity, for full sample
 
 *No estimate mapped.*
 
-### E3 — In T1, T1 versus C on Frequency of creativity, for Group 2 (Native, Inexperienced)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | text | Group 2 (Native, Inexperienced) |  |  |  |  |  |  |  | 0.91 | 0.91 | regression_coefficient |  | 2.3 |  | 0.69 |  |  |  | p. 6 ✓ “Namely, in Group 2 (Native, Inexperienced), no significant differences were observed for frequency ( b = 0.91, SE = 2.30, p = .69)” |  |
-
-*Why est_1 is the main estimate:* The only estimate reported for this estimand.
-
-### E4 — In T1, T1 versus C on Frequency of creativity, for Group 3 (Non-Native, Experienced)
+### E3 — In T1, AI versus Control on inaccuracy of writing, for full sample
 
 *No estimate mapped.*
 
-### E5 — In T1, T1 versus C on Frequency of creativity, for Group 4 (Native, Experienced)
+### E4 — In T1, AI versus Control on unclarity of writing, for full sample
 
 *No estimate mapped.*
 
-### E6 — In T1, T1 versus C on Flexibility of creativity, for Full sample
+### E5 — In T1, AI versus Control on writing time, for full sample
 
 *No estimate mapped.*
 
-### E7 — In T1, T1 versus C on Flexibility of creativity, for Group 1 (Non-Native, Inexperienced)
+### E6 — In T1, AI versus Control on frequency of creativity, for Group 1 (Non-Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E8 — In T1, T1 versus C on Flexibility of creativity, for Group 2 (Native, Inexperienced)
+### E7 — In T1, AI versus Control on flexibility of creativity, for Group 1 (Non-Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E9 — In T1, T1 versus C on Flexibility of creativity, for Group 3 (Non-Native, Experienced)
+### E8 — In T1, AI versus Control on inaccuracy of writing, for Group 1 (Non-Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E10 — In T1, T1 versus C on Flexibility of creativity, for Group 4 (Native, Experienced)
+### E9 — In T1, AI versus Control on unclarity of writing, for Group 1 (Non-Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E11 — In T1, T1 versus C on Inaccuracy of writing, for Full sample
+### E10 — In T1, AI versus Control on writing time, for Group 1 (Non-Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E12 — In T1, T1 versus C on Inaccuracy of writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E13 — In T1, T1 versus C on Inaccuracy of writing, for Group 2 (Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E14 — In T1, T1 versus C on Inaccuracy of writing, for Group 3 (Non-Native, Experienced)
-
-*No estimate mapped.*
-
-### E15 — In T1, T1 versus C on Inaccuracy of writing, for Group 4 (Native, Experienced)
-
-*No estimate mapped.*
-
-### E16 — In T1, T1 versus C on Unclarity of writing, for Full sample
-
-*No estimate mapped.*
-
-### E17 — In T1, T1 versus C on Unclarity of writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E18 — In T1, T1 versus C on Unclarity of writing, for Group 2 (Native, Inexperienced)
+### E11 — In T1, AI versus Control on frequency of creativity, for Group 2 (Native, Inexperienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2 | main | text | Group 2 (Native, Inexperienced) |  |  |  |  |  |  |  | 1.30 | 1.3 | regression_coefficient |  | 1.9 |  | 0.51 |  |  |  | p. 6 ✓ “or clarity ( b = 1.30, SE = 1.90, p = .51)” |  |
+| est_E11 | main | text | regression |  |  |  |  |  |  |  | 0.91 | 0.91 | regression_coefficient | outcome_units | 2.3 |  | 0.69 | .69 |  |  | p. 6 ✓ “Namely, in Group 2 (Native, Inexperienced), no significant differences were observed for frequency ( b = 0.91, SE = 2.30, p = .69) or clarity ( b = 1.30, SE = 1.90, p = .51)” |  |
 
-*Why est_2 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E11 is the main estimate:* Reported in text as a specific finding.
 
-### E19 — In T1, T1 versus C on Unclarity of writing, for Group 3 (Non-Native, Experienced)
+### E12 — In T1, AI versus Control on flexibility of creativity, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E13 — In T1, AI versus Control on inaccuracy of writing, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E14 — In T1, AI versus Control on unclarity of writing, for Group 2 (Native, Inexperienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | text | Group 3 (Non-Native, Experienced) |  |  |  |  |  |  |  |   2.30 | 2.3 | regression_coefficient |  | 1.5 |  | 0.14 |  |  |  | p. 6 ✓ “and in Group 3 (Non-Native, Experienced) ( b =   2.30, SE = 1.50, p = .14), clarity differences were also non-significant.” |  |
+| est_E14 | main | text | regression |  |  |  |  |  |  |  | 1.30 | 1.3 | regression_coefficient | outcome_units | 1.9 |  | 0.51 | .51 |  |  | p. 6 ✓ “Namely, in Group 2 (Native, Inexperienced), no significant differences were observed for frequency ( b = 0.91, SE = 2.30, p = .69) or clarity ( b = 1.30, SE = 1.90, p = .51)” |  |
 
-*Why est_3 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E14 is the main estimate:* Reported in text as a specific finding.
 
-### E20 — In T1, T1 versus C on Unclarity of writing, for Group 4 (Native, Experienced)
-
-*No estimate mapped.*
-
-### E21 — In T1, T1 versus C on Writing time, for Full sample
+### E15 — In T1, AI versus Control on writing time, for Group 2 (Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E22 — In T1, T1 versus C on Writing time, for Group 1 (Non-Native, Inexperienced)
+### E16 — In T1, AI versus Control on frequency of creativity, for Group 3 (Non-Native, Experienced)
 
 *No estimate mapped.*
 
-### E23 — In T1, T1 versus C on Writing time, for Group 2 (Native, Inexperienced)
+### E17 — In T1, AI versus Control on flexibility of creativity, for Group 3 (Non-Native, Experienced)
 
 *No estimate mapped.*
 
-### E24 — In T1, T1 versus C on Writing time, for Group 3 (Non-Native, Experienced)
+### E18 — In T1, AI versus Control on inaccuracy of writing, for Group 3 (Non-Native, Experienced)
 
 *No estimate mapped.*
 
-### E25 — In T1, T1 versus C on Writing time, for Group 4 (Native, Experienced)
-
-*No estimate mapped.*
-
-### E26 — In T1, T1 versus C on Frequency of creativity, for Age
-
-*No estimate mapped.*
-
-### E27 — In T1, T1 versus C on Flexibility of creativity, for Age
-
-*No estimate mapped.*
-
-### E28 — In T1, T1 versus C on Inaccuracy of writing, for Age
-
-*No estimate mapped.*
-
-### E29 — In T1, T1 versus C on Unclarity of writing, for Age
-
-*No estimate mapped.*
-
-### E30 — In T1, T1 versus C on Writing time, for Age
-
-*No estimate mapped.*
-
-### E31 — In T1, T1 versus C on Frequency of creativity, for Gender
-
-*No estimate mapped.*
-
-### E32 — In T1, T1 versus C on Flexibility of creativity, for Gender
-
-*No estimate mapped.*
-
-### E33 — In T1, T1 versus C on Inaccuracy of writing, for Gender
-
-*No estimate mapped.*
-
-### E34 — In T1, T1 versus C on Unclarity of writing, for Gender
-
-*No estimate mapped.*
-
-### E35 — In T1, T1 versus C on Writing time, for Gender
-
-*No estimate mapped.*
-
-### E36 — In T1, T1 versus C on Frequency of creativity, for Ethnicity
-
-*No estimate mapped.*
-
-### E37 — In T1, T1 versus C on Flexibility of creativity, for Ethnicity
-
-*No estimate mapped.*
-
-### E38 — In T1, T1 versus C on Inaccuracy of writing, for Ethnicity
-
-*No estimate mapped.*
-
-### E39 — In T1, T1 versus C on Unclarity of writing, for Ethnicity
-
-*No estimate mapped.*
-
-### E40 — In T1, T1 versus C on Writing time, for Ethnicity
-
-*No estimate mapped.*
-
-### E41 — In T1, T1 versus C on Frequency of creativity, for Socioeconomic status
-
-*No estimate mapped.*
-
-### E42 — In T1, T1 versus C on Flexibility of creativity, for Socioeconomic status
-
-*No estimate mapped.*
-
-### E43 — In T1, T1 versus C on Inaccuracy of writing, for Socioeconomic status
-
-*No estimate mapped.*
-
-### E44 — In T1, T1 versus C on Unclarity of writing, for Socioeconomic status
-
-*No estimate mapped.*
-
-### E45 — In T1, T1 versus C on Writing time, for Socioeconomic status
-
-*No estimate mapped.*
-
-### E46 — In T1, T1 versus C on Frequency of creativity, for Degree
-
-*No estimate mapped.*
-
-### E47 — In T1, T1 versus C on Flexibility of creativity, for Degree
-
-*No estimate mapped.*
-
-### E48 — In T1, T1 versus C on Inaccuracy of writing, for Degree
-
-*No estimate mapped.*
-
-### E49 — In T1, T1 versus C on Unclarity of writing, for Degree
-
-*No estimate mapped.*
-
-### E50 — In T1, T1 versus C on Writing time, for Degree
-
-*No estimate mapped.*
-
-### E51 — In T1, T1 versus C on Frequency of creativity, for Subject
-
-*No estimate mapped.*
-
-### E52 — In T1, T1 versus C on Flexibility of creativity, for Subject
-
-*No estimate mapped.*
-
-### E53 — In T1, T1 versus C on Inaccuracy of writing, for Subject
-
-*No estimate mapped.*
-
-### E54 — In T1, T1 versus C on Unclarity of writing, for Subject
-
-*No estimate mapped.*
-
-### E55 — In T1, T1 versus C on Writing time, for Subject
-
-*No estimate mapped.*
-
-### E56 — In T1, T2 versus C_HAI on Frequency of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E57 — In T1, T3 versus C_HAI on Frequency of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E58 — In T1, T4 versus C_HAI on Frequency of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E59 — In T1, T2 versus C_HAI on Flexibility of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E60 — In T1, T3 versus C_HAI on Flexibility of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E61 — In T1, T4 versus C_HAI on Flexibility of creativity, for Full sample
-
-*No estimate mapped.*
-
-### E62 — In T1, T2 versus C_HAI on Inaccuracy of writing, for Full sample
-
-*No estimate mapped.*
-
-### E63 — In T1, T3 versus C_HAI on Inaccuracy of writing, for Full sample
-
-*No estimate mapped.*
-
-### E64 — In T1, T4 versus C_HAI on Inaccuracy of writing, for Full sample
-
-*No estimate mapped.*
-
-### E65 — In T1, T2 versus C_HAI on Unclarity of writing, for Full sample
-
-*No estimate mapped.*
-
-### E66 — In T1, T3 versus C_HAI on Unclarity of writing, for Full sample
-
-*No estimate mapped.*
-
-### E67 — In T1, T4 versus C_HAI on Unclarity of writing, for Full sample
-
-*No estimate mapped.*
-
-### E68 — In T1, T2 versus C_HAI on Writing time, for Full sample
-
-*No estimate mapped.*
-
-### E69 — In T1, T3 versus C_HAI on Writing time, for Full sample
-
-*No estimate mapped.*
-
-### E70 — In T1, T4 versus C_HAI on Writing time, for Full sample
-
-*No estimate mapped.*
-
-### E71 — In T1, T1 versus C on Frequency of creativity, for Task Treatment group (Group-level)
+### E19 — In T1, AI versus Control on unclarity of writing, for Group 3 (Non-Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | text | Task Treatment group |  | 313 |  |  | 442 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |  |
+| est_E19 | main | text | regression |  |  |  |  |  |  |  | 2.30 | 2.3 | regression_coefficient | outcome_units | 1.5 |  | 0.14 | .14 |  |  | p. 6 ✓ “and in Group 3 (Non-Native, Experienced) ( b = 2.30, SE = 1.50, p = .14), clarity differences were also non-significant.” |  |
 
-*Why est_4 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E19 is the main estimate:* Reported in text as a specific finding.
 
-### E72 — In T1, T1 versus C on Flexibility of creativity, for Task Treatment group (Group-level)
+### E20 — In T1, AI versus Control on writing time, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E21 — In T1, AI versus Control on frequency of creativity, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E22 — In T1, AI versus Control on flexibility of creativity, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E23 — In T1, AI versus Control on inaccuracy of writing, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E24 — In T1, AI versus Control on unclarity of writing, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E25 — In T1, AI versus Control on writing time, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E26 — In T1, AI versus Control on frequency of creativity, for age
+
+*No estimate mapped.*
+
+### E27 — In T1, AI versus Control on flexibility of creativity, for age
+
+*No estimate mapped.*
+
+### E28 — In T1, AI versus Control on inaccuracy of writing, for age
+
+*No estimate mapped.*
+
+### E29 — In T1, AI versus Control on unclarity of writing, for age
+
+*No estimate mapped.*
+
+### E30 — In T1, AI versus Control on writing time, for age
+
+*No estimate mapped.*
+
+### E31 — In T1, AI versus Control on frequency of creativity, for gender
+
+*No estimate mapped.*
+
+### E32 — In T1, AI versus Control on flexibility of creativity, for gender
+
+*No estimate mapped.*
+
+### E33 — In T1, AI versus Control on inaccuracy of writing, for gender
+
+*No estimate mapped.*
+
+### E34 — In T1, AI versus Control on unclarity of writing, for gender
+
+*No estimate mapped.*
+
+### E35 — In T1, AI versus Control on writing time, for gender
+
+*No estimate mapped.*
+
+### E36 — In T1, AI versus Control on frequency of creativity, for ethnicity
+
+*No estimate mapped.*
+
+### E37 — In T1, AI versus Control on flexibility of creativity, for ethnicity
+
+*No estimate mapped.*
+
+### E38 — In T1, AI versus Control on inaccuracy of writing, for ethnicity
+
+*No estimate mapped.*
+
+### E39 — In T1, AI versus Control on unclarity of writing, for ethnicity
+
+*No estimate mapped.*
+
+### E40 — In T1, AI versus Control on writing time, for ethnicity
+
+*No estimate mapped.*
+
+### E41 — In T1, AI versus Control on frequency of creativity, for socioeconomic status
+
+*No estimate mapped.*
+
+### E42 — In T1, AI versus Control on flexibility of creativity, for socioeconomic status
+
+*No estimate mapped.*
+
+### E43 — In T1, AI versus Control on inaccuracy of writing, for socioeconomic status
+
+*No estimate mapped.*
+
+### E44 — In T1, AI versus Control on unclarity of writing, for socioeconomic status
+
+*No estimate mapped.*
+
+### E45 — In T1, AI versus Control on writing time, for socioeconomic status
+
+*No estimate mapped.*
+
+### E46 — In T1, AI versus Control on frequency of creativity, for degree
+
+*No estimate mapped.*
+
+### E47 — In T1, AI versus Control on flexibility of creativity, for degree
+
+*No estimate mapped.*
+
+### E48 — In T1, AI versus Control on inaccuracy of writing, for degree
+
+*No estimate mapped.*
+
+### E49 — In T1, AI versus Control on unclarity of writing, for degree
+
+*No estimate mapped.*
+
+### E50 — In T1, AI versus Control on writing time, for degree
+
+*No estimate mapped.*
+
+### E51 — In T1, AI versus Control on frequency of creativity, for subject
+
+*No estimate mapped.*
+
+### E52 — In T1, AI versus Control on flexibility of creativity, for subject
+
+*No estimate mapped.*
+
+### E53 — In T1, AI versus Control on inaccuracy of writing, for subject
+
+*No estimate mapped.*
+
+### E54 — In T1, AI versus Control on unclarity of writing, for subject
+
+*No estimate mapped.*
+
+### E55 — In T1, AI versus Control on writing time, for subject
+
+*No estimate mapped.*
+
+### E56 — In T1, AI-only dyad versus Human-only dyad on frequency of creativity, for full sample
+
+*No estimate mapped.*
+
+### E57 — In T1, AI-only dyad versus Human-only dyad on flexibility of creativity, for full sample
+
+*No estimate mapped.*
+
+### E58 — In T1, AI-only dyad versus Human-only dyad on inaccuracy of writing, for full sample
+
+*No estimate mapped.*
+
+### E59 — In T1, AI-only dyad versus Human-only dyad on unclarity of writing, for full sample
+
+*No estimate mapped.*
+
+### E60 — In T1, AI-only dyad versus Human-only dyad on writing time, for full sample
+
+*No estimate mapped.*
+
+### E61 — In T1, AI-led dyad versus Human-only dyad on frequency of creativity, for full sample
+
+*No estimate mapped.*
+
+### E62 — In T1, AI-led dyad versus Human-only dyad on flexibility of creativity, for full sample
+
+*No estimate mapped.*
+
+### E63 — In T1, AI-led dyad versus Human-only dyad on inaccuracy of writing, for full sample
+
+*No estimate mapped.*
+
+### E64 — In T1, AI-led dyad versus Human-only dyad on unclarity of writing, for full sample
+
+*No estimate mapped.*
+
+### E65 — In T1, AI-led dyad versus Human-only dyad on writing time, for full sample
+
+*No estimate mapped.*
+
+### E66 — In T1, Human-AI-dyadic versus Human-only dyad on frequency of creativity, for full sample
+
+*No estimate mapped.*
+
+### E67 — In T1, Human-AI-dyadic versus Human-only dyad on flexibility of creativity, for full sample
+
+*No estimate mapped.*
+
+### E68 — In T1, Human-AI-dyadic versus Human-only dyad on inaccuracy of writing, for full sample
+
+*No estimate mapped.*
+
+### E69 — In T1, Human-AI-dyadic versus Human-only dyad on unclarity of writing, for full sample
+
+*No estimate mapped.*
+
+### E70 — In T1, Human-AI-dyadic versus Human-only dyad on writing time, for full sample
+
+*No estimate mapped.*
+
+### E71 — In T1, AI versus Control on differential perceived value of creativity and writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E72 — In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E73 — In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E74 — In T1, AI versus Control on differential required effort for creating and writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E75 — In T1, AI versus Control on differential perceived value of creativity and writing, for Group 2 (Native, Inexperienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | text | Task Treatment group |  | 552 |  |  | 635 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |  |
+| est_E75 | main | text | regression |  |  |  |  |  |  |  | 0.31 | 0.31 | regression_coefficient | outcome_units | 0.24 |  | 0.2 | .20 |  |  | p. 8 ✓ “Specifically, in Group 2 (Native, Inexperienced), the changes in perceived value ( b = 0.31, SE = 0.24, p = .20) and enjoyment ( b = 0.44, SE = 0.22, p = .06) were not statistically significant.” |  |
 
-*Why est_5 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E75 is the main estimate:* Reported in text as a specific finding.
 
-### E73 — In T1, T1 versus C on Frequency of creativity, for Combinations of English proficiency and prior experience (Group-level)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | text | Non-Native and Inexperienced (Grp 1) |  | 193 |  |  | 140 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “with exceptions in two groups: Non-Native and Inexperienced (Grp 1 in Fig. 5 : 140 vs. 193)” |  |
-| est_7 | supporting | text | Inexperienced (Grp 7) |  | 344 |  |  | 312 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “and Inexperienced ( Grp 7 in Fig. 5 : 312 vs. 344).” |  |
-
-*Why est_6 is the main estimate:* One of the two combinations reported.
-
-### E74 — In T1, T1 versus C on Flexibility of creativity, for Combinations of English proficiency and prior experience (Group-level)
-
-*No estimate mapped.*
-
-### E75 — In T1, T1 versus C on Change in perceived value of creative writing, for Full sample
-
-*No estimate mapped.*
-
-### E76 — In T1, T1 versus C on Change in perceived value of creative writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E77 — In T1, T1 versus C on Change in perceived value of creative writing, for Group 2 (Native, Inexperienced)
+### E76 — In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 2 (Native, Inexperienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | text | Group 2 (Native, Inexperienced) |  |  |  |  |  |  |  | 0.31 | 0.31 | regression_coefficient | points | 0.24 |  | 0.2 |  |  |  | p. 8 ✓ “the changes in perceived value ( b = 0.31, SE = 0.24, p = .20)” |  |
+| est_E76 | main | text | regression |  |  |  |  |  |  |  | 0.44 | 0.44 | regression_coefficient | outcome_units | 0.22 |  | 0.06 | .06 |  |  | p. 8 ✓ “Specifically, in Group 2 (Native, Inexperienced), the changes in perceived value ( b = 0.31, SE = 0.24, p = .20) and enjoyment ( b = 0.44, SE = 0.22, p = .06) were not statistically significant.” |  |
 
-*Why est_12 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E76 is the main estimate:* Reported in text as a specific finding.
 
-### E78 — In T1, T1 versus C on Change in perceived value of creative writing, for Group 3 (Non-Native, Experienced)
+### E77 — In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 2 (Native, Inexperienced)
 
 *No estimate mapped.*
 
-### E79 — In T1, T1 versus C on Change in perceived value of creative writing, for Group 4 (Native, Experienced)
+### E78 — In T1, AI versus Control on differential required effort for creating and writing, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E79 — In T1, AI versus Control on differential perceived value of creativity and writing, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E80 — In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 3 (Non-Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | text | Group 4 (Native, Experienced) |  |  |  |  |  |  |  |   0.06 | 0.06 | regression_coefficient | points | 0.18 |  | 0.73 |  |  |  | p. 8 ✓ “experience reported similar levels of perceived value ( b =   0.06, SE = 0.18, p = .73)” |  |
+| est_E80 | main | text | regression |  |  |  |  |  |  |  | 0.10 | 0.1 | regression_coefficient | outcome_units | 0.21 |  | 0.66 | .66 |  |  | p. 8 ✓ “Similarly, Group 3 (Non-native, Experienced) showed no significant change in enjoyment ( b = 0.10, SE = 0.21, p = .66).” |  |
 
-*Why est_8 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E80 is the main estimate:* Reported in text as a specific finding.
 
-### E80 — In T1, T1 versus C on Change in enjoyment of creative writing, for Full sample
-
-*No estimate mapped.*
-
-### E81 — In T1, T1 versus C on Change in enjoyment of creative writing, for Group 1 (Non-Native, Inexperienced)
+### E81 — In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 3 (Non-Native, Experienced)
 
 *No estimate mapped.*
 
-### E82 — In T1, T1 versus C on Change in enjoyment of creative writing, for Group 2 (Native, Inexperienced)
+### E82 — In T1, AI versus Control on differential required effort for creating and writing, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E83 — In T1, AI versus Control on differential perceived value of creativity and writing, for Group 4 (Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | main | text | Group 2 (Native, Inexperienced) |  |  |  |  |  |  |  | 0.44 | 0.44 | regression_coefficient | points | 0.22 |  | 0.06 |  |  |  | p. 8 ✓ “and enjoyment ( b = 0.44, SE = 0.22, p = .06) were not statistically significant.” |  |
+| est_E83 | main | text | regression |  |  |  |  |  |  |  | 0.06 | 0.06 | regression_coefficient | outcome_units | 0.18 |  | 0.73 | .73 |  |  | p. 8 ✓ “experience reported similar levels of perceived value ( b =   0.06, SE = 0.18, p = .73), enjoyment ( b =   0.12, SE = 0.25, p = .62), difficulty ( b =   0.05, SE = 0.21, p = .81), and effort ( b =   0.16, SE = 0.21, p = .45) both before and after completing the task” |  |
 
-*Why est_13 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E83 is the main estimate:* Reported in text as a specific finding.
 
-### E83 — In T1, T1 versus C on Change in enjoyment of creative writing, for Group 3 (Non-Native, Experienced)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14 | main | text | Group 3 (Non-native, Experienced) |  |  |  |  |  |  |  |   0.10 | 0.1 | regression_coefficient | points | 0.21 |  | 0.66 |  |  |  | p. 8 ✓ “Similarly, Group 3 (Non-native, Experienced) showed no significant change in enjoyment ( b =   0.10, SE = 0.21, p = .66).” |  |
-
-*Why est_14 is the main estimate:* The only estimate reported for this estimand.
-
-### E84 — In T1, T1 versus C on Change in enjoyment of creative writing, for Group 4 (Native, Experienced)
+### E84 — In T1, AI versus Control on differential perceived enjoyment of creativity and writing, for Group 4 (Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | text | Group 4 (Native, Experienced) |  |  |  |  |  |  |  |   0.12 | 0.12 | regression_coefficient | points | 0.25 |  | 0.62 |  |  |  | p. 8 ✓ “enjoyment ( b =   0.12, SE = 0.25, p = .62)” |  |
+| est_E84 | main | text | regression |  |  |  |  |  |  |  | 0.12 | 0.12 | regression_coefficient | outcome_units | 0.25 |  | 0.62 | .62 |  |  | p. 8 ✓ “experience reported similar levels of perceived value ( b =   0.06, SE = 0.18, p = .73), enjoyment ( b =   0.12, SE = 0.25, p = .62), difficulty ( b =   0.05, SE = 0.21, p = .81), and effort ( b =   0.16, SE = 0.21, p = .45) both before and after completing the task” |  |
 
-*Why est_9 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E84 is the main estimate:* Reported in text as a specific finding.
 
-### E85 — In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Full sample
-
-*No estimate mapped.*
-
-### E86 — In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E87 — In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 2 (Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E88 — In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 3 (Non-Native, Experienced)
-
-*No estimate mapped.*
-
-### E89 — In T1, T1 versus C on Change in intellectual difficulty of creative writing, for Group 4 (Native, Experienced)
+### E85 — In T1, AI versus Control on differential intellectual difficulty of creating and writing, for Group 4 (Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | text | Group 4 (Native, Experienced) |  |  |  |  |  |  |  | 0.05 | 0.05 | regression_coefficient | points | 0.21 |  | 0.81 |  |  |  | p. 8 ✓ “difficulty ( b = 0.05, SE = 0.21, p = .81)” |  |
+| est_E85 | main | text | regression |  |  |  |  |  |  |  | 0.05 | 0.05 | regression_coefficient | outcome_units | 0.21 |  | 0.81 | .81 |  |  | p. 8 ✓ “experience reported similar levels of perceived value ( b =   0.06, SE = 0.18, p = .73), enjoyment ( b =   0.12, SE = 0.25, p = .62), difficulty ( b =   0.05, SE = 0.21, p = .81), and effort ( b =   0.16, SE = 0.21, p = .45) both before and after completing the task” |  |
 
-*Why est_10 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E85 is the main estimate:* Reported in text as a specific finding.
 
-### E90 — In T1, T1 versus C on Change in effort required for creative writing, for Full sample
-
-*No estimate mapped.*
-
-### E91 — In T1, T1 versus C on Change in effort required for creative writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E92 — In T1, T1 versus C on Change in effort required for creative writing, for Group 2 (Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E93 — In T1, T1 versus C on Change in effort required for creative writing, for Group 3 (Non-Native, Experienced)
-
-*No estimate mapped.*
-
-### E94 — In T1, T1 versus C on Change in effort required for creative writing, for Group 4 (Native, Experienced)
+### E86 — In T1, AI versus Control on differential required effort for creating and writing, for Group 4 (Native, Experienced)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | text | Group 4 (Native, Experienced) |  |  |  |  |  |  |  |   0.16 | 0.16 | regression_coefficient | points | 0.21 |  | 0.45 |  |  |  | p. 8 ✓ “effort ( b =   0.16, SE = 0.21, p = .45)” |  |
+| est_E86 | main | text | regression |  |  |  |  |  |  |  | 0.16 | 0.16 | regression_coefficient | outcome_units | 0.21 |  | 0.45 | .45 |  |  | p. 8 ✓ “experience reported similar levels of perceived value ( b =   0.06, SE = 0.18, p = .73), enjoyment ( b =   0.12, SE = 0.25, p = .62), difficulty ( b =   0.05, SE = 0.21, p = .81), and effort ( b =   0.16, SE = 0.21, p = .45) both before and after completing the task” |  |
 
-*Why est_11 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E86 is the main estimate:* Reported in text as a specific finding.
 
-### E95 — In T1, T1 versus C on Change in trust in AI for creative writing, for Full sample
+### E87 — In T1, AI versus Control on differential trust in using AI for creative writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E88 — In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E89 — In T1, AI versus Control on differential trust in using AI for creative writing, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E90 — In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E91 — In T1, AI versus Control on differential trust in using AI for creative writing, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E92 — In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E93 — In T1, AI versus Control on differential trust in using AI for creative writing, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E94 — In T1, AI versus Control on differential moral acceptance in using AI for creative writing, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E95 — In T1, AI versus Control on increase in moral acceptance (with vs. without transparency), for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | text | Full sample |  | -0.8 |  |  | 0.76 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “and the mean difference in trust decreased by   0.80 ( SE = 0.11). The AI group showed a mean increase of 0.76 ( SE = 0.09) in trust” |  |
+| est_E95 | main | text | mean comparison |  | 1.83 |  |  | 1.05 |  |  |  |  | mean_difference | outcome_units |  | [0.36, 0.9] | 0.001 | < .001 | t (220) = 4.72 |  | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition ( M = 1.83, SE = 0.12) compared to the AI condition ( M = 1.05, SE = 0.11), t (220) = 4.72, p < .001, 95 % CI [0.36, 0.90].” |  |
 
-*Why est_15 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E95 is the main estimate:* Reported in text as a main finding for moral acceptance and transparency.
 
-### E96 — In T1, T1 versus C on Change in trust in AI for creative writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E97 — In T1, T1 versus C on Change in trust in AI for creative writing, for Group 2 (Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E98 — In T1, T1 versus C on Change in trust in AI for creative writing, for Group 3 (Non-Native, Experienced)
-
-*No estimate mapped.*
-
-### E99 — In T1, T1 versus C on Change in trust in AI for creative writing, for Group 4 (Native, Experienced)
-
-*No estimate mapped.*
-
-### E100 — In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Full sample
+### E96 — In T1, AI versus Control on group-level flexibility of creativity, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16 | main | text | Full sample |  | -0.73 |  |  | 0.63 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Specifically, the mean difference (before and after the task) in moral acceptance in the control group decreased by   0.73 ( SE = 0.11) [...] and 0.63 ( SE = 0.12) in moral acceptance.” |  |
+| est_E96 | main | text | mean comparison |  | 552 |  |  | 635 |  |  |  |  | mean_difference | outcome_units |  |  |  |  |  |  | p. 7 ✓ “The most pronounced difference is observed in the Task Treatment group ( Grp 9 in Fig. 5 ), where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |  |
 
-*Why est_16 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E96 is the main estimate:* Reported in text as a specific finding for group-level flexibility.
 
-### E101 — In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 1 (Non-Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E102 — In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 2 (Native, Inexperienced)
-
-*No estimate mapped.*
-
-### E103 — In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 3 (Non-Native, Experienced)
-
-*No estimate mapped.*
-
-### E104 — In T1, T1 versus C on Change in moral acceptance of AI for creative writing, for Group 4 (Native, Experienced)
-
-*No estimate mapped.*
-
-### E105 — In T1, T1 versus C on Increase in moral acceptance with transparency, for Full sample
+### E97 — In T1, AI versus Control on group-level frequency of creativity, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | text | Full sample |  | 1.83 |  |  | 1.05 |  |  |  |  |  |  |  | [0.36, 0.9] |  | < .001 | t (220) = 4.72 |  | p. 8 ✓ “The increase in moral acceptance (with vs. without transparency) was significantly larger in the control condition ( M = 1.83, SE = 0.12) compared to the AI condition ( M = 1.05, SE = 0.11), t (220) = 4.72, p < .001, 95 % CI [0.36, 0.90].” |  |
+| est_E97 | main | text | mean comparison |  | 313 |  |  | 442 |  |  |  |  | mean_difference | outcome_units |  |  |  |  |  |  | p. 7 ✓ “The most pronounced difference is observed in the Task Treatment group ( Grp 9 in Fig. 5 ), where people using ChatGPT outperform the Control group in both Flexibility (635 vs. 552) and Frequency (442 vs. 313).” |  |
 
-*Why est_17 is the main estimate:* The only estimate reported for this estimand.
+*Why est_E97 is the main estimate:* Reported in text as a specific finding for group-level frequency.
+
+### E98 — In T1, AI versus Control on group-level flexibility of creativity, for Group 1 (Non-Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E99 — In T1, AI versus Control on group-level frequency of creativity, for Group 1 (Non-Native, Inexperienced)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E99 | main | text | mean comparison |  | 193 |  |  | 140 |  |  |  |  | mean_difference | outcome_units |  |  |  |  |  |  | p. 7 ✓ “In terms of frequency, participants in the AI conditions outperformed those in the control condition in most cases, with exceptions in two groups: Non-Native and Inexperienced (Grp 1 in Fig. 5 : 140 vs. 193)” |  |
+
+*Why est_E99 is the main estimate:* Reported in text to highlight a specific finding for group-level frequency.
+
+### E100 — In T1, AI versus Control on group-level flexibility of creativity, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E101 — In T1, AI versus Control on group-level frequency of creativity, for Group 2 (Native, Inexperienced)
+
+*No estimate mapped.*
+
+### E102 — In T1, AI versus Control on group-level flexibility of creativity, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E103 — In T1, AI versus Control on group-level frequency of creativity, for Group 3 (Non-Native, Experienced)
+
+*No estimate mapped.*
+
+### E104 — In T1, AI versus Control on group-level flexibility of creativity, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
+
+### E105 — In T1, AI versus Control on group-level frequency of creativity, for Group 4 (Native, Experienced)
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E1: No numbers printed in text for the full sample on this outcome.
-- E2: Figure 2 prints no numbers for this subgroup.
-- E4: Figure 2 prints no numbers for this subgroup.
-- E5: Figure 2 prints no numbers for this subgroup.
-- E6: No numbers printed in text for the full sample on this outcome.
-- E7: Figure 2 prints no numbers for this subgroup.
-- E8: Figure 2 prints no numbers for this subgroup.
-- E9: Figure 2 prints no numbers for this subgroup.
-- E10: Figure 2 prints no numbers for this subgroup.
-- E11: No numbers printed in text for the full sample on this outcome.
-- E12: Figure 2 prints no numbers for this subgroup.
-- E13: Figure 2 prints no numbers for this subgroup.
-- E14: Figure 2 prints no numbers for this subgroup.
-- E15: Figure 2 prints no numbers for this subgroup.
-- E16: No numbers printed in text for the full sample on this outcome.
-- E17: Figure 2 prints no numbers for this subgroup.
-- E20: Figure 2 prints no numbers for this subgroup.
-- E21: No numbers printed in text for the full sample on this outcome.
-- E22: Figure 2 prints no numbers for this subgroup.
-- E23: Figure 2 prints no numbers for this subgroup.
-- E24: Figure 2 prints no numbers for this subgroup.
-- E25: Figure 2 prints no numbers for this subgroup.
-- E26: Figure 3 prints no numbers for this subgroup.
-- E27: Figure 3 prints no numbers for this subgroup.
-- E28: Figure 3 prints no numbers for this subgroup.
-- E29: Figure 3 prints no numbers for this subgroup.
-- E30: Figure 3 prints no numbers for this subgroup.
-- E31: Figure 3 prints no numbers for this subgroup.
-- E32: Figure 3 prints no numbers for this subgroup.
-- E33: Figure 3 prints no numbers for this subgroup.
-- E34: Figure 3 prints no numbers for this subgroup.
-- E35: Figure 3 prints no numbers for this subgroup.
-- E36: Figure 3 prints no numbers for this subgroup.
-- E37: Figure 3 prints no numbers for this subgroup.
-- E38: Figure 3 prints no numbers for this subgroup.
-- E39: Figure 3 prints no numbers for this subgroup.
-- E40: Figure 3 prints no numbers for this subgroup.
-- E41: Figure 3 prints no numbers for this subgroup.
-- E42: Figure 3 prints no numbers for this subgroup.
-- E43: Figure 3 prints no numbers for this subgroup.
-- E44: Figure 3 prints no numbers for this subgroup.
-- E45: Figure 3 prints no numbers for this subgroup.
-- E46: Figure 3 prints no numbers for this subgroup.
-- E47: Figure 3 prints no numbers for this subgroup.
-- E48: Figure 3 prints no numbers for this subgroup.
-- E49: Figure 3 prints no numbers for this subgroup.
-- E50: Figure 3 prints no numbers for this subgroup.
-- E51: Figure 3 prints no numbers for this subgroup.
-- E52: Figure 3 prints no numbers for this subgroup.
-- E53: Figure 3 prints no numbers for this subgroup.
-- E54: Figure 3 prints no numbers for this subgroup.
-- E55: Figure 3 prints no numbers for this subgroup.
-- E56: Figure 4 prints no numbers for this subgroup.
-- E57: Figure 4 prints no numbers for this subgroup.
-- E58: Figure 4 prints no numbers for this subgroup.
-- E59: Figure 4 prints no numbers for this subgroup.
-- E60: Figure 4 prints no numbers for this subgroup.
-- E61: Figure 4 prints no numbers for this subgroup.
-- E62: Figure 4 prints no numbers for this subgroup.
-- E63: Figure 4 prints no numbers for this subgroup.
-- E64: Figure 4 prints no numbers for this subgroup.
-- E65: Figure 4 prints no numbers for this subgroup.
-- E66: Figure 4 prints no numbers for this subgroup.
-- E67: Figure 4 prints no numbers for this subgroup.
-- E68: Figure 4 prints no numbers for this subgroup.
-- E69: Figure 4 prints no numbers for this subgroup.
-- E70: Figure 4 prints no numbers for this subgroup.
-- E74: Figure 5 prints no specific values for this combination.
-- E75: No numbers printed in text for the full sample on this outcome.
-- E76: Figure 6 prints no numbers for this subgroup.
-- E78: Figure 6 prints no numbers for this subgroup.
-- E80: No numbers printed in text for the full sample on this outcome.
-- E81: Figure 6 prints no numbers for this subgroup.
-- E85: No numbers printed in text for the full sample on this outcome.
-- E86: Figure 6 prints no numbers for this subgroup.
-- E87: Figure 6 prints no numbers for this subgroup.
-- E88: Figure 6 prints no numbers for this subgroup.
-- E90: No numbers printed in text for the full sample on this outcome.
-- E91: Figure 6 prints no numbers for this subgroup.
-- E92: Figure 6 prints no numbers for this subgroup.
-- E93: Figure 6 prints no numbers for this subgroup.
-- E96: Figure 6 prints no numbers for this subgroup.
-- E97: Figure 6 prints no numbers for this subgroup.
-- E98: Figure 6 prints no numbers for this subgroup.
-- E99: Figure 6 prints no numbers for this subgroup.
-- E101: Figure 6 prints no numbers for this subgroup.
-- E102: Figure 6 prints no numbers for this subgroup.
-- E103: Figure 6 prints no numbers for this subgroup.
-- E104: Figure 6 prints no numbers for this subgroup.
+- E1: Text states AI outperformed Control across all aspects for full sample, but prints no numbers.
+- E2: Text states AI outperformed Control across all aspects for full sample, but prints no numbers.
+- E3: Text states AI outperformed Control across all aspects for full sample, but prints no numbers.
+- E4: Text states AI outperformed Control across all aspects for full sample, but prints no numbers.
+- E5: Text states AI outperformed Control across all aspects for full sample, but prints no numbers.
+- E6: Figure 2 presents results graphically without printing numbers.
+- E7: Figure 2 presents results graphically without printing numbers.
+- E8: Figure 2 presents results graphically without printing numbers.
+- E9: Figure 2 presents results graphically without printing numbers.
+- E10: Figure 2 presents results graphically without printing numbers.
+- E12: Figure 2 presents results graphically without printing numbers.
+- E13: Figure 2 presents results graphically without printing numbers.
+- E15: Figure 2 presents results graphically without printing numbers.
+- E16: Figure 2 presents results graphically without printing numbers.
+- E17: Figure 2 presents results graphically without printing numbers.
+- E18: Figure 2 presents results graphically without printing numbers.
+- E20: Figure 2 presents results graphically without printing numbers.
+- E21: Figure 2 presents results graphically without printing numbers.
+- E22: Figure 2 presents results graphically without printing numbers.
+- E23: Figure 2 presents results graphically without printing numbers.
+- E24: Figure 2 presents results graphically without printing numbers.
+- E25: Figure 2 presents results graphically without printing numbers.
+- E26: Figure 3 presents results graphically without printing numbers.
+- E27: Figure 3 presents results graphically without printing numbers.
+- E28: Figure 3 presents results graphically without printing numbers.
+- E29: Figure 3 presents results graphically without printing numbers.
+- E30: Figure 3 presents results graphically without printing numbers.
+- E31: Figure 3 presents results graphically without printing numbers.
+- E32: Figure 3 presents results graphically without printing numbers.
+- E33: Figure 3 presents results graphically without printing numbers.
+- E34: Figure 3 presents results graphically without printing numbers.
+- E35: Figure 3 presents results graphically without printing numbers.
+- E36: Figure 3 presents results graphically without printing numbers.
+- E37: Figure 3 presents results graphically without printing numbers.
+- E38: Figure 3 presents results graphically without printing numbers.
+- E39: Figure 3 presents results graphically without printing numbers.
+- E40: Figure 3 presents results graphically without printing numbers.
+- E41: Figure 3 presents results graphically without printing numbers.
+- E42: Figure 3 presents results graphically without printing numbers.
+- E43: Figure 3 presents results graphically without printing numbers.
+- E44: Figure 3 presents results graphically without printing numbers.
+- E45: Figure 3 presents results graphically without printing numbers.
+- E46: Figure 3 presents results graphically without printing numbers.
+- E47: Figure 3 presents results graphically without printing numbers.
+- E48: Figure 3 presents results graphically without printing numbers.
+- E49: Figure 3 presents results graphically without printing numbers.
+- E50: Figure 3 presents results graphically without printing numbers.
+- E51: Figure 3 presents results graphically without printing numbers.
+- E52: Figure 3 presents results graphically without printing numbers.
+- E53: Figure 3 presents results graphically without printing numbers.
+- E54: Figure 3 presents results graphically without printing numbers.
+- E55: Figure 3 presents results graphically without printing numbers.
+- E56: Figure 4 presents results graphically without printing numbers.
+- E57: Figure 4 presents results graphically without printing numbers.
+- E58: Figure 4 presents results graphically without printing numbers.
+- E59: Figure 4 presents results graphically without printing numbers.
+- E60: Figure 4 presents results graphically without printing numbers.
+- E61: Figure 4 presents results graphically without printing numbers.
+- E62: Figure 4 presents results graphically without printing numbers.
+- E63: Figure 4 presents results graphically without printing numbers.
+- E64: Figure 4 presents results graphically without printing numbers.
+- E65: Figure 4 presents results graphically without printing numbers.
+- E66: Figure 4 presents results graphically without printing numbers.
+- E67: Figure 4 presents results graphically without printing numbers.
+- E68: Figure 4 presents results graphically without printing numbers.
+- E69: Figure 4 presents results graphically without printing numbers.
+- E70: Figure 4 presents results graphically without printing numbers.
+- E71: Figure 6 presents results graphically without printing numbers.
+- E72: Figure 6 presents results graphically without printing numbers.
+- E73: Figure 6 presents results graphically without printing numbers.
+- E74: Figure 6 presents results graphically without printing numbers.
+- E77: Figure 6 presents results graphically without printing numbers.
+- E78: Figure 6 presents results graphically without printing numbers.
+- E79: Figure 6 presents results graphically without printing numbers.
+- E81: Figure 6 presents results graphically without printing numbers.
+- E82: Figure 6 presents results graphically without printing numbers.
+- E87: Figure 6 presents results graphically without printing numbers.
+- E88: Figure 6 presents results graphically without printing numbers.
+- E89: Figure 6 presents results graphically without printing numbers.
+- E90: Figure 6 presents results graphically without printing numbers.
+- E91: Figure 6 presents results graphically without printing numbers.
+- E92: Figure 6 presents results graphically without printing numbers.
+- E93: Figure 6 presents results graphically without printing numbers.
+- E94: Figure 6 presents results graphically without printing numbers.
+- E98: Figure 5 presents results graphically without printing numbers.
+- E100: Figure 5 presents results graphically without printing numbers.
+- E101: Figure 5 presents results graphically without printing numbers.
+- E102: Figure 5 presents results graphically without printing numbers.
+- E103: Figure 5 presents results graphically without printing numbers.
+- E104: Figure 5 presents results graphically without printing numbers.
+- E105: Figure 5 presents results graphically without printing numbers.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- text, p. 8: Overall effect of transparency on moral acceptance across both conditions.
-- text, p. 8: Overall means of moral acceptance by transparency across both conditions.
+- text, page 7: In T1, AI versus Control on group-level frequency of creativity, for Group 7 (Inexperienced)
+- text, page 8: In T1, AI versus Control on differential moral acceptance, for full sample
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
+| scale | "micro" (p. 9 ✓) |
+| research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 7 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | null |
 | period_start_month | null |
@@ -810,11 +805,13 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | period_end_month | null |
 | sample_size | 225 (p. 4 ✓) |
 | preregistered | "yes" (p. 4 ✓) |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | "other" [proposed: creative thinking] (p. 1 ✓) |
-| focus_topic_secondary | ["productivity"] (p. 9 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The paper uses an online experiment to assess both the performance and experiential aspects of using ChatGPT for a creative writing/ideation task." |
+| preregistration_id | "https://osf.io/dt5up?mode = & revisio nId = & view_only =" (p. 12 ✓) |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 9 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 9 ✓) |
+| focus_dimension | ["supply"] (p. 9 ✓) |
+| study_notes | null |
 
 ### Task T1
 
@@ -822,18 +819,18 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 |---|---|
 | task_id | "T1" |
 | task_name | "creative writing task" |
-| task_label | "ideation" (p. 5 ✓) |
+| task_label | "thinking_creatively" (p. 5 ✓) |
 | soc_major_group | "not_applicable" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "The task was an ideation brainstorming exercise disguised as a creative writing task." |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control condition" |
+| arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
 | sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
@@ -842,10 +839,11 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
 | n_arm | null (p. 5 ✓) |
-| arm_description | "Participants were forbidden from using ChatGPT for the task." (p. 5 ✓) |
-| arm_notes | "Number of participants in the control condition is not explicitly stated apart from the total sample size." |
+| arm_description | "forbidden from using ChatGPT for the task" (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -854,7 +852,7 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI condition" |
+| arm_label | "AI" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
 | sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
@@ -863,10 +861,11 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
 | n_arm | null (p. 5 ✓) |
-| arm_description | "Participants were explicitly asked to make sure they used ChatGPT for the task." (p. 5 ✓) |
-| arm_notes | "Number of participants in the AI condition is not explicitly stated." |
+| arm_description | "explicitly asked to make sure they used ChatGPT for the task" (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | "ChatGPT" (p. 5 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -878,16 +877,17 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | arm_label | "Human-only dyad" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
+| sample_population | "participants who did not use ChatGPT or any other digital tools for the task" (p. 6 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
 | n_arm | null (p. 6 ✓) |
-| arm_description | "Participants who did not use ChatGPT or any other digital tools for the task." (p. 6 ✓) |
-| arm_notes | "Breakdown based on self-reported usage." |
+| arm_description | "did not use ChatGPT or any other digital tools for the task" (p. 6 ✓) |
+| arm_notes | "Subgroup based on reported usage." |
 | ai_model | null |
 | ai_role | "none" (p. 6 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -899,18 +899,19 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | arm_label | "AI-only dyad" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
+| sample_population | "participants who entirely relied on ChatGPT to complete the task" (p. 6 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
 | n_arm | null (p. 6 ✓) |
-| arm_description | "Participants who entirely relied on ChatGPT to complete the task." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "entirely relied on ChatGPT to complete the task" (p. 6 ✓) |
+| arm_notes | "Subgroup based on reported usage." |
 | ai_model | "ChatGPT" (p. 6 ✓) |
-| ai_role | "ai_only" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "observed_usage" (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T3**
 
@@ -920,18 +921,19 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | arm_label | "AI-led dyad" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
+| sample_population | "participants who primarily relied on ChatGPT to complete the task" (p. 6 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
 | n_arm | null (p. 6 ✓) |
-| arm_description | "Participants who primarily relied on ChatGPT to complete the task." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "primarily relied on ChatGPT to complete the task" (p. 6 ✓) |
+| arm_notes | "Subgroup based on reported usage." |
 | ai_model | "ChatGPT" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "observed_usage" (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 **Arm T4**
 
@@ -940,126 +942,121 @@ Displays changes in perceived trust, moral acceptance, effort, difficulty, enjoy
 | arm_id | "T4" |
 | arm_label | "Human-AI-dyadic" |
 | is_baseline | false |
-| control_type | null (p. 7 ✗) |
-| sample_population | "current students studying at a university in the United Kingdom" (p. 4 ✓) |
+| control_type | null (p. 6 ✗) |
+| sample_population | "participants who interacted actively with ChatGPT during the task" (p. 7 ✓) |
 | sample_population_type | "students" (p. 4 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["United Kingdom"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✗) |
-| arm_description | "Participants who interacted actively with ChatGPT during the task." (p. 7 ✗) |
-| arm_notes | null |
-| ai_model | "ChatGPT" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 6 ✗) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "observed_usage" (p. 6 ✓) |
+| n_arm | null (p. 6 ✗) |
+| arm_description | "interacted actively with ChatGPT during the task" (p. 6 ✗) |
+| arm_notes | "Subgroup based on reported usage." |
+| ai_model | "ChatGPT" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 6 arm(s), 33 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 132/136.
+1 task(s), 6 arm(s), 28 result row(s) (14 reference-arm rows, 28 marked main). Quotes found: 129/132.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Frequency of creativity | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Frequency of creativity | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.91 | 2.3 | 0.69 | text |
-| T1 | C |  | Unclarity of writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Unclarity of writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 1.30 | 1.9 | 0.51 | text |
-| T1 | C |  | Unclarity of writing | Group 3 (Non-Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Unclarity of writing | Group 3 (Non-Native, Experienced) |  | main | ✓ |  |  |  |   2.30 | 1.5 | 0.14 | text |
-| T1 | C |  | Frequency of creativity | Task Treatment group (Group-level) |  | reference | ✓ |  | 313 |  |  |  |  | text |
-| T1 | T1 | C | Frequency of creativity | Task Treatment group (Group-level) |  | main | ✓ |  | 442 |  |  |  |  | text |
-| T1 | C |  | Flexibility of creativity | Task Treatment group (Group-level) |  | reference | ✓ |  | 552 |  |  |  |  | text |
-| T1 | T1 | C | Flexibility of creativity | Task Treatment group (Group-level) |  | main | ✓ |  | 635 |  |  |  |  | text |
-| T1 | C |  | Frequency of creativity | Combinations of English proficiency and prior experience (Group-level) |  | reference | ✓ |  | 193 |  |  |  |  | text |
-| T1 | T1 | C | Frequency of creativity | Combinations of English proficiency and prior experience (Group-level) |  | main | ✓ |  | 140 |  |  |  |  | text |
-| T1 | T1 | C | Frequency of creativity | Combinations of English proficiency and prior experience (Group-level) |  | supporting |  |  | 312 |  |  |  |  | text |
-| T1 | C |  | Change in perceived value of creative writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in perceived value of creative writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  |   0.06 | 0.18 | 0.73 | text |
-| T1 | C |  | Change in enjoyment of creative writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in enjoyment of creative writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  |   0.12 | 0.25 | 0.62 | text |
-| T1 | C |  | Change in intellectual difficulty of creative writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in intellectual difficulty of creative writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  | 0.05 | 0.21 | 0.81 | text |
-| T1 | C |  | Change in effort required for creative writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in effort required for creative writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  |   0.16 | 0.21 | 0.45 | text |
-| T1 | C |  | Change in perceived value of creative writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in perceived value of creative writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.31 | 0.24 | 0.2 | text |
-| T1 | C |  | Change in enjoyment of creative writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in enjoyment of creative writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.44 | 0.22 | 0.06 | text |
-| T1 | C |  | Change in enjoyment of creative writing | Group 3 (Non-Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Change in enjoyment of creative writing | Group 3 (Non-Native, Experienced) |  | main | ✓ |  |  |  |   0.10 | 0.21 | 0.66 | text |
-| T1 | C |  | Change in trust in AI for creative writing | Full sample |  | reference | ✓ |  | -0.8 |  |  |  |  | text |
-| T1 | T1 | C | Change in trust in AI for creative writing | Full sample |  | main | ✓ |  | 0.76 |  |  |  |  | text |
-| T1 | C |  | Change in moral acceptance of AI for creative writing | Full sample |  | reference | ✓ |  | -0.73 |  |  |  |  | text |
-| T1 | T1 | C | Change in moral acceptance of AI for creative writing | Full sample |  | main | ✓ |  | 0.63 |  |  |  |  | text |
-| T1 | C |  | Increase in moral acceptance with transparency | Full sample |  | reference | ✓ |  | 1.83 |  |  |  |  | text |
-| T1 | T1 | C | Increase in moral acceptance with transparency | Full sample |  | main | ✓ |  | 1.05 |  |  |  | < .001 | text |
+| T1 | C |  | frequency of creativity | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | frequency of creativity | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.91 | 2.3 | 0.69 | text |
+| T1 | C |  | unclarity of writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | unclarity of writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 1.30 | 1.9 | 0.51 | text |
+| T1 | C |  | unclarity of writing | Group 3 (Non-Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | unclarity of writing | Group 3 (Non-Native, Experienced) |  | main | ✓ |  |  |  | 2.30 | 1.5 | 0.14 | text |
+| T1 | C |  | differential perceived value of creativity and writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential perceived value of creativity and writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.31 | 0.24 | 0.2 | text |
+| T1 | C |  | differential perceived enjoyment of creativity and writing | Group 2 (Native, Inexperienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential perceived enjoyment of creativity and writing | Group 2 (Native, Inexperienced) |  | main | ✓ |  |  |  | 0.44 | 0.22 | 0.06 | text |
+| T1 | C |  | differential perceived enjoyment of creativity and writing | Group 3 (Non-Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential perceived enjoyment of creativity and writing | Group 3 (Non-Native, Experienced) |  | main | ✓ |  |  |  | 0.10 | 0.21 | 0.66 | text |
+| T1 | C |  | differential perceived value of creativity and writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential perceived value of creativity and writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  | 0.06 | 0.18 | 0.73 | text |
+| T1 | C |  | differential perceived enjoyment of creativity and writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential perceived enjoyment of creativity and writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  | 0.12 | 0.25 | 0.62 | text |
+| T1 | C |  | differential intellectual difficulty of creating and writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential intellectual difficulty of creating and writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  | 0.05 | 0.21 | 0.81 | text |
+| T1 | C |  | differential required effort for creating and writing | Group 4 (Native, Experienced) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | differential required effort for creating and writing | Group 4 (Native, Experienced) |  | main | ✓ |  |  |  | 0.16 | 0.21 | 0.45 | text |
+| T1 | C |  | increase in moral acceptance (with vs. without transparency) | full sample |  | reference | ✓ |  | 1.83 |  |  |  |  | text |
+| T1 | T1 | C | increase in moral acceptance (with vs. without transparency) | full sample |  | main | ✓ |  | 1.05 |  |  |  | < .001 | text |
+| T1 | C |  | group-level flexibility of creativity | full sample |  | reference | ✓ |  | 552 |  |  |  |  | text |
+| T1 | T1 | C | group-level flexibility of creativity | full sample |  | main | ✓ |  | 635 |  |  |  |  | text |
+| T1 | C |  | group-level frequency of creativity | full sample |  | reference | ✓ |  | 313 |  |  |  |  | text |
+| T1 | T1 | C | group-level frequency of creativity | full sample |  | main | ✓ |  | 442 |  |  |  |  | text |
+| T1 | C |  | group-level frequency of creativity | Group 1 (Non-Native, Inexperienced) |  | reference | ✓ |  | 193 |  |  |  |  | text |
+| T1 | T1 | C | group-level frequency of creativity | Group 1 (Non-Native, Inexperienced) |  | main | ✓ |  | 140 |  |  |  |  | text |
 
-### Checks: 4 failing, 69 warnings
+### Checks: 3 failing, 104 warnings
 
-- **fail** `tasks[0].arms[5].control_type` quote_not_found: quote not found in the PDF text (p. 7): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)."
-- **fail** `tasks[0].arms[5].n_arm` quote_not_found: quote not found in the PDF text (p. 7): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)."
-- **fail** `tasks[0].arms[5].arm_description` quote_not_found: quote not found in the PDF text (p. 7): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)."
-- **fail** `tasks[0].arms[5].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)"
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **fail** `tasks[0].arms[5].control_type` quote_not_found: quote not found in the PDF text (p. 6): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)"
+- **fail** `tasks[0].arms[5].n_arm` quote_not_found: quote not found in the PDF text (p. 6): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)"
+- **fail** `tasks[0].arms[5].arm_description` quote_not_found: quote not found in the PDF text (p. 6): "Human-AI-dyadic (participants who interacted actively with ChatGPT during the task)"
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T4 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O10
 - …

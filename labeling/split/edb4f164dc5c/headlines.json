@@ -8,7 +8,7 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_e1",
+   "headline": "E1_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -23,7 +23,7 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "o1_time",
+   "outcome": "O_time",
    "measure": "Intake administrative time per patient",
    "horizon": null
   },
@@ -33,7 +33,7 @@
    "arm": "T2",
    "vs_arm": "C2",
    "candidates": 5,
-   "headline": "est_e2",
+   "headline": "E2_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -48,9 +48,9 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "o2_all_acute",
+   "outcome": "O_all_cause",
    "measure": "All-cause acute events",
-   "horizon": "6-month follow-up period"
+   "horizon": "6-month follow-up"
   },
   {
    "kind": "productivity_quality",
@@ -58,7 +58,7 @@
    "arm": "T3",
    "vs_arm": "C3",
    "candidates": 1,
-   "headline": "est_e8",
+   "headline": "E8_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -73,9 +73,9 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "o8_quality",
-   "measure": "Quality metrics (HEDIS)",
-   "horizon": "first year"
+   "outcome": "O_qual",
+   "measure": "Change in preselected quality metrics",
+   "horizon": null
   },
   {
    "kind": "other",
@@ -83,7 +83,7 @@
    "arm": "T4",
    "vs_arm": "C4",
    "candidates": 2,
-   "headline": "est_e9",
+   "headline": "E10_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -98,8 +98,8 @@
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "o9_reach",
-   "measure": "Reach rate",
+   "outcome": "O_interv",
+   "measure": "Intervention rate",
    "horizon": null
   },
   {
@@ -108,7 +108,7 @@
    "arm": "T4",
    "vs_arm": "C5",
    "candidates": 2,
-   "headline": "est_e10",
+   "headline": "E12_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -123,17 +123,43 @@
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "o9_reach",
-   "measure": "Reach rate",
+   "outcome": "O_interv",
+   "measure": "Intervention rate",
+   "horizon": null
+  },
+  {
+   "kind": "other",
+   "task": "T5",
+   "arm": "T5",
+   "vs_arm": "C6",
+   "candidates": 1,
+   "headline": "E13_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_roi",
+   "measure": "Benefit to cost ratio",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_e1",
-  "est_e2",
-  "est_e8",
-  "est_e9",
-  "est_e10"
+  "E1_1",
+  "E2_1",
+  "E8_1",
+  "E10_1",
+  "E12_1",
+  "E13_1"
  ],
  "excluded": [],
  "ai_alone_units": []

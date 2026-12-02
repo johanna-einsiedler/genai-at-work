@@ -19,9 +19,8 @@ time" shows all papers per publication year, then one small panel per category w
 
 `analysis.html`
 1. The corpus: tasks × AI role, who did the tasks, their expertise, research design.
-2. Effects on performance in two panels — % change against the reference arm and standardised
-   differences — one dot per estimate by outcome kind; main estimates large, the rest small,
-   unverified rows with a dashed outline. Nothing is pooled across units or papers.
+2. Effects on performance, people with the AI against people without it: the number of studies (or estimates) by
+   direction and task type, the pooled estimates, and the headline estimates in percent as a forest strip.
 3. Who benefits: the estimates reported for a part of the sample. Skill and experience: one comparison per study and kind
    of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
    own scale, interactions and differences in a closed table (23 Nov 2026). The Gini of gains across a paper's subgroups
@@ -42,7 +41,8 @@ time" shows all papers per publication year, then one small panel per category w
    the study summaries (`labeling/split/<rid>/summary.json`) and the previous version, checks every number and citation
    in code (one retry, then the figures' paragraphs stand in), and stores `labeling/synthesis/<section>/<release>.json`;
    `--bundle` copies the current records with the previous text into the release folder. `analysis.html?release=<folder>`
-   shows another release (the dump uses it for the previous one).
+   shows another release folder under `data/`; the five earlier pilot releases were removed on 30 Nov 2026 (the overviews'
+   earlier versions stay in `labeling/synthesis/`, which is what the change fold reads).
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
@@ -63,9 +63,89 @@ them. Rebuild with
 
     python3 -m scripts.dashboard.paper_pages
 
-`js/derive.js` holds the only derivations (percent change from a mean difference and the
-reference mean, Hedges' g from both arms' mean, SD and n, the sign flipped where lower is
-better); `scripts/dashboard/check.py` recomputes them in Python and prints the counts.
+## Where each number is computed (30 Nov 2026)
+
+Two levels, each in one place.
+
+**One estimate.** `scripts/dashboard/estimates.py` derives everything that follows from a single reported estimate and writes
+`data/<release>/estimates.json`: the row's role, whether it compares people with the AI against people without it, the
+reference arm's mean and where it is from, the percent change against the reference arm (the ladder in the script's
+docstring), the standardised difference, the paper's test and the direction, and the log response ratio with its variance.
+It also lists the arms in which no person did the work. The page (`js/derive.js`, which only joins tables) and the pooled
+model both read it; no other file derives a number from an estimate. Run it after every change to the release or to a
+sidecar it reads (`ref_means.json`, `headlines.json`, `task_types.json`, `exclusions.json`), then rerun `meta.py`. One
+input lies outside the release: the t or z statistic a paper prints, read from `labeling/split/<rid>/estimates.json` (the
+release rows do not carry it; without that folder the 14 estimates whose variance rests on it have none). The file names
+its release and the number of result rows it was built for, and the page refuses one that is not of its tables.
+
+Rules added on 30 Nov 2026, after a review of the script (each stated in its docstrings and on the Methods page): a
+comparison counts as AI against no AI only if its own arm had the AI; where the record holds both arms' means the effect
+is held against them (the sign of a difference printed as a magnitude, a factor of a hundred between a proportion and a
+percent, an adjusted coefficient or a ratio that contradicts the means set aside); an effect size without a sign takes
+its side from the means or has none; an outcome with no better direction (`neutral`) keeps its numbers as printed and is
+left out of the figures of better and worse; an interaction term has no direction; the two arms' means give a percent
+change whatever the paper's own effect size; a count model's coefficient and an effect on the inverse hyperbolic sine go
+down the log rung, a logit's or probit's gets no percent from the coefficient; a rating, a time of day and a score are no
+ratio scale, a share in percentage points is.
+
+Added on 1 Dec 2026, with the records extracted under the current prompt: a coefficient or a difference whose scale pass 3
+coded as `percent` (in percent of the reference level; 208 estimates of 9 papers) is read as a percent change and never
+divided by a mean; the code is read from `labeling/split/<rid>/estimates.json` beside the printed test, because the
+release row carries the scale only as its units and "percent" there is also an outcome that is itself a percentage. A
+reference mean that is the outcome before the treatment is the denominator of a coefficient, and the other arm's level
+only in a before-and-after comparison. `scripts/dashboard/descriptions.py` writes `descriptions.json` (the tooltips' task
+and outcome descriptions, from pass 2); `build.py` runs it.
+
+Two rules of 1 Dec 2026 (the user). A comparison whose own arm had no AI and whose reference arm had it (a ban, a
+withdrawal, a no-AI group set against the AI group) counts as AI against no AI, read the other way round
+(`estimates.reversed_contrast`; the row carries `reversed`, the page lets the two arms change places): turned round where
+pass 3 says the printed number is the effect of removal, as printed where it says the effect of the AI, by the two arms'
+levels where the row has no effect of its own; a row with an effect and no word on its sign is not counted. A hand
+correction can supply the word or an arm's AI role (`labeling/split/fixes.jsonl`, kinds `row` and `arm`). A pooled entry
+counts, as a bundle of the paper's tasks, for the kinds of outcome no task entry of the paper has an estimate of
+(`task_types.json` `counts_for`, written by `task_types.py`, read by `estimates.py` and `js/load.js`).
+
+A study's peer-review status is a study field of `studies.json` (`fields.peer_reviewed`, written by
+`scripts/dashboard/peer_reviewed.py` from the pool record's venues and document types; `build.py` runs it after the
+sidecar): it feeds the comparison "peer reviewed vs not peer reviewed" and the sample chart of that name.
+
+The section "Expertise" (a static pilot picture on 30 Nov 2026, a figure of the page since 1 Dec 2026) asks one question two
+ways: within a study, the effect of the AI for the lower- and the higher-skilled group of the same sample, each as a share of
+the study's larger effect; across studies, the percent change in studies with expert samples against studies with
+non-expert samples, for time saved and output quality. One mark per comparison or unit, a large marker at each row's median;
+hovering a mark of the first strip joins it to the same study's other group.
+
+**One figure.** What a figure counts or summarises over the estimates is in one calculation module, apart from its drawing:
+
+| figure on `analysis.html` | calculation | drawing |
+|---|---|---|
+| Tasks and the role the AI played; studies by sample and design | `js/calc/corpus.js` | `js/charts/corpus.js` |
+| Number of studies finding a positive or negative effect | `js/calc/direction.js` | `js/charts/direction.js` |
+| Pooled estimates | `scripts/analysis/meta.py` → `meta.json` | `js/charts/pooled.js` |
+| Change against the reference arm, in percent | `js/calc/percent.js` | `js/charts/percent.js`, `forest.js` |
+| Studies by direction of the effect, as they appeared | `js/calc/over-time.js` | `js/charts/over-time.js` |
+| Who benefits (skill and experience, occupation, other splits) | `js/calc/who-benefits.js` | `js/charts/who-benefits.js` |
+| Expertise and the AI: within a study and across studies | `js/calc/expertise.js` (over `who-benefits.js` and `direction.js`) | `js/charts/expertise.js` |
+| Task complexity and the effect of the AI | `js/calc/complexity.js`; positions from `scripts/dashboard/complexity_data.py` → `complexity.json` | `js/charts/complexity.js` |
+
+`js/calc/common.js` holds the rules several figures share: which estimates are the headline ones, the direction of a
+study's estimates counted once, the median. `js/charts/shared.js` holds what the drawings share (legends, tooltips, the
+findings paragraph). Parked figures, not on the page but kept running: `js/charts/other-comparisons.js` (comparisons that
+are not AI against no AI) and `js/charts/belief.js` (a visitor's prior against the pooled evidence).
+
+Three aids of 1 Dec 2026 (the user), none of which computes a number. `js/rail.js`: an index of the numbered sections at the
+left edge of a window of 1300 px or more (hidden on a phone; the pinned passage has the right edge, and where it pushes the
+content over, the rail follows the content's left border), built from the page's own headings, the section being read marked and the track filling in with the scroll. `js/charts/motion.js`:
+when the percent strip is regrouped (kinds of outcome, task types, another kind), every dot travels from where it stood to its
+new line, new dots fade in and those that left fade out; nothing moves under `prefers-reduced-motion`. `js/trace.js`: one line
+above the figures saying that a mark is traceable (hover and click, or tap on a touch screen, where the floating tooltip is off
+and a tap pins the passage under the figure), and a tap inside a figure that misses every mark goes to the nearest dot within
+24 px.
+
+`python3 -m scripts.dashboard.snapshot --out DIR` stores what every page state shows (text, marks, the numbers each
+figure registers) and `--compare A B` lists what differs: run it before and after a change to the code to see exactly
+which numbers moved. `scripts/analysis/meta.py` also writes `labeling/pooled_rows/pooled_rows.csv`, the estimates the
+pooled models rest on with what a reader should confirm for each.
 
 ## Pages (1 Nov 2026)
 
@@ -81,9 +161,13 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
-`suggest.html` (the "Feedback" page in the navigation, renamed from "Suggest a paper" on 23 Nov 2026) embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
-notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
-opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
+The navigation since 2 Dec 2026 (the user): Home, Analysis, Adoption, Studies, About, Methods, and as its last item "Sign up for
+updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
+into the study pages. Two tabs left it that day. **Taxonomies** is the last section of the Methods page (`methods.html#taxonomies`):
+the tree is `js/taxonomy.js`, the three tables are the fragment `taxonomy_tables.html` that `taxonomy_page.py` writes and the
+section fetches when its fold is opened; `taxonomy.html` only sends old links there. **Feedback** (`suggest.html`, the Google
+Form for suggesting a paper, "Suggest a paper" until 23 Nov 2026) is no longer linked: one joint form for updates and feedback
+is to take its place and that of the sign-up form; the page stays at its address until then.
 Every page shares the navigation and the password curtain.
 
 ## Pooled estimates
@@ -94,8 +178,9 @@ outcome kinds are not pooled; the user, 22 Nov 2026). The rows are the main full
 with a variance: from the SE, the CI or the arms' SDs and n, and failing those from the printed t or z statistic or
 p-value (a bound or stars give the largest SE the print allows). The working model is the correlated-and-hierarchical
 effects model (REML) with cluster-robust CR2 standard errors and Satterthwaite df on the study; random effects, fixed
-effect and the unweighted mean on the same rows change only the weights. Checks: PET-PEESE, one estimate per study,
-rho 0.3/0.9, the reported variances only, and each study left out (Cook's distance). The analysis page renders it
+effect and the unweighted mean on the same rows change only the weights. Checks: the reported variances only, the
+record's own reference means only, one estimate per study (every study kept), PET-PEESE on the reported variances,
+rho 0.3/0.9, and each study left out (Cook's distance); a Bayesian check on one estimate per study. The analysis page renders it
 (`js/charts/pooled.js`): an estimator switch, a figure of the pooled changes with their checks, the table, a forest plot of every pooled estimate and the leave-one-out
 table per kind of measure, not filtered by the bars. `--selftest` checks the interval coverage on simulated data.
 
@@ -110,7 +195,8 @@ It writes the assisted import files (`labeling/metalens/import_pilot/`), imports
 local dataset "dashboard pilot", creates a release, downloads it into `data/`, writes
 `data/config.json`, `metalens.json` (the manifest Metalens reads to list an external dashboard)
 and the sidecar `data/<release>/studies.json` (the paper-level fields a release does not carry).
-Then, for the new release: `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
+Then, for the new release: the sidecars (`python3 -m scripts.dashboard.task_types`, `exclusions`, `complexity_data`,
+`ref_means`), `python3 -m scripts.dashboard.estimates`, `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
 `python3 -m scripts.dashboard.taxonomy_page` and `python3 -m scripts.dashboard.paper_pages`; then the section
 overviews, `python3 -m scripts.analysis.section_summary --dump --write --bundle` (the previous release's overview is
 picked up as the version to diff against). Copy `pairwise.json`

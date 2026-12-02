@@ -1,51 +1,55 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 3,
-  "tasks_run": 3,
-  "tasks_matched": 3,
-  "arms_primary": 9,
-  "arms_matched": 9,
-  "outcomes_primary": 14,
-  "outcomes_matched": 14,
-  "estimands_both": 14,
+  "tasks_primary": 7,
+  "tasks_run": 7,
+  "tasks_matched": 7,
+  "arms_primary": 14,
+  "arms_matched": 14,
+  "outcomes_primary": 12,
+  "outcomes_matched": 12,
+  "estimands_both": 12,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 8,
-  "estimates_stable": 8,
+  "estimates_primary": 7,
+  "estimates_stable": 7,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    12,
+    11,
     14
    ],
    "tasks": [
-    11,
-    12
+    23,
+    28
    ],
    "arms": [
-    69,
-    72
+    103,
+    112
    ]
   },
   "share_unstable_estimates": 0.0,
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 88,
-   "settled": 7,
-   "unsettled": 2,
-   "wording": 1
+   "agree": 131,
+   "settled": 17,
+   "wording": 4,
+   "unsettled": 2
   }
  },
  "alignment": {
   "tid_map": {
    "T1": "T1",
    "T2": "T2",
-   "T3": "T3"
+   "T3": "T3",
+   "T4": "T4",
+   "T5": "T5",
+   "T6": "T6",
+   "T7": "T7"
   },
   "aid_map": {
    "C": "C",
@@ -53,42 +57,43 @@
    "C3": "C3",
    "C4": "C4",
    "C5": "C5",
+   "C6": "C6",
+   "C7": "C7",
    "T1": "T1",
    "T2": "T2",
    "T3": "T3",
-   "T4": "T4"
+   "T4": "T4",
+   "T5": "T5",
+   "T6": "T6",
+   "T7": "T7"
   },
   "oid_map": {
-   "O1": "O1",
-   "O2": "O2",
-   "O3": "O3",
-   "O4": "O4",
-   "O5": "O5",
-   "O6": "O6",
-   "O7": "O7",
-   "O8": "O8",
-   "O9": "O9",
-   "O10": "O10",
-   "O11": "O11",
-   "O12": "O12",
-   "O13": "O13",
-   "O14": "O14"
+   "O1_speed": "O1_speed",
+   "O1_quality": "O1_quality",
+   "O2_problem": "O2_problem",
+   "O2_accuracy": "O2_accuracy",
+   "O3_pass_rate": "O3_pass_rate",
+   "O4_emp": "O4_emp",
+   "O4_salary": "O4_salary",
+   "O5_efficiency": "O5_efficiency",
+   "O5_competence": "O5_competence",
+   "O6_emp": "O6_emp",
+   "O6_adaptability": "O6_adaptability",
+   "O7_workload": "O7_workload"
   },
   "estimands": {
-   "E11": "E11",
-   "E13": "E13",
-   "E4": "E4",
    "E9": "E9",
-   "E7": "E7",
-   "E1": "E1",
    "E10": "E10",
-   "E14": "E14",
+   "E11": "E11",
+   "E4": "E4",
+   "E1": "E1",
+   "E7": "E7",
    "E12": "E12",
-   "E5": "E5",
    "E3": "E3",
+   "E6": "E6",
    "E8": "E8",
    "E2": "E2",
-   "E6": "E6"
+   "E5": "E5"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
@@ -112,16 +117,16 @@
    "run_estimate": "E3_1",
    "other_estimand": false
   },
+  "E4_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E4_1",
+   "other_estimand": false
+  },
   "E5_1": {
    "status": "stable",
    "diff": {},
    "run_estimate": "E5_1",
-   "other_estimand": false
-  },
-  "E6_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E6_1",
    "other_estimand": false
   },
   "E7_1": {
@@ -130,16 +135,10 @@
    "run_estimate": "E7_1",
    "other_estimand": false
   },
-  "E9_1": {
+  "E8_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E9_1",
-   "other_estimand": false
-  },
-  "E10_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E10_1",
+   "run_estimate": "E8_1",
    "other_estimand": false
   }
  },
@@ -150,8 +149,8 @@
     "micro"
    ],
    "research_design": [
-    "other",
-    "field_rct"
+    "quasi_experiment",
+    "quasi_experiment"
    ],
    "identification_strategy": [
     "random_assignment",
@@ -167,7 +166,8 @@
    ],
    "data_source": [
     [
-     "experimental_data"
+     "experimental_data",
+     "private_admin_data"
     ],
     [
      "experimental_data"
@@ -194,12 +194,12 @@
     "not_stated"
    ],
    "focus_topic": [
-    "other",
+    "productivity",
     "entry_level"
    ],
    "focus_topic_secondary": [
     [
-     "productivity"
+     "entry_level"
     ],
     [
      "productivity"
@@ -247,14 +247,86 @@
      "open_ended"
     ],
     "task_embodiment": [
-     "co_present",
+     "remote",
      "remote"
     ]
    },
    "T3": {
     "task_label": [
-     "evaluation_selection",
-     "evaluation_selection"
+     "translation",
+     "translation"
+    ],
+    "soc_major_group": [
+     "27",
+     "27"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T4": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     null,
+     "not_applicable"
+    ],
+    "task_structure": [
+     null,
+     null
+    ],
+    "task_embodiment": [
+     null,
+     null
+    ]
+   },
+   "T5": {
+    "task_label": [
+     "translation",
+     "translation"
+    ],
+    "soc_major_group": [
+     "27",
+     "27"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T6": {
+    "task_label": [
+     null,
+     "translation"
+    ],
+    "soc_major_group": [
+     null,
+     "27"
+    ],
+    "task_structure": [
+     null,
+     "open_ended"
+    ],
+    "task_embodiment": [
+     null,
+     "co_present"
+    ]
+   },
+   "T7": {
+    "task_label": [
+     "evaluating_classifying",
+     "evaluating_classifying"
     ],
     "soc_major_group": [
      "25",
@@ -327,7 +399,7 @@
      "YiShenTong Platform"
     ],
     "ai_role": [
-     "open_ended_assistance",
+     "human_review",
      "human_review"
     ],
     "is_agentic": [
@@ -339,41 +411,7 @@
      "experimental_access"
     ]
    },
-   "T1/C2": {
-    "control_type": [
-     "external_norm",
-     "external_norm"
-    ],
-    "sample_population_type": [
-     "general_population",
-     "other"
-    ],
-    "sample_expertise": [
-     "mixed",
-     "mixed"
-    ],
-    "sample_representativeness": [
-     "population_wide",
-     "population_wide"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T1/C3": {
+   "T2/C2": {
     "control_type": [
      "no_ai_prior",
      "no_ai_prior"
@@ -407,7 +445,7 @@
      null
     ]
    },
-   "T1/T2": {
+   "T2/T2": {
     "control_type": [
      null,
      null
@@ -425,12 +463,12 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "VR-based simulation training system using Unity3D",
+     "Unity3D VR-based simulation training system",
      "VR-based simulation training system using Unity3D"
     ],
     "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
+     "other",
+     "other"
     ],
     "is_agentic": [
      false,
@@ -441,22 +479,22 @@
      "experimental_access"
     ]
    },
-   "T2/C4": {
+   "T3/C3": {
     "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
+     "external_norm",
+     "external_norm"
     ],
     "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
+     "general_population",
+     "other"
     ],
     "sample_expertise": [
-     "expert",
-     "expert"
+     "mixed",
+     "not_stated"
     ],
     "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
+     "population_wide",
+     "population_wide"
     ],
     "ai_model": [
      null,
@@ -475,30 +513,30 @@
      null
     ]
    },
-   "T2/T3": {
+   "T3/T3": {
     "control_type": [
      null,
      null
     ],
     "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
+     "students",
+     "students"
     ],
     "sample_expertise": [
-     "expert",
-     "expert"
+     "intermediate",
+     "intermediate"
     ],
     "sample_representativeness": [
      "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
-     "Data-AI-Industry framework",
+     "YiShenTong Platform",
      "YiShenTong Platform"
     ],
     "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
+     "other",
+     "other"
     ],
     "is_agentic": [
      false,
@@ -509,7 +547,143 @@
      "experimental_access"
     ]
    },
-   "T3/C5": {
+   "T4/C4": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T4/T4": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     "Data-AI-Industry framework tools"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T5/C5": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "intermediate"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T5/T5": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "intermediate",
+     "intermediate"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "domain-specific terminology repository",
+     "Terminology database"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "experimental_access"
+    ]
+   },
+   "T6/C6": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -543,7 +717,75 @@
      null
     ]
    },
-   "T3/T4": {
+   "T6/T6": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     "Workshop framework tools"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T7/C7": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T7/T7": {
     "control_type": [
      null,
      null
@@ -565,8 +807,8 @@
      "BERT-based automated scoring module"
     ],
     "ai_role": [
-     "ai_advice",
-     "ai_advice"
+     "ai_prepares_inputs",
+     "ai_prepares_inputs"
     ],
     "is_agentic": [
      false,
@@ -584,9 +826,9 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 88,
-  "settled": 7,
-  "unsettled": 2,
-  "wording": 1
+  "agree": 131,
+  "settled": 17,
+  "wording": 4,
+  "unsettled": 2
  }
 }

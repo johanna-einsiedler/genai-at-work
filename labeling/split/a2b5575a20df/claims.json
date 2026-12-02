@@ -2,15 +2,15 @@
  "record_id": "a2b5575a20df",
  "title": "Too Late to Prune: Generative AI, the Screen, and Team Creative Decisions",
  "status": "done",
- "at": "2026-11-17 16:47",
+ "at": "2026-11-30 23:29",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 34383,
-  "output_tokens": 1193,
-  "thinking_tokens": 10235
+  "input_tokens": 45047,
+  "output_tokens": 1231,
+  "thinking_tokens": 11426
  },
- "cost": 0.205902,
+ "cost": 0.241978,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -128,34 +128,39 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E5_T2_1"
+    "E1_TableE2_diff",
+    "E1_TableE2_g",
+    "E5_Table2_col1",
+    "E5_TableE2_diff",
+    "E5_TableE2_g",
+    "E128_main"
    ],
    "coverage": "partial",
-   "why": "The record lacks the standardized effect size of 0.62 standard deviations (providing the difference in points in E5 instead), the 15-minute task duration, and the specific usage rates of 14.9 and 13.8 queries per team.",
+   "why": "Lacks the 13.8 queries for late access and its comparison to early access; 0.62 is printed exactly in E5_TableE2_g and 0.83 in E1_TableE2_g.",
    "number_checks": [
     {
      "number": "15",
      "value": 15.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E128_main",
+     "field": "mean_ref"
     },
     {
      "number": "0.62",
      "value": 0.62,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E5_TableE2_diff",
+     "field": "text_quote"
     },
     {
      "number": "15",
      "value": 15.0,
      "from": "I36",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E128_main",
+     "field": "mean_ref"
     },
     {
      "number": "two",
@@ -169,9 +174,9 @@
      "number": "14.9",
      "value": 14.9,
      "from": "I37",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E128_main",
+     "field": "mean_ref"
     },
     {
      "number": "13.8",
@@ -194,45 +199,45 @@
      "value": 0.36,
      "from": "I43",
      "found": "rounded",
-     "in": "E5_T2_1",
+     "in": "E5_Table2_col1",
      "field": "effect_reported"
     },
     {
      "number": "0.62",
      "value": 0.62,
      "from": "I43",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E5_TableE2_diff",
+     "field": "text_quote"
     },
     {
      "number": "0.018",
      "value": 0.018,
      "from": "I43",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E5_TableE2_diff",
+     "field": "p_value"
     },
     {
      "number": "0.49",
      "value": 0.49,
      "from": "I43",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E1_TableE2_diff",
+     "field": "effect_reported"
     },
     {
      "number": "0.83",
      "value": 0.83,
      "from": "I43",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E1_TableE2_diff",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "1/12",
+   "numbers_found": "9/12",
    "flag": null
   },
   {
@@ -258,7 +263,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "A qualitative framing statement about the funnel analysis that the record does not estimate as such.",
+   "why": "A qualitative statement organizing the funnel analysis, not an estimate itself.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -284,18 +289,19 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E41_tbl4",
-    "E52_tbl4"
+    "E48_1",
+    "E59_1",
+    "E59_2"
    ],
    "coverage": "partial",
-   "why": "The fivefold increase is a computed ratio of the treatment and reference means (19.8 and 3.9) in E41; pruning to fewer than three proposals is a qualitative summary of the treatment mean of 2.87 in E52.",
+   "why": "The numbers fivefold, 20, and three are rounded or computed from the printed means 19.8, 3.9, and 2.87 in E48_1 and E59_2; the calibration is absent from the record.",
    "number_checks": [
     {
      "number": "4",
      "value": 4.0,
      "from": "I47",
      "found": "rounded",
-     "in": "E41_tbl4",
+     "in": "E48_1",
      "field": "mean_ref"
     },
     {
@@ -303,7 +309,7 @@
      "value": 20.0,
      "from": "I47",
      "found": "rounded",
-     "in": "E41_tbl4",
+     "in": "E48_1",
      "field": "mean_treat"
     },
     {
@@ -311,7 +317,7 @@
      "value": 3.0,
      "from": "I47",
      "found": "rounded",
-     "in": "E52_tbl4",
+     "in": "E59_2",
      "field": "mean_treat"
     }
    ],
@@ -350,18 +356,19 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E43_tbl4",
-    "E86_main"
+    "E66_1",
+    "E68_1",
+    "E93_main"
    ],
-   "coverage": "partial",
-   "why": "The percentages 29% and 11% are rounded from the explicitly printed means 29.1 and 11.0 in E86; reaching the screen with the same small pool is supported by the near-zero difference in E43.",
+   "coverage": "exact",
+   "why": "71, 22, and 5 are printed in E66_1 and E68_1",
    "number_checks": [
     {
      "number": "29%",
      "value": 29.0,
      "from": "abstract",
      "found": "rounded",
-     "in": "E86_main",
+     "in": "E93_main",
      "field": "mean_treat"
     },
     {
@@ -369,39 +376,39 @@
      "value": 11.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E86_main",
+     "in": "E93_main",
      "field": "mean_ref"
     },
     {
      "number": "5%",
      "value": 5.0,
      "from": "I48",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E66_1",
+     "field": "text_quote"
     },
     {
      "number": "22%",
      "value": 22.0,
      "from": "I48",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E66_1",
+     "field": "mean_ref"
     },
     {
      "number": "71%",
      "value": 71.0,
      "from": "I48",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E66_1",
+     "field": "mean_treat"
     },
     {
      "number": "29%",
      "value": 29.0,
      "from": "I51",
      "found": "rounded",
-     "in": "E86_main",
+     "in": "E93_main",
      "field": "mean_treat"
     },
     {
@@ -409,13 +416,13 @@
      "value": 11.0,
      "from": "I51",
      "found": "exact",
-     "in": "E86_main",
+     "in": "E93_main",
      "field": "mean_ref"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "4/7",
+   "numbers_found": "7/7",
    "flag": null
   },
   {
@@ -437,11 +444,12 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E2_T2_1",
-    "E53_tbl5"
+    "E2_TableE2_diff",
+    "E61_1",
+    "E61_2"
    ],
    "coverage": "partial",
-   "why": "The 73% increase is a computed percentage based on the effect and reference mean (1.53 and 2.1) in E53; the lack of a quality gain rests on the non-significant difference in Rated creativity in E2.",
+   "why": "73% is computed from the proposal means 3.63 and 2.1 in E61_2, not printed in the record.",
    "number_checks": [
     {
      "number": "73%",
@@ -482,9 +490,10 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E96_main",
-    "E97_main",
-    "E100_main"
+    "E114_main",
+    "E115_main",
+    "E116_main",
+    "E118_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1192,129 +1201,156 @@
   }
  ],
  "estimates_claimed": {
-  "E5_T2_1": [
+  "E1_TableE2_diff": [
    "A5"
   ],
-  "E41_tbl4": [
+  "E1_TableE2_g": [
+   "A5"
+  ],
+  "E5_Table2_col1": [
+   "A5"
+  ],
+  "E5_TableE2_diff": [
+   "A5"
+  ],
+  "E5_TableE2_g": [
+   "A5"
+  ],
+  "E128_main": [
+   "A5"
+  ],
+  "E48_1": [
    "A7"
   ],
-  "E52_tbl4": [
+  "E59_1": [
    "A7"
   ],
-  "E43_tbl4": [
+  "E59_2": [
+   "A7"
+  ],
+  "E66_1": [
    "A8"
   ],
-  "E86_main": [
+  "E68_1": [
    "A8"
   ],
-  "E2_T2_1": [
+  "E93_main": [
+   "A8"
+  ],
+  "E2_TableE2_diff": [
    "A9"
   ],
-  "E53_tbl5": [
+  "E61_1": [
    "A9"
   ],
-  "E96_main": [
+  "E61_2": [
+   "A9"
+  ],
+  "E114_main": [
    "A10"
   ],
-  "E97_main": [
+  "E115_main": [
    "A10"
   ],
-  "E100_main": [
+  "E116_main": [
+   "A10"
+  ],
+  "E118_main": [
    "A10"
   ]
  },
  "main_unclaimed": [
-  "E1_T2_1",
-  "E3_T2_1",
-  "E4_T2_1",
-  "E6_T2_1",
-  "E7_T2_1",
-  "E8_TE2",
-  "E9_T7_1",
-  "E10_T7_1",
-  "E11_T7_1",
-  "E12_T7_1",
-  "E13_T7_1",
-  "E14_T7_1",
-  "E15_T3_1",
-  "E16_T3_1",
-  "E17_T3_1",
-  "E18_T3_1",
-  "E19_T3_1",
-  "E20_T3_1",
-  "E21_T3_1",
-  "E22_T3_1",
-  "E23_T3_1",
-  "E24_T3_1",
-  "E25_T3_1",
-  "E26_T3_1",
-  "E27_T3_1",
-  "E28_T3_1",
-  "E29_T3_1",
-  "E30_T5_1",
-  "E31_T3_1",
-  "E32_T3_1",
-  "E33_T3_1",
-  "E34_T3_1",
-  "E35_T3_1",
-  "E36_T3_1",
-  "E37_T3_1",
-  "E38_T3_1",
-  "E39_T3_1",
-  "E40_T3_1",
-  "E42_tbl4",
-  "E44_tbl4",
-  "E45_tbl4",
-  "E46_tbl4",
-  "E47_tbl4",
-  "E48_tbl4",
-  "E49_tbl4",
-  "E50_tbl4",
-  "E51_tbl4",
-  "E52_tbl5",
-  "E54_tbl5",
-  "E55_tbl5",
-  "E56_tbl5",
-  "E57_tbl5",
-  "E58_tblE6",
-  "E59_tbl4",
-  "E60_tbl4",
-  "E61_tbl4",
-  "E62_tbl5",
-  "E63_tbl5",
-  "E64_tbl5",
-  "E65_tbl5",
-  "E66_tbl5",
-  "E67_tbl5",
-  "E68_tbl5",
-  "E69_tbl5",
-  "E70_tbl5",
-  "E71_tbl5",
-  "E72_tbl5",
-  "E73_tbl5",
-  "E74_tbl5",
-  "E75_tbl5",
-  "E76_tbl5",
-  "E77_tbl5",
-  "E78_tbl5",
-  "E79_tbl5",
-  "E80_tbl5",
+  "E3_TableE2_diff",
+  "E4_TableE2_diff",
+  "E6_TableE2_diff",
+  "E7_TableE2_diff",
+  "E8_TableE5_diff",
+  "E9_TableE5_diff",
+  "E10_TableE5_diff",
+  "E11_TableE5_diff",
+  "E12_TableE5_diff",
+  "E13_TableE5_diff",
+  "E14_TableE5_diff",
+  "E15_TableE5_diff",
+  "E16_TableE5_diff",
+  "E17_TableE5_diff",
+  "E18_TableE5_diff",
+  "E19_TableE5_diff",
+  "E20_main",
+  "E21_main",
+  "E22_main",
+  "E23_main",
+  "E24_main",
+  "E25_main",
+  "E26_main",
+  "E27_main",
+  "E28_main",
+  "E29_main",
+  "E30_main",
+  "E31_main",
+  "E32_main",
+  "E33_main",
+  "E34_main",
+  "E35_main",
+  "E36_main",
+  "E37_main",
+  "E38_main",
+  "E39_main",
+  "E40_1",
+  "E41_1",
+  "E42_1",
+  "E43_1",
+  "E44_1",
+  "E45_1",
+  "E46_1",
+  "E47_1",
+  "E49_1",
+  "E50_1",
+  "E51_1",
+  "E52_1",
+  "E53_1",
+  "E54_1",
+  "E55_1",
+  "E56_1",
+  "E57_1",
+  "E58_1",
+  "E60_1",
+  "E62_1",
+  "E63_1",
+  "E64_1",
+  "E65_1",
+  "E67_1",
+  "E69_1",
+  "E70_1",
+  "E71_1",
+  "E72_1",
+  "E73_1",
+  "E74_1",
+  "E75_1",
+  "E76_1",
+  "E77_1",
+  "E78_1",
+  "E79_main",
+  "E80_main",
   "E81_main",
   "E82_main",
   "E83_main",
   "E84_main",
   "E85_main",
+  "E86_main",
   "E87_main",
   "E88_main",
   "E89_main",
   "E90_main",
   "E91_main",
   "E92_main",
-  "E93_main",
   "E94_main",
   "E95_main",
+  "E96_main",
+  "E97_main",
   "E98_main",
   "E99_main",
+  "E100_main",
   "E101_main",
   "E102_main",
   "E103_main",
@@ -1328,22 +1364,19 @@
   "E111_main",
   "E112_main",
   "E113_main",
-  "E114_main",
-  "E115_main",
-  "E116_main",
   "E117_main",
-  "E118_main",
   "E119_main",
   "E120_main",
-  "E121_1",
-  "E122_1",
-  "E123_1",
-  "E124_1",
-  "E125_1",
-  "E126_1",
-  "E127_1",
-  "E128_1",
-  "E129_1"
+  "E121_main",
+  "E122_main",
+  "E123_main",
+  "E124_main",
+  "E125_main",
+  "E126_main",
+  "E127_main",
+  "E129_main",
+  "E130_main",
+  "E131_main"
  ],
  "counts": {
   "sentences": 10,
@@ -1352,11 +1385,11 @@
   "without_number": 2,
   "intro_gives_number": 1,
   "restated": 6,
-  "exact": 0,
+  "exact": 1,
   "consistent": 1,
-  "partial": 4,
+  "partial": 3,
   "none": 1,
   "numbers_stated": 25,
-  "numbers_found": 8
+  "numbers_found": 19
  }
 }

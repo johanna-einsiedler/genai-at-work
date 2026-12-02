@@ -6,37 +6,37 @@
   "tasks_matched": 3,
   "arms_primary": 2,
   "arms_matched": 2,
-  "outcomes_primary": 15,
-  "outcomes_matched": 5,
-  "estimands_both": 115,
-  "estimands_only_primary": 2,
-  "estimands_only_run": 74,
-  "estimates_primary": 213,
-  "estimates_stable": 107,
-  "estimates_differ": 73,
-  "estimates_missing": 33,
-  "estimates_extra_in_run": 7,
-  "estimates_other_estimand": 6,
+  "outcomes_primary": 7,
+  "outcomes_matched": 7,
+  "estimands_both": 87,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 109,
+  "estimates_stable": 109,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    12,
+    11,
     14
    ],
    "tasks": [
-    12,
+    10,
     12
    ],
    "arms": [
-    42,
+    48,
     48
    ]
   },
-  "share_unstable_estimates": 0.49765258215962443,
-  "estimands_model_paired": 76,
-  "estimands_run_only_missed": 26,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 66,
-   "settled": 8
+   "agree": 62,
+   "settled": 12
   }
  },
  "alignment": {
@@ -50,1594 +50,759 @@
    "T1": "T1"
   },
   "oid_map": {
-   "O_TURNITIN": "O13",
-   "O_GRADE": "O4",
-   "O_TIME": "O1",
-   "O_CV": "O7",
-   "O_USE": "O10"
+   "time_spent": "time_spent",
+   "grade_gpt4": "grade_gpt4",
+   "grade_cv": "grade_cv",
+   "ai_use": "ai_use",
+   "turnitin_ai": "turnitin_ai",
+   "grade_human_r1": "grade_human_r1",
+   "icc": "icc"
   },
   "estimands": {
-   "E39": "E_T1_TURNITIN_Full",
-   "E2": "E_T1_GRADE_Full",
-   "E6": "E_T1_GRADE_FemaleVsMale",
-   "E8": "E_T1_GRADE_Under40Vs40Plus",
-   "E10": "E_T1_GRADE_DegreeVsNoDegree",
-   "E12": "E_T1_GRADE_ProfVsNonProf",
-   "E14": "E_T1_GRADE_Under50Vs50Plus",
-   "E16": "E_T1_GRADE_ComplierVsNonComplier",
-   "E32": "E_T1_GRADE_Mobile",
-   "E33": "E_T1_GRADE_OtherDevice",
-   "E4": "E_T1_GRADE_FreqVsInfreq",
-   "E1": "E_T1_TIME_Full",
-   "E5": "E_T1_TIME_FemaleVsMale",
-   "E7": "E_T1_TIME_Under40Vs40Plus",
-   "E9": "E_T1_TIME_DegreeVsNoDegree",
-   "E11": "E_T1_TIME_ProfVsNonProf",
-   "E13": "E_T1_TIME_Under50Vs50Plus",
-   "E15": "E_T1_TIME_ComplierVsNonComplier",
-   "E34": "E_T1_TIME_Mobile",
-   "E3": "E_T1_TIME_FreqVsInfreq",
-   "E35": "E_T1_TIME_NoDegree",
-   "E17": "E_T1_CV_Full",
-   "E18": "E_T1_CV_Professionals",
-   "E19": "E_T1_CV_Managers",
-   "E20": "E_T1_CV_ClericalService",
-   "E21": "E_T1_CV_Manual",
-   "E22": "E_T1_CV_Other",
-   "E23": "E_T1_USE_Full",
-   "E25": "E_T1_USE_FemaleVsMale",
-   "E26": "E_T1_USE_Under40Vs40Plus",
-   "E27": "E_T1_USE_DegreeVsNoDegree",
-   "E28": "E_T1_USE_ProfVsNonProf",
-   "E29": "E_T1_USE_Under50Vs50Plus",
-   "E30": "E_T1_USE_Mobile",
-   "E31": "E_T1_USE_OtherDevice",
-   "E24": "E_T1_USE_FreqVsInfreq",
-   "E36": "E_T1_USE_Age15_35",
-   "E37": "E_T1_USE_Age36_50",
-   "E38": "E_T1_USE_Age51Plus",
-   "E40": "E_T2_TIME_Full",
-   "E41": "E_T2_GRADE_Full",
-   "E42": "E_T2_TIME_FreqVsInfreq",
-   "E43": "E_T2_GRADE_FreqVsInfreq",
-   "E44": "E_T2_TIME_FemaleVsMale",
-   "E45": "E_T2_GRADE_FemaleVsMale",
-   "E46": "E_T2_TIME_Under40Vs40Plus",
-   "E47": "E_T2_GRADE_Under40Vs40Plus",
-   "E48": "E_T2_TIME_DegreeVsNoDegree",
-   "E49": "E_T2_GRADE_DegreeVsNoDegree",
-   "E50": "E_T2_TIME_ProfVsNonProf",
-   "E52": "E_T2_TIME_Under50Vs50Plus",
-   "E54": "E_T2_TIME_ComplierVsNonComplier",
-   "E73": "E_T2_TIME_Mobile",
-   "E51": "E_T2_GRADE_ProfVsNonProf",
-   "E53": "E_T2_GRADE_Under50Vs50Plus",
-   "E55": "E_T2_GRADE_ComplierVsNonComplier",
-   "E71": "E_T2_GRADE_Mobile",
-   "E72": "E_T2_GRADE_OtherDevice",
-   "E56": "E_T2_CV_Full",
-   "E57": "E_T2_CV_Professionals",
-   "E58": "E_T2_CV_Managers",
-   "E59": "E_T2_CV_ClericalService",
-   "E60": "E_T2_CV_Manual",
-   "E61": "E_T2_CV_Other",
-   "E62": "E_T2_USE_Full",
-   "E63": "E_T2_USE_FreqVsInfreq",
-   "E64": "E_T2_USE_FemaleVsMale",
-   "E65": "E_T2_USE_Under40Vs40Plus",
-   "E66": "E_T2_USE_DegreeVsNoDegree",
-   "E67": "E_T2_USE_ProfVsNonProf",
-   "E68": "E_T2_USE_Under50Vs50Plus",
-   "E69": "E_T2_USE_Mobile",
-   "E70": "E_T2_USE_OtherDevice",
-   "E75": "E_T2_USE_Age15_35",
-   "E76": "E_T2_USE_Age36_50",
-   "E77": "E_T2_USE_Age51Plus",
-   "E78": "E_T2_TURNITIN_Full",
-   "E79": "E_T3_TIME_Full",
-   "E81": "E_T3_TIME_FreqVsInfreq",
-   "E83": "E_T3_TIME_FemaleVsMale",
-   "E85": "E_T3_TIME_Under40Vs40Plus",
-   "E87": "E_T3_TIME_DegreeVsNoDegree",
-   "E89": "E_T3_TIME_ProfVsNonProf",
-   "E91": "E_T3_TIME_Under50Vs50Plus",
-   "E93": "E_T3_TIME_ComplierVsNonComplier",
-   "E112": "E_T3_TIME_Mobile",
-   "E80": "E_T3_GRADE_Full",
-   "E82": "E_T3_GRADE_FreqVsInfreq",
-   "E84": "E_T3_GRADE_FemaleVsMale",
-   "E86": "E_T3_GRADE_Under40Vs40Plus",
-   "E88": "E_T3_GRADE_DegreeVsNoDegree",
-   "E90": "E_T3_GRADE_ProfVsNonProf",
-   "E92": "E_T3_GRADE_Under50Vs50Plus",
-   "E94": "E_T3_GRADE_ComplierVsNonComplier",
-   "E110": "E_T3_GRADE_Mobile",
-   "E111": "E_T3_GRADE_OtherDevice",
-   "E95": "E_T3_CV_Full",
-   "E96": "E_T3_CV_Professionals",
-   "E97": "E_T3_CV_Managers",
-   "E98": "E_T3_CV_ClericalService",
-   "E99": "E_T3_CV_Manual",
-   "E100": "E_T3_CV_Other",
-   "E101": "E_T3_USE_Full",
-   "E102": "E_T3_USE_FreqVsInfreq",
-   "E103": "E_T3_USE_FemaleVsMale",
-   "E104": "E_T3_USE_Under40Vs40Plus",
-   "E105": "E_T3_USE_DegreeVsNoDegree",
-   "E106": "E_T3_USE_ProfVsNonProf",
-   "E107": "E_T3_USE_Under50Vs50Plus",
-   "E108": "E_T3_USE_Mobile",
-   "E109": "E_T3_USE_OtherDevice",
-   "E114": "E_T3_USE_Age15_35",
-   "E115": "E_T3_USE_Age36_50",
-   "E116": "E_T3_USE_Age51Plus",
-   "E117": "E_T3_TURNITIN_Full"
+   "T1_icc_full": "T1_icc_full",
+   "T1_turnitin_full": "T1_turnitin_full",
+   "T2_grade_r1_full": "T2_grade_r1_full",
+   "T2_time_full": "T2_time_full",
+   "T2_time_freq_vs_infreq": "T2_time_freq_vs_infreq",
+   "T2_time_fem_vs_male": "T2_time_fem_vs_male",
+   "T2_time_u40_vs_40p": "T2_time_u40_vs_40p",
+   "T2_time_deg_vs_nodeg": "T2_time_deg_vs_nodeg",
+   "T2_time_prof_vs_nonprof": "T2_time_prof_vs_nonprof",
+   "T2_score_full": "T2_score_full",
+   "T2_score_freq_vs_infreq": "T2_score_freq_vs_infreq",
+   "T2_score_fem_vs_male": "T2_score_fem_vs_male",
+   "T2_score_u40_vs_40p": "T2_score_u40_vs_40p",
+   "T2_score_deg_vs_nodeg": "T2_score_deg_vs_nodeg",
+   "T2_score_prof_vs_nonprof": "T2_score_prof_vs_nonprof",
+   "T2_cv_full": "T2_cv_full",
+   "T2_icc_full": "T2_icc_full",
+   "T2_ai_use_full": "T2_ai_use_full",
+   "T3_time_full": "T3_time_full",
+   "T3_time_freq_vs_infreq": "T3_time_freq_vs_infreq",
+   "T3_time_fem_vs_male": "T3_time_fem_vs_male",
+   "T3_time_u40_vs_40p": "T3_time_u40_vs_40p",
+   "T3_time_deg_vs_nodeg": "T3_time_deg_vs_nodeg",
+   "T3_time_prof_vs_nonprof": "T3_time_prof_vs_nonprof",
+   "T3_grade_r1_full": "T3_grade_r1_full",
+   "T2_turnitin_full": "T2_turnitin_full",
+   "T3_score_full": "T3_score_full",
+   "T3_score_freq_vs_infreq": "T3_score_freq_vs_infreq",
+   "T3_score_fem_vs_male": "T3_score_fem_vs_male",
+   "T3_score_u40_vs_40p": "T3_score_u40_vs_40p",
+   "T3_score_deg_vs_nodeg": "T3_score_deg_vs_nodeg",
+   "T3_score_prof_vs_nonprof": "T3_score_prof_vs_nonprof",
+   "T1_time_full": "T1_time_full",
+   "T1_time_freq_vs_infreq": "T1_time_freq_vs_infreq",
+   "T1_time_freq": "T1_time_freq",
+   "T1_time_infreq": "T1_time_infreq",
+   "T1_time_fem_vs_male": "T1_time_fem_vs_male",
+   "T1_time_female": "T1_time_female",
+   "T1_time_male": "T1_time_male",
+   "T1_time_u40_vs_40p": "T1_time_u40_vs_40p",
+   "T1_time_u40": "T1_time_u40",
+   "T1_time_40p": "T1_time_40p",
+   "T1_time_u50_vs_50p": "T1_time_u50_vs_50p",
+   "T1_time_deg_vs_nodeg": "T1_time_deg_vs_nodeg",
+   "T1_time_degree": "T1_time_degree",
+   "T1_time_nodegree": "T1_time_nodegree",
+   "T1_time_prof_vs_nonprof": "T1_time_prof_vs_nonprof",
+   "T1_time_prof": "T1_time_prof",
+   "T1_time_nonprof": "T1_time_nonprof",
+   "T1_time_compliers": "T1_time_compliers",
+   "T1_time_noncompliers": "T1_time_noncompliers",
+   "T1_grade_r1_full": "T1_grade_r1_full",
+   "T3_cv_full": "T3_cv_full",
+   "T1_score_full": "T1_score_full",
+   "T1_score_freq_vs_infreq": "T1_score_freq_vs_infreq",
+   "T1_score_freq": "T1_score_freq",
+   "T1_score_infreq": "T1_score_infreq",
+   "T1_score_fem_vs_male": "T1_score_fem_vs_male",
+   "T1_score_female": "T1_score_female",
+   "T1_score_male": "T1_score_male",
+   "T1_score_u40_vs_40p": "T1_score_u40_vs_40p",
+   "T1_score_u40": "T1_score_u40",
+   "T1_score_40p": "T1_score_40p",
+   "T1_score_u50_vs_50p": "T1_score_u50_vs_50p",
+   "T1_score_deg_vs_nodeg": "T1_score_deg_vs_nodeg",
+   "T1_score_degree": "T1_score_degree",
+   "T1_score_nodegree": "T1_score_nodegree",
+   "T1_score_prof_vs_nonprof": "T1_score_prof_vs_nonprof",
+   "T1_score_prof": "T1_score_prof",
+   "T1_score_nonprof": "T1_score_nonprof",
+   "T1_score_compliers": "T1_score_compliers",
+   "T1_score_noncompliers": "T1_score_noncompliers",
+   "T3_ai_use_full": "T3_ai_use_full",
+   "T3_icc_full": "T3_icc_full",
+   "T1_cv_full": "T1_cv_full",
+   "T1_cv_professionals": "T1_cv_professionals",
+   "T1_cv_managers": "T1_cv_managers",
+   "T1_cv_clerical": "T1_cv_clerical",
+   "T1_cv_manual": "T1_cv_manual",
+   "T1_cv_other": "T1_cv_other",
+   "T3_turnitin_full": "T3_turnitin_full",
+   "T1_ai_use_full": "T1_ai_use_full",
+   "T1_ai_use_mobile": "T1_ai_use_mobile",
+   "T1_ai_use_other": "T1_ai_use_other",
+   "T1_ai_use_15_35": "T1_ai_use_15_35",
+   "T1_ai_use_36_50": "T1_ai_use_36_50",
+   "T1_ai_use_51p": "T1_ai_use_51p"
   },
-  "estimands_only_primary": [
-   "E74",
-   "E113"
-  ],
-  "estimands_only_run": [
-   "E_T1_TIME_Freq",
-   "E_T1_TIME_Infreq",
-   "E_T1_TIME_Female",
-   "E_T1_TIME_Male",
-   "E_T1_TIME_Under40",
-   "E_T1_TIME_40Plus",
-   "E_T1_TIME_Degree",
-   "E_T1_TIME_Professional",
-   "E_T1_TIME_NonProfessional",
-   "E_T1_TIME_Complier",
-   "E_T1_TIME_NonComplier",
-   "E_T1_GRADE_Freq",
-   "E_T1_GRADE_Infreq",
-   "E_T1_GRADE_Female",
-   "E_T1_GRADE_Male",
-   "E_T1_GRADE_Under40",
-   "E_T1_GRADE_40Plus",
-   "E_T1_GRADE_Degree",
-   "E_T1_GRADE_NoDegree",
-   "E_T1_GRADE_Professional",
-   "E_T1_GRADE_NonProfessional",
-   "E_T1_GRADE_Complier",
-   "E_T1_GRADE_NonComplier",
-   "E_T1_GRADE_InterCoder",
-   "E_T2_TIME_Freq",
-   "E_T2_TIME_Infreq",
-   "E_T2_TIME_Female",
-   "E_T2_TIME_Male",
-   "E_T2_TIME_Under40",
-   "E_T2_TIME_40Plus",
-   "E_T2_TIME_Degree",
-   "E_T2_TIME_NoDegree",
-   "E_T2_TIME_Professional",
-   "E_T2_TIME_NonProfessional",
-   "E_T2_TIME_Complier",
-   "E_T2_TIME_NonComplier",
-   "E_T2_GRADE_Freq",
-   "E_T2_GRADE_Infreq",
-   "E_T2_GRADE_Female",
-   "E_T2_GRADE_Male",
-   "E_T2_GRADE_Under40",
-   "E_T2_GRADE_40Plus",
-   "E_T2_GRADE_Degree",
-   "E_T2_GRADE_NoDegree",
-   "E_T2_GRADE_Professional",
-   "E_T2_GRADE_NonProfessional",
-   "E_T2_GRADE_Complier",
-   "E_T2_GRADE_NonComplier",
-   "E_T2_GRADE_InterCoder",
-   "E_T3_TIME_Freq",
-   "E_T3_TIME_Infreq",
-   "E_T3_TIME_Female",
-   "E_T3_TIME_Male",
-   "E_T3_TIME_Under40",
-   "E_T3_TIME_40Plus",
-   "E_T3_TIME_Degree",
-   "E_T3_TIME_NoDegree",
-   "E_T3_TIME_Professional",
-   "E_T3_TIME_NonProfessional",
-   "E_T3_TIME_Complier",
-   "E_T3_TIME_NonComplier",
-   "E_T3_GRADE_Freq",
-   "E_T3_GRADE_Infreq",
-   "E_T3_GRADE_Female",
-   "E_T3_GRADE_Male",
-   "E_T3_GRADE_Under40",
-   "E_T3_GRADE_40Plus",
-   "E_T3_GRADE_Degree",
-   "E_T3_GRADE_NoDegree",
-   "E_T3_GRADE_Professional",
-   "E_T3_GRADE_NonProfessional",
-   "E_T3_GRADE_Complier",
-   "E_T3_GRADE_NonComplier",
-   "E_T3_GRADE_InterCoder"
-  ]
+  "estimands_only_primary": [],
+  "estimands_only_run": []
  },
  "estimates": {
-  "E1_S1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 314.465
-   },
-   "run_estimate": "est_T1_TIME_Full_1",
-   "other_estimand": false
-  },
-  "E1_S11": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E1_S19A": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 304.234
-   },
-   "run_estimate": "est_T1_TIME_Full_3",
-   "other_estimand": false
-  },
-  "E1_S19C": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 312.072,
-    "role": "main"
-   },
-   "run_estimate": "est_T1_TIME_Complier_1",
-   "other_estimand": true
-  },
-  "E1_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 296.744
-   },
-   "run_estimate": "est_T1_TIME_Full_4",
-   "other_estimand": false
-  },
-  "E1_S22": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 311.031
-   },
-   "run_estimate": "est_T1_TIME_Full_5",
-   "other_estimand": false
-  },
-  "E1_S23": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 307.323
-   },
-   "run_estimate": "est_T1_TIME_Full_6",
-   "other_estimand": false
-  },
-  "E1_S24": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 308.357
-   },
-   "run_estimate": "est_T1_TIME_Full_7",
-   "other_estimand": false
-  },
-  "E2_S1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2.982
-   },
-   "run_estimate": "est_T1_GRADE_Full_1",
-   "other_estimand": false
-  },
-  "E2_S11": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E2_S19A": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 3.078
-   },
-   "run_estimate": "est_T1_GRADE_Full_3",
-   "other_estimand": false
-  },
-  "E2_S19C": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 3.147,
-    "role": "main"
-   },
-   "run_estimate": "est_T1_GRADE_Complier_1",
-   "other_estimand": true
-  },
-  "E2_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 3.068
-   },
-   "run_estimate": "est_T1_GRADE_Full_4",
-   "other_estimand": false
-  },
-  "E2_S22": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2.778
-   },
-   "run_estimate": "est_T1_GRADE_Full_5",
-   "other_estimand": false
-  },
-  "E2_S23": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2.968
-   },
-   "run_estimate": "est_T1_GRADE_Full_6",
-   "other_estimand": false
-  },
-  "E2_S24": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2.803
-   },
-   "run_estimate": "est_T1_GRADE_Full_7",
-   "other_estimand": false
-  },
-  "E3_S2": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_FreqVsInfreq_1",
-   "other_estimand": false
-  },
-  "E3_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_FreqVsInfreq_2",
-   "other_estimand": false
-  },
-  "E4_S2": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_FreqVsInfreq_1",
-   "other_estimand": false
-  },
-  "E4_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_FreqVsInfreq_2",
-   "other_estimand": false
-  },
-  "E5_S3": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_FemaleVsMale_1",
-   "other_estimand": false
-  },
-  "E5_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_FemaleVsMale_2",
-   "other_estimand": false
-  },
-  "E5_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_FemaleVsMale_3",
-   "other_estimand": false
-  },
-  "E6_S3": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_FemaleVsMale_1",
-   "other_estimand": false
-  },
-  "E6_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_FemaleVsMale_2",
-   "other_estimand": false
-  },
-  "E6_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_FemaleVsMale_3",
-   "other_estimand": false
-  },
-  "E7_S4": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_Under40Vs40Plus_1",
-   "other_estimand": false
-  },
-  "E8_S4": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_Under40Vs40Plus_1",
-   "other_estimand": false
-  },
-  "E9_S5": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_DegreeVsNoDegree_1",
-   "other_estimand": false
-  },
-  "E9_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_DegreeVsNoDegree_2",
-   "other_estimand": false
-  },
-  "E9_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_DegreeVsNoDegree_3",
-   "other_estimand": false
-  },
-  "E10_S5": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_DegreeVsNoDegree_1",
-   "other_estimand": false
-  },
-  "E10_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_DegreeVsNoDegree_2",
-   "other_estimand": false
-  },
-  "E10_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_DegreeVsNoDegree_3",
-   "other_estimand": false
-  },
-  "E11_S6": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_ProfVsNonProf_1",
-   "other_estimand": false
-  },
-  "E11_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_ProfVsNonProf_2",
-   "other_estimand": false
-  },
-  "E11_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_ProfVsNonProf_3",
-   "other_estimand": false
-  },
-  "E12_S6": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_ProfVsNonProf_1",
-   "other_estimand": false
-  },
-  "E12_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_ProfVsNonProf_2",
-   "other_estimand": false
-  },
-  "E12_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_ProfVsNonProf_3",
-   "other_estimand": false
-  },
-  "E13_S25": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_Under50Vs50Plus_1",
-   "other_estimand": false
-  },
-  "E13_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_Under50Vs50Plus_2",
-   "other_estimand": false
-  },
-  "E13_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_TIME_Under50Vs50Plus_3",
-   "other_estimand": false
-  },
-  "E14_S25": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_Under50Vs50Plus_1",
-   "other_estimand": false
-  },
-  "E14_S20": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_Under50Vs50Plus_2",
-   "other_estimand": false
-  },
-  "E14_S21": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": null
-   },
-   "run_estimate": "est_T1_GRADE_Under50Vs50Plus_3",
-   "other_estimand": false
-  },
-  "E15_S19B": {
+  "T1_time_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_T1_TIME_ComplierVsNonComplier_1",
+   "run_estimate": "T1_time_full_main",
    "other_estimand": false
   },
-  "E16_S19B": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E17_T2": {
+  "T1_time_full_itt": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_CV_Full",
+   "run_estimate": "T1_time_full_itt",
    "other_estimand": false
-  },
-  "E18_S18": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E19_S18": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E20_S18": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E21_S18": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E22_S18": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E23_S1": {
+  "T1_time_full_median": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_Full",
+   "run_estimate": "T1_time_full_median",
    "other_estimand": false
   },
-  "E23_S23": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E23_S24": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E24_S2": {
+  "T1_score_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_FreqVsInfreq",
+   "run_estimate": "T1_score_full_main",
    "other_estimand": false
   },
-  "E25_S3": {
+  "T1_score_full_mean": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_FemaleVsMale",
+   "run_estimate": "T1_score_full_mean",
    "other_estimand": false
   },
-  "E26_S4": {
+  "T1_cv_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_Under40Vs40Plus",
+   "run_estimate": "T1_cv_full_main",
    "other_estimand": false
   },
-  "E27_S5": {
+  "T2_time_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_DegreeVsNoDegree",
+   "run_estimate": "T2_time_full_main",
    "other_estimand": false
   },
-  "E28_S6": {
+  "T2_score_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_ProfVsNonProf",
+   "run_estimate": "T2_score_full_main",
    "other_estimand": false
   },
-  "E29_S25": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E30_S12": {
+  "T2_cv_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_Mobile",
+   "run_estimate": "T2_cv_full_main",
    "other_estimand": false
   },
-  "E31_S12": {
+  "T3_time_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_USE_OtherDevice",
+   "run_estimate": "T3_time_full_main",
    "other_estimand": false
   },
-  "E32_S12": {
+  "T3_score_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_GRADE_Mobile",
+   "run_estimate": "T3_score_full_main",
    "other_estimand": false
   },
-  "E33_S12": {
+  "T3_cv_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_GRADE_OtherDevice",
-   "other_estimand": false
-  },
-  "E36_S16": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 12
-   },
-   "run_estimate": "EST_E_T1_USE_Age15_35",
-   "other_estimand": false
-  },
-  "E37_S16": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5
-   },
-   "run_estimate": "EST_E_T1_USE_Age36_50",
-   "other_estimand": false
-  },
-  "E38_S16": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 3
-   },
-   "run_estimate": "EST_E_T1_USE_Age51Plus",
+   "run_estimate": "T3_cv_full_main",
    "other_estimand": false
   },
-  "E39_S17": {
+  "T1_ai_use_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T1_TURNITIN_Full",
+   "run_estimate": "T1_ai_use_full_main",
    "other_estimand": false
   },
-  "E40_S1": {
+  "T2_ai_use_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_Full",
+   "run_estimate": "T2_ai_use_full_main",
    "other_estimand": false
-  },
-  "E40_S11": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E40_S19A": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E40_S19C": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_t2_time_complier_main",
-   "other_estimand": true
-  },
-  "E40_S21": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E40_S22": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E40_S23": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E40_S24": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E41_1": {
+  "T3_ai_use_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_main",
+   "run_estimate": "T3_ai_use_full_main",
    "other_estimand": false
-  },
-  "E41_2": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E41_3": {
+  "T1_turnitin_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_rob1",
+   "run_estimate": "T1_turnitin_full_main",
    "other_estimand": false
   },
-  "E41_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_t2_grade_complier_main",
-   "other_estimand": true
-  },
-  "E41_5": {
+  "T2_turnitin_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_rob2",
+   "run_estimate": "T2_turnitin_full_main",
    "other_estimand": false
   },
-  "E41_6": {
+  "T3_turnitin_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_rob3",
+   "run_estimate": "T3_turnitin_full_main",
    "other_estimand": false
   },
-  "E41_7": {
+  "T1_grade_r1_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_rob4",
+   "run_estimate": "T1_grade_r1_full_main",
    "other_estimand": false
   },
-  "E41_8": {
+  "T2_grade_r1_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_full_rob5",
+   "run_estimate": "T2_grade_r1_full_main",
    "other_estimand": false
   },
-  "E42_1": {
+  "T3_grade_r1_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_FreqVsInfreq",
+   "run_estimate": "T3_grade_r1_full_main",
    "other_estimand": false
-  },
-  "E42_2": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E43_1": {
+  "T1_icc_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_freqvsinfreq_main",
+   "run_estimate": "T1_icc_full_main",
    "other_estimand": false
   },
-  "E43_2": {
+  "T2_icc_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_freqvsinfreq_rob1",
+   "run_estimate": "T2_icc_full_main",
    "other_estimand": false
   },
-  "E44_1": {
+  "T3_icc_full_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_FemaleVsMale",
+   "run_estimate": "T3_icc_full_main",
    "other_estimand": false
-  },
-  "E44_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E44_3": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E45_1": {
+  "T1_time_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_femalevsmale_main",
+   "run_estimate": "T1_time_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E45_2": {
+  "T1_time_freq_vs_infreq_robustness": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_femalevsmale_rob1",
+   "run_estimate": "T1_time_freq_vs_infreq_robustness",
    "other_estimand": false
   },
-  "E45_3": {
+  "T1_score_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_femalevsmale_rob2",
+   "run_estimate": "T1_score_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E46_1": {
+  "T2_time_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_Under40Vs40Plus",
+   "run_estimate": "T2_time_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E47_1": {
+  "T2_score_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_under40vs40plus_main",
+   "run_estimate": "T2_score_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E48_1": {
+  "T3_time_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_DegreeVsNoDegree",
+   "run_estimate": "T3_time_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E48_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E48_3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E49_1": {
+  "T3_score_freq_vs_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_degreevsnodegree_main",
+   "run_estimate": "T3_score_freq_vs_infreq_main",
    "other_estimand": false
   },
-  "E49_2": {
+  "T1_time_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_degreevsnodegree_rob1",
+   "run_estimate": "T1_time_infreq_main",
    "other_estimand": false
   },
-  "E49_3": {
+  "T1_score_infreq_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_degreevsnodegree_rob2",
+   "run_estimate": "T1_score_infreq_main",
    "other_estimand": false
   },
-  "E50_1": {
+  "T1_time_fem_vs_male_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "EST_E_T2_TIME_ProfVsNonProf",
+   "run_estimate": "T1_time_fem_vs_male_main",
    "other_estimand": false
-  },
-  "E50_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E50_3": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E51_1": {
+  "T1_time_fem_vs_male_itt": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_profvsnonprof_main",
+   "run_estimate": "T1_time_fem_vs_male_itt",
    "other_estimand": false
   },
-  "E51_2": {
+  "T1_score_fem_vs_male_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_profvsnonprof_rob1",
+   "run_estimate": "T1_score_fem_vs_male_LATE",
    "other_estimand": false
   },
-  "E51_3": {
+  "T1_score_fem_vs_male_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_profvsnonprof_rob2",
+   "run_estimate": "T1_score_fem_vs_male_ITT",
    "other_estimand": false
   },
-  "E52_1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E52_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E52_3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E53_1": {
+  "T1_score_fem_vs_male_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_under50vs50plus_main",
+   "run_estimate": "T1_score_fem_vs_male_ITT_weight",
    "other_estimand": false
   },
-  "E53_2": {
+  "T2_time_fem_vs_male_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_under50vs50plus_rob1",
+   "run_estimate": "T2_time_fem_vs_male_LATE",
    "other_estimand": false
   },
-  "E53_3": {
+  "T2_time_fem_vs_male_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_under50vs50plus_rob2",
+   "run_estimate": "T2_time_fem_vs_male_ITT",
    "other_estimand": false
   },
-  "E54_1": {
+  "T2_time_fem_vs_male_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_time_compliervsnoncomplier_main",
+   "run_estimate": "T2_time_fem_vs_male_ITT_weight",
    "other_estimand": false
   },
-  "E55_1": {
+  "T2_score_fem_vs_male_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_grade_compliervsnoncomplier_main",
-   "other_estimand": false
-  },
-  "E56_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_full_main",
-   "other_estimand": false
-  },
-  "E57_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_professionals_main",
-   "other_estimand": false
-  },
-  "E58_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_managers_main",
-   "other_estimand": false
-  },
-  "E59_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_clericalservice_main",
-   "other_estimand": false
-  },
-  "E60_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_manual_main",
-   "other_estimand": false
-  },
-  "E61_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "mean_treat": null
-   },
-   "run_estimate": "est_t2_cv_other_main",
+   "run_estimate": "T2_score_fem_vs_male_LATE",
    "other_estimand": false
   },
-  "E62_1": {
+  "T2_score_fem_vs_male_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_full_main",
+   "run_estimate": "T2_score_fem_vs_male_ITT",
    "other_estimand": false
   },
-  "E62_2": {
+  "T2_score_fem_vs_male_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_full_rob1",
+   "run_estimate": "T2_score_fem_vs_male_ITT_weight",
    "other_estimand": false
   },
-  "E62_3": {
+  "T3_time_fem_vs_male_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_full_rob2",
+   "run_estimate": "T3_time_fem_vs_male_LATE",
    "other_estimand": false
   },
-  "E63_1": {
+  "T3_time_fem_vs_male_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_freqvsinfreq_main",
+   "run_estimate": "T3_time_fem_vs_male_ITT",
    "other_estimand": false
   },
-  "E64_1": {
+  "T3_time_fem_vs_male_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_femalevsmale_main",
+   "run_estimate": "T3_time_fem_vs_male_ITT_weight",
    "other_estimand": false
   },
-  "E65_1": {
+  "T3_score_fem_vs_male_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_under40vs40plus_main",
+   "run_estimate": "T3_score_fem_vs_male_LATE",
    "other_estimand": false
   },
-  "E66_1": {
+  "T3_score_fem_vs_male_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_degreevsnodegree_main",
+   "run_estimate": "T3_score_fem_vs_male_ITT",
    "other_estimand": false
   },
-  "E67_1": {
+  "T3_score_fem_vs_male_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_profvsnonprof_main",
+   "run_estimate": "T3_score_fem_vs_male_ITT_weight",
    "other_estimand": false
   },
-  "E68_1": {
+  "T1_time_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_use_under50vs50plus_main",
-   "other_estimand": false
-  },
-  "E69_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 3,
-    "mean_treat": 70,
-    "n_obs": 732
-   },
-   "run_estimate": "est_t2_use_mobile_s12",
-   "other_estimand": false
-  },
-  "E70_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 13,
-    "mean_treat": 77,
-    "n_obs": 309
-   },
-   "run_estimate": "est_t2_use_other_s12",
-   "other_estimand": false
-  },
-  "E71_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 386,
-    "n_treat": 346
-   },
-   "run_estimate": "est_t2_grade_mobile_main",
+   "run_estimate": "T1_time_u40_vs_40p_LATE",
    "other_estimand": false
   },
-  "E72_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 151,
-    "n_treat": 158
-   },
-   "run_estimate": "est_t2_grade_otherdevice_main",
-   "other_estimand": false
-  },
-  "E75_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 212,
-    "mean_ref": 8,
-    "n_treat": 190,
-    "mean_treat": 81,
-    "n_obs": 402
-   },
-   "run_estimate": "est_t2_use_age1535_s16",
-   "other_estimand": false
-  },
-  "E76_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 231,
-    "mean_ref": 4,
-    "n_treat": 216,
-    "mean_treat": 71,
-    "n_obs": 447
-   },
-   "run_estimate": "est_t2_use_age3650_s16",
-   "other_estimand": false
-  },
-  "E77_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 94,
-    "mean_ref": 2,
-    "n_treat": 98,
-    "mean_treat": 59,
-    "n_obs": 192
-   },
-   "run_estimate": "est_t2_use_age51plus_s16",
-   "other_estimand": false
-  },
-  "E78_1": {
+  "T1_score_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_turnitin_s17",
+   "run_estimate": "T1_score_u40_vs_40p_LATE",
    "other_estimand": false
   },
-  "E79_1": {
+  "T2_time_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s1_late",
+   "run_estimate": "T2_time_u40_vs_40p_LATE",
    "other_estimand": false
   },
-  "E79_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E79_3": {
+  "T2_score_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s19_itt",
+   "run_estimate": "T2_score_u40_vs_40p_LATE",
    "other_estimand": false
-  },
-  "E79_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_t3_time_complier_pp",
-   "other_estimand": true
   },
-  "E79_5": {
+  "T3_time_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s21_itt_wt",
+   "run_estimate": "T3_time_u40_vs_40p_LATE",
    "other_estimand": false
   },
-  "E79_6": {
+  "T3_score_u40_vs_40p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s22_itt_ctrl",
+   "run_estimate": "T3_score_u40_vs_40p_LATE",
    "other_estimand": false
   },
-  "E79_7": {
+  "T1_time_u50_vs_50p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s23_late_wt",
+   "run_estimate": "T1_time_u50_vs_50p_LATE",
    "other_estimand": false
   },
-  "E79_8": {
+  "T1_time_u50_vs_50p_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_s24_late_ctrl",
+   "run_estimate": "T1_time_u50_vs_50p_ITT",
    "other_estimand": false
   },
-  "E80_1": {
+  "T1_time_u50_vs_50p_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s1_late",
+   "run_estimate": "T1_time_u50_vs_50p_ITT_weight",
    "other_estimand": false
   },
-  "E80_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E80_3": {
+  "T1_score_u50_vs_50p_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s19_itt",
+   "run_estimate": "T1_score_u50_vs_50p_LATE",
    "other_estimand": false
-  },
-  "E80_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_t3_grade_complier",
-   "other_estimand": true
   },
-  "E80_5": {
+  "T1_score_u50_vs_50p_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s21_itt_wt",
+   "run_estimate": "T1_score_u50_vs_50p_ITT",
    "other_estimand": false
   },
-  "E80_6": {
+  "T1_score_u50_vs_50p_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s22_itt_ctrl",
+   "run_estimate": "T1_score_u50_vs_50p_ITT_weight",
    "other_estimand": false
   },
-  "E80_7": {
+  "T1_time_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s23_late_wt",
+   "run_estimate": "T1_time_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E80_8": {
+  "T1_time_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_s24_late_ctrl",
+   "run_estimate": "T1_time_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E81_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_time_freq_infreq_late",
-   "other_estimand": false
-  },
-  "E81_itt": {
+  "T1_time_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_freq_infreq_itt",
-   "other_estimand": false
-  },
-  "E82_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_grade_freq_infreq_late",
+   "run_estimate": "T1_time_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E82_itt": {
+  "T1_score_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_freq_infreq_itt",
+   "run_estimate": "T1_score_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E83_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_time_female_male_late",
-   "other_estimand": false
-  },
-  "E83_itt": {
+  "T1_score_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_female_male_itt",
+   "run_estimate": "T1_score_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E83_itt_weights": {
+  "T1_score_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_female_male_itt_wt",
-   "other_estimand": false
-  },
-  "E84_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_grade_female_male_late",
+   "run_estimate": "T1_score_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E84_itt": {
+  "T2_time_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_female_male_itt",
+   "run_estimate": "T2_time_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E84_itt_weights": {
+  "T2_time_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_female_male_itt_wt",
+   "run_estimate": "T2_time_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E85_main": {
+  "T2_time_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_under40_40plus_late",
+   "run_estimate": "T2_time_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E86_main": {
+  "T2_score_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_under40_40plus_late",
+   "run_estimate": "T2_score_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E87_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_time_degree_nodegree_late",
-   "other_estimand": false
-  },
-  "E87_itt": {
+  "T2_score_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_degree_nodegree_itt",
+   "run_estimate": "T2_score_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E87_itt_weights": {
+  "T2_score_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_degree_nodegree_itt_wt",
-   "other_estimand": false
-  },
-  "E88_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_grade_degree_nodegree_late",
+   "run_estimate": "T2_score_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E88_itt": {
+  "T3_time_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_degree_nodegree_itt",
+   "run_estimate": "T3_time_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E88_itt_weights": {
+  "T3_time_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_degree_nodegree_itt_wt",
+   "run_estimate": "T3_time_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E89_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "est_t3_time_prof_nonprof_late",
-   "other_estimand": false
-  },
-  "E89_itt": {
+  "T3_time_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_prof_nonprof_itt",
+   "run_estimate": "T3_time_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E89_itt_weights": {
+  "T3_score_deg_vs_nodeg_LATE": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_prof_nonprof_itt_wt",
+   "run_estimate": "T3_score_deg_vs_nodeg_LATE",
    "other_estimand": false
   },
-  "E90_main": {
+  "T3_score_deg_vs_nodeg_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_prof_vs_nonprof_late",
+   "run_estimate": "T3_score_deg_vs_nodeg_ITT",
    "other_estimand": false
   },
-  "E90_itt": {
+  "T3_score_deg_vs_nodeg_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_prof_vs_nonprof_itt",
+   "run_estimate": "T3_score_deg_vs_nodeg_ITT_weight",
    "other_estimand": false
   },
-  "E90_itt_weights": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E91_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "robustness"
-   },
-   "run_estimate": "est_t3_time_under50_50plus_late",
+  "T1_time_prof_vs_nonprof_LATE": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "T1_time_prof_vs_nonprof_LATE",
    "other_estimand": false
   },
-  "E91_itt": {
+  "T1_time_prof_vs_nonprof_ITT": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_under50_50plus_itt",
+   "run_estimate": "T1_time_prof_vs_nonprof_ITT",
    "other_estimand": false
   },
-  "E91_itt_weights": {
+  "T1_time_prof_vs_nonprof_ITT_weight": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_under50_50plus_itt_wt",
+   "run_estimate": "T1_time_prof_vs_nonprof_ITT_weight",
    "other_estimand": false
   },
-  "E92_main": {
+  "est_T1_score_prof_vs_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_under50_vs_50plus_late",
+   "run_estimate": "est_T1_score_prof_vs_nonprof_main",
    "other_estimand": false
   },
-  "E92_itt": {
+  "est_T1_score_prof_vs_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_under50_vs_50plus_itt",
+   "run_estimate": "est_T1_score_prof_vs_nonprof_rob",
    "other_estimand": false
-  },
-  "E92_itt_weights": {
-   "status": "missing_in_run",
-   "diff": {}
   },
-  "E93_main": {
+  "est_T2_time_prof_vs_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_time_complier_vs_non_interaction",
+   "run_estimate": "est_T2_time_prof_vs_nonprof_main",
    "other_estimand": false
   },
-  "E94_main": {
+  "est_T2_time_prof_vs_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_complier_vs_noncomplier",
+   "run_estimate": "est_T2_time_prof_vs_nonprof_rob",
    "other_estimand": false
   },
-  "E95_main": {
+  "est_T2_score_prof_vs_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_full",
+   "run_estimate": "est_T2_score_prof_vs_nonprof_main",
    "other_estimand": false
   },
-  "E96_main": {
+  "est_T2_score_prof_vs_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_prof",
+   "run_estimate": "est_T2_score_prof_vs_nonprof_rob",
    "other_estimand": false
   },
-  "E97_main": {
+  "est_T3_time_prof_vs_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_man",
+   "run_estimate": "est_T3_time_prof_vs_nonprof_main",
    "other_estimand": false
   },
-  "E98_main": {
+  "est_T3_time_prof_vs_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_cler",
+   "run_estimate": "est_T3_time_prof_vs_nonprof_rob",
    "other_estimand": false
   },
-  "E99_main": {
+  "est_T3_score_prof_vs_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_manul",
+   "run_estimate": "est_T3_score_prof_vs_nonprof_main",
    "other_estimand": false
   },
-  "E100_main": {
+  "est_T3_score_prof_vs_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_cv_other",
+   "run_estimate": "est_T3_score_prof_vs_nonprof_rob",
    "other_estimand": false
   },
-  "E101_main": {
+  "est_T1_time_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_full",
+   "run_estimate": "est_T1_time_nonprof_main",
    "other_estimand": false
   },
-  "E101_weights": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E101_controls": {
+  "est_T1_time_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_full_controls",
+   "run_estimate": "est_T1_time_nonprof_rob",
    "other_estimand": false
   },
-  "E102_main": {
+  "est_T1_score_nonprof_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_freq_vs_infreq",
+   "run_estimate": "est_T1_score_nonprof_main",
    "other_estimand": false
   },
-  "E103_main": {
+  "est_T1_score_nonprof_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_female_vs_male",
+   "run_estimate": "est_T1_score_nonprof_rob",
    "other_estimand": false
   },
-  "E104_main": {
+  "est_T1_ai_use_mobile_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_under40_vs_40plus",
+   "run_estimate": "est_T1_ai_use_mobile_main",
    "other_estimand": false
   },
-  "E105_main": {
+  "est_T1_ai_use_other_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_degree_vs_nodegree",
+   "run_estimate": "est_T1_ai_use_other_main",
    "other_estimand": false
   },
-  "E106_main": {
+  "est_T1_ai_use_15_35_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_prof_vs_nonprof",
+   "run_estimate": "est_T1_ai_use_15_35_main",
    "other_estimand": false
   },
-  "E107_main": {
+  "est_T1_ai_use_36_50_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_under50_vs_50plus",
+   "run_estimate": "est_T1_ai_use_36_50_main",
    "other_estimand": false
   },
-  "E108_main": {
+  "est_T1_ai_use_51p_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_mobile",
+   "run_estimate": "est_T1_ai_use_51p_main",
    "other_estimand": false
   },
-  "E109_main": {
+  "est_T1_time_compliers_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_otherdevice",
+   "run_estimate": "est_T1_time_compliers_main",
    "other_estimand": false
   },
-  "E110_main": {
+  "est_T1_score_compliers_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_mobile",
+   "run_estimate": "est_T1_score_compliers_main",
    "other_estimand": false
   },
-  "E111_main": {
+  "est_T1_cv_professionals_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_grade_otherdevice",
+   "run_estimate": "est_T1_cv_professionals_main",
    "other_estimand": false
   },
-  "E114_main": {
+  "est_T1_cv_managers_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_age15_35",
+   "run_estimate": "est_T1_cv_managers_main",
    "other_estimand": false
   },
-  "E115_main": {
+  "est_T1_cv_clerical_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_age36_50",
+   "run_estimate": "est_T1_cv_clerical_main",
    "other_estimand": false
   },
-  "E116_main": {
+  "est_T1_cv_manual_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_use_age51plus",
+   "run_estimate": "est_T1_cv_manual_main",
    "other_estimand": false
   },
-  "E117_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": 35,
-    "n_treat": 35
-   },
-   "run_estimate": "est_t3_turnitin_full",
+  "est_T1_cv_other_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_cv_other_main",
    "other_estimand": false
   }
  },
@@ -1652,7 +817,7 @@
     "online_rct"
    ],
    "identification_strategy": [
-    "instrumental_variable",
+    "random_assignment",
     "random_assignment"
    ],
    "experimental_design": [
@@ -1665,11 +830,11 @@
    ],
    "data_source": [
     [
-     "experimental_data"
-    ],
-    [
      "experimental_data",
      "worker_household_survey"
+    ],
+    [
+     "experimental_data"
     ]
    ],
    "period_start_year": [
@@ -1693,12 +858,12 @@
     "yes"
    ],
    "focus_topic": [
-    "inequality",
+    "productivity",
     "inequality"
    ],
    "focus_topic_secondary": [
     [
-     "productivity"
+     "inequality"
     ],
     [
      "productivity"
@@ -1716,11 +881,11 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "editing_feedback",
-     "editing_feedback"
+     "writing_editing",
+     "writing_editing"
     ],
     "soc_major_group": [
-     "not_applicable",
+     "43",
      "not_applicable"
     ],
     "task_structure": [
@@ -1734,8 +899,8 @@
    },
    "T2": {
     "task_label": [
-     "evaluation_selection",
-     "evaluation_selection"
+     "evaluating_classifying",
+     "evaluating_classifying"
     ],
     "soc_major_group": [
      "not_applicable",
@@ -1752,15 +917,15 @@
    },
    "T3": {
     "task_label": [
-     "problem_solving_reasoning",
-     "problem_solving_reasoning"
+     "finding_information",
+     "finding_information"
     ],
     "soc_major_group": [
      "not_applicable",
      "not_applicable"
     ],
     "task_structure": [
-     "open_ended",
+     "closed",
      "open_ended"
     ],
     "task_embodiment": [
@@ -1776,7 +941,7 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1810,7 +975,7 @@
      null
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1844,7 +1009,7 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1878,7 +1043,7 @@
      null
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1912,7 +1077,7 @@
      "no_ai_concurrent"
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1946,7 +1111,7 @@
      null
     ],
     "sample_population_type": [
-     "general_population",
+     "crowdworkers_online_panel",
      "crowdworkers_online_panel"
     ],
     "sample_expertise": [
@@ -1981,7 +1146,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 66,
-  "settled": 8
+  "agree": 62,
+  "settled": 12
  }
 }

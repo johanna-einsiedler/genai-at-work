@@ -3,13 +3,13 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "output_diversity",
+   "kind": "other",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 4,
-   "headline": "est_E10",
-   "rule": "claim",
+   "candidates": 6,
+   "headline": "aut_elab_full_cov",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -18,23 +18,23 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
+    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
     "named": 4,
     "in_record": 4,
     "in_tier": 1
    },
-   "outcome": "O3",
-   "measure": "Semantic distance between consecutive AUT responses",
+   "outcome": "aut_elaboration",
+   "measure": "Elaboration of AUT responses",
    "horizon": null
   },
   {
-   "kind": "performance_dispersion",
+   "kind": "output_diversity",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 2,
-   "headline": "est_E8",
-   "rule": "claim",
+   "headline": "aut_div_flow_full_reg",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -48,8 +48,33 @@
     "in_record": 2,
     "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Variance of AUT originality scores",
+   "outcome": "aut_diversity_flow",
+   "measure": "Semantic distance between consecutive ideas (forward flow)",
+   "horizon": null
+  },
+  {
+   "kind": "performance_dispersion",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 2,
+   "headline": "aut_div_var_full_levene",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "aut_diversity_variance",
+   "measure": "Variance in AUT originality scores",
    "horizon": null
   },
   {
@@ -58,48 +83,48 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 7,
-   "headline": "est_E1_cov",
+   "headline": "aut_orig_full_cov",
    "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": false,
+    "full_sample": true,
     "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
+    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
     "named": 5,
     "in_record": 5,
-    "in_tier": 3
+    "in_tier": 1
    },
-   "outcome": "O1",
-   "measure": "AUT originality score",
+   "outcome": "aut_originality",
+   "measure": "Originality of AUT responses",
    "horizon": null
   },
   {
-   "kind": "productivity_time",
-   "task": "T1",
+   "kind": "other",
+   "task": "T2",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 6,
-   "headline": "est_E14_cov",
+   "candidates": 2,
+   "headline": "story_elab_full_reg",
    "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": false,
+    "full_sample": true,
     "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 4,
-    "in_record": 4,
-    "in_tier": 2
+    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 1
    },
-   "outcome": "O4",
-   "measure": "Elaboration of AUT responses",
+   "outcome": "story_elaboration",
+   "measure": "Elaboration of short stories",
    "horizon": null
   },
   {
@@ -107,9 +132,9 @@
    "task": "T2",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 2,
-   "headline": "est_E26",
-   "rule": "claim",
+   "candidates": 3,
+   "headline": "story_div_cont_full_mw",
+   "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -118,37 +143,12 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
     "named": 2,
     "in_record": 2,
-    "in_tier": 1
+    "in_tier": 2
    },
-   "outcome": "O7",
-   "measure": "Semantic distance across sentences in short stories",
-   "horizon": null
-  },
-  {
-   "kind": "performance_dispersion",
-   "task": "T2",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "est_E24_mw",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O6",
+   "outcome": "story_diversity_contribution",
    "measure": "Diversity contribution score of short stories",
    "horizon": null
   },
@@ -158,60 +158,34 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 4,
-   "headline": "est_E20_cov",
-   "rule": "claim",
+   "headline": "story_orig_full_cov",
+   "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": false,
+    "full_sample": true,
     "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
+    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
     "named": 2,
     "in_record": 2,
     "in_tier": 1
    },
-   "outcome": "O5",
-   "measure": "Originality of creative short stories",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T2",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "est_E28",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": false,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "several claims, none numeric → no numbers → results lead",
-    "named": 2,
-    "in_record": 2,
-    "in_tier": 1
-   },
-   "outcome": "O8",
-   "measure": "Elaboration of short stories",
+   "outcome": "story_originality",
+   "measure": "Originality of short stories",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E10",
-  "est_E8",
-  "est_E1_cov",
-  "est_E14_cov",
-  "est_E26",
-  "est_E24_mw",
-  "est_E20_cov",
-  "est_E28"
+  "aut_elab_full_cov",
+  "aut_div_flow_full_reg",
+  "aut_div_var_full_levene",
+  "aut_orig_full_cov",
+  "story_elab_full_reg",
+  "story_div_cont_full_mw",
+  "story_orig_full_cov"
  ],
  "excluded": [],
  "ai_alone_units": []

@@ -1,621 +1,1006 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 1,
-  "tasks_run": 1,
-  "tasks_matched": 1,
-  "arms_primary": 4,
-  "arms_matched": 3,
-  "outcomes_primary": 43,
-  "outcomes_matched": 35,
-  "estimands_both": 45,
-  "estimands_only_primary": 17,
-  "estimands_only_run": 10,
-  "estimates_primary": 95,
-  "estimates_stable": 6,
-  "estimates_differ": 11,
-  "estimates_missing": 78,
-  "estimates_extra_in_run": 10,
-  "estimates_other_estimand": 4,
+  "tasks_primary": 2,
+  "tasks_run": 2,
+  "tasks_matched": 2,
+  "arms_primary": 5,
+  "arms_matched": 5,
+  "outcomes_primary": 44,
+  "outcomes_matched": 44,
+  "estimands_both": 88,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 135,
+  "estimates_stable": 135,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    13,
+    11,
     14
    ],
    "tasks": [
-    4,
-    4
+    8,
+    8
    ],
    "arms": [
-    19,
-    24
+    39,
+    40
    ]
   },
-  "share_unstable_estimates": 0.9368421052631579,
-  "estimands_model_paired": 4,
-  "estimands_run_only_missed": 9,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 37,
-   "settled": 9,
-   "wording": 2,
-   "unsettled": 2
+   "agree": 51,
+   "settled": 8,
+   "unsettled": 1,
+   "wording": 2
   }
  },
  "alignment": {
   "tid_map": {
-   "T1": "T1"
-  },
-  "aid_map": {
-   "C": "C",
    "T1": "T1",
    "T2": "T2"
   },
+  "aid_map": {
+   "C": "C",
+   "C2": "C2",
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3"
+  },
   "oid_map": {
-   "job_offer": "o_offer",
-   "started_job": "o_start",
-   "voluntary_separation": "o_vol_sep",
-   "topic_coverage": "o_topics_cov",
-   "topic_order": "o_topic_order",
-   "question_similarity": "o_sim_quest",
-   "question_distance": "o_dist_quest",
-   "follow_up_rate": "o_followup",
-   "vocab_richness": "o_vocab_rich",
-   "syntactic_complexity": "o_syn_comp",
-   "discourse_markers": "o_disc_mark",
-   "style_match": "o_ls_match",
-   "filler_words": "o_filler",
-   "applicant_questions": "o_num_quest",
-   "backchannel_cues": "o_backchannel",
-   "num_exchanges": "o_exchanges",
-   "interview_score": "o_int_score",
-   "justification_sentiment": "o_int_sent",
-   "comprehensive_interview": "o_comprehensive",
-   "nps": "o_nps",
-   "perceived_time_valued": "o_rec_qual_idx",
-   "perceived_fairness": "o_int_qual_idx",
-   "recruiter_offer_rate": "o_offer_rate_recruiter",
-   "retention": "o_ret_3m",
-   "info_elicited": "o_info_elements",
-   "perceived_knowledge": "o_rec_know_role",
-   "perceived_relevance": "o_quest_rel",
-   "perceived_naturalness": "o_fairness",
-   "offer_accepted": "o_ret_1m",
-   "handle_time": "o_ret_2m",
-   "language_score": "o_screen_out",
-   "perceived_stress": "o_stress",
-   "perceived_comfort": "o_comfort",
-   "feedback_flow": "o_flow",
-   "open_feedback_positive": "o_open_pos"
+   "out_job_offer": "out_job_offer",
+   "out_started_job": "out_started_job",
+   "out_retention": "out_retention",
+   "out_voluntary_separation": "out_voluntary_separation",
+   "out_handle_time": "out_handle_time",
+   "out_qa_score": "out_qa_score",
+   "out_csat": "out_csat",
+   "out_topic_coverage": "out_topic_coverage",
+   "out_topic_order": "out_topic_order",
+   "out_guideline_similarity": "out_guideline_similarity",
+   "out_distance_score": "out_distance_score",
+   "out_follow_up_rate": "out_follow_up_rate",
+   "out_unique_info": "out_unique_info",
+   "out_exchanges": "out_exchanges",
+   "out_vocab_richness": "out_vocab_richness",
+   "out_syntactic_complexity": "out_syntactic_complexity",
+   "out_discourse_marker": "out_discourse_marker",
+   "out_style_match": "out_style_match",
+   "out_filler_word": "out_filler_word",
+   "out_applicant_questions": "out_applicant_questions",
+   "out_backchannel_cue": "out_backchannel_cue",
+   "out_interview_score": "out_interview_score",
+   "out_justification_sentiment": "out_justification_sentiment",
+   "out_weight_interview": "out_weight_interview",
+   "out_weight_language": "out_weight_language",
+   "out_weight_analytical": "out_weight_analytical",
+   "out_comprehensive": "out_comprehensive",
+   "out_acceptance": "out_acceptance",
+   "out_nps": "out_nps",
+   "out_knowledge_company": "out_knowledge_company",
+   "out_knowledge_role": "out_knowledge_role",
+   "out_time_valued": "out_time_valued",
+   "out_relevant_questions": "out_relevant_questions",
+   "out_recruiter_quality_index": "out_recruiter_quality_index",
+   "out_stress": "out_stress",
+   "out_comfort": "out_comfort",
+   "out_naturalness": "out_naturalness",
+   "out_interview_quality_index": "out_interview_quality_index",
+   "out_follow_up_survey": "out_follow_up_survey",
+   "out_fairness": "out_fairness",
+   "out_open_feedback_sentiment": "out_open_feedback_sentiment",
+   "out_language_score": "out_language_score",
+   "out_analytical_score": "out_analytical_score",
+   "out_recruiter_offer_rate": "out_recruiter_offer_rate"
   },
   "estimands": {
-   "e25": "est_30",
-   "e43": "est_41",
-   "e48": "est_46",
-   "e45": "est_43",
-   "e3": "est_37",
-   "e30": "est_27",
-   "e28": "est_33",
-   "e18": "est_21",
-   "e19": "est_22",
-   "e20": "est_23",
-   "e21": "est_24",
-   "e4": "est_12",
-   "e17": "est_20",
-   "e1": "est_1",
-   "e52": "est_48",
-   "e53": "est_49",
-   "e54": "est_50",
-   "e47": "est_45",
-   "e23": "est_28",
-   "e51": "est_47",
-   "e27": "est_32",
-   "e62": "est_55",
-   "e35": "est_16",
-   "e29": "est_34",
-   "e15": "est_18",
-   "e38": "est_38",
-   "e26": "est_31",
-   "e44": "est_42",
-   "e2": "est_2",
-   "e7": "est_7",
-   "e5": "est_3",
-   "e10": "est_8",
-   "e16": "est_19",
-   "e34": "est_36",
-   "e31": "est_35",
-   "e24": "est_29",
-   "e40": "est_39",
-   "e50": "est_44",
-   "e42": "est_40",
-   "e13": "est_15",
-   "e14": "est_17",
-   "e6": "est_6",
-   "e9": "est_9",
-   "e11": "est_11",
-   "e22": "est_26"
+   "est_qa_score": "est_qa_score",
+   "est_started_job": "est_started_job",
+   "est_started_job_acc": "est_started_job_acc",
+   "est_acceptance": "est_acceptance",
+   "est_comfort": "est_comfort",
+   "est_exchanges": "est_exchanges",
+   "est_follow_up_no_spec": "est_follow_up_no_spec",
+   "est_follow_up_spec": "est_follow_up_spec",
+   "est_follow_up_no_subs": "est_follow_up_no_subs",
+   "est_follow_up_subs": "est_follow_up_subs",
+   "est_comprehensive": "est_comprehensive",
+   "est_analytical_score_chosen": "est_analytical_score_chosen",
+   "est_analytical_score_chosen_human": "est_analytical_score_chosen_human",
+   "est_guideline_similarity": "est_guideline_similarity",
+   "est_fairness": "est_fairness",
+   "est_analytical_score_chosen_ai": "est_analytical_score_chosen_ai",
+   "est_stress": "est_stress",
+   "est_backchannel_cue": "est_backchannel_cue",
+   "est_open_feedback_sentiment": "est_open_feedback_sentiment",
+   "est_weight_analytical": "est_weight_analytical",
+   "est_weight_analytical_le": "est_weight_analytical_le",
+   "est_weight_analytical_gt": "est_weight_analytical_gt",
+   "est_knowledge_company": "est_knowledge_company",
+   "est_acceptance_chosen_human": "est_acceptance_chosen_human",
+   "est_acceptance_chosen": "est_acceptance_chosen",
+   "est_distance_intro": "est_distance_intro",
+   "est_distance_source": "est_distance_source",
+   "est_distance_location": "est_distance_location",
+   "est_distance_mot_goals": "est_distance_mot_goals",
+   "est_distance_mot_shifting": "est_distance_mot_shifting",
+   "est_distance_mot_age": "est_distance_mot_age",
+   "est_distance_mot_training": "est_distance_mot_training",
+   "est_distance_mot_vacation": "est_distance_mot_vacation",
+   "est_distance_mot_other": "est_distance_mot_other",
+   "est_distance_education": "est_distance_education",
+   "est_distance_compensation": "est_distance_compensation",
+   "est_distance_employment": "est_distance_employment",
+   "est_distance_rehire": "est_distance_rehire",
+   "est_distance_availability": "est_distance_availability",
+   "est_distance_data_verif": "est_distance_data_verif",
+   "est_distance_needs": "est_distance_needs",
+   "est_distance_profiling": "est_distance_profiling",
+   "est_distance_further": "est_distance_further",
+   "est_distance_referral": "est_distance_referral",
+   "est_distance_closing": "est_distance_closing",
+   "est_language_score_chosen": "est_language_score_chosen",
+   "est_language_score_chosen_human": "est_language_score_chosen_human",
+   "est_vocab_richness": "est_vocab_richness",
+   "est_weight_interview": "est_weight_interview",
+   "est_weight_interview_le": "est_weight_interview_le",
+   "est_weight_interview_gt": "est_weight_interview_gt",
+   "est_job_offer": "est_job_offer",
+   "est_acceptance_chosen_ai_assigned": "est_acceptance_chosen_ai_assigned",
+   "est_topic_coverage": "est_topic_coverage",
+   "est_time_valued": "est_time_valued",
+   "est_weight_language": "est_weight_language",
+   "est_weight_language_le": "est_weight_language_le",
+   "est_weight_language_gt": "est_weight_language_gt",
+   "est_relevant_questions": "est_relevant_questions",
+   "est_language_score_chosen_ai": "est_language_score_chosen_ai",
+   "est_filler_word": "est_filler_word",
+   "est_justification_sentiment": "est_justification_sentiment",
+   "est_style_match": "est_style_match",
+   "est_recruiter_quality_index": "est_recruiter_quality_index",
+   "est_knowledge_role": "est_knowledge_role",
+   "est_follow_up_survey": "est_follow_up_survey",
+   "est_retention_1m": "est_retention_1m",
+   "est_retention_2m": "est_retention_2m",
+   "est_retention_3m": "est_retention_3m",
+   "est_retention_4m": "est_retention_4m",
+   "est_retention_1m_acc": "est_retention_1m_acc",
+   "est_retention_2m_acc": "est_retention_2m_acc",
+   "est_retention_3m_acc": "est_retention_3m_acc",
+   "est_retention_4m_acc": "est_retention_4m_acc",
+   "est_recruiter_offer_rate": "est_recruiter_offer_rate",
+   "est_topic_order": "est_topic_order",
+   "est_nps": "est_nps",
+   "est_syntactic_complexity": "est_syntactic_complexity",
+   "est_applicant_questions": "est_applicant_questions",
+   "est_discourse_marker": "est_discourse_marker",
+   "est_naturalness": "est_naturalness",
+   "est_csat": "est_csat",
+   "est_interview_score": "est_interview_score",
+   "est_voluntary_separation": "est_voluntary_separation",
+   "est_unique_info_topic": "est_unique_info_topic",
+   "est_unique_info_follow": "est_unique_info_follow",
+   "est_interview_quality_index": "est_interview_quality_index",
+   "est_handle_time": "est_handle_time"
   },
-  "estimands_only_primary": [
-   "e8",
-   "e12",
-   "e32",
-   "e33",
-   "e36",
-   "e37",
-   "e39",
-   "e41",
-   "e46",
-   "e49",
-   "e55",
-   "e56",
-   "e57",
-   "e58",
-   "e59",
-   "e60",
-   "e61"
-  ],
-  "estimands_only_run": [
-   "est_4",
-   "est_5",
-   "est_10",
-   "est_13",
-   "est_14",
-   "est_25",
-   "est_51",
-   "est_52",
-   "est_53",
-   "est_54"
-  ]
+  "estimands_only_primary": [],
+  "estimands_only_run": []
  },
  "estimates": {
-  "e1_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e1_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_1_1",
-   "other_estimand": false
-  },
-  "e1_rob2": {
+  "est_job_offer_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_1_2",
+   "run_estimate": "est_job_offer_1",
    "other_estimand": false
   },
-  "e1_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e2_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "mean_treat": null,
-    "se": 0.0023
-   },
-   "run_estimate": "est_2_1",
-   "other_estimand": false
-  },
-  "e2_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e2_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e2_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e3_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e3_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_3_1",
-   "other_estimand": true
-  },
-  "e3_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e3_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e4_main": {
+  "est_job_offer_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_4_1",
-   "other_estimand": true
+   "run_estimate": "est_job_offer_2",
+   "other_estimand": false
   },
-  "e4_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 0.0442,
-    "n_obs": 53660,
-    "role": "main"
-   },
-   "run_estimate": "est_5_1",
-   "other_estimand": true
-  },
-  "e4_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e5_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e5_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e5_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e6_main": {
+  "est_job_offer_3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_6_1",
+   "run_estimate": "est_job_offer_3",
    "other_estimand": false
   },
-  "e6_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e6_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e7_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_treat": null,
-    "n_obs": 4708,
-    "se": 0.0158,
-    "p_value": null
-   },
-   "run_estimate": "est_7_1",
-   "other_estimand": false
-  },
-  "e7_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e7_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e7_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e8_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e8_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "est_8_1",
-   "other_estimand": true
-  },
-  "e8_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e8_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e9_main": {
+  "est_started_job_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_9_1",
+   "run_estimate": "est_started_job_1",
    "other_estimand": false
   },
-  "e9_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e9_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e10_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e10_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e10_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e11_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e11_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e11_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e12_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e13_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e14_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e15_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e16_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e18_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e19_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e20_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e21_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e22_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "effect_value": null
-   },
-   "run_estimate": "est_26_1",
-   "other_estimand": false
-  },
-  "e31_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e34_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e35_main": {
+  "est_started_job_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_16_1",
+   "run_estimate": "est_started_job_2",
    "other_estimand": false
   },
-  "e35_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e36_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e37_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e38_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e39_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e40_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e41_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e42_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e43_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e44_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e45_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e46_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e47_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e48_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e49_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e50_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e51_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 52.0,
-    "mean_treat": 71.0,
-    "effect_value": null,
-    "p_value": null
-   },
-   "run_estimate": "est_47_1",
-   "other_estimand": false
-  },
-  "e52_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 9864,
-    "effect_value": -0.029
-   },
-   "run_estimate": "est_48_1",
-   "other_estimand": false
-  },
-  "e52_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e52_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e52_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e53_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 9864,
-    "effect_value": 0.022,
-    "se": 0.011
-   },
-   "run_estimate": "est_49_1",
-   "other_estimand": false
-  },
-  "e53_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e53_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e53_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e54_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 9864,
-    "effect_value": 0.001
-   },
-   "run_estimate": "est_50_1",
-   "other_estimand": false
-  },
-  "e54_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e54_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e54_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e55_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e55_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e56_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e56_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e57_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e57_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e58_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e58_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e59_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e59_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e60_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e60_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e61_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e61_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e62_main": {
+  "est_started_job_3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_55_1",
+   "run_estimate": "est_started_job_3",
+   "other_estimand": false
+  },
+  "est_retention_1m_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_1",
+   "other_estimand": false
+  },
+  "est_retention_1m_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_2",
+   "other_estimand": false
+  },
+  "est_retention_1m_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_3",
+   "other_estimand": false
+  },
+  "est_retention_2m_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_1",
+   "other_estimand": false
+  },
+  "est_retention_2m_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_2",
+   "other_estimand": false
+  },
+  "est_retention_2m_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_3",
+   "other_estimand": false
+  },
+  "est_retention_3m_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_1",
+   "other_estimand": false
+  },
+  "est_retention_3m_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_2",
+   "other_estimand": false
+  },
+  "est_retention_3m_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_3",
+   "other_estimand": false
+  },
+  "est_retention_4m_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_1",
+   "other_estimand": false
+  },
+  "est_retention_4m_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_2",
+   "other_estimand": false
+  },
+  "est_retention_4m_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_3",
+   "other_estimand": false
+  },
+  "est_started_job_acc_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_started_job_acc_1",
+   "other_estimand": false
+  },
+  "est_started_job_acc_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_started_job_acc_2",
+   "other_estimand": false
+  },
+  "est_started_job_acc_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_started_job_acc_3",
+   "other_estimand": false
+  },
+  "est_retention_1m_acc_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_acc_1",
+   "other_estimand": false
+  },
+  "est_retention_1m_acc_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_acc_2",
+   "other_estimand": false
+  },
+  "est_retention_1m_acc_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_1m_acc_3",
+   "other_estimand": false
+  },
+  "est_retention_2m_acc_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_acc_1",
+   "other_estimand": false
+  },
+  "est_retention_2m_acc_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_acc_2",
+   "other_estimand": false
+  },
+  "est_retention_2m_acc_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_2m_acc_3",
+   "other_estimand": false
+  },
+  "est_retention_3m_acc_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_acc_1",
+   "other_estimand": false
+  },
+  "est_retention_3m_acc_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_acc_2",
+   "other_estimand": false
+  },
+  "est_retention_3m_acc_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_3m_acc_3",
+   "other_estimand": false
+  },
+  "est_retention_4m_acc_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_acc_1",
+   "other_estimand": false
+  },
+  "est_retention_4m_acc_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_acc_2",
+   "other_estimand": false
+  },
+  "est_retention_4m_acc_3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_retention_4m_acc_3",
+   "other_estimand": false
+  },
+  "est_voluntary_separation_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_voluntary_separation_1",
+   "other_estimand": false
+  },
+  "est_handle_time_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_handle_time_1",
+   "other_estimand": false
+  },
+  "est_handle_time_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_handle_time_2",
+   "other_estimand": false
+  },
+  "est_qa_score_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_qa_score_1",
+   "other_estimand": false
+  },
+  "est_qa_score_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_qa_score_2",
+   "other_estimand": false
+  },
+  "est_csat_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_csat_1",
+   "other_estimand": false
+  },
+  "est_csat_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_csat_2",
+   "other_estimand": false
+  },
+  "est_topic_coverage_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_topic_coverage_1",
+   "other_estimand": false
+  },
+  "est_topic_order_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_topic_order_1",
+   "other_estimand": false
+  },
+  "est_guideline_similarity_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_guideline_similarity_1",
+   "other_estimand": false
+  },
+  "est_distance_intro_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_intro_1",
+   "other_estimand": false
+  },
+  "est_distance_source_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_source_1",
+   "other_estimand": false
+  },
+  "est_distance_location_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_location_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_goals_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_goals_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_shifting_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_shifting_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_age_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_age_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_training_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_training_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_vacation_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_vacation_1",
+   "other_estimand": false
+  },
+  "est_distance_mot_other_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_mot_other_1",
+   "other_estimand": false
+  },
+  "est_distance_education_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_education_1",
+   "other_estimand": false
+  },
+  "est_distance_compensation_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_compensation_1",
+   "other_estimand": false
+  },
+  "est_distance_employment_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_employment_1",
+   "other_estimand": false
+  },
+  "est_distance_rehire_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_rehire_1",
+   "other_estimand": false
+  },
+  "est_distance_availability_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_availability_1",
+   "other_estimand": false
+  },
+  "est_distance_data_verif_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_data_verif_1",
+   "other_estimand": false
+  },
+  "est_distance_needs_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_needs_1",
+   "other_estimand": false
+  },
+  "est_distance_profiling_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_profiling_1",
+   "other_estimand": false
+  },
+  "est_distance_further_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_further_1",
+   "other_estimand": false
+  },
+  "est_distance_referral_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_referral_1",
+   "other_estimand": false
+  },
+  "est_distance_closing_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_distance_closing_1",
+   "other_estimand": false
+  },
+  "est_follow_up_no_spec_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_follow_up_no_spec_1",
+   "other_estimand": false
+  },
+  "est_follow_up_spec_fig3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_follow_up_spec_fig3",
+   "other_estimand": false
+  },
+  "est_follow_up_no_subs_fig3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_follow_up_no_subs_fig3",
+   "other_estimand": false
+  },
+  "est_follow_up_subs_fig3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_follow_up_subs_fig3",
+   "other_estimand": false
+  },
+  "est_unique_info_topic_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_unique_info_topic_text",
+   "other_estimand": false
+  },
+  "est_unique_info_follow_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_unique_info_follow_text",
+   "other_estimand": false
+  },
+  "est_exchanges_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_exchanges_fig4",
+   "other_estimand": false
+  },
+  "est_vocab_richness_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_vocab_richness_fig4",
+   "other_estimand": false
+  },
+  "est_syntactic_complexity_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_syntactic_complexity_fig4",
+   "other_estimand": false
+  },
+  "est_discourse_marker_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_discourse_marker_fig4",
+   "other_estimand": false
+  },
+  "est_style_match_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_style_match_fig4",
+   "other_estimand": false
+  },
+  "est_filler_word_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_filler_word_fig4",
+   "other_estimand": false
+  },
+  "est_applicant_questions_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_applicant_questions_fig4",
+   "other_estimand": false
+  },
+  "est_backchannel_cue_fig4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_backchannel_cue_fig4",
+   "other_estimand": false
+  },
+  "est_interview_score_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_interview_score_text",
+   "other_estimand": false
+  },
+  "est_justification_sentiment_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_justification_sentiment_text",
+   "other_estimand": false
+  },
+  "est_weight_interview_tab2_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_tab2_1",
+   "other_estimand": false
+  },
+  "est_weight_interview_tab2_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_tab2_2",
+   "other_estimand": false
+  },
+  "est_weight_interview_tabB10_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_tabB10_1",
+   "other_estimand": false
+  },
+  "est_weight_interview_tabB10_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_tabB10_2",
+   "other_estimand": false
+  },
+  "est_weight_language_tab2_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_tab2_1",
+   "other_estimand": false
+  },
+  "est_weight_language_tab2_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_tab2_2",
+   "other_estimand": false
+  },
+  "est_weight_language_tabB10_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_tabB10_1",
+   "other_estimand": false
+  },
+  "est_weight_language_tabB10_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_tabB10_2",
+   "other_estimand": false
+  },
+  "est_weight_analytical_tab2_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_tab2_1",
+   "other_estimand": false
+  },
+  "est_weight_analytical_tab2_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_tab2_2",
+   "other_estimand": false
+  },
+  "est_weight_analytical_tabB10_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_tabB10_1",
+   "other_estimand": false
+  },
+  "est_weight_analytical_tabB10_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_tabB10_2",
+   "other_estimand": false
+  },
+  "est_weight_interview_le_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_le_1",
+   "other_estimand": false
+  },
+  "est_weight_interview_le_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_le_2",
+   "other_estimand": false
+  },
+  "est_weight_language_le_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_le_1",
+   "other_estimand": false
+  },
+  "est_weight_language_le_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_le_2",
+   "other_estimand": false
+  },
+  "est_weight_analytical_le_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_le_1",
+   "other_estimand": false
+  },
+  "est_weight_analytical_le_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_le_2",
+   "other_estimand": false
+  },
+  "est_weight_interview_gt_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_gt_1",
+   "other_estimand": false
+  },
+  "est_weight_interview_gt_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_interview_gt_2",
+   "other_estimand": false
+  },
+  "est_weight_language_gt_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_gt_1",
+   "other_estimand": false
+  },
+  "est_weight_language_gt_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_language_gt_2",
+   "other_estimand": false
+  },
+  "est_weight_analytical_gt_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_gt_1",
+   "other_estimand": false
+  },
+  "est_weight_analytical_gt_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_weight_analytical_gt_2",
+   "other_estimand": false
+  },
+  "est_comprehensive_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_comprehensive_1",
+   "other_estimand": false
+  },
+  "est_comprehensive_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_comprehensive_2",
+   "other_estimand": false
+  },
+  "est_acceptance_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acceptance_text",
+   "other_estimand": false
+  },
+  "est_acceptance_chosen_human_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acceptance_chosen_human_text",
+   "other_estimand": false
+  },
+  "est_acceptance_chosen_ai_assigned_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acceptance_chosen_ai_assigned_text",
+   "other_estimand": false
+  },
+  "est_acceptance_chosen_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acceptance_chosen_text",
+   "other_estimand": false
+  },
+  "est_nps_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_nps_text",
+   "other_estimand": false
+  },
+  "est_knowledge_company_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_knowledge_company_text",
+   "other_estimand": false
+  },
+  "est_knowledge_role_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_knowledge_role_text",
+   "other_estimand": false
+  },
+  "est_time_valued_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_time_valued_text",
+   "other_estimand": false
+  },
+  "est_relevant_questions_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_relevant_questions_text",
+   "other_estimand": false
+  },
+  "est_recruiter_quality_index_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_recruiter_quality_index_text",
+   "other_estimand": false
+  },
+  "est_stress_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_stress_text",
+   "other_estimand": false
+  },
+  "est_comfort_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_comfort_text",
+   "other_estimand": false
+  },
+  "est_naturalness_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_naturalness_text",
+   "other_estimand": false
+  },
+  "est_interview_quality_index_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_interview_quality_index_text",
+   "other_estimand": false
+  },
+  "est_follow_up_survey_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_follow_up_survey_text",
+   "other_estimand": false
+  },
+  "est_fairness_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_fairness_text",
+   "other_estimand": false
+  },
+  "est_open_feedback_sentiment_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_open_feedback_sentiment_text",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_raw",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_controls",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_raw",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_controls",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_ai_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_ai_raw",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_ai_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_ai_controls",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_ai_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_ai_raw",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_ai_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_ai_controls",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_human_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_human_raw",
+   "other_estimand": false
+  },
+  "est_language_score_chosen_human_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_language_score_chosen_human_controls",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_human_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_human_raw",
+   "other_estimand": false
+  },
+  "est_analytical_score_chosen_human_controls": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_analytical_score_chosen_human_controls",
+   "other_estimand": false
+  },
+  "est_recruiter_offer_rate": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_recruiter_offer_rate",
    "other_estimand": false
   }
  },
@@ -668,20 +1053,18 @@
     "yes"
    ],
    "incentivized": [
-    "not_stated",
-    "not_stated"
+    "yes",
+    "yes"
    ],
    "focus_topic": [
-    "substitute_complement",
+    "productivity",
     "substitute_complement"
    ],
    "focus_topic_secondary": [
     [
-     "productivity"
+     "substitute_complement"
     ],
-    [
-     "productivity"
-    ]
+    []
    ],
    "focus_dimension": [
     [
@@ -696,12 +1079,30 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "evaluation_selection",
-     "evaluation_selection"
+     "other",
+     "other"
     ],
     "soc_major_group": [
      "13",
      "13"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "customer_interaction",
+     "customer_interaction"
+    ],
+    "soc_major_group": [
+     "43",
+     "43"
     ],
     "task_structure": [
      "open_ended",
@@ -721,7 +1122,7 @@
     ],
     "sample_population_type": [
      "recipients",
-     "general_population"
+     "recipients"
     ],
     "sample_expertise": [
      "novice",
@@ -755,7 +1156,7 @@
     ],
     "sample_population_type": [
      "recipients",
-     "general_population"
+     "recipients"
     ],
     "sample_expertise": [
      "novice",
@@ -771,7 +1172,7 @@
     ],
     "ai_role": [
      "ai_only",
-     "human_review"
+     "ai_only"
     ],
     "is_agentic": [
      true,
@@ -789,7 +1190,7 @@
     ],
     "sample_population_type": [
      "recipients",
-     "general_population"
+     "recipients"
     ],
     "sample_expertise": [
      "novice",
@@ -805,7 +1206,7 @@
     ],
     "ai_role": [
      "other",
-     "human_review"
+     "ai_only"
     ],
     "is_agentic": [
      true,
@@ -815,6 +1216,74 @@
      "experimental_access",
      "experimental_access"
     ]
+   },
+   "T2/C2": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/T3": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
    }
   }
  },
@@ -823,9 +1292,9 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 37,
-  "settled": 9,
-  "wording": 2,
-  "unsettled": 2
+  "agree": 51,
+  "settled": 8,
+  "unsettled": 1,
+  "wording": 2
  }
 }

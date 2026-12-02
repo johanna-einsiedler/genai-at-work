@@ -1,18 +1,18 @@
 {
  "tasks": [
   {
-   "quote": "Producers involved in our experiment were randomly assigned to the control and treatment groups. Treatment group producers could access an AI-generated title in the title-setting box on the video posting page after they uploaded the video",
-   "page": 12,
+   "quote": "In our experiment, users were randomly assigned to either the treatment or the control condition. Content producers in the treatment group received access to AI-generated titles on the video posting page",
+   "page": 4,
    "task_id": "T1",
-   "name": "Field experiment on AI-generated video titles",
-   "description": "Content producers were randomly assigned to a treatment and control group. The treatment group had access to AI-generated titles on the video posting page while uploading their videos. The control group could only write titles themselves. Outcomes like video viewership, viewer engagement, and metadata characteristics were measured.",
-   "sample": "2,048,033 content producers on Platform A",
+   "name": "Content production on Platform A",
+   "description": "Content producers created and uploaded short videos on Platform A, with viewership and engagement tracked.",
+   "sample": "2,048,033 producers on Platform A",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "whereas producers in the control group could only write titles by themselves.",
+   "quote": "In contrast, control group producers could not access such a tool to generate titles via AI (see Figure 3(a)).",
    "page": 12,
    "arm_id": "C",
    "task_ids": [
@@ -21,12 +21,12 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Could only write video titles manually by themselves without AI assistance.",
+   "treatment": "Could only write titles by themselves without access to AI generation.",
    "sample": "Control group producers",
    "n": 1023093,
-   "n_quote": "with 1,024,940 in the treatment group and 1,023,093 in the control group.",
+   "n_quote": "Our study included 2,048,033 producers who posted at least one video during our treatment period, with 1,024,940 in the treatment group and 1,023,093 in the control group.",
    "n_page": 13,
-   "check": "elsewhere",
+   "check": "page",
    "n_check": "page"
   },
   {
@@ -39,10 +39,10 @@
    "label": "Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Received access to an AI-generated title in the title-setting box on the video posting page after uploading a video.",
+   "treatment": "Received access to AI-generated titles on the video posting page after uploading a video.",
    "sample": "Treatment group producers",
    "n": 1024940,
-   "n_quote": "with 1,024,940 in the treatment group and 1,023,093 in the control group.",
+   "n_quote": "Our study included 2,048,033 producers who posted at least one video during our treatment period, with 1,024,940 in the treatment group and 1,023,093 in the control group.",
    "n_page": 13,
    "check": "page",
    "n_check": "page"
@@ -50,67 +50,66 @@
  ],
  "outcomes": [
   {
-   "quote": "Dependent variables, which capture viewers’ video consumption, include viewership metrics such as the number of valid watches (ValidWatchij)",
-   "page": 13,
+   "quote": "Number of valid watches for video j of producer i.",
+   "page": 14,
    "outcome_id": "O1",
-   "measure": "Number of valid watches",
+   "measure": "Valid watches",
    "unit": "Count",
    "direction": "up",
-   "how_measured": "Recorded from platform system logs",
-   "finding_type": "other",
+   "how_measured": "Count of valid watches recorded by the platform's system logs.",
+   "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "view count",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "views",
    "check": "page"
   },
   {
-   "quote": "and viewers’ total watch duration in minutes (WatchDurationij).",
-   "page": 13,
+   "quote": "Viewers’ total watch duration (in minutes) for video j of producer i.",
+   "page": 14,
    "outcome_id": "O2",
-   "measure": "Total watch duration",
+   "measure": "Watch duration",
    "unit": "Minutes",
    "direction": "up",
-   "how_measured": "Recorded from platform system logs",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
+   "how_measured": "Total watch duration by viewers for the video.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": null,
-   "check": "page",
-   "finding_type_model": "other"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "engagement time",
+   "check": "page"
   },
   {
-   "quote": "Specifically, we utilized two binary indicators: Is titleij, which indicates whether video j had a title (either GAI or human-generated)",
+   "quote": "Is titleij, which indicates whether video j had a title (either GAI or human-generated)",
    "page": 17,
    "outcome_id": "O3",
-   "measure": "Whether the video has a title",
-   "unit": "Binary indicator",
+   "measure": "Presence of a title",
+   "unit": "Probability",
    "direction": "up",
-   "how_measured": "Extracted from video metadata",
-   "finding_type": "adoption_usage",
+   "how_measured": "Binary indicator for whether the video had a title.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "metadata completeness",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "and Is tagij, which denotes whether the video title included tags.",
+   "quote": "Is tagij, which denotes whether the video title included tags.",
    "page": 17,
    "outcome_id": "O4",
-   "measure": "Whether the video title included tags",
-   "unit": "Binary indicator",
+   "measure": "Presence of tags",
+   "unit": "Probability",
    "direction": "up",
-   "how_measured": "Extracted from video metadata",
-   "finding_type": "adoption_usage",
+   "how_measured": "Binary indicator for whether the title included tags.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "metadata completeness",
    "measure_kind_proposed": null,
    "check": "page"
   },
@@ -118,260 +117,262 @@
    "quote": "The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group",
    "page": 22,
    "outcome_id": "O5",
-   "measure": "AUC to predict user sharing behavior",
+   "measure": "Share prediction AUC",
    "unit": "AUC",
    "direction": "up",
-   "how_measured": "Estimated from predicted probabilities in recommender system logs",
+   "how_measured": "Area Under the ROC Curve for predicting viewer sharing behaviors.",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "prediction accuracy",
+   "finding_type_proposed": "matching accuracy",
    "measure_kind_proposed": "AUC",
    "check": "page"
   },
   {
-   "quote": "For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01)",
+   "quote": "For likes, the AUC rose from 0.892 to 0.921",
    "page": 22,
    "outcome_id": "O6",
-   "measure": "AUC to predict user liking behavior",
+   "measure": "Like prediction AUC",
    "unit": "AUC",
    "direction": "up",
-   "how_measured": "Estimated from predicted probabilities in recommender system logs",
+   "how_measured": "Area Under the ROC Curve for predicting viewer liking behaviors.",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "prediction accuracy",
+   "finding_type_proposed": "matching accuracy",
    "measure_kind_proposed": "AUC",
    "check": "page"
   },
   {
-   "quote": "and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).",
+   "quote": "and for follows, it increased from 0.867 to 0.887",
    "page": 22,
    "outcome_id": "O7",
-   "measure": "AUC to predict user following behavior",
+   "measure": "Follow prediction AUC",
    "unit": "AUC",
    "direction": "up",
-   "how_measured": "Estimated from predicted probabilities in recommender system logs",
+   "how_measured": "Area Under the ROC Curve for predicting viewer following behaviors.",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "prediction accuracy",
+   "finding_type_proposed": "matching accuracy",
    "measure_kind_proposed": "AUC",
    "check": "page"
   },
   {
-   "quote": "we used lexical richness... including lexical density (LexicalDensityij)",
+   "quote": "Lexical density is the proportion of content words (such as nouns, verbs, and adjectives) to the total number of words in a text.",
    "page": 25,
    "outcome_id": "O8",
-   "measure": "Lexical density of the video title",
-   "unit": "Ratio",
+   "measure": "Lexical density",
+   "unit": "Proportion",
    "direction": "up",
-   "how_measured": "Calculated from the words in the title text",
+   "how_measured": "Proportion of content words to the total number of words in a text.",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": "lexical density",
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "we used lexical richness... lexical variation (LexicalVariationij)",
+   "quote": "Lexical variation is the ratio of unique words to the total number of words.",
    "page": 25,
    "outcome_id": "O9",
-   "measure": "Lexical variation of the video title",
+   "measure": "Lexical variation",
    "unit": "Ratio",
    "direction": "up",
-   "how_measured": "Calculated from the words in the title text",
+   "how_measured": "Ratio of unique words to the total number of words.",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": "lexical variation",
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "we used lexical richness... and entropy (Entropyij).",
+   "quote": "Entropy quantifies text unpredictability, computed as:",
    "page": 25,
    "outcome_id": "O10",
-   "measure": "Entropy of the video title",
-   "unit": "Entropy",
+   "measure": "Entropy",
+   "unit": "Score",
    "direction": "up",
-   "how_measured": "Calculated from the words in the title text",
+   "how_measured": "Computed score quantifying text unpredictability.",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": "entropy",
-   "check": "fragments"
+   "check": "page"
   },
   {
    "quote": "In our analysis, we used valid watches to calculate HHI.",
    "page": 27,
    "outcome_id": "O11",
-   "measure": "Herfindahl-Hirschman Index for viewership concentration",
+   "measure": "Herfindahl-Hirschman Index",
    "unit": "Index",
    "direction": "down",
-   "how_measured": "Calculated based on valid watches of videos",
+   "how_measured": "Index of viewership concentration calculated based on valid watches.",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Table 20 Results for Search-Oriented Recommendations",
+   "page": 38,
+   "outcome_id": "O12",
+   "measure": "Valid watches from search recommendations",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Count of valid watches aggregated for the search-oriented recommendation channel.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "views",
+   "model_quote": "Table 20 (p. 38): Results for Search-Oriented Recommendations",
+   "check": "snapped"
+  },
+  {
+   "quote": "we aggregated the valid watch counts for each video by channel and replicated the analysis",
+   "page": 38,
+   "outcome_id": "O13",
+   "measure": "Watch duration from search recommendations",
+   "unit": "Minutes",
+   "direction": "up",
+   "how_measured": "Total watch duration aggregated for the search-oriented recommendation channel.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "engagement time",
    "check": "page"
   },
   {
-   "quote": "we conducted a producer-level t-test comparing both the total number of videos",
-   "page": 27,
-   "outcome_id": "O12",
-   "measure": "Total number of videos produced by each producer",
+   "quote": "Table 21 Results for Organic Recommendations",
+   "page": 39,
+   "outcome_id": "O14",
+   "measure": "Valid watches from organic recommendations",
    "unit": "Count",
-   "direction": "neutral",
-   "how_measured": "Recorded from platform system logs",
+   "direction": "up",
+   "how_measured": "Count of valid watches aggregated for the organic recommendation channel.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "views",
+   "model_quote": "Table 21 (p. 39): Results for Organic Recommendations",
+   "check": "snapped"
+  },
+  {
+   "quote": "organic recommendations drove the vast majority of video discovery",
+   "page": 11,
+   "outcome_id": "O15",
+   "measure": "Watch duration from organic recommendations",
+   "unit": "Minutes",
+   "direction": "up",
+   "how_measured": "Total watch duration aggregated for the organic recommendation channel.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "engagement time",
+   "check": "page"
+  },
+  {
+   "quote": "total number of videos and the average time gaps (in hours) between videos",
+   "page": 27,
+   "outcome_id": "O16",
+   "measure": "Number of videos",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Total number of videos produced by each producer.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "model_quote": "total number of videos and the average time gaps (in hours) between videos produced by each producer",
+   "check": "snapped"
   },
   {
-   "quote": "we conducted a producer-level t-test comparing both the total number of videos and the average time gaps (in hours) between videos",
-   "page": 27,
-   "outcome_id": "O13",
-   "measure": "Average time gaps between videos",
+   "quote": "and average time gaps (in hours) between videos produced by each producer in the treatment and control groups",
+   "page": 39,
+   "outcome_id": "O17",
+   "measure": "Time gaps between videos",
    "unit": "Hours",
-   "direction": "neutral",
-   "how_measured": "Recorded from platform system logs",
+   "direction": "down",
+   "how_measured": "Average time gaps between videos produced by each producer.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "we conducted a producer-level t-test comparing both the total number of videos and the average time gaps (in hours) between videos produced by each producer",
+   "model_quote": "the average time gaps (in hours) between videos produced by each producer in the treatment and control groups",
    "check": "snapped"
   },
   {
-   "quote": "First, we used the number of watches (Watchij)",
+   "quote": "we used the number of watches( W atchij), complete watches30 (CompleteW atchij), and the number of likes",
    "page": 28,
-   "outcome_id": "O14",
-   "measure": "Number of watches",
-   "unit": "Count",
-   "direction": "up",
-   "how_measured": "Recorded from platform system logs",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "view count",
-   "check": "page"
-  },
-  {
-   "quote": "complete watches (CompleteWatchij)",
-   "page": 28,
-   "outcome_id": "O15",
-   "measure": "Number of complete watches",
-   "unit": "Count",
-   "direction": "up",
-   "how_measured": "Recorded from platform system logs",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "complete watch count",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "and the number of likes (Likeij) for video j of producer i as alternative dependent variables for viewership outcomes.",
-   "page": 28,
-   "outcome_id": "O16",
-   "measure": "Number of likes",
-   "unit": "Count",
-   "direction": "up",
-   "how_measured": "Recorded from platform system logs",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "like count",
-   "check": "page"
-  },
-  {
-   "quote": "Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.",
-   "page": 38,
-   "outcome_id": "O17",
-   "measure": "Number of valid watches (Search-oriented recommendations)",
-   "unit": "Count",
-   "direction": "up",
-   "how_measured": "Recorded from platform system logs for search-oriented recommendations",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "view count",
-   "check": "page"
-  },
-  {
-   "quote": "Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.",
-   "page": 38,
    "outcome_id": "O18",
-   "measure": "Total watch duration (Search-oriented recommendations)",
-   "unit": "Minutes",
-   "direction": "up",
-   "how_measured": "Recorded from platform system logs for search-oriented recommendations",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": null,
-   "check": "page",
-   "finding_type_model": "other"
-  },
-  {
-   "quote": "Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.",
-   "page": 38,
-   "outcome_id": "O19",
-   "measure": "Number of valid watches (Organic recommendations)",
+   "measure": "Watches",
    "unit": "Count",
    "direction": "up",
-   "how_measured": "Recorded from platform system logs for organic recommendations",
-   "finding_type": "other",
+   "how_measured": "Number of watches for the video.",
+   "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": "view count",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "views",
    "check": "page"
   },
   {
-   "quote": "Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.",
-   "page": 38,
-   "outcome_id": "O20",
-   "measure": "Total watch duration (Organic recommendations)",
-   "unit": "Minutes",
+   "quote": "A complete watch is coded as 1 when the watch duration exactly matches the full video duration.",
+   "page": 28,
+   "outcome_id": "O19",
+   "measure": "Complete watches",
+   "unit": "Count",
    "direction": "up",
-   "how_measured": "Recorded from platform system logs for organic recommendations",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
+   "how_measured": "Count of complete watches where duration matches full video length.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "viewer engagement",
-   "measure_kind_proposed": null,
-   "check": "page",
-   "finding_type_model": "other"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "views",
+   "check": "page"
+  },
+  {
+   "quote": "and the number of likes (Likeij) for video j of producer i as alternative dependent variables",
+   "page": 28,
+   "outcome_id": "O20",
+   "measure": "Likes",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Number of likes for the video.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "likes",
+   "check": "page"
   }
  ],
  "estimands": [
@@ -383,1771 +384,1582 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 4",
+    "Table 8",
+    "Table 28"
    ],
-   "statement": "In T1, T1 versus C on O1, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for full sample.",
    "check": "page"
   },
   {
-   "quote": "The model estimation results in Table 4 show that AI-generated titles boosted content consumption.",
+   "quote": "Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group",
    "page": 16,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 4",
+    "Table 8"
    ],
-   "statement": "In T1, T1 versus C on O2, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for full sample.",
    "check": "page"
   },
   {
-   "quote": "After re-estimating the OLS Equation (1) with these variables, the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title",
+   "quote": "the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4%",
    "page": 17,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O3, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Presence of a title, for full sample.",
    "check": "page"
   },
   {
-   "quote": "After re-estimating the OLS Equation (1) with these variables, the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4% and enhances the probability of having tags by 72.4%",
+   "quote": "and enhances the probability of having tags by 72.4%",
    "page": 17,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O4",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O4, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Presence of tags, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%",
+   "quote": "Overall, utilitarian-content videos in the treatment group showed a 1.4%18 decrease in valid watches",
    "page": 18,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Hedonic videos",
+   "subgroup": "utilitarian",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 6",
+    "Table 9"
    ],
-   "statement": "In T1, T1 versus C on O1, for Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian.",
+   "model_quote": "Overall, utilitarian-content videos in the treatment group showed a 1.4% decrease in valid watches",
+   "check": "snapped"
   },
   {
-   "quote": "Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%",
+   "quote": "Table 6 Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Video Types",
    "page": 18,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Hedonic videos",
+   "outcome_id": "O1",
+   "subgroup": "hedonic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 6",
+    "Table 9"
    ],
-   "statement": "In T1, T1 versus C on O2, for Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for hedonic.",
+   "model_quote": "Table 6 (p. 18): Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Video Types",
+   "check": "snapped"
   },
   {
-   "quote": "Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%",
+   "quote": "utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%",
    "page": 18,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos",
+   "subgroup": "utilitarian vs hedonic",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 6",
+    "Table 9"
    ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian vs hedonic.",
    "check": "page"
   },
   {
-   "quote": "Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%",
+   "quote": "and a 1.9% decrease in watch duration",
    "page": 18,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 6"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos.",
-   "check": "page"
-  },
-  {
-   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches",
-   "page": 18,
-   "estimand_id": "E9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "HighSkill producers",
+   "subgroup": "utilitarian",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7"
+    "Table 6",
+    "Table 9"
    ],
-   "statement": "In T1, T1 versus C on O1, for HighSkill producers.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian.",
    "check": "page"
   },
   {
-   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches",
+   "quote": "Table 9 Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Video Types",
+   "page": 20,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "hedonic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 9"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for hedonic.",
+   "model_quote": "Table 9 (p. 20): Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Video Types",
+   "check": "snapped"
+  },
+  {
+   "quote": "and watch duration by 3.0% (p-value<0.01) than hedonic-content videos.",
    "page": 18,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "HighSkill producers",
+   "subgroup": "utilitarian vs hedonic",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7"
+    "Table 6",
+    "Table 9"
    ],
-   "statement": "In T1, T1 versus C on O2, for HighSkill producers.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian vs hedonic.",
    "check": "page"
   },
   {
-   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches",
-   "page": 18,
+   "quote": "Table 7 Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Producer Types",
+   "page": 19,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers",
+   "subgroup": "low-skilled",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled.",
+   "model_quote": "Table 7 (p. 19): Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Producer Types",
+   "check": "snapped"
   },
   {
-   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches",
+   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones",
    "page": 18,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers",
+   "outcome_id": "O1",
+   "subgroup": "high-skilled",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled.",
    "check": "page"
   },
   {
-   "quote": "The main effect results are presented in Table 8. The positive coefficients of Adoptij indicate that adopting AI-generated titles increased valid watches",
-   "page": 19,
+   "quote": "experienced an increase of 1.61% in valid watches ( p-value<0.01)",
+   "page": 18,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Compliers (LATE)",
+   "subgroup": "low-skilled vs high-skilled",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O1, for Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled vs high-skilled.",
    "check": "page"
   },
   {
-   "quote": "The main effect results are presented in Table 8. The positive coefficients of Adoptij indicate that adopting AI-generated titles increased valid watches",
-   "page": 19,
+   "quote": "Table 10 Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Producer Types",
+   "page": 21,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Compliers (LATE)",
+   "subgroup": "low-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O2, for Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled.",
+   "model_quote": "Table 10 (p. 21): Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Producer Types",
+   "check": "snapped"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "compared to high-skilled ones, experienced an increase of",
+   "page": 18,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "high-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 9"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O1, for Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "and 1.31% in watch duration ( p-value<0.01) due to the access to AI-generated titles.",
+   "page": 18,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Hedonic videos, Compliers (LATE)",
+   "subgroup": "low-skilled vs high-skilled",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 9"
+    "Table 7",
+    "Table 10"
    ],
-   "statement": "In T1, T1 versus C on O2, for Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled vs high-skilled.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group",
+   "page": 22,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 9"
+    "Table 11"
    ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Share prediction AUC, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029",
+   "page": 22,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 9"
+    "Table 11"
    ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Like prediction AUC, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "and for follows, it increased from 0.867 to 0.887, a rise of 0.019",
+   "page": 22,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 10"
+    "Table 11"
    ],
-   "statement": "In T1, T1 versus C on O1, for HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Follow prediction AUC, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9%",
+   "page": 23,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O1",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 10"
+    "Table 12"
    ],
-   "statement": "In T1, T1 versus C on O2, for HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "in valid watches and 32.6% in watch duration compared to the control group.",
+   "page": 23,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "titled videos",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 10"
+    "Table 12"
    ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos.",
    "check": "page"
   },
   {
-   "quote": "Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers",
-   "page": 20,
+   "quote": "indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches",
+   "page": 24,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O1",
+   "subgroup": "by textual similarity",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 10"
+    "Table 13"
    ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for by textual similarity.",
    "check": "page"
   },
   {
-   "quote": "The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group",
-   "page": 22,
+   "quote": "and a 8.2% decrease in watch duration.",
+   "page": 24,
    "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
+   "outcome_id": "O2",
+   "subgroup": "by textual similarity",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 11"
+    "Table 13"
    ],
-   "statement": "In T1, T1 versus C on O5, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for by textual similarity.",
    "check": "page"
   },
   {
-   "quote": "The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group",
-   "page": 22,
+   "quote": "The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches",
+   "page": 25,
    "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full sample",
+   "outcome_id": "O1",
+   "subgroup": "titled videos with low similarity",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 11"
+    "Table 14"
    ],
-   "statement": "In T1, T1 versus C on O6, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos with low similarity.",
    "check": "page"
   },
   {
-   "quote": "The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group",
-   "page": 22,
+   "quote": "Table 14 Model Estimation Results for Titled Videos with Lower Textual Similarity (Matched Sample",
+   "page": 25,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full sample",
+   "outcome_id": "O2",
+   "subgroup": "titled videos with low similarity",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 11"
+    "Table 14"
    ],
-   "statement": "In T1, T1 versus C on O7, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos with low similarity.",
+   "model_quote": "Table 14 (p. 25): Model Estimation Results for Titled Videos with Lower Textual Similarity (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches",
-   "page": 23,
+   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%",
+   "page": 26,
    "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Titled videos (matched sample)",
+   "outcome_id": "O8",
+   "subgroup": "by textual similarity",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 12"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O1, for Titled videos (matched sample).",
-   "model_quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% in valid watches",
-   "check": "snapped"
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical density, for by textual similarity.",
+   "check": "page"
   },
   {
-   "quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches",
-   "page": 23,
+   "quote": "Table 15 Results of Lexical Richness Analysis (Matched Sample",
+   "page": 26,
    "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Titled videos (matched sample)",
+   "outcome_id": "O8",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 12"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O2, for Titled videos (matched sample).",
-   "model_quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% in valid watches",
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos.",
+   "model_quote": "Table 15 (p. 26): Results of Lexical Richness Analysis (Matched Sample)",
    "check": "snapped"
   },
   {
-   "quote": "However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles",
-   "page": 24,
+   "quote": "3.7%, and 1.1% decrease in lexical density, lexical variation",
+   "page": 26,
    "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Similarity = 0",
+   "outcome_id": "O9",
+   "subgroup": "by textual similarity",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 13"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O1, for Similarity = 0.",
-   "model_quote": "However, interestingly, when considering the positive coefficient for Treati, we find that treatment group videos with less than 20.8% and 20.9% similarity... outperformed the control group",
-   "check": "snapped"
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical variation, for by textual similarity.",
+   "check": "page"
   },
   {
-   "quote": "However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles",
-   "page": 24,
+   "quote": "Table 15 Results of Lexical Richness Analysis (Matched Sample",
+   "page": 26,
    "estimand_id": "E29",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Similarity = 0",
+   "outcome_id": "O9",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 13"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O2, for Similarity = 0.",
-   "model_quote": "However, interestingly, when considering the positive coefficient for Treati, we find that treatment group videos with less than 20.8% and 20.9% similarity... outperformed the control group",
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos.",
+   "model_quote": "Table 15 (p. 26): Results of Lexical Richness Analysis (Matched Sample)",
    "check": "snapped"
   },
   {
-   "quote": "The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches",
-   "page": 24,
+   "quote": "and entropy, respectively.",
+   "page": 26,
    "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: by textual similarity",
+   "outcome_id": "O10",
+   "subgroup": "by textual similarity",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 13"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: by textual similarity.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Entropy, for by textual similarity.",
    "check": "page"
   },
   {
-   "quote": "The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches",
-   "page": 24,
+   "quote": "Table 15 Results of Lexical Richness Analysis (Matched Sample",
+   "page": 26,
    "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: by textual similarity",
+   "outcome_id": "O10",
+   "subgroup": "titled videos",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 13"
+    "Table 15"
    ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: by textual similarity.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Entropy, for titled videos.",
+   "model_quote": "Table 15 (p. 26): Results of Lexical Richness Analysis (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches and watch duration.",
-   "page": 25,
+   "quote": "the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group",
+   "page": 27,
    "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Titled videos with similarity < 20% (matched sample)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Titled videos with similarity < 20% (matched sample).",
-   "check": "page"
-  },
-  {
-   "quote": "The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches and watch duration.",
-   "page": 25,
-   "estimand_id": "E33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Titled videos with similarity < 20% (matched sample)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Titled videos with similarity < 20% (matched sample).",
-   "check": "page"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E34",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Similarity = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Similarity = 0.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E35",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Similarity = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Similarity = 0.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Similarity = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Similarity = 0.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Interaction: by textual similarity",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Interaction: by textual similarity.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Interaction: by textual similarity",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Interaction: by textual similarity.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
-   "page": 26,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Interaction: by textual similarity",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 15"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Interaction: by textual similarity.",
-   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
-   "check": "snapped"
-  },
-  {
-   "quote": "As shown in Table 19, the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group",
-   "page": 27,
-   "estimand_id": "E40",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
    "outcome_id": "O11",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 19"
    ],
-   "statement": "In T1, T1 versus C on O11, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Herfindahl-Hirschman Index, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.",
-   "page": 27,
-   "estimand_id": "E41",
+   "quote": "The results, presented in Table 20 and 21, show a 0.3% increase in both valid watches",
+   "page": 38,
+   "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 20"
    ],
-   "statement": "In T1, T1 versus C on O17, for Full sample.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches from search recommendations, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.",
-   "page": 27,
+   "quote": "and watch duration for treatment group videos in the search-oriented channel",
+   "page": 38,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 20"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration from search recommendations, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "and a stronger 1.5% increase in valid watches",
+   "page": 38,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 21"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches from organic recommendations, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "with a 0.9% increase in watch duration in the organic channel.",
+   "page": 38,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 21"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration from organic recommendations, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 22, there is no statistically significant difference in the number of videos produced",
+   "page": 39,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 22"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Number of videos, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "and the time gaps between videos (p-value > 0.1) across the two groups.",
+   "page": 39,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 22"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Time gaps between videos, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The ITT and LATE results in Table 27 are qualitatively consistent with our main findings",
+   "page": 41,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 23",
+    "Table 25"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for full sample.",
+   "model_quote": "The ITT and LATE results, shown in Tables 23-26, are qualitatively consistent with our findings",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 23 ITT Results Using Alternative Dependent Variables",
+   "page": 40,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 23",
+    "Table 25"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for full sample.",
+   "model_quote": "Table 23 (p. 40): ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 25 LATE Results for Main Effects Using Alternative Dependent Variables",
+   "page": 40,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 23",
+    "Table 25"
+   ],
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for full sample.",
+   "model_quote": "Table 25 (p. 40): LATE Results for Main Effects Using Alternative Dependent Variables",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E42",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O18",
-   "subgroup": "Full sample",
+   "subgroup": "utilitarian",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 20"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O18, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for utilitarian.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.",
-   "page": 27,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E43",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O19",
-   "subgroup": "Full sample",
+   "outcome_id": "O18",
+   "subgroup": "hedonic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 21"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O19, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for hedonic.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.",
-   "page": 27,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E44",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O20",
-   "subgroup": "Full sample",
+   "outcome_id": "O18",
+   "subgroup": "utilitarian vs hedonic",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 21"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O20, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for utilitarian vs hedonic.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The results, shown in Table 22, indicate no statistically significant difference in the number of videos produced and time gaps between videos between the two groups.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E45",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
+   "outcome_id": "O19",
+   "subgroup": "utilitarian",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 22"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O12, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The results, shown in Table 22, indicate no statistically significant difference in the number of videos produced and time gaps between videos between the two groups.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E46",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
+   "outcome_id": "O19",
+   "subgroup": "hedonic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 22"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O13, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for hedonic.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E47",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
+   "outcome_id": "O19",
+   "subgroup": "utilitarian vs hedonic",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 23"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O14, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian vs hedonic.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E48",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
+   "outcome_id": "O20",
+   "subgroup": "utilitarian",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 23"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O15, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for utilitarian.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E49",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
+   "outcome_id": "O20",
+   "subgroup": "hedonic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 23"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O16, for Full sample.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for hedonic.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E50",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "HighSkill producers",
+   "outcome_id": "O20",
+   "subgroup": "utilitarian vs hedonic",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O14, for HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for utilitarian vs hedonic.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E51",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "HighSkill producers",
+   "outcome_id": "O18",
+   "subgroup": "low-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O15, for HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for low-skilled.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E52",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "HighSkill producers",
+   "outcome_id": "O18",
+   "subgroup": "high-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O16, for HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for high-skilled.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E53",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers",
+   "outcome_id": "O18",
+   "subgroup": "low-skilled vs high-skilled",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watches, for low-skilled vs high-skilled.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E54",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers",
+   "outcome_id": "O19",
+   "subgroup": "low-skilled",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E55",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers",
+   "outcome_id": "O19",
+   "subgroup": "high-skilled",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for high-skilled.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E56",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Hedonic videos",
+   "outcome_id": "O19",
+   "subgroup": "low-skilled vs high-skilled",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O14, for Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled vs high-skilled.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E57",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Hedonic videos",
+   "outcome_id": "O20",
+   "subgroup": "low-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O15, for Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for low-skilled.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "page": 40,
    "estimand_id": "E58",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Hedonic videos",
+   "outcome_id": "O20",
+   "subgroup": "high-skilled",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O16, for Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for high-skilled.",
+   "model_quote": "Table 24 (p. 40): Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "page": 41,
    "estimand_id": "E59",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos",
+   "outcome_id": "O20",
+   "subgroup": "low-skilled vs high-skilled",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 24",
+    "Table 26"
    ],
-   "statement": "In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Likes, for low-skilled vs high-skilled.",
+   "model_quote": "Table 26 (p. 41): Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "page": 41,
    "estimand_id": "E60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled (by videos)",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos.",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos).",
+   "model_quote": "Table 27 (p. 41): Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.",
+   "page": 41,
    "estimand_id": "E61",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos",
+   "outcome_id": "O1",
+   "subgroup": "high-skilled (by videos)",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 24"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos.",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled (by videos).",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "page": 41,
    "estimand_id": "E62",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Compliers (LATE)",
+   "outcome_id": "O1",
+   "subgroup": "low-skilled (by videos) vs high-skilled (by videos)",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 25"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O14, for Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos) vs high-skilled (by videos).",
+   "model_quote": "Table 27 (p. 41): Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.",
+   "page": 41,
    "estimand_id": "E63",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "low-skilled (by videos)",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 25"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O15, for Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos).",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "page": 41,
    "estimand_id": "E64",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "high-skilled (by videos)",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 25"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O16, for Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled (by videos).",
+   "model_quote": "Table 27 (p. 41): Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.",
+   "page": 41,
    "estimand_id": "E65",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "low-skilled (by videos) vs high-skilled (by videos)",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 27"
    ],
-   "statement": "In T1, T1 versus C on O14, for HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos) vs high-skilled (by videos).",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
+   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
    "page": 28,
    "estimand_id": "E66",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O1",
+   "subgroup": "by Levenshtein similarity",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 29"
    ],
-   "statement": "In T1, T1 versus C on O15, for HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for by Levenshtein similarity.",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 29 Model Estimation Results Using Levenshtein Algorithm (Matched Sample",
+   "page": 42,
    "estimand_id": "E67",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O1",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 29"
    ],
-   "statement": "In T1, T1 versus C on O16, for HighSkill producers, Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos.",
+   "model_quote": "Table 29 (p. 42): Model Estimation Results Using Levenshtein Algorithm (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
+   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
    "page": 28,
    "estimand_id": "E68",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "by Levenshtein similarity",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 29"
    ],
-   "statement": "In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for by Levenshtein similarity.",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 29 Model Estimation Results Using Levenshtein Algorithm (Matched Sample",
+   "page": 42,
    "estimand_id": "E69",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O2",
+   "subgroup": "titled videos",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 29"
    ],
-   "statement": "In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos.",
+   "model_quote": "Table 29 (p. 42): Model Estimation Results Using Levenshtein Algorithm (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample",
+   "page": 42,
    "estimand_id": "E70",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Interaction: LowSkill vs HighSkill producers, Compliers (LATE)",
+   "outcome_id": "O8",
+   "subgroup": "by Levenshtein similarity",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical density, for by Levenshtein similarity.",
+   "model_quote": "Table 30 (p. 42): Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
+   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
    "page": 28,
    "estimand_id": "E71",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O8",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O14, for Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos.",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample",
+   "page": 42,
    "estimand_id": "E72",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O9",
+   "subgroup": "by Levenshtein similarity",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O15, for Hedonic videos, Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical variation, for by Levenshtein similarity.",
+   "model_quote": "Table 30 (p. 42): Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
+   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
    "page": 28,
    "estimand_id": "E73",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O9",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O16, for Hedonic videos, Compliers (LATE).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos.",
    "check": "page"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
+   "quote": "Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample",
+   "page": 42,
    "estimand_id": "E74",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos, Compliers (LATE)",
+   "outcome_id": "O10",
+   "subgroup": "by Levenshtein similarity",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 26"
+    "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).",
-   "check": "page"
+   "statement": "In Content production on Platform A, Treatment versus Control on Entropy, for by Levenshtein similarity.",
+   "model_quote": "Table 30 (p. 42): Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample)",
+   "check": "snapped"
   },
   {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
+   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
    "page": 28,
    "estimand_id": "E75",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos, Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 26"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E76",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Interaction: Utilitarian vs Hedonic videos, Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 26"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E77",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "HighSkill (alternative measure)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O1, for HighSkill (alternative measure).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E78",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "HighSkill (alternative measure)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O2, for HighSkill (alternative measure).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E79",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: LowSkill (alternative measure) vs HighSkill",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill.",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E80",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: LowSkill (alternative measure) vs HighSkill",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill.",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E81",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "HighSkill (alternative measure), Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O1, for HighSkill (alternative measure), Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E82",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "HighSkill (alternative measure), Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O2, for HighSkill (alternative measure), Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E83",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.",
-   "page": 28,
-   "estimand_id": "E84",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 27"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE).",
-   "check": "page"
-  },
-  {
-   "quote": "The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.",
-   "page": 28,
-   "estimand_id": "E85",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Compliers (LATE >95% similarity)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 28"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Compliers (LATE >95% similarity).",
-   "check": "page"
-  },
-  {
-   "quote": "The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.",
-   "page": 28,
-   "estimand_id": "E86",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Compliers (LATE >90% similarity)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 28"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Compliers (LATE >90% similarity).",
-   "check": "page"
-  },
-  {
-   "quote": "The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.",
-   "page": 28,
-   "estimand_id": "E87",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Compliers (LATE >85% similarity)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 28"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Compliers (LATE >85% similarity).",
-   "check": "page"
-  },
-  {
-   "quote": "The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.",
-   "page": 28,
-   "estimand_id": "E88",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Compliers (LATE >80% similarity)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 28"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Compliers (LATE >80% similarity).",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E89",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Similarity (Levenshtein) = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 29"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Similarity (Levenshtein) = 0.",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E90",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Similarity (Levenshtein) = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 29"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Similarity (Levenshtein) = 0.",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E91",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: by textual similarity (Levenshtein)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 29"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Interaction: by textual similarity (Levenshtein).",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E92",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Interaction: by textual similarity (Levenshtein)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 29"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Interaction: by textual similarity (Levenshtein).",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E93",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Similarity (Levenshtein) = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 30"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Similarity (Levenshtein) = 0.",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E94",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Similarity (Levenshtein) = 0",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 30"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Similarity (Levenshtein) = 0.",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E95",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
    "outcome_id": "O10",
-   "subgroup": "Similarity (Levenshtein) = 0",
+   "subgroup": "titled videos",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 30"
    ],
-   "statement": "In T1, T1 versus C on O10, for Similarity (Levenshtein) = 0.",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E96",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Interaction: by textual similarity (Levenshtein)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 30"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Interaction: by textual similarity (Levenshtein).",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E97",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Interaction: by textual similarity (Levenshtein)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 30"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Interaction: by textual similarity (Levenshtein).",
-   "check": "page"
-  },
-  {
-   "quote": "The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.",
-   "page": 28,
-   "estimand_id": "E98",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Interaction: by textual similarity (Levenshtein)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 30"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Interaction: by textual similarity (Levenshtein).",
+   "statement": "In Content production on Platform A, Treatment versus Control on Entropy, for titled videos.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "utilitarian-content videos (e.g., news and reviews) ... coded as 1 for know-how and news categories",
+   "page": 13,
+   "label": "utilitarian",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Videos in know-how and news categories.",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Metadata for UGC Platforms 18 personal vlogs) typically lack such detail due to being more focused on self-expression",
+   "page": 18,
+   "label": "hedonic",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Non-utilitarian videos, such as personal vlogs.",
+   "ordered_by": null,
+   "position": null,
+   "model_quote": "hedonic-content videos (e.g., personal vlogs) typically lack such detail due to being more focused on self-expression.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Utilitarianij indicate whether video j of producer i was a utilitarian-content video, coded as 1 for know-how and news categories",
+   "page": 13,
+   "label": "utilitarian vs hedonic",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Utilitarian videos versus hedonic videos.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "low-skilled producers, coded as 1 if producer i’s number of followers was below the median",
+   "page": 13,
+   "label": "low-skilled",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers whose number of followers was below the median.",
+   "ordered_by": "followers",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "low-skilled producers, compared to high-skilled ones, experienced an increase",
+   "page": 18,
+   "label": "high-skilled",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers whose number of followers was above the median.",
+   "ordered_by": "followers",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "LowSkillij indicate low-skilled producers, coded as 1 if producer i’s number of followers was below the median",
+   "page": 13,
+   "label": "low-skilled vs high-skilled",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers with below-median followers versus above-median followers.",
+   "ordered_by": "followers",
+   "position": "low",
+   "model_quote": "LowSkilli indicate low-skilled producers, coded as 1 if producer i’s number of followers was below the median",
+   "check": "snapped"
+  },
+  {
+   "quote": "coded LowSkill i as 1 if the cumulative number of videos posted by producer i exceeds the median",
+   "page": 28,
+   "label": "low-skilled (by videos)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers whose cumulative number of videos posted exceeds the median.",
+   "ordered_by": "cumulative videos",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Table 27: Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "page": 41,
+   "label": "high-skilled (by videos)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers whose cumulative number of videos posted is below the median.",
+   "ordered_by": "cumulative videos",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "alternatively coded LowSkill i as 1 if the cumulative number of videos posted by producer i exceeds the median",
+   "page": 28,
+   "label": "low-skilled (by videos) vs high-skilled (by videos)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Producers with above-median cumulative videos versus below-median.",
+   "ordered_by": "cumulative videos",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "to pair each titled video in the treatment group with several of the most “similar” titled videos in the control group based on pre-treatment covariates",
+   "page": 23,
+   "label": "titled videos",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Videos that already have human-generated titles, matched between treatment and control groups.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "computed cosine similarities between AI-generated titles and actual video titles adopted by producers ( Similarity ij)",
+   "page": 23,
+   "label": "by textual similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction by textual cosine similarity between the adopted video title and the AI-generated title.",
+   "ordered_by": "similarity",
+   "position": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "each titled video in the treatment group with cosine similarity to AI-generated titles below 20%, we matched it with several control group videos",
+   "page": 25,
+   "label": "titled videos with low similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Titled videos in the treatment group with cosine similarity to AI-generated titles below 20%.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "employed the Levenshtein algorithm as an alternative method to calculate the textual similarity",
+   "page": 28,
+   "label": "by Levenshtein similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction by edit-distance metric between AI-generated titles and actual video titles.",
+   "ordered_by": "similarity",
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

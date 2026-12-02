@@ -4,14 +4,18 @@
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
-import { drawEffects, drawSubgroups } from "./charts/effects.js";
+import { drawPercent } from "./charts/percent.js";
+import { drawWhoBenefits } from "./charts/who-benefits.js";
 import { drawOverTime } from "./charts/over-time.js";
-import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
-import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
+import { drawDirection } from "./charts/direction.js";
+import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
-// belief.js (a visitor's prior updated with the pooled evidence) is kept but not drawn: off for now (the user, 29 Nov 2026), until an audience-prior version
+import { drawExpertise } from "./charts/expertise.js";           // expertise within a study and across studies (a static pilot on 30 Nov 2026; a figure since 1 Dec 2026)
+// parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
+import { sectionRail } from "./rail.js";                         // the index of the numbered sections at the window's edge (1 Dec 2026)
+import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
 const $ = (s) => document.querySelector(s);
 
@@ -38,7 +42,7 @@ async function main() {
     return { ...model, rows, papers: model.papers.filter((p) => keep.has(p.title)) };
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
-    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" });
+    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" }), tipsEx = createTips({ release, panel: "#expertise-panel" });
   const controls = $("#fx-controls");
   // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
   controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
@@ -50,6 +54,7 @@ async function main() {
     sample_expertise: { label: "expertise", a: ["experts", (v) => v === "expert"], b: ["non-experts", (v) => ["novice", "intermediate", "mixed"].includes(v)] },
     is_agentic: { label: "agentic AI", a: ["agentic AI", (v) => v === "agentic"], b: ["non-agentic AI", (v) => v === "not agentic"] },
     research_design: { label: "research design", a: ["randomised", (v) => /_rct$/.test(v)], b: ["not randomised", (v) => !!v && !/_rct$/.test(v)] },
+    peer_reviewed: { label: "peer review", a: ["peer reviewed", (v) => v === "yes"], b: ["not peer reviewed", (v) => v === "no"] },
     sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
     ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
   };
@@ -101,7 +106,7 @@ async function main() {
       + (nt ? `; ${nt} reports of a trial already in the set count under that trial` : "") + (lo.entries || nd || na || nt ? "." : "");
     const chips = $("#filters");
     const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
-    chips.innerHTML = on ? `<span class="muted small">Filtering the two sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
+    chips.innerHTML = on ? `<span class="muted small">Filtering the sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
@@ -109,12 +114,12 @@ async function main() {
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
-    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) };
-    const rest = { ...model, rows: model.rows.filter((d) => d.role === "reference" || !d.aiVsNoAi) };
+    // and only outcomes with a better direction: "messages read" going down is not the AI doing worse (30 Nov 2026)
+    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) };
     // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
     const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
     fig("#fx-radial", (el) => {
-      drawRadial(el, core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+      drawDirection(el, core, { tips: tipsFx, tables, labelOf, state, split: sp, redraw, onOutcome: (k) => { state.outcome = k; redraw(); } });
       // the section's own settings sit in the first figure's card, under its title and paragraph (the user, 25 Nov 2026): which
       // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
       const rows = [...el.querySelectorAll(".body > .ctlrow")];
@@ -122,14 +127,14 @@ async function main() {
       if (rows.length) { rows[0].before(splitBox, modeRow); }
       else { const h = el.querySelector(":scope > p.findings") || el.querySelector("h3"); if (h) h.after(splitBox, modeRow); }
     });
-    // the other comparisons' figure is off for now (the user, 25 Nov 2026); radial.js drawOtherComparisons keeps it
-    fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
+    // the other comparisons' figure is off for now (the user, 25 Nov 2026); charts/other-comparisons.js keeps it
     // every setting acts on the figure it sits in only (the user, 25 Nov 2026): the percent strip, the over-time figure and who
     // benefits read the headline estimates and carry their own controls
     const own = { mode: "main", taskLabel: state.taskLabel };
-    fig("#fx-pct", (el) => drawEffects({ pct: el, g: null }, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
+    fig("#fx-pct", (el) => drawPercent(el, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
     fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsTime, tables, classLabel, labelOf, split: null, state: own }));
-    fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
+    fig("#sub", (el) => drawWhoBenefits(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
+    fig("#fx-expertise", (el) => drawExpertise(el, core, { tips: tipsEx, tables, subgroups, classLabel }));
     tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
@@ -149,11 +154,12 @@ async function main() {
   drawPooled($("#fx-meta"), ctx);
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
-    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
+    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
+  traceHint($("main")); tapNearest($("main")); sectionRail($("main"));
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}. The page needs an http server (python3 -m http.server) and data/config.json.</span>`; });

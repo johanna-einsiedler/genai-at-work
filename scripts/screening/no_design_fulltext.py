@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""The full-text stages for the records the widened search kept at the abstract (the user, 2 Dec 2026).
+
+    python3 -I scripts/screening/no_design_fulltext.py --text [--ids FILE]   # the PDFs' text, page by page (PDFs are files from outside: -I)
+    python3 -m scripts.screening.no_design_fulltext --gate [--ids FILE] --yes  # the sample-size gate, two runs a paper, the pool's rule
+    python3 -m scripts.screening.no_design_fulltext --judge --yes              # the other criteria, on the papers the gate lets through
+    python3 -m scripts.screening.no_design_fulltext --status
+
+The two passes are the pool's own, with the same prompts, model and rules (scripts/screening/n_first.py; fulltext_judge.py
+as its second pass, FULLTEXT_PASS=2): more than 200 people in one study at the work unit (both runs over 200 pass, both
+at 200 or under or per-recipient statistics only exclude, anything else goes to a reader), then criteria 1, 2 and 4, a
+paper being excluded when the judge's score is below 0.05. Only the folder differs: everything is written under
+screening/scopes/no_design/fulltext/ (sample_size/, other_criteria/), nothing of the pool's files is read or changed, and
+the records are not in the pool or its flow. The papers are the kept records (wider_kept.jsonl) whose PDF is on disk
+(data/pdfs/pdf/no_design/); --ids narrows them. The text goes to data/pdfs/txt/<record id>.txt beside the pool's (the
+ids, "nd…", cannot collide), with fulltext/text_status.csv saying how much text each PDF gave. A gate decision "route"
+is a paper for a reader; the judge reads it all the same, as it did for the pool, since a paper that fails there needs
+no reader.
+
+First run (2 Dec 2026): the 207 kept records whose PDF the user downloaded by hand (45 with every criterion met at the
+abstract, 162 kept for the full text to decide). One PDF has no text layer. Gate: 80 excluded (both runs at 200 or
+under, or statistics per document only), 10 passed, 116 for a reader, 109 of them because a run found no count, mostly
+papers in which the gate found no study of work with the AI against work without it. Judge on the 126: 75 excluded
+(59 the AI is not the treatment, 10 no work outcome, 6 the design), 51 kept: 5 with the gate passed and no flag, 2 with
+the gate passed and a flag, 44 whose sample size is for a reader (24 of them with a score under 0.5). In the pool 5 of
+the 38 routed papers the judge kept survived the reader. $11.72 for the gate, $11.91 for the judge. Not read yet: the
+463 PDFs fetched automatically; 594 kept records have no PDF. fulltext/fulltext_decisions.csv has one row per paper.
+"""
+import argparse
+import csv
+import json
+import os
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+    __package__ = "scripts.screening"
+SCOPE = ROOT / "screening" / "scopes" / "no_design"
+FT = SCOPE / "fulltext"
+PDF = ROOT / "data" / "pdfs" / "pdf" / "no_design"
+TXT = ROOT / "data" / "pdfs" / "txt"
+CUT = 0.05                                                         # the judge's score below which a paper is excluded (the pool's)
+
+
+def kept():
+    return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / "wider_kept.jsonl").open(encoding="utf-8")}
+
+
+def wanted(a):
+    ids = [x for x in Path(a.ids).read_text().split() if x.strip()] if a.ids else sorted(p.stem for p in PDF.glob("*.pdf"))
+    k = kept()
+    return [i for i in ids if i in k and (PDF / f"{i}.pdf").exists()], k
+
+
+def text(a):
+    try:
+        from pypdf import PdfReader
+    except ImportError:                                            # under -I the user's packages are not on the path: add that one folder
+        import site
+        sys.path.append(site.getusersitepackages())
+        from pypdf import PdfReader
+    ids, _ = wanted(a)
+    FT.mkdir(parents=True, exist_ok=True); TXT.mkdir(parents=True, exist_ok=True)
+    f = FT / "text_status.csv"
+    rows = {r["record_id"]: r for r in csv.DictReader(f.open())} if f.exists() else {}
+    for n, rid in enumerate(ids, 1):
+        if rid in rows and (TXT / f"{rid}.txt").exists():
+            continue
+        try:
+            rd = PdfReader(str(PDF / f"{rid}.pdf")); out = []
+            for i, page in enumerate(rd.pages, start=1):
+                out.append(f"\n=== PAGE {i} ===\n"); out.append(page.extract_text() or "")
+            body = "".join(out); pages = len(rd.pages); chars = len(body)
+            (TXT / f"{rid}.txt").write_text(body, encoding="utf-8")
+            rows[rid] = {"record_id": rid, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200), "note": ""}
+        except Exception as e:  # noqa: BLE001
+            rows[rid] = {"record_id": rid, "pages": 0, "chars": 0, "chars_per_page": 0, "text_ok": 0, "note": f"unreadable: {type(e).__name__}"}
+        if n % 50 == 0:
+            print(f"   {n}/{len(ids)}", flush=True)
+    with f.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["record_id", "pages", "chars", "chars_per_page", "text_ok", "note"]); w.writeheader(); w.writerows(sorted(rows.values(), key=lambda r: r["record_id"]))
+    ok = sum(1 for i in ids if str(rows[i]["text_ok"]) == "1")
+    print(f"{len(ids)} PDFs: {ok} with a usable text layer, {len(ids) - ok} without (scanned or unreadable) -> {f.relative_to(ROOT)}")
+    return 0
+
+
+def readable(ids):
+    f = FT / "text_status.csv"
+    st = {r["record_id"]: r for r in csv.DictReader(f.open())} if f.exists() else {}
+    return [i for i in ids if str((st.get(i) or {}).get("text_ok")) == "1" and (TXT / f"{i}.txt").exists()]
+
+
+def gate(a):
+    from . import n_first as N
+    N.SS = FT / "sample_size"; N.T1 = FT                             # the scope's folder; the functions read these names when called
+    N.SS.mkdir(parents=True, exist_ok=True)
+    ids, k = wanted(a)
+    ids = readable(ids)
+    seen = {r["record_id"] for r in csv.DictReader((N.SS / "n_first.csv").open())} if (N.SS / "n_first.csv").exists() else set()
+    todo = [i for i in ids if i not in seen]
+    lst = N.SS / "to_gate.csv"
+    with lst.open("w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["record_id", "title"]); w.writerows([i, k[i]["title"]] for i in todo)
+    print(f"{len(ids)} papers with text, {len(ids) - len(todo)} already through the gate, {len(todo)} to run")
+    if not todo:
+        return N.write_routing_v2() if (N.SS / "n_first_routing.csv").exists() else 0
+    sys.argv = ["n_first", "--rids-from", str(lst)] + (["--yes"] if a.yes else [])
+    rc = N.main()
+    return N.write_routing_v2() if a.yes and not rc else rc
+
+
+def survivors():
+    f = FT / "sample_size" / "n_first_routing_v2.csv"
+    return {r["record_id"]: r for r in csv.DictReader(f.open()) if r["verdict_v2"] in ("pass", "route")} if f.exists() else {}
+
+
+def judge(a):
+    os.environ["FULLTEXT_PASS"] = "2"; os.environ["FULLTEXT_DIR"] = str(FT / "other_criteria")
+    from . import fulltext_judge as J
+    from .fulltext_judge import Cache
+    k = kept(); surv = survivors()
+    store = J.STORE / f"{J.prompt_hash()}_{J.MODEL}"; store.mkdir(parents=True, exist_ok=True)
+    print(f"prompt written: {J.write_prompt_file().relative_to(ROOT)} (hash {J.prompt_hash()})")
+    old = {}
+    if (J.FULLTEXT / "fulltext_scores.jsonl").exists():
+        for l in (J.FULLTEXT / "fulltext_scores.jsonl").open():
+            r = json.loads(l); old[r["record_id"]] = r
+    todo = [i for i in sorted(surv) if old.get(i, {}).get("status") != "done" and (TXT / f"{i}.txt").exists()]
+    print(f"{len(surv)} papers through the gate (passed or for a reader), {len(surv) - len(todo)} already judged, {len(todo)} to judge ({J.JUDGE_RUNS} judge runs each)")
+    if not a.yes or not todo:
+        return 0
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    client = J.gemini_client(); results = []
+    with ThreadPoolExecutor(max_workers=a.workers) as ex:
+        futs = {ex.submit(J.screen_paper, i, k[i]["title"], client, store): i for i in todo}
+        for n, f in enumerate(as_completed(futs), 1):
+            try:
+                results.append(f.result())
+            except Exception as e:  # noqa: BLE001
+                results.append({"record_id": futs[f], "status": f"error: {str(e)[:80]}"})
+            if n % 10 == 0:
+                print(f"   {n}/{len(todo)} papers", flush=True)
+    old.update({r["record_id"]: r for r in results})
+    J.write_summary(list(old.values()), store)
+    return status(a)
+
+
+def status(a):
+    k = kept()
+    st = {r["record_id"]: r for r in csv.DictReader((FT / "text_status.csv").open())} if (FT / "text_status.csv").exists() else {}
+    g = {r["record_id"]: r for r in csv.DictReader((FT / "sample_size" / "n_first_routing_v2.csv").open())} if (FT / "sample_size" / "n_first_routing_v2.csv").exists() else {}
+    j = {}
+    f = FT / "other_criteria" / "fulltext_scores.jsonl"
+    if f.exists():
+        for l in f.open():
+            r = json.loads(l); j[r["record_id"]] = r
+    rows = []
+    for rid in sorted(st):
+        t, gg, jj = st[rid], g.get(rid), j.get(rid)
+        if str(t["text_ok"]) != "1":
+            dec = "no usable text: for a reader"
+        elif not gg:
+            dec = "not through the gate yet"
+        elif gg["verdict_v2"] == "exclude":
+            dec = "excluded: the sample size"
+        elif not jj or jj.get("status") != "done":
+            dec = "through the gate, not judged yet"
+        elif jj["score"] < CUT:
+            dec = "excluded: " + min(jj["judge"], key=jj["judge"].get)
+        else:
+            dec = "included" + (", the sample size for a reader" if gg["verdict_v2"] == "route" else "") + (", flagged for a reader" if jj.get("human_review") and gg["verdict_v2"] != "route" else "")
+        rows.append({"record_id": rid, "decision": dec, "abstract_verdict": k.get(rid, {}).get("verdict", ""), "gate": (gg or {}).get("verdict_v2", ""), "n_max_r1": (gg or {}).get("n_max_r1", ""), "n_max_r2": (gg or {}).get("n_max_r2", ""),
+                     "score": "" if not jj or jj.get("status") != "done" else round(jj["score"], 3), "human_review_why": (jj or {}).get("human_review_why", ""), "title_match": (jj or {}).get("title_match", ""),
+                     "doi": k.get(rid, {}).get("doi") or "", "title": k.get(rid, {}).get("title", "")})
+    if not rows:
+        print("nothing yet"); return 0
+    with (FT / "fulltext_decisions.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    c = Counter(r["decision"].split(":")[0].split(",")[0] for r in rows)
+    out = {"papers_with_a_pdf_read": len(rows), "by_decision": dict(c.most_common()), "excluded_for": dict(Counter(r["decision"] for r in rows if r["decision"].startswith("excluded")).most_common()),
+           "included": sum(1 for r in rows if r["decision"].startswith("included")), "included_needing_a_reader": sum(1 for r in rows if r["decision"].startswith("included,"))}
+    (FT / "fulltext_summary.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=1))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--text", action="store_true"); ap.add_argument("--gate", action="store_true"); ap.add_argument("--judge", action="store_true"); ap.add_argument("--status", action="store_true")
+    ap.add_argument("--ids", help="a file of record ids (default: every kept record with a PDF)"); ap.add_argument("--yes", action="store_true"); ap.add_argument("--workers", type=int, default=6)
+    a = ap.parse_args()
+    for flag, fn in (("text", text), ("gate", gate), ("judge", judge), ("status", status)):
+        if getattr(a, flag):
+            return fn(a)
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

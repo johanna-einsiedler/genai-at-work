@@ -2,20 +2,20 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "whether access to a large language model improves individual physicians’ clinical reasoning performance",
+   "quote": "This paper examines whether access to a large language model improves individual physicians’ clinical reasoning performance",
    "page": 9,
-   "_check": "elsewhere"
+   "_check": "near_page"
   },
   "research_design": {
    "value": "lab_rct",
-   "quote": "We recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments: computer labs",
+   "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments: computer labs in Indonesia and the Netherlands, and educational consultation rooms in Kenya",
    "page": 11,
    "proposed": null,
    "_check": "elsewhere"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "Participants were randomly assigned either to the control or intervention group",
+   "quote": "Participants were randomly assigned either to the control or intervention group (“with access”) using simple randomization",
    "page": 12,
    "proposed": null,
    "_check": "elsewhere"
@@ -28,16 +28,16 @@
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "whether access to a large language model improves individual physicians’ clinical reasoning performance",
+   "quote": "improves individual physicians’ clinical reasoning performance",
    "page": 9,
    "proposed": null,
-   "_check": "elsewhere"
+   "_check": "near_page"
   },
   "data_source": {
    "value": [
     "experimental_data"
    ],
-   "quote": "we designed a randomized controlled trial whereby participants were randomly allocated",
+   "quote": "we designed a randomized controlled trial whereby participants were randomly allocated to receive LLM support or not.",
    "page": 11,
    "proposed": null,
    "_check": "elsewhere"
@@ -56,68 +56,77 @@
   "period_end_month": null,
   "sample_size": {
    "value": 249,
-   "quote": "We recruited 249 physicians to complete 4-5 clinical patent vignettes",
+   "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes",
    "page": 11,
    "_check": "elsewhere"
   },
   "preregistered": {
    "value": "not_stated",
+   "quote": "we designed a randomized controlled trial whereby participants were randomly allocated to receive LLM support or not.",
+   "page": 11,
+   "_check": "elsewhere"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 11
+  },
+  "also_reported_in": {
+   "value": null,
    "quote": "",
    "page": 11
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "",
-   "page": 11
+   "quote": "Participants were randomly assigned either to the control or intervention group (“with access”) using simple randomization and asked to complete the vignettes in an online environment.",
+   "page": 12,
+   "_check": "elsewhere"
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "whether access to a large language model improves physicians’ clinical reasoning performance",
+   "quote": "This paper examines whether access to a large language model improves physicians’ clinical reasoning performance in a controlled experimental setting.",
    "page": 9,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
-   "value": [
-    "inequality"
-   ],
-   "quote": "help reduce or reinforce existing differences in quality of care in different cultural and institutional contexts.",
+   "value": [],
+   "quote": "",
    "page": 9,
-   "proposed": null,
-   "_check": "page"
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "whether access to a large language model improves individual physicians’ clinical reasoning performance",
+   "quote": "This paper examines whether access to a large language model improves physicians’ clinical reasoning performance in a controlled experimental setting.",
    "page": 9,
-   "_check": "elsewhere"
+   "_check": "page"
   },
-  "study_notes": "The sum of the sub-samples mentioned is 248 (81+60+109=250), but the text explicitly notes 249 recruited physicians.",
+  "study_notes": "Experiment tested GPT-4o's impact on clinical reasoning in three countries.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Clearly stated RCT in controlled environments."
+    "notes": "Clear descriptions of RCT design, sample sizes, and settings."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Clinical vignettes (Indonesia)",
+   "task_name": "Clinical vignettes",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
+    "value": "analytical_problem_solving",
+    "quote": "mimics patient-physician interactions from the initial patient encounter, through the clinical reasoning steps, to final diagnosis and management.",
     "page": 12,
     "proposed": null,
     "_check": "elsewhere"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "Indonesia enrolled 81 residents",
-    "page": 11,
-    "_check": "elsewhere"
+    "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+    "page": 9,
+    "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
@@ -127,90 +136,92 @@
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "complete 4-5 clinical patent vignettes in controlled environments: computer labs in Indonesia",
-    "page": 11,
+    "quote": "asked to complete the vignettes in an online environment.",
+    "page": 12,
     "_check": "elsewhere"
    },
    "knowledge_education": {
-    "value": "Requires advanced medical knowledge as participants must synthesize clinical information, formulate management plans, and determine differential diagnoses for conditions.",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
+    "value": "Participants needed clinical medical education up to the residency level to correctly identify and treat cardiovascular, respiratory, musculoskeletal, and viral conditions.",
+    "quote": "The selected conditions (cardiovascular, respiratory, musculoskeletal disease and a viral infection) were chosen as they are globally prevalent and can be diagnosed and treated in primary care",
     "page": 12,
     "_check": "elsewhere"
    },
    "goal_path_specification": {
-    "value": "Participants proceed through sequential steps, generating differential diagnoses and testing hypotheses.",
+    "value": "While the end goal of diagnosing and managing the patient was clear, the path required drawing hypothetico-deductive conclusions step-by-step from sequentially provided information.",
     "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
     "page": 12,
     "_check": "elsewhere"
    },
    "interdependence": {
-    "value": "Information is provided sequentially, and participants list actions at each stage to ultimately reach a final diagnosis.",
+    "value": "Tasks build on each other sequentially, meaning early hypotheses directly influence subsequent diagnostic tests and management decisions.",
     "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
     "page": 12,
     "_check": "elsewhere"
    },
    "resources_context": {
-    "value": "Participants relied solely on the provided vignette text without external aids.",
-    "quote": "asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
+    "value": "Physicians were strictly prohibited from consulting external resources and had to work entirely from memory or AI support depending on the arm.",
+    "quote": "asked not to use internet search to avoid contamination. To allow us to isolate the effect of LLM usage across our samples, participants were also asked to not use traditional resources such as scientific manuals.",
     "page": 12,
-    "_check": "fragments"
+    "_check": "elsewhere"
    },
-   "task_notes": "Vignettes designed to capture the entire clinical workflow.",
+   "task_notes": "Physicians resolved standardized clinical vignettes sequentially from presentation to management.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Indonesia Control",
+     "arm_label": "Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
+      "quote": "Participants were randomly assigned either to the control or intervention group (“with access”) using simple randomization",
       "page": 12,
       "proposed": null
      },
      "sample_population": {
-      "value": "residents",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "physicians in Indonesia, Kenya, and the Netherlands",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
       "proposed": null,
-      "_check": "elsewhere"
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "expert",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
+      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes",
       "page": 11,
       "_check": "elsewhere"
      },
      "countries": {
       "value": [
-       "Indonesia"
+       "Indonesia",
+       "Kenya",
+       "Netherlands"
       ],
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 40,
-      "quote": "40 control",
+      "value": 128,
+      "quote": "Indonesia enrolled 81 residents (41 intervention, 40 control)... Kenya enrolled 60 residents (30 intervention, 30 control)... Netherlands enrolled 109 participants (50 intervention, 58 control)",
       "page": 11
      },
      "arm_description": {
-      "value": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
+      "value": "Control group completed vignettes without any external resources such as internet searches or scientific manuals.",
+      "quote": "asked not to use internet search to avoid contamination. To allow us to isolate the effect of LLM usage across our samples, participants were also asked to not use traditional resources such as scientific manuals.",
       "page": 12
      },
-     "arm_notes": null,
+     "arm_notes": "Sample size calculated by adding the control groups of Indonesia (40), Kenya (30), and Netherlands (58).",
      "ai_model": {
       "value": null,
       "quote": "",
@@ -218,10 +229,15 @@
      },
      "ai_role": {
       "value": "none",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
+      "quote": "asked not to use internet search to avoid contamination.",
       "page": 12,
       "proposed": null,
       "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 12
      },
      "is_agentic": {
       "value": null,
@@ -236,13 +252,13 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear description of control group."
+       "notes": "Clear details on the control condition."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Indonesia Intervention",
+     "arm_label": "Intervention",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -251,123 +267,131 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "residents",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "physicians in Indonesia, Kenya, and the Netherlands",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
       "proposed": null,
-      "_check": "elsewhere"
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "expert",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
+      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes",
       "page": 11,
       "_check": "elsewhere"
      },
      "countries": {
       "value": [
-       "Indonesia"
+       "Indonesia",
+       "Kenya",
+       "Netherlands"
       ],
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 41,
-      "quote": "41 intervention",
+      "value": 121,
+      "quote": "Indonesia enrolled 81 residents (41 intervention, 40 control)... Kenya enrolled 60 residents (30 intervention, 30 control)... Netherlands enrolled 109 participants (50 intervention, 58 control)",
       "page": 11
      },
      "arm_description": {
-      "value": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "quote": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
+      "value": "Intervention group given optional access to GPT-4o through an API interface inside Qualtrics.",
+      "quote": "given access to an LLM (GPT-4o) via the OpenAI API through an interface developed by Maastricht University. This interface was integrated into the online Qualtrics environment.",
       "page": 12
      },
-     "arm_notes": null,
+     "arm_notes": "Sample size calculated by adding the intervention groups of Indonesia (41), Kenya (30), and Netherlands (50).",
      "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
+      "value": "GPT-4o",
+      "quote": "given access to an LLM (GPT-4o) via the OpenAI API",
       "page": 12,
       "_check": "elsewhere"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM, and were provided with prompting instructions.",
+      "quote": "optionally use the LLM, and were provided with prompting instructions.",
       "page": 12,
       "proposed": null,
       "_check": "elsewhere"
      },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "optionally use the LLM",
+      "page": 12,
+      "_check": "elsewhere"
+     },
      "is_agentic": {
       "value": false,
-      "quote": "instructed that they could optionally use the LLM",
+      "quote": "optionally use the LLM",
       "page": 12,
       "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Intervention group participants were given access to an LLM",
+      "quote": "given access to an LLM",
       "page": 12,
       "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear description of intervention."
+       "notes": "Clear details on AI model and implementation."
       }
      }
     },
     {
-     "arm_id": "C4",
-     "arm_label": "LLM Alone (Zero-shot)",
+     "arm_id": "C2",
+     "arm_label": "LLM alone",
      "is_baseline": true,
      "control_type": {
       "value": "ai_alone",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
       "page": 16,
       "proposed": null
      },
      "sample_population": {
-      "value": "AI model output",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "value": "GPT-4o",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "value": "ai_alone",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
-      "proposed": "AI output",
+      "proposed": null,
       "_check": "elsewhere"
      },
      "sample_expertise": {
       "value": "not_applicable",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "countries": {
       "value": [
-       "Indonesia"
+       "online, unspecified"
       ],
-      "quote": "Indonesia",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
-      "_check": "page"
+      "_check": "elsewhere"
      },
      "n_arm": {
       "value": null,
@@ -375,298 +399,46 @@
       "page": 16
      },
      "arm_description": {
-      "value": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
+      "value": "GPT-4o completed the task without any human in the loop, using a zero-shot approach.",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting (i.e. zero shot learning).",
       "page": 16
      },
-     "arm_notes": null,
+     "arm_notes": "AI-alone baseline assessment.",
      "ai_model": {
       "value": "GPT-4o",
-      "quote": "into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "ai_role": {
       "value": "ai_only",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "proposed": null,
       "_check": "elsewhere"
      },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
+      "page": 16,
+      "_check": "elsewhere"
+     },
      "is_agentic": {
       "value": false,
-      "quote": "using no fine-tuned prompting",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
+      "quote": "input the vignette cases exactly as they were shown to physicians into GPT-4o",
       "page": 16,
       "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear description of AI zero-shot setup."
-      }
-     }
-    },
-    {
-     "arm_id": "C5",
-     "arm_label": "No Comparison",
-     "is_baseline": true,
-     "control_type": {
-      "value": "none",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
-      "page": 13,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Intervention group participants",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
-      "page": 13,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Indonesia"
-      ],
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 41,
-      "quote": "41 intervention",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
-      "page": 13
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Descriptive survey group."
-      }
-     }
-    },
-    {
-     "arm_id": "T4",
-     "arm_label": "High Usage (Indonesia)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 16,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "High Usage subgroup",
-      "quote": "classified into a High Usage subgroup",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Indonesia"
-      ],
-      "quote": "In Indonesia, we found that the High Usage sub-group",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "quote": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
-      }
-     }
-    },
-    {
-     "arm_id": "C6",
-     "arm_label": "Low Usage (Indonesia)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "other",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "proposed": "Low usage subgroup"
-     },
-     "sample_population": {
-      "value": "Low Usage subgroup",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Indonesia enrolled 81 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Indonesia"
-      ],
-      "quote": "In Indonesia, we found that the High Usage sub-group scored higher than the Low Usage subgroup",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "if they used below, they were classified into a Low Usage subgroup.",
-      "quote": "if they used below, they were classified into a Low Usage subgroup.",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
+       "notes": "Direct description of AI testing."
       }
      }
     }
@@ -674,1396 +446,245 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear clinical vignette task."
+     "notes": "Task structure and nature clearly documented."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear requirement of clinical expertise."
+     "notes": "High clarity on clinical workflow and complexity parameters."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "Clinical vignettes (Kenya)",
+   "task_name": "Follow-up survey",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "proposed": null,
-    "_check": "elsewhere"
+    "value": null,
+    "quote": "",
+    "page": 13,
+    "proposed": null
    },
    "soc_major_group": {
-    "value": "29",
-    "quote": "Kenya enrolled 60 residents",
-    "page": 11,
-    "_check": "elsewhere"
-   },
-   "task_structure": {
-    "value": "open_ended",
-    "quote": "Open-ended participant responses were independently graded by two reviewers using the locally adapted rubrics.",
+    "value": "not_applicable",
+    "quote": "After completing the vignettes, participants in all three countries were asked to complete a short survey.",
     "page": 13,
     "_check": "elsewhere"
    },
+   "task_structure": {
+    "value": null,
+    "quote": "",
+    "page": 13
+   },
    "task_embodiment": {
-    "value": "remote",
-    "quote": "educational consultation rooms in Kenya.",
-    "page": 11,
-    "_check": "elsewhere"
+    "value": null,
+    "quote": "",
+    "page": 13
    },
    "knowledge_education": {
-    "value": "Requires advanced medical knowledge as participants must synthesize clinical information, formulate management plans, and determine differential diagnoses for conditions.",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "goal_path_specification": {
-    "value": "Participants proceed through sequential steps, generating differential diagnoses and testing hypotheses.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "interdependence": {
-    "value": "Information is provided sequentially, and participants list actions at each stage to ultimately reach a final diagnosis.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "resources_context": {
-    "value": "Participants relied solely on the provided vignette text without external aids.",
-    "quote": "asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-    "page": 12,
-    "_check": "fragments"
-   },
-   "task_notes": "Vignettes designed to capture the entire clinical workflow.",
-   "arms": [
-    {
-     "arm_id": "C2",
-     "arm_label": "Kenya Control",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "residents",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 30,
-      "quote": "30 control",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear description of control group."
-      }
-     }
-    },
-    {
-     "arm_id": "T2",
-     "arm_label": "Kenya Intervention",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "residents",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 30,
-      "quote": "30 intervention",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "quote": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Intervention group participants were given access to an LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear description of intervention."
-      }
-     }
-    },
-    {
-     "arm_id": "C4",
-     "arm_label": "LLM Alone (Zero-shot)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "ai_alone",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "AI model output",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "proposed": "AI output",
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "Kenya",
-      "page": 16,
-      "_check": "empty"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o",
-      "quote": "into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "ai_only",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "using no fine-tuned prompting",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear description of AI zero-shot setup."
-      }
-     }
-    },
-    {
-     "arm_id": "C5",
-     "arm_label": "No Comparison",
-     "is_baseline": true,
-     "control_type": {
-      "value": "none",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
-      "page": 13,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Intervention group participants",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
-      "page": 13,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 30,
-      "quote": "30 intervention",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
-      "page": 13
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Descriptive survey group."
-      }
-     }
-    },
-    {
-     "arm_id": "T5",
-     "arm_label": "High Usage (Kenya)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 16,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "High Usage subgroup",
-      "quote": "classified into a High Usage subgroup",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "In Kenya, the estimated difference was 8.4%.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "quote": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
-      }
-     }
-    },
-    {
-     "arm_id": "C7",
-     "arm_label": "Low Usage (Kenya)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "other",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "proposed": "Low usage subgroup"
-     },
-     "sample_population": {
-      "value": "Low Usage subgroup",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Kenya enrolled 60 residents",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Kenya"
-      ],
-      "quote": "In Kenya, the estimated difference was 8.4%.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "if they used below, they were classified into a Low Usage subgroup.",
-      "quote": "if they used below, they were classified into a Low Usage subgroup.",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear clinical vignette task."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear requirement of clinical expertise."
-    }
-   }
-  },
-  {
-   "task_id": "T3",
-   "task_name": "Clinical vignettes (Netherlands)",
-   "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "proposed": null,
-    "_check": "elsewhere"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "the Netherlands enrolled 109 participants",
-    "page": 11,
-    "_check": "elsewhere"
-   },
-   "task_structure": {
-    "value": "open_ended",
-    "quote": "Open-ended participant responses were independently graded by two reviewers using the locally adapted rubrics.",
+    "value": "No specific knowledge needed, just responding about personal beliefs and demographics.",
+    "quote": "asked all participants regarding demographic information, experimental experience, and beliefs on and prior exposure to AI.",
     "page": 13,
     "_check": "elsewhere"
    },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "computer labs in Indonesia and the Netherlands",
-    "page": 11,
-    "_check": "elsewhere"
-   },
-   "knowledge_education": {
-    "value": "Requires advanced medical knowledge as participants must synthesize clinical information, formulate management plans, and determine differential diagnoses for conditions.",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
    "goal_path_specification": {
-    "value": "Participants proceed through sequential steps, generating differential diagnoses and testing hypotheses.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
+    "value": "Respondents answer predefined self-report survey questions.",
+    "quote": "asked all participants regarding demographic information, experimental experience, and beliefs",
+    "page": 13,
     "_check": "elsewhere"
    },
    "interdependence": {
-    "value": "Information is provided sequentially, and participants list actions at each stage to ultimately reach a final diagnosis.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
+    "value": "Independent survey items assessing subjective impressions.",
+    "quote": "asked all participants regarding demographic information, experimental experience, and beliefs",
+    "page": 13,
     "_check": "elsewhere"
    },
    "resources_context": {
-    "value": "Participants relied solely on the provided vignette text without external aids.",
-    "quote": "asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-    "page": 12,
-    "_check": "fragments"
+    "value": "No external resources needed; purely based on subjective reflections and memory of the experimental process.",
+    "quote": "asked all participants regarding demographic information, experimental experience, and beliefs",
+    "page": 13,
+    "_check": "elsewhere"
    },
-   "task_notes": "Vignettes designed to capture the entire clinical workflow.",
+   "task_notes": "Survey regarding attitudes on AI usefulness; it constitutes an entry type of survey_or_test.",
    "arms": [
     {
-     "arm_id": "C3",
-     "arm_label": "Netherlands Control",
+     "arm_id": "C",
+     "arm_label": "Control",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
+      "quote": "Participants were randomly assigned either to the control or intervention group (“with access”) using simple randomization",
       "page": 12,
       "proposed": null
      },
      "sample_population": {
-      "value": "participants",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "physicians in Indonesia, Kenya, and the Netherlands",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
       "proposed": null,
-      "_check": "elsewhere"
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "intermediate",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "expert",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
+      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes",
       "page": 11,
       "_check": "elsewhere"
      },
      "countries": {
       "value": [
+       "Indonesia",
+       "Kenya",
        "Netherlands"
       ],
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 58,
-      "quote": "58 control",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear description of control group."
-      }
-     }
-    },
-    {
-     "arm_id": "T3",
-     "arm_label": "Netherlands Intervention",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "participants",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Netherlands"
-      ],
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": 50,
-      "quote": "50 intervention",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "quote": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Intervention group participants were given access to an LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear description of intervention."
-      }
-     }
-    },
-    {
-     "arm_id": "C4",
-     "arm_label": "LLM Alone (Zero-shot)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "ai_alone",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "AI model output",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "proposed": "AI output",
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Netherlands"
-      ],
-      "quote": "Netherlands",
-      "page": 16,
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
+      "value": 128,
+      "quote": "Indonesia enrolled 81 residents (41 intervention, 40 control)... Kenya enrolled 60 residents (30 intervention, 30 control)... Netherlands enrolled 109 participants (50 intervention, 58 control)",
+      "page": 11
      },
      "arm_description": {
-      "value": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting",
-      "page": 16
+      "value": "Control participants completed the post-experiment survey regarding their demographics and beliefs.",
+      "quote": "asked all participants regarding demographic information, experimental experience, and beliefs on and prior exposure to AI.",
+      "page": 13
      },
-     "arm_notes": null,
+     "arm_notes": "Same control group from the main vignette experiment.",
      "ai_model": {
-      "value": "GPT-4o",
-      "quote": "into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
+      "value": null,
+      "quote": "",
+      "page": 13
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
+      "value": "none",
+      "quote": "asked all participants regarding demographic information, experimental experience",
+      "page": 13,
       "proposed": null,
       "_check": "elsewhere"
      },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
      "is_agentic": {
-      "value": false,
-      "quote": "using no fine-tuned prompting",
-      "page": 16,
-      "_check": "elsewhere"
+      "value": null,
+      "quote": "",
+      "page": 13
      },
      "ai_measure": {
-      "value": "experimental_access",
-      "quote": "we input the vignette cases exactly as they were shown to physicians into GPT-4o just once",
-      "page": 16,
-      "_check": "elsewhere"
+      "value": null,
+      "quote": "",
+      "page": 13
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear description of AI zero-shot setup."
+       "notes": "Matched across experiment parameters."
       }
      }
     },
     {
-     "arm_id": "C5",
-     "arm_label": "No Comparison",
-     "is_baseline": true,
+     "arm_id": "T1",
+     "arm_label": "Intervention",
+     "is_baseline": false,
      "control_type": {
-      "value": "none",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
+      "value": null,
+      "quote": "",
       "page": 13,
       "proposed": null
      },
      "sample_population": {
-      "value": "Intervention group participants",
-      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
-      "page": 13,
-      "_check": "elsewhere"
+      "value": "physicians in Indonesia, Kenya, and the Netherlands",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
       "proposed": null,
-      "_check": "elsewhere"
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "intermediate",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
+      "value": "expert",
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
+      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes",
       "page": 11,
       "_check": "elsewhere"
      },
      "countries": {
       "value": [
+       "Indonesia",
+       "Kenya",
        "Netherlands"
       ],
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
+      "quote": "physicians in Indonesia, Kenya, and the Netherlands",
+      "page": 9,
+      "_check": "page"
      },
      "n_arm": {
-      "value": 50,
-      "quote": "50 intervention",
+      "value": 121,
+      "quote": "Indonesia enrolled 81 residents (41 intervention, 40 control)... Kenya enrolled 60 residents (30 intervention, 30 control)... Netherlands enrolled 109 participants (50 intervention, 58 control)",
       "page": 11
      },
      "arm_description": {
-      "value": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
+      "value": "Intervention participants additionally reported their perceptions on how the LLM affected their experimental workflow.",
       "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective",
       "page": 13
      },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Descriptive survey group."
-      }
-     }
-    },
-    {
-     "arm_id": "T6",
-     "arm_label": "High Usage (Netherlands)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 16,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "High Usage subgroup",
-      "quote": "classified into a High Usage subgroup",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Netherlands"
-      ],
-      "quote": "In the Netherlands, the difference was 7.5%.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "quote": "If the participant was above the median, they were classified into a High Usage subgroup",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
-      }
-     }
-    },
-    {
-     "arm_id": "C8",
-     "arm_label": "Low Usage (Netherlands)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "other",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "proposed": "Low usage subgroup"
-     },
-     "sample_population": {
-      "value": "Low Usage subgroup",
-      "quote": "classified into a Low Usage subgroup.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "the Netherlands enrolled 109 participants",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Netherlands"
-      ],
-      "quote": "In the Netherlands, the difference was 7.5%.",
-      "page": 16,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 16
-     },
-     "arm_description": {
-      "value": "if they used below, they were classified into a Low Usage subgroup.",
-      "quote": "if they used below, they were classified into a Low Usage subgroup.",
-      "page": 16
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM",
-      "page": 12,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "optionally use the LLM",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "access to an LLM (GPT-4o)",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Usage subgroup."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear clinical vignette task."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear requirement of clinical expertise."
-    }
-   }
-  },
-  {
-   "task_id": "T4",
-   "task_name": "Clinical vignettes (Pooled cross-country)",
-   "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "proposed": null,
-    "_check": "elsewhere"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "We recruited 249 physicians",
-    "page": 11,
-    "_check": "elsewhere"
-   },
-   "task_structure": {
-    "value": "open_ended",
-    "quote": "Open-ended participant responses were independently graded by two reviewers using the locally adapted rubrics.",
-    "page": 13,
-    "_check": "elsewhere"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "computer labs in Indonesia and the Netherlands, and educational consultation rooms in Kenya.",
-    "page": 11,
-    "_check": "elsewhere"
-   },
-   "knowledge_education": {
-    "value": "Requires advanced medical knowledge as participants must synthesize clinical information, formulate management plans, and determine differential diagnoses for conditions.",
-    "quote": "test how physicians synthesize clinical information and formulate management plans.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "goal_path_specification": {
-    "value": "Participants proceed through sequential steps, generating differential diagnoses and testing hypotheses.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "interdependence": {
-    "value": "Information is provided sequentially, and participants list actions at each stage to ultimately reach a final diagnosis.",
-    "quote": "Information was provided sequentially; at each stage participants listed the actions they would take.",
-    "page": 12,
-    "_check": "elsewhere"
-   },
-   "resources_context": {
-    "value": "Participants relied solely on the provided vignette text without external aids.",
-    "quote": "asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-    "page": 12,
-    "_check": "fragments"
-   },
-   "task_notes": "Cross-country pooled data of physicians completing clinical vignettes.",
-   "arms": [
-    {
-     "arm_id": "C9",
-     "arm_label": "Pooled Control",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Physicians",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Indonesia",
-       "Kenya",
-       "Netherlands"
-      ],
-      "quote": "Indonesia, Kenya and the Netherlands",
-      "page": 10,
-      "_check": "other_page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search... also asked to not use traditional resources such as scientific manuals.",
-      "page": 12
-     },
-     "arm_notes": null,
+     "arm_notes": "Copied from main task since the survey followed experimental conditions.",
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 12
+      "page": 13
      },
      "ai_role": {
       "value": "none",
-      "quote": "Control group (those “without access”) participants were asked not to use internet search",
-      "page": 12,
+      "quote": "intervention group participants reported on whether using the LLM made their diagnostic work faster",
+      "page": 13,
       "proposed": null,
       "_check": "elsewhere"
      },
-     "is_agentic": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "",
-      "page": 12
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Pooled control condition description."
-      }
-     }
-    },
-    {
-     "arm_id": "T7",
-     "arm_label": "Pooled Intervention",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "optionally use the LLM",
       "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Physicians",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "proposed": null,
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "We recruited 249 physicians",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments",
-      "page": 11,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "Indonesia",
-       "Kenya",
-       "Netherlands"
-      ],
-      "quote": "Indonesia, Kenya and the Netherlands",
-      "page": 10,
-      "_check": "other_page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 11
-     },
-     "arm_description": {
-      "value": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "quote": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API... instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "GPT-4o via the OpenAI API",
-      "quote": "access to an LLM (GPT-4o) via the OpenAI API",
-      "page": 12,
-      "_check": "elsewhere"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "instructed that they could optionally use the LLM, and were provided with prompting instructions.",
-      "page": 12,
-      "proposed": null,
       "_check": "elsewhere"
      },
      "is_agentic": {
       "value": false,
-      "quote": "instructed that they could optionally use the LLM",
+      "quote": "optionally use the LLM",
       "page": 12,
       "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Intervention group participants were given access to an LLM",
+      "quote": "given access to an LLM",
       "page": 12,
       "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Pooled intervention condition description."
+       "notes": "Mapped from intervention characteristics in Task 1."
       }
      }
     }
@@ -2071,11 +692,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear clinical vignette task pooling across countries."
+     "notes": "Task 2 is explicitly outlined as a survey with no direct task output."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear requirement of clinical expertise."
+     "notes": "Survey mechanics are clear."
     }
    }
   }

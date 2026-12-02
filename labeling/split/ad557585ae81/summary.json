@@ -3,15 +3,15 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "In an online randomized experiment, 836 US adults completed cognitive tasks either independently or with access to an embedded GPT-4o chat interface. For difficult tasks, participants using AI assistance were significantly faster, reducing actual completion time by 26.14 seconds compared to those working independently. Across the full sample, AI assistance significantly reduced subjective mental effort, lowering scores by 0.61 points on a 7-point scale.",
+ "written_at": "2026-12-01T00:21:03",
+ "summary": "In an online randomized experiment, 1237 US adults either predicted or actually completed cognitive tasks, working independently or with an embedded GPT-4o chat interface. Participants significantly expected the artificial intelligence to reduce completion time by 68.5 seconds and strongly preferred it over human help, by a coefficient of 1.37. However, using the chatbot only made difficult tasks significantly faster by 26.14 seconds, and actual AI-assisted times were significantly greater than predicted by 57.8 seconds. In contrast, predictions for independent work were generally accurate, showing a non-significant difference of −2.52 seconds between actual and expected times. Despite limited time savings, the chatbot significantly lowered subjective mental effort by 0.61 points on a 7-point scale, and directly copying instructions as prompts significantly reduced it by 0.14 points.",
  "sentences": [
   {
-   "text": "In an online randomized experiment, 836 US adults completed cognitive tasks either independently or with access to an embedded GPT-4o chat interface.",
+   "text": "In an online randomized experiment, 1237 US adults either predicted or actually completed cognitive tasks, working independently or with an embedded GPT-4o chat interface.",
    "estimate_ids": [],
    "numbers": [
     {
-     "number": "836",
+     "number": "1237",
      "in_record": true,
      "in_cited": null,
      "ok": true
@@ -19,13 +19,20 @@
    ]
   },
   {
-   "text": "For difficult tasks, participants using AI assistance were significantly faster, reducing actual completion time by 26.14 seconds compared to those working independently.",
+   "text": "Participants significantly expected the artificial intelligence to reduce completion time by 68.5 seconds and strongly preferred it over human help, by a coefficient of 1.37.",
    "estimate_ids": [
-    "est_E2_1"
+    "est_t1_ai_time_main",
+    "est_t1_ai_human_pref_main"
    ],
    "numbers": [
     {
-     "number": "26.14",
+     "number": "68.5",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "1.37",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -33,9 +40,45 @@
    ]
   },
   {
-   "text": "Across the full sample, AI assistance significantly reduced subjective mental effort, lowering scores by 0.61 points on a 7-point scale.",
+   "text": "However, using the chatbot only made difficult tasks significantly faster by 26.14 seconds, and actual AI-assisted times were significantly greater than predicted by 57.8 seconds.",
    "estimate_ids": [
-    "est_E5_1"
+    "est_t2_ai_diff_main",
+    "est_t3_ai_actual_pred_main"
+   ],
+   "numbers": [
+    {
+     "number": "26.14",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "57.8",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "In contrast, predictions for independent work were generally accurate, showing a non-significant difference of −2.52 seconds between actual and expected times.",
+   "estimate_ids": [
+    "est_t3_indep_actual_pred_main"
+   ],
+   "numbers": [
+    {
+     "number": "−2.52",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Despite limited time savings, the chatbot significantly lowered subjective mental effort by 0.61 points on a 7-point scale, and directly copying instructions as prompts significantly reduced it by 0.14 points.",
+   "estimate_ids": [
+    "est_t2_effort_main",
+    "est_t2_copy_effort_main"
    ],
    "numbers": [
     {
@@ -49,6 +92,12 @@
      "in_record": true,
      "in_cited": true,
      "ok": true
+    },
+    {
+     "number": "0.14",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
     }
    ]
   }
@@ -56,10 +105,10 @@
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 1297,
-  "output_tokens": 131,
-  "thinking_tokens": 1748,
+  "input_tokens": 4320,
+  "output_tokens": 409,
+  "thinking_tokens": 2868,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.025142
+ "cost": 0.047964
 }

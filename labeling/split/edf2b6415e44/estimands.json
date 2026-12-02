@@ -1,73 +1,126 @@
 {
  "tasks": [
   {
-   "quote": "These tasks included writing a job search cover letter, creating and rationalizing new product names, formulating resolutions for team conflict scenarios, and designing an AI-integrated college course curriculum.",
-   "page": 9,
+   "quote": "These tasks included writing a job search cover letter to evaluate persuasive writing skills",
+   "page": 8,
    "task_id": "T1",
-   "name": "Experiment I tasks",
-   "description": "Participants completed four professional tasks varying in complexity and creativity requirements, evaluated by human judges.",
+   "name": "Cover letter (Experiment I)",
+   "description": "writing a job search cover letter to evaluate persuasive writing skills",
    "sample": "130 working professionals from various industries and college students",
-   "check": "not_found"
+   "check": "other_page"
   },
   {
-   "quote": "The first task presented participants with a scenario involving a public crisis faced by a chain restaurant. The second task demanded the development of a novel marketing campaign for a product",
-   "page": 14,
+   "quote": "creating and rationalizing new product names to test creative thinking and marketing insight",
+   "page": 9,
    "task_id": "T2",
-   "name": "Experiment II tasks",
-   "description": "Participants completed two tasks involving realistic business problem-solving scenarios, evaluated by human judges.",
-   "sample": "diverse group of 326 participants to our behavior lab",
-   "check": "not_found"
+   "name": "New product name (Experiment I)",
+   "description": "creating and rationalizing new product names to test creative thinking and marketing insight",
+   "sample": "130 working professionals from various industries and college students",
+   "check": "page"
+  },
+  {
+   "quote": "formulating resolutions for team conflict scenarios to assess interpersonal and conflict resolution abilities",
+   "page": 9,
+   "task_id": "T3",
+   "name": "Team conflict resolution (Experiment I)",
+   "description": "formulating resolutions for team conflict scenarios to assess interpersonal and conflict resolution abilities",
+   "sample": "130 working professionals from various industries and college students",
+   "check": "page"
+  },
+  {
+   "quote": "designing an AI-integrated college course curriculum, measuring innovative thinking in education",
+   "page": 9,
+   "task_id": "T4",
+   "name": "Course curriculum (Experiment I)",
+   "description": "designing an AI-integrated college course curriculum, measuring innovative thinking in education",
+   "sample": "130 working professionals from various industries and college students",
+   "check": "page"
+  },
+  {
+   "quote": "observing participants engaged in a series of professional tasks",
+   "page": 8,
+   "task_id": "T5",
+   "name": "Pooled tasks (Experiment I)",
+   "description": "pooled over T1, T2, T3, T4",
+   "sample": "130 working professionals from various industries and college students",
+   "check": "page"
+  },
+  {
+   "quote": "a scenario involving a public crisis faced by a chain restaurant. They were challenged to devise innovative solutions",
+   "page": 14,
+   "task_id": "T6",
+   "name": "Public crisis management (Experiment II)",
+   "description": "a scenario involving a public crisis faced by a chain restaurant where participants devised innovative solutions",
+   "sample": "a diverse group of 326 participants to our behavior lab",
+   "check": "page"
+  },
+  {
+   "quote": "development of a novel marketing campaign for a product",
+   "page": 14,
+   "task_id": "T7",
+   "name": "Marketing campaign (Experiment II)",
+   "description": "development of a novel marketing campaign for a product",
+   "sample": "a diverse group of 326 participants to our behavior lab",
+   "check": "page"
+  },
+  {
+   "quote": "These tasks were chosen to transcend the realm of basic writing exercises",
+   "page": 14,
+   "task_id": "T8",
+   "name": "Pooled tasks (Experiment II)",
+   "description": "pooled over T6, T7",
+   "sample": "a diverse group of 326 participants to our behavior lab",
+   "check": "page"
+  },
+  {
+   "quote": "participants filled out a post-experiment survey to capture their perceptions towards AI",
+   "page": 15,
+   "task_id": "T9",
+   "name": "Post-experiment survey (Experiment II)",
+   "description": "a post-experiment survey to capture perceptions towards AI",
+   "sample": "a diverse group of 326 participants to our behavior lab",
+   "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "In one of these conditions (HWHW), participants started with independent work... The other condition (WHWH) reversed this order",
+   "quote": "completing tasks independently",
    "page": 10,
    "arm_id": "C",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
    ],
    "label": "Human (Experiment I)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "completing tasks independently",
-   "sample": "working professionals and students",
+   "treatment": "completing tasks independently without AI",
+   "sample": "working professionals and college students",
    "n": 152,
-   "n_quote": "Human (N=152) Mean (SD)",
-   "n_page": 45,
-   "check": "fragments",
-   "n_check": "page"
-  },
-  {
-   "quote": "Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.",
-   "page": 21,
-   "arm_id": "T1",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "ChatGPT (pooled)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "collaborating with generative AI (either ChatGPT 3.5 or 4.0)",
-   "sample": "working professionals and students",
-   "n": 368,
-   "n_quote": "ChatGPT4.0 (N=191) ... ChatGPT3.5 (N=177)",
+   "n_quote": "Human (N=152)",
    "n_page": 45,
    "check": "page",
-   "n_check": "fragments"
+   "n_check": "page"
   },
   {
    "quote": "collaborating with a less advanced AI (ChatGPT 3.5)",
    "page": 10,
    "arm_id": "C2",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
    ],
-   "label": "ChatGPT 3.5",
+   "label": "ChatGPT 3.5 (Experiment I)",
    "is_reference": true,
    "control_type": "other_ai",
    "treatment": "collaborating with a less advanced AI (ChatGPT 3.5)",
-   "sample": "working professionals and students",
+   "sample": "working professionals and college students",
    "n": 177,
    "n_quote": "ChatGPT3.5 (N=177)",
    "n_page": 45,
@@ -75,17 +128,21 @@
    "n_check": "page"
   },
   {
-   "quote": "participants used the advanced AI model, ChatGPT 4.0, to assist them in performing all four tasks",
+   "quote": "working with a more advanced AI (ChatGPT 4.0)",
    "page": 10,
-   "arm_id": "T2",
+   "arm_id": "T1",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
    ],
-   "label": "ChatGPT 4.0",
+   "label": "ChatGPT 4.0 (Experiment I)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "used the advanced AI model, ChatGPT 4.0, to assist them in performing all four tasks",
-   "sample": "working professionals and students",
+   "treatment": "working with a more advanced AI (ChatGPT 4.0)",
+   "sample": "working professionals and college students",
    "n": 191,
    "n_quote": "ChatGPT4.0 (N=191)",
    "n_page": 45,
@@ -93,274 +150,508 @@
    "n_check": "page"
   },
   {
-   "quote": "The third condition (“Human”) did not include any AI assistance, where participants completed the same tasks independently",
+   "quote": "access to generative AI significantly enhances performance outcomes",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "ChatGPT Pooled (Experiment I)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "working with AI (ChatGPT 3.5 or 4.0) to perform tasks",
+   "sample": "working professionals and college students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "did not include any AI assistance, where participants completed the same tasks independently",
    "page": 14,
    "arm_id": "C3",
    "task_ids": [
-    "T2"
+    "T6",
+    "T7",
+    "T8",
+    "T9"
    ],
    "label": "Human (Experiment II)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "completed the same tasks independently",
-   "sample": "participants in behavior lab",
-   "n": 107,
-   "n_quote": "Human (N=107)",
+   "treatment": "completing tasks independently without AI assistance",
+   "sample": "diverse participants in behavior lab",
+   "n": 212,
+   "n_quote": "Human (N=212)",
    "n_page": 46,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "The second condition (“ChatGPT Only”) offered a direct comparison by having participants use AI for task completion without any prior training",
+   "quote": "use AI for task completion without any prior training",
    "page": 14,
    "arm_id": "C4",
    "task_ids": [
-    "T2"
+    "T6",
+    "T7",
+    "T8",
+    "T9"
    ],
-   "label": "ChatGPT Only",
+   "label": "ChatGPT Only (Experiment II)",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "use AI for task completion without any prior training",
-   "sample": "participants in behavior lab",
-   "n": 104,
-   "n_quote": "ChatGPT Only (N=104)",
+   "treatment": "using AI for task completion without any prior training",
+   "sample": "diverse participants in behavior lab",
+   "n": 205,
+   "n_quote": "ChatGPT Only (N=205)",
    "n_page": 46,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "The first condition (“ChatGPT+Training”), which we termed “One-Shot Training and Collaboration”, began with participants receiving an hour of focused AI training before working with AI",
+   "quote": "receiving an hour of focused AI training before working with AI",
    "page": 14,
    "arm_id": "T3",
    "task_ids": [
-    "T2"
+    "T6",
+    "T7",
+    "T8",
+    "T9"
    ],
-   "label": "ChatGPT+Training",
+   "label": "ChatGPT+Training (Experiment II)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "receiving an hour of focused AI training before working with AI to perform two tasks",
-   "sample": "participants in behavior lab",
-   "n": 115,
-   "n_quote": "ChatGPT+Training (N=115)",
+   "treatment": "receiving an hour of focused AI training before working with AI",
+   "sample": "diverse participants in behavior lab",
+   "n": 221,
+   "n_quote": "ChatGPT+Training (N=221)",
    "n_page": 46,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "For all conditions involving AI, participants were randomly assigned to work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).",
+   "quote": "use of AI, when compared to completing tasks independently",
+   "page": 31,
+   "arm_id": "T4",
+   "task_ids": [
+    "T8",
+    "T9"
+   ],
+   "label": "ChatGPT Pooled (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "using AI for task completion",
+   "sample": "diverse participants in behavior lab",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).",
    "page": 16,
    "arm_id": "C5",
    "task_ids": [
-    "T2"
+    "T8",
+    "T9"
    ],
-   "label": "ChatGPT 3.5 (Exp II)",
+   "label": "ChatGPT 3.5 (Experiment II)",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "work with the less advanced model (GPT-3.5)",
-   "sample": "participants in AI conditions",
+   "treatment": "working with the less advanced AI model (GPT-3.5)",
+   "sample": "diverse participants in behavior lab",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "For all conditions involving AI, participants were randomly assigned to work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).",
-   "page": 16,
-   "arm_id": "T4",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "ChatGPT 4.0 (Exp II)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "work with the advanced model (GPT-4.0)",
-   "sample": "participants in AI conditions",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "The first condition (“ChatGPT+Training”), which we termed “One-Shot Training and Collaboration”, began with participants receiving an hour of focused AI training before working with AI",
-   "page": 14,
-   "arm_id": "C6",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "ChatGPT+Training (Ref)",
-   "is_reference": true,
-   "control_type": "other_ai",
-   "treatment": "receiving an hour of focused AI training before working with AI to perform two tasks",
-   "sample": "participants in behavior lab",
-   "n": 115,
-   "n_quote": "ChatGPT+Training (N=115)",
-   "n_page": 46,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "in one of these additional structures, participants initially completed tasks independently and then were received AI training and introduced to AI tools to refine their outputs.",
+   "quote": "work with either the advanced model (GPT-4.0)",
    "page": 16,
    "arm_id": "T5",
    "task_ids": [
-    "T2"
+    "T8",
+    "T9"
    ],
-   "label": "Human-first then AI refinement",
+   "label": "ChatGPT 4.0 (Experiment II)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "initially completed tasks independently and then were received AI training and introduced to AI tools to refine their outputs",
-   "sample": "participants initially in Human condition",
+   "treatment": "working with the advanced AI model (GPT-4.0)",
+   "sample": "diverse participants in behavior lab",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "The other new structure had participants first collaborate with AI to complete tasks. Following this, they received training... after which they revisited and improved",
-   "page": 16,
+   "quote": "Type 3, the novice experimenters, exhibiting weaker performance across all indicators",
+   "page": 34,
+   "arm_id": "C6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Type 3 (Experiment I)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "novice experimentation pattern in human-AI interaction",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Type 1, marked by the longest total prompt length and most interaction rounds",
+   "page": 33,
    "arm_id": "T6",
    "task_ids": [
-    "T2"
+    "T5"
    ],
-   "label": "AI-first then further AI refinement",
+   "label": "Type 1 (Experiment I)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "first collaborate with AI to complete tasks. Following this, they received training... after which they revisited and improved",
-   "sample": "participants initially in ChatGPT Only condition",
+   "treatment": "interaction pattern with longest prompt length and most rounds",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Type 2, characterized by comprehensive and clarified prompts in the query",
+   "page": 34,
+   "arm_id": "T7",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Type 2 (Experiment I)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "interaction pattern characterized by comprehensive and clarified prompts",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Type 3 again included novice experimenters with the weakest performance",
+   "page": 34,
+   "arm_id": "C7",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Type 3 (Experiment II)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "novice experimentation pattern in human-AI interaction",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Type 1 represented top performers excelling in all interaction indicators",
+   "page": 34,
+   "arm_id": "T8",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Type 1 (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "interaction pattern excelling in all interaction indicators",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Type 2 consisted of a middle group with moderate performance",
+   "page": 34,
+   "arm_id": "T9",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Type 2 (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "interaction pattern with moderate performance",
+   "sample": "participants in conditions using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "provided a measure of performance consistency without AI assistance.",
+   "page": 26,
+   "arm_id": "C8",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Human-Human (Experiment I)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "completing multiple tasks without AI assistance",
+   "sample": "HWHW and WHWH groups performing tasks independently",
+   "n": 74,
+   "n_quote": "N 74",
+   "n_page": 51,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "consistently engaged with AI for all tasks",
+   "page": 26,
+   "arm_id": "T10",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "AI-AI (Experiment I)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "consistently engaging with AI for all tasks",
+   "sample": "participants using AI across tasks",
+   "n": 356,
+   "n_quote": "N 356",
+   "n_page": 51,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "alternated between AI-assisted and independent tasks.",
+   "page": 26,
+   "arm_id": "T11",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Cross-context (Experiment I)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "alternating between AI-assisted and independent tasks",
+   "sample": "participants switching between AI and independent work",
+   "n": 296,
+   "n_quote": "N 296",
+   "n_page": 51,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "proportion of these shared words relative to the total word count",
+   "page": 35,
+   "arm_id": "C9",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Lower Utilization (Experiment I)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "lower proportion of shared words from AI responses integrated into output",
+   "sample": "participants using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "integrating AI responses is crucial for task success",
+   "page": 36,
+   "arm_id": "T12",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Higher Utilization (Experiment I)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "higher proportion of shared words from AI responses integrated into output",
+   "sample": "participants using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "evaluate the degree to which participants integrate ChatGPT’s responses",
+   "page": 35,
+   "arm_id": "C10",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Lower Utilization (Experiment II)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "lower proportion of shared words from AI responses integrated into output",
+   "sample": "participants using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "optimal balance between AI-generated content and individual input",
+   "page": 36,
+   "arm_id": "T13",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Higher Utilization (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "higher proportion of shared words from AI responses integrated into output",
+   "sample": "participants using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "One-Shot Training and Collaboration",
+   "page": 14,
+   "arm_id": "C11",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "One-Shot Collaboration (Experiment II)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "one-shot training followed by collaboration with AI",
+   "sample": "ChatGPT+Training condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "initially completed tasks independently and then were received AI training and introduced to AI tools",
+   "page": 15,
+   "arm_id": "T14",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Human-first refinement (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "independent completion followed by AI training and AI refinement",
+   "sample": "participants from human condition given subsequent AI access",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "first collaborate with AI to complete tasks. Following this, they received training",
+   "page": 16,
+   "arm_id": "T15",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "AI-first refinement (Experiment II)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "initial AI collaboration followed by AI training and further refinement",
+   "sample": "participants from ChatGPT Only condition given subsequent training",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the number of interaction rounds, total prompt length... all significantly and positively predicted task performance",
+   "page": 33,
+   "arm_id": "C12",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "label": "Lower Interaction Indicators",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "lower values on human-AI interaction indicators",
+   "sample": "participants using AI",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "fragments"
+  },
+  {
+   "quote": "lower performance of novice groups in both experiments emphasizes the need",
+   "page": 34,
+   "arm_id": "T16",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "label": "Higher Interaction Indicators",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "higher values on human-AI interaction indicators",
+   "sample": "participants using AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one",
-   "page": 12,
-   "outcome_id": "out_overall",
-   "measure": "Overall quality",
+   "quote": "overall quality... complemented by two specific dimensions",
+   "page": 6,
+   "outcome_id": "O_Qual",
+   "measure": "overall quality",
    "unit": "1 to 10 scale",
    "direction": "up",
-   "how_measured": "Evaluated by independent human raters",
+   "how_measured": "rated by human judges",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness, each rated on a scale from one to ten",
-   "check": "snapped"
+   "check": "fragments"
   },
   {
-   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one",
-   "page": 12,
-   "outcome_id": "out_novelty",
-   "measure": "Novelty",
+   "quote": "novelty, focusing on the generation of innovative ideas",
+   "page": 6,
+   "outcome_id": "O_Nov",
+   "measure": "novelty",
    "unit": "1 to 10 scale",
    "direction": "up",
-   "how_measured": "Evaluated by independent human raters",
+   "how_measured": "rated by human judges",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness, each rated on a scale from one to ten",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one",
-   "page": 12,
-   "outcome_id": "out_usefulness",
-   "measure": "Usefulness",
+   "quote": "usefulness, assessing the practicality and applicability of the solutions",
+   "page": 6,
+   "outcome_id": "O_Use",
+   "measure": "usefulness",
    "unit": "1 to 10 scale",
    "direction": "up",
-   "how_measured": "Evaluated by independent human raters",
+   "how_measured": "rated by human judges",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness, each rated on a scale from one to ten",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market",
+   "quote": "measured participants’ motivations to continue using AI",
    "page": 12,
-   "outcome_id": "out_continue",
-   "measure": "Motivation to continue using AI",
-   "unit": "scale",
+   "outcome_id": "O_Motiv",
+   "measure": "motivation to continue using AI",
+   "unit": "survey scale",
    "direction": "up",
-   "how_measured": "Self-reported survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "model_quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment, their perceived employability... and the perceived career threat",
-   "check": "snapped"
-  },
-  {
-   "quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market",
-   "page": 12,
-   "outcome_id": "out_creative_se",
-   "measure": "Creative self-efficacy",
-   "unit": "scale",
-   "direction": "up",
-   "how_measured": "Self-reported survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "model_quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment, their perceived employability... and the perceived career threat",
-   "check": "snapped"
-  },
-  {
-   "quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market",
-   "page": 12,
-   "outcome_id": "out_employable",
-   "measure": "Perceived employability",
-   "unit": "scale",
-   "direction": "up",
-   "how_measured": "Self-reported survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "model_quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment, their perceived employability... and the perceived career threat",
-   "check": "snapped"
-  },
-  {
-   "quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market",
-   "page": 12,
-   "outcome_id": "out_anxiety",
-   "measure": "Career anxiety",
-   "unit": "scale",
-   "direction": "down",
-   "how_measured": "Self-reported survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "model_quote": "We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment, their perceived employability... and the perceived career threat",
-   "check": "snapped"
-  },
-  {
-   "quote": "the perceived threat of AI potentially replacing human roles, and the level of fatigue experienced while performing tasks.",
-   "page": 18,
-   "outcome_id": "out_fatigue",
-   "measure": "Fatigue",
-   "unit": "scale",
-   "direction": "down",
-   "how_measured": "Self-reported survey",
+   "how_measured": "post-experiment survey",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -370,81 +661,125 @@
    "check": "page"
   },
   {
-   "quote": "interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
+   "quote": "creative self-efficacy in an AI-assisted environment",
+   "page": 12,
+   "outcome_id": "O_SelfEff",
+   "measure": "creative self-efficacy",
+   "unit": "survey scale",
+   "direction": "up",
+   "how_measured": "post-experiment survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived employability in a job market increasingly influenced by AI technology",
+   "page": 12,
+   "outcome_id": "O_Emp",
+   "measure": "perceived employability",
+   "unit": "survey scale",
+   "direction": "up",
+   "how_measured": "post-experiment survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived career threat of AI potentially replacing human roles.",
+   "page": 12,
+   "outcome_id": "O_Anx",
+   "measure": "career anxiety",
+   "unit": "survey scale",
+   "direction": "down",
+   "how_measured": "post-experiment survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "level of fatigue experienced while performing tasks.",
+   "page": 18,
+   "outcome_id": "O_Fatigue",
+   "measure": "fatigue",
+   "unit": "survey scale",
+   "direction": "down",
+   "how_measured": "post-experiment survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the number of interactive rounds",
    "page": 33,
-   "outcome_id": "out_rounds",
-   "measure": "Interactive rounds",
+   "outcome_id": "O_IntRnd",
+   "measure": "interactive rounds",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "Extracted from interaction logs",
+   "how_measured": "interaction logs",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "We measured various aspects of the interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
+   "quote": "total prompt length",
    "page": 33,
-   "outcome_id": "out_tot_prompt",
-   "measure": "Total prompt length",
-   "unit": "words or characters",
+   "outcome_id": "O_TotPrLen",
+   "measure": "total prompt length",
+   "unit": "characters or words",
    "direction": "neutral",
-   "how_measured": "Extracted from interaction logs",
+   "how_measured": "interaction logs",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "We measured various aspects of the interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
+   "quote": "the first prompt length",
    "page": 33,
-   "outcome_id": "out_first_prompt",
-   "measure": "First prompt length",
-   "unit": "words or characters",
+   "outcome_id": "O_FstPrLen",
+   "measure": "first prompt length",
+   "unit": "characters or words",
    "direction": "neutral",
-   "how_measured": "Extracted from interaction logs",
+   "how_measured": "interaction logs",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "We measured various aspects of the interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity (noted as JS divergence",
+   "quote": "question diversity (noted as JS divergence)",
    "page": 33,
-   "outcome_id": "out_js_div",
+   "outcome_id": "O_JSDiv",
    "measure": "JS divergence",
-   "unit": "index",
+   "unit": "divergence index",
    "direction": "neutral",
-   "how_measured": "Text analysis of interaction logs",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "model_quote": "We measured various aspects of the interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity (noted as JS divergence)",
-   "check": "snapped"
-  },
-  {
-   "quote": "Notably, we utilized the GPT4.0 API to re-assess and score the question diversity (noted as Question Diversity)",
-   "page": 33,
-   "outcome_id": "out_q_div",
-   "measure": "Question diversity",
-   "unit": "score",
-   "direction": "neutral",
-   "how_measured": "Scored by GPT4.0 API",
+   "how_measured": "text analysis of logs",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -454,13 +789,29 @@
    "check": "page"
   },
   {
-   "quote": "GPT4.0 API also scored the question depth and question clarity posed by individuals.",
+   "quote": "utilizing the GPT4.0 API to re-assess and score the question diversity",
    "page": 33,
-   "outcome_id": "out_q_depth",
-   "measure": "Question depth",
+   "outcome_id": "O_QDivGPT",
+   "measure": "Question Diversity",
    "unit": "score",
-   "direction": "neutral",
-   "how_measured": "Scored by GPT4.0 API",
+   "direction": "up",
+   "how_measured": "GPT-4.0 API rating",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "GPT4.0 API also scored the question depth",
+   "page": 33,
+   "outcome_id": "O_QDep",
+   "measure": "Question Depth",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "GPT-4.0 API rating",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -470,13 +821,13 @@
    "check": "page"
   },
   {
-   "quote": "GPT4.0 API also scored the question depth and question clarity posed by individuals.",
+   "quote": "question clarity posed by individuals.",
    "page": 33,
-   "outcome_id": "out_q_clarity",
-   "measure": "Question clarity",
+   "outcome_id": "O_QCla",
+   "measure": "Question Clarity",
    "unit": "score",
-   "direction": "neutral",
-   "how_measured": "Scored by GPT4.0 API",
+   "direction": "up",
+   "how_measured": "GPT-4.0 API rating",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -486,13 +837,13 @@
    "check": "page"
   },
   {
-   "quote": "Recognizing the importance of feedback in the interaction process, we captured the extent to which individuals sought feedback from AI",
+   "quote": "extent to which individuals sought feedback from AI",
    "page": 33,
-   "outcome_id": "out_feedback",
+   "outcome_id": "O_Fdbk",
    "measure": "Feedback",
-   "unit": "score or count",
-   "direction": "neutral",
-   "how_measured": "Extracted from interaction logs",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "interaction log rating",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -502,17 +853,17 @@
    "check": "page"
   },
   {
-   "quote": "Our meta-analysis aimed to estimate the consistency of task performance outcomes within HH, Cross, and AA contexts.",
+   "quote": "consistency of task performance outcomes within HH, Cross, and AA contexts.",
    "page": 26,
-   "outcome_id": "out_consistency",
-   "measure": "Performance consistency",
+   "outcome_id": "O_Corr",
+   "measure": "task performance consistency",
    "unit": "correlation coefficient",
-   "direction": "neutral",
-   "how_measured": "Meta-analysis of correlations across tasks",
+   "direction": "up",
+   "how_measured": "correlation across tasks",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
@@ -520,13 +871,284 @@
  ],
  "estimands": [
   {
-   "quote": "Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.",
-   "page": 21,
-   "estimand_id": "est_t2_overall",
-   "task_id": "T1",
+   "quote": "The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness compared to those who completed tasks independently.",
+   "page": 19,
+   "estimand_id": "E1",
+   "task_id": "T5",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 3.5 (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness compared to those who completed tasks independently.",
+   "page": 19,
+   "estimand_id": "E2",
+   "task_id": "T5",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_overall",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1",
+    "Figure 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "While ChatGPT4.0 showed a slight advantage over ChatGPT3.5, the difference in their impact on task performance was not as pronounced as expected",
+   "page": 19,
+   "estimand_id": "E3",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1",
+    "Figure 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness",
+   "page": 19,
+   "estimand_id": "E4",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Nov",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1",
+    "Figure 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on novelty, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness",
+   "page": 19,
+   "estimand_id": "E5",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Use",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1",
+    "Figure 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on usefulness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of these task-specific regressions indicate that AI’s influence on task performance is robust.",
+   "page": 21,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1"
+   ],
+   "statement": "In Cover letter (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of these task-specific regressions indicate that AI’s influence on task performance is robust.",
+   "page": 21,
+   "estimand_id": "E7",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1"
+   ],
+   "statement": "In New product name (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of these task-specific regressions indicate that AI’s influence on task performance is robust.",
+   "page": 21,
+   "estimand_id": "E8",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1"
+   ],
+   "statement": "In Team conflict resolution (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of these task-specific regressions indicate that AI’s influence on task performance is robust.",
+   "page": 21,
+   "estimand_id": "E9",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-1"
+   ],
+   "statement": "In Course curriculum (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the ChatGPT Only and ChatGPT+Training conditions outperformed those completing tasks independently",
+   "page": 20,
+   "estimand_id": "E10",
+   "task_id": "T8",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-2",
+    "Figure 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT Only (Experiment II) versus Human (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the ChatGPT Only and ChatGPT+Training conditions outperformed those completing tasks independently",
+   "page": 20,
+   "estimand_id": "E11",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-2",
+    "Figure 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus Human (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Notably, the ChatGPT+Training condition achieved the highest scores among the three conditions.",
+   "page": 20,
+   "estimand_id": "E12",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1-2",
+    "Figure 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "positive influence of AI on individual task performance is more pronounced at the 25th percentile.",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "25th percentile",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 25th percentile.",
+   "check": "page"
+  },
+  {
+   "quote": "As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.",
+   "page": 19,
+   "estimand_id": "E14",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "50th percentile",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 50th percentile.",
+   "check": "page"
+  },
+  {
+   "quote": "As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
+   "subgroup": "75th percentile",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 75th percentile.",
+   "check": "page"
+  },
+  {
+   "quote": "Model 2 indicates a significant enhancement in overall quality when AI is utilized",
+   "page": 21,
+   "estimand_id": "E16",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -534,17 +1156,17 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for full sample",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.",
+   "quote": "Additionally, AI tools positively influence both the novelty and usefulness aspects of task performance.",
    "page": 21,
-   "estimand_id": "est_t2_novelty",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E17",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
+   "outcome_id": "O_Nov",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -552,17 +1174,17 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for full sample",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on novelty, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.",
+   "quote": "Additionally, AI tools positively influence both the novelty and usefulness aspects of task performance.",
    "page": 21,
-   "estimand_id": "est_t2_usefulness",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E18",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
+   "outcome_id": "O_Use",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -570,693 +1192,308 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for full sample",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on usefulness, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance",
-   "page": 21,
-   "estimand_id": "est_t3_overall",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance",
-   "page": 21,
-   "estimand_id": "est_t3_novelty",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance",
-   "page": 21,
-   "estimand_id": "est_t3_usefulness",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "In line with the findings of Experiment I, AI demonstrates a positive influence on task performance",
-   "page": 23,
-   "estimand_id": "est_t4_ai_overall",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Figure 4"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Overall quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "In line with the findings of Experiment I, AI demonstrates a positive influence on task performance",
-   "page": 23,
-   "estimand_id": "est_t4_ai_novelty",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Figure 4"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "In line with the findings of Experiment I, AI demonstrates a positive influence on task performance",
-   "page": 23,
-   "estimand_id": "est_t4_ai_usefulness",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Figure 4"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "The introduction of Training into the analysis reveals a positive and significant effect on task performance.",
-   "page": 23,
-   "estimand_id": "est_t4_train_overall",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 4",
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The introduction of Training into the analysis reveals a positive and significant effect on task performance.",
-   "page": 23,
-   "estimand_id": "est_t4_train_novelty",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 4",
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The introduction of Training into the analysis reveals a positive and significant effect on task performance.",
-   "page": 23,
-   "estimand_id": "est_t4_train_usefulness",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 4",
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI",
-   "page": 24,
-   "estimand_id": "est_t5_ai40_overall",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Overall quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI",
-   "page": 24,
-   "estimand_id": "est_t5_ai40_novelty",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI",
-   "page": 24,
-   "estimand_id": "est_t5_ai40_usefulness",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Our meta-analysis aimed to estimate the consistency of task performance outcomes within HH, Cross, and AA contexts.",
-   "page": 26,
-   "estimand_id": "est_t6_consistency",
-   "task_id": "T1",
+   "quote": "Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall",
+   "page": 22,
+   "estimand_id": "E19",
+   "task_id": "T5",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_consistency",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05), Novelty",
+   "page": 22,
+   "estimand_id": "E20",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Nov",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on novelty, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05), Novelty (β = 0.355, p < .01), and Usefulness",
+   "page": 22,
+   "estimand_id": "E21",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Use",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on usefulness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In line with the findings of Experiment I, AI demonstrates a positive influence on task performance",
+   "page": 23,
+   "estimand_id": "E22",
+   "task_id": "T8",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The introduction of Training into the analysis reveals a positive and significant effect on task performance.",
+   "page": 23,
+   "estimand_id": "E23",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar patterns of impact are observed in the performance dimensions of Novelty",
+   "page": 23,
+   "estimand_id": "E24",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Nov",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar patterns of impact are observed in the performance dimensions of Novelty and Usefulness.",
+   "page": 23,
+   "estimand_id": "E25",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Use",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on usefulness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results reveal a positive impact of training on task performance while using AI.",
+   "page": 24,
+   "estimand_id": "E26",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "These findings are complemented by other significant predictors such as ChatGPT4.0",
+   "page": 24,
+   "estimand_id": "E27",
+   "task_id": "T8",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The AA condition showed a ρ of 0.299, indicating meaningful consistency shaped by AI",
+   "page": 27,
+   "estimand_id": "E28",
+   "task_id": "T5",
+   "arm_id": "T10",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_Corr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "vs_baseline",
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Performance consistency, for full sample",
-   "check": "page"
+   "statement": "In Pooled tasks (Experiment I), AI-AI (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
+   "quote": "Contrastingly, the Cross condition ρ of 0.073 points to a significant decline in consistency when alternating between AI-assisted and independent tasks",
+   "page": 27,
+   "estimand_id": "E29",
+   "task_id": "T5",
+   "arm_id": "T11",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_Corr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "vs_baseline",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Pooled tasks (Experiment I), Cross-context (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.",
    "page": 28,
-   "estimand_id": "est_t7_overall_edu",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E30",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "by Education",
+   "outcome_id": "O_Qual",
+   "subgroup": "1-unit increase in Education scale",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Education",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in Education scale.",
    "check": "page"
   },
   {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
+   "quote": "observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.",
    "page": 28,
-   "estimand_id": "est_t7_novelty_edu",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E31",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Education",
+   "outcome_id": "O_Qual",
+   "subgroup": "working professional vs student",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Education",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for working professional vs student.",
    "check": "page"
   },
   {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
+   "quote": "observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.",
    "page": 28,
-   "estimand_id": "est_t7_usefulness_edu",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E32",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Education",
+   "outcome_id": "O_Qual",
+   "subgroup": "1-unit increase in IQ score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Education",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in IQ score.",
    "check": "page"
   },
   {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
+   "quote": "The interaction between ChatGPT and AI Use Frequency demonstrated a marginally significant impact",
    "page": 28,
-   "estimand_id": "est_t7_overall_we",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "estimand_id": "E33",
+   "task_id": "T5",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "by Work Experience",
+   "outcome_id": "O_Qual",
+   "subgroup": "1-unit increase in AI Use Frequency scale",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Work Experience",
+   "statement": "In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale.",
    "check": "page"
   },
   {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_novelty_we",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Work Experience",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_usefulness_we",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Work Experience",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_overall_iq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_novelty_iq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_usefulness_iq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_overall_aiuse",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_novelty_aiuse",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables",
-   "page": 28,
-   "estimand_id": "est_t7_usefulness_aiuse",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 7"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_overall_edu",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_overall",
-   "subgroup": "by Education",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Education",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_novelty_edu",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Education",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Education",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_usefulness_edu",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Education",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Education",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_overall_we",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_overall",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Work Experience",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_novelty_we",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Work Experience",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_usefulness_we",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Work Experience",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_overall_iq",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_overall",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_novelty_iq",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_novelty",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_usefulness_iq",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by IQ",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_overall_aiuse",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_overall",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_novelty_aiuse",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_novelty",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern",
-   "page": 28,
-   "estimand_id": "est_t8_usefulness_aiuse",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 8"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by AI Use Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
+   "quote": "The interaction between these two showed negative coefficients across various dimensions",
    "page": 29,
-   "estimand_id": "est_t9_overall_edu",
-   "task_id": "T2",
+   "estimand_id": "E34",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Qual",
+   "subgroup": "1-unit increase in AI Use Frequency scale",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale.",
+   "check": "page"
+  },
+  {
+   "quote": "effects of training, when combined with education, work experience, and prior AI exposure, were not statistically significant.",
+   "page": 29,
+   "estimand_id": "E35",
+   "task_id": "T8",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "out_overall",
-   "subgroup": "by Education",
+   "outcome_id": "O_Qual",
+   "subgroup": "1-unit increase in Education scale",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -1264,18 +1501,18 @@
     "Table 9",
     "Table 10"
    ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Education",
-   "check": "fragments"
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for 1-unit increase in Education scale.",
+   "check": "page"
   },
   {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
+   "quote": "A significant interaction emerged with IQ. Specifically, the interaction between Training and IQ significantly affected task performance",
    "page": 29,
-   "estimand_id": "est_t9_novelty_edu",
-   "task_id": "T2",
+   "estimand_id": "E36",
+   "task_id": "T8",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Education",
+   "outcome_id": "O_Nov",
+   "subgroup": "1-unit increase in IQ score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -1283,207 +1520,17 @@
     "Table 9",
     "Table 10"
    ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Education",
-   "check": "fragments"
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for 1-unit increase in IQ score.",
+   "check": "page"
   },
   {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_usefulness_edu",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Education",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Education",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_overall_we",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_overall",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Work Experience",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_novelty_we",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_novelty",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Work Experience",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_usefulness_we",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by Work Experience",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Work Experience",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_overall_iq",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_overall",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by IQ",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_novelty_iq",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_novelty",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by IQ",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_usefulness_iq",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by IQ",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by IQ",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_overall_aiuse",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_overall",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by AI Use Frequency",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_novelty_aiuse",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_novelty",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by AI Use Frequency",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.",
-   "page": 29,
-   "estimand_id": "est_t9_usefulness_aiuse",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_usefulness",
-   "subgroup": "by AI Use Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 9",
-    "Table 10"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by AI Use Frequency",
-   "check": "fragments"
-  },
-  {
-   "quote": "Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI",
+   "quote": "did not significantly affect the motivation to continue using AI, self-efficacy in creative performance, or perceived employability",
    "page": 31,
-   "estimand_id": "est_t11_ai_continue",
-   "task_id": "T2",
-   "arm_id": "C4",
+   "estimand_id": "E37",
+   "task_id": "T9",
+   "arm_id": "T4",
    "vs_arm_id": "C3",
-   "outcome_id": "out_continue",
+   "outcome_id": "O_Motiv",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1491,17 +1538,17 @@
    "exhibits": [
     "Table 11"
    ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Motivation to continue using AI, for full sample",
+   "statement": "In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on motivation to continue using AI, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI",
+   "quote": "employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks",
    "page": 31,
-   "estimand_id": "est_t11_ai_creativese",
-   "task_id": "T2",
-   "arm_id": "C4",
+   "estimand_id": "E38",
+   "task_id": "T9",
+   "arm_id": "T4",
    "vs_arm_id": "C3",
-   "outcome_id": "out_creative_se",
+   "outcome_id": "O_Fatigue",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1509,611 +1556,180 @@
    "exhibits": [
     "Table 11"
    ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Creative self-efficacy, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_ai_employable",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_employable",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Perceived employability, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_ai_anxiety",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_anxiety",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Career anxiety, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "However, employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks",
-   "page": 31,
-   "estimand_id": "est_t11_ai_fatigue",
-   "task_id": "T2",
-   "arm_id": "C4",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_fatigue",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 11"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Fatigue, for full sample",
+   "statement": "In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on fatigue, for full sample.",
    "check": "page"
   },
   {
    "quote": "Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI",
    "page": 31,
-   "estimand_id": "est_t11_train_continue",
-   "task_id": "T2",
+   "estimand_id": "E39",
+   "task_id": "T9",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "out_continue",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 11",
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Motivation to continue using AI, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_train_creativese",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_creative_se",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 11",
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Creative self-efficacy, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_train_employable",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_employable",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 11",
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Perceived employability, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_train_anxiety",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_anxiety",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 11",
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Career anxiety, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI",
-   "page": 31,
-   "estimand_id": "est_t11_train_fatigue",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_fatigue",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 11",
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Fatigue, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0",
-   "page": 32,
-   "estimand_id": "est_t12_ai40_continue",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_continue",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Motivation to continue using AI, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0",
-   "page": 32,
-   "estimand_id": "est_t12_ai40_creativese",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_creative_se",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Creative self-efficacy, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0",
-   "page": 32,
-   "estimand_id": "est_t12_ai40_employable",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_employable",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Perceived employability, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0",
-   "page": 32,
-   "estimand_id": "est_t12_ai40_anxiety",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_anxiety",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Career anxiety, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0",
-   "page": 32,
-   "estimand_id": "est_t12_ai40_fatigue",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C5",
-   "outcome_id": "out_fatigue",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 12"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Fatigue, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_rounds",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_rounds",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Interactive rounds, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_tot_prompt",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_tot_prompt",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Total prompt length, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_first_prompt",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_first_prompt",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on First prompt length, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_js_div",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_js_div",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on JS divergence, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_q_div",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_q_div",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question diversity, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_q_depth",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_q_depth",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question depth, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_q_clarity",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_q_clarity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question clarity, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)",
-   "page": 34,
-   "estimand_id": "est_t14_feedback",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "out_feedback",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": "training_vs_no_training",
-   "exhibits": [
-    "Table 14"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Feedback, for full sample",
-   "check": "fragments",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_40_overall",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Overall quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_40_novelty",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_40_usefulness",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_35_overall",
-   "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_overall",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Overall quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_35_novelty",
-   "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_novelty",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools",
-   "page": 19,
-   "estimand_id": "est_fig3_35_usefulness",
-   "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
-   "page": 30,
-   "estimand_id": "est_fig6_humanfirst_overall",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C6",
-   "outcome_id": "out_overall",
+   "outcome_id": "O_Motiv",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 11",
+    "Table 12"
    ],
-   "statement": "In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample",
+   "statement": "In Post-experiment survey (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on motivation to continue using AI, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
-   "page": 30,
-   "estimand_id": "est_fig6_humanfirst_novelty",
-   "task_id": "T2",
+   "quote": "The results highlighted that the use of a more advanced AI model positively influenced participants’ motivation to continue using AI",
+   "page": 32,
+   "estimand_id": "E40",
+   "task_id": "T9",
    "arm_id": "T5",
-   "vs_arm_id": "C6",
-   "outcome_id": "out_novelty",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_Motiv",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 12"
    ],
-   "statement": "In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample",
+   "statement": "In Post-experiment survey (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on motivation to continue using AI, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
-   "page": 30,
-   "estimand_id": "est_fig6_humanfirst_usefulness",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C6",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
-   "page": 30,
-   "estimand_id": "est_fig6_aifirst_overall",
-   "task_id": "T2",
+   "quote": "regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.",
+   "page": 34,
+   "estimand_id": "E41",
+   "task_id": "T5",
    "arm_id": "T6",
    "vs_arm_id": "C6",
-   "outcome_id": "out_overall",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 13-1"
    ],
-   "statement": "In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample",
+   "statement": "In Pooled tasks (Experiment I), Type 1 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
-   "page": 30,
-   "estimand_id": "est_fig6_aifirst_novelty",
-   "task_id": "T2",
-   "arm_id": "T6",
+   "quote": "regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.",
+   "page": 34,
+   "estimand_id": "E42",
+   "task_id": "T5",
+   "arm_id": "T7",
    "vs_arm_id": "C6",
-   "outcome_id": "out_novelty",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13-1"
+   ],
+   "statement": "In Pooled tasks (Experiment I), Type 2 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.",
+   "page": 34,
+   "estimand_id": "E43",
+   "task_id": "T8",
+   "arm_id": "T8",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13-2"
+   ],
+   "statement": "In Pooled tasks (Experiment II), Type 1 (Experiment II) versus Type 3 (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the ChatGPT+Training condition outperformed those in the ChatGPT Only condition across almost all interaction indicators",
+   "page": 35,
+   "estimand_id": "E44",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_IntRnd",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 14"
    ],
-   "statement": "In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample",
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on interactive rounds, for full sample.",
    "check": "page"
   },
   {
-   "quote": "As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.",
+   "quote": "participants in the ChatGPT+Training condition outperformed those in the ChatGPT Only condition across almost all interaction indicators",
+   "page": 35,
+   "estimand_id": "E45",
+   "task_id": "T8",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_TotPrLen",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on total prompt length, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "results suggest that the optimal utilization rate for maximizing task performance lies approximately within the 70-80% range.",
+   "page": 35,
+   "estimand_id": "E46",
+   "task_id": "T5",
+   "arm_id": "T12",
+   "vs_arm_id": "C9",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15-1"
+   ],
+   "statement": "In Pooled tasks (Experiment I), Higher Utilization (Experiment I) versus Lower Utilization (Experiment I) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "results suggest that the optimal utilization rate for maximizing task performance lies approximately within the 70-80% range.",
+   "page": 35,
+   "estimand_id": "E47",
+   "task_id": "T8",
+   "arm_id": "T13",
+   "vs_arm_id": "C10",
+   "outcome_id": "O_Qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15-2"
+   ],
+   "statement": "In Pooled tasks (Experiment II), Higher Utilization (Experiment II) versus Lower Utilization (Experiment II) on overall quality, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "did not yield statistically significant disparities in task outcomes.",
    "page": 30,
-   "estimand_id": "est_fig6_aifirst_usefulness",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "C6",
-   "outcome_id": "out_usefulness",
+   "estimand_id": "E48",
+   "task_id": "T8",
+   "arm_id": "T14",
+   "vs_arm_id": "C11",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -2121,62 +1737,138 @@
    "exhibits": [
     "Figure 6"
    ],
-   "statement": "In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample",
+   "statement": "In Pooled tasks (Experiment II), Human-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.",
-   "page": 20,
-   "estimand_id": "est_fig4_train_overall",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_overall",
+   "quote": "did not yield statistically significant disparities in task outcomes.",
+   "page": 30,
+   "estimand_id": "E49",
+   "task_id": "T8",
+   "arm_id": "T15",
+   "vs_arm_id": "C11",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 4"
+    "Figure 6"
    ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Overall quality, for full sample",
+   "statement": "In Pooled tasks (Experiment II), AI-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.",
-   "page": 20,
-   "estimand_id": "est_fig4_train_novelty",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_novelty",
+   "quote": "all significantly and positively predicted task performance",
+   "page": 33,
+   "estimand_id": "E50",
+   "task_id": "T8",
+   "arm_id": "T16",
+   "vs_arm_id": "C12",
+   "outcome_id": "O_Qual",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 4"
+    "Figure 7"
    ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.",
-   "page": 20,
-   "estimand_id": "est_fig4_train_usefulness",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "out_usefulness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Usefulness, for full sample",
+   "statement": "In Pooled tasks (Experiment II), Higher Interaction Indicators versus Lower Interaction Indicators on overall quality, for full sample.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "positive influence of AI on individual task performance is more pronounced at the 25th percentile.",
+   "page": 19,
+   "label": "25th percentile",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "individuals at the 25th percentile of task performance",
+   "ordered_by": "performance percentile",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.",
+   "page": 19,
+   "label": "50th percentile",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "individuals at the 50th percentile of task performance",
+   "ordered_by": "performance percentile",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.",
+   "page": 19,
+   "label": "75th percentile",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "individuals at the 75th percentile of task performance",
+   "ordered_by": "performance percentile",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "limited evidence contingent effect associated with common human capital",
+   "page": 28,
+   "label": "1-unit increase in Education scale",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "interaction term for education level",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "limited evidence contingent effect associated with common human capital",
+   "page": 28,
+   "label": "working professional vs student",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "interaction term for work experience",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "limited evidence contingent effect associated with common human capital",
+   "page": 28,
+   "label": "1-unit increase in IQ score",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "interaction term for IQ",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between ChatGPT and AI Use Frequency demonstrated a marginally significant impact",
+   "page": 28,
+   "label": "1-unit increase in AI Use Frequency scale",
+   "task_ids": [
+    "T5",
+    "T8"
+   ],
+   "definition": "interaction term for AI use frequency",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

@@ -1,46 +1,46 @@
 {
  "record_id": "46a3e819c691",
  "model": "gemini-3.1-pro-preview",
- "at": "2026-11-20T04:25:03",
+ "at": "2026-11-30T23:30:31",
  "usage": {
-  "input_tokens": 14307,
-  "output_tokens": 936,
-  "thinking_tokens": 8277
+  "input_tokens": 21344,
+  "output_tokens": 1451,
+  "thinking_tokens": 12182
  },
- "cost": 0.13917,
+ "cost": 0.206284,
  "tasks": [
   {
    "task_id": "T1",
-   "name": "Non-Ophthalmology Provider Survey",
+   "name": "Non-ophthalmology providers survey",
    "gwas": [
-    {
-     "gwa_id": "4.A.1.a.1",
-     "gwa_title": "Getting Information",
-     "why": "Participants read standard ophthalmology notes and AI-generated plain language summaries to obtain clinical information."
-    },
     {
      "gwa_id": "4.A.2.a.1",
      "gwa_title": "Judging the Qualities of Objects, Services, or People",
-     "why": "Participants complete a survey assessing their satisfaction and confidence, effectively judging the quality and usefulness of the clinical notes and summaries."
+     "why": "The providers assessed the quality and utility of the clinical notes by completing a survey measuring their comprehension and satisfaction."
     }
    ],
    "iwas": [
     {
-     "iwa_id": "4.A.1.a.1.I02",
-     "iwa_title": "Read documents or materials to inform work processes.",
-     "gwa_id": "4.A.1.a.1",
-     "why": "Providers read patients' clinical notes to complete the subsequent survey assessing their comprehension."
+     "iwa_id": "4.A.2.a.1.I07",
+     "iwa_title": "Evaluate the characteristics, usefulness, or performance of products or technologies.",
+     "gwa_id": "4.A.2.a.1",
+     "why": "Providers complete a survey to evaluate their comprehension and satisfaction with the provided clinical notes, assessing the usefulness of this information."
     }
    ]
   },
   {
    "task_id": "T2",
-   "name": "Semantic and Lexical Evaluation",
+   "name": "Ophthalmologists evaluation",
    "gwas": [
     {
      "gwa_id": "4.A.2.a.2",
      "gwa_title": "Processing Information",
-     "why": "The task involves processing text data to calculate and tabulate computational language metrics, such as semantic similarity and readability."
+     "why": "The ophthalmologists verify the information in the AI's generated clinical note summaries against the true findings to identify any missing or incorrect facts."
+    },
+    {
+     "gwa_id": "4.A.2.a.1",
+     "gwa_title": "Judging the Qualities of Objects, Services, or People",
+     "why": "The task requires providing subjective survey feedback to evaluate the accuracy, safety, and time burden of the summaries, which involves assessing their quality."
     }
    ],
    "iwas": [
@@ -48,7 +48,32 @@
      "iwa_id": "4.A.2.a.2.I01",
      "iwa_title": "Evaluate the quality or accuracy of data.",
      "gwa_id": "4.A.2.a.2",
-     "why": "The task involves evaluating linguistic characteristics, semantic similarity, and readability of generated summaries, which constitutes evaluating the quality of data."
+     "why": "Ophthalmologists identified missing or incorrect facts in the generated plain language summaries compared to the original clinical notes."
+    },
+    {
+     "iwa_id": "4.A.2.a.1.I07",
+     "iwa_title": "Evaluate the characteristics, usefulness, or performance of products or technologies.",
+     "gwa_id": "4.A.2.a.1",
+     "why": "Ophthalmologists evaluated the performance and usefulness of the AI-generated summaries by providing survey feedback on their safety and time burden."
+    }
+   ]
+  },
+  {
+   "task_id": "T3",
+   "name": "Automated metrics evaluation",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.a.2",
+     "gwa_title": "Processing Information",
+     "why": "Running automated scripts to calculate evaluation metrics over textual data involves compiling and calculating data."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.a.2.I01",
+     "iwa_title": "Evaluate the quality or accuracy of data.",
+     "gwa_id": "4.A.2.a.2",
+     "why": "The task involves evaluating the semantic and linguistic quality of the texts."
     }
    ]
   }
