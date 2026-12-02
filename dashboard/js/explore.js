@@ -4,6 +4,10 @@
 // checks that answer. The page draws what comes back and computes nothing: the answer with its marks, the figure or table
 // (charts/query.js), the papers and the passages behind it, and the query itself. None of the dashboard's other figures is
 // used here.
+// A conversation (the user, 2 Dec 2026): every question and its answer stay on the page as a turn of a thread, the box
+// moves below them, and a follow-up ("and for experts only?") is sent with the last four turns (question, selection, query,
+// answer text), from which the service's planner works out what it refers to. The service keeps no conversation: the page
+// holds it, and a reload or "Start a new conversation" ends it.
 import { esc } from "../lib/metalens-dash.js";
 import { drawQuery, savePng } from "./charts/query.js";
 import { showWaiting } from "./explore/wait.js";
@@ -22,9 +26,11 @@ async function main() {
   // service refuses a local page's origin
   const q = new URLSearchParams(location.search).get("api"), local = LOCAL.test(location.hostname);
   const api = q && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : local ? "http://127.0.0.1:8787" : cfg.explore_api || null;   // the deployed service answers the live site only
-  const msg = $("#ex-msg"), answer = $("#ex-answer"), fig = $("#ex-figure"), evid = $("#ex-evidence"), how = $("#ex-how"), go = $("#ask-go"), box = $("#q");
+  const msg = $("#ex-msg"), thread = $("#ex-thread"), go = $("#ask-go"), box = $("#q"), fresh = $("#ask-new");
   const say = (html, kind = "note") => { msg.hidden = !html; msg.className = kind; msg.innerHTML = html || ""; };
-  const clear = () => { for (const el of [answer, fig, evid, how]) { el.hidden = true; } };
+  // the conversation: what each finished turn was (sent with a follow-up), and a random number that ties its questions together in the log
+  const newId = () => { try { return [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, "0")).join(""); } catch (e) { return ""; } };
+  let turns = [], threadId = newId();
   let meta = null, pages = new Set();
   if (api) meta = await fetch(`${api}/meta`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try { const pr = await fetch(new URL("../papers/pages.json", import.meta.url), { cache: "no-cache" }); if (pr.ok) { const j = await pr.json(); pages = new Set(Array.isArray(j) ? j : Object.keys(j)); } } catch (e) { /* no study pages */ }
@@ -35,6 +41,11 @@ async function main() {
   const ex = $("#ex-examples .controls");
   ex.innerHTML = EXAMPLES.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("");
   ex.querySelectorAll("button").forEach((b) => { b.disabled = !meta; b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }); });
+  // before the first question the examples stand above the box; in a conversation the box asks for a follow-up
+  const mode = () => { const on = turns.length > 0; $("#ex-examples").hidden = on || thread.childElementCount > 0; fresh.hidden = !on;
+    $("#ask-lab").textContent = on ? "Ask a follow-up" : "Or ask your own"; box.placeholder = on ? "And for experts only?" : "Does the AI save more time for novices than for experts?"; };
+  const chips = (host) => host.querySelectorAll("button.seg").forEach((b) => b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }));
+  fresh.addEventListener("click", () => { if (busy) return; turns = []; threadId = newId(); thread.innerHTML = ""; box.value = ""; say(""); mode(); $("#explore").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus({ preventScroll: true }); });
 
   // the bot check, where the service asks for one (Cloudflare Turnstile; the site key is public)
   let token = () => Promise.resolve(null);
@@ -48,7 +59,11 @@ async function main() {
   async function ask(question) {
     question = question.replace(/\s+/g, " ").trim();
     if (!meta || busy || question.length < 3) return null;
-    busy = true; go.disabled = box.disabled = true; ex.querySelectorAll("button").forEach((b) => { b.disabled = true; }); clear(); say("");
+    busy = true; go.disabled = box.disabled = fresh.disabled = true; ex.querySelectorAll("button").forEach((b) => { b.disabled = true; }); say("");
+    thread.querySelectorAll(".ex-next").forEach((n) => n.remove());      // the suggestions under the turn before belonged to that turn
+    const turn = document.createElement("article"); turn.className = "turn";
+    turn.innerHTML = `<h2 class="turn-q"><span class="turn-n">${turns.length ? "Follow-up" : "Question"}</span>${esc(question)}</h2>`;
+    thread.appendChild(turn); mode(); turn.scrollIntoView({ behavior: "smooth", block: "start" });
     // the bot check comes first: most visitors pass it unseen within a second; when Cloudflare shows its box under the question,
     // the page says so and waits for the tick before it shows the waiting sign (2 Dec 2026)
     const slow = setTimeout(() => say("Checking that a person is asking. If a box appears under the question, please tick it."), 1200);
@@ -56,21 +71,31 @@ async function main() {
     const done = showWaiting($("#ex-wait"));                         // the small wheel and "Working on your query", with a game to pass the ten seconds
     let data = null;
     try {
-      const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: passed }) });
+      const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: passed, thread: threadId, history: turns.slice(-4) }) });
       data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.error || `the service answered ${r.status}`);
-      if (!data.answerable) {
-        say(esc(data.cannot || "The data cannot answer this question.") + ((data.try_instead || []).length ? " Try instead: " + data.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : ""));
-        msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }));
-      } else { done(); render(data); }
       done();
-    } catch (e) { done(); say(`No answer: ${esc(e.message)}.`, "err"); data = null; }
-    busy = false; go.disabled = box.disabled = false; ex.querySelectorAll("button").forEach((b) => { b.disabled = false; });
+      if (!data.answerable) {                                           // the data cannot answer it: said in the thread, with two questions they can
+        const cannot = data.cannot || "The data cannot answer this question.";
+        turn.insertAdjacentHTML("beforeend", `<p class="note turn-cannot">${esc(cannot)}</p>` + ((data.try_instead || []).length
+          ? `<div class="ex-try ex-next"><span class="ctllab">Try instead</span><div class="controls">${data.try_instead.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("")}</div></div>` : ""));
+        chips(turn); turns.push({ question, cannot });
+      } else {
+        render(data, turn);
+        turns.push({ question, standalone: data.understood || question, where: data.where, sql: data.sql, answer: data.answer ? data.answer.sentences.map((x) => x.text).join(" ") : "" });
+      }
+      box.value = "";
+    } catch (e) { done(); turn.remove(); say(`No answer: ${esc(e.message)}.`, "err"); data = null; }   // the question stays in the box, to ask again
+    busy = false; go.disabled = box.disabled = fresh.disabled = false; ex.querySelectorAll("button").forEach((b) => { b.disabled = false; }); mode();
     return data;
   }
   $("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask(box.value); });
 
-  function render(d) {
+  function render(d, turn) {
+    const part = (tag, cls) => { const e = document.createElement(tag); e.className = cls; turn.appendChild(e); return e; };
+    if (d.understood) part("p", "meta turn-understood").textContent = `Understood as: ${d.understood}`;     // a follow-up, as the planner restated it
+    const answer = part("div", "synth ex-answer"), fig = part("div", "card ex-figure"), evid = part("details", "about ex-fold ex-evidence"), how = part("details", "about ex-fold ex-how");
+    how.innerHTML = `<summary>How this was computed</summary><div class="how-body"></div>`;
     // 1 · the answer: the model's sentences, each with what it cites; a sentence a check did not confirm is marked with the reason
     const studyOf = new Map(d.evidence.map((s) => [s.rid, s.study]));
     const chip = (id) => { const rid = id.split(":")[0]; if (id === "result" || !studyOf.has(rid)) return ""; return `<button type="button" class="cite${id.includes(":") ? " est" : ""}" data-rid="${esc(rid)}">${esc(studyOf.get(rid))}</button>`; };
@@ -82,11 +107,9 @@ async function main() {
         + (t.grounded == null ? `; the grounding check did not run (${esc(t.grounding)})` : `; Google's grounding check supports ${t.grounded} of ${t.sentences} sentences`)
         + (t.flagged ? `. <b>${t.flagged} sentence${t.flagged === 1 ? "" : "s"} not confirmed</b>, marked above.` : ". Nothing is marked.") + `</p>`;
     } else answer.innerHTML = `<p class="kicker">Answer</p><p class="status">No answer was written; the result below stands on its own.</p>`;
-    answer.hidden = false;
     answer.querySelectorAll("button.cite").forEach((b) => b.addEventListener("click", () => showEvidence(new Set([b.dataset.rid]), studyOf.get(b.dataset.rid))));
 
     // 2 · the figure or table, drawn from the result; a mark lists the estimates behind its row
-    fig.hidden = false;
     const xi = d.columns.findIndex((c) => c.name === d.chart.x), si = d.columns.findIndex((c) => c.name === d.chart.series);
     drawQuery(fig, d, (k) => { const ids = (d.row_evidence || [])[k] || []; if (!ids.length) return;
       showEvidence(new Set(ids.map((x) => x.split(":")[0])), [xi >= 0 ? plain(d.display[k][xi]) : "", si >= 0 ? plain(d.display[k][si]) : ""].filter(Boolean).join(" · "), new Set(ids)); });
@@ -109,30 +132,34 @@ async function main() {
       + (e.passages || []).map((q) => `<blockquote>“${esc(q.text)}${q.text && q.text.length >= 200 ? "…" : ""}”<cite>${esc([q.source, q.page != null ? `p. ${q.page}` : ""].filter(Boolean).join(", "))}</cite></blockquote>`).join("") + `</li>`;
     function showEvidence(rids, label, ids) {
       const list = d.evidence.filter((s) => !rids || rids.has(s.rid)), nEst = d3sum(list, (s) => s.n);
-      evid.hidden = false;
       evid.innerHTML = `<summary>Papers and evidence: ${list.length} stud${list.length === 1 ? "y" : "ies"}, ${nEst.toLocaleString("en")} estimate${nEst === 1 ? "" : "s"}${label ? ` behind “${esc(label)}”` : " behind this result"}</summary>`
-        + (rids ? `<p class="meta"><button type="button" class="seg" id="ev-all">Show all ${d.evidence.length} studies</button></p>` : "")
+        + (rids ? `<p class="meta"><button type="button" class="seg ev-all">Show all ${d.evidence.length} studies</button></p>` : "")
         + `<ul class="ev-studies">` + list.map((s) => {
           const shown = ids ? s.estimates.filter((e) => ids.has(e.est_id)) : s.estimates, es = shown.length ? shown : s.estimates;
           return `<li><details${rids && list.length <= 3 ? " open" : ""}><summary><b>${esc(s.study)}</b>${s.venue ? ` · ${esc(s.venue)}` : ""} · ${s.n} estimate${s.n === 1 ? "" : "s"}</summary>`
             + `<p class="ev-title">${esc(s.title || "")} ${pages.has(s.rid) ? `<a href="papers/${esc(s.rid)}.html">the study's page</a>` : ""}${s.doi ? ` · <a href="https://doi.org/${esc(String(s.doi).replace(/^https?:\/\/doi\.org\//, ""))}" rel="noopener">DOI</a>` : ""}</p>`
             + `<ul class="ev-est">${es.map(estLine).join("")}</ul>` + (s.n > es.length ? `<p class="meta">${s.n - es.length} more estimate${s.n - es.length === 1 ? "" : "s"} of this study are in the selection; the study's page has them all.</p>` : "") + `</details></li>`;
         }).join("") + `</ul><p class="meta">Passages are cut to 200 characters (publishers' text-mining terms).</p>`;
-      const all = evid.querySelector("#ev-all"); if (all) all.addEventListener("click", () => { showEvidence(null); evid.open = true; });
+      const all = evid.querySelector(".ev-all"); if (all) all.addEventListener("click", () => { showEvidence(null); evid.open = true; });
       if (rids) { evid.open = true; evid.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     }
     const d3sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
     evid.open = false; showEvidence(null);
 
     // 4 · how it was computed: the query itself
-    how.hidden = false;
     how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p><p class="meta">The selection (which estimates):</p><pre class="req">${esc(d.where || "")}</pre>`
       + `<p class="meta">The query, as the service ran it (DuckDB):</p><pre class="req">${esc(d.sql || "")}</pre>`
       + `<p class="meta">Run on release ${esc(d.meta.release)} in ${esc(String(d.meta.seconds))} seconds. A language model (${esc(d.meta.model)}) wrote the query; the service allows one read-only query over the review's tables and nothing else. `
       + `<code>sel</code> is the selection; <code>sel_units</code> counts it once per study and task type.</p>`;
-    answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // 5 · what to ask next: the planner's two suggestions, under the newest turn only
+    if ((d.follow_ups || []).length) {
+      part("div", "ex-try ex-next").innerHTML = `<span class="ctllab">Ask next</span><div class="controls">${d.follow_ups.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("")}</div>`;
+      chips(turn.querySelector(".ex-next"));
+    }
+    turn.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  window.__explore = { ask, api, meta };
+  mode();
+  window.__explore = { ask, api, meta, turns: () => turns };
 }
 
 main().catch((e) => { console.error(e); const m = document.querySelector("#ex-msg"); if (m) { m.hidden = false; m.className = "err"; m.textContent = `The page could not start: ${e.message}`; } });

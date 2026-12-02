@@ -13,16 +13,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MODEL = os.environ.get("EXPLORE_MODEL", "gemini-4-hydrogen")    # answers in seconds; gemini-3.8-flash took 17 to 95 s on 1 Dec 2026
 PRICE = {"gemini-4-hydrogen": (1.5, 7.5), "gemini-3.1-pro-preview": (2.0, 12.0), "gemini-3.8-flash": (0.75, 3.75)}   # $ per million tokens in, out
-PLAN = {"version": "plan_sql_v1", "max_tokens": 4000, "thinking": 1024}
+PLAN = {"version": "plan_sql_v2", "max_tokens": 4000, "thinking": 1024}   # v2 (2 Dec 2026): follow-up questions; v1 stays in prompts/ as the record of the first version
 WRITE = {"version": "write_sql_v1", "max_tokens": 4000, "thinking": 1024}
 STR = {"type": "string"}
 PLAN_SCHEMA = {"type": "object", "properties": {
     "answerable": {"type": "boolean"}, "cannot": STR, "try_instead": {"type": "array", "items": STR},
-    "where": STR, "sql": STR, "explanation": STR,
+    "standalone": STR, "where": STR, "sql": STR, "explanation": STR,
     "chart": {"type": "object", "properties": {"type": {"type": "string", "enum": ["bar", "dots", "line", "table"]}, "x": STR, "y": STR, "series": STR,
                                                "y_format": {"type": "string", "enum": ["percent", "share", "count", "number"]}, "title": STR, "x_label": STR, "y_label": STR},
-              "required": ["type", "x", "y", "series", "y_format", "title", "x_label", "y_label"]}},
-    "required": ["answerable"]}
+              "required": ["type", "x", "y", "series", "y_format", "title", "x_label", "y_label"]},
+    "follow_ups": {"type": "array", "items": STR}},
+    "required": ["answerable"]}       # the properties stand in the order an answer is written in (the prompt's examples keep it): the model writes them in this order and cannot return to one it passed over
 WRITE_SCHEMA = {"type": "object", "properties": {"sentences": {"type": "array", "items": {"type": "object", "properties": {
     "text": STR, "cites": {"type": "array", "items": STR}, "numbers": {"type": "array", "items": STR}, "kind": {"type": "string", "enum": ["aggregate", "study", "caveat"]}},
     "required": ["text", "cites", "numbers", "kind"]}}}, "required": ["sentences"]}

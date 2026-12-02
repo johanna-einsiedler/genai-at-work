@@ -679,11 +679,23 @@ svg.game .over-sub { font: 12.5px var(--sans); fill: var(--muted); }
 .ex-save { margin: 10px 0 2px; }
 p.note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 p.note .seg.try { margin: 4px 4px 0 0; }
-#ex-answer { margin-top: 4px; }
-#ex-answer .s.unconfirmed { background: var(--cream); box-shadow: 0 0 0 2px var(--cream); border-radius: 3px; }
-#ex-answer .flag { font: 12px/1.4 var(--sans); color: var(--text-secondary); border-left: 2px solid var(--stroke); padding-left: 6px; margin-left: 2px; }
-#ex-answer button.cite { cursor: pointer; }
+.ex-answer { margin-top: 4px; }
+.ex-answer .s.unconfirmed { background: var(--cream); box-shadow: 0 0 0 2px var(--cream); border-radius: 3px; }
+.ex-answer .flag { font: 12px/1.4 var(--sans); color: var(--text-secondary); border-left: 2px solid var(--stroke); padding-left: 6px; margin-left: 2px; }
+.ex-answer button.cite { cursor: pointer; }
 .ml-tip.q-tip .ml-k { opacity: .75; }
+/* the conversation: one turn per question, the newest last, the box below them (js/explore.js) */
+.turn { margin: 0 0 30px; padding-top: 4px; scroll-margin-top: 14px; }
+.turn + .turn { border-top: 1px solid var(--line); padding-top: 22px; }
+.turn-q { font: 500 27px/1.25 var(--serif); color: var(--ink); margin: 0 0 14px; max-width: 30ch; text-wrap: balance; }
+.turn-n { display: block; font: 12px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.turn-understood { margin: -6px 0 14px; }
+.turn-cannot { margin: 0 0 12px; }
+.ex-next { margin: 18px 0 0; }
+.ex-figure { margin-bottom: 0; }
+.askhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+.askhead .seg { margin-bottom: 10px; }
+@media (max-width: 560px) { .turn-q { font-size: 23px; } }
 .ex-fold { margin-top: 14px; max-width: none; }
 .ex-fold pre.req { font: 12px/1.45 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; max-width: 100%; white-space: pre-wrap; }
 .ev-studies { list-style: none; margin: 8px 0 0; padding: 0; }
