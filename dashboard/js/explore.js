@@ -17,9 +17,10 @@ const pctText = (v) => (v == null ? "" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 10
 
 async function main() {
   const cfg = await fetch(new URL("../data/config.json", import.meta.url), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
-  // where the service is: data/config.json explore_api; a page served locally may name a local one with ?api=
-  const q = new URLSearchParams(location.search).get("api");
-  const api = q && LOCAL.test(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : cfg.explore_api || null;
+  // where the service is: data/config.json explore_api. A page served locally takes the local service (explore_service/app.py on
+  // port 8787) unless ?api= names another local one, so that the box also works after a click through the navigation
+  const q = new URLSearchParams(location.search).get("api"), local = LOCAL.test(location.hostname);
+  const api = q && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : cfg.explore_api || (local ? "http://127.0.0.1:8787" : null);
   const msg = $("#ex-msg"), answer = $("#ex-answer"), fig = $("#ex-figure"), evid = $("#ex-evidence"), how = $("#ex-how"), go = $("#ask-go"), box = $("#q");
   const say = (html, kind = "note") => { msg.hidden = !html; msg.className = kind; msg.innerHTML = html || ""; };
   const clear = () => { for (const el of [answer, fig, evid, how]) { el.hidden = true; } };
