@@ -653,18 +653,28 @@ main > section[id] { scroll-margin-top: 14px; }
 .wait-text .dots i { font-style: normal; animation: blink 1.4s infinite both; }
 .wait-text .dots i:nth-child(2) { animation-delay: .2s; } .wait-text .dots i:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%, 80%, 100% { opacity: .15; } 40% { opacity: 1; } }
-.wait-game { margin-top: 10px; max-width: 560px; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 10px 2px; cursor: pointer; user-select: none; touch-action: manipulation; }
+.wait-game { position: relative; margin-top: 10px; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 10px 2px; cursor: pointer; user-select: none; touch-action: manipulation; }   /* as wide as the question box */
 .wait-game:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
 .wait-game.on { border-style: solid; }
-.wait-hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+.wait-hint { position: absolute; top: 8px; left: 12px; right: 12px; font-size: 12.5px; color: var(--muted); margin: 0; }   /* over the field's sky, so the box is no taller than the field */
 .wait-game.on .wait-hint { visibility: hidden; }
 .wait-game kbd { font: 11.5px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
-svg.game { display: block; width: 100%; height: auto; }
-svg.game .ground { stroke: var(--stroke); stroke-width: 1; stroke-dasharray: 10 4 2 4; }
-svg.game .stack rect { fill: var(--blue); stroke: var(--stroke); stroke-width: 1; }
-svg.game .me .ring { fill: var(--paper); stroke: var(--stroke); stroke-width: 1.4; } svg.game .me .core { fill: var(--ink); }
-svg.game .me.hit .ring { fill: var(--pink); }
+svg.game { display: block; width: 100%; height: 118px; }
+svg.game .ground { stroke: var(--stroke); stroke-width: 1; }
+svg.game .marks { stroke: var(--stroke); stroke-width: 1; stroke-dasharray: 3 23; opacity: .5; }
+svg.game .limb { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+svg.game .limb.back { stroke: var(--muted); }
+svg.game .head { fill: var(--paper); stroke: var(--ink); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+svg.game .bot .body { fill: var(--blue); stroke: var(--stroke); stroke-width: 1; }
+svg.game .bot .face, svg.game .bot .foot { fill: var(--paper); stroke: var(--stroke); stroke-width: 1; }
+svg.game .bot .arm { fill: none; stroke: var(--stroke); stroke-width: 1; stroke-linecap: round; }
+svg.game .bot .eye { fill: var(--ink); }
+svg.game .bot .bulb { fill: var(--pink-deep); stroke: var(--stroke); stroke-width: .8; }
+svg.game .bot .tag { font: 600 6.4px var(--mono); fill: var(--ink); }
 svg.game .score { font: 12px var(--mono); fill: var(--muted); }
+svg.game .over { font: 22px var(--serif); fill: var(--ink); }
+svg.game .over-sub { font: 12.5px var(--sans); fill: var(--muted); }
+.wait-game.over svg.game .head { fill: var(--pink); }
 @media (prefers-reduced-motion: reduce) { .wheel .rim, .wheel .orbit, .wait-text .dots i { animation: none; } }
 .ex-save { margin: 10px 0 2px; }
 p.note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
