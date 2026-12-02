@@ -14,6 +14,13 @@ passes on otherwise (all true, or anything unclear). With two coders a paper is 
 --score counts, per group, confirmed and passed-on papers, the one-sided 95% Clopper-Pearson bound on the share of
 judge exclusions that could not be confirmed, and writes labels_reference.csv: one row per paper read, passed_on = yes for
 the papers that rejoin the pipeline; the full-text reads of those papers are typed into its last three columns.
+
+Since 2 December 2026 (the user's decision) this reading is not repeated: it was done once, on every exclusion of the
+first pool, and its result is the reference for every judge exclusion made afterwards (later pool records, the
+widened search). Those exclusions are automatic and no one reads them; what is reported with them is the rate found
+here:
+
+    python3 -m scripts.screening.excl_audit --rate                 # the reference rate, and the exclusions it now stands for
 """
 import argparse
 import csv
@@ -224,6 +231,49 @@ def cp_upper(k, n, alpha=0.05):
     return 1.0 if k >= n else float(beta.ppf(1 - alpha, k + 1, n - k))
 
 
+def reference():
+    """The first review's result (audit/labels_reference.csv), the reference for the judge exclusions no one reads:
+    of the exclusions read blind, how many the reader did not confirm, and how many of those were included once read
+    in full; each with the one-sided 95% Clopper-Pearson bound on its share."""
+    rows = [r for r in csv.DictReader(REFERENCE.open()) if r["group"] == "judge_excluded"]
+    n = len(rows)
+    nc = sum(1 for r in rows if r["passed_on"] == "yes")
+    inc = sum(1 for r in rows if r["passed_on"] == "yes" and r["full_text_decision"] == "include")
+    return {"read": n, "not_confirmed": nc, "not_confirmed_share": nc / n, "not_confirmed_bound": cp_upper(nc, n),
+            "included": inc, "included_share": inc / n, "included_bound": cp_upper(inc, n)}
+
+
+def reference_words(k=None):
+    """The reference in one sentence; with k, what it means for k exclusions that were not read."""
+    r = reference()
+    t = (f"at the first pool's review {r['not_confirmed']} of {r['read']} judge exclusions read blind were not confirmed ({r['not_confirmed_share']:.1%}, one-sided 95% bound {r['not_confirmed_bound']:.1%}) "
+         f"and {r['included']} were included once read in full ({r['included_share']:.1%}, bound {r['included_bound']:.1%})")
+    if k is not None:
+        t += f"; at that rate about {k * r['included_share']:.0f} of these {k:,} exclusions would be included by a reader (at the bound, {k * r['included_bound']:.0f})"
+    return t
+
+
+def unread():
+    """The judge's exclusions that no one read: (pool record ids, the widened search's count)."""
+    surv = survivors()
+    sc = {r["record_id"]: min(float(r[c + "_judge"]) for c in CRITS) for r in csv.DictReader(SCORES.open()) if r["status"] == "done" and r["record_id"] in surv}
+    gold = {r["record_id"] for r in csv.DictReader(GOLD.open())}
+    read = {r["record_id"] for r in csv.DictReader(REFERENCE.open())}
+    pool = sorted(rid for rid, v in sc.items() if v < CUT and rid not in gold and rid not in read)
+    f = ROOT / "screening" / "scopes" / "no_design" / "fulltext" / "fulltext_decisions.csv"
+    wide = sum(1 for r in csv.DictReader(f.open(encoding="utf-8")) if r["decision"].startswith("excluded: t1_")) if f.exists() else 0
+    return pool, wide
+
+
+def rate(a):
+    pool, wide = unread()
+    print("The reference: " + reference_words() + ".")
+    print(f"Judge exclusions since, not read: {len(pool)} in the pool ({', '.join(pool) or 'none'}); {wide:,} in the widened search.")
+    if wide:
+        print("The widened search: " + reference_words(wide).split("; ", 1)[1] + ".")
+    return 0
+
+
 def score(a):
     key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
     coders = {}
@@ -280,7 +330,10 @@ def main():
     ap.add_argument("--bundle", metavar="DIR", help="with --page: the page and its PDFs in DIR, zipped to DIR.zip")
     ap.add_argument("--hosted", metavar="DIR", help="with --page: body-only index.html for the hosted (claude.ai) page, linking the PDFs in the bucket; pdfs/ holds the set to upload")
     ap.add_argument("--score", nargs="+", metavar="EXPORT", help="the coders' JSON exports")
+    ap.add_argument("--rate", action="store_true", help="the reference rate of the first review and the unread exclusions it stands for")
     a = ap.parse_args()
+    if a.rate:
+        return rate(a)
     if a.draw:
         return draw(a)
     if a.page:

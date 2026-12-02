@@ -212,6 +212,10 @@ def status(a):
     c = Counter(r["decision"].split(":")[0].split(",")[0] for r in rows)
     out = {"papers_with_a_pdf_read": len(rows), "by_decision": dict(c.most_common()), "excluded_for": dict(Counter(r["decision"] for r in rows if r["decision"].startswith("excluded")).most_common()),
            "included": sum(1 for r in rows if r["decision"].startswith("included")), "included_needing_a_reader": sum(1 for r in rows if r["decision"].startswith("included,"))}
+    from .excl_audit import reference_words                      # the judge's exclusions are read by no one: the first review's rate is their reference (the user, 2 Dec 2026)
+    nj = sum(1 for r in rows if r["decision"].startswith("excluded: t1_"))
+    out["judge_exclusions_not_read"] = nj
+    out["their_reference"] = reference_words(nj)
     (FT / "fulltext_summary.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0

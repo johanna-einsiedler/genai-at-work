@@ -2,8 +2,10 @@
 
 How the review decides which papers enter. Only the Work experiments tier (T1) is kept for now. The criteria are in
 `criteria.md`, the protocol every prompt quotes verbatim. Screening runs in three stages: the abstract, then two passes
-over the full text (the sample-size gate first, then the other criteria). At each stage a model decides automatically,
-humans read a random sample, and every automatic exclusion that a human could not confirm goes back in.
+over the full text (the sample-size gate first, then the other criteria). At each stage a model decides automatically
+and humans read a sample to measure its error. For the first pool every exclusion of the criteria pass was read as
+well, and what the reader could not confirm went back in. Since 2 December 2026 those exclusions are automatic, and
+the rate found in that first review is reported with them (section 3).
 
 Since 24 November 2026 the abstract stage also applies a sample-size gate in code (`common.abstract_n_gate`): a record
 whose five runs all read a sample of 200 people or fewer is excluded with the code `E17_small_sample`; a run that reads
@@ -213,6 +215,16 @@ with 10 papers the judge keeps mixed in unmarked.
 **Validation:** 3 of the 44 exclusions are not confirmed and are read in full. Two meet every criterion and are
 included; one reports visit time per patient only and stays excluded. The reader excludes 2 of the 10 papers the judge
 keeps: one fails criterion 2 and is removed, the other was already out at the gate. Script: `excl_audit.py` (`--draw`, `--page`, `--score` → `labels_reference.csv`).
+
+**The reference for later exclusions (the user, 2 December 2026).** The reading is not repeated. A paper the judge
+puts below the cut after this review (a pool record whose PDF arrives later, the records of the widened search) is
+excluded automatically and read by no one; what is reported with these exclusions is the rate of the first review: 3
+of the 44 exclusions read blind were not confirmed (6.8%, one-sided 95% bound 16.7%), and 2 were included once read in
+full (4.5%, bound 13.6%). `python3 -m scripts.screening.excl_audit --rate` prints the rate and the exclusions it
+stands for (on 2 December: 1 in the pool, `0b5b45cbaccf`, and 251 in the widened search, of which about 11 would be
+included by a reader at that rate, 34 at the bound). The rate was measured on the first pool; the widened search's
+records are further from the review's question, so it is a reference there, not an estimate. The flow table counts
+such papers apart ("excluded since the audit without a reading").
 
 **`incl_audit/` (open, 22 Nov 2026).** 21 of the 117 included reports carry the judge's `human_review` flag; 18 of them
 were read by no person on criteria 1, 2 and 4 (neither in the calibration gold nor in the exclusion audit). One reader

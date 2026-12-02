@@ -706,6 +706,10 @@ def flow_counts():
     c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
     au = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "audit" / "labels_reference.csv"      # the exclusion audit: one row per paper read, the reader's decision and the full-text reads
     aud = list(csv.DictReader(au.open())) if au.exists() else None
+    # the audit read every judge exclusion of the first pool; a later one is automatic and read by no one (the user, 2 Dec 2026)
+    in_audit = {r["record_id"] for r in aud} if aud is not None else None
+    c["below_unread"] = sum(1 for rid in low if rid not in gv and rid not in in_audit) if in_audit is not None else 0
+    c["below_audit"] -= c["below_unread"]
     c["passed_on"] = sum(1 for r in aud if r["passed_on"] == "yes") if aud is not None else None
     rd = GATE / "labels_reference.csv"                     # every human read of the gate; role decision = the routed papers the reader settled
     settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude")} if rd.exists() else None
@@ -730,6 +734,7 @@ def flow_figure(label="fig:t1_flow"):
     """A PRISMA-style flow of the Work experiments records, every count read from the stage files (flow_counts)."""
     c = flow_counts(); n = lambda k: f"{c[k]:,}"
     audit = (f"{n('below_audit')} read in the audit: {n('passed_on')} pass on" if c["passed_on"] is not None else f"{n('below_audit')} read in the audit (pending)")
+    audit += f", {n('below_unread')} excluded since the audit without a reading" if c["below_unread"] else ""
     settled = (f"{n('kept2_routed')} with the sample size settled by a reader: {n('routed_settled')} excluded" if c["routed_settled"] is not None
                else f"{n('kept2_routed')} routed by the gate, sample size to be settled by a reader")
     missing = n("missing") if c["missing"] is not None else f"{c['kept'] - c['read']:,}"
@@ -819,6 +824,7 @@ def flow_table(label="tab:t1_flow"):
     c = flow_counts(); n = lambda k: f"{c[k]:,}"
     dropped_terms = c["dropped"] - c["dropped_duplicates"]   # the rest of the removals after backfill are duplicates (identity.py)
     audit = (f"{n('below_audit')} read in the audit ({n('passed_on')} pass on)" if c["passed_on"] is not None else f"{n('below_audit')} read in the audit")
+    audit += f", {n('below_unread')} excluded since the audit without a reading" if c["below_unread"] else ""
     settled = (f"{n('kept2_routed')} routed, {n('routed_settled')} of them excluded once the reader settled their size" if c["routed_settled"] is not None
                else f"{n('kept2_routed')} routed, their sample size settled by a reader")
     missing = c["missing"] if c["missing"] is not None else c["kept"] - c["read"]
