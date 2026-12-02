@@ -11,18 +11,34 @@ Pure-Python (zero external dependencies) pipeline that ingests occupational AI &
 
 ## Methodology & Data Hygiene
 
-1. **No inner-join shrinkage:** Every output panel preserves the full official SOC 2018 (867) or ISCO-08 (436) spine; missing cells remain `null`/empty rather than dropping occupations.
+1. **No inner-join shrinkage:** Every output panel preserves the full civilian SOC 2018 (848 detailed / 456 broad / 22 major) or ISCO-08 (433 / 40 / 9) spine; missing cells remain `null`/empty rather than dropping occupations.
 2. **Native-first projection:** Measures that already ship native ISCO-08 scores (`gmyrek_ilo`, `daioe_*`) are used directly at ISCO-08 without round-tripping through SOC.
 3. **Split-weighted many-to-many crosswalks:** When source code $a$ maps to $k_a$ target codes, its weight is divided as $w_{a \to b} = \text{Emp}(a) / k_a$, preventing high-multiplicity codes from dominating target averages.
-4. **Full-universe rollups:** Broad SOC (`XX-XXX0`) and Major Group (`XX-0000`) scores are employment-weighted averages over **all** constituent 6-digit SOCs in the dataset, never a plotted subset.
+4. **Full-universe rollups:** Broad SOC and Major Group scores are employment-weighted averages over **all** constituent 6-digit SOCs in the dataset, never a plotted subset.
 5. **No coarse-to-fine broadcasting:** Measures are never broadcast from coarse groups onto finer child codes.
+6. **Composite coverage:** Era composites require at least `MIN_COMPOSITE_INDICES = 2` constituent indices; otherwise `null`.
+
+## SOC code rule: placeholders, hierarchy, and aggregate codes
+
+- **`X` in documentation is a placeholder digit, not data.** `XX-XXXX` = detailed occupation, `XX-XXX0` = broad group, `XX-0000` = major group. `55-*` (military) is excluded.
+- **Never derive a parent from the code string.** The broad parent of a detailed code comes from the official BLS hierarchy (`TaxonomySpine.soc2018_to_broad`, read from the OEWS file's `O_GROUP` structure), never from `code[:6] + "0"`. The one place these differ in SOC 2018 is Physicians: BLS ran out of digits, so `29-1211`–`29-1218` **and** `29-1221`–`29-1229` all belong to broad group `29-1210`; `29-1220` does not exist. String rules silently created a phantom `29-1220` and split Physicians in two (fixed Dec 2026 across OpenAI, Anthropic and the exposure panel).
+- **Aggregate codes in source data.** Some sources mix detailed rows with an aggregate row (a broad code such as Felten's `19-1020`, or Census/ACS-style codes with literal `X`, e.g. `15-11XX`, meaning "several detailed occupations combined"):
+  - If the source also reports the detailed children, the aggregate row is **dropped** (using it would double-count).
+  - If the children are missing, the aggregate value may be used **at the broad level only**. It is never copied onto the children; for shares, a split across the official children must be weighted by employment, never repeated.
+  - `build.py` runs `audit_aggregate_codes()` on every build and prints each aggregate code it finds and whether its children are present. Currently the only case is Felten `19-1020`, whose children `19-1021/22/23/29` are all present, so it is dropped.
+
+## Pipeline order (adoption data)
+
+1. `python3 -m scripts.dashboard.adoption_fixes --aei <aei_claude_ai_*.csv>` (Anthropic 6-digit pooling, ATLAS privacy zeros; one-time cleanup, safe to re-run)
+2. `python3 -m scripts.dashboard.update_adoption_data --aei <aei_claude_ai_*.csv>` (OpenAI crosswalk, Anthropic broad re-aggregation, trends, geography)
+3. `python3 -m scripts.exposure.build` (exposure panel; reads the adoption files for exposure-vs-usage correlations, so it runs last)
 
 ## Usage
 
 Run from `genai-at-work/`:
 
 ```bash
-# Default: US BLS OEWS 2023 employment weights (with May 2021 fallback)
+# Default: US BLS OEWS May 2021 employment weights (auto-upgrades to May 2022 if the file is present)
 python3 -m scripts.exposure.build
 
 # Sensitivity check: unweighted crosswalks & rollups

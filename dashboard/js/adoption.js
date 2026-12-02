@@ -1072,7 +1072,7 @@ const NET_METRICS = [
   // Structure
   { key: "class",      group: "Class",   label: "Occupation class",              levels: ["broad", "detailed"], categorical: true, desc: "broad SOC occupation classes (showing the macro structure of the O*NET jobspace)." },
   // General usage
-  { key: "anth",       group: "Usage",   label: "Anthropic usage (%)",           levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"], desc: "Anthropic R6 (May 2026, Global) share of work conversations by occupation." },
+  { key: "anth",       group: "Usage",   label: "Anthropic usage (%)",           levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"], desc: "Anthropic R6 (Apr–May 2026 mean, Global) share of work conversations by occupation." },
   { key: "atlas",      group: "Usage",   label: "Google ATLAS usage (%)",        levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e6f2ff", "var(--blue)", "var(--blue-deep)", "var(--c1d)", "var(--blue-text)"], desc: "Google ATLAS v1 (Apr 2026, Global) share of work volume across broad occupations." },
   { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from 165 O*NET IWAs to detailed 6-digit and broad SOCs)." },
   // Specialized splits
@@ -1967,8 +1967,8 @@ function drawRegionOccBars(geoData) {
   const cap = document.createElement("p");
   cap.className = "caption";
   cap.textContent = isMajor
-    ? "Unweighted mean share across countries in each region at the 2-digit SOC major-group level, comparing Anthropic (May 2026) and OpenAI (Q3 2026, crosswalked from O*NET IWAs). Google ATLAS does not publish per-country occupation distributions outside the US."
-    : "Unweighted mean share across countries in each region at the detailed 6-digit SOC level (Anthropic AEI R6, May 2026 — the only dataset publishing detailed per-country SOC shares; all 8-digit O*NET-SOC sub-occupations are summed into each 6-digit SOC).";
+    ? "Unweighted mean share across countries in each region at the 2-digit SOC major-group level, comparing Anthropic (Apr–May 2026) and OpenAI (Q2 2026, crosswalked from O*NET IWAs). Google ATLAS does not publish per-country occupation distributions outside the US."
+    : "Unweighted mean share across countries in each region at the detailed 6-digit SOC level (Anthropic AEI R6, Apr–May 2026 mean — the only dataset publishing detailed per-country SOC shares; all 8-digit O*NET-SOC sub-occupations are summed into each 6-digit SOC).";
   host.appendChild(cap);
 
   const ctrl = document.createElement("div");
@@ -2061,7 +2061,7 @@ function drawRegionOccBars(geoData) {
   if (isMajor) {
     const note = document.createElement("p");
     note.className = "count";
-    note.textContent = "How OpenAI IWAs are mapped: OpenAI publishes quarterly country shares for 165 O*NET Intermediate Work Activities (IWAs), not native SOCs. Following the same O*NET 30.2 crosswalk used in Section 04 (Tasks → DWAs → IWAs), each IWA's Q3 2026 share is split equally across its linked broad SOCs (XX-XXX0), summed into 2-digit major groups, and normalized to 100% per country.";
+    note.textContent = "How OpenAI IWAs are mapped: OpenAI publishes quarterly country shares for 165 O*NET Intermediate Work Activities (IWAs), not native SOCs. Following the same O*NET 30.2 crosswalk used in Section 04 (Tasks → DWAs → IWAs), each IWA's Q2 2026 share is split across its linked 6-digit SOCs in proportion to US BLS employment, then summed into 2-digit major groups using the official SOC 2018 hierarchy (shares sum to about 98% because a few IWAs have no linked occupation).";
     host.appendChild(note);
   }
 }
@@ -2096,7 +2096,7 @@ const MAP_SPECS = [
   {
     key: "anth",
     title: "Anthropic (AEI R6)",
-    subtitle: "Per-capita usage index (Q1–Q5) · May 2026",
+    subtitle: "Per-capita usage index (Q1–Q5) · Apr–May 2026",
     color: "var(--c2)",
     bins: QUINTILE_BINS(["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"]),
     get: c => c?.anth_q,
@@ -2112,7 +2112,7 @@ const MAP_SPECS = [
   {
     key: "oai",
     title: "OpenAI (Signals R2)",
-    subtitle: "Per-capita usage rank (Q1–Q5) · Q3 2026",
+    subtitle: "Per-capita usage rank (Q1–Q5) · Q2 2026",
     color: "var(--c6)",
     bins: QUINTILE_BINS(["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"]),
     get: c => c?.oai_q,
@@ -2356,7 +2356,7 @@ function renderRegionProfile(host, regionName, rp, profiles, onPickCountry) {
     <div class="geo-src-block">
       <div class="geo-src-title">
         <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c2);"></i>Anthropic (AEI R6)</strong>
-        <span class="meta">May 2026 · unweighted country mean</span>
+        <span class="meta">Apr–May 2026 · unweighted country mean</span>
       </div>
       ${anthHtml}
     </div>
@@ -2372,7 +2372,7 @@ function renderRegionProfile(host, regionName, rp, profiles, onPickCountry) {
     <div class="geo-src-block">
       <div class="geo-src-title">
         <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c6);"></i>OpenAI (Signals R2)</strong>
-        <span class="meta">Q3 / Sep 2026 · unweighted country mean</span>
+        <span class="meta">Q2 2026 (Apr–Jun) · unweighted country mean</span>
       </div>
       ${oaiHtml}
     </div>
@@ -2510,7 +2510,7 @@ function renderCountryProfile(host, countries, profiles, syncSelection) {
     <div class="geo-src-block">
       <div class="geo-src-title">
         <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c2);"></i>Anthropic (AEI R6)</strong>
-        <span class="meta">May 2026</span>
+        <span class="meta">Apr–May 2026</span>
       </div>
       ${anthHtml}
     </div>
@@ -2526,7 +2526,7 @@ function renderCountryProfile(host, countries, profiles, syncSelection) {
     <div class="geo-src-block">
       <div class="geo-src-title">
         <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c6);"></i>OpenAI (Signals R2)</strong>
-        <span class="meta">Q3 / Sep 2026</span>
+        <span class="meta">Q2 2026 (Apr–Jun)</span>
       </div>
       ${oaiHtml}
     </div>

@@ -111,6 +111,37 @@ def _round_opt(v: Optional[float], nd: int = 4) -> Optional[float]:
     return round(v, nd) if v is not None else None
 
 
+def audit_aggregate_codes(
+    raw_by_measure: Mapping[str, Mapping[str, Mapping[str, float]]],
+    spine: TaxonomySpine,
+) -> List[Dict[str, object]]:
+    """Find aggregate SOC codes in source data (broad 'XX-XXX0' rows that are not detailed codes,
+    or ACS-style literal-X codes like '15-11XX') and report whether their detailed children are
+    present in the same source. Aggregates WITH children are dropped (would double count);
+    aggregates WITHOUT children lose information and are flagged as warnings."""
+    valid6 = set(spine.soc2018_titles)
+    out: List[Dict[str, object]] = []
+    for mid, by_tax in raw_by_measure.items():
+        for tax, scores in by_tax.items():
+            if tax not in ("soc2010", "soc2018"):
+                continue
+            codes = [c for c, v in scores.items() if v is not None]
+            for c in codes:
+                is_x = "X" in c.upper()[3:]
+                is_broad = len(c) == 7 and c[2] == "-" and c.endswith("0") and c not in valid6
+                if not (is_x or is_broad):
+                    continue
+                stem = c.upper().split("X")[0] if is_x else c[:6]
+                if c.startswith("29-121") and tax == "soc2018":
+                    stem = "29-12"  # Physicians span 29-121x and 29-122x
+                kids = sorted(k for k in codes if k != c and k.startswith(stem) and k not in (c,) and not k.endswith("0"))
+                out.append({
+                    "measure": mid, "taxonomy": tax, "code": c,
+                    "children_present": kids, "action": "dropped (children present)" if kids else "WARNING: no children; value unused",
+                })
+    return out
+
+
 # ── Panel assembly ───────────────────────────────────────────────────────────
 
 MIN_COMPOSITE_INDICES = 2  # Require at least 2 constituent indices; fewer -> None (NA)
@@ -201,6 +232,7 @@ def build_panels(
     exp_dir = T2_DIR / "exposure"
     for spec in MEASURES:
         raw_by_measure[spec.id] = spec.loader(exp_dir)
+    aggregate_audit = audit_aggregate_codes(raw_by_measure, spine)
 
     # 2. Project onto all 6 target granularities
     #    SOC 2018 hierarchy uses `weight_profile`; ISCO-08 hierarchy uses `isco_w_profile`.
@@ -356,6 +388,7 @@ def build_panels(
         "weight_profile_soc": weight_profile,
         "weight_profile_isco": isco_w_profile,
         "weight_descriptions": {f"{t}:{p}": d for (t, p), d in weights.meta.items()},
+        "aggregate_codes": aggregate_audit,
         "projections": [asdict(a) for a in audits],
     }
     out_csv_dir.mkdir(parents=True, exist_ok=True)
@@ -435,7 +468,8 @@ def build_panels(
         out_json = DASH_ADOPTION_DIR / "exposure_panel.json"
         out_json.write_text(json.dumps(dashboard_payload, separators=(",", ":")), encoding="utf-8")
 
-    return {"audits": audits, "corr_vs_adoption": corr_vs_adoption, "counts": dashboard_payload["meta"]["counts"]}
+    return {"audits": audits, "corr_vs_adoption": corr_vs_adoption, "counts": dashboard_payload["meta"]["counts"],
+            "aggregate_codes": aggregate_audit}
 
 
 def _compute_adoption_correlations(
@@ -532,6 +566,9 @@ def main() -> None:
     )
 
     print("Panel counts:", res["counts"])
+    print("\n=== Aggregate SOC codes in source data (SOC code rule) ===")
+    for a in res["aggregate_codes"] or [{"measure": "-", "taxonomy": "-", "code": "none found", "children_present": [], "action": ""}]:
+        print(f"  {a['measure']:<16} {a['taxonomy']:<8} {a['code']:<9} {a['action']}  children={a['children_present']}")
     print("\n=== Crosswalk Coverage Summary (SOC 2018 detailed vs ISCO-08 4-digit) ===")
     by_pair = {(a.measure_id, a.target_taxonomy): a for a in res["audits"]}
     print(f"{'Measure':<20} {'Era':<11} {'SOC 2018':>14} {'Broad SOC':>14} {'ISCO-08':>14}  Path -> ISCO-08")

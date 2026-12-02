@@ -13,7 +13,7 @@
      - adoption.json oai_detailed, occupations (302 broad), major_groups (22 major),
        correlations (recomputed Spearman rho), and 3-platform mean_pctile
      - trends.json openai_occ (all 7 quarters, global & US, top8 & major_titles)
-     - geo_analytics.json region_profiles.*.oai_major (latest quarter 2026-07-01)
+     - geo_analytics.json region_profiles.*.oai_major (reference window Q2 2026)
      Guarantees exact consistency across every chart and table on the page.
 """
 from __future__ import annotations
@@ -318,7 +318,7 @@ def main() -> None:
     ga_path = DASH_ADOPT / "geo_analytics.json"
     if ga_path.exists():
         ga = json.loads(ga_path.read_text(encoding="utf-8"))
-        q_geo = "2026-07-01"  # matches geo_analytics oai.iwa_n (latest quarter)
+        q_geo = q_cross  # one reference window for every cross-sectional view (AGENTS.md: Q2 2026)
         ctry_geo = by_q.get(q_geo, {})
         for reg, prof in ga.get("region_profiles", {}).items():
             matched = [c for c in prof.get("codes", []) if c in ctry_geo]

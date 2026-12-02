@@ -9,8 +9,10 @@
    is the sum over all the sub-occupations in its group, not only those drawn in the network. For the 6-digit
    occupations with several sub-occupations, automation, augmentation and autonomy become means weighted by each
    sub-occupation's share (unweighted where every share rounds to 0.00). Other values are left as they were.
-2. The OpenAI values of the 6-digit network nodes are removed: they repeated their broad occupation's value (OpenAI
-   publishes work activities, not occupations), so they summed to 142%. OpenAI stays in the broad view.
+2. (Retired Dec 2026.) This step used to delete the OpenAI values of the 6-digit network nodes, because they
+   repeated their broad occupation's value and summed to 142%. update_adoption_data.py now crosswalks OpenAI's
+   work activities to each 6-digit occupation (employment-weighted, summing to 98%), so the values are valid and
+   are no longer removed. This keeps the script safe to run in any order.
 3. Google ATLAS values that are only quintile 1 with a work share of 0.0 (37 countries) are removed from
    adoption.json and country_profiles.json: ATLAS does not report these places (privacy thresholds), so they are
    missing, not zero. A country left with nothing else is dropped.
@@ -26,20 +28,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "data" / "adoption"
-MONTH = "2026-05-01"
+sys.path.insert(0, str(ROOT))
+from scripts.dashboard.align_window import WINDOW_Q2_2026  # noqa: E402  one shared reference window
+MONTHS = WINDOW_Q2_2026["anth_months"]
 FIELDS = {"pct": ("anth", 2), "collaboration_bucket_automation_pct": ("anth_auto", 1),
           "collaboration_bucket_augmentation_pct": ("anth_aug", 1), "ai_autonomy_mean": ("anth_auton", 2)}
 
 
 def occupation_table(aei):
-    """{O*NET-SOC code: {metric: value}} for the global May 2026 detailed occupations."""
-    out = defaultdict(dict)
+    """{O*NET-SOC code: {metric: value}} for the global detailed occupations, averaged over the reference-window months."""
+    acc = defaultdict(lambda: defaultdict(list))
     with open(aei, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if (r["category_name"] == "soc_occupation" and r["hierarchy_level"] == "0" and r["geo_id"] == "GLOBAL"
-                    and r["date_start"] == MONTH and r["metric_id"] in FIELDS):
-                out[r["node_external_id"]][r["metric_id"]] = float(r["value"])
-    return out
+                    and r["date_start"] in MONTHS and r["metric_id"] in FIELDS):
+                acc[r["node_external_id"]][r["metric_id"]].append(float(r["value"]))
+    return {code: {m: sum(v) / len(v) for m, v in d.items()} for code, d in acc.items()}
 
 
 def pooled(subs):
@@ -78,9 +82,8 @@ def fix_network(aei):
         if v is not None and (n.get("anth") is None or abs(n["anth"] - v) > 1e-9):
             changed["broad anth (new)" if n.get("anth") is None else "broad anth"] += 1
             n["anth"] = v
-    dropped = sum(1 for n in net["detailed"]["nodes"] if n.pop("oai", None) is not None)
     f.write_text(json.dumps(net, separators=(",", ":")), encoding="utf-8")
-    print(f"networks.json: values changed {dict(changed)}; OpenAI removed from {dropped} 6-digit nodes")
+    print(f"networks.json: values changed {dict(changed)}")
 
 
 def fix_atlas_zeros():
