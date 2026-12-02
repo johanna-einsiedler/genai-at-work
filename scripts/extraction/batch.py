@@ -84,7 +84,32 @@ def typed_schema(js):
     return types.Schema(**kw)
 
 
-def submit(collector, model, name, thinking_budget=None):
+def conforms(v, js):
+    """Does an answer have the schema's shape (objects with their required keys, lists of the item type, the scalar types)?
+    A flow in rounds builds its next call on the answer, so an answer of another shape is refused, not stored."""
+    t = js.get("type")
+    if isinstance(t, (list, tuple)):
+        if v is None:
+            return "null" in t
+        t = next((x for x in t if x != "null"), None)
+    if v is None:
+        return bool(js.get("nullable"))
+    if t == "object":
+        return isinstance(v, dict) and all(k in v for k in js.get("required") or []) and all(conforms(v[k], sub) for k, sub in (js.get("properties") or {}).items() if k in v)
+    if t == "array":
+        return isinstance(v, list) and all(conforms(x, js.get("items") or {}) for x in v)
+    if t == "string":
+        return isinstance(v, str)
+    if t == "integer":
+        return (isinstance(v, int) and not isinstance(v, bool)) or (isinstance(v, float) and v.is_integer())
+    if t == "number":
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if t == "boolean":
+        return isinstance(v, bool)
+    return True
+
+
+def submit(collector, model, name, thinking_budget=None, keep_schema=False):
     """One batch job for the collected requests; the manifest written under labeling/llm/batches/."""
     if not collector.requests:
         print("nothing to submit: every call is cached")
@@ -104,7 +129,7 @@ def submit(collector, model, name, thinking_budget=None):
     client = make_client()                          # kept in scope: a temporary client is closed before the request returns
     job = client.batches.create(model=model, src=reqs, config={"display_name": name})
     manifest = {"name": name, "job": job.name, "model": model, "thinking_budget": thinking_budget, "submitted_at": now(),
-                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"], "input": r.get("input"),
+                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"], "input": r.get("input"), **({"schema": r["schema"]} if keep_schema else {}),
                                                        "items_are_objects": {k: True for k, v in (r["schema"].get("properties") or {}).items()
                                                                              if v.get("type") == "array" and (v.get("items") or {}).get("type") == "object"}}
                                                       for r in collector.requests]}
@@ -130,8 +155,9 @@ def usage_of(resp):
             "thinking_tokens": getattr(u, "thoughts_token_count", 0) or 0, "model_version": getattr(resp, "model_version", None)}
 
 
-def collect(name):
-    """The job's answers into the caches the requests came from."""
+def collect(name, empty_lists_ok=False):
+    """The job's answers into the caches the requests came from. `empty_lists_ok`: an empty list of objects is an answer
+    (the sample-size gate's `studies` for a paper with no study of the kind), not the sign of an ignored schema."""
     m = load(name)
     client = make_client(); job = client.batches.get(name=m["job"])
     state = str(job.state)
@@ -157,8 +183,10 @@ def collect(name):
         u = usage_of(resp.response)
         for k in usage:
             usage[k] += u[k]
+        if r.get("schema") and not conforms(ans, r["schema"]):
+            errors.append((r["key"], "not the schema's shape")); continue
         bad = [k for k, v in ans.items() if isinstance(v, list) and v and r.get("items_are_objects", {}).get(k) and not all(isinstance(x, dict) for x in v)] if isinstance(ans, dict) else ["not an object"]
-        if bad or (isinstance(ans, dict) and any(isinstance(v, list) and not v for k, v in ans.items() if r.get("items_are_objects", {}).get(k))):
+        if bad or (not empty_lists_ok and isinstance(ans, dict) and any(isinstance(v, list) and not v for k, v in ans.items() if r.get("items_are_objects", {}).get(k))):
             errors.append((r["key"], f"malformed: {bad or 'empty list'}")); continue
         cache.put(r["key"], {"key": r["key"], "answer": ans, "usage": u, "model": m["model"], "short": False, "at": now(), "batch": name,
                              **({"input": r["input"]} if r.get("input") else {})})

@@ -37,8 +37,38 @@ a PDF (`missing_pdfs_20261202.csv`). The files below hold these results, so the 
 counts. The records the widened search kept (`scopes/no_design/`, 1,264 at the abstract) are not in the pool or in this
 flow; their full-text passes are `scripts/screening/no_design_fulltext.py`.
 
+Also not in these counts (2 Dec 2026, evening): 5 more kept records whose PDF was placed by hand went through both
+passes. 3 are excluded at the sample-size gate, 1 is an included report that is not extracted yet (`90402e2ce8c7`: 215
+people, 0.98 at the judge, no flag), and 1 is for a reader (`1b07a0106f99`: no count in either run, 0.79 at the judge,
+not converged; the file has two pages). 63 kept records remain without a PDF; `missing_pdfs_20261202_evening.csv` lists
+them together with the 423 of the widened search.
+
 These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
 rebuilds Figure 1 and the screening tables from them.
+
+### Batch runs (2 Dec 2026)
+
+Either full-text pass can go through the Gemini Batch API at half the standard price (`--batch` on
+`no_design_fulltext.py --gate` / `--judge` and on `t3_fulltext.py --judge`). The calls, keys, prompts and caches are
+those of a live run; only the transport differs. Since the judge's calls depend on one another (a reading, the blind
+judgement, a second reading where the two differ, the five judgements), a batch run goes in rounds
+(`scripts/screening/fulltext_batch.py`): every paper stops at the first call the cache lacks, those calls are one
+round's jobs, their answers go into the caches, and the pass is run again. An answer that is not in the schema's shape
+is refused and asked again, twice at most; what is still open then is called live. Jobs are logged under
+`labeling/llm/batches/` (not in the repository); a cache record made by a job names it (`batch`).
+
+The dollars the gate printed until 2 Dec 2026 left out the thinking tokens, which are billed as output, and came out
+about 40% low; the judge printed none. Both now print what the stored answers cost, thinking included, with batch
+answers at half price (`extraction/llm.spent`).
+
+### The labour-market tier at full text (`fulltext/T3/`, 2 Dec 2026)
+
+`scripts/screening/t3_fulltext.py` reads the T3 records kept at the abstract whose PDF is in hand (the PDFs lie on an
+external drive, not in the repository; `--text` writes their text to `data/pdfs/txt/T3/`) with the judge under the
+four T3 criteria (`FULLTEXT_TIER=T3`, criteria verbatim from t3v1; T3 has no sample-size rule, so no gate).
+`text_status.csv` says which file each record was read from; `fulltext_scores.*` are the judge's scores and flags;
+`fulltext_decisions.csv` lists them per record in score bands. No decision rule is set for T3 at full text yet: the
+bands are not decisions.
 
 ## One layout for every stage
 

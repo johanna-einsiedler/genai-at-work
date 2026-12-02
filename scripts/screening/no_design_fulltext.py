@@ -5,6 +5,8 @@
     python3 -m scripts.screening.no_design_fulltext --gate [--ids FILE] --yes  # the sample-size gate, two runs a paper, the pool's rule
     python3 -m scripts.screening.no_design_fulltext --judge --yes              # the other criteria, on the papers the gate lets through
     python3 -m scripts.screening.no_design_fulltext --status
+    python3 -m scripts.screening.no_design_fulltext --gate --batch --yes       # either pass through the Batch API (half price, in rounds:
+    python3 -m scripts.screening.no_design_fulltext --judge --batch --yes      #   fulltext_batch.py); what a batch leaves open is called live
 
 The two passes are the pool's own, with the same prompts, model and rules (scripts/screening/n_first.py; fulltext_judge.py
 as its second pass, FULLTEXT_PASS=2): more than 200 people in one study at the work unit (both runs over 200 pass, both
@@ -35,6 +37,21 @@ record's (title_match under 1 in fulltext_decisions.csv), 2 of them among the 37
 The paper counted as a scan in the first run (nd2fc2f9fc73) was a failure of the text step (a lone surrogate in the
 extracted text; the empty file it left made the step skip the paper afterwards): it is readable and not read yet.
 Placed and not read: 172 (170 downloaded by hand on 2 Dec, one found in the drive's T3 folder, and that paper).
+
+Third run (2 Dec 2026, night): those 172, both passes as batch jobs (--batch; the gate in one round of five jobs in four
+minutes, the judge in seven rounds in 26 minutes). Gate: 69 excluded, 24 passed, 79 for a reader (63 no count, 10 runs
+that disagree, 6 mixed units); $12.86. Judge on the 103: 45 excluded (32 the AI is not the treatment, 8 no work
+outcome, 5 the design), 58 kept: 16 with the gate passed and no flag, 2 flagged, 40 whose sample size is for a reader;
+$11.53. Over the three runs, 841 papers read (every kept record with a PDF): 592 excluded (341 the sample size, 187
+the treatment, 32 the outcome, 32 the design), 249 kept: 53 without a flag (14 of them with a score under 0.5, 2 with
+a title that does not match), 10 flagged, 186 with the sample size for a reader (116 of them with a score under 0.5).
+The exclusion rule is the pool's since this run: the lowest criterion's mean over the five judgements under 0.05
+(before, the judge's score, the mean of the five runs' lowest, was compared; one paper, nd3406572431, is kept for a
+reader under the pool's rule and was excluded under the other).
+
+The first two runs cost more than was written at the time: the gate's printed dollars left out the thinking tokens and
+the judge printed none. From the stored usage: first run $18.55 for the gate and $25.05 for the judge, second run
+$50.87 and $56.02.
 """
 import argparse
 import csv
@@ -52,7 +69,7 @@ SCOPE = ROOT / "screening" / "scopes" / "no_design"
 FT = SCOPE / "fulltext"
 PDF = ROOT / "data" / "pdfs" / "pdf" / "no_design"
 TXT = ROOT / "data" / "pdfs" / "txt"
-CUT = 0.05                                                         # the judge's score below which a paper is excluded (the pool's)
+CUT = 0.05                                                         # a paper is excluded when its lowest criterion, averaged over the five judgements, is below this (the pool's rule)
 
 
 def kept():
@@ -118,6 +135,15 @@ def gate(a):
     print(f"{len(ids)} papers with text, {len(ids) - len(todo)} already through the gate, {len(todo)} to run")
     if not todo:
         return N.write_routing_v2() if (N.SS / "n_first_routing.csv").exists() else 0
+    if a.batch and a.yes:                                              # the same calls as a batch job; the run below then finds them answered
+        from .fulltext_batch import rounds
+        store = N.SS / "llm" / f"n_first_{N.MODEL}"; store.mkdir(parents=True, exist_ok=True)
+
+        def build(col):
+            for i in todo:
+                for run in ("r1", "r2"):
+                    N.one(i, k[i]["title"], run, col, N.MODEL, store)
+        rounds(build, "ndgate", N.MODEL, empty_lists_ok=True)
     sys.argv = ["n_first", "--rids-from", str(lst)] + (["--yes"] if a.yes else [])
     rc = N.main()
     return N.write_routing_v2() if a.yes and not rc else rc
@@ -143,19 +169,12 @@ def judge(a):
     print(f"{len(surv)} papers through the gate (passed or for a reader), {len(surv) - len(todo)} already judged, {len(todo)} to judge ({J.JUDGE_RUNS} judge runs each)")
     if not a.yes or not todo:
         return 0
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-    client = J.gemini_client(); results = []
-    with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(J.screen_paper, i, k[i]["title"], client, store): i for i in todo}
-        for n, f in enumerate(as_completed(futs), 1):
-            try:
-                results.append(f.result())
-            except Exception as e:  # noqa: BLE001
-                results.append({"record_id": futs[f], "status": f"error: {str(e)[:80]}"})
-            if n % 10 == 0:
-                print(f"   {n}/{len(todo)} papers", flush=True)
+    results = J.batch_papers([(i, k[i]["title"]) for i in todo], store, "ndjudge") if a.batch else []
+    results += J.live_papers([(i, k[i]["title"]) for i in todo if i not in {r["record_id"] for r in results}], store, a.workers)
     old.update({r["record_id"]: r for r in results})
     J.write_summary(list(old.values()), store)
+    from ..extraction.llm import spent
+    print(f"${spent(store, J.MODEL):.2f} for every answer in this store so far (thinking included, batch answers at half price)")
     return status(a)
 
 
@@ -179,8 +198,8 @@ def status(a):
             dec = "excluded: the sample size"
         elif not jj or jj.get("status") != "done":
             dec = "through the gate, not judged yet"
-        elif jj["score"] < CUT:
-            dec = "excluded: " + min(jj["judge"], key=jj["judge"].get)
+        elif min(jj["judge"].values()) < CUT:                        # the pool's quantity (paper_tables.py): the lowest criterion's mean over the five judgements;
+            dec = "excluded: " + min(jj["judge"], key=jj["judge"].get)   # until 2 Dec 2026 this compared the judge's `score` (the mean of the five runs' lowest), which differs for one paper
         else:
             dec = "included" + (", the sample size for a reader" if gg["verdict_v2"] == "route" else "") + (", flagged for a reader" if jj.get("human_review") and gg["verdict_v2"] != "route" else "")
         rows.append({"record_id": rid, "decision": dec, "abstract_verdict": k.get(rid, {}).get("verdict", ""), "gate": (gg or {}).get("verdict_v2", ""), "n_max_r1": (gg or {}).get("n_max_r1", ""), "n_max_r2": (gg or {}).get("n_max_r2", ""),
@@ -202,6 +221,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--text", action="store_true"); ap.add_argument("--gate", action="store_true"); ap.add_argument("--judge", action="store_true"); ap.add_argument("--status", action="store_true")
     ap.add_argument("--ids", help="a file of record ids (default: every kept record with a PDF)"); ap.add_argument("--yes", action="store_true"); ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--batch", action="store_true", help="with --gate or --judge: the calls as Gemini batch jobs, in rounds (half price)")
     a = ap.parse_args()
     for flag, fn in (("text", text), ("gate", gate), ("judge", judge), ("status", status)):
         if getattr(a, flag):

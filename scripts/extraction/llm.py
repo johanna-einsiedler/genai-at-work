@@ -143,7 +143,7 @@ def spent(folder, model=MODEL):
             if o.get("carried_from"):
                 continue
             u = o.get("usage") or {}
-            total += cost(u.get("input_tokens", 0) or 0, (u.get("output_tokens", 0) or 0) + (u.get("thinking_tokens", 0) or 0), o.get("model") or model)
+            total += cost(u.get("input_tokens", 0) or 0, (u.get("output_tokens", 0) or 0) + (u.get("thinking_tokens", 0) or 0), o.get("model") or model) * (0.5 if o.get("batch") else 1)   # a batch answer cost half
     return total
 
 

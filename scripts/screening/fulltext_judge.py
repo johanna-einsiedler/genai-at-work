@@ -429,10 +429,17 @@ def call(client, system, user, schema, max_tokens=32768, tries=6):
     raise RuntimeError("api:gave_up")
 
 
+class Pending(Exception):
+    """A paper waits for a batch job: the call it needs next was handed to a batch Collector, not made."""
+
+
 def cached_call(cache, client, key, system, user, schema, tries_bad=2):
     hit = cache.get(key)
     if hit:
         return hit["answer"]
+    if hasattr(client, "collect_request"):          # a batch Collector (extraction/batch.py): the next step depends on this answer, so the paper waits
+        client.collect_request(cache, key, system, user, schema, 32768)
+        raise Pending(key)
     for _ in range(tries_bad):
         ans, err, usage = call(client, system, user, schema)
         if ans is not None:
@@ -514,10 +521,16 @@ def screen_paper(rid, title, client, store_dir):
     converged = not in_question
     ev = evidence_block(pool)
     evh = hashlib.sha256(ev.encode()).hexdigest()[:12]
-    runs = []
+    runs, waiting = [], None
     for r in range(1, JUDGE_RUNS + 1):
-        j = cached_call(cache, client, f"judge:{r}:{evh}", judge_system(), ev, JUDGE_SCHEMA)
+        try:
+            j = cached_call(cache, client, f"judge:{r}:{evh}", judge_system(), ev, JUDGE_SCHEMA)
+        except Pending as e:                          # in a batch round the five runs are asked for together
+            waiting = e
+            continue
         runs.append({c: clamp((j.get(c) or {}).get("p_met")) for c in CRITS})
+    if waiting:
+        raise waiting
     score = statistics.mean(min(run[c] for c in CRITS) for run in runs)
     jmean = {c: round(statistics.mean(run[c] for run in runs), 3) for c in CRITS}
     xmean = {c: round(statistics.mean(clamp((r.get(c) or {}).get("p_met")) for r in readings), 3) for c in CRITS}
@@ -539,6 +552,45 @@ def screen_paper(rid, title, client, store_dir):
             "t1_n": n_ans.get("value", -1), "t1_n_quote": n_ans.get("quote", ""), "t1_n_page": n_ans.get("page", 0),
             "t1_n_check": n_check, "quotes_total": len(quotes), "quotes_failed": len(failed),
             "title_match": round(tm, 2), "human_review": bool(reasons), "human_review_why": "; ".join(reasons)}
+
+
+def batch_papers(papers, store_dir, prefix):
+    """[(record id, title)] through the Batch API in rounds (fulltext_batch.py): a paper stops at the call it lacks, the
+    calls of all papers go into batch jobs, and the papers are run again on the answers. Returns the results of the
+    papers that came through; a paper a batch left open is not in the list and is for a live run."""
+    from .fulltext_batch import rounds
+    done = {}
+
+    def build(col):
+        for rid, title in papers:
+            if rid in done:
+                continue
+            try:
+                done[rid] = screen_paper(rid, title, col, store_dir)
+            except Pending:
+                pass
+            except Exception as e:  # noqa: BLE001
+                done[rid] = {"record_id": rid, "status": f"error: {str(e)[:80]}"}
+    rounds(build, prefix, MODEL)
+    return list(done.values())
+
+
+def live_papers(papers, store_dir, workers=6):
+    """[(record id, title)] with live calls, several papers at a time."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    if not papers:
+        return []
+    client, results = gemini_client(), []
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(screen_paper, rid, title, client, store_dir): rid for rid, title in papers}
+        for n, f in enumerate(as_completed(futs), 1):
+            try:
+                results.append(f.result())
+            except Exception as e:  # noqa: BLE001
+                results.append({"record_id": futs[f], "status": f"error: {str(e)[:80]}"})
+            if n % 10 == 0:
+                print(f"   {n}/{len(papers)} papers", flush=True)
+    return results
 
 
 # ------------------------------------------------------------------ selection and run

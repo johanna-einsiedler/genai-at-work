@@ -103,7 +103,8 @@ def one(rid, title, run, client, model, store):
     cache = Cache(store / f"{rid}.jsonl")
     key = f"n_first:{PHASH}" + (f":run={run}" if run != "r1" else "")
     ans = cached_call(cache, client, key, SYSTEM, f"Title: {title}\n\n{text}", SCHEMA, model=model, max_tokens=16000)
-    u = (cache.get(key) or {}).get("usage") or {}
+    rec = cache.get(key) or {}
+    u = {**(rec.get("usage") or {}), "batch": bool(rec.get("batch"))}
     studies = ans.get("studies") or []
     big = max(studies, key=lambda s: s.get("n_people", -1), default={})
     pages = page_norm(rid)
@@ -277,8 +278,8 @@ def main():
         for i, f in enumerate(as_completed(futs), 1):
             try:
                 r = f.result(); u = r.pop("_usage", {}) or {}
-                for k in ("input_tokens", "output_tokens"):
-                    usage[k] += u.get(k) or 0
+                # thinking tokens are billed as output (the sum printed here left them out until 2 Dec 2026 and came out about 40% low); a batch answer cost half
+                usage["dollars"] += cost(u.get("input_tokens") or 0, (u.get("output_tokens") or 0) + (u.get("thinking_tokens") or 0), a.model) * (0.5 if u.get("batch") else 1)
                 out.append(r)
             except Exception as e:  # noqa: BLE001
                 rid, run = futs[f]; out.append({"record_id": rid, "run": run, "n_studies": "", "n_max": "", "n_units_max": "", "over": "error", "certainty": "", "units": "", "basis": "", "quote": "", "page": "", "quote_check": "", "reasoning": str(e)[:200]})
@@ -295,7 +296,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rt[0].keys())); w.writeheader(); w.writerows(rt)
     print("verdicts:", Counter(r["over"] for r in out), "| routed:", sum(r["route"] for r in rt), "of", len(rt),
           "(disagree", sum(r["disagree"] for r in rt), ", uncertain", sum(r["uncertain"] for r in rt), ", not individual", sum(r["not_individual"] for r in rt), ", unknown", sum(r["unknown"] for r in rt), ")")
-    print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {SS / 'n_first.csv'}, {SS / 'n_first_routing.csv'}")
+    print(f"${usage['dollars']:.2f} for these answers (thinking included, batch answers at half price; answers already stored count too) -> {SS / 'n_first.csv'}, {SS / 'n_first_routing.csv'}")
     return 0
 
 
