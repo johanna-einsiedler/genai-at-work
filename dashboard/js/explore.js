@@ -17,10 +17,11 @@ const pctText = (v) => (v == null ? "" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 10
 
 async function main() {
   const cfg = await fetch(new URL("../data/config.json", import.meta.url), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
-  // where the service is: data/config.json explore_api. A page served locally takes the local service (explore_service/app.py on
-  // port 8787) unless ?api= names another local one, so that the box also works after a click through the navigation
+  // where the service is: data/config.json explore_api, for the live site. A page served locally takes the local service
+  // (explore_service/app.py on port 8787) unless ?api= names another local one, whatever the config says: the deployed
+  // service refuses a local page's origin
   const q = new URLSearchParams(location.search).get("api"), local = LOCAL.test(location.hostname);
-  const api = q && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : cfg.explore_api || (local ? "http://127.0.0.1:8787" : null);
+  const api = q && local && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : local ? "http://127.0.0.1:8787" : cfg.explore_api || null;   // the deployed service answers the live site only
   const msg = $("#ex-msg"), answer = $("#ex-answer"), fig = $("#ex-figure"), evid = $("#ex-evidence"), how = $("#ex-how"), go = $("#ask-go"), box = $("#q");
   const say = (html, kind = "note") => { msg.hidden = !html; msg.className = kind; msg.innerHTML = html || ""; };
   const clear = () => { for (const el of [answer, fig, evid, how]) { el.hidden = true; } };
@@ -48,10 +49,14 @@ async function main() {
     question = question.replace(/\s+/g, " ").trim();
     if (!meta || busy || question.length < 3) return null;
     busy = true; go.disabled = box.disabled = true; ex.querySelectorAll("button").forEach((b) => { b.disabled = true; }); clear(); say("");
+    // the bot check comes first: most visitors pass it unseen within a second; when Cloudflare shows its box under the question,
+    // the page says so and waits for the tick before it shows the waiting sign (2 Dec 2026)
+    const slow = setTimeout(() => say("Checking that a person is asking. If a box appears under the question, please tick it."), 1200);
+    const passed = await token(); clearTimeout(slow); say("");
     const done = showWaiting($("#ex-wait"));                         // the small wheel and "Working on your query", with a game to pass the ten seconds
     let data = null;
     try {
-      const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: await token() }) });
+      const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: passed }) });
       data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.error || `the service answered ${r.status}`);
       if (!data.answerable) {

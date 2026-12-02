@@ -16,6 +16,8 @@
 #   6. dashboard/data/config.json: explore_api (the service's address) and explore_turnstile_sitekey
 # Afterwards: commit dashboard/data/config.json; the tab works for visitors once the branch is merged and pushed.
 # Needs: gcloud signed in as an owner of the project, and billing enabled on it.
+# On a first run the build can fail with PERMISSION_DENIED for the default build account: its roles were granted seconds
+# before and take a few minutes to hold. Run again with --redeploy (this happened on 2 Dec 2026; the second try passed).
 set -eu
 
 PROJECT=aireview-516423
