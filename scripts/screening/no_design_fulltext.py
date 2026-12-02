@@ -25,6 +25,16 @@ papers in which the gate found no study of work with the AI against work without
 the gate passed and a flag, 44 whose sample size is for a reader (24 of them with a score under 0.5). In the pool 5 of
 the 38 routed papers the judge kept survived the reader. $11.72 for the gate, $11.91 for the judge. Not read yet: the
 463 PDFs fetched automatically; 594 kept records have no PDF. fulltext/fulltext_decisions.csv has one row per paper.
+
+Second run (2 Dec 2026, evening): the 463 PDFs fetched automatically, all with a text layer. Gate: 192 excluded, 56
+passed, 215 for a reader ($21.85). Judge on the 271: 132 excluded (96 the AI is not the treatment, 21 the design, 15 no
+work outcome), 139 kept: 32 with the gate passed and no flag, 6 with the gate passed and a flag, 101 whose sample size
+is for a reader. Over both runs, 669 papers read: 479 excluded, 190 kept (37 without a flag, 9 of them with a score
+under 0.5; 8 flagged; 145 with the sample size for a reader). 16 judged papers have a title that does not match the
+record's (title_match under 1 in fulltext_decisions.csv), 2 of them among the 37: the file may be another document.
+The paper counted as a scan in the first run (nd2fc2f9fc73) was a failure of the text step (a lone surrogate in the
+extracted text; the empty file it left made the step skip the paper afterwards): it is readable and not read yet.
+Placed and not read: 172 (170 downloaded by hand on 2 Dec, one found in the drive's T3 folder, and that paper).
 """
 import argparse
 import csv
@@ -74,6 +84,7 @@ def text(a):
             for i, page in enumerate(rd.pages, start=1):
                 out.append(f"\n=== PAGE {i} ===\n"); out.append(page.extract_text() or "")
             body = "".join(out); pages = len(rd.pages); chars = len(body)
+            body = body.encode("utf-8", "replace").decode("utf-8")       # a lone surrogate in the extracted text must not turn a readable PDF into an "unreadable" one
             (TXT / f"{rid}.txt").write_text(body, encoding="utf-8")
             rows[rid] = {"record_id": rid, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200), "note": ""}
         except Exception as e:  # noqa: BLE001

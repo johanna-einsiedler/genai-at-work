@@ -225,6 +225,9 @@ def backfill(a):
     def tried(key, route):
         return any(x.startswith(route + ":") for x in (own.get(key) or {}).get("status", []))
 
+    def answered(key, route):                                       # the service gave an answer (a hit or none); a failed request (a timeout, a 429) is asked again
+        return any(x in (route + ":hit", route + ":none") for x in (own.get(key) or {}).get("status", []))
+
     def done(key):
         return bool((own.get(key) or {}).get("abstract"))
 
@@ -282,7 +285,7 @@ def backfill(a):
                 save(); print(f"   {route}: {i:,}/{len(ask):,}, {hits:,} filled", flush=True)
         save(); print(f"   {route}: {hits:,} of {len(ask):,} filled", flush=True)
     if "s2_title" in routes:
-        ask = [r for r in todo if not any(done(k) for k in backfill_keys(r)) and B.norm_title(r["title"]) and not tried("title:" + B.norm_title(r["title"]), "s2_title_match")]
+        ask = [r for r in todo if not any(done(k) for k in backfill_keys(r)) and B.norm_title(r["title"]) and not answered("title:" + B.norm_title(r["title"]), "s2_title_match")]
         hits = 0
         for i, r in enumerate(ask, 1):
             e = entry("title:" + B.norm_title(r["title"]))
