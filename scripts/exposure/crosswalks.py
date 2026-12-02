@@ -106,12 +106,15 @@ class TaxonomySpine:
             title = (row.get("2018 SOC Title") or "").strip()
             if soc and len(soc) == 7 and not soc.startswith("55-"):
                 self.soc2018_titles.setdefault(soc, title)
-                self.soc2018_to_broad[soc] = soc[:6] + "0"
                 self.soc2018_to_major[soc] = soc[:2] + "-0000"
 
-        # 2. BLS OEWS gives official broad & major titles
+        # 2. BLS OEWS gives official broad/major titles AND exact detailed->broad parent mapping
+        #    (crucial for Physicians 29-1210, whose 13 detailed codes span 29-1211..29-1218 and 29-1221..29-1229;
+        #     there is no 29-1220 broad group in official SOC 2018).
+        oews_det_to_broad: Dict[str, str] = {}
         oews_path = w_dir / "national_May2021_dl.csv"
         if oews_path.exists():
+            cur_broad: Optional[str] = None
             for row in read_csv_rows(oews_path):
                 grp = (row.get("O_GROUP") or "").strip().lower()
                 code = normalize_soc6(row.get("OCC_CODE", ""))
@@ -120,8 +123,22 @@ class TaxonomySpine:
                     continue
                 if grp == "broad" and code:
                     self.broad_soc_titles[code] = title
+                    cur_broad = code
                 elif grp == "major" and code:
                     self.major_soc_titles[code] = title
+                    cur_broad = None
+                elif grp == "detailed" and code and cur_broad:
+                    oews_det_to_broad[code] = cur_broad
+
+        # Assign official broad parent for every civilian detailed SOC 2018 code
+        for soc in self.soc2018_titles:
+            if soc in oews_det_to_broad:
+                self.soc2018_to_broad[soc] = oews_det_to_broad[soc]
+            elif soc.startswith("29-122"):
+                # Official SOC 2018 Physicians (29-1210) fallback
+                self.soc2018_to_broad[soc] = "29-1210"
+            else:
+                self.soc2018_to_broad[soc] = soc[:6] + "0"
 
         # 3. Fallback major titles from soc_broad.csv
         broad_csv = xw_dir / "soc_broad.csv"
@@ -132,7 +149,7 @@ class TaxonomySpine:
                 if code and not code.startswith("55-"):
                     self.major_soc_titles.setdefault(code, title)
 
-        # 4. Fill any remaining broad title using first child title
+        # 4. Fill any remaining broad title (e.g. 45-3030 Fishing & Hunting Workers, omitted from OEWS)
         for soc, broad in self.soc2018_to_broad.items():
             if broad not in self.broad_soc_titles:
                 self.broad_soc_titles[broad] = self.soc2018_titles.get(soc, broad)

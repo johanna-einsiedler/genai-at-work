@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Update dashboard/data/adoption/{adoption.json, networks.json}:
+"""Update dashboard/data/adoption/{adoption.json, networks.json, trends.json, geo_analytics.json}:
   1. Remove Microsoft (Tomlinson) from adoption.json and networks.json, and recompute
      3-platform composite ranks (Anthropic, OpenAI, Google ATLAS).
-  2. Project OpenAI Signals R2 (Q2 2026, 165 O*NET IWAs) directly to civilian 6-digit
-     SOC 2018 using DWA_Reference.txt + Tasks_to_DWAs.txt, weighting each IWA's split
-     across its constituent SOCs by official US BLS OEWS employment (Emp_s / sum Emp)
-     so small occupations like Historians are not inflated relative to large ones.
-  3. Roll up those detailed 6-digit SOC shares additively into:
+  2. Project OpenAI Signals R2 (165 O*NET IWAs across all quarters & countries) directly
+     to civilian 6-digit SOC 2018 using DWA_Reference.txt + Tasks_to_DWAs.txt, weighting
+     each IWA's split across its constituent SOCs by official US BLS OEWS employment
+     (Emp_s / sum Emp) so small occupations like Historians are not inflated relative to
+     large ones.
+  3. Roll up those detailed 6-digit SOC shares additively using official SOC 2018 hierarchy
+     (including all 13 Physician specialties 29-1211..29-1229 -> 29-1210 Physicians) into:
      - networks.json detailed and broad
      - adoption.json oai_detailed, occupations (302 broad), major_groups (22 major),
-       correlations (recomputed Spearman rho), and 3-platform mean_pctile.
-     Guarantees exact additive consistency across 6-digit, broad, and major views.
+       correlations (recomputed Spearman rho), and 3-platform mean_pctile
+     - trends.json openai_occ (all 7 quarters, global & US, top8 & major_titles)
+     - geo_analytics.json region_profiles.*.oai_major (latest quarter 2026-07-01)
+     Guarantees exact consistency across every chart and table on the page.
 """
 from __future__ import annotations
 
@@ -29,7 +33,12 @@ DASH_ADOPT = ROOT / "dashboard" / "data" / "adoption"
 _TIE_DECIMALS = 9
 
 
-def compute_openai_soc6() -> Tuple[Dict[str, float], Dict[str, float], str]:
+def compute_openai_all_quarters() -> Tuple[
+    TaxonomySpine,
+    str,
+    Dict[str, Dict[str, Dict[str, float]]],
+]:
+    """Return (spine, weight_profile, by_quarter[q][country][soc6] -> share_pct)."""
     spine = TaxonomySpine(T2_DIR)
     weights = WeightRegistry()
     weights.load_us_oews_defaults(T2_DIR, spine)
@@ -51,44 +60,31 @@ def compute_openai_soc6() -> Tuple[Dict[str, float], Dict[str, float], str]:
                 if soc6 in valid_soc:
                     iwa_to_soc6[iwa].add(soc6)
 
-    us_soc6: Dict[str, float] = defaultdict(float)
-    ctry_soc6: Dict[str, Dict[str, float]] = defaultdict(lambda: defaultdict(float))
-    countries = set()
+    # Precompute employment-weighted split weights per IWA
+    iwa_weights: Dict[str, List[Tuple[str, float]]] = {}
+    for iwa, tgts in iwa_to_soc6.items():
+        tot_emp = sum(emp_map.get(s, 0.0) for s in tgts)
+        if tot_emp > 0:
+            iwa_weights[iwa] = [(s, emp_map.get(s, 0.0) / tot_emp) for s in sorted(tgts) if emp_map.get(s, 0.0) > 0]
+        else:
+            iwa_weights[iwa] = [(s, 1.0 / len(tgts)) for s in sorted(tgts)]
 
+    by_q: Dict[str, Dict[str, Dict[str, float]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))
     oai_csv = T2_DIR / "usage" / "openai_r2_work_iwa_country_quarter.csv"
     with open(oai_csv, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            if row["quarter"] != "2026-04-01":
-                continue
+            q = row["quarter"]
             c = row["country"]
             iwa = row["iwa_cleaned"]
             sh = float(row["share_of_messages"]) * 100.0
-            countries.add(c)
-            tgts = iwa_to_soc6.get(iwa)
-            if not tgts:
+            pairs = iwa_weights.get(iwa)
+            if not pairs:
                 continue
+            cmap = by_q[q][c]
+            for s, w in pairs:
+                cmap[s] += sh * w
 
-            # Employment-weighted split across matched civilian 6-digit SOCs
-            # (falls back to equal split only if none of the matched SOCs have BLS employment)
-            tot_emp = sum(emp_map.get(s, 0.0) for s in tgts)
-            if tot_emp > 0:
-                shares = [(s, sh * (emp_map.get(s, 0.0) / tot_emp)) for s in tgts if emp_map.get(s, 0.0) > 0]
-            else:
-                shares = [(s, sh / len(tgts)) for s in tgts]
-
-            if c == "US":
-                for s, val in shares:
-                    us_soc6[s] += val
-            for s, val in shares:
-                ctry_soc6[c][s] += val
-
-    glob_soc6: Dict[str, float] = defaultdict(float)
-    n_c = len(countries) or 1
-    for cmap in ctry_soc6.values():
-        for s, v in cmap.items():
-            glob_soc6[s] += v / n_c
-
-    return dict(us_soc6), dict(glob_soc6), w_prof
+    return spine, w_prof, by_q
 
 
 def avg_ranks(vals: List[float]) -> List[float]:
@@ -125,22 +121,40 @@ def spearman(xs: List[float], ys: List[float]) -> float:
     return sxy / math.sqrt(sxx * syy) if sxx > 0 and syy > 0 else 0.0
 
 
+def _rollup_major(soc6_map: Dict[str, float]) -> Dict[str, float]:
+    out: Dict[str, float] = defaultdict(float)
+    for code, v in soc6_map.items():
+        out[code[:2] + "-0000"] += v
+    return dict(out)
+
+
 def main() -> None:
-    us_soc6, glob_soc6, w_prof = compute_openai_soc6()
+    spine, w_prof, by_q = compute_openai_all_quarters()
+
+    # Cross-section quarter aligned with Anthropic R6 & Google ATLAS (Q2 2026)
+    q_cross = "2026-04-01"
+    ctry_cross = by_q[q_cross]
+    us_soc6 = dict(ctry_cross.get("US", {}))
+    glob_soc6: Dict[str, float] = defaultdict(float)
+    n_c = len(ctry_cross) or 1
+    for cmap in ctry_cross.values():
+        for s, v in cmap.items():
+            glob_soc6[s] += v / n_c
+    glob_soc6 = dict(glob_soc6)
+
     print(
-        f"OpenAI IWA->SOC6 ({w_prof} weighted): {len(us_soc6)} civilian detailed SOCs "
+        f"OpenAI IWA->SOC6 ({w_prof} weighted, {q_cross}): {len(us_soc6)} civilian detailed SOCs "
         f"(US sum={sum(us_soc6.values()):.2f}%, Global sum={sum(glob_soc6.values()):.2f}%)"
     )
 
-    # Roll up 6-digit SOC strictly into Broad SOC (XX-XXX0) and Major SOC (XX-0000)
+    # Roll up 6-digit SOC strictly using official SOC 2018 hierarchy (29-1221..29-1229 -> 29-1210 Physicians)
     us_broad: Dict[str, float] = defaultdict(float)
     glob_broad: Dict[str, float] = defaultdict(float)
-    us_major: Dict[str, float] = defaultdict(float)
+    us_major = _rollup_major(us_soc6)
     for code, v in us_soc6.items():
-        us_broad[code[:6] + "0"] += v
-        us_major[code[:2] + "-0000"] += v
+        us_broad[spine.soc2018_to_broad[code]] += v
     for code, v in glob_soc6.items():
-        glob_broad[code[:6] + "0"] += v
+        glob_broad[spine.soc2018_to_broad[code]] += v
 
     # 1. Update networks.json
     net_path = DASH_ADOPT / "networks.json"
@@ -220,9 +234,70 @@ def main() -> None:
     }
     ad["meta"]["oai_detailed_soc_count"] = len(ad["oai_detailed"])
     ad["meta"]["oai_iwa_weighting"] = f"employment_weighted ({w_prof})"
+    ad["meta"]["oai_global_sum"] = round(sum(glob_soc6.values()), 2)
 
     ad_path.write_text(json.dumps(ad, separators=(",", ":")), encoding="utf-8")
     print(f"adoption.json updated: correlations={ad['correlations']}, major_oai_sum={ad['meta']['major_group_totals']['oai']}%")
+
+    # 3. Update trends.json (openai_occ across all quarters using the exact same employment-weighted crosswalk)
+    tr_path = DASH_ADOPT / "trends.json"
+    if tr_path.exists():
+        tr = json.loads(tr_path.read_text(encoding="utf-8"))
+        q_list = tr["openai_occ"]["quarters"]
+        glob_by_q: List[Dict[str, float]] = []
+        us_by_q: List[Dict[str, float]] = []
+        for q in q_list:
+            ctries = by_q.get(q, {})
+            nc = len(ctries) or 1
+            g_maj: Dict[str, float] = defaultdict(float)
+            for cmap in ctries.values():
+                for mg_code, v in _rollup_major(cmap).items():
+                    g_maj[mg_code] += v / nc
+            glob_by_q.append(dict(g_maj))
+            us_by_q.append(_rollup_major(ctries.get("US", {})))
+
+        latest_g = glob_by_q[-1] if glob_by_q else {}
+        top8 = [code for code, _ in sorted(latest_g.items(), key=lambda kv: -kv[1])[:8]]
+        tr["openai_occ"]["top8"] = top8
+        tr["openai_occ"]["global"] = {
+            code: [round(g.get(code, 0.0), 2) for g in glob_by_q] for code in top8
+        }
+        tr["openai_occ"]["us"] = {
+            code: [round(u.get(code, 0.0), 2) for u in us_by_q] for code in top8
+        }
+        # Ensure major_titles has a clean title for every top8 code
+        for code in top8:
+            if code not in tr["major_titles"]:
+                t = spine.major_soc_titles.get(code, code)
+                if t.endswith(" Occupations"):
+                    t = t[: -len(" Occupations")]
+                tr["major_titles"][code] = t
+        tr_path.write_text(json.dumps(tr, separators=(",", ":")), encoding="utf-8")
+        print(f"trends.json updated: openai_occ top8={top8}")
+
+    # 4. Update geo_analytics.json (region_profiles.*.oai_major using the same employment-weighted crosswalk)
+    ga_path = DASH_ADOPT / "geo_analytics.json"
+    if ga_path.exists():
+        ga = json.loads(ga_path.read_text(encoding="utf-8"))
+        q_geo = "2026-07-01"  # matches geo_analytics oai.iwa_n (latest quarter)
+        ctry_geo = by_q.get(q_geo, {})
+        for reg, prof in ga.get("region_profiles", {}).items():
+            matched = [c for c in prof.get("codes", []) if c in ctry_geo]
+            if not matched:
+                continue
+            reg_maj: Dict[str, float] = defaultdict(float)
+            for c in matched:
+                for mg_code, v in _rollup_major(ctry_geo[c]).items():
+                    reg_maj[mg_code] += v / len(matched)
+            top_occ = []
+            for mg_code, v in sorted(reg_maj.items(), key=lambda kv: -kv[1])[:8]:
+                t = spine.major_soc_titles.get(mg_code, mg_code)
+                if t.endswith(" Occupations"):
+                    t = t[: -len(" Occupations")]
+                top_occ.append([t, round(v, 1)])
+            prof["oai_major"] = {"n": len(matched), "occ": top_occ}
+        ga_path.write_text(json.dumps(ga, separators=(",", ":")), encoding="utf-8")
+        print(f"geo_analytics.json updated: oai_major refreshed for {len(ga.get('region_profiles', {}))} regions ({q_geo})")
 
 
 if __name__ == "__main__":

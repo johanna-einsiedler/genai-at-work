@@ -113,12 +113,20 @@ def _round_opt(v: Optional[float], nd: int = 4) -> Optional[float]:
 
 # ── Panel assembly ───────────────────────────────────────────────────────────
 
+MIN_COMPOSITE_INDICES = 2  # Require at least 2 constituent indices; fewer -> None (NA)
+
+
 def add_era_composites(
     codes: Sequence[str],
     measure_scores: Mapping[str, Mapping[str, float]],
     specs: Sequence[MeasureSpec],
+    min_indices: int = MIN_COMPOSITE_INDICES,
 ) -> Dict[str, Dict[str, Optional[float]]]:
-    """Compute midrank-percentile composites for pre_genai, post_genai, and all."""
+    """Compute midrank-percentile composites for pre_genai, post_genai, and all.
+
+    Occupations covered by fewer than `min_indices` (default 2) constituent indices
+    receive `None` (displayed as NA) rather than a single-index score.
+    """
     pctiles = {m.id: midrank_percentiles(measure_scores[m.id]) for m in specs}
     pre_ids = [m.id for m in specs if m.era == "pre_genai"]
     # Exclude hybrid observed-usage index (anthropic_observed) from the theoretical Post-GenAI composite
@@ -137,7 +145,7 @@ def add_era_composites(
             ("all_exposure_pctile", all_ids),
         ):
             vals = [pctiles[mid][code] for mid in id_list if code in pctiles[mid]]
-            composites[key][code] = round(sum(vals) / len(vals), 2) if vals else None
+            composites[key][code] = round(sum(vals) / len(vals), 2) if len(vals) >= min_indices else None
     return composites
 
 
@@ -378,10 +386,11 @@ def build_panels(
         "meta": {
             "weight_profile_soc": weight_profile,
             "weight_profile_isco": isco_w_profile,
+            "min_composite_indices": MIN_COMPOSITE_INDICES,
             "weight_note": (
                 "SOC 2018 rollups (detailed -> broad -> major) and SOC-to-ISCO projections are weighted by "
                 f"{weight_profile} (US BLS OEWS employment). Native ISCO-08 measures (Gmyrek ILO, DAIOE) are kept "
-                "un-roundtripped at ISCO-08."
+                f"un-roundtripped at ISCO-08. Era composites require at least {MIN_COMPOSITE_INDICES} constituent indices."
             ),
             "counts": {
                 "soc2018_detailed": len(soc6_codes),

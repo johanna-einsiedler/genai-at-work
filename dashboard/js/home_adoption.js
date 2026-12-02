@@ -253,22 +253,30 @@ function drawExposureHeadline(expData) {
     </li>`;
   };
 
+  const allTheo = (expData.meta?.measures || []).filter(m => m.category !== "observed");
+  const nTotal = allTheo.length;
+  const nPost = postIds.length;
+  const nPre = preIds.length;
+  const nRobo = allTheo.filter(m => m.era === "robotics").length;
+  const nSoc6 = expData.meta?.counts?.soc2018_detailed ?? (expData.detailed_soc || []).length;
+  const nBroadAd = broadAd.post_genai_pctile?.adoption_mean_pctile?.n ?? "";
+
   host.innerHTML = `
     <h3>Exposure vs. usage &amp; what measures agree on</h3>
-    <p class="caption">Headline Spearman rank correlations (ρ) across 18 theoretical exposure indices (10 Post-GenAI, 6 Pre-GenAI, 2 Robotics) and 3 usage providers.</p>
+    <p class="caption">Headline Spearman rank correlations (ρ) across ${nTotal} theoretical exposure indices (${nPost} Post-GenAI, ${nPre} Pre-GenAI, ${nRobo} Robotics) and 3 usage providers.</p>
 
-    <div class="geo-subhead">Exposure vs. observed AI usage (302 broad SOCs)</div>
+    <div class="geo-subhead">Exposure vs. observed AI usage (${nBroadAd ? `${nBroadAd} broad SOCs` : "broad SOCs"})</div>
     <ul class="hbar-list">
       ${barRow("Post-GenAI composite × usage", rPostUse, "var(--blue-deep)")}
       ${barRow("Pre-GenAI composite × usage",  rPreUse,  "var(--cream)")}
       ${barRow("Robotics indices × usage",     rRoboUse, "var(--pink-deep)")}
     </ul>
 
-    <div class="geo-subhead" style="margin-top:12px">Agreement among exposure indices (median pairwise ρ, 848 SOCs)</div>
+    <div class="geo-subhead" style="margin-top:12px">Agreement among exposure indices (median pairwise ρ, ${nSoc6} SOCs)</div>
     <ul class="hbar-list">
-      ${barRow("Within Post-GenAI (10 indices)", medPost,  "var(--blue-deep)")}
-      ${barRow("Within Pre-GenAI (6 indices)",   medPre,   "var(--cream)")}
-      ${barRow("Post-GenAI vs. Pre-GenAI",       medCross, "var(--c9)")}
+      ${barRow(`Within Post-GenAI (${nPost} indices)`, medPost,  "var(--blue-deep)")}
+      ${barRow(`Within Pre-GenAI (${nPre} indices)`,   medPre,   "var(--cream)")}
+      ${barRow("Post-GenAI vs. Pre-GenAI",             medCross, "var(--c9)")}
     </ul>
 
     <div class="geo-subhead" style="margin-top:12px">Highest Post-GenAI consensus occupations</div>
@@ -283,6 +291,23 @@ function drawExposureHeadline(expData) {
   `;
 }
 
+function hydrateHomeCounts(adData, expData) {
+  const nCountries = (adData?.countries || []).length;
+  const nExp = (expData?.meta?.measures || []).filter(m => m.category !== "observed").length;
+  const counts = expData?.meta?.counts || {};
+  const nSoc = counts.soc2018_detailed ?? (expData?.detailed_soc || []).length;
+  const nIsco = counts.isco08_4digit ?? (expData?.isco08 || []).length;
+  const map = {
+    home_countries: nCountries || "",
+    home_exposure: nExp || "",
+    home_occ_pair: nSoc && nIsco ? `${nSoc} / ${nIsco}` : "",
+  };
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const val = map[el.dataset.count];
+    if (val !== undefined && val !== "") el.textContent = String(val);
+  });
+}
+
 async function initHomeAdoption() {
   try {
     drawMiniTimeline();
@@ -292,13 +317,15 @@ async function initHomeAdoption() {
       fetch("data/adoption/exposure_panel.json", { cache: "no-store" }),
       fetch("data/adoption/world-110m.json", { cache: "no-store" }),
     ]);
-    if (adRes.ok && wRes.ok) {
-      const [adData, world] = await Promise.all([adRes.json(), wRes.json()]);
+    const adData = adRes.ok ? await adRes.json() : null;
+    const expData = expRes.ok ? await expRes.json() : null;
+    hydrateHomeCounts(adData, expData);
+    if (adData && wRes.ok) {
+      const world = await wRes.json();
       world.features.forEach(f => { if (f.id === "CN-TW") f.id = "TW"; });
       drawAvgMap(adData, world, tip);
     }
-    if (expRes.ok) {
-      const expData = await expRes.json();
+    if (expData) {
       drawExposureHeadline(expData);
     }
   } catch (e) {

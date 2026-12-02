@@ -1507,12 +1507,13 @@ function drawMajorGroups(data) {
   const count = document.createElement("p");
   count.className = "count";
   const tot = data.meta.major_group_totals;
-  count.textContent = `22 civilian SOC major groups (Military 55-0000 excluded). Column sums: Anthropic ${tot.anth.toFixed(1)}%, OpenAI ${tot.oai.toFixed(1)}%, Google ATLAS ${tot.atlas.toFixed(1)}%.`;
+  const nMaj = rows.length;
+  count.textContent = `${nMaj} civilian SOC major groups (Military 55-0000 excluded). Column sums: Anthropic ${tot.anth.toFixed(1)}%, OpenAI ${tot.oai.toFixed(1)}%, Google ATLAS ${tot.atlas.toFixed(1)}%.`;
   host.appendChild(count);
 
   const det = document.createElement("details");
   det.className = "table";
-  det.innerHTML = `<summary>Show data table (22 SOC major groups)</summary>
+  det.innerHTML = `<summary>Show data table (${nMaj} SOC major groups)</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>SOC</th><th>Major group</th><th style="text-align:right">Anthropic US %</th><th style="text-align:right">OpenAI US %</th><th style="text-align:right">ATLAS US %</th></tr></thead>
       <tbody>${rows.map(r => `<tr>
@@ -1529,10 +1530,21 @@ function drawMajorGroups(data) {
 function drawCorrelations(data) {
   const host = document.getElementById("corr-card");
   const c = data.correlations;
+  const nBroad = (data.occupations || []).length;
+  const offDiag = [];
+  for (let i = 0; i < PLATFORMS.length; i++) {
+    for (let j = i + 1; j < PLATFORMS.length; j++) {
+      const v = c[PLATFORMS[i].key]?.[PLATFORMS[j].key];
+      if (Number.isFinite(v)) offDiag.push(v);
+    }
+  }
+  const rhoRange = offDiag.length
+    ? `ρ = ${Math.min(...offDiag).toFixed(2)}–${Math.max(...offDiag).toFixed(2)}`
+    : "";
   const cls = v => (v >= 0.999 ? "corr-diag" : v >= 0.45 ? "corr-hi" : v >= 0.30 ? "corr-mid" : "corr-lo");
   host.innerHTML = `
-    <h3>Cross-platform agreement (Spearman ρ, 302 shared US broad occupations)</h3>
-    <p class="caption">Rank correlation across the 302 broad SOC occupations (<code>XX-XXX0</code>) present in all three US usage datasets. Moderate positive correlations (ρ = 0.35–0.51) reflect both shared concentration in knowledge work and distinct user bases and classification pipelines.</p>
+    <h3>Cross-platform agreement (Spearman ρ, ${nBroad} shared US broad occupations)</h3>
+    <p class="caption">Rank correlation across the ${nBroad} broad SOC occupations (<code>XX-XXX0</code>) present in all three US usage datasets. Moderate positive correlations (${rhoRange}) reflect both shared concentration in knowledge work and distinct user bases and classification pipelines.</p>
     <div class="tablewrap">
       <table class="corr-table">
         <thead>
@@ -1555,14 +1567,15 @@ function drawCorrelations(data) {
 function drawBroadExplorer(data) {
   const host = document.getElementById("broad-occ");
   host.innerHTML = "";
+  const nBroad = (data.occupations || []).length;
 
   const h3 = document.createElement("h3");
-  h3.textContent = "Broad occupation explorer (302 shared SOC XX-XXX0)";
+  h3.textContent = `Broad occupation explorer (${nBroad} shared SOC XX-XXX0)`;
   host.appendChild(h3);
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.textContent = "Drill down into the 302 broad occupations covered by all three datasets. Switch between US and Global shares.";
+  cap.textContent = `Drill down into the ${nBroad} broad occupations covered by all three datasets. Switch between US and Global shares.`;
   host.appendChild(cap);
 
   if (state.selectedMajor) {
@@ -2611,6 +2624,24 @@ function drawGeography(data) {
   host.appendChild(wrap);
 }
 
+function hydrateCounts(data, expData) {
+  const tot = data?.meta?.major_group_totals || {};
+  const measures = (expData?.meta?.measures || []).filter(m => m.category !== "observed");
+  const counts = expData?.meta?.counts || {};
+  const map = {
+    n_exposure: measures.length || "",
+    n_major: (data?.major_groups || []).length || counts.soc2018_major || "",
+    n_broad_shared: (data?.occupations || []).length || "",
+    tot_anth: tot.anth != null ? `${tot.anth.toFixed(1)}%` : "",
+    tot_oai: tot.oai != null ? `${tot.oai.toFixed(1)}%` : "",
+    tot_atlas: tot.atlas != null ? `${tot.atlas.toFixed(1)}%` : "",
+  };
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const val = map[el.dataset.count];
+    if (val !== undefined && val !== "") el.textContent = String(val);
+  });
+}
+
 async function init() {
   try {
     drawCoverageMatrix();
@@ -2651,9 +2682,12 @@ async function init() {
     drawBroadExplorer(data);
     if (expRes.ok) {
       const expData = await expRes.json();
+      hydrateCounts(data, expData);
       const iscoNetData = iscoNetRes.ok ? await iscoNetRes.json() : null;
       renderExposureComparison(expData, netData, iscoNetData);
       renderExposureVsUsage(expData, data, netData);
+    } else {
+      hydrateCounts(data, null);
     }
     if (worldRes.ok && profRes.ok) {
       const [world, profiles] = await Promise.all([worldRes.json(), profRes.json()]);

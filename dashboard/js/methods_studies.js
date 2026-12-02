@@ -66,15 +66,45 @@ async function renderAdoptionExposureSources() {
 
   if (!expHost) return;
   try {
-    const res = await fetch("data/adoption/exposure_panel.json", { cache: "no-store" });
+    const [res, adRes] = await Promise.all([
+      fetch("data/adoption/exposure_panel.json", { cache: "no-store" }),
+      fetch("data/adoption/adoption.json", { cache: "no-store" }),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const expData = await res.json();
+    const adData = adRes.ok ? await adRes.json() : null;
+
     const measures = (expData.meta?.measures || []).filter(m => m.category !== "observed");
-    const ordered = [
-      ...measures.filter(m => m.era === "post_genai"),
-      ...measures.filter(m => m.era === "pre_genai"),
-      ...measures.filter(m => m.era === "robotics"),
-    ];
+    const post = measures.filter(m => m.era === "post_genai");
+    const pre = measures.filter(m => m.era === "pre_genai");
+    const robo = measures.filter(m => m.era === "robotics");
+    const ordered = [...post, ...pre, ...robo];
+
+    // Hydrate dynamic count spans across methods.html
+    const c = expData.meta?.counts || {};
+    const tot = adData?.meta?.major_group_totals || {};
+    const countMap = {
+      n_exposure: ordered.length,
+      n_post: post.length,
+      n_pre: pre.length,
+      n_robo: robo.length,
+      min_comp: expData.meta?.min_composite_indices ?? 2,
+      soc_det: c.soc2018_detailed ?? "",
+      soc_broad: c.soc2018_broad ?? "",
+      soc_major: c.soc2018_major ?? "",
+      isco_4d: c.isco08_4digit ?? "",
+      isco_2d: c.isco08_2digit ?? "",
+      isco_1d: c.isco08_1digit ?? "",
+      oai_det: adData?.meta?.oai_detailed_soc_count ?? "",
+      oai_us_sum: tot.oai != null ? `${tot.oai.toFixed(1)}%` : "",
+      oai_glob_sum: adData?.meta?.oai_global_sum != null ? `${adData.meta.oai_global_sum.toFixed(1)}%` : "",
+      n_broad_shared: (adData?.occupations || []).length || "",
+    };
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const val = countMap[el.dataset.count];
+      if (val !== undefined && val !== "") el.textContent = String(val);
+    });
+
     const eraBadge = era =>
       era === "post_genai" ? `<span class="era-pill post">Post-GenAI</span>`
       : era === "pre_genai" ? `<span class="era-pill pre">Pre-GenAI</span>`
@@ -103,7 +133,7 @@ async function renderAdoptionExposureSources() {
           </tbody>
         </table>
       </div>
-      <p class="count">${ordered.length} theoretical exposure indices included (10 Post-GenAI, 6 Pre-GenAI, 2 Robotics). Hybrid observed-usage indices (such as Anthropic Observed Exposure, Massenkoff &amp; McCrory 2026) are stored in the raw archive but excluded from theoretical exposure comparisons to avoid circularity.</p>
+      <p class="count">${ordered.length} theoretical exposure indices included (${post.length} Post-GenAI, ${pre.length} Pre-GenAI, ${robo.length} Robotics). Hybrid observed-usage indices (such as Anthropic Observed Exposure, Massenkoff &amp; McCrory 2026) are stored in the raw archive but excluded from theoretical exposure comparisons to avoid circularity.</p>
     `;
   } catch (e) {
     expHost.innerHTML = `<p class="muted">Could not load exposure catalog (${esc(e.message)}).</p>`;

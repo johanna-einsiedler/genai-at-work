@@ -214,10 +214,17 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     return tax === "isco08" ? "isco08_1d" : "major_soc";
   }
 
+  const counts = panel.meta.counts || {};
+  const nSoc6 = counts.soc2018_detailed ?? panel.detailed_soc.length;
+  const nBroad = counts.soc2018_broad ?? panel.broad_soc.length;
+  const nIsco4 = counts.isco08_4digit ?? panel.isco08.length;
+  const nSocMaj = counts.soc2018_major ?? panel.major_soc.length;
+  const nIscoMaj = counts.isco08_1digit ?? panel.isco08_major.length;
+
   function taxLabel(tax) {
-    if (tax === "soc2018") return "Detailed 6-digit SOC (848 civilian)";
-    if (tax === "broad_soc") return "Broad SOC XX-XXX0 (457 civilian)";
-    return "ISCO-08 4-digit (433 civilian)";
+    if (tax === "soc2018") return `Detailed 6-digit SOC (${nSoc6} civilian)`;
+    if (tax === "broad_soc") return `Broad SOC XX-XXX0 (${nBroad} civilian)`;
+    return `ISCO-08 4-digit (${nIsco4} civilian)`;
   }
 
   const state = {
@@ -250,9 +257,9 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     left.appendChild(lbl);
 
     for (const [k, text] of [
-      ["soc2018", "Detailed 6-digit SOC (848)"],
-      ["broad_soc", "Broad SOC (457)"],
-      ["isco08", "ISCO-08 4-digit (433)"],
+      ["soc2018", `Detailed 6-digit SOC (${nSoc6})`],
+      ["broad_soc", `Broad SOC (${nBroad})`],
+      ["isco08", `ISCO-08 4-digit (${nIsco4})`],
     ]) {
       const b = document.createElement("button");
       b.type = "button";
@@ -294,7 +301,7 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     const right = document.createElement("div");
     right.className = "controls";
     right.style.margin = "0";
-    for (const [k, text] of [["all", "All (18)"], ["post_genai", "Post-GenAI"], ["pre_genai", "Pre-GenAI"]]) {
+    for (const [k, text] of [["all", `All (${measures.length})`], ["post_genai", "Post-GenAI"], ["pre_genai", "Pre-GenAI"]]) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "seg" + (state.eraFilter === k ? " on" : "");
@@ -473,7 +480,7 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     head.style.marginTop = "0";
     head.innerHTML = `
       <div>
-        <h3>Exposure by major occupational group (${isIsco ? "9 civilian ISCO-08 major groups" : "22 civilian SOC major groups"})</h3>
+        <h3>Exposure by major occupational group (${isIsco ? `${nIscoMaj} civilian ISCO-08 major groups` : `${nSocMaj} civilian SOC major groups`})</h3>
         <p class="caption" style="margin-bottom:0">Compare how <span class="era-pill post">Post-GenAI</span> exposure shifts the occupational gradient relative to <span class="era-pill pre">Pre-GenAI</span> automation, or inspect any individual index. ${isIsco ? "ISCO-08 major averages are weighted by US-projected BLS OEWS employment (swappable for regional ILOSTAT weights)." : "SOC major averages are employment-weighted (official US BLS OEWS May 2021, pre-GenAI baseline) across all constituent civilian 6-digit occupations."}</p>
       </div>
     `;
