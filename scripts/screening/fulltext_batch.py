@@ -103,11 +103,26 @@ class _Part:
         self.requests = requests
 
 
-def rounds(build, prefix, model, *, empty_lists_ok=False, max_rounds=12):
-    """Run `build(collector)` in rounds until it asks for nothing a batch can still answer. Returns the calls left over."""
+MIN_FREE_MB = 150   # under this much free space where the caches lie, a run stops before it asks for anything
+
+
+def room():
+    """Megabytes free on the volume of the caches. On 2 Dec 2026 the disk filled during a round: two jobs were created and
+    paid for whose manifests could not be written, and the answers of a third could not be stored."""
+    import shutil
+    return shutil.disk_usage(B.MANIFESTS.parent if B.MANIFESTS.parent.exists() else Path.home()).free / 1e6
+
+
+def rounds(build, prefix, model, *, empty_lists_ok=False, max_rounds=12, strict=False):
+    """Run `build(collector)` in rounds until it asks for nothing a batch can still answer. Returns the calls left over.
+    `strict`: the collector makes extraction/llm.cached_call raise Pending (the extraction's passes, each built on the one before)."""
     for _ in range(max_rounds):
+        if room() < MIN_FREE_MB:
+            raise SystemExit(f"{prefix}: stopped, {room():.0f} MB free on the disk (under {MIN_FREE_MB}); nothing was asked for. Jobs that are out are collected by the next run.")
         wait_and_collect(prefix, empty_lists_ok)
-        col = B.Collector()
+        if room() < MIN_FREE_MB:
+            raise SystemExit(f"{prefix}: stopped, {room():.0f} MB free on the disk (under {MIN_FREE_MB}); nothing more was asked for.")
+        col = B.Collector(strict=strict)
         build(col)
         seen = asked(prefix)
         todo = [r for r in col.requests if seen.get((r["cache"], r["key"], r.get("input")), 0) < TRIES]

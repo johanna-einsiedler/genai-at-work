@@ -46,7 +46,7 @@ from . import schema as S  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .checks import FOUND_ALL as FOUND, table_cells  # noqa: E402
 from .extract import titles  # noqa: E402
-from .llm import MODEL, Cache, cached_call, client as make_client, cost, spent  # noqa: E402
+from .llm import MODEL, Cache, Pending, cached_call, client as make_client, cost, spent  # noqa: E402
 from .passages import table_text  # noqa: E402
 from .sections import ABSTRACT, HEADING, classify  # noqa: E402
 
@@ -1264,7 +1264,7 @@ def rescore(rid, title, run_tag=None):
         files[name] = json.loads(f.read_text(encoding="utf-8"))
     old = json.loads((out / "record.json").read_text(encoding="utf-8")) if (out / "record.json").exists() else {}
     raw, _ = raw_pages(rid)
-    abs_dropped = without_abstract(raw, (load_pool().get(rid) or {}).get("abstract") or "")[1] if raw else None
+    abs_dropped = without_abstract(raw, abstract_of(rid))[1] if raw else None
     return finish(rid, title, files["exhibits"], files["estimands"], files["estimates"], files["design"], out,
                   h=old.get("prompt_hash") or split_hash(), model=old.get("model") or MODEL, run_tag=run_tag, abs_dropped=abs_dropped,
                   usage=old.get("usage"), rescored=True)
@@ -1333,6 +1333,22 @@ def yield_hint(rid):
     return max(0.5, n_em / n_es) if n_es else None
 
 
+_WIDE = {}
+
+
+def abstract_of(rid):
+    """The record's abstract, which every pass is given the paper without: the pool's, or the widened search's for its
+    records (ids "nd…", screening/scopes/no_design/wider_kept.jsonl; they are not in the pool)."""
+    a = (load_pool().get(rid) or {}).get("abstract")
+    if a or not rid.startswith("nd"):
+        return a or ""
+    if not _WIDE:
+        f = T.EXTRACTION.parent / "screening" / "scopes" / "no_design" / "wider_kept.jsonl"
+        for line in (f.open(encoding="utf-8") if f.exists() else []):
+            r = json.loads(line); _WIDE[r["record_id"]] = r.get("abstract") or ""
+    return _WIDE.get(rid, "")
+
+
 def run_estimates(cache, client, key, title, es, ex, text, model, per_estimand=None):
     """Pass c. One request when the answer is expected to fit, else parts, the whole list shown each time with the
     part's estimands marked and the orphan numbers asked in the first part only. What fits: an estimate takes about 575
@@ -1372,10 +1388,15 @@ def run_estimates(cache, client, key, title, es, ex, text, model, per_estimand=N
         answers = ask(key, None, None, True)
     else:
         n = -(-len(ids) // part)
-        answers = []
+        answers, waiting = [], None
         for i in range(n):
             chunk = ids[i * part:(i + 1) * part]
-            answers += ask(f"{key}:part={i + 1}/{n}", chunk, part_note(len(ids), len(chunk), i == 0), i == 0)
+            try:
+                answers += ask(f"{key}:part={i + 1}/{n}", chunk, part_note(len(ids), len(chunk), i == 0), i == 0)
+            except Pending as e:                     # in a batch round the parts are asked for together
+                waiting = e
+        if waiting:
+            raise waiting
     em = merge_estimates(answers, ids)
     missing = [i for i in ids if i not in covered(em)]
     if missing:
@@ -1415,7 +1436,7 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
         return {"record_id": rid, "status": "no_text"}
     _, pages = load_text(rid)
     _, rpages = raw_pages(rid)
-    text, abs_dropped = without_abstract(raw, (load_pool().get(rid) or {}).get("abstract") or "")
+    text, abs_dropped = without_abstract(raw, abstract_of(rid))
     h = split_hash()
     sdir = STORE / f"split_{h}_{model}"
     sdir.mkdir(parents=True, exist_ok=True)

@@ -35,7 +35,8 @@ MANIFESTS = ROOT / "labeling" / "llm" / "batches"
 class Collector:
     """Stands in for the client: cached_call hands it every call the cache does not hold and answers {}."""
 
-    def __init__(self):
+    def __init__(self, strict=False):
+        self.strict = strict                        # cached_call raises Pending instead of answering {}: for flows in rounds
         self.requests = []
         self._seen = set()
         self._lock = threading.Lock()

@@ -12,7 +12,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
-from ..screening.fulltext_judge import Cache  # noqa: E402,F401  (re-exported)
+from ..screening.fulltext_judge import Cache, Pending  # noqa: E402,F401  (re-exported)
 
 MODEL = "gemini-3.1-pro-preview"
 # $ per 1M input / output tokens, for the estimate only; check against the price list before a
@@ -97,6 +97,8 @@ def cached_call(cache, client, key, system, user, schema, *, model=MODEL, max_to
         return hit["answer"]
     if hasattr(client, "collect_request"):          # a batch Collector (batch.py): the call is recorded for a batch job, not made
         client.collect_request(cache, key, system, user, schema, max_tokens)
+        if getattr(client, "strict", False):        # a flow whose next call is built on this answer: the paper waits for the batch (screening/fulltext_batch.rounds)
+            raise Pending(key)
         return {}
     err = None
     for _ in range(tries_bad):
