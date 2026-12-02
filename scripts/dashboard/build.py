@@ -254,6 +254,8 @@ def main() -> int:
            "dataset_public": False,                               # a local pilot: the page shows no dataset link
            "content_sha": meta["release"].get("content_sha"), "built_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "n_papers": meta.get("n_papers"), "units": units}
+    if (DATA / "config.json").exists():                           # the Exploratory tab's service address and site key are set when the service is deployed (explore_service/deploy.sh), not by a build
+        cfg.update({k: v for k, v in json.loads((DATA / "config.json").read_text(encoding="utf-8")).items() if k.startswith("explore_")})
     (DATA / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
     manifest = {"format": "metalens-dashboard", "dataset": meta["dataset"].get("slug"), "release": out.name,
                 "release_number": meta["release"]["number"], "content_sha": meta["release"].get("content_sha"),
