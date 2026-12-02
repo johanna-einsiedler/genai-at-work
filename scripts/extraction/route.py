@@ -8,8 +8,19 @@ Criteria on the record (sizes ignore null and -1):
   C1_no_noai_reference      arms present, none of them a reference arm with a no-AI control type (coder_checks.NO_AI)
   C2_no_performance_outcome no outcome of class performance (pass-2 outcomes and the record's rows)
   C4_not_identified         research_design descriptive, or identification_strategy none
-  C5_all_sizes_below_200    at least one positive size (study.sample_size, arm n_arm, row n) and the largest below 200
+  C5_all_sizes_below_200    at least one positive size (study.sample_size, arm n_arm, row n) and the largest at 200 or under
   C5_size_unknown           no size anywhere — recorded as info, not routed
+  C5_size_not_settled       a paper whose sample size the screening gate left open, and whose record does not settle it
+  C5_size_settled_by_record the same kind of paper, settled by its record — recorded as info, not routed
+
+The sample size the gate left open (the user, 2 Dec 2026). A paper the sample-size gate routes (no count in a run,
+runs that disagree, mixed units: screening/README.md) and the judge keeps is no longer read by a person before the
+extraction: it is extracted like every included paper, and its record answers the question. The size is settled, and
+the paper stays in, when the record states a study sample size over 200, no other reading of the record puts it at 200
+or under, no run of the gate read a count at 200 or under, and the record has an arm of people doing the work (not
+only recipients of it). In every other case (no size in the record, a size at 200 or under, a count the gate read
+that contradicts it, recipients only) the paper goes to a coder with the reason. Papers a reader settled before this
+rule (the first pool's 38) keep the reader's verdict and are not looked at again.
 Other sources: triage_headline (a headline estimate with triage score >= --threshold), coder_flag (full_review = yes or a
 flagged record in a .check.json correction).
 
@@ -39,7 +50,12 @@ CORRECTIONS = ROOT / "labeling" / "corrections"
 ROUTED = SPLIT / "routed.csv"
 NO_AI = {"no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"}        # coder_checks.NO_AI
 THRESHOLD = 6
+CUTOFF = 200                                                                      # the criterion: more than 200 people (n_first.CUTOFF)
+GATE_FILES = (ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_first_routing_v2.csv",                       # the pool's gate
+              ROOT / "screening" / "scopes" / "no_design" / "fulltext" / "sample_size" / "n_first_routing_v2.csv")     # the widened search's
+READER = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "labels_reference.csv"                              # the reader's verdicts on routed papers (role decision)
 COLS = ["record_id", "source", "code", "detail", "written_at"]
+INFO = {"C5_size_unknown", "C5_size_settled_by_record"}                           # recorded, not routed
 
 
 def _num(x):
@@ -70,8 +86,50 @@ def both_arms_ai(rec):
     return bool(arms) and not any(noai_reference(a) or noai_compared(a) for a in arms)
 
 
-def criteria(rec, es=None):
-    """[(code, detail)] for one record (record.json's `record`) and its pass-2 estimands file."""
+def gate_open():
+    """{record id: the gate's row} for the papers whose sample size the gate left open (verdict route) and no reader settled."""
+    read = {r["record_id"] for r in csv.DictReader(READER.open(encoding="utf-8")) if r.get("role") == "decision"} if READER.exists() else set()
+    out = {}
+    for f in GATE_FILES:
+        if f.exists():
+            out.update({r["record_id"]: r for r in csv.DictReader(f.open(encoding="utf-8")) if r["verdict_v2"] == "route" and r["record_id"] not in read})
+    return out
+
+
+def _count(x):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return x if x > 0 else None
+
+
+def size_open(rec, gate):
+    """For a paper whose size the gate left open: (settled, words). Settled when the record states a study sample size over
+    CUTOFF that neither another reading of the record nor a count the gate read contradicts, and has an arm of people
+    doing the work."""
+    study = rec.get("study") or {}
+    arms = [a for t in (rec.get("tasks") or []) for a in (t.get("arms") or [])]
+    n = _num(study.get("sample_size"))
+    why = f"the gate left the sample size open ({gate.get('route_reason') or 'routed'})"
+    if n is None:
+        return False, f"{why} and the record states no study sample size"
+    if n <= CUTOFF:
+        return False, f"{why} and the record's study sample size is {n:g}, not over {CUTOFF}"
+    other = [x for x in (_count(v) for v, _ in ((study.get("_runs") or {}).get("alt") or {}).get("sample_size") or []) if x is not None and x <= CUTOFF]
+    if other:
+        return False, f"{why}; the record's study sample size is {n:g}, another reading of the paper gave {', '.join(f'{x:g}' for x in other)}"
+    low = [x for x in (_count(gate.get("n_max_r1")), _count(gate.get("n_max_r2"))) if x is not None and x <= CUTOFF]
+    if low:
+        return False, f"{why}; the record's study sample size is {n:g}, a gate run counted {', '.join(f'{x:g}' for x in low)} at the work unit"
+    if arms and not any(value_of(a.get("sample_population_type")) != "recipients" and not T.ai_alone_arm(a) for a in arms):
+        return False, f"{why}; the record's study sample size is {n:g}, but none of its arms is of people doing the work"
+    return True, f"{why}; the record's study sample size is {n:g}"
+
+
+def criteria(rec, es=None, gate=None):
+    """[(code, detail)] for one record (record.json's `record`) and its pass-2 estimands file. `gate`: the gate's row when
+    it left the paper's sample size open and no reader settled it (gate_open); the record then has to."""
     out = []
     study = rec.get("study") or {}
     tasks = rec.get("tasks") or []
@@ -88,7 +146,10 @@ def criteria(rec, es=None):
         out.append(("C4_not_identified", f"research_design {rd!r}, identification_strategy {ident!r}"))
     sizes = [_num(study.get("sample_size"))] + [_num(a.get("n_arm")) for a in arms] + [_num(r.get("n")) for t in tasks for r in (t.get("results") or [])]
     sizes = [s for s in sizes if s is not None]
-    if sizes and max(sizes) < 200:
+    if gate is not None:
+        settled, words = size_open(rec, gate)
+        out.append(("C5_size_settled_by_record" if settled else "C5_size_not_settled", words))
+    elif sizes and max(sizes) <= CUTOFF:                           # the criterion is more than 200 (until 2 Dec 2026 a record at exactly 200 was let through; none was)
         out.append(("C5_all_sizes_below_200", f"largest extracted size {max(sizes):g} (study sample_size {value_of(study.get('sample_size'))})"))
     elif not sizes:
         out.append(("C5_size_unknown", "no sample size, arm size or row n anywhere in the record"))
@@ -130,15 +191,15 @@ def coder_flags():
 
 def routing(threshold=THRESHOLD, rids=None):
     rows, at = [], time.strftime("%Y-%m-%dT%H:%M:%S")
-    tri, flags = triage_rows(threshold), coder_flags()
+    tri, flags, gate = triage_rows(threshold), coder_flags(), gate_open()
     for d in sorted(SPLIT.iterdir()):
         rid = d.name
         if rids and rid not in rids or not (d / "record.json").exists() or rid in DUPLICATES:   # another report of a study included under another id
             continue
         rec = json.loads((d / "record.json").read_text(encoding="utf-8"))["record"]
         es = json.loads((d / "estimands.json").read_text(encoding="utf-8")) if (d / "estimands.json").exists() else None
-        for code, detail in criteria(rec, es):
-            rows.append({"record_id": rid, "source": "info" if code == "C5_size_unknown" else "criterion", "code": code, "detail": detail, "written_at": at})
+        for code, detail in criteria(rec, es, gate.get(rid)):
+            rows.append({"record_id": rid, "source": "info" if code in INFO else "criterion", "code": code, "detail": detail, "written_at": at})
         for eid, score in tri.get(rid, []):
             rows.append({"record_id": rid, "source": "triage", "code": "triage_headline", "detail": f"headline estimate {eid} scores {score}", "written_at": at})
         for detail in flags.get(rid, []):
@@ -162,6 +223,19 @@ def selftest():
     assert criteria(rec) == [], criteria(rec)
     rec["study"]["sample_size"] = {"value": -1}; rec["tasks"][0]["arms"][0]["n_arm"] = None; rec["tasks"][0]["results"][0]["n"] = None
     assert criteria(rec) == [("C5_size_unknown", "no sample size, arm size or row n anywhere in the record")]
+    # a paper whose size the gate left open: the record settles it, or the paper goes to a coder
+    g = {"route_reason": "no count", "n_max_r1": "-1", "n_max_r2": "-1"}
+    arms = [{"arm_id": "C", "is_baseline": True, "control_type": {"value": "no_ai_concurrent"}, "ai_role": {"value": "none"}, "sample_population_type": {"value": "students"}}]
+    rec = {"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": arms, "results": []}]}
+    assert size_open(rec, g)[0] and dict(criteria(rec, None, g)).keys() >= {"C5_size_settled_by_record"}
+    assert not size_open(rec, {**g, "n_max_r2": "150"})[0]                                   # a gate run counted 150
+    assert not size_open({**rec, "study": {"sample_size": {"value": 200}}}, g)[0]            # 200 is not over 200
+    assert not size_open({**rec, "study": {"sample_size": {"value": -1}}}, g)[0]             # no size
+    assert not size_open({**rec, "study": {"sample_size": {"value": 320}, "_runs": {"alt": {"sample_size": [["99", 1]]}}}}, g)[0]   # another reading says 99
+    assert not size_open({"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": [{**arms[0], "sample_population_type": {"value": "recipients"}}]}]}, g)[0]
+    assert "C5_size_not_settled" in dict(criteria({**rec, "study": {"sample_size": {"value": 90}}}, None, g))
+    rec200 = {"study": {"sample_size": {"value": 200}}, "tasks": [{"arms": arms, "results": []}]}
+    assert "C5_all_sizes_below_200" in dict(criteria(rec200))                                # exactly 200 fails the criterion
     print("selftest ok")
 
 

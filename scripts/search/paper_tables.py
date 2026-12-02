@@ -714,6 +714,11 @@ def flow_counts():
     rd = GATE / "labels_reference.csv"                     # every human read of the gate; role decision = the routed papers the reader settled
     settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude")} if rd.exists() else None
     c["routed_settled"] = len(settled_out) if settled_out is not None else None
+    # since 2 Dec 2026 (the user) a routed paper the judge keeps is not read before the extraction: its record settles the size
+    # (scripts/extraction/route.py); the papers a reader settled before keep that verdict
+    by_reader = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision"} if rd.exists() else set()
+    c["routed_reader"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1" and rid in by_reader)
+    c["routed_extraction"] = c["kept2_routed"] - c["routed_reader"]
     # the exclusion audit's outcome (20 Nov 2026): the judge exclusions it passed on and the kept papers it read, decided in
     # full (audit/labels_reference.csv, full_text_decision: include or exclude, with the failing criterion); the included reports and, once the
     # other versions of an included study are set aside (same_study.DUPLICATES), the included studies
@@ -735,8 +740,9 @@ def flow_figure(label="fig:t1_flow"):
     c = flow_counts(); n = lambda k: f"{c[k]:,}"
     audit = (f"{n('below_audit')} read in the audit: {n('passed_on')} pass on" if c["passed_on"] is not None else f"{n('below_audit')} read in the audit (pending)")
     audit += f", {n('below_unread')} excluded since the audit without a reading" if c["below_unread"] else ""
-    settled = (f"{n('kept2_routed')} with the sample size settled by a reader: {n('routed_settled')} excluded" if c["routed_settled"] is not None
+    settled = (f"{n('routed_reader')} with the sample size settled by a reader: {n('routed_settled')} excluded" if c["routed_settled"] is not None
                else f"{n('kept2_routed')} routed by the gate, sample size to be settled by a reader")
+    settled += f"; {n('routed_extraction')} with the sample size left to the extraction" if c["routed_extraction"] else ""
     missing = n("missing") if c["missing"] is not None else f"{c['kept'] - c['read']:,}"
     tex = r"""\begin{figure}[htbp]
 \centering
@@ -827,6 +833,7 @@ def flow_table(label="tab:t1_flow"):
     audit += f", {n('below_unread')} excluded since the audit without a reading" if c["below_unread"] else ""
     settled = (f"{n('kept2_routed')} routed, {n('routed_settled')} of them excluded once the reader settled their size" if c["routed_settled"] is not None
                else f"{n('kept2_routed')} routed, their sample size settled by a reader")
+    settled += f", {n('routed_extraction')} with the size left to the extraction" if c["routed_extraction"] else ""
     missing = c["missing"] if c["missing"] is not None else c["kept"] - c["read"]
     rows = [("\\emph{(1) Search}: nine sources, 1 January 2022 to 4 October 2026", f"{n('raw')} records"),
             ("\\quad unique after de-duplication", n("unique")),

@@ -167,6 +167,18 @@ probability 0.05; the unread pilot paper counted as wrong), is at most 23 papers
 60 were bounded as one simple random sample of the 304, which they are not; the joint bound happens to give the same 23. A "cannot tell" after reading the PDF counts as an exclusion as unclear. Of the 64 routed papers, 26 fail the
 next pass anyway; the reader settled the other 38: 5 kept, 33 excluded.
 
+**Routed papers since 2 December 2026 (the user).** A routed paper the judge keeps is no longer read by a person before
+the extraction. It is extracted like every included paper, and its record answers the question
+(`scripts/extraction/route.py`): the size is settled, and the paper stays in, when the record states a study sample
+size over 200, no other reading of the record puts it at 200 or under, no gate run counted 200 or fewer, and the record
+has an arm of people doing the work. Otherwise the paper goes to a coder with the reason (`C5_size_not_settled` in
+`labeling/split/routed.csv`); a settled paper is listed there as information (`C5_size_settled_by_record`). The 38
+papers the reader settled keep that verdict. This is the order planned on 6 November 2026; the reading before the
+extraction had replaced it to save the extraction of papers a reader would exclude (33 of the 38 were). How often a
+record's size agrees with a reader is not measured yet: of the papers both have seen, the record settles 4 of 6 as
+over 200, in line with the reader, and sends 2 to a coder. Waiting on 2 December: 1 pool paper (`1b07a0106f99`) and
+the 186 of the widened search, none extracted.
+
 Scripts: `n_first.py` (the runs, the rule, `--score`), `n_sample.py` (the drawn sets, the pages, `--score-set3`,
 `--consolidate` → `labels_reference.csv`).
 

@@ -517,7 +517,8 @@ def routed_file(rid, sp, em, heads, e, pages, routed_rows):
 _TRIAGE = None
 CRITERION_PATHS = {"C1_no_noai_reference": ("tasks[0].arms[0]", "tasks["), "C2_no_performance_outcome": ("tasks[0].outcomes", "tasks[0].results", "tasks["),
                    "C4_not_identified": ("study.research_design", "study.identification_strategy", "study."),
-                   "C5_all_sizes_below_200": ("study.sample_size", "tasks[0].arms[0].n_arm", "tasks[")}   # what locates a criterion flag
+                   "C5_all_sizes_below_200": ("study.sample_size", "tasks[0].arms[0].n_arm", "tasks["),
+                   "C5_size_not_settled": ("study.sample_size", "tasks[0].arms[0].n_arm", "tasks[")}   # what locates a criterion flag
 
 
 def _int(x):

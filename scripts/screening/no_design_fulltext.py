@@ -16,8 +16,10 @@ screening/scopes/no_design/fulltext/ (sample_size/, other_criteria/), nothing of
 the records are not in the pool or its flow. The papers are the kept records (wider_kept.jsonl) whose PDF is on disk
 (data/pdfs/pdf/no_design/); --ids narrows them. The text goes to data/pdfs/txt/<record id>.txt beside the pool's (the
 ids, "nd…", cannot collide), with fulltext/text_status.csv saying how much text each PDF gave. A gate decision "route"
-is a paper for a reader; the judge reads it all the same, as it did for the pool, since a paper that fails there needs
-no reader.
+is a paper whose size the gate leaves open; the judge reads it all the same, since a paper that fails there needs no
+answer. Since 2 Dec 2026 (the user) such a paper, when the judge keeps it, is not read by a person: it goes on to the
+extraction, and its record settles the size or sends it to a coder (scripts/extraction/route.py). The runs' notes
+below say "for a reader", as the rule stood when they were written.
 
 First run (2 Dec 2026): the 207 kept records whose PDF the user downloaded by hand (45 with every criterion met at the
 abstract, 162 kept for the full text to decide). One PDF has no text layer. Gate: 80 excluded (both runs at 200 or
@@ -201,7 +203,8 @@ def status(a):
         elif min(jj["judge"].values()) < CUT:                        # the pool's quantity (paper_tables.py): the lowest criterion's mean over the five judgements;
             dec = "excluded: " + min(jj["judge"], key=jj["judge"].get)   # until 2 Dec 2026 this compared the judge's `score` (the mean of the five runs' lowest), which differs for one paper
         else:
-            dec = "included" + (", the sample size for a reader" if gg["verdict_v2"] == "route" else "") + (", flagged for a reader" if jj.get("human_review") and gg["verdict_v2"] != "route" else "")
+            # a routed paper the judge keeps goes on to the extraction, whose record settles the size (extraction/route.py; the user, 2 Dec 2026)
+            dec = "included" + (", the sample size left to the extraction" if gg["verdict_v2"] == "route" else "") + (", flagged for a reader" if jj.get("human_review") and gg["verdict_v2"] != "route" else "")
         rows.append({"record_id": rid, "decision": dec, "abstract_verdict": k.get(rid, {}).get("verdict", ""), "gate": (gg or {}).get("verdict_v2", ""), "n_max_r1": (gg or {}).get("n_max_r1", ""), "n_max_r2": (gg or {}).get("n_max_r2", ""),
                      "score": "" if not jj or jj.get("status") != "done" else round(jj["score"], 3), "human_review_why": (jj or {}).get("human_review_why", ""), "title_match": (jj or {}).get("title_match", ""),
                      "doi": k.get(rid, {}).get("doi") or "", "title": k.get(rid, {}).get("title", "")})
@@ -211,7 +214,9 @@ def status(a):
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     c = Counter(r["decision"].split(":")[0].split(",")[0] for r in rows)
     out = {"papers_with_a_pdf_read": len(rows), "by_decision": dict(c.most_common()), "excluded_for": dict(Counter(r["decision"] for r in rows if r["decision"].startswith("excluded")).most_common()),
-           "included": sum(1 for r in rows if r["decision"].startswith("included")), "included_needing_a_reader": sum(1 for r in rows if r["decision"].startswith("included,"))}
+           "included": sum(1 for r in rows if r["decision"].startswith("included")), "included_without_a_flag": sum(1 for r in rows if r["decision"] == "included"),
+           "included_with_the_sample_size_left_to_the_extraction": sum(1 for r in rows if "left to the extraction" in r["decision"]),
+           "included_flagged_by_the_judge": sum(1 for r in rows if r["decision"].endswith("flagged for a reader"))}
     from .excl_audit import reference_words                      # the judge's exclusions are read by no one: the first review's rate is their reference (the user, 2 Dec 2026)
     nj = sum(1 for r in rows if r["decision"].startswith("excluded: t1_"))
     out["judge_exclusions_not_read"] = nj
