@@ -22,17 +22,19 @@ from .crosswalks import CrosswalkEngine, ProjectionAudit, TaxonomySpine, WeightR
 from .sources import MEASURES, MeasureSpec
 
 ROOT = Path(__file__).resolve().parents[2]
-ONET_DATA_DIR = ROOT / "t2_exposure_measures" / "ONET_networks" / "data"
-EXP_DATA_DIR = ROOT / "t2_exposure_measures" / "exposure" / "data"
-OUT_CSV_DIR = ROOT / "t2_exposure_measures" / "outputs"
+T2_DIR = ROOT / "t2_adoption_exposure"
+OUT_CSV_DIR = T2_DIR / "outputs"
 DASH_ADOPTION_DIR = ROOT / "dashboard" / "data" / "adoption"
 
 
-# ── Pure-stdlib statistics (midrank percentiles, Pearson, Spearman) ──────────
+# ── Pure-stdlib statistics (tie-safe midrank percentiles, Pearson, Spearman) ──
+
+_TIE_DECIMALS = 9  # prevents IEEE-754 floating-point noise from breaking exact ties
+
 
 def midrank_percentiles(values: Mapping[str, float]) -> Dict[str, float]:
     """Tie-invariant within-panel midrank percentiles on [0, 100]."""
-    items = [(k, v) for k, v in values.items() if v is not None]
+    items = [(k, round(v, _TIE_DECIMALS)) for k, v in values.items() if v is not None]
     n = len(items)
     if n == 0:
         return {}
@@ -68,13 +70,14 @@ def pearson_r(xs: Sequence[float], ys: Sequence[float]) -> Optional[float]:
 
 
 def _avg_ranks(vals: Sequence[float]) -> List[float]:
-    order = sorted(range(len(vals)), key=lambda i: vals[i])
-    out = [0.0] * len(vals)
+    rvals = [round(v, _TIE_DECIMALS) for v in vals]
+    order = sorted(range(len(rvals)), key=lambda i: rvals[i])
+    out = [0.0] * len(rvals)
     i = 0
-    n = len(vals)
+    n = len(rvals)
     while i < n:
         j = i
-        while j + 1 < n and vals[order[j + 1]] == vals[order[i]]:
+        while j + 1 < n and rvals[order[j + 1]] == rvals[order[i]]:
             j += 1
         r = 0.5 * (i + j) + 1.0
         for k in range(i, j + 1):
@@ -167,27 +170,29 @@ def write_panel_csv(
 
 
 def build_panels(
-    weight_profile: str = "us_oews_2023",
+    weight_profile: Optional[str] = None,
     isco_weight_profile: Optional[str] = None,
     regional_isco_csv: Optional[Path] = None,
     out_csv_dir: Path = OUT_CSV_DIR,
     write_dashboard: bool = True,
 ) -> Dict[str, object]:
-    spine = TaxonomySpine(ONET_DATA_DIR)
+    spine = TaxonomySpine(T2_DIR)
     weights = WeightRegistry()
-    weights.load_us_oews_defaults(ONET_DATA_DIR, EXP_DATA_DIR)
+    weights.load_us_oews_defaults(T2_DIR, spine)
+    weight_profile = weight_profile or weights.default_us_profile
 
     regional_profiles: List[str] = []
     if regional_isco_csv is not None:
         regional_profiles = weights.load_regional_isco_csv(regional_isco_csv)
 
-    engine = CrosswalkEngine(spine, weights, ONET_DATA_DIR)
+    engine = CrosswalkEngine(spine, weights, T2_DIR)
     isco_w_profile = isco_weight_profile or weight_profile
 
     # 1. Load all raw source measures once
     raw_by_measure: Dict[str, Dict[str, Dict[str, float]]] = {}
+    exp_dir = T2_DIR / "exposure"
     for spec in MEASURES:
-        raw_by_measure[spec.id] = spec.loader(ONET_DATA_DIR, EXP_DATA_DIR)
+        raw_by_measure[spec.id] = spec.loader(exp_dir)
 
     # 2. Project onto all 6 target granularities
     #    SOC 2018 hierarchy uses `weight_profile`; ISCO-08 hierarchy uses `isco_w_profile`.
@@ -492,9 +497,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Build harmonized SOC 2018 & ISCO-08 exposure panels.")
     ap.add_argument(
         "--weights",
-        default="us_oews_2023",
-        choices=["us_oews_2023", "us_oews_2021", "unweighted"],
-        help="Employment weight profile for SOC 2018 rollups and SOC->ISCO projections.",
+        default=None,
+        choices=["us_oews_2022", "us_oews_2021", "unweighted"],
+        help="Employment weight profile (defaults to us_oews_2022 if present, else us_oews_2021).",
     )
     ap.add_argument(
         "--isco-weights",

@@ -26,14 +26,13 @@ from .crosswalks import TaxonomySpine, WeightRegistry, normalize_isco4
 from .readers import read_csv_rows
 
 ROOT = Path(__file__).resolve().parents[2]
-ESCO_DIR = ROOT / "t2_exposure_measures" / "exposure" / "data" / "ESCO"
-ONET_DATA_DIR = ROOT / "t2_exposure_measures" / "ONET_networks" / "data"
-EXP_DATA_DIR = ROOT / "t2_exposure_measures" / "exposure" / "data"
+T2_DIR = ROOT / "t2_adoption_exposure"
+ESCO_DIR = T2_DIR / "esco"
 OUT_PATH = ROOT / "dashboard" / "data" / "adoption" / "network_isco08.json"
 
 
 def build_isco_jobspace() -> Dict[str, object]:
-    spine = TaxonomySpine(ONET_DATA_DIR)
+    spine = TaxonomySpine(T2_DIR)
 
     # 1. ESCO occupation ID -> 4-digit ISCO-08 code
     occ_to_isco: Dict[str, str] = {}
@@ -205,10 +204,6 @@ def build_isco_jobspace() -> Dict[str, object]:
     min_y, max_y = min(pos_y), max(pos_y)
     span_x = (max_x - min_x) or 1.0
     span_y = (max_y - min_y) or 1.0
-
-    # Attach US-derived ISCO employment proxy for optional node sizing
-    weights = WeightRegistry()
-    weights.load_us_oews_defaults(ONET_DATA_DIR, EXP_DATA_DIR)
 
     nodes = []
     for i, isco in enumerate(iscos):

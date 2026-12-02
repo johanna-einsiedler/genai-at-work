@@ -5,7 +5,7 @@ Pure-Python (zero external dependencies) pipeline that ingests occupational AI &
 ## Architecture
 
 - **`readers.py`** — Pure-stdlib readers for CSV/TSV, XLSX, and Stata `.dta` (release 114, 117, 118).
-- **`crosswalks.py`** — Canonical `TaxonomySpine` (867 SOC 2018 codes; 436 ISCO-08 unit groups), pluggable `WeightRegistry`, and directed `CrosswalkEngine`.
+- **`crosswalks.py`** — Canonical civilian `TaxonomySpine` (848 SOC 2018 codes; 433 ISCO-08 unit groups; Armed Forces excluded), pluggable `WeightRegistry` (official US BLS OEWS May 2021 pre-GenAI baseline, auto-upgrading to May 2022 if `t2_adoption_exposure/weights/national_M2022_dl.{xlsx,csv}` is present), and directed `CrosswalkEngine`.
 - **`sources.py`** — Declarative registry of all 18 exposure measures, tagged by `era` (`pre_genai` vs `post_genai`), `category`, `paper`, `year`, `native_taxonomies`, and `scale`.
 - **`build.py`** — CLI entry point that runs all projections, computes midrank-percentile era composites and pairwise correlations (exposure × exposure and exposure × observed adoption), and writes outputs.
 
@@ -43,7 +43,7 @@ Africa,1111,8300
 
 ## Outputs
 
-- **Research CSVs:** `t2_exposure_measures/outputs/`
+- **Research CSVs:** `t2_adoption_exposure/outputs/`
   - `panel_soc2018_detailed.csv`, `panel_soc2018_broad.csv`, `panel_soc2018_major.csv`
   - `panel_isco08_4digit.csv`, `panel_isco08_2digit.csv`, `panel_isco08_major.csv`
   - `crosswalk_audit.json` (per-measure path, weighting method, coverage %, unmatched samples)

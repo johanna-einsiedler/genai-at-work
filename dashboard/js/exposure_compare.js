@@ -83,12 +83,13 @@ function cellBg(r) {
 
 function avgRanks(arr) {
   const n = arr.length;
-  const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => arr[a] - arr[b]);
+  const rvals = arr.map(v => Math.round(v * 1e9) / 1e9);
+  const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => rvals[a] - rvals[b]);
   const out = new Array(n);
   let i = 0;
   while (i < n) {
     let j = i;
-    while (j + 1 < n && arr[idx[j + 1]] === arr[idx[i]]) j++;
+    while (j + 1 < n && rvals[idx[j + 1]] === rvals[idx[i]]) j++;
     const r = 0.5 * (i + j) + 1;
     for (let k = i; k <= j; k++) out[idx[k]] = r;
     i = j + 1;
@@ -214,9 +215,9 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
   }
 
   function taxLabel(tax) {
-    if (tax === "soc2018") return "Detailed 6-digit SOC (867)";
-    if (tax === "broad_soc") return "Broad SOC XX-XXX0 (460)";
-    return "ISCO-08 4-digit (436)";
+    if (tax === "soc2018") return "Detailed 6-digit SOC (848 civilian)";
+    if (tax === "broad_soc") return "Broad SOC XX-XXX0 (457 civilian)";
+    return "ISCO-08 4-digit (433 civilian)";
   }
 
   const state = {
@@ -249,9 +250,9 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     left.appendChild(lbl);
 
     for (const [k, text] of [
-      ["soc2018", "Detailed 6-digit SOC (867)"],
-      ["broad_soc", "Broad SOC (460)"],
-      ["isco08", "ISCO-08 4-digit (436)"],
+      ["soc2018", "Detailed 6-digit SOC (848)"],
+      ["broad_soc", "Broad SOC (457)"],
+      ["isco08", "ISCO-08 4-digit (433)"],
     ]) {
       const b = document.createElement("button");
       b.type = "button";
@@ -268,8 +269,8 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     const note = document.createElement("span");
     note.className = "meta";
     note.textContent = state.tax === "isco08"
-      ? "Native ISCO-08 for ILO & DAIOE; split-weighted US OEWS projection for SOC measures; ESCO v1.1.1 jobspace."
-      : "SOC 2018 canonical spine; broad & major rollups weighted by US BLS OEWS 2023 employment.";
+      ? "Civilian ISCO-08 (Armed Forces excluded); native for ILO & DAIOE; split-weighted BLS OEWS projection for SOC measures; ESCO v1.1.1 jobspace."
+      : "Civilian SOC 2018 spine (Armed Forces excluded); broad & major rollups weighted by official US BLS OEWS May 2021 pre-GenAI employment.";
     bar.appendChild(note);
 
     ctrlHost.appendChild(bar);
@@ -473,7 +474,7 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     head.innerHTML = `
       <div>
         <h3>Exposure by major occupational group (${isIsco ? "9 civilian ISCO-08 major groups" : "22 civilian SOC major groups"})</h3>
-        <p class="caption" style="margin-bottom:0">Compare how <span class="era-pill post">Post-GenAI</span> exposure shifts the occupational gradient relative to <span class="era-pill pre">Pre-GenAI</span> automation, or inspect any individual index. ${isIsco ? "ISCO-08 major averages are weighted by US-projected employment (swappable for regional ILOSTAT weights)." : "SOC major averages are employment-weighted (BLS OEWS 2023) across all constituent 6-digit occupations."}</p>
+        <p class="caption" style="margin-bottom:0">Compare how <span class="era-pill post">Post-GenAI</span> exposure shifts the occupational gradient relative to <span class="era-pill pre">Pre-GenAI</span> automation, or inspect any individual index. ${isIsco ? "ISCO-08 major averages are weighted by US-projected BLS OEWS employment (swappable for regional ILOSTAT weights)." : "SOC major averages are employment-weighted (official US BLS OEWS May 2021, pre-GenAI baseline) across all constituent civilian 6-digit occupations."}</p>
       </div>
     `;
 

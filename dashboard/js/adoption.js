@@ -48,7 +48,7 @@ const COVERAGE_PLATFORMS = [
       {
         region: "US", cls: "us",
         geo: ["National + 51 states", "Monthly US national series plus quarterly US state/DC usage rankings and state-by-topic shares."],
-        occDet: ["796 detailed (crosswalked)", "No native SOC column; derived by crosswalking 165 quarterly O*NET IWAs directly to 796 detailed 6-digit SOCs (rolling up to 438 broad SOCs) via O*NET DWA/IWA tables."],
+        occDet: ["795 detailed (crosswalked)", "No native SOC column; derived by crosswalking 165 quarterly O*NET IWAs to 795 civilian 6-digit SOCs weighted by US BLS OEWS employment (rolling up additively to broad and major SOCs)."],
         occMaj: ["22 major (crosswalked)", "Aggregated to 22 civilian 2-digit SOC major groups from the 438 crosswalked broad SOCs."],
         tasks: ["165 O*NET IWAs", "Quarterly work-related message shares across 165 O*NET Intermediate Work Activities (US national; no state-level IWA split)."],
         usage: ["Ask, Do & Express", "Classifies ChatGPT messages by user intent: Ask (seeking information or advice to inform decisions), Do (producing outputs such as drafting, coding, or editing), and Express (personal reflection, play, or creative expression). Reported monthly by work status, plus plan type."],
@@ -59,7 +59,7 @@ const COVERAGE_PLATFORMS = [
       {
         region: "Outside US", cls: "nonus",
         geo: ["159 countries (93 w/ work activities)", "All 159 non-US countries have monthly topics, work/non-work, and broad demographics; 93 of them (94 including the US) also have quarterly O*NET work activities (IWAs) used to map occupations."],
-        occDet: ["796 detailed (93 countries)", "Derived via O*NET IWA→6-digit SOC crosswalk for the 93 non-US countries with IWA data (94 including US). The other 66 countries have topics & demographics only."],
+        occDet: ["795 detailed (93 countries)", "Derived via employment-weighted O*NET IWA→6-digit SOC crosswalk for the 93 non-US countries with IWA data (94 including US). The other 66 countries have topics & demographics only."],
         occMaj: ["22 major (93 countries)", "Aggregated to 22 SOC major groups for the 93 non-US countries with IWA data."],
         tasks: ["165 O*NET IWAs (93 countries)", "Quarterly work-related message shares across 165 O*NET Intermediate Work Activities in 93 non-US countries (94 incl. US)."],
         usage: ["Ask, Do & Express", "Monthly intent shares across countries: Ask (information/advice), Do (generating outputs like writing or code), and Express (personal reflection or creative expression)."],

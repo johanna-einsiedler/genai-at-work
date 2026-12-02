@@ -2,34 +2,33 @@
 
 Design principles
 -----------------
-1. Canonical spines:
-   - US spine: 6-digit SOC 2018 (`XX-XXXX`), rolling up to Broad SOC (`XX-XXX0`)
-     and Major Group (`XX-0000`).
-   - International spine: 4-digit ISCO-08 (`XXXX`), rolling up to 2-digit
-     Sub-Major (`XX`) and 1-digit Major (`X`).
-2. Native-first projection:
-   - If a measure already ships native scores in the target taxonomy (e.g.
-     Gmyrek ILO in ISCO-08, DAIOE in both SOC 2018 and ISCO-08), never
-     round-trip it through another taxonomy.
-3. Split-weighted many-to-many crosswalks:
-   - When source code `a` maps to `k_a` target codes, its weight is split as
-     `w_{a->b} = emp(a) / k_a` so high-multiplicity codes do not dominate
-     target averages.
-4. Pluggable regional employment weights:
-   - US BLS OEWS weights (`us_oews_2023`, `us_oews_2021`) for SOC 2018, plus
-     an `unweighted` option for sensitivity checks, and a clean CSV hook for
-     regional ISCO-08 employment weights (e.g., ILOSTAT for LatAm, Africa,
-     MENA, Asia, Europe, Global).
-5. No coarse-to-fine broadcasting:
-   - Crosswalk edges only move horizontally (between detailed classifications)
-     or upward (detailed -> broad -> major).
+1. Canonical civilian spines (Armed Forces excluded, matching BLS OEWS & ILO):
+   - US spine: 6-digit civilian SOC 2018 (`XX-XXXX`, excluding `55-*`), rolling up
+     to Broad SOC (`XX-XXX0`) and 22 Major Groups (`XX-0000`).
+   - International spine: 4-digit civilian ISCO-08 (`XXXX`, excluding `0*`),
+     rolling up to 2-digit Sub-Major (`XX`) and 9 Major Groups (`1`–`9`).
+2. Native-first projection with strict spine filtering:
+   - Measures shipping native ISCO-08 scores (ILO 2023/2025, DAIOE 2025) stay native
+     at ISCO-08 without round-tripping through SOC.
+   - Every projection (native and crosswalked) is filtered strictly to the canonical
+     civilian spine so non-unit codes (e.g. 3-digit `0211`, `0315`) or military codes
+     never leak into percentile ranks or correlations.
+3. Split-weighted many-to-many crosswalks (proportional split, not IPF):
+   - When source code `a` maps to `k_a` target codes, its weight is divided as
+     `w_{a->b} = Emp(a) / k_a` (or `1 / k_a` on historical/O*NET ingestion steps).
+4. Pluggable employment weights:
+   - Uses official US BLS OEWS national employment (May 2022 if present in
+     `t2_adoption_exposure/weights/national_M2022_dl.{xlsx,csv}`, else official
+     May 2021 `national_May2021_dl.csv`, 140.9M civilian workers), distributing
+     official BLS combined/hybrid codes via `oews_soc_mapping.csv`.
+   - Clean CSV hook (`load_regional_isco_csv`) for regional ISCO-08 weights.
 """
 from __future__ import annotations
 
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
 from .readers import read_csv_rows, read_xlsx_rows, to_float
 
@@ -81,9 +80,9 @@ class ProjectionAudit:
 
 
 class TaxonomySpine:
-    """Canonical codebooks and hierarchy tables for SOC 2018 and ISCO-08."""
+    """Canonical civilian codebooks and hierarchy tables for SOC 2018 and ISCO-08."""
 
-    def __init__(self, onet_data_dir: Path) -> None:
+    def __init__(self, t2_dir: Path) -> None:
         self.soc2018_titles: Dict[str, str] = {}
         self.broad_soc_titles: Dict[str, str] = {}
         self.major_soc_titles: Dict[str, str] = {}
@@ -94,70 +93,91 @@ class TaxonomySpine:
         self.isco08_2d_titles: Dict[str, str] = {}
         self.isco08_1d_titles: Dict[str, str] = {}
 
-        self._load_soc2018(onet_data_dir)
-        self._load_isco08(onet_data_dir)
+        self._load_soc2018(t2_dir)
+        self._load_isco08(t2_dir)
 
-    def _load_soc2018(self, data_dir: Path) -> None:
-        # 1. Official O*NET 2019 -> SOC 2018 crosswalk gives all 867 SOC 2018 codes
-        xw_path = data_dir / "ONET2019_to_SOC_Crosswalk_clean.csv"
-        for row in read_csv_rows(xw_path):
+    def _load_soc2018(self, t2_dir: Path) -> None:
+        xw_dir = t2_dir / "crosswalks"
+        w_dir = t2_dir / "weights"
+
+        # 1. Official O*NET 2019 -> SOC 2018 crosswalk (civilian only: exclude 55-xxxx military)
+        for row in read_csv_rows(xw_dir / "ONET2019_to_SOC_Crosswalk_clean.csv"):
             soc = normalize_soc6(row.get("2018 SOC Code", ""))
             title = (row.get("2018 SOC Title") or "").strip()
-            if soc and len(soc) == 7:
+            if soc and len(soc) == 7 and not soc.startswith("55-"):
                 self.soc2018_titles.setdefault(soc, title)
                 self.soc2018_to_broad[soc] = soc[:6] + "0"
                 self.soc2018_to_major[soc] = soc[:2] + "-0000"
 
-        # 2. BLS May 2021 OEWS gives official broad & major titles
-        #    (Do not add OEWS-only hybrid detailed codes like 15-1256 that are outside official SOC 2018.)
-        oews_path = data_dir / "GPTs-are-GPTs-main" / "data" / "national_May2021_dl.csv"
+        # 2. BLS OEWS gives official broad & major titles
+        oews_path = w_dir / "national_May2021_dl.csv"
         if oews_path.exists():
             for row in read_csv_rows(oews_path):
                 grp = (row.get("O_GROUP") or "").strip().lower()
                 code = normalize_soc6(row.get("OCC_CODE", ""))
                 title = (row.get("OCC_TITLE") or "").strip()
+                if code.startswith("55-"):
+                    continue
                 if grp == "broad" and code:
                     self.broad_soc_titles[code] = title
                 elif grp == "major" and code:
                     self.major_soc_titles[code] = title
 
         # 3. Fallback major titles from soc_broad.csv
-        broad_csv = data_dir / "soc_broad.csv"
+        broad_csv = xw_dir / "soc_broad.csv"
         if broad_csv.exists():
             for row in read_csv_rows(broad_csv, delimiter=";"):
                 code = (row.get("Code") or "").strip()
                 title = (row.get("Title") or "").strip()
-                if code:
+                if code and not code.startswith("55-"):
                     self.major_soc_titles.setdefault(code, title)
 
-        # 4. Fill any broad title missing from OEWS (e.g. military 55-xxxx) using first child title
+        # 4. Fill any remaining broad title using first child title
         for soc, broad in self.soc2018_to_broad.items():
             if broad not in self.broad_soc_titles:
                 self.broad_soc_titles[broad] = self.soc2018_titles.get(soc, broad)
 
-    def _load_isco08(self, data_dir: Path) -> None:
-        isco_path = data_dir / "ISCO-08_structure.csv"
+    def _load_isco08(self, t2_dir: Path) -> None:
+        isco_path = t2_dir / "crosswalks" / "ISCO-08_structure.csv"
         for row in read_csv_rows(isco_path):
             if (row.get("ISCO_version") or "").strip() != "ISCO-08":
                 continue
+            d1 = (row.get("major") or "").strip()
+            # Exclude Armed Forces (major group 0: 0110, 0210, 0310)
+            if d1 == "0":
+                continue
             u4 = normalize_isco4(row.get("unit", ""))
             d2 = (row.get("sub_major") or "").strip().zfill(2)
-            d1 = (row.get("major") or "").strip()
-            if u4:
+            if u4 and not u4.startswith("0"):
                 self.isco08_titles[u4] = (row.get("description") or "").strip()
-            if d2:
+            if d2 and not d2.startswith("0"):
                 self.isco08_2d_titles.setdefault(d2, (row.get("sub_major_label") or "").strip())
             if d1:
                 self.isco08_1d_titles.setdefault(d1, (row.get("major_label") or "").strip())
+
+    def valid_codes(self, taxonomy: str) -> Optional[Set[str]]:
+        if taxonomy == "soc2018":
+            return set(self.soc2018_titles)
+        if taxonomy == "broad_soc":
+            return set(self.soc2018_to_broad.values())
+        if taxonomy == "major_soc":
+            return set(self.soc2018_to_major.values())
+        if taxonomy == "isco08":
+            return set(self.isco08_titles)
+        if taxonomy == "isco08_2d":
+            return set(self.isco08_2d_titles)
+        if taxonomy == "isco08_1d":
+            return set(self.isco08_1d_titles)
+        return None
 
 
 class WeightRegistry:
     """Stores pluggable employment weights by taxonomy and region/vintage."""
 
     def __init__(self) -> None:
-        # weights[(taxonomy, profile_name)] = {code: employment_float}
         self._weights: Dict[Tuple[str, str], Dict[str, float]] = {}
         self.meta: Dict[Tuple[str, str], str] = {}
+        self.default_us_profile: str = "us_oews_2021"
 
     def register(self, taxonomy: str, profile: str, weights: Dict[str, float], description: str) -> None:
         self._weights[(taxonomy, profile)] = {k: v for k, v in weights.items() if v is not None and v > 0}
@@ -171,25 +191,20 @@ class WeightRegistry:
     def profiles_for(self, taxonomy: str) -> List[str]:
         return [p for (t, p) in self._weights.keys() if t == taxonomy]
 
-    def load_us_oews_defaults(self, onet_data_dir: Path, exposure_data_dir: Path) -> None:
-        """Load US BLS OEWS 2021 and OEWS 2023 mapped cleanly onto official SOC 2018 codes.
+    def load_us_oews_defaults(self, t2_dir: Path, spine: TaxonomySpine) -> None:
+        """Load official US BLS OEWS national employment mapped cleanly to civilian SOC 2018.
 
-        BLS OEWS reports ~12 combined/hybrid occupation codes (e.g. 31-1128 Home Health &
-        Personal Care Aides = 4.27M workers) rather than separate SOC 2018 codes. We split
-        those hybrid codes onto their official SOC 2018 children using BLS empirical weights
-        from `oews_soc_mapping.csv` (and equal splits for the remaining 4 OEWS combined codes),
-        so no major civilian occupations are silently dropped from employment-weighted rollups.
+        Automatically prefers May 2022 (`weights/national_M2022_dl.xlsx` or `.csv`) if present
+        (last full pre-GenAI year), falling back to official May 2021 (`national_May2021_dl.csv`,
+        140.9M civilian workers). Distributes official BLS OEWS combined/hybrid codes onto their
+        official SOC 2018 children using BLS empirical split weights from `oews_soc_mapping.csv`.
         """
-        # Official SOC 2018 code universe
-        soc18_valid: Set[str] = set()
-        for row in read_csv_rows(onet_data_dir / "ONET2019_to_SOC_Crosswalk_clean.csv"):
-            c = normalize_soc6(row.get("2018 SOC Code", ""))
-            if c and len(c) == 7:
-                soc18_valid.add(c)
+        xw_dir = t2_dir / "crosswalks"
+        w_dir = t2_dir / "weights"
+        soc18_valid = set(spine.soc2018_titles)
 
-        # Load BLS OEWS -> SOC 2018 hybrid split weights
         oews_splits: Dict[str, List[Tuple[str, float]]] = defaultdict(list)
-        map_path = exposure_data_dir / "Sam_Manning" / "data" / "intermediate" / "mappings" / "oews_soc_mapping.csv"
+        map_path = xw_dir / "oews_soc_mapping.csv"
         if map_path.exists():
             for row in read_csv_rows(map_path):
                 oc = normalize_soc6(row.get("oews_code", ""))
@@ -198,7 +213,7 @@ class WeightRegistry:
                 if oc and sc in soc18_valid and w and w > 0:
                     oews_splits[oc].append((sc, w))
 
-        # Explicit splits for the 4 OEWS combined codes whose mapping table entry points to a broad/hybrid code
+        # Explicit splits for BLS OEWS combined codes whose mapping table entry points to a broad/hybrid code
         extra_splits: Dict[str, List[Tuple[str, float]]] = {
             "31-1128": [("31-1121", 0.5), ("31-1122", 0.5)],
             "31-1120": [("31-1121", 0.5), ("31-1122", 0.5)],
@@ -206,14 +221,23 @@ class WeightRegistry:
             "13-2028": [("13-2022", 0.5), ("13-2023", 0.5)],
             "13-2020": [("13-2022", 0.5), ("13-2023", 0.5)],
             "25-2052": [("25-2055", 0.5), ("25-2056", 0.5)],
+            "15-1256": [("15-1252", 0.88), ("15-1253", 0.12)],  # May 2021 OEWS combined Software Devs & QA Analysts
+            "15-1257": [("15-1254", 0.5), ("15-1255", 0.5)],    # May 2021 OEWS combined Web Devs & Digital Interface Designers
+            "19-4099": [("19-4099", 1.0)],
+            "29-2098": [("29-2099", 1.0)],
+            "39-1098": [("39-1014", 0.5), ("39-1022", 0.5)],
+            "41-3091": [("41-3091", 1.0)],
+            "51-2090": [("51-2092", 0.83), ("51-2099", 0.17)],
         }
         for oc, pairs in extra_splits.items():
-            oews_splits[oc] = pairs
+            valid_pairs = [(sc, w) for sc, w in pairs if sc in soc18_valid]
+            if valid_pairs:
+                oews_splits[oc] = valid_pairs
 
         def distribute(raw_map: Mapping[str, float]) -> Dict[str, float]:
             out: Dict[str, float] = defaultdict(float)
             for code, emp in raw_map.items():
-                if not emp or emp <= 0:
+                if not emp or emp <= 0 or code.startswith("55-"):
                     continue
                 if code in soc18_valid:
                     out[code] += emp
@@ -225,55 +249,52 @@ class WeightRegistry:
                             out[sc] += emp * (w / tot_w)
             return dict(out)
 
-        raw_2021: Dict[str, float] = {}
-        p2021 = onet_data_dir / "GPTs-are-GPTs-main" / "data" / "national_May2021_dl.csv"
-        if p2021.exists():
-            for row in read_csv_rows(p2021):
-                if (row.get("O_GROUP") or "").strip().lower() == "detailed":
-                    code = normalize_soc6(row.get("OCC_CODE", ""))
-                    emp = to_float(row.get("TOT_EMP"))
-                    if code and emp and emp > 0:
-                        raw_2021[code] = emp
-        oews_2021 = distribute(raw_2021)
-        self.register("soc2018", "us_oews_2021", oews_2021, "US BLS OEWS May 2021 national employment mapped to SOC 2018")
-
-        raw_2023: Dict[str, float] = defaultdict(float)
-        p2023 = (
-            exposure_data_dir
-            / "Sam_Manning"
-            / "data"
-            / "intermediate"
-            / "geographic_analysis"
-            / "state_occupation_employment.csv"
-        )
-        if p2023.exists():
-            for row in read_csv_rows(p2023):
-                code = normalize_soc6(row.get("occupation_code", ""))
-                emp = to_float(row.get("total_employment"))
+        def read_oews_file(path: Path) -> Dict[str, float]:
+            rows = read_xlsx_rows(path) if path.suffix.lower() == ".xlsx" else read_csv_rows(path)
+            raw: Dict[str, float] = {}
+            for row in rows:
+                grp = (row.get("O_GROUP") or row.get("o_group") or "").strip().lower()
+                if grp != "detailed":
+                    continue
+                code = normalize_soc6(row.get("OCC_CODE") or row.get("occ_code") or "")
+                emp = to_float(row.get("TOT_EMP") or row.get("tot_emp"))
                 if code and emp and emp > 0:
-                    raw_2023[code] += emp
-        oews_2023 = distribute(raw_2023)
-        merged_2023 = dict(oews_2021)
-        merged_2023.update(oews_2023)
-        self.register(
-            "soc2018",
-            "us_oews_2023",
-            merged_2023,
-            f"US BLS OEWS 2023 ({len(oews_2023)} SOCs w/ hybrid splits) + May 2021 fallback ({len(merged_2023)} total SOCs)",
-        )
+                    raw[code] = emp
+            return distribute(raw)
+
+        # Load May 2021 official BLS OEWS
+        p2021 = w_dir / "national_May2021_dl.csv"
+        if p2021.exists():
+            w21 = read_oews_file(p2021)
+            self.register(
+                "soc2018",
+                "us_oews_2021",
+                w21,
+                f"Official US BLS OEWS May 2021 national employment ({len(w21)} civilian SOCs, {sum(w21.values())/1e6:.1f}M workers; pre-GenAI baseline)",
+            )
+            self.default_us_profile = "us_oews_2021"
+
+        # Optional May 2022 official BLS OEWS (preferred pre-GenAI year when file is present)
+        for cand in (w_dir / "national_M2022_dl.xlsx", w_dir / "national_M2022_dl.csv"):
+            if cand.exists():
+                w22 = read_oews_file(cand)
+                self.register(
+                    "soc2018",
+                    "us_oews_2022",
+                    w22,
+                    f"Official US BLS OEWS May 2022 national employment ({len(w22)} civilian SOCs, {sum(w22.values())/1e6:.1f}M workers; pre-GenAI baseline)",
+                )
+                self.default_us_profile = "us_oews_2022"
+                break
 
     def load_regional_isco_csv(self, csv_path: Path) -> List[str]:
-        """Load regional ISCO-08 employment weights from a CSV.
-
-        Expected columns: `region`, `isco08` (or `isco08_code`), `employment` (or `emp`).
-        Each unique `region` is registered as `isco_region_<slug>`.
-        """
+        """Load regional ISCO-08 employment weights from a CSV (columns: region, isco08, employment)."""
         by_region: Dict[str, Dict[str, float]] = defaultdict(dict)
         for row in read_csv_rows(csv_path):
             region = (row.get("region") or "").strip()
             code = normalize_isco4(row.get("isco08") or row.get("isco08_code") or "")
             emp = to_float(row.get("employment") or row.get("emp"))
-            if region and code and emp and emp > 0:
+            if region and code and not code.startswith("0") and emp and emp > 0:
                 by_region[region][code] = by_region[region].get(code, 0.0) + emp
         added: List[str] = []
         for region, wmap in by_region.items():
@@ -286,12 +307,11 @@ class WeightRegistry:
 class CrosswalkEngine:
     """Directed graph of occupational crosswalks with split-weighted projection."""
 
-    def __init__(self, spine: TaxonomySpine, weights: WeightRegistry, onet_data_dir: Path) -> None:
+    def __init__(self, spine: TaxonomySpine, weights: WeightRegistry, t2_dir: Path) -> None:
         self.spine = spine
         self.weights = weights
-        # edges[(src_tax, dst_tax)] = {src_code: set(dst_codes)}
         self.edges: Dict[Tuple[str, str], Dict[str, Set[str]]] = {}
-        self._load_edges(onet_data_dir)
+        self._load_edges(t2_dir / "crosswalks")
         self._register_us_derived_isco_weights()
 
     def _add_pair_table(
@@ -312,59 +332,58 @@ class CrosswalkEngine:
         if bidirectional:
             self.edges[(dst_tax, src_tax)] = dict(rev)
 
-    def _load_edges(self, data_dir: Path) -> None:
-        # 1. O*NET-SOC 2019 -> SOC 2018 (strictly many-to-1)
+    def _load_edges(self, xw_dir: Path) -> None:
+        valid_soc18 = set(self.spine.soc2018_titles)
+        valid_isco08 = set(self.spine.isco08_titles)
+
+        # 1. O*NET-SOC 2019 -> SOC 2018 (civilian only)
         pairs_onet19_soc18: List[Tuple[str, str]] = []
-        for row in read_csv_rows(data_dir / "ONET2019_to_SOC_Crosswalk_clean.csv"):
+        for row in read_csv_rows(xw_dir / "ONET2019_to_SOC_Crosswalk_clean.csv"):
             a = normalize_onet(row.get("O*NET-SOC 2019 Code", ""))
             b = normalize_soc6(row.get("2018 SOC Code", ""))
-            if a and b:
+            if a and b in valid_soc18:
                 pairs_onet19_soc18.append((a, b))
         self._add_pair_table("onetsoc2019", "soc2018", pairs_onet19_soc18, bidirectional=False)
 
         # 2. O*NET-SOC 2010 -> O*NET-SOC 2019
         pairs_onet10_19: List[Tuple[str, str]] = []
-        for row in read_csv_rows(data_dir / "ONET2010_to_2019_Crosswalk.csv"):
+        for row in read_csv_rows(xw_dir / "ONET2010_to_2019_Crosswalk.csv"):
             a = normalize_onet(row.get("O*NET-SOC 2010 Code", ""))
             b = normalize_onet(row.get("O*NET-SOC 2019 Code", ""))
-            if a and b:
+            if a and b and not b.startswith("55-"):
                 pairs_onet10_19.append((a, b))
         self._add_pair_table("onetsoc2010", "onetsoc2019", pairs_onet10_19, bidirectional=False)
 
-        # 3. SOC 2010 -> SOC 2018
+        # 3. SOC 2010 -> SOC 2018 (civilian only)
         pairs_soc10_18: List[Tuple[str, str]] = []
-        for row in read_xlsx_rows(data_dir / "soc_2010_to_2018_crosswalk_clean.xlsx"):
+        for row in read_xlsx_rows(xw_dir / "soc_2010_to_2018_crosswalk_clean.xlsx"):
             a = normalize_soc6(row.get("2010 SOC Code", ""))
             b = normalize_soc6(row.get("2018 SOC Code", ""))
-            if a and b:
+            if a and b in valid_soc18:
                 pairs_soc10_18.append((a, b))
         self._add_pair_table("soc2010", "soc2018", pairs_soc10_18, bidirectional=False)
 
-        # 4. ISCO-08 <-> SOC 2018 (bidirectional many-to-many)
+        # 4. ISCO-08 <-> SOC 2018 (strictly filtered to canonical civilian spines: drops 0310, 0211, 0315, 55-xxxx)
         pairs_isco_soc18: List[Tuple[str, str]] = []
-        for row in read_csv_rows(data_dir / "isco08_soc2018_crosswalk_with_titles.csv"):
+        for row in read_csv_rows(xw_dir / "isco08_soc2018_crosswalk_with_titles.csv"):
             a = normalize_isco4(row.get("ISCO-08 Code", ""))
             b = normalize_soc6(row.get("2018 SOC Code", ""))
-            if a and b:
+            if a in valid_isco08 and b in valid_soc18:
                 pairs_isco_soc18.append((a, b))
         self._add_pair_table("isco08", "soc2018", pairs_isco_soc18, bidirectional=True)
 
-        # 5. SOC 2018 -> Broad SOC and Major SOC (strictly many-to-1)
+        # 5. SOC 2018 -> Broad SOC and Major SOC
         self._add_pair_table("soc2018", "broad_soc", self.spine.soc2018_to_broad.items(), bidirectional=False)
         self._add_pair_table("soc2018", "major_soc", self.spine.soc2018_to_major.items(), bidirectional=False)
 
-        # 6. ISCO-08 4-digit -> 2-digit and 1-digit (strictly many-to-1)
-        self._add_pair_table(
-            "isco08", "isco08_2d", ((c, c[:2]) for c in self.spine.isco08_titles), bidirectional=False
-        )
-        self._add_pair_table(
-            "isco08", "isco08_1d", ((c, c[:1]) for c in self.spine.isco08_titles), bidirectional=False
-        )
+        # 6. ISCO-08 4-digit -> 2-digit and 1-digit
+        self._add_pair_table("isco08", "isco08_2d", ((c, c[:2]) for c in valid_isco08), bidirectional=False)
+        self._add_pair_table("isco08", "isco08_1d", ((c, c[:1]) for c in valid_isco08), bidirectional=False)
 
     def _register_us_derived_isco_weights(self) -> None:
-        """Project US SOC 2018 employment onto ISCO-08 via split weights as a default baseline."""
+        """Project US SOC 2018 employment onto civilian ISCO-08 via split weights (Emp(s)/k_s)."""
         edge_map = self.edges.get(("soc2018", "isco08"), {})
-        for profile in ("us_oews_2023", "us_oews_2021"):
+        for profile in self.weights.profiles_for("soc2018"):
             soc_w = self.weights.get("soc2018", profile)
             if not soc_w:
                 continue
@@ -380,11 +399,10 @@ class CrosswalkEngine:
                 "isco08",
                 profile,
                 dict(isco_w),
-                f"ISCO-08 employment proxy split-projected from {profile} (US labor-market structure)",
+                f"ISCO-08 employment proxy split-projected from {profile} (proportional split, not IPF)",
             )
 
     def find_path(self, src_tax: str, dst_tax: str) -> List[str]:
-        """BFS shortest path in the directed crosswalk graph."""
         if src_tax == dst_tax:
             return [src_tax]
         q: deque[List[str]] = deque([[src_tax]])
@@ -408,7 +426,6 @@ class CrosswalkEngine:
         dst_tax: str,
         weight_profile: str,
     ) -> Tuple[Dict[str, float], List[str], str]:
-        """Project scores across a single directed edge src_tax -> dst_tax using split weights."""
         edge_map = self.edges[(src_tax, dst_tax)]
         src_weights = self.weights.get(src_tax, weight_profile)
         use_weights = bool(src_weights) and weight_profile != "unweighted"
@@ -421,7 +438,6 @@ class CrosswalkEngine:
             if val is None:
                 continue
             targets = edge_map.get(s_code)
-            # Graceful fallback for newer O*NET 30.0 sub-codes (e.g. Teeselink): XX-XXXX.XX -> XX-XXXX
             if not targets and src_tax == "onetsoc2019" and dst_tax == "soc2018":
                 cand = normalize_soc6(s_code)
                 if cand in self.spine.soc2018_titles:
@@ -430,14 +446,13 @@ class CrosswalkEngine:
                 unmatched.append(s_code)
                 continue
             base_w = src_weights.get(s_code, 0.0) if use_weights else 1.0
-            # If employment is missing for a specific code (e.g. military), fall back to small/unweighted only if no weighted peers exist
             split_w = (base_w / len(targets)) if base_w > 0 else 0.0
             for t_code in targets:
                 if split_w > 0:
                     num[t_code] += split_w * val
                     den[t_code] += split_w
 
-        # Second pass: for any target that received ONLY zero-employment sources (e.g. military), take unweighted mean
+        # Unweighted fallback for any target receiving only zero-employment sources
         unw_num: Dict[str, float] = defaultdict(float)
         unw_den: Dict[str, float] = defaultdict(float)
         for s_code, val in scores.items():
@@ -471,31 +486,15 @@ class CrosswalkEngine:
         measure_id: str,
         scores_by_taxonomy: Mapping[str, Mapping[str, float]],
         target_taxonomy: str,
-        weight_profile: str = "us_oews_2023",
+        weight_profile: str = "us_oews_2021",
     ) -> Tuple[Dict[str, float], ProjectionAudit]:
-        """Project a measure to target_taxonomy, preferring native scores if available."""
-        # 1. Native-first: if the measure already provides target_taxonomy, use it directly
-        #    filtered strictly to the canonical spine so non-unit/spurious codes never leak into ranks.
         if target_taxonomy in scores_by_taxonomy:
             src_tax = target_taxonomy
-            valid_spine = (
-                set(self.spine.soc2018_titles) if target_taxonomy == "soc2018"
-                else set(self.spine.isco08_titles) if target_taxonomy == "isco08"
-                else None
-            )
-            cur_scores = {}
-            unmatched = []
-            for k, v in scores_by_taxonomy[src_tax].items():
-                if v is None:
-                    continue
-                if valid_spine is not None and k not in valid_spine:
-                    unmatched.append(k)
-                else:
-                    cur_scores[k] = v
+            cur_scores = {k: v for k, v in scores_by_taxonomy[src_tax].items() if v is not None}
             path = [src_tax]
             w_desc = "native"
+            unmatched: List[str] = []
         else:
-            # Pick the source taxonomy with the shortest path to target_taxonomy
             best_src = min(
                 scores_by_taxonomy.keys(),
                 key=lambda s: len(self.find_path(s, target_taxonomy)),
@@ -512,7 +511,15 @@ class CrosswalkEngine:
                     unmatched = step_unm
             w_desc = " -> ".join(step_labels)
 
-        universe_size = self._universe_size(target_taxonomy)
+        # Always filter output strictly to the canonical civilian spine (native AND crosswalked)
+        valid_spine = self.spine.valid_codes(target_taxonomy)
+        if valid_spine is not None:
+            dropped = [k for k in cur_scores if k not in valid_spine]
+            if dropped:
+                unmatched = list(unmatched) + dropped
+            cur_scores = {k: v for k, v in cur_scores.items() if k in valid_spine}
+
+        universe_size = len(valid_spine) if valid_spine is not None else 0
         n_src = sum(1 for v in scores_by_taxonomy[src_tax].values() if v is not None)
         n_tgt = len(cur_scores)
         audit = ProjectionAudit(
@@ -526,21 +533,6 @@ class CrosswalkEngine:
             n_target_universe=universe_size,
             coverage_pct=round(100.0 * n_tgt / universe_size, 1) if universe_size else 0.0,
             unmatched_source_count=len(unmatched),
-            unmatched_source_sample=sorted(unmatched)[:8],
+            unmatched_source_sample=sorted(set(unmatched))[:8],
         )
         return cur_scores, audit
-
-    def _universe_size(self, taxonomy: str) -> int:
-        if taxonomy == "soc2018":
-            return len(self.spine.soc2018_titles)
-        if taxonomy == "broad_soc":
-            return len(set(self.spine.soc2018_to_broad.values()))
-        if taxonomy == "major_soc":
-            return len(set(self.spine.soc2018_to_major.values()))
-        if taxonomy == "isco08":
-            return len(self.spine.isco08_titles)
-        if taxonomy == "isco08_2d":
-            return len(self.spine.isco08_2d_titles)
-        if taxonomy == "isco08_1d":
-            return len(self.spine.isco08_1d_titles)
-        return 0

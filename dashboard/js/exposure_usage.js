@@ -8,12 +8,13 @@
 
 function avgRanks(arr) {
   const n = arr.length;
-  const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => arr[a] - arr[b]);
+  const rvals = arr.map(v => Math.round(v * 1e9) / 1e9);
+  const idx = Array.from({ length: n }, (_, i) => i).sort((a, b) => rvals[a] - rvals[b]);
   const out = new Array(n);
   let i = 0;
   while (i < n) {
     let j = i;
-    while (j + 1 < n && arr[idx[j + 1]] === arr[idx[i]]) j++;
+    while (j + 1 < n && rvals[idx[j + 1]] === rvals[idx[i]]) j++;
     const r = 0.5 * (i + j) + 1;
     for (let k = i; k <= j; k++) out[idx[k]] = r;
     i = j + 1;
@@ -289,9 +290,9 @@ function buildUsageCatalog(adoptionData, netData) {
       group: "OpenAI (6-digit SOC)",
       label: "OpenAI Signals (US Share)",
       shortLabel: "OpenAI US",
-      subLabel: "796 6-digit SOC",
+      subLabel: "795 6-digit SOC",
       granularity: "detailed",
-      granularityLabel: "Detailed 6-digit SOC (IWA crosswalk, US)",
+      granularityLabel: "Detailed 6-digit SOC (emp-weighted IWA crosswalk, US)",
       unit: "% of work msgs",
       fmt: v => `${v.toFixed(2)}%`,
       values: oaiDetUs,
@@ -602,7 +603,7 @@ export function renderExposureVsUsage(expData, adoptionData, netData) {
         <span class="exp-grad-bar"></span>
         <span>+0.7</span>
       </div>
-      <div class="meta">Significance: <code>***</code> p &lt; 0.001 · <code>**</code> p &lt; 0.01 · <code>*</code> p &lt; 0.05. Broad SOC exposure scores are employment-weighted (US BLS OEWS 2023) from all constituent 6-digit SOCs.</div>
+      <div class="meta">Significance: <code>***</code> p &lt; 0.001 · <code>**</code> p &lt; 0.01 · <code>*</code> p &lt; 0.05. Broad SOC exposure scores are employment-weighted (official US BLS OEWS May 2021, pre-GenAI baseline) from all constituent civilian 6-digit SOCs.</div>
     `;
     matrixHost.appendChild(leg);
   }
