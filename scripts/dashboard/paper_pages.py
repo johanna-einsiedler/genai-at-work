@@ -497,7 +497,7 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption</a><a href="../papers.html">Studies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption</a><a href="../papers.html">Studies</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
 {self.summary_section()}<h2>1 · Task overview</h2>
