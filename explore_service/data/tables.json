@@ -1,7 +1,7 @@
 {
  "release": "dashboard-pilot-fac17111-v3",
  "release_number": 3,
- "built_at": "2026-12-01T23:32:01+00:00",
+ "built_at": "2026-12-02T14:05:42+00:00",
  "estimates": 3298,
  "studies": 107,
  "headline": 438,
@@ -334,7 +334,62 @@
   },
   {
    "name": "unit",
-   "meaning": "the measure's unit"
+   "meaning": "the measure's unit, as free text ('minutes', '5-point Likert scale', 'points')"
+  },
+  {
+   "name": "measure_kind",
+   "meaning": "for an outcome of performance (time, quality, dispersion), what the measure counts (code); `rating` is a judgement of the work on a scale (a 1 to 7 quality score, a grade); NULL for the other outcomes (attitudes, well-being, adoption …), whose scale is named only in `unit`",
+   "values": [
+    {
+     "value": "rating",
+     "label": "Rating on a scale",
+     "studies": 61
+    },
+    {
+     "value": "duration",
+     "label": "Duration per task or work item",
+     "studies": 46
+    },
+    {
+     "value": "output_count",
+     "label": "Output count per period",
+     "studies": 36
+    },
+    {
+     "value": "pass_rate",
+     "label": "Pass, acceptance or resolution rate",
+     "studies": 27
+    },
+    {
+     "value": "other",
+     "label": "Another measure",
+     "studies": 16
+    },
+    {
+     "value": "error_count",
+     "label": "Error and revision counts",
+     "studies": 13
+    },
+    {
+     "value": "dispersion",
+     "label": "Dispersion between workers",
+     "studies": 9
+    },
+    {
+     "value": "completion_share",
+     "label": "Completion share or composite index",
+     "studies": 9
+    },
+    {
+     "value": "throughput",
+     "label": "Throughput rate",
+     "studies": 9
+    }
+   ]
+  },
+  {
+   "name": "measure_kind_label",
+   "meaning": "what the measure counts (label)"
   },
   {
    "name": "subgroup",
@@ -376,7 +431,7 @@
   },
   {
    "name": "pct",
-   "meaning": "the AI arm's change against the no-AI arm in percent, positive when the AI arm did better; NULL when the estimate cannot be put on the percent scale"
+   "meaning": "the AI arm's change against the no-AI arm in percent, positive when the AI arm did better; NULL when the estimate cannot be put on the percent scale (a rating or score on a scale, an index, a standardised effect, or a paper that prints no level to divide by); why is not recorded per estimate: `measure_kind` and `unit` show what the measure is"
   },
   {
    "name": "pct_lo",

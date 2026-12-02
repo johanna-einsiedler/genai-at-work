@@ -26,6 +26,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from ..extraction.taxonomy import KIND_FINDING  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DASH = ROOT / "dashboard"
 OUT = ROOT / "explore_service" / "data"
@@ -40,6 +42,7 @@ EXPORT = r"""async () => {
   const head = new Set(C.headlines(core).map((d) => d.i)), headScale = new Set(C.headlines(core.filter((d) => d.pct || d.g)).map((d) => d.i));
   const fv = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
   const sf = (d, k) => { const v = fv((d.fields || {})[k]); return v == null || v === "" ? null : D.code(v); };
+  const mk = (d) => { const v = d.row.get("measure_kind"); return v == null || v === "" ? null : D.code(v); };      // the result row's own field (sf reads the study's)
   const DIR = { improved: "better", worse: "worse", null: "no_clear_effect", notest: "no_test" };
   const r1 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 1e4) / 1e4);     // as computed: rounding to one decimal turns a change of +0.04% into no change
   const kindLabel = (k) => (k === "productivity_time" ? "Time saved" : labelOf(tables.results, "finding_type", k));
@@ -50,7 +53,9 @@ EXPORT = r"""async () => {
     estimates.push({
       est_id: id, rid: rid(d), study: d.study, year: d.paper && d.paper.year ? +d.paper.year : null,
       task: d.taskName || d.task, task_type: tt, task_type_label: labelOf(tables.entries, "task_label", tt),
-      outcome_kind: kind, outcome_kind_label: kindLabel(kind), measure: d.measure, unit: d.unit || null, subgroup: d.subgroup || null, horizon: d.horizon || null,
+      outcome_kind: kind, outcome_kind_label: kindLabel(kind), measure: d.measure, unit: d.unit || null,
+      measure_kind: mk(d), measure_kind_label: mk(d) ? labelOf(tables.results, "measure_kind", mk(d)) : null,
+      subgroup: d.subgroup || null, horizon: d.horizon || null,
       role: d.role, full_sample: !d.subgroupRow, is_headline: head.has(d.i), is_headline_on_scale: headScale.has(d.i),
       pct: d.pct ? r1(d.pct.v) : null, pct_lo: d.pct ? r1(d.pct.lo) : null, pct_hi: d.pct ? r1(d.pct.hi) : null, pct_how: d.pct ? d.pct.how : null,
       direction: d.dir ? DIR[d.dir] || null : null, p: d.p || null, as_reported: d.effReported ? `${d.effReported}${d.effUnits ? " " + d.effUnits : ""}` : null,
@@ -80,12 +85,14 @@ COLUMNS = {
     "est_id": "the estimate's id (study id, a colon, the estimate's id in the paper's record); unique",
     "rid": "the study's id (12 characters)", "study": "the study's short reference, e.g. 'Noy & Zhang (2023)'", "year": "year of the paper",
     "task": "the task as the paper names it", "task_type": "the task type (code)", "task_type_label": "the task type (label)",
-    "outcome_kind": "the kind of outcome (code)", "outcome_kind_label": "the kind of outcome (label)", "measure": "the outcome as the paper measures it", "unit": "the measure's unit",
+    "outcome_kind": "the kind of outcome (code)", "outcome_kind_label": "the kind of outcome (label)", "measure": "the outcome as the paper measures it", "unit": "the measure's unit, as free text ('minutes', '5-point Likert scale', 'points')",
+    "measure_kind": "for an outcome of performance (time, quality, dispersion), what the measure counts (code); `rating` is a judgement of the work on a scale (a 1 to 7 quality score, a grade); NULL for the other outcomes (attitudes, well-being, adoption …), whose scale is named only in `unit`",
+    "measure_kind_label": "what the measure counts (label)",
     "subgroup": "the subgroup the estimate is for; NULL for the full sample", "horizon": "when the outcome was measured, where the paper says",
     "role": "main (the paper's main specification), supporting or robustness", "full_sample": "true when the estimate is for the full sample, false for a subgroup",
     "is_headline": "true for the headline estimate: one per outcome kind, task and arm pair of a study. The default set for every figure",
     "is_headline_on_scale": "the headline estimate picked among the estimates that have a percent change or a standardised effect; use it instead of is_headline when the figure shows pct",
-    "pct": "the AI arm's change against the no-AI arm in percent, positive when the AI arm did better; NULL when the estimate cannot be put on the percent scale",
+    "pct": "the AI arm's change against the no-AI arm in percent, positive when the AI arm did better; NULL when the estimate cannot be put on the percent scale (a rating or score on a scale, an index, a standardised effect, or a paper that prints no level to divide by); why is not recorded per estimate: `measure_kind` and `unit` show what the measure is",
     "pct_lo": "lower end of the 95% interval of pct, where the paper gives one", "pct_hi": "upper end of the 95% interval of pct", "pct_how": "how pct was obtained from what the paper prints",
     "direction": "better (the AI arm significantly better, p < 0.05), worse (significantly worse), no_clear_effect (tested, not significant), no_test (the paper gives no test); NULL when there is no effect to sign",
     "p": "the p-value as the paper prints it (text)", "as_reported": "the effect as the paper prints it (text)", "arm": "the AI arm", "compared_with": "the no-AI arm it is compared with",
@@ -94,7 +101,7 @@ COLUMNS = {
     "peer_reviewed": "true when the venue is peer reviewed, false when not", "preregistered": "yes, no or not_stated", "incentivized": "whether performance was incentivised: yes, no or not_stated",
     "unit_of_analysis": "individual, team, …", "reversed_design": "true when the paper sets people without the AI against people with it (a ban, a removal) and the estimate was turned round",
 }
-LISTED = ["task_type", "outcome_kind", "role", "direction", "ai_role", "who", "expertise", "design", "preregistered", "incentivized", "unit_of_analysis"]
+LISTED = ["task_type", "outcome_kind", "measure_kind", "role", "direction", "ai_role", "who", "expertise", "design", "preregistered", "incentivized", "unit_of_analysis"]
 
 
 def export(url=None, release=None):
@@ -132,6 +139,9 @@ def main() -> int:
     d = export(a.url, a.release)
     OUT.mkdir(parents=True, exist_ok=True)
     est = d["estimates"]
+    for e in est:                                   # the taxonomy's eight measure kinds; a term a paper's record proposed beside them ("word count", "views") is "other"
+        if e["measure_kind"] is not None and e["measure_kind"] not in KIND_FINDING:
+            e["measure_kind"], e["measure_kind_label"] = "other", "Another measure"
     ids = [e["est_id"] for e in est]
     assert len(set(ids)) == len(ids), "estimate ids are not unique"
     (OUT / "estimates.json").write_text(json.dumps(est, ensure_ascii=False), encoding="utf-8")

@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MODEL = os.environ.get("EXPLORE_MODEL", "gemini-4-hydrogen")    # answers in seconds; gemini-3.8-flash took 17 to 95 s on 1 Dec 2026
 PRICE = {"gemini-4-hydrogen": (1.5, 7.5), "gemini-3.1-pro-preview": (2.0, 12.0), "gemini-3.8-flash": (0.75, 3.75)}   # $ per million tokens in, out
-PLAN = {"version": "plan_sql_v2", "max_tokens": 4000, "thinking": 1024}   # v2 (2 Dec 2026): follow-up questions; v1 stays in prompts/ as the record of the first version
+PLAN = {"version": "plan_sql_v3", "max_tokens": 4000, "thinking": 1024}   # v3 (2 Dec 2026): the task types as the default rows of a figure; v2 (follow-up questions) and v1 stay in prompts/ as the records
 WRITE = {"version": "write_sql_v1", "max_tokens": 4000, "thinking": 1024}
 STR = {"type": "string"}
 PLAN_SCHEMA = {"type": "object", "properties": {

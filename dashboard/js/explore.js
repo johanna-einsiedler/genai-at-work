@@ -123,7 +123,9 @@ async function main() {
       fig.appendChild(row);
     }
     const p = document.createElement("p"); p.className = "count";
-    p.textContent = `${d.selected.estimates.toLocaleString("en")} estimates from ${d.selected.studies} studies are in the selection` + (d.chart.type === "table" ? "." : "; hover a mark for its values, click it to list the studies behind it.");
+    // a list cut at its last row, or groups the query leaves out: the rows then hold fewer estimates than the selection
+    const cut = d.selected.shown != null && d.selected.shown < d.selected.estimates ? ` (the rows shown hold ${d.selected.shown.toLocaleString("en")} of them)` : "";
+    p.textContent = `${d.selected.estimates.toLocaleString("en")} estimates from ${d.selected.studies} studies are in the selection${cut}` + (d.chart.type === "table" ? "." : "; hover a mark for its values, click it to list the studies behind it.");
     fig.appendChild(p);
 
     // 3 · the papers and the evidence

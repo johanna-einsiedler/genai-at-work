@@ -69,7 +69,10 @@ export function drawQuery(root, data, onPick) {
       const wide = dots && chart.y_format === "percent" && (hi > 150 || lo < -60);       // a few very large changes: the axis is compressed beyond ±10%, as in the percent strip
       const x = (wide ? d3.scaleSymlog().constant(10) : d3.scaleLinear()).domain([lo, hi === lo ? lo + 1 : hi]).range([left, W - right]);
       if (!wide) x.nice();
-      const ticks = wide ? [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]) : x.ticks(6);
+      // as many tick labels as the axis has room for (a label is about 50 px wide): at phone width six of them ran into each other
+      const room = Math.max(2, Math.floor((W - right - left) / 50));
+      let ticks = wide ? [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]) : x.ticks(Math.min(6, room));
+      if (wide && ticks.length > room) ticks = ticks.filter((t, i) => t === 0 || i % Math.ceil(ticks.length / room) === 0);
       svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
       svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fmtY).tickSize(4));
       svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(`${chart.y_label} →`);
