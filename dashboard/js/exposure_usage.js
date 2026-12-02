@@ -386,7 +386,7 @@ function ensureTooltip() {
   if (!tip) {
     tip = document.createElement("div");
     tip.id = "exp-usage-tip";
-    tip.className = "tip";
+    tip.className = "ml-tip";
     tip.style.display = "none";
     document.body.appendChild(tip);
   }
@@ -745,9 +745,11 @@ export function renderExposureVsUsage(expData, adoptionData, netData) {
     const ih = H - M.top - M.bottom;
 
     const svg = d3.select(scatterHost)
+      .append("div").style("overflow-x", "auto")     // on a narrow screen the chart keeps a readable size and scrolls sideways, as the page's other charts do
       .append("svg")
       .attr("viewBox", `0 0 ${W} ${H}`)
       .style("width", "100%")
+      .style("min-width", "720px")
       .style("height", "auto")
       .style("display", "block");
 
