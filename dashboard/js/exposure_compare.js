@@ -138,7 +138,7 @@ function ensureTip() {
   if (!tip) {
     tip = document.createElement("div");
     tip.id = "exp-usage-tip";
-    tip.className = "tip";
+    tip.className = "ml-tip";
     tip.style.display = "none";
     document.body.appendChild(tip);
   }
@@ -432,7 +432,7 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
 
     const W = 880, H = 310, M = { top: 14, right: 24, bottom: 42, left: 60 };
     const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
-    const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("height", "auto");
+    const svg = d3.select(box).append("div").style("overflow-x", "auto").append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("min-width", "660px").style("height", "auto");
     const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
     const x = d3.scaleLinear().domain(d3.extent(pts, d => d.x)).range([0, iw]).nice();
     const y = d3.scaleLinear().domain(d3.extent(pts, d => d.y)).range([ih, 0]).nice();
@@ -530,7 +530,7 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     const H = M.top + M.bottom + sorted.length * rowH;
     const iw = W - M.left - M.right;
 
-    const svg = d3.select(majHost).append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("height", "auto");
+    const svg = d3.select(majHost).append("div").style("overflow-x", "auto").append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("min-width", "700px").style("height", "auto");
     const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
 
     const ext = isPair ? [0, 100] : d3.extent(sorted, getV);
@@ -683,7 +683,11 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
       let list = rows.filter(r => !q || r[ck].toLowerCase().includes(q) || (r.title || "").toLowerCase().includes(q));
       list.sort((a, b) => {
         if (state.tableSort === "pre_genai") return (b.pre_genai_pctile ?? -1) - (a.pre_genai_pctile ?? -1);
-        if (state.tableSort === "shift") return ((b.post_genai_pctile ?? 0) - (b.pre_genai_pctile ?? 0)) - ((a.post_genai_pctile ?? 0) - (a.pre_genai_pctile ?? 0));
+        if (state.tableSort === "shift") {
+          // a row that lacks either composite has no shift: it goes last, as a missing value does under the other sorts
+          const shift = (r) => (r.post_genai_pctile != null && r.pre_genai_pctile != null ? r.post_genai_pctile - r.pre_genai_pctile : -Infinity);
+          return shift(b) - shift(a);
+        }
         if (state.tableSort === "disagree") return (sdMap.get(b[ck]) ?? -1) - (sdMap.get(a[ck]) ?? -1);
         if (state.tableSort === "measure") return (b.scores?.[spec.id] ?? -1e9) - (a.scores?.[spec.id] ?? -1e9);
         return (b.post_genai_pctile ?? -1) - (a.post_genai_pctile ?? -1);
@@ -857,9 +861,9 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     const y = d3.scaleLinear().domain([0, 1]).range([PAD, H - PAD]);
     const nodeById = new Map(net.nodes.map(n => [n.id, n]));
 
-    const svg = d3.select(netHost).append("svg")
+    const svg = d3.select(netHost).append("div").style("overflow-x", "auto").append("svg")
       .attr("viewBox", `0 0 ${W} ${H}`)
-      .style("width", "100%").style("height", "auto")
+      .style("width", "100%").style("min-width", "720px").style("height", "auto")
       .style("background", "var(--surface-2)")
       .style("border", "1px solid var(--line-soft)")
       .style("border-radius", "10px");

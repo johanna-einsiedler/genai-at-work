@@ -48,7 +48,7 @@ function ensureTip() {
   if (!tip) {
     tip = document.createElement("div");
     tip.id = "home-adopt-tip";
-    tip.className = "tip";
+    tip.className = "ml-tip";
     tip.style.display = "none";
     document.body.appendChild(tip);
   }
@@ -86,7 +86,7 @@ function drawMiniTimeline() {
   const iw = W - M.left - M.right;
   const x = d3.scaleLinear().domain([0, 34]).range([0, iw]);
 
-  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("height", "auto");
+  const svg = d3.select(host).append("div").style("overflow-x", "auto").append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("width", "100%").style("min-width", "680px").style("height", "auto");
   const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
 
   for (const [m, lbl] of [[0, "2024"], [12, "2025"], [24, "2026"]]) {
