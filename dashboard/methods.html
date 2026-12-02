@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
-<title>Methods — Generative AI at Work</title>
+<title>Methods &amp; Studies — Observatory on AI and Work</title>
 <meta name="description" content="The experimental evidence on generative AI at work: tasks, arms, outcomes and every reported estimate of the included papers, each number traceable to the passage it came from.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,15 +17,29 @@
 <header class="hero small">
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
-    <h1>Methods.</h1>
-    <p class="lede">How papers get onto these pages: the search, the screening against the inclusion criteria, the extraction of every reported result, and the taxonomies the figures use.</p>
+    <h1>Methods &amp; studies.</h1>
+    <p class="lede">How evidence enters the Observatory: systematic search, screening, extraction, and taxonomies for experimental studies; standardization and crosswalks for adoption and exposure data; and the complete catalog of every study and source covered.</p>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a><a href="#taxonomies" class="sub">Taxonomies</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore <span class="beta">Beta</span></a><a href="methods.html">Methods &amp; Studies</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
+  <div class="wrap jump-bar">
+    <span class="meta">Jump to:</span>
+    <div class="jump-pills" aria-label="Jump to methodology or studies section">
+      <span class="jump-group">
+        <a class="jump-pill p1" href="#search"><span class="jump-num">1</span>Literature review</a>
+        <span class="jump-sub"><a href="#screening">Screening</a> · <a href="#extraction">Extraction</a> · <a href="#taxonomies">Taxonomies</a></span>
+      </span>
+      <a class="jump-pill p2" href="#adoption-exposure"><span class="jump-num">2</span>Adoption &amp; exposure</a>
+      <span class="jump-group">
+        <a class="jump-pill p3" href="#all-studies"><span class="jump-num">3</span>All studies covered</a>
+        <span class="jump-sub"><a href="#all-studies-ae">Usage &amp; exposure</a> · <a href="#all-studies-exp">Experiments</a></span>
+      </span>
+    </div>
+  </div>
   <section id="search"><div class="wrap">
     <h2>Search</h2>
     <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below.</p>
@@ -176,9 +190,71 @@
     <div class="card" id="tree"></div>
     <details class="table" id="tax-tables"><summary>The three mappings as tables</summary><div class="tax-tables-body"><p class="meta">Loading the tables…</p></div></details>
   </div></section>
+
+  <section id="adoption-exposure"><div class="wrap">
+    <h2>Adoption &amp; exposure standardization</h2>
+    <p class="lead">Unlike the experimental literature review above—which relies on systematic search and screening—the <a href="adoption.html">Adoption &amp; Exposure</a> page is curated directly by the authors. For real-world usage, we include the three private frontier-model providers that currently publish structured occupational telemetry (Anthropic Economic Index R1–R6, OpenAI Signals R1–R2, and Google ATLAS v1). For occupational exposure, we curated <span data-count="n_exposure">18</span> theoretical indices from the labor-economics and AI literature, grouped into <strong>Post-GenAI</strong> (<span data-count="n_post">10</span>), <strong>Pre-GenAI</strong> (<span data-count="n_pre">6</span>), and <strong>Robotics</strong> (<span data-count="n_robo">2</span>). Hybrid indices that blend observed platform telemetry with theoretical capability (such as Anthropic's Observed Exposure) are excluded from the theoretical exposure comparisons to avoid circularity.</p>
+
+    <div class="card">
+      <h3>1. Reconciling occupational granularity across usage providers</h3>
+      <p class="caption">The three usage releases report work activity at different levels of the O*NET–SOC hierarchy and with different geographic coverage. We never broadcast a coarse group's value onto finer child occupations.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>Anthropic (AEI R6):</strong> Publishes usage shares and collaboration metrics at the 8-digit O*NET-SOC level (<code>XX-XXXX.XX</code>). We sum all constituent sub-occupations into each 6-digit SOC 2018 code (<code>XX-XXXX</code>) and compute share-weighted means for automation, augmentation, and autonomy. Broad-group shares are summed across every sub-occupation in the underlying CSV, not only those plotted in a network.</li>
+        <li><strong>OpenAI (Signals R2):</strong> Does not publish a native occupation column; instead, it releases quarterly work-related message shares across <strong>165 O*NET Intermediate Work Activities (IWAs)</strong> for 94 countries. Using O*NET's official <code>DWA_Reference</code> and <code>Tasks_to_DWAs</code> tables, we map each IWA to its constituent civilian 6-digit SOC 2018 occupations and distribute each IWA's share proportionally by <strong>US BLS OEWS employment</strong> (<code>Emp<sub>s</sub> / Σ Emp</code>)—preventing small occupations (such as Historians) from receiving inflated shares relative to large ones (such as Software Developers). (Iterative Proportional Fitting cannot be used here because no occupation-level OpenAI usage marginals exist; raking to employment marginals would erase usage differences across occupations.) This yields <strong><span data-count="oai_det">795</span> civilian 6-digit SOCs</strong> (summing to <span data-count="oai_us_sum">98.0%</span> US and <span data-count="oai_glob_sum">98.2%</span> Global), which roll up additively using the official SOC 2018 hierarchy across the cross-section, networks, quarterly trends, and regional profiles.</li>
+        <li><strong>Google ATLAS (v1):</strong> Publishes occupational work shares only at the <strong>Broad SOC (<code>XX-XXX0</code>)</strong> level (335 US / 375 Global broad occupations; outside the US, full occupation tables are Global-only). Entries flagged as quintile 1 with <code>0.0%</code> work share reflect privacy-suppression thresholds and are treated as missing (<code>null</code>), not zero.</li>
+        <li><strong>Common reference window (Q2 2026):</strong> Every cross-sectional view (occupation comparisons, networks, country profiles, maps, and regional summaries) uses the same period, <strong>April–June 2026</strong>, the only window covered by all three providers: Anthropic AEI R6 (mean of April and May 2026), Google ATLAS v1 (April 2026), and OpenAI Signals R2 (Q2 2026, which also covers more countries with work-activity data than Q3). Monthly OpenAI country measures (work share, gender, age, ask/do/express) are averaged over April–June. Time-series charts keep their full span and are labelled with their dates.</li>
+        <li><strong>Cross-platform comparisons:</strong> Combined multi-provider ranks use the <strong><span data-count="n_broad_shared">302</span> shared US Broad SOCs</strong> present across all three providers, while exposure-vs.-usage correlations evaluate each provider at its finest available granularity (6-digit SOC for Anthropic and OpenAI; Broad SOC for Google ATLAS).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Exposure crosswalks, split weights, composites, and US employment bias</h3>
+      <p class="caption">Published exposure indices span multiple taxonomies and vintages (SOC 2010, O*NET-SOC 2010/2019/30.0, SOC 2018, and ISCO-08). Our modular pipeline (<code>scripts/exposure/</code>, rebuilt from <code>t2_adoption_exposure/</code>) projects every measure onto two canonical <strong>civilian</strong> spines—<strong>SOC 2018</strong> (<span data-count="soc_det">848</span> detailed, <span data-count="soc_broad">456</span> broad, <span data-count="soc_major">22</span> major; military <code>55-0000</code> excluded; all 13 Physician specialties <code>29-1211</code>–<code>29-1229</code> mapped to official broad group <code>29-1210</code> Physicians) and <strong>ISCO-08</strong> (<span data-count="isco_4d">433</span> 4-digit, <span data-count="isco_2d">40</span> 2-digit, <span data-count="isco_1d">9</span> major; Armed Forces major group <code>0</code> excluded)—without inner-joining across measures.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>Native-first mapping &amp; strict spine filtering:</strong> Measures published natively in ISCO-08 (ILO 2023 &amp; 2025; DAIOE 2025) are kept directly at ISCO-08 rather than round-tripped through SOC. Every projection (native and crosswalked) is filtered strictly to the canonical civilian spine so non-unit codes or military codes cannot leak into ranks or correlations, and values are rounded to 9 decimals before midrank tie-grouping to prevent floating-point tie breaks.</li>
+        <li><strong>Era composites &amp; minimum coverage threshold:</strong> Each occupation's <strong>Post-GenAI</strong>, <strong>Pre-GenAI</strong>, and <strong>All-Exposure</strong> composite is the unweighted mean of its within-panel midrank percentiles across available constituent indices. To avoid reporting single-index scores as composites, an occupation must be covered by at least <strong><span data-count="min_comp">2</span> constituent indices</strong> in that era; occupations with fewer than <span data-count="min_comp">2</span> indices are left missing (displayed as <code>—</code> / NA) rather than imputed.</li>
+        <li><strong>Split-weighted many-to-many crosswalks (not IPF):</strong> When a source code <i>a</i> maps to <i>k<sub>a</sub></i> target codes, its weight is divided across its targets so high-multiplicity occupations do not dominate averages. Historical/O*NET ingestion steps (<code>SOC 2010 → SOC 2018</code> and <code>O*NET → SOC 2018</code>) use unweighted split weights (<code>1 / k<sub>a</sub></code>), whereas <code>SOC 2018 → Broad / Major / ISCO-08</code> projections use proportional employment-weighted splits (<code>Emp(a) / k<sub>a</sub></code>). Note that we use proportional split weights rather than <strong>Iterative Proportional Fitting (IPF)</strong>; for countries with rich national ISCO-08 labor-force data, an ad-hoc country-specific crosswalk or IPF could be applied, while here we keep a general cross-country baseline.</li>
+        <li><strong>Employment weighting &amp; US bias (pre-GenAI baseline):</strong> Rollups from 6-digit SOC to Broad SOC and Major Group—as well as SOC-to-ISCO projections—are weighted by official <strong>US BLS OEWS national employment</strong> (May 2021 pre-GenAI baseline, 140.9M civilian wage-and-salary workers; the pipeline automatically upgrades to official May 2022 OEWS when placed in <code>t2_adoption_exposure/weights/</code>). Combined BLS OEWS hybrid codes (e.g. <code>31-1120</code> Home Health &amp; Personal Care Aides, <code>15-1256</code> Software Developers &amp; QA) are distributed onto their official SOC 2018 children via BLS split weights so total employment matches BLS OEWS cleanly. <strong>Important caveat:</strong> we have not yet integrated non-US regional employment weights (e.g., ILOSTAT ISCO-08 weights for Latin America, Africa, MENA, Asia, or Europe). Aggregated major-group and ISCO-08 summaries therefore currently reflect the <strong>US labor-market employment structure</strong>; the pipeline's weight registry is designed to accept regional ISCO-08 weight tables in future releases.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Occupation similarity networks (Jobspace) &amp; ISCO-08 construction</h3>
+      <p class="caption">Both the SOC and ISCO-08 networks follow the occupational similarity backbone approach of <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3182071" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a>.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>SOC networks (Broad &amp; Detailed 6-digit):</strong> Built from O*NET task and work-activity similarity, extracting the Maximum Spanning Tree (MST) backbone plus top similarity edges so every occupation sits in a connected jobspace while preserving local occupational clusters.</li>
+        <li><strong>Native ESCO → ISCO-08 network:</strong> Rather than projecting the US O*NET graph onto ISCO-08, we construct the ISCO-08 jobspace natively from <strong>ESCO v1.1.1</strong> (3,007 occupations and 123,788 essential/optional skill relations). ESCO skill vectors are aggregated to <strong>423 civilian 4-digit ISCO-08 unit groups</strong> (essential = 1.0, optional = 0.5, normalized by ESCO occupation count), weighted by inverse document frequency (TF-IDF), and linked via pairwise cosine similarity into a 422-edge MST plus top local similarity edges (817 edges total).</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section id="all-studies"><div class="wrap">
+    <h2>All studies &amp; sources covered</h2>
+    <p class="lead">Every source included across the Observatory: the three frontier-provider adoption telemetry releases, the <span data-count="n_exposure">18</span> curated occupational exposure indices, and all systematically screened experimental studies.</p>
+
+    <div class="card" id="all-studies-ae">
+      <h3>Adoption telemetry providers (3 sources)</h3>
+      <p class="caption">Publicly released occupational usage datasets harmonized on the <a href="adoption.html">Adoption &amp; Exposure</a> page.</p>
+      <div id="sources-providers"></div>
+
+      <h3 style="margin-top:22px">Occupational exposure studies &amp; indices (<span data-count="n_exposure">18</span> theoretical measures)</h3>
+      <p class="caption">Academic AI, automation, RL, and robotics exposure measures projected onto civilian SOC 2018 and ISCO-08.</p>
+      <div id="sources-exposure"><p class="muted">Loading exposure catalog…</p></div>
+    </div>
+
+    <div id="all-studies-exp" style="margin-top:28px">
+      <h3>Experimental studies by task type</h3>
+      <div class="status" id="studies-status" style="margin:6px 0 14px"><span class="badge">loading the release…</span></div>
+      <div class="studies" id="list"></div>
+      <h3 style="margin-top:28px">All included experimental studies</h3>
+      <p class="caption">Open any study for its design, units, abstract claims traced to printed numbers, and reported results.</p>
+      <div id="cards"></div>
+    </div>
+  </div></section>
 </main>
 <script src="lib/d3.v7.min.js"></script>
 <script type="module" src="js/methods.js"></script>
 <script type="module" src="js/taxonomy.js"></script>
+<script type="module" src="js/methods_studies.js"></script>
 </body>
 </html>
