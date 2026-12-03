@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labor Market Impacts — AI and Work Research Observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .lm-note {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--stroke);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 0 0 22px;
+  }
+  .lm-note strong { color: var(--ink); }
+  .lm-filterbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 0 0 18px;
+  }
+  .lm-fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .lm-flabel { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 4px; }
+  .lm-dir-row {
+    display: grid;
+    grid-template-columns: 190px 1fr 74px;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  .lm-dir-label { color: var(--ink); font-weight: 500; line-height: 1.25; }
+  .lm-dir-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  .lm-bar-track {
+    display: flex;
+    height: 24px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--stroke);
+  }
+  .lm-bar-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    border-right: 1px solid rgba(74,74,74,0.35);
+    transition: opacity 0.15s;
+    cursor: default;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .lm-bar-seg:last-child { border-right: 0; }
+  .lm-bar-seg.loss { background: var(--worse); }
+  .lm-bar-seg.null { background: var(--null); }
+  .lm-bar-seg.gain { background: var(--better); }
+  .lm-bar-seg.other { background: var(--grey); }
+  .lm-dir-n { text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* 3x3 landscape dot-lollipop grid */
+  .lm-grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 960px) { .lm-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .lm-grid3 { grid-template-columns: 1fr; } }
+  .lm-mini {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .lm-mini h3 { font-size: 17.5px; margin-bottom: 2px; }
+  .lm-mini .caption { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .lm-dot-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr) 30px;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .lm-dot-row:hover { background: var(--surface-2); }
+  .lm-dot-row.active { background: var(--select); font-weight: 600; }
+  .lm-dot-name { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lm-dot-track { position: relative; height: 14px; display: flex; align-items: center; }
+  .lm-dot-stem { height: 2px; background: var(--line); border-radius: 2px; position: relative; }
+  .lm-dot-circle {
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--stroke);
+    transition: transform 0.12s;
+  }
+  .lm-dot-row:hover .lm-dot-circle { transform: translateY(-50%) scale(1.25); }
+  .lm-dot-val { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Floating rich hover popover */
+  .lm-tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 330px;
+    max-width: calc(100vw - 24px);
+    background: var(--paper);
+    border: 1px solid var(--stroke);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(31, 31, 31, 0.14);
+    padding: 12px 14px;
+    font: 12.5px/1.45 var(--sans);
+    color: var(--ink);
+    display: none;
+  }
+  .lm-tt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+  .lm-tt-title { font-family: var(--serif); font-size: 15.5px; font-weight: 500; color: var(--ink); }
+  .lm-tt-n { font-size: 12px; font-weight: 600; color: var(--blue-text); white-space: nowrap; }
+  .lm-tt-def {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .lm-tt-sec { margin-top: 6px; }
+  .lm-tt-sec-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 3px; }
+  .lm-tt-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .lm-tt-pill { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+  .lm-tt-bar-row { display: grid; grid-template-columns: 1fr 78px 24px; gap: 6px; align-items: center; margin: 2.5px 0; font-size: 11.5px; }
+  .lm-tt-bar-bg { height: 7px; background: var(--line-soft); border-radius: 4px; overflow: hidden; }
+  .lm-tt-bar-fill { height: 100%; background: var(--c1d); border-radius: 4px; }
+  .lm-tt-ex { font-size: 11.5px; color: var(--text-secondary); margin: 2px 0; padding-left: 8px; border-left: 2px solid var(--line); }
+  .lm-tt-hint { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line-soft); font-size: 11px; color: var(--muted); }
+
+  /* Shock x Intensity matrix */
+  .lm-matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .lm-matrix th { background: var(--surface-2); color: var(--ink); border-bottom: 1px solid var(--line); font-weight: 600; padding: 7px 8px; font-size: 11.5px; }
+  .lm-matrix td { padding: 6px 8px; border-bottom: 1px solid var(--line-soft); text-align: center; vertical-align: middle; }
+  .lm-matrix td:first-child { text-align: left; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .lm-bubble {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 1px solid var(--stroke);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lm-bubble.hi { background: var(--c1d); }
+
+  /* Study explorer */
+  .lm-search {
+    width: 100%;
+    max-width: 380px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 13.5px var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .lm-active-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 12px; min-height: 24px; }
+  .lm-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--blue); border: 1px solid var(--stroke);
+    font-size: 12px; color: var(--ink);
+  }
+  .lm-chip button { border: 0; background: none; cursor: pointer; font-weight: 600; padding: 0; color: var(--ink); }
+  .lm-study {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--paper);
+  }
+  .lm-study-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .lm-study-title { font-family: var(--serif); font-size: 17px; line-height: 1.3; color: var(--ink); margin: 0 0 4px; }
+  .lm-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .lm-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text-secondary); }
+  .lm-tag.gain { background: var(--better); border-color: var(--stroke); color: var(--ink); }
+  .lm-tag.loss { background: var(--worse); border-color: var(--stroke); color: var(--ink); }
+  .lm-tag.null { background: var(--null); border-color: var(--stroke); color: var(--ink); }
+  .lm-findings-list { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
+  .lm-f-item { padding: 7px 0; border-bottom: 1px dashed var(--line-soft); font-size: 13px; }
+  .lm-f-item:last-child { border-bottom: 0; }
+  .lm-quote { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 3px; }
+  @media (max-width: 640px) {
+    .lm-dir-row { grid-template-columns: 1fr; gap: 4px; }
+    .lm-dir-n { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="labor_market.html" aria-current="page" style="font-weight:600">Labor Market Impacts</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Track 3 · Empirical Labor-Market Studies (Prototype)</p>
+    <h1>Labor market impacts of generative AI</h1>
+    <p class="lede">Real-world empirical studies linking generative AI shocks, occupational exposure, and firm or worker adoption to employment, job postings, wages, and career-stage shifts.</p>
+    <div class="status">
+      <span class="badge ai_only">Preliminary · model-extracted · not yet human-audited</span>
+      <span id="lm-hero-meta">Loading corpus metadata…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="overview">
+    <div class="tiles" id="lm-kpis">
+      <div class="tile blue"><div class="v" data-kpi="papers">—</div><div class="l">Primary empirical GenAI studies</div></div>
+      <div class="tile pink"><div class="v" data-kpi="findings">—</div><div class="l">Main findings extracted</div></div>
+      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Named countries (+ multi-country)</div></div>
+      <div class="tile grey"><div class="v" data-kpi="quotes">—</div><div class="l">Quotes verified in full text</div></div>
+    </div>
+
+    <div class="lm-note">
+      <strong>Scope &amp; caveat:</strong> This prototype covers the <strong data-kpi="papers">—</strong> primary empirical Generative AI studies from the Track 3 screening pool (1 systematic review excluded; 664 kept abstracts still await PDFs). Hover over any dot in Section 01 for definitions, datasets, indices, and country details.
+    </div>
+  </section>
+
+  <!-- SECTION 01: WHAT HAS BEEN STUDIED (FIRST!) -->
+  <section id="landscape">
+    <h2><span class="num">01</span>What has been studied?</h2>
+    <p class="lead">A 3×3 overview of the corpus — outcomes, shocks, treatment intensity, data sources, identification, scale, sectors, countries, and entry-level definitions. <strong>Hover over any row</strong> for definitions and detailed breakdowns; <strong>click</strong> to filter the study explorer below.</p>
+
+    <div class="lm-grid3" id="lm-grid3"></div>
+
+    <div class="card">
+      <h3>Shock event × treatment intensity construction</h3>
+      <p class="caption">Number of primary empirical GenAI studies combining each temporal onset (rows) with each cross-sectional exposure or adoption measure (columns). Click any bubble to filter studies below.</p>
+      <div class="tablewrap" id="lm-matrix-wrap"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: HEADLINE FINDINGS -->
+  <section id="directions">
+    <h2><span class="num">02</span>What do the studies find?</h2>
+    <p class="lead">Polarity-adjusted direction of main findings: higher layoffs, exits, or labor-market slack are coded as <em>contraction / loss</em>, and AI-skill-mention postings can be separated from general hiring demand.</p>
+
+    <div class="lm-filterbar" id="lm-controls">
+      <div class="lm-fgroup" data-filter="unit">
+        <span class="lm-flabel">Count by</span>
+        <button class="seg on" data-val="findings">Findings</button>
+        <button class="seg" data-val="papers">Unique papers</button>
+      </div>
+      <div class="lm-fgroup" data-filter="scale">
+        <span class="lm-flabel">Scale</span>
+        <button class="seg on" data-val="all">All</button>
+        <button class="seg" data-val="macro">Macro</button>
+        <button class="seg" data-val="meso">Meso (Firms)</button>
+        <button class="seg" data-val="micro">Micro (Workers)</button>
+      </div>
+      <div class="lm-fgroup" data-filter="aiskill">
+        <span class="lm-flabel">AI-skill postings</span>
+        <button class="seg on" data-val="exclude">Exclude (recommended)</button>
+        <button class="seg" data-val="include">Include</button>
+      </div>
+      <div class="lm-fgroup" data-filter="sig">
+        <span class="lm-flabel">Inference</span>
+        <button class="seg on" data-val="all">All findings</button>
+        <button class="seg" data-val="tested">Tested (p&lt;.05 or null)</button>
+      </div>
+    </div>
+
+    <div class="legend" style="margin-bottom:14px">
+      <span><i class="sw" style="background:var(--worse)"></i>Contraction / loss (lower jobs, hiring, demand, or pay; higher layoffs)</span>
+      <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
+      <span><i class="sw" style="background:var(--better)"></i>Expansion / gain</span>
+      <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive share</span>
+    </div>
+
+    <div class="card">
+      <h3>Core labor-market outcomes</h3>
+      <p class="caption">Direction across labor demand (vacancies/postings), employment &amp; hiring, and wages &amp; earnings.</p>
+      <div id="lm-chart-outcomes"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Career stage &amp; entry-level split</h3>
+        <p class="caption">Employment &amp; labor demand split by worker career stage (finding-level classification).</p>
+        <div id="lm-chart-career"></div>
+      </div>
+      <div class="card">
+        <h3>Automation vs. augmentation channel</h3>
+        <p class="caption">Employment &amp; labor demand split by whether the measure captures substitution or complementarity.</p>
+        <div id="lm-chart-channel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: ENTRY-LEVEL VS SENIOR DEEP DIVE -->
+  <section id="entry-level">
+    <h2><span class="num">03</span>Deep dive: entry-level vs. senior workers</h2>
+    <p class="lead">When do studies find a junior penalty versus no effect or a gain? Slice the career-stage findings (employment, hiring, labor demand, and wages; excluding AI-skill-only postings) by data type, country, identification strategy, treatment intensity, entry-level definition, or automation vs. augmentation.</p>
+
+    <div class="lm-filterbar" id="lm-el-controls">
+      <div class="lm-fgroup" data-elfilter="dim">
+        <span class="lm-flabel">Slice by</span>
+        <button class="seg on" data-val="data_source">Data type</button>
+        <button class="seg" data-val="country">Country</button>
+        <button class="seg" data-val="id_strategy">Identification</button>
+        <button class="seg" data-val="treatment_intensity_type">Treatment intensity</button>
+        <button class="seg" data-val="seniority_def">Entry-level definition</button>
+        <button class="seg" data-val="channel">Automation vs. aug.</button>
+        <button class="seg" data-val="sector_focus">Sector</button>
+      </div>
+      <div class="lm-fgroup" data-elfilter="group">
+        <span class="lm-flabel">Worker group</span>
+        <button class="seg on" data-val="junior_all">Junior / entry-level (incl. gap)</button>
+        <button class="seg" data-val="entry_level_junior">Entry-level only</button>
+        <button class="seg" data-val="senior_experienced">Senior / experienced</button>
+      </div>
+      <div class="lm-fgroup" data-elfilter="unit">
+        <span class="lm-flabel">Count by</span>
+        <button class="seg on" data-val="findings">Findings</button>
+        <button class="seg" data-val="papers">Unique papers</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="lm-el-title">Junior / entry-level findings by data type</h3>
+      <p class="caption" id="lm-el-caption">Hover over any bar to inspect the underlying studies and printed estimates.</p>
+      <div id="lm-el-chart"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: STUDY EXPLORER -->
+  <section id="explorer">
+    <h2><span class="num">04</span>Browse studies &amp; findings</h2>
+    <p class="lead">Inspect individual studies, their harmonised metadata, and verified quotes from the extracted records.</p>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <input type="search" id="lm-search" class="lm-search" placeholder="Search titles, datasets, countries, or outcomes…">
+        <span class="meta" id="lm-explorer-count"></span>
+      </div>
+      <div class="lm-active-chips" id="lm-active-chips"></div>
+      <div id="lm-study-list"></div>
+      <div style="margin-top:12px;text-align:center">
+        <button class="seg" id="lm-show-more" style="display:none">Show more studies</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="lm-tooltip" class="lm-tooltip" role="tooltip" aria-hidden="true"></div>
+
+<footer class="wrap" style="padding:28px 0 48px;border-top:1px solid var(--line);margin-top:28px;font-size:13px;color:var(--muted)">
+  AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from <code>labeling/t3/genai_enriched_*.csv</code>.
+</footer>
+
+<script src="js/labor_market.js"></script>
+</body>
+</html>
