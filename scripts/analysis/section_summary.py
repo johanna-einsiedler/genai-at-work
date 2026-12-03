@@ -59,8 +59,8 @@ SECTIONS = {"covered": "The corpus", "overtime": "Effects over time", "effects":
 SECTION_KEYS = {"overtime": lambda k: k == "effects.over_time", "effects": lambda k: k.startswith("effects.") and k != "effects.over_time"}
 N_POINTS = 3
 LABELS = ("unchanged", "strengthened", "weakened", "reversed", "new")
-RID = re.compile(r"^[0-9a-f]{12}$")
-EST = re.compile(r"^[0-9a-f]{12}:.+$")
+RID = re.compile(r"^(?:[0-9a-f]{12}|nd[0-9a-f]{10})$")              # a paper of the widened search has an id that starts with nd
+EST = re.compile(r"^(?:[0-9a-f]{12}|nd[0-9a-f]{10}):.+$")
 COUNTS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"}
 MODEL_NAME = re.compile(r"\b[A-Za-z]+[-‑]\d[\w.]*")      # GPT-4, Claude-3.5: a name, not a quantity
 GATE_KEY = "gate:ack:937b7aab297a"                       # the password curtain's session acknowledgement (js/gate.js)

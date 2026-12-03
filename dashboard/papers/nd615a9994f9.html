@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Design and Implementation of a Generative AI–Based Digital Art Creation Assistan</title>
+<meta name="description" content="The study's units, the abstract's claims traced to printed cells, and the evidence on each task.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/gate.js"></script>
+<style>
+:root{--task:#c1e2ff;--unit:#f4e5c8;--arm:#c4e6dd;--ref:#9fd0c0;--ok:#1b6b3a;--bad:#a63d3d;--num:#6b4d00;--numbg:#fff2a8;--agg:#4f4484;--aggbg:#e5e3f1;--code:#f1f1f1}
+.pp main{max-width:1120px;margin:0 auto;padding-block:8px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pp h2{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px;text-wrap:balance}
+.pp h4.task{font-family:var(--serif);font-weight:500;font-size:1.1rem;margin:0 0 6px}
+.pp .mut{color:var(--muted)}.pp code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+.pp table{border-collapse:collapse;width:100%;font-size:14px}.pp th,.pp td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}.pp th{color:var(--muted);font-weight:500}
+.pp .tablewrap{overflow-x:auto}.pp .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.pp .sent{margin:18px 0}.pp .chain{border-left:3px solid var(--line);padding:6px 10px;margin:8px 0;min-width:0}.pp .cells{display:block;overflow-x:auto;width:auto;margin:6px 0}.pp .cells td,.pp .cells th{padding:3px 8px}
+.pp .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;margin-left:4px}.pp .chip.ok{color:var(--ok);border-color:var(--ok)}.pp .chip.bad{color:var(--bad);border-color:var(--bad)}
+.pp .chip.num{color:var(--num);background:var(--numbg);border-color:transparent}.pp .chip.agg{color:var(--agg);background:var(--aggbg);border-color:transparent}
+.pp .role{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.pp .role.main{color:var(--ok)}
+.pp svg text{font:12px var(--sans,Inter,system-ui,sans-serif);fill:var(--ink)}.pp svg .hd{fill:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}.pp svg .mut{fill:var(--muted)}
+.pp svg .lk{fill:none;stroke:var(--line);stroke-width:1.2}.pp svg .lk.ref{stroke-dasharray:4 3}.pp svg rect{stroke:var(--stroke);stroke-width:.6}.pp svg .nt{fill:var(--task)}.pp svg .nu{fill:var(--unit)}.pp svg .na{fill:var(--arm)}.pp svg .nr{fill:var(--ref)}
+.pp ul.ev{padding-left:18px}.pp ul.ev li{margin:3px 0}.pp li.miss{color:var(--muted)}.pp details{margin:6px 0}.pp summary{cursor:pointer}
+.pp .onet ul{margin:2px 0 8px;padding-left:18px}.pp img.tree{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pp .hero h1{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;margin:4px 0 6px;max-width:64ch}.pp .hero.small .wrap{padding-block:22px 18px}.pp .hero .lede{font-size:1rem;margin:0}
+.pp .facts{margin:10px 0}
+.pp .abs-sent{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.55;margin:0 0 4px;max-width:75ch}.pp .sent{margin:22px 0;padding-left:12px;border-left:3px solid var(--line)}.pp ul.claims{padding-left:18px}.pp ul.claims li{margin:10px 0}.pp .match{margin:4px 0 0}.pp .small{font-size:13.5px}
+.pp .sum{margin:22px 0 4px;max-width:75ch}.pp .sum p:first-child{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 6px}.pp .sum p.mut{font-size:12.5px;margin:0}
+.pp table.mains td{vertical-align:top}.pp td.num{position:relative;cursor:help;white-space:nowrap}
+.pp .hv{display:none;position:absolute;right:0;top:100%;z-index:20;width:min(620px,88vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px;line-height:1.45;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.pp tr.est:hover .hv,.pp tr.est:focus-within .hv,.pp tr.est.open .hv{display:block}.pp .hvh{font-weight:600;margin:8px 0 2px;color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}.pp .hvh:first-child{margin-top:0}
+.pp .hv ul{margin:2px 0;padding-left:16px}.pp .hv li{margin:3px 0}
+@media (max-width: 720px){.pp table.mains{display:block;overflow-x:auto;max-width:100%}.pp .hv{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:60vh;overflow:auto}}
+</style>
+</head>
+<body class="pp">
+<header class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">A Living Literature Review · AI and Work · one study</div>
+    <h1>Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System</h1>
+    <p class="lede">Rongfeng Cui · International Conference on Digital Transformation and Management · <a href="https://doi.org/10.1145/3795546.3795572" target="_blank" rel="noopener">doi:10.1145/3795546.3795572</a></p>
+  </div>
+</header>
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="../index.html">Home</a><a href="../analysis.html">Experimental Evidence</a><a href="../adoption.html">Adoption &amp; Exposure</a><a href="../papers.html">Database</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore with AI <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+</nav>
+<div class="wrap jump-bar">
+  <a class="jump-back" href="../papers.html#p-nd615a9994f9">← Database</a>
+  <span class="meta">Jump to:</span>
+  <div class="jump-pills" aria-label="Jump to section">
+    <a class="jump-pill p1" href="#task-overview"><span class="jump-num">1</span>Task overview</a>
+    <a class="jump-pill p2" href="#claims"><span class="jump-num">2</span>Abstract claims</a>
+    <a class="jump-pill p3" href="#main-estimates"><span class="jump-num">3</span>Main estimates</a>
+    <a class="jump-pill p4" href="#results-by-task"><span class="jump-num">4</span>Results by task</a>
+  </div>
+</div>
+<main>
+<h2 id="study-overview">Overview</h2>
+<div class="db-card study-top" id="overview" data-rid="nd615a9994f9"><dl class='db-facts db-more'><div><dt>Experimental design</dt><dd>Within person</dd></div><div><dt>Scale</dt><dd>Micro</dd></div><div><dt>Preregistered</dt><dd>not stated</dd></div><div><dt>Performance incentives</dt><dd>not stated</dd></div><div><dt>Focus topic</dt><dd>productivity</dd></div><div><dt>Focus dimension</dt><dd>supply</dd></div></dl></div>
+<h2 id='summary'>Summary</h2>
+<section class='sum'><p>In a within-person quasi-experiment, 238 professional creators and general users completed digital art tasks like concept sketches and mock-ups using either a proposed generative AI assistant or baseline tools. The AI assistant reduced the time to a usable draft (−34.4%) and increased participant satisfaction (+21.2%). The number of iterations also rose (+76.1%), though the record does not report whether these differences were statistically significant. For students only, perceived learning increased (+26.5%).</p><p class='mut'>Written by Gemini 3.1 Pro from this study's extracted record (its design, arms and headline estimates), not from the paper or its abstract. Every number was checked in code against the estimates the sentence cites; the wording has not yet been read by a coder.</p></section>
+<h2 id='abstract'>Abstract from the authors</h2>
+<section class='sum abs'><p>To address the recurring problems of missing inspiration, high technical barriers, and low efficiency in digital art creation, this paper designs and implements a generative AI–based digital art creation assistant system. The system is built around an improved Stable Diffusion backbone and integrates three core modules: text-to-image generation, multi-style transfer, and intelligent asset optimization. A cross-attention enhancement and multi-scale feature fusion strategy are used to improve detail fidelity and style consistency, while a lightweight acceleration layer shortens end-to-end latency. Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024×1024 images and a style-transfer match rate of 93.1%. In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100. A teaching case further illustrates how the system can be embedded into digital art education. The results suggest that the proposed system can be widely applied to illustration, game art, and visual effects production, lowering the entry barrier and providing efficient, personalized assistance for creators.</p><p class='mut'>The paper's own abstract, as the search record holds it. It was withheld from every model pass: the record above rests on the full text, and the summary on the record.</p></section>
+<h2 id="task-overview">1 · Task overview</h2>
+<p class="mut">Left the tasks, middle the study's outcomes (one node per outcome category, its measures under it), right the arms. A link from a task to an outcome means that outcome was measured on that task; the units in the tables below are those pairings. Dashed links lead to a reference arm.</p>
+<div class="card"><svg viewBox='0 0 980 564' width='100%' role='img' aria-label='tasks, outcomes and arms'>
+<line x1='240' y1='32.0' x2='300' y2='163.0' class='lk'/>
+<line x1='240' y1='32.0' x2='300' y2='32.0' class='lk'/>
+<line x1='240' y1='136.8' x2='300' y2='425.0' class='lk'/>
+<line x1='240' y1='136.8' x2='300' y2='32.0' class='lk'/>
+<line x1='240' y1='136.8' x2='300' y2='294.0' class='lk'/>
+<line x1='240' y1='241.6' x2='300' y2='425.0' class='lk'/>
+<line x1='240' y1='241.6' x2='300' y2='32.0' class='lk'/>
+<line x1='240' y1='241.6' x2='300' y2='294.0' class='lk'/>
+<line x1='240' y1='346.4' x2='300' y2='425.0' class='lk'/>
+<line x1='240' y1='346.4' x2='300' y2='32.0' class='lk'/>
+<line x1='240' y1='346.4' x2='300' y2='294.0' class='lk'/>
+<line x1='240' y1='451.2' x2='300' y2='163.0' class='lk'/>
+<line x1='240' y1='451.2' x2='300' y2='32.0' class='lk'/>
+<line x1='240' y1='451.2' x2='300' y2='294.0' class='lk'/>
+<line x1='700' y1='32.0' x2='740' y2='32.0' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='486.13333333333327' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='66.93333333333334' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='101.86666666666666' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='241.59999999999997' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='311.46666666666664' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='381.3333333333333' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='451.19999999999993' class='lk ref'/>
+<line x1='700' y1='32.0' x2='740' y2='206.66666666666666' class='lk '/>
+<line x1='700' y1='32.0' x2='740' y2='276.5333333333333' class='lk '/>
+<line x1='700' y1='32.0' x2='740' y2='346.4' class='lk '/>
+<line x1='700' y1='32.0' x2='740' y2='416.26666666666665' class='lk '/>
+<line x1='700' y1='32.0' x2='740' y2='521.0666666666666' class='lk '/>
+<line x1='700' y1='163.0' x2='740' y2='32.0' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='486.13333333333327' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='66.93333333333334' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='101.86666666666666' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='136.79999999999998' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='171.73333333333332' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='451.19999999999993' class='lk ref'/>
+<line x1='700' y1='163.0' x2='740' y2='206.66666666666666' class='lk '/>
+<line x1='700' y1='163.0' x2='740' y2='521.0666666666666' class='lk '/>
+<line x1='700' y1='294.0' x2='740' y2='486.13333333333327' class='lk ref'/>
+<line x1='700' y1='294.0' x2='740' y2='241.59999999999997' class='lk ref'/>
+<line x1='700' y1='294.0' x2='740' y2='311.46666666666664' class='lk ref'/>
+<line x1='700' y1='294.0' x2='740' y2='381.3333333333333' class='lk ref'/>
+<line x1='700' y1='294.0' x2='740' y2='451.19999999999993' class='lk ref'/>
+<line x1='700' y1='294.0' x2='740' y2='276.5333333333333' class='lk '/>
+<line x1='700' y1='294.0' x2='740' y2='346.4' class='lk '/>
+<line x1='700' y1='294.0' x2='740' y2='416.26666666666665' class='lk '/>
+<line x1='700' y1='294.0' x2='740' y2='521.0666666666666' class='lk '/>
+<line x1='700' y1='425.0' x2='740' y2='241.59999999999997' class='lk ref'/>
+<line x1='700' y1='425.0' x2='740' y2='311.46666666666664' class='lk ref'/>
+<line x1='700' y1='425.0' x2='740' y2='381.3333333333333' class='lk ref'/>
+<line x1='700' y1='425.0' x2='740' y2='276.5333333333333' class='lk '/>
+<line x1='700' y1='425.0' x2='740' y2='346.4' class='lk '/>
+<line x1='700' y1='425.0' x2='740' y2='416.26666666666665' class='lk '/>
+<rect x='10' y='20.0' width='230' height='26' rx='6' class='nt'/><text x='18' y='37.0'>T1 · System Benchmarking</text>
+<rect x='10' y='124.8' width='230' height='26' rx='6' class='nt'/><text x='18' y='141.8'>T2 · User Study: Professionals</text>
+<rect x='10' y='229.6' width='230' height='26' rx='6' class='nt'/><text x='18' y='246.6'>T3 · User Study: General Users and </text>
+<rect x='10' y='334.4' width='230' height='26' rx='6' class='nt'/><text x='18' y='351.4'>T4 · User Study (Pooled)</text>
+<rect x='10' y='439.2' width='230' height='26' rx='6' class='nt'/><text x='18' y='456.2'>T5 · Ablation Study</text>
+<rect x='300' y='20.0' width='400' height='26' rx='6' class='nu'/><text x='308' y='37.0'>time saved <tspan class='mut'>Avg. Time per 1024 × 1024, Time to usable draft,…</tspan></text>
+<rect x='300' y='151.0' width='400' height='26' rx='6' class='nu'/><text x='308' y='168.0'>output quality <tspan class='mut'>Style Match, Mean Quality, Style match</tspan></text>
+<rect x='300' y='282.0' width='400' height='26' rx='6' class='nu'/><text x='308' y='299.0'>secondary outcome <tspan class='mut'>Satisfaction, Perceived control over style, Perc…</tspan></text>
+<rect x='300' y='413.0' width='400' height='26' rx='6' class='nu'/><text x='308' y='430.0'>other <tspan class='mut'>Number of iterations</tspan></text>
+<rect x='740' y='20.0' width='230' height='26' rx='6' class='nr'/><text x='748' y='37.0'>C · Traditional toolchain</text>
+<rect x='740' y='54.93333333333333' width='230' height='26' rx='6' class='nr'/><text x='748' y='71.93333333333334'>C2 · Stable Diffusion baseline</text>
+<rect x='740' y='89.86666666666666' width='230' height='26' rx='6' class='nr'/><text x='748' y='106.86666666666666'>C3 · SDXL-like heavy model</text>
+<rect x='740' y='124.79999999999998' width='230' height='26' rx='6' class='nr'/><text x='748' y='141.79999999999998'>C4 · SANet-like baseline</text>
+<rect x='740' y='159.73333333333332' width='230' height='26' rx='6' class='nr'/><text x='748' y='176.73333333333332'>C5 · Attention-enhanced model</text>
+<rect x='740' y='194.66666666666666' width='230' height='26' rx='6' class='na'/><text x='748' y='211.66666666666666'>T1 · Proposed system</text>
+<rect x='740' y='229.59999999999997' width='230' height='26' rx='6' class='nr'/><text x='748' y='246.59999999999997'>C6 · Baseline Tools</text>
+<rect x='740' y='264.5333333333333' width='230' height='26' rx='6' class='na'/><text x='748' y='281.5333333333333'>T2 · Proposed System</text>
+<rect x='740' y='299.46666666666664' width='230' height='26' rx='6' class='nr'/><text x='748' y='316.46666666666664'>C7 · Simple design tool and clipa</text>
+<rect x='740' y='334.4' width='230' height='26' rx='6' class='na'/><text x='748' y='351.4'>T3 · AI assistant</text>
+<rect x='740' y='369.3333333333333' width='230' height='26' rx='6' class='nr'/><text x='748' y='386.3333333333333'>C8 · Baseline Tools</text>
+<rect x='740' y='404.26666666666665' width='230' height='26' rx='6' class='na'/><text x='748' y='421.26666666666665'>T4 · Proposed System</text>
+<rect x='740' y='439.19999999999993' width='230' height='26' rx='6' class='nr'/><text x='748' y='456.19999999999993'>C9 · System without multi-scale f</text>
+<rect x='740' y='474.13333333333327' width='230' height='26' rx='6' class='nr'/><text x='748' y='491.13333333333327'>C10 · System without cross-attenti</text>
+<rect x='740' y='509.0666666666666' width='230' height='26' rx='6' class='na'/><text x='748' y='526.0666666666666'>T5 · Full system</text>
+<text x='10' y='12' class='hd'>tasks</text><text x='300' y='12' class='hd'>outcomes (their measures collapsed)</text><text x='740' y='12' class='hd'>arms (reference arms darker)</text>
+</svg></div>
+
+<h2 id="claims">2 · What the abstract claims</h2>
+<p class="mut">Each sentence of the abstract that states a result; under it where the introduction and the conclusion restate it, and the estimands and estimates the claim was matched to, with whether its numbers could be reproduced from the printed cells.</p>
+<div class='sent'><p class='abs-sent'>“Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%.”</p><details><summary>Restated in the introduction and conclusion (1)</summary><ul class='ev'><li>On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images. <span class='mut'>p. 6</span></li></ul></details><details><summary>Matched estimands and estimates (2 claims)</summary><ul class='claims'><li><div>average generation time for 1024 × 1024 images on the system benchmarking task: 0.78 s</div><div class='match'><div class='mut'>time saved in System Benchmarking · Proposed system against Traditional toolchain; Proposed system against Stable Diffusion baseline; Proposed system against SDXL-like heavy model · Avg. Time per 1024 × 1024</div><div class='small'><span class='chip ok'>0.78 s reproduced</span> printed as it stands in est_E1_1.mean_treat from Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain, p. 5</div><div class='small'>Estimate: In System Benchmarking, Proposed system versus Traditional toolchain on Avg. Time per 1024 × 1024. <b>0.78 vs 2.1</b> <span class='mut'>· Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain, p. 5</span></div></div></li><li><div>style-transfer match rate on the system benchmarking task: 93.1%</div><div class='match'><div class='mut'>output quality in System Benchmarking · Proposed system against Stable Diffusion baseline; Proposed system against SDXL-like heavy model; Proposed system against SANet-like baseline; Proposed system against Attention-enhanced model; Proposed system against Traditional toolchain · Style Match, Mean Quality</div><div class='small'><span class='chip ok'>93.1% reproduced</span> printed as it stands in est_E4_1.mean_treat from Table 3, col Style Match (%), row Stable Diffusion baseline, p. 5</div><div class='small'>Estimate: In System Benchmarking, Proposed system versus Stable Diffusion baseline on Style Match. <b>93.1 vs 88.2</b> <span class='mut'>· Table 3, col Style Match (%), row Stable Diffusion baseline, p. 5</span></div></div></li></ul></details></div><div class='sent'><p class='abs-sent'>“In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100.”</p><details><summary>Restated in the introduction and conclusion (3)</summary><ul class='ev'><li>Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]. <span class='mut'>p. 2</span></li><li>Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system. <span class='mut'>p. 6</span></li><li>On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style. <span class='mut'>p. 6</span></li></ul></details><details><summary>Matched estimands and estimates (2 claims)</summary><ul class='claims'><li><div>creation efficiency (time taken) on the pooled user study task: improved by 51.4% compared with traditional tools</div><div class='match'><div class='mut'>time saved in User Study (Pooled) · Proposed System against Baseline Tools · Time to usable draft · mixed user study (86 professionals and 152 general users)</div><div class='small'><span class='chip bad'>51.4% not reproduced</span> computed as (mean_ref - mean_treat) / mean_treat from Table 4, col Relative Change, row Time to usable draft (min), p. 6</div><div class='small'>Estimate: In User Study (Pooled), Proposed System versus Baseline Tools on Time to usable draft. <b>−34.4%</b> <span class='mut'>· Table 4, col Relative Change, row Time to usable draft (min), p. 6</span></div></div></li><li><div>mean satisfaction score on the pooled user study task: 88.6/100</div><div class='match'><div class='mut'>secondary outcome in User Study (Pooled) · Proposed System against Baseline Tools · Satisfaction, Perceived control over style, Perceived learning · mixed user study (86 professionals and 152 general users)</div><div class='small'><span class='chip ok'>88.6/100 reproduced</span> printed as it stands in est_E21_1.mean_treat from Table 4, col Relative Change, row Satisfaction (0–100), p. 6</div><div class='small'>Estimate: In User Study (Pooled), Proposed System versus Baseline Tools on Satisfaction. <b>+21.2%</b> <span class='mut'>· Table 4, col Relative Change, row Satisfaction (0–100), p. 6</span></div></div></li></ul></details></div>
+
+<h2 id="main-estimates">3 · Main estimates</h2>
+<p class="mut">One row per main estimate the analysis figures use (the release's headline rule), the number as the paper reports it. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it; the units the rule passed over are folded below the table.</p>
+<table class='mains'><thead><tr><th>unit</th><th>measure</th><th>arms</th><th>main estimate</th><th>p</th><th>id</th></tr></thead><tbody><tr class='est' tabindex='0'><td><b>U9</b> time saved<div class='mut'>User Study (Pooled)</div></td><td>Time to usable draft <span class=mut>(min)</span><div class=mut>full sample</div></td><td>Proposed System <span class='mut'>vs</span> Baseline Tools</td><td class='num'><b>−34.4%</b><div class='hv'><div class='hvh'>Where it comes from</div><div>Table 4, col Relative Change, row Time to usable draft (min), p. 6 — “Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%” <span class='mut'>(p. 6)</span></div><div class='hvh'>How it was calculated</div><ul><li><b>51.4%</b> claimed in the abstract ← formula <code>(mean_ref - mean_treat) / mean_treat</code> = 0.523 <span class='chip bad'>claimed 51.4%, the formula gives 0.523</span><div class=mut>mean_ref = 46.3 (Table 4, col Relative Change, row Time to usable draft (min), p. 6); mean_treat = 30.4 (Table 4, col Relative Change, row Time to usable draft (min), p. 6)</div></li></ul><div class='hvh'>Reference sentences</div><ul><li><b>C3</b> creation efficiency (time taken) on the pooled user study task: improved by 51.4% compared with traditional tools<div class='mut'>abstract: “In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100.”</div><div class='mut'>I54 p. 2: “Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields h”</div><div class='mut'>D8 p. 6: “Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system.”</div><div class='mut'>D10 p. 6: “On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style.”</div></li></ul><div class='mut'>chosen as the main estimate: one claim, numeric → derived by formula</div></div></td><td>—</td><td><code>est_E19_1</code></td></tr><tr class='est' tabindex='0'><td><b>U10</b> other<div class='mut'>User Study (Pooled)</div></td><td>Number of iterations <span class=mut>(count)</span><div class=mut>full sample</div></td><td>Proposed System <span class='mut'>vs</span> Baseline Tools</td><td class='num'><b>+76.1%</b><div class='hv'><div class='hvh'>Where it comes from</div><div>Table 4, col Relative Change, row Number of iterations, p. 6 — “Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%” <span class='mut'>(p. 6)</span></div><div class='hvh'>How it was calculated</div><div>The number as printed; no claimed number is derived from it.</div><div class='hvh'>Reference sentences</div><ul><li><b>d7</b> the system encourages more iterations<div class='mut'>discussion: “Second, when embedded into a teaching and practice context, the system encourages more iterations and broader style exploration while Figure 5: Ablation study of multi-scale fusion and crossattention refinement. shortening the time needed to produce usable drafts (Table 4, Figure 4).”</div><div class='mut'>I54 p. 2: “Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields h”</div><div class='mut'>D11 p. 6: “The system also encouraged more 183”</div><div class='mut'>D12 p. 7: “Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the crea”</div></li></ul><div class='mut'>chosen as the main estimate: no abstract claim → the discussion&#x27;s: one claim, not numeric → no number about it anywhere → results lead</div></div></td><td>—</td><td><code>est_E20_1</code></td></tr><tr class='est' tabindex='0'><td><b>U11</b> secondary outcome<div class='mut'>User Study (Pooled)</div></td><td>Satisfaction <span class=mut>(0-100)</span><div class=mut>full sample</div></td><td>Proposed System <span class='mut'>vs</span> Baseline Tools</td><td class='num'><b>+21.2%</b><div class='hv'><div class='hvh'>Where it comes from</div><div>Table 4, col Relative Change, row Satisfaction (0–100), p. 6 — “Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%” <span class='mut'>(p. 6)</span></div><div class='hvh'>How it was calculated</div><ul><li><b>88.6/100</b> claimed in the abstract ← printed as it stands in <code>est_E21_1.mean_treat</code> = 88.6 <span class='chip ok'>reproduced</span><div class=mut>mean_treat = 88.6 (Table 4, col Relative Change, row Satisfaction (0–100), p. 6)</div></li></ul><div class='hvh'>Reference sentences</div><ul><li><b>C4</b> mean satisfaction score on the pooled user study task: 88.6/100<div class='mut'>abstract: “In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100.”</div><div class='mut'>I54 p. 2: “Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields h”</div><div class='mut'>D8 p. 6: “Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system.”</div><div class='mut'>D10 p. 6: “On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style.”</div></li></ul><div class='mut'>chosen as the main estimate: one claim, numeric → printed</div></div></td><td>—</td><td><code>est_E21_1</code></td></tr></tbody></table><details><summary>2 more main estimates not in the analysis figures (units whose headline the release's rule did not pick: subgroup-only, variant or pooled contrasts)</summary><table class='mains'><thead><tr><th>unit</th><th>measure</th><th>arms</th><th>main estimate</th><th>p</th><th>id</th></tr></thead><tbody><tr class='est' tabindex='0'><td><b>U1</b> time saved<div class='mut'>System Benchmarking</div></td><td>Avg. Time per 1024 × 1024 <span class=mut>(s)</span><div class=mut>full sample</div></td><td>Proposed system <span class='mut'>vs</span> Traditional toolchain</td><td class='num'><b>0.78 vs 2.1</b><div class='hv'><div class='hvh'>Where it comes from</div><div>Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain, p. 5 — “Traditional toolchain | 2.10 (brush preset render) | – | 3.8” <span class='mut'>(p. 5)</span></div><div class='hvh'>How it was calculated</div><ul><li><b>0.78 s</b> claimed in the abstract ← printed as it stands in <code>est_E1_1.mean_treat</code> = 0.78 <span class='chip ok'>reproduced</span><div class=mut>mean_treat = 0.78 (Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain, p. 5)</div></li></ul><div class='hvh'>Reference sentences</div><ul><li><b>C1</b> average generation time for 1024 × 1024 images on the system benchmarking task: 0.78 s<div class='mut'>abstract: “Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%.”</div><div class='mut'>D9 p. 6: “On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images.”</div></li></ul><div class='mut'>chosen as the main estimate: one claim, numeric → printed</div></div></td><td>—</td><td><code>est_E1_1</code></td></tr><tr class='est' tabindex='0'><td><b>U2</b> output quality<div class='mut'>System Benchmarking</div></td><td>Style Match <span class=mut>(%)</span><div class=mut>full sample</div></td><td>Proposed system <span class='mut'>vs</span> Stable Diffusion baseline</td><td class='num'><b>93.1 vs 88.2</b><div class='hv'><div class='hvh'>Where it comes from</div><div>Table 3, col Style Match (%), row Stable Diffusion baseline, p. 5 — “Stable Diffusion baseline | 1.50 | 88.2 | 4.1” <span class='mut'>(p. 5)</span></div><div class='hvh'>How it was calculated</div><ul><li><b>93.1%</b> claimed in the abstract ← printed as it stands in <code>est_E4_1.mean_treat</code> = 93.1 <span class='chip ok'>reproduced</span><div class=mut>mean_treat = 93.1 (Table 3, col Style Match (%), row Stable Diffusion baseline, p. 5)</div></li></ul><div class='hvh'>Reference sentences</div><ul><li><b>C2</b> style-transfer match rate on the system benchmarking task: 93.1%<div class='mut'>abstract: “Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%.”</div><div class='mut'>D9 p. 6: “On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images.”</div></li></ul><div class='mut'>chosen as the main estimate: one claim, numeric → printed</div></div></td><td>—</td><td><code>est_E4_1</code></td></tr></tbody></table></details>
+
+<h2 id="results-by-task">4 · The results as reported, by task</h2>
+<p class="mut">From the current release: per task its arms and the main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
+<article class="paper" id="results" data-rid="nd615a9994f9"><p class="mut">loading the release…</p></article>
+<div id="panel"></div>
+</main>
+<script>document.querySelectorAll("tr.est").forEach((tr) => tr.addEventListener("click", () => tr.classList.toggle("open")));</script>
+<script src="../lib/d3.v7.min.js"></script>
+<script type="module" src="../js/study-results.js"></script>
+</body>
+</html>

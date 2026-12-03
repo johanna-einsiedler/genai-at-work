@@ -290,3 +290,22 @@ The removed working files are in the git history:
 - the per-round keys, the labelling pages and the intermediate gold files: `git log --diff-filter=D --stat -- screening/`.
 
 `final/` holds an older replication copy that still includes some of them.
+
+## Flagged papers, and the widened search in a release (3 December 2026)
+
+`python3 -m scripts.extraction.review_flagged --page` gathers every included Work experiments paper that is flagged
+for a person, from the first pool and the widened search, into `labeling/review_flagged/flagged.csv` and a local page
+`labeling/review_flagged/review.html` (not committed: it links to the PDFs on this computer). A paper is listed when
+its record contradicts a criterion (no reference arm without AI, no performance outcome, a design that is not
+identified, every size at 200 or under, a sample size neither the gate nor the record settles), when a headline
+estimate scores high on the triage, when the full-text judge flagged it, or when its text cannot be read. The page
+shows the flags, what the record says on them with the quoted passages, and takes one decision per paper; the answers
+stay in the browser and are exported as JSON. On 3 December: 60 papers, 22 of the pool and 38 of the widened search.
+
+The widened search's papers that are in so far went into the dashboard's release the same day, flagged ones included
+(the user's choice): `screening/scopes/no_design/fulltext/to_release_20261203.txt` (92 papers: 59 without a flag, 33
+flagged). `second_reports.csv` beside it lists the records left out as another report of a paper already held, or as
+a wrong file: two other versions of pool papers, three preprints whose article is also in the widened set (found
+through the DOI lookup), and one record whose PDF is a pool paper. Of the 266 widened papers extracted, 135 are
+excluded on sample size by their record and 37 by the document check.
+

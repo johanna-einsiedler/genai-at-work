@@ -61,6 +61,20 @@ time" shows all papers per publication year, then one small panel per category w
    of all main-specification estimates is gone. Counting studies, its totals are studies, each once over all its types of
    task (as the over-time figure counts: 40 of 60 for time saved), while the chart, drawn by type of task, shows a study
    in every row it covers (69 entries).
+   **Release `dashboard-pilot-fac17111-v6` (3 Dec 2026, the user: "push the updated data to the dashboard", flagged
+   papers too):** 175 papers, 112 of the first pool (its six newly extracted ones in, the three the document check took
+   out gone) and 63 of the widened search (ids `nd…`), which enter a release for the first time. The widened papers'
+   records were copied into `labeling/split/`; their authors, venue and kind of document come from OpenAlex
+   (`scripts/screening/widened_meta.py` -> `screening/scopes/no_design/release_meta.jsonl`, read with the pool by
+   `common.load_papers()`). Not in yet: 9 widened papers whose PDF lies on the external drive (the engine needs the
+   file), 8 whose task labels were still in a batch job, 8 with every arm on AI (the automatic filter), and four
+   records that are another report or the wrong file (`same_study.py`). A release that adds papers: move stale
+   files out of `labeling/metalens/import_pilot/`, import the new papers (`build.py --ids`, or several importers on
+   separate lists; about a minute a paper), `build.py --no-import` to cut, then the sidecars in the order of the
+   1 Dec note, `paper_pages --ids`, `screening_flow`, `section_summary --dump --write --previous <last> --bundle`.
+   Two records with one DOI share one paper in the engine, which keeps the first one's title: correct it with
+   `PATCH /api/documents/<id>/paper` before cutting, or the page finds no id for the paper. v4 and v5 were cut
+   and replaced the same day (a wrong-file record, then those two titles) and are not on the site.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html` (the Database tab, "Database of studies"): first the experimental studies (`js/papers-page.js`): a search,
