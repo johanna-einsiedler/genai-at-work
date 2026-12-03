@@ -58,6 +58,19 @@ def all_titles():
     return tt
 
 
+def in_use(out):
+    """Is this the folder of the records in use (labeling/split)? Its routed.csv is the pool's routing file, written by
+    route.py --write over every record, and no run's own file may take its place."""
+    return out.resolve() == (ROOT / "labeling" / "split").resolve()
+
+
+def state_dir(out, prefix):
+    """Where a run keeps its own files: the records' folder, or labeling/llm/batches/<prefix>/ for the records in use."""
+    d = (ROOT / "labeling" / "llm" / "batches" / prefix) if in_use(out) else out
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
 def done(out, rid, tag=None):
     return ((out / rid / "runs" / tag) if tag else (out / rid)).joinpath("record.json").exists()
 
@@ -75,7 +88,7 @@ def run(a):
     tt = all_titles()
     store = S.STORE / f"split_{S.split_hash()}_{S.MODEL}"
     store.mkdir(parents=True, exist_ok=True)
-    state_f = out / "batch_state.json"
+    state_f = state_dir(out, a.prefix) / "batch_state.json"
     state = json.loads(state_f.read_text()) if state_f.exists() else {"spent_at_start": spent(store, S.MODEL), "started_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     state_f.write_text(json.dumps(state, indent=1))
     used = lambda: spent(store, S.MODEL) - state["spent_at_start"]
@@ -137,7 +150,7 @@ def run(a):
             list(ex.map(live, rest))
     for rid, why in sorted(failed.items()):
         say(f"   failed {rid}: {why}")
-    (out / "failed.json").write_text(json.dumps(failed, indent=1))
+    (state_dir(out, a.prefix) / "failed.json").write_text(json.dumps(failed, indent=1))
     # the three design readings into one record: every paper whose record does not carry them yet (a run that was stopped
     # between the last answer and this step left three such records on 3 Dec 2026)
     merge_readings(out, ids, ST)
@@ -173,6 +186,10 @@ def status(a):
     ids = [x for x in Path(a.ids).read_text().split() if x.strip()]
     have = [r for r in ids if done(out, r)]
     merge_readings(out, have, ST)
+    if in_use(out):                                                 # the records in use: the routing is route.py --write's, over every record
+        print(json.dumps({"papers": len(ids), "extracted": len(have), "with_three_design_readings": sum(1 for r in have if all(done(out, r, t) for t in RUNS)),
+                          "next": "python3 -m scripts.extraction.route --write, then the steps a release needs"}, indent=1))
+        return 0
     rows = R.routing(rids=set(have)) if have else []
     if have:
         with (out / "routed.csv").open("w", newline="", encoding="utf-8") as f:
