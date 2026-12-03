@@ -75,6 +75,15 @@ time" shows all papers per publication year, then one small panel per category w
    Two records with one DOI share one paper in the engine, which keeps the first one's title: correct it with
    `PATCH /api/documents/<id>/paper` before cutting, or the page finds no id for the paper. v4 and v5 were cut
    and replaced the same day (a wrong-file record, then those two titles) and are not on the site.
+   **Release `dashboard-pilot-fac17111-v7` (3 Dec 2026, evening, the user: "can we add these?"):** 191 papers, 111 of
+   the first pool and 80 of the widened search: the 17 that v6 lacked (9 with the PDF on the external drive, 8 whose task
+   labels were outstanding; the labels came from live calls, the batch job was cancelled). One of the 17, Hamza, Siemon &
+   Awan (2026), was in the releases up to v6 under a wrong name: the first pool's record `0e925a5517f8` (Ragkhitwetsagul et
+   al., "AIDev") had that paper's PDF under it. On the user's decision the widened record `nda42173426e` replaces it
+   (`WRONG_FILE` in `scripts/extraction/same_study.py`); the old record's study page is gone. The engine holds one
+   document per PDF in a dataset: a second import of the same file reports "imported" and stays outside the dataset, so
+   count the documents after an import. The funnel on the Methods page still ends at the first pool's 112 studies and
+   says in its closing note that one record was read from another paper's file.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html` (the Database tab, "Database of studies"): first the experimental studies (`js/papers-page.js`): a search,
