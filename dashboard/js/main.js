@@ -1,6 +1,5 @@
 // main.js — the analysis page (analysis.html): load the release, derive, draw. Every number is a row
 // of the release; hover a mark to see the passage it was read from, click to pin it under the figure.
-// A click on a bar of "The corpus" filters that section's other charts to those studies.
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
@@ -9,13 +8,14 @@ import { drawWhoBenefits } from "./charts/who-benefits.js";
 import { drawOverTime } from "./charts/over-time.js";
 import { drawDirection } from "./charts/direction.js";
 import { directionFigure } from "./calc/direction.js";
-import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
+import { code } from "./derive.js";
+import { FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
 import { drawExpertise } from "./charts/expertise.js";           // expertise within a study and across studies (a static pilot on 30 Nov 2026; a figure since 1 Dec 2026)
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
-import { sectionRail } from "./rail.js";                         // the index of the numbered sections at the window's edge (1 Dec 2026)
+import { drawTimelineBars } from "./charts/timeline-bars.js";     // the Home page's chart, in studies, at the top of The corpus
 import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
 const $ = (s) => document.querySelector(s);
@@ -33,17 +33,11 @@ async function main() {
     ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : ""}
     <span class="mono">${esc((rel.content_sha || "").slice(0, 10))}</span>`;
 
-  // the view under the active filters: a contrast row passes when every filtered field matches
-  // (except the field named, so a bar chart can keep all its own categories); reference rows stay
-  // a filter value is a code, or the list of codes a bar folded into Other
-  const passes = (d, except) => Object.entries(state.filters).every(([f, v]) => f === except || (Array.isArray(v) ? v.includes(FIELDS[f].of(d)) : FIELDS[f].of(d) === v));
-  const view = (except) => {
-    const rows = model.rows.filter((d) => d.role === "reference" || passes(d, except));
-    const keep = new Set(rows.filter((d) => d.role !== "reference").map((d) => d.title));
-    return { ...model, rows, papers: model.papers.filter((p) => keep.has(p.title)) };
-  };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
     tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" }), tipsEx = createTips({ release, panel: "#expertise-panel" });
+  // the top of The corpus: the Home page's chart, every study counted once, drawn once on the full set
+  try { const el = $("#corpus-overview"); if (el) drawTimelineBars(el, model, { tables, labelOf, studies: ctx.studies, tips: tipsOv, unit: "studies", panel: "ov-panel" }); }
+  catch (e) { console.error("#corpus-overview:", e); }
   // the figures read the headline estimates (state.mode stays "main"): the choice "headline or all main-specification estimates" is gone
   // (the user, 3 Dec 2026); the direction figure keeps one setting, each study once or each headline estimate (charts/direction.js)
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
@@ -107,30 +101,16 @@ async function main() {
       draw(el, { ...v, rows: rs });
     });
   };
-  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
-  const toggle = (field, value) => { if (same(state.filters[field], value)) delete state.filters[field]; else state.filters[field] = value; redraw(); };
 
   function redraw() {
-    // the bar filters of "The corpus" apply to that section only; the effects and who-benefits sections always
-    // show every study (the user, 25 Nov 2026)
-    const v = view();
     const contrasts = model.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
-    const on = Object.keys(state.filters).length;
     const lo = model.leftOut || {}, na = Object.keys((ctx.exclusions || {}).auto || {}).length, nd = Object.keys(model.dropped || {}).length - na, nt = Object.keys((ctx.exclusions || {}).same_trial || {}).length;
     $("#counts").textContent = `${model.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications`
       + (lo.entries ? `. Left out: ${lo.entries} entries that are no work task (surveys and tests, the AI's own output, programme or market results) with their ${lo.estimates} estimates` : "")
       + (nd ? `${lo.entries ? ";" : ". Left out:"} ${nd} papers that are other reports of an included study or were excluded on review` : "")
       + (na ? `; ${na} papers in which every arm used AI, left out by the automatic filter pending review` : "")
       + (nt ? `; ${nt} reports of a trial already in the set count under that trial` : "") + (lo.entries || nd || na || nt ? "." : "");
-    const chips = $("#filters");
-    const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
-    chips.innerHTML = on ? `<span class="muted small">Showing only:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
-    chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
-    const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
-    // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
-    // since 3 Dec 2026 (the user) the three bar charts stand above it and filter it: a click on a bar keeps only those studies in the chart
-    drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
-    try { drawMatrix($("#matrix") || document.createElement("div"), v, { tips: tipsOv, panel: "#ov-panel", tables, labelOf, filtered: on > 0 }); } catch (e) { console.error("#matrix:", e); }
+    // the three bar charts and the tasks × AI-role chart left The corpus on 3 Dec 2026 (the user); its chart is drawn once, above
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
     // and only outcomes with a better direction: "messages read" going down is not the AI doing worse (30 Nov 2026)
@@ -171,26 +151,31 @@ async function main() {
   }
   redraw();
   // One paragraph on the whole page, above the first section (the user, 3 Dec 2026): what the page holds and what it shows in the
-  // large, every number computed here from the release, so it follows each new one; no model writes it. Drawn once on the full set
-  // (the corpus filters do not move it), and again when the pooled estimates are in.
+  // large, every number computed here from the release, so it follows each new one; no model writes it. Drawn once on the full set,
+  // and again when the pooled estimates are in.
   const overview = () => {
     const el = $("#overview"); if (!el) return;
     const k = (x) => `<span class="keynum">${esc(String(x))}</span>`;
     const contrasts = model.rows.filter((d) => d.role !== "reference");
-    const nS = new Set(contrasts.map((d) => d.study)).size, nP = model.papers.length, nT = new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size;
+    const nS = new Set(contrasts.map((d) => d.study)).size, nT = new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size;
     const ys = model.papers.map((p) => +String(p.date || p.year || "").slice(0, 4)).filter(Boolean);
     const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) };
     const dir = (kind) => { const f = directionFigure(core, { outcome: kind, mode: "main", countBy: "studies", split: null }); return f.kind === kind && f.wholeTested.length ? { n: f.wholeTested.length, better: f.countWhole("improved"), worse: f.countWhole("worse") } : null; };
     const t = dir("productivity_time"), q = dir("productivity_quality");
-    const reg = window.__sections || {}, tr = (reg["covered.tasks_roles"] || {}).data, pooled = (reg["effects.pooled"] || {}).data;
-    const top = tr ? tr.by_task_type.filter((x) => x.task_type !== "other").slice(0, 3).map((x) => x.label.toLowerCase()) : [];
+    const reg = window.__sections || {}, pooled = (reg["effects.pooled"] || {}).data;
+    // the most common task types, counted in studies as the chart at the top of The corpus counts them (ties by code, as there)
+    const byTask = new Map();
+    for (const p of model.papers) for (const t of p.tasks) { const c = code(t.get("task_label")); if (c && c !== "other") { if (!byTask.has(c)) byTask.set(c, new Set()); byTask.get(c).add(p.study); } }
+    const top = [...byTask].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 3).map(([c]) => labelOf(tables.entries, "task_label", c).toLowerCase());
     const pt = pooled && (pooled.kinds || []).find((x) => /^productivity_time/.test(x.key) && x.pooled);
     const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join(""));
-    el.innerHTML = `This page gathers the studies that set people doing a work task with a generative AI tool against people doing it without one: ${k(nS)} studies${nP !== nS ? ` in ${nP} papers` : ""}`
-      + (ys.length ? `, published from ${Math.min(...ys)} to ${Math.max(...ys)}` : "") + `, on ${k(nT)} tasks` + (top.length ? `, most often ${list(top)}` : "") + "."
-      + (t ? ` Of the ${t.n} studies that test the effect on time saved, ${k(t.better)} find the AI arm significantly better and ${k(t.worse)} significantly worse` + (q ? `; for output quality it is ${k(q.better)} of ${q.n}, with ${k(q.worse)} worse.` : ".") : "")
-      + (pt ? ` Pooled over the ${pt.studies} studies whose estimates can be put on one scale, time saved averages ${k(`${pt.pooled.pct}%`)} (95% interval ${pt.pooled.lo} to ${pt.pooled.hi}).` : "")
-      + ` The sections below show how this evidence has built up over time, the effects by outcome and type of task, who gains more, and how the effects relate to the complexity of the task and to expertise. Every number is computed from the records of the current release, and every mark can be traced to the passage it was read from; how the studies were found and read is on the <a href="methods.html">Methods page</a>.`;
+    el.innerHTML = `This page brings together experiments that compare people who work with generative AI to people who do the same work without it. It covers ${k(nS)} studies`
+      + (ys.length ? ` published between ${Math.min(...ys)} and ${Math.max(...ys)}` : "") + `. Together they look at ${k(nT)} tasks.`
+      + (top.length ? ` The most common types of task are ${list(top)}.` : "")
+      + (t ? ` Time saved is tested in ${t.n} studies. People with AI are significantly faster in ${k(t.better)} of them and significantly slower in ${k(t.worse)}.` : "")
+      + (q ? ` Quality of the work is tested in ${q.n} studies. It is significantly better with AI in ${k(q.better)} and worse in ${k(q.worse)}.` : "")
+      + (pt ? ` Combining the ${pt.studies} studies whose results can be put on one scale, AI saves ${k(`${pt.pooled.pct}%`)} of time on average (95% interval ${pt.pooled.lo} to ${pt.pooled.hi}).` : "")
+      + ` The sections below show how the evidence grew over time, the effects by outcome and type of task, who benefits most, and the role of task complexity and expertise. All numbers come from the current release. The <a href="methods.html">Methods page</a> explains how we found and read the studies.`;
   };
   overview();
   drawPooled($("#fx-meta"), ctx).then(overview, () => {});
@@ -201,7 +186,7 @@ async function main() {
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, overtime: tipsTime, subgroups: tipsSub, complexity: tipsCx, expertise: tipsEx } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
-  traceHint($("main")); tapNearest($("main")); sectionRail($("main"));
+  traceHint($("#covered") || $("main")); tapNearest($("main"));   // the hint just above The corpus, under the intro (the user, 3 Dec 2026)
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}. The page needs an http server (python3 -m http.server) and data/config.json.</span>`; });

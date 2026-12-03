@@ -655,35 +655,10 @@ details.cx-full .cx-defs { margin-top: 10px; }
 .belief-legend .ln.prior { border-top: 1.4px dashed var(--muted); }
 .belief-legend .ln.evidence { border-top: 1.4px solid var(--blue-text); }
 
-/* ── the section rail (1 Dec 2026): the numbered sections at the left edge of a wide window ──────────────────────────────
-   Next to the content, never over it: shown only where the window leaves a margin; while the pinned passage (at the right)
-   has pushed the content over, the content keeps a margin for it and the rail follows the content's left border. js/rail.js builds it and sets .show, .on, .done and the fill's height. */
-.rail { display: none; }
-@media (min-width: 1300px) {
-  .rail { display: flex; flex-direction: column; position: fixed; z-index: 30; top: 50%; left: max(14px, calc((100vw - var(--w)) / 2 - 78px));
-    transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
-  .rail.show { opacity: 1; pointer-events: auto; }
-  .rail a { position: relative; display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 9px; height: 34px; color: var(--muted); text-decoration: none; font: 12px/1 var(--mono); letter-spacing: .02em; }
-  .rail a[hidden] { display: none; }
-  .rail a i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--grey-deep); background: var(--paper); position: relative; z-index: 1; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-  .rail a.done i { background: var(--blue-text); border-color: var(--blue-text); }
-  .rail a.on { color: var(--ink); font-weight: 600; }
-  .rail a.on i { background: var(--blue-text); border-color: var(--blue-text); transform: scale(1.35); }
-  .rail a:hover, .rail a:focus-visible { color: var(--ink); }
-  .rail a:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 3px; border-radius: 4px; }
-  /* the section's name, on hover or focus, to the right of its number */
-  .rail .rail-name { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 12.5px/1 var(--sans); letter-spacing: 0; color: var(--ink);
-    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; opacity: 0; pointer-events: none; transition: opacity .15s ease; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-  .rail a:hover .rail-name, .rail a:focus-visible .rail-name { opacity: 1; }
-  .rail-track { position: absolute; left: 4px; top: 17px; width: 1.5px; background: var(--line); }
-  .rail-fill { display: block; width: 100%; background: var(--blue-text); transition: height .12s linear; }
-}
 @media (min-width: 1300px) and (max-width: 1799px) {
   body.side-open main section > .wrap { margin-left: max(48px, calc(100vw - 352px - var(--w))); }
-  body.side-open .rail { left: max(14px, calc(100vw - 352px - var(--w) - 78px)); }
 }
-@media (prefers-reduced-motion: reduce) { .rail, .rail a i, .rail-fill { transition: none; } }
-@media print { .rail, .trace-hint { display: none; } }
+@media print { .trace-hint { display: none; } }
 main > section[id] { scroll-margin-top: 14px; }
 
 /* ── the line that says a mark is traceable (1 Dec 2026): hover and click with a mouse, tap on a touch screen ───────── */
@@ -841,6 +816,9 @@ p.note .seg.try { margin: 4px 4px 0 0; }
 /* one paragraph on the whole page, above the first section (the user, 3 Dec 2026) */
 .overview { font-family: var(--serif); font-size: 18px; line-height: 1.55; max-width: 82ch; margin: 30px 0 0; color: var(--ink); }
 @media (max-width: 640px) { .overview { font-size: 16.5px; margin-top: 22px; } }
+.overview-head { margin: 34px 0 0; }
+.overview-head + .overview { margin-top: 12px; }
+@media (max-width: 640px) { .overview-head { margin-top: 24px; } }
 
 /* the studies a figure does not show, with the reasons: a fold like "How to read this figure" (the user, 3 Dec 2026) */
 details.notshown { margin: 10px 0 0; font-size: 13.5px; color: var(--text-secondary); }
@@ -931,6 +909,7 @@ details.notshown p b { color: var(--ink); font-weight: 600; }
    Database card at the top */
 .jump-pill.p4 .jump-num { background: var(--c4); }
 .jump-pill.p5 .jump-num { background: var(--c5); }
+.jump-pill.p6 .jump-num { background: var(--c7); }
 .jump-back { font-size: 13.5px; font-weight: 500; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-2); }
 .jump-back:hover { text-decoration: none; border-color: var(--stroke); }
 .study-top { margin: 18px 0 0; max-width: 760px; }

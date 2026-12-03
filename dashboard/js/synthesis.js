@@ -56,7 +56,7 @@ export async function drawSynthesis(ctx, { tips }) {
   for (const d of model.rows) if (d.role !== "reference") byEst.set(`${ridOfTitle.get(d.title)}:${d.row.get("estimate")}`, d);
 
   for (const [sec, rec] of Object.entries(syn.sections)) {
-    const host = document.querySelector(SECTION_EL[sec]); if (!host || !rec || !rec.sentences) continue;
+    const host = document.querySelector(SECTION_EL[sec]); if (!host || !rec || !rec.sentences || host.dataset.synthesis === "none") continue;   // a section can do without it (The corpus, 3 Dec 2026)
     const lead = host.querySelector(".wrap > .lead") || host.querySelector("h2");
     const card = document.createElement("div"); card.className = "synth"; card.id = `synth-${sec}`;
     const figs = rec.figures || {};
