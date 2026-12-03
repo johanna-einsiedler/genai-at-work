@@ -70,9 +70,16 @@
     recent_graduates: "Recent graduates",
     firm_tenure: "Firm tenure",
     not_specified: "Not specified in quote",
-    // Remote work control
+    // Controls & confounders
     yes_in_record: "Yes (explicit in record)",
     needs_full_text: "Needs full-text check (v3)",
+    remote_work_wfh: "Remote work / WFH",
+    interest_rates_tech_cycle: "Interest rates / tech cycle",
+    covid_rebound: "COVID-19 rebound",
+    offshoring_trade: "Offshoring / trade",
+    pre_genai_automation_rbtc: "Pre-GenAI automation / RBTC",
+    education_demographics: "Education / demographics",
+    firm_financials_size: "Firm size / financials",
   };
 
   const DEFS = {
@@ -1014,7 +1021,8 @@
             <span class="lm-tag">Shock: ${esc(lbl(p.shock_event))}</span>
             <span class="lm-tag">Intensity: ${esc(lbl(p.treatment_intensity_type))}</span>
             <span class="lm-tag">${esc(lbl(p.sector_focus))}</span>
-            ${p.controls_remote_work === "yes_in_record" ? `<span class="lm-tag" style="background:var(--cream);border-color:var(--stroke);color:var(--ink)">Remote work / WFH</span>` : ""}
+            ${(p.controls_confounders || []).filter((c) => c !== "needs_full_text").map((c) => `<span class="lm-tag" style="background:var(--cream);border-color:var(--stroke);color:var(--ink)">Control: ${esc(lbl(c))}</span>`).join("")}
+            ${p.pre_trends_tested === "yes_in_record" ? `<span class="lm-tag" style="background:var(--green);border-color:var(--stroke);color:var(--ink)">Pre-trends tested</span>` : ""}
             ${p.providers.filter((x) => x !== "Other / custom").slice(0, 3).map((pr) => `<span class="lm-tag">${esc(pr)}</span>`).join("")}
           </div>
           <details class="table" style="margin-top:8px">
@@ -1042,7 +1050,8 @@
       treatment_intensity_type: "treatment intensity",
       seniority_def: "entry-level definition",
       channel: "automation vs. augmentation channel",
-      controls_remote_work: "remote work / WFH control",
+      controls_confounders: "confounder controls (v3 preview)",
+      pre_trends_tested: "pre-trends test (v3 preview)",
       sector_focus: "sector",
     };
     const groupLabels = {
@@ -1065,7 +1074,8 @@
       else if (state.elDim === "treatment_intensity_type") keys = [p.treatment_intensity_type];
       else if (state.elDim === "seniority_def") keys = [f.seniority_def];
       else if (state.elDim === "channel") keys = [f.channel];
-      else if (state.elDim === "controls_remote_work") keys = [p.controls_remote_work || "needs_full_text"];
+      else if (state.elDim === "controls_confounders") keys = p.controls_confounders || ["needs_full_text"];
+      else if (state.elDim === "pre_trends_tested") keys = [p.pre_trends_tested || "needs_full_text"];
       else if (state.elDim === "sector_focus") keys = [p.sector_focus];
       keys.forEach((k) => {
         if (!byKey.has(k)) byKey.set(k, []);
