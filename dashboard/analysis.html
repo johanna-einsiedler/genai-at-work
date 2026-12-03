@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/gate.js"></script>
 <script src="lib/d3.v7.min.js"></script>
+<script src="js/paper-filter.js"></script>
 </head>
 <body>
 <header class="hero">
@@ -23,6 +24,7 @@
       <p class="lede">What happens when people do their work with a generative AI tool? Every estimate the included experiments report, each traceable to the passage it was read from.</p>
       <div class="status" id="status"><span class="badge">loading the release…</span></div>
       <p class="meta" id="counts"></p>
+      <div class="pf-banner" id="pf-banner" hidden></div>
     </div>
     <figure class="hero-art" aria-hidden="true">
       <!-- studies as lines with an estimate each, a reading lens, the AI as a box, the pooled diamond: the review in one drawing -->
@@ -55,7 +57,7 @@
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="labor_market.html">Labor Market Impacts</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
 
@@ -113,6 +115,13 @@
     <h2><span class="num">06</span>Expertise</h2>
     <div class="card" id="fx-expertise"></div>
     <div id="expertise-panel" class="side"></div>
+  </div></section>
+
+  <!-- choose papers (the user, 3 Dec 2026): tick papers and every section above uses only them (js/paper-filter.js) -->
+  <section id="choose-papers"><div class="wrap">
+    <h2><span class="num">07</span>Find studies</h2>
+    <p class="lead">Pick tags, tick boxes or choose from the drop-downs to find the studies you want: within one filter any of the choices will do, across filters all must hold. Then show only those studies, and every section of this page is redrawn from them. The choice is kept in the page address, so a link to the filtered page can be shared.</p>
+    <div class="card" id="pf-chooser"></div>
   </div></section>
 
 </main>
