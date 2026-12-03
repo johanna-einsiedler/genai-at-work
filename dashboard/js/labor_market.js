@@ -168,7 +168,7 @@
       const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
       note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} generative-AI records of the Track 3 screening pool `
         + `that have a full text. ${esc(nRev + nOut)} are left out: ${esc(plural(nRev, "review article", "review articles"))}, and ${esc(nOut)} studies after a scope review`
-        + `${why ? ` (${esc(why)})` : ""}. That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here; 664 kept abstracts still await PDFs. `
+        + `${why ? ` (${esc(why)})` : ""}. That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here${m.n_missing_pdf ? `; ${esc(m.n_missing_pdf)} kept abstracts still await PDFs` : ""}. `
         + `Every finding shown has its quote in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
         + `${esc(plural(m.n_findings_left_out, "finding whose quote was not found is", "findings whose quote was not found are"))} left out, and `
         + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because the quote does not contain it; both lists wait for a human check. `

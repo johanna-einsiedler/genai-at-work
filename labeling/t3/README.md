@@ -14,12 +14,12 @@ State of 3 December 2026.
 |---|---:|---|
 | Records screened at the abstract (prompt t3v1, five runs) | 8,745 | `screening/abstract/T3/` |
 | Kept at the abstract | 1,688 | `screening/abstract/T3/queues/fulltext_queue.csv` |
-| Full text in hand (603 fetched by script, 421 downloaded by hand) | 1,024 | `screening/fulltext/T3/text_status.csv` |
-| Full text still missing | 664 | `screening/abstract/T3/pdfs/missing_pdf_20261203.csv` |
-| Readable and judged at full text | 1,019 | `screening/fulltext/T3/fulltext_decisions.csv` |
-| Included at full text | 748 | same file, `decision` |
-| Excluded at full text | 271 | same file |
-| Records extracted | 748 | this folder |
+| Full text in hand (603 fetched by script, 488 downloaded by hand; 67 added on 4 December) | 1,091 | `screening/fulltext/T3/text_status.csv` |
+| Full text still missing | 597 | `screening/abstract/T3/pdfs/missing_pdf_20261204.csv` |
+| Readable and judged at full text | 1,085 | `screening/fulltext/T3/fulltext_decisions.csv` |
+| Included at full text | 804 | same file, `decision` |
+| Excluded at full text | 281 | same file |
+| Records extracted (the 56 included on 4 December are not extracted yet) | 748 | this folder |
 
 **Full-text rule.** A judge model scores each of the four T3 criteria (AI as the treatment or exposure; a
 labour-market outcome; quantitative evidence from data; mapped to work units) five times. A paper is excluded when the
@@ -91,7 +91,7 @@ whom), `comparison` (what against what), `direction` (increase, decrease, no_cle
    type, period and sample size in all ten papers, and on the list of data sources in seven.
 4. **Free text is not harmonised.** Countries appear as written ("US", "USA", "United States"); estimates are as
    printed, in the paper's own unit, and are not on a common scale.
-5. **664 kept records have no full text**, and no document check (language, thesis, abstract only) has been run on
+5. **597 kept records have no full text**, and no document check (language, thesis, abstract only) has been run on
    this tier; `document_type` in the record is the only sign.
 
 ## Running it again
