@@ -26,8 +26,10 @@ rule (the first pool's 38) keep the reader's verdict and are not looked at again
 
 Excluded by the record (the user, 3 Dec 2026): when all three readings of the paper put the study sample at 200 or
 under and no gate run counted more than 200, the paper is excluded on sample size without a coder. Of the 38 widened
-papers whose record said 200 or under, 34 are of this kind; the other 4 (a gate run over 200, or a reading that states
-no size) go to a coder.
+papers whose record said 200 or under, 33 are of this kind; the others (a gate run over 200, or a reading that states
+no size) go to a coder. The same day the user added the case of no size at all: when none of the three readings finds
+a study sample size, and no arm, result row or gate run carries more than 200, the paper is excluded on sample size as
+well (C5_excluded_no_size_in_any_reading), as a reader's "cannot tell" excluded a routed paper of the first pool.
 Other sources: triage_headline (a headline estimate with triage score >= --threshold), coder_flag (full_review = yes or a
 flagged record in a .check.json correction).
 
@@ -62,8 +64,9 @@ GATE_FILES = (ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_first_
               ROOT / "screening" / "scopes" / "no_design" / "fulltext" / "sample_size" / "n_first_routing_v2.csv")     # the widened search's
 READER = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "labels_reference.csv"                              # the reader's verdicts on routed papers (role decision)
 COLS = ["record_id", "source", "code", "detail", "written_at"]
-INFO = {"C5_size_unknown", "C5_size_settled_by_record", "C5_excluded_200_or_under_in_every_reading"}   # recorded, not routed to a coder
-SIZE_CODE = {"settled": "C5_size_settled_by_record", "excluded": "C5_excluded_200_or_under_in_every_reading", "open": "C5_size_not_settled"}
+INFO = {"C5_size_unknown", "C5_size_settled_by_record", "C5_excluded_200_or_under_in_every_reading", "C5_excluded_no_size_in_any_reading"}   # recorded, not routed to a coder
+SIZE_CODE = {"settled": "C5_size_settled_by_record", "excluded": "C5_excluded_200_or_under_in_every_reading", "excluded_no_size": "C5_excluded_no_size_in_any_reading",
+             "open": "C5_size_not_settled"}
 
 
 def _num(x):
@@ -125,7 +128,14 @@ def size_open(rec, gate):
     alt = [_count(v) for v, _ in (runs.get("alt") or {}).get("sample_size") or []]          # what the other readings gave where they differ (None: no size)
     counts = [x for x in (_count(gate.get("n_max_r1")), _count(gate.get("n_max_r2"))) if x is not None]
     if n is None:
-        return "open", f"{why} and the record states no study sample size"
+        # the user, 3 Dec 2026: when none of the three readings finds a study sample size, the paper is excluded on sample size,
+        # as a reader's "cannot tell" excluded it; unless a size over CUTOFF stands elsewhere (an arm, a result row, a gate run)
+        sizes = [x for x in [_num(a.get("n_arm")) for a in arms] + [_num(r.get("n")) for t in (rec.get("tasks") or []) for r in (t.get("results") or [])] if x is not None]
+        if runs.get("of") == 3 and not any(x is not None for x in alt) and not any(x > CUTOFF for x in sizes + counts):
+            return "excluded_no_size", f"{why}; none of the three readings of the paper finds a study sample size, and no arm, result row or gate run has more than {CUTOFF}"
+        return "open", f"{why} and the record states no study sample size" + (
+            f"; another reading gave {', '.join(f'{x:g}' for x in alt if x is not None)}" if any(x is not None for x in alt) else
+            f"; an arm, a result row or a gate run has more than {CUTOFF}" if any(x > CUTOFF for x in sizes + counts) else "; fewer than three readings")
     if n <= CUTOFF:
         if runs.get("of") == 3 and all(x is not None and x <= CUTOFF for x in alt) and not any(x > CUTOFF for x in counts):
             vals = ", ".join(f"{x:g}" for x in [n] + alt) if alt else f"{n:g} in each"
@@ -246,7 +256,12 @@ def selftest():
     assert size_open(rec, g)[0] == "settled" and dict(criteria(rec, None, g)).keys() >= {"C5_size_settled_by_record"}
     assert size_open(rec, {**g, "n_max_r2": "150"})[0] == "open"                             # a gate run counted 150
     assert size_open({**rec, "study": {"sample_size": {"value": 200}}}, g)[0] == "open"      # 200 is not over 200; one reading only
-    assert size_open({**rec, "study": {"sample_size": {"value": -1}}}, g)[0] == "open"       # no size
+    assert size_open({**rec, "study": {"sample_size": {"value": -1}}}, g)[0] == "open"       # no size, one reading only
+    none3 = {"study": {"sample_size": {"value": -1}, "_runs": {"found": 3, "of": 3, "alt": {}}}, "tasks": [{"arms": arms, "results": []}]}
+    assert size_open(none3, g)[0] == "excluded_no_size"                                      # no reading finds a size
+    assert size_open(none3, {**g, "n_max_r2": "225"})[0] == "open"                           # a gate run counted 225
+    assert size_open({**none3, "study": {"sample_size": {"value": -1}, "_runs": {"of": 3, "alt": {"sample_size": [["150", 1]]}}}}, g)[0] == "open"   # a reading states 150
+    assert size_open({**none3, "tasks": [{"arms": [{**arms[0], "n_arm": {"value": 310}}], "results": []}]}, g)[0] == "open"   # an arm of 310
     assert size_open({**rec, "study": {"sample_size": {"value": 320}, "_runs": {"alt": {"sample_size": [["99", 1]]}}}}, g)[0] == "open"   # another reading says 99
     assert size_open({"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": [{**arms[0], "sample_population_type": {"value": "recipients"}}]}]}, g)[0] == "open"
     three = {"study": {"sample_size": {"value": 90}, "_runs": {"found": 2, "of": 3, "alt": {"sample_size": [["85", 1]]}}}, "tasks": [{"arms": arms, "results": []}]}

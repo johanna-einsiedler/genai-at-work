@@ -138,14 +138,30 @@ def run(a):
     for rid, why in sorted(failed.items()):
         say(f"   failed {rid}: {why}")
     (out / "failed.json").write_text(json.dumps(failed, indent=1))
-    # the three design readings into one record
-    for rid in todo:
-        if done(out, rid) and all(done(out, rid, t) for t in RUNS):
+    # the three design readings into one record: every paper whose record does not carry them yet (a run that was stopped
+    # between the last answer and this step left three such records on 3 Dec 2026)
+    merge_readings(out, ids, ST)
+    return _finish(a, report, used)
+
+
+def unmerged(out, rid):
+    try:
+        return "_runs" not in (json.loads((out / rid / "record.json").read_text(encoding="utf-8"))["record"].get("study") or {})
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def merge_readings(out, ids, ST):
+    for rid in ids:
+        if done(out, rid) and all(done(out, rid, t) for t in RUNS) and unmerged(out, rid):
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     ST.one(rid, list(RUNS))
             except Exception as e:  # noqa: BLE001
                 say(f"   the readings of {rid} were not merged: {type(e).__name__}: {str(e)[:120]}")
+
+
+def _finish(a, report, used):
     report(a.prefix)
     say(f"${used():.2f} for the answers this run asked for (thinking included, batch answers at half price)")
     return status(a)
@@ -156,6 +172,7 @@ def status(a):
     S, ST, R = setup(out)
     ids = [x for x in Path(a.ids).read_text().split() if x.strip()]
     have = [r for r in ids if done(out, r)]
+    merge_readings(out, have, ST)
     rows = R.routing(rids=set(have)) if have else []
     if have:
         with (out / "routed.csv").open("w", newline="", encoding="utf-8") as f:
@@ -171,7 +188,8 @@ def status(a):
         size = next((r for r in rr if r["code"] in R.SIZE_CODE.values()), None)
         per.append({"record_id": rid, "extracted": int(rid in have), "design_readings": 1 + sum(done(out, rid, t) for t in RUNS) if rid in have else 0,
                     "size_left_open_by_the_gate": int(rid in gate), "size": "" if not size else {"C5_size_settled_by_record": "settled by the record",
-                                                                                                    "C5_excluded_200_or_under_in_every_reading": "excluded: 200 or under in every reading"}.get(size["code"], "not settled: to a coder"),
+                                                                                                    "C5_excluded_200_or_under_in_every_reading": "excluded: 200 or under in every reading",
+                                                                                                    "C5_excluded_no_size_in_any_reading": "excluded: no size in any reading"}.get(size["code"], "not settled: to a coder"),
                     "size_detail": size["detail"] if size else "", "other_flags": "; ".join(c for c in codes if c != "C5_size_not_settled"),
                     "outcome": "" if rid not in have else ("excluded on sample size by the record" if size and size["code"].startswith("C5_excluded") else "stays in" if not codes else "to a coder")})
     with (out / "size_settlement.csv").open("w", newline="", encoding="utf-8") as f:
