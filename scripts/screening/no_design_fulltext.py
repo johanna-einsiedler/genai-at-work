@@ -78,10 +78,48 @@ def kept():
     return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / "wider_kept.jsonl").open(encoding="utf-8")}
 
 
+def unreadable(body):
+    """Why a text layer cannot be read although it has characters, or "": some PDFs give glyph codes ("/g76/g86…",
+    "/i255/45…") or control characters for every letter (a font without a usable encoding). Three such papers were
+    gated and judged as if readable until 3 Dec 2026; the judge gave them 0.5 on every criterion."""
+    import re
+    t = "".join(body.split())
+    if len(t) < 500:
+        return ""
+    codes = sum(len(m) for m in re.findall(r"/[gi]?\d+", t)) / len(t)
+    letters = sum(c.isalpha() for c in t) / len(t)
+    if codes > 0.2:
+        return f"the text layer is glyph codes ({codes:.0%} of it), not text: needs OCR"
+    if letters < 0.35:
+        return f"the text layer is not text (letters are {letters:.0%} of it): needs OCR"
+    return ""
+
+
+def length_flag(pages):
+    """Nothing in the screening asks what kind of document a file is; the page count is the one sign that costs nothing."""
+    try:
+        n = int(pages)
+    except (TypeError, ValueError):
+        return ""
+    return "1 or 2 pages: an abstract or a poster?" if 0 < n <= 2 else "over 80 pages: a thesis, a book or a volume?" if n > 80 else ""
+
+
+def on_drive():
+    """{record id: row} for the PDFs read where they lie on the external drive (pdfs/on_drive_*.csv), not copied here."""
+    out = {}
+    for f in sorted((SCOPE / "pdfs").glob("on_drive_*.csv")):
+        out.update({r["record_id"]: r for r in csv.DictReader(f.open(encoding="utf-8"))})
+    return out
+
+
 def wanted(a):
-    ids = [x for x in Path(a.ids).read_text().split() if x.strip()] if a.ids else sorted(p.stem for p in PDF.glob("*.pdf"))
+    """The kept records with a PDF: one placed in data/pdfs/pdf/no_design/, or one on the external drive that was read there."""
+    d = on_drive()
+    f = FT / "text_status.csv"                                         # a paper whose text is here is in hand wherever its PDF lies now (the excluded
+    read = {r["record_id"] for r in csv.DictReader(f.open())} if f.exists() else set()   # papers' PDFs were moved off this disk on 3 Dec 2026: fulltext/T1/pdfs_moved_out_20261203.csv)
+    ids = [x for x in Path(a.ids).read_text().split() if x.strip()] if a.ids else sorted({p.stem for p in PDF.glob("*.pdf")} | set(d) | read)
     k = kept()
-    return [i for i in ids if i in k and (PDF / f"{i}.pdf").exists()], k
+    return [i for i in ids if i in k and ((PDF / f"{i}.pdf").exists() or i in d or i in read)], k
 
 
 def text(a):
@@ -92,20 +130,33 @@ def text(a):
         sys.path.append(site.getusersitepackages())
         from pypdf import PdfReader
     ids, _ = wanted(a)
+    drive = on_drive()
     FT.mkdir(parents=True, exist_ok=True); TXT.mkdir(parents=True, exist_ok=True)
     f = FT / "text_status.csv"
     rows = {r["record_id"]: r for r in csv.DictReader(f.open())} if f.exists() else {}
+    for rid, r in rows.items():                                        # texts read before the check of 3 Dec 2026
+        if str(r["text_ok"]) == "1" and (TXT / f"{rid}.txt").exists():
+            why = unreadable((TXT / f"{rid}.txt").read_text(encoding="utf-8", errors="ignore"))
+            if why:
+                r["text_ok"], r["note"] = 0, why
     for n, rid in enumerate(ids, 1):
         if rid in rows and (TXT / f"{rid}.txt").exists():
             continue
+        src = PDF / f"{rid}.pdf"
+        if not src.exists():                                           # on the external drive: read where it lies (--drive-dir is the folder the list's paths start from)
+            src = Path(a.drive_dir) / drive[rid]["file"]
+            if not src.exists():
+                print(f"   {rid}: {src} is not there (is the drive connected?)", flush=True)
+                continue
         try:
-            rd = PdfReader(str(PDF / f"{rid}.pdf")); out = []
+            rd = PdfReader(str(src)); out = []
             for i, page in enumerate(rd.pages, start=1):
                 out.append(f"\n=== PAGE {i} ===\n"); out.append(page.extract_text() or "")
             body = "".join(out); pages = len(rd.pages); chars = len(body)
             body = body.encode("utf-8", "replace").decode("utf-8")       # a lone surrogate in the extracted text must not turn a readable PDF into an "unreadable" one
             (TXT / f"{rid}.txt").write_text(body, encoding="utf-8")
-            rows[rid] = {"record_id": rid, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200), "note": ""}
+            why = unreadable(body)
+            rows[rid] = {"record_id": rid, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200 and not why), "note": why}
         except Exception as e:  # noqa: BLE001
             rows[rid] = {"record_id": rid, "pages": 0, "chars": 0, "chars_per_page": 0, "text_ok": 0, "note": f"unreadable: {type(e).__name__}"}
         if n % 50 == 0:
@@ -207,6 +258,7 @@ def status(a):
             dec = "included" + (", the sample size left to the extraction" if gg["verdict_v2"] == "route" else "") + (", flagged for a reader" if jj.get("human_review") and gg["verdict_v2"] != "route" else "")
         rows.append({"record_id": rid, "decision": dec, "abstract_verdict": k.get(rid, {}).get("verdict", ""), "gate": (gg or {}).get("verdict_v2", ""), "n_max_r1": (gg or {}).get("n_max_r1", ""), "n_max_r2": (gg or {}).get("n_max_r2", ""),
                      "score": "" if not jj or jj.get("status") != "done" else round(jj["score"], 3), "human_review_why": (jj or {}).get("human_review_why", ""), "title_match": (jj or {}).get("title_match", ""),
+                     "pages": t.get("pages", ""), "length_flag": length_flag(t.get("pages")),
                      "doi": k.get(rid, {}).get("doi") or "", "title": k.get(rid, {}).get("title", "")})
     if not rows:
         print("nothing yet"); return 0
@@ -231,6 +283,7 @@ def main() -> int:
     ap.add_argument("--text", action="store_true"); ap.add_argument("--gate", action="store_true"); ap.add_argument("--judge", action="store_true"); ap.add_argument("--status", action="store_true")
     ap.add_argument("--ids", help="a file of record ids (default: every kept record with a PDF)"); ap.add_argument("--yes", action="store_true"); ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--batch", action="store_true", help="with --gate or --judge: the calls as Gemini batch jobs, in rounds (half price)")
+    ap.add_argument("--drive-dir", default="/Volumes/J/gen_ai_at_work_T1_pdfs", help="with --text: the folder on the external drive that pdfs/on_drive_*.csv lists files of")
     a = ap.parse_args()
     for flag, fn in (("text", text), ("gate", gate), ("judge", judge), ("status", status)):
         if getattr(a, flag):

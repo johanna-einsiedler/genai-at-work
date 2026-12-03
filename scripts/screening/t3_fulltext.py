@@ -101,7 +101,8 @@ def text(a):
             body = "".join(out).encode("utf-8", "replace").decode("utf-8")   # a lone surrogate must not make a readable PDF unreadable
             pages = len(rd.pages); chars = len(body)
             (TXT / f"{rid}.txt").write_text(body, encoding="utf-8")
-            rows[rid] = {**base, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200), "note": ""}
+            why = unreadable(body)
+            rows[rid] = {**base, "pages": pages, "chars": chars, "chars_per_page": round(chars / pages) if pages else 0, "text_ok": int(pages > 0 and chars / pages >= 200 and not why), "note": why}
         except Exception as e:  # noqa: BLE001
             rows[rid] = {**base, "pages": 0, "chars": 0, "chars_per_page": 0, "text_ok": 0, "note": f"unreadable: {type(e).__name__}"}
         if n % 50 == 0:
@@ -111,6 +112,22 @@ def text(a):
     ok = sum(1 for i in fl if str(rows[i]["text_ok"]) == "1")
     print(f"{len(kept()):,} kept records, {len(fl)} with a PDF in {d}: {ok} with a usable text layer, {len(fl) - ok} without (scanned or unreadable) -> {f.relative_to(ROOT)}")
     return 0
+
+
+def unreadable(body):
+    """Why a text layer cannot be read although it has characters, or "" (glyph codes or control characters for every
+    letter: no_design_fulltext.unreadable, repeated here because --text runs under -I and imports nothing of the repository)."""
+    import re
+    t = "".join(body.split())
+    if len(t) < 500:
+        return ""
+    codes = sum(len(m) for m in re.findall(r"/[gi]?\d+", t)) / len(t)
+    letters = sum(c.isalpha() for c in t) / len(t)
+    if codes > 0.2:
+        return f"the text layer is glyph codes ({codes:.0%} of it), not text: needs OCR"
+    if letters < 0.35:
+        return f"the text layer is not text (letters are {letters:.0%} of it): needs OCR"
+    return ""
 
 
 def status_rows():
@@ -183,6 +200,8 @@ def status(a):
                      "lowest_mean": lowest if done else "", "band": band(lowest) if done else "", "lowest_criterion": J.LABEL.get(low, low), "score": round(j["score"], 3) if done else "",
                      **{c: (j["judge"][c] if done else "") for c in J.CRITS},
                      "flagged_for_a_reader": (j or {}).get("human_review_why", "") if done else "", "title_match": (j or {}).get("title_match", "") if done else "",
+                     "pages": t.get("pages", ""), "length_flag": ("1 or 2 pages: an abstract or a poster?" if 0 < int(t.get("pages") or 0) <= 2 else
+                                                                   "over 80 pages: a thesis, a book or a volume?" if int(t.get("pages") or 0) > 80 else ""),
                      "file": t["file"], "source": t["source"], "matched_by": t["matched_by"], "doi": q.get("doi") or "", "title": q.get("title", "")})
     if not rows:
         print("nothing yet"); return 0
