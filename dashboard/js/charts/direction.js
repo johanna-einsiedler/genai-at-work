@@ -123,6 +123,7 @@ export function drawDirection(root, model, opts) {
     const what = isTime ? "time saved" : kindLabel.toLowerCase();
     const named = allSectors.filter(([k]) => k !== "other");
     const rid = ridOf(model), n = fig.count;
+    const onlyUntested = nStudies(fig.rows) - fig.studies;                // studies in which no estimate of this kind carries a test
     // with a split, each count is printed once per group on a box of the group's shade (the user, 25 Nov 2026)
     const S = (k) => (split
       ? ["a", "b"].map((g) => `<span class="gchip" style="background:${DIR[k][g]}">${esc(split[g].label)} <b>${n(k, tested, g)}</b></span>`).join(" ")
@@ -132,7 +133,10 @@ export function drawDirection(root, model, opts) {
     const lead = byStudy
       ? `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}. A study counts once for each type of task it covers, which gives <b>${tested.length} comparisons</b>`
       : `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}, in <b>${tested.length} ${which}estimates</b>`;
-    let html = `${lead}${split ? `, split by ${esc(split.label)}` : ""}: ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}. ${fig.noTest} more report no test and are not drawn.`;
+    let html = `${lead}${split ? `, split by ${esc(split.label)}` : ""}: ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}.`
+      // what the other studies report (the user's question, 3 Dec 2026): an effect as a number, with no p-value, standard error or interval in the record
+      + (fig.noTest ? ` ${fig.noTest} more ${byStudy ? "comparisons" : "estimates"} give the effect as a number with no test (no p-value, standard error or interval) and are not drawn`
+        + (onlyUntested ? `; ${onlyUntested} ${onlyUntested === 1 ? "study has" : "studies have"} no other.` : ".") : "");
     const groups = split ? groupSummary(rows, split) : null;
     if (groups && groups.a.n && groups.b.n) html += ` As shares: ${esc(split.a.label)} <b>${Math.round(groups.a.share)}%</b> significantly better (${groups.a.better} of ${groups.a.n}), ${esc(split.b.label)} <b>${Math.round(groups.b.share)}%</b> (${groups.b.better} of ${groups.b.n})`
       + (groups.a.pctN && groups.b.pctN ? `; the median change in percent is ${pctText(groups.a.pct)} (${groups.a.pctN}) against ${pctText(groups.b.pct)} (${groups.b.pctN}).` : ".")
@@ -141,7 +145,7 @@ export function drawDirection(root, model, opts) {
     if (fig.share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
     findings(root, html, { key: `effects.direction.${kind}`, data: {
       kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode, count: byStudy ? "study x task type" : "estimates",
-      split: split ? split.label : null, estimates: tested.length, studies: fig.studies, no_test: fig.noTest,
+      split: split ? split.label : null, estimates: tested.length, studies: fig.studies, no_test: fig.noTest, studies_with_no_test_at_all: onlyUntested,
       groups: groups ? Object.fromEntries(["a", "b"].map((g) => [split[g].label, { units: groups[g].n, studies: groups[g].studies, significantly_better: groups[g].better, significantly_worse: groups[g].worse,
         share_better_pct: groups[g].share == null ? null : Math.round(groups[g].share), median_pct: round1(groups[g].pct), on_percent_scale: groups[g].pctN }])) : null,
       significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), 

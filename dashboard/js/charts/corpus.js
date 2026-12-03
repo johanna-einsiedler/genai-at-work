@@ -23,18 +23,28 @@ export const FIELDS = {
 };
 
 let matrixExpanded = false;
-let matrixYear = null;          // the year the timeline under the chart stands on; null = every year (the user, 3 Dec 2026)
+let matrixYears = null;         // the years the timeline under the chart is set to, [first, last]; null = every year (the user, 3 Dec 2026)
+let yearsFocus = null;          // the end of the timeline that had the keyboard before a redraw
+// the studies with a page of their own (papers/<id>.html); until the list is in, a study with an id is linked
+let pages = null;
+fetch(new URL("../../papers/pages.json", import.meta.url), { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((p) => { pages = new Set(Array.isArray(p) ? p : Object.keys(p)); }).catch(() => { pages = new Set(); });
 
 // The chart of tasks by AI role. `full` is the view under the bar filters above it (a click on a bar of who did the tasks, their
-// expertise or the design keeps only those studies here: the user, 3 Dec 2026); the timeline under the chart then keeps one year.
+// expertise or the design keeps only those studies here: the user, 3 Dec 2026); the timeline under the chart then keeps a span of
+// years, set at both ends.
 export function drawMatrix(root, full, opts) {
-  const { tips, tables, labelOf, filtered } = opts;
+  const { tips, tables, labelOf, filtered, panel } = opts;
   root.innerHTML = "";
   const yearOf = new Map((full.papers || []).map((p) => [p.title, +String(p.date || p.year || "").slice(0, 4) || null]));
   const mainRows = full.rows.filter((d) => d.role === "main" && d.arm && !d.subgroupRow);
-  const perYear = d3.rollups(mainRows.filter((d) => yearOf.get(d.title)), (v) => new Set(v.map((d) => d.study)).size, (d) => yearOf.get(d.title)).sort((x, y) => x[0] - y[0]);
-  if (matrixYear != null && !perYear.some(([y]) => y === matrixYear)) matrixYear = null;
-  const model = matrixYear == null ? full : { ...full, rows: full.rows.filter((d) => d.role === "reference" || yearOf.get(d.title) === matrixYear) };
+  // every year from the first to the last with a study, so the timeline has no gap; a span that covers them all is "every year"
+  const dated = mainRows.filter((d) => yearOf.get(d.title)), y0 = d3.min(dated, (d) => yearOf.get(d.title)), y1 = d3.max(dated, (d) => yearOf.get(d.title));
+  const studiesIn = (a, b) => new Set(dated.filter((d) => yearOf.get(d.title) >= a && yearOf.get(d.title) <= b).map((d) => d.study)).size;
+  const perYear = y0 == null ? [] : d3.range(y0, y1 + 1).map((y) => [y, studiesIn(y, y)]);
+  if (matrixYears) { const a = Math.max(matrixYears[0], y0), b = Math.min(matrixYears[1], y1); matrixYears = y0 == null || a > b || (a === y0 && b === y1) ? null : [a, b]; }
+  const inYears = (d) => { const y = yearOf.get(d.title); return y != null && y >= matrixYears[0] && y <= matrixYears[1]; };
+  const model = !matrixYears ? full : { ...full, rows: full.rows.filter((d) => d.role === "reference" || inYears(d)) };
+  const years = () => drawYears(body, perYear, () => drawMatrix(root, full, opts), new Set(mainRows.map((d) => d.study)).size, studiesIn);
   const m = taskRoleCells(model, optionSet(tables.entries, "task_label"), optionSet(tables.arms, "ai_role"), ridOf(model));
   const { cells, studiesByTask: papersByTask, tasks: allTasks, roles, taskTotal, roleTotal } = m;
 
@@ -49,11 +59,11 @@ export function drawMatrix(root, full, opts) {
     ? "Top 10 task types ranked by number of studies, with the rest grouped under Other. "
     : "All task types ranked by number of studies. ")
     + "Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. The light circle counts every task, the dark circle inside it the tasks of studies that appeared in a peer-reviewed journal or conference. "
-    + "Hover any circle for the papers. A click on a bar in the three charts above keeps only those studies here; the timeline under the chart keeps the studies of one year.";
+    + "Hover a circle for its studies; click it to keep the list open, where each study links to its page. A click on a bar in the three charts above keeps only those studies here; the timeline under the chart keeps the studies of the years chosen.";
   const body = block(root, "Tasks and the role the AI played", caption);
   body.style.overflowX = "auto";
-  if (!allTasks.length) { body.innerHTML = `<p class="muted small">No main estimates under the current filter.</p>`; return; }
-  if (!filtered && matrixYear == null) {
+  if (!allTasks.length) { body.innerHTML = `<p class="muted small">No main estimates under the current filter${matrixYears ? " in the years chosen" : ""}.</p>`; years(); return; }
+  if (!filtered && !matrixYears) {
     const topTasks = allTasks.filter((t) => t !== "other").slice(0, 3).map((t) => `${lc(labelOf(tables.entries, "task_label", t))} (${papersByTask.get(t).size} studies)`);
     const byRole = roles.filter((r) => r !== "other" && r !== "none").map((r) => ({ r, n: m.tasksOfRole(r) })).sort((a, b) => b.n - a.n);
     findings(root, `The <b>${m.studies} studies</b> report main estimates for ${m.taskCount} tasks. The most-studied kinds of task are ${andList(topTasks)}.`
@@ -73,7 +83,7 @@ export function drawMatrix(root, full, opts) {
     const outS = new Set(everyRow.map((d) => d.study)).size - m.studies, outT = new Set(everyRow.map((d) => `${d.rec.id}|${d.task}`)).size - m.taskCount;
     const p = document.createElement("p"); p.className = "findings";
     p.innerHTML = `Shown: <b>${m.studies} ${m.studies === 1 ? "study" : "studies"}</b> with main estimates for ${m.taskCount} ${m.taskCount === 1 ? "task" : "tasks"}`
-      + (matrixYear != null ? `, published in ${matrixYear}` : "") + (filtered ? `, under the filter chosen above` : "") + "."
+      + (matrixYears ? `, published ${matrixYears[0] === matrixYears[1] ? `in ${matrixYears[0]}` : `from ${matrixYears[0]} to ${matrixYears[1]}`}` : "") + (filtered ? `, under the filter chosen above` : "") + "."
       + (outS > 0 || outT > 0 ? ` Not in this chart: ${[outS > 0 ? `${outS} ${outS === 1 ? "study" : "studies"}` : "", outT > 0 ? `${outT} ${outT === 1 ? "task" : "tasks"}` : ""].filter(Boolean).join(" and ")} with no main estimate on the whole sample (the estimates are for subgroups, or are not the paper's main specification).` : "");
     (root.querySelector("h3") || root.firstChild).after(p);
   }
@@ -143,7 +153,29 @@ export function drawMatrix(root, full, opts) {
   svg.append("g").selectAll("circle").data(vals.filter((c) => c.np > 0)).join("circle").attr("class", "mark").attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.np))
     .attr("fill", "var(--c4)").attr("fill-opacity", 0.95).attr("stroke", "none").style("pointer-events", "none");
   svg.append("g").selectAll("text").data(vals).join("text").attr("class", "label").attr("x", (c) => x(c.role) + size(c.nt) + 4).attr("y", (c) => y(c.task) + 4).style("pointer-events", "none").style("font-size", "11px").text((c) => `${c.nt}`);
-  tips.mark(circles, (c) => describe(c));
+  // on hover: the studies of the cell, by name. Pinned: the same list, each study a link to its page with its tasks beside it, and
+  // the passages folded under it (the user, 3 Dec 2026: the evidence of a cell is first of all its studies)
+  const studiesOf = (c) => [...c.papers].sort((a, b) => a.localeCompare(b));
+  const hover = (c) => {
+    const d = describe(c), ps = studiesOf(c);
+    return { ...d, rows: [], columns: [], note: [c.task === OTHER_KEY ? `Combines ${restTasks.length} other task types.` : "",
+      `Studies: ${ps.slice(0, 18).join("; ")}${ps.length > 18 ? ` and ${ps.length - 18} more` : ""}`, "Click to keep the list open: each study then links to its page."].filter(Boolean).join("\n") };
+  };
+  const pinCell = (c) => {
+    const host = panel && document.querySelector(panel); if (!host) return;
+    tips.hide(); tips.pin({ ...describe(c), note: c.terms.size ? `Terms: ${[...c.terms].join("; ")}` : undefined });
+    const box = host.querySelector(".ml-panel"), title = box && box.querySelector(".ml-title"); if (!title) return;
+    const ps = studiesOf(c), list = document.createElement("div"); list.className = "ml-studies";
+    list.innerHTML = `<div class="ml-where">${ps.length === 1 ? "The study" : `The ${ps.length} studies`} of this cell. A name opens the study's page.</div><ul>` + ps.map((st) => {
+      const id = c.page.get(st), ts = [...(c.byStudy.get(st) || [])];
+      return `<li>${id && (!pages || pages.has(id)) ? `<a href="papers/${escHtml(id)}.html">${escHtml(st)}</a>` : escHtml(st)}${ts.length ? `<span class="ml-task"> · ${escHtml(summarizeList(ts, 3))}</span>` : ""}</li>`;
+    }).join("") + `</ul>`;
+    title.after(list);
+    const evs = [...box.querySelectorAll(".ml-ev, .ml-policy")];
+    if (evs.length) { const more = document.createElement("details"); more.className = "ml-more"; more.innerHTML = `<summary>The passages behind this cell</summary>`; evs[0].before(more); evs.forEach((e) => more.appendChild(e)); }
+  };
+  tips.mark(circles, hover);
+  circles.on("click", (ev, c) => pinCell(c)).on("keydown", (ev, c) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinCell(c); } });
 
   if (canCollapse) {
     const ctl = document.createElement("div"); ctl.className = "controls"; ctl.style.marginTop = "10px"; ctl.style.marginBottom = "4px";
@@ -155,27 +187,43 @@ export function drawMatrix(root, full, opts) {
   }
   legend(body, [{ label: "tasks with a main estimate (area)", colour: "color-mix(in srgb, var(--c4d) 30%, white)", round: true },
     { label: "of them in peer-reviewed studies", colour: "var(--c4)", round: true }]);
-  drawYears(body, perYear, () => drawMatrix(root, full, opts), new Set(mainRows.map((d) => d.study)).size);
+  years();
 }
 
-// the timeline under the chart (the user, 3 Dec 2026): one bar a year of publication with its number of studies, and a marker that
-// keeps the chart to the studies of the year it stands on; at the left end it stands on every year
-function drawYears(body, perYear, again, total) {
+// the timeline under the chart (the user, 3 Dec 2026): one bar a year of publication with its number of studies, and under the
+// bars a rail with two handles, one for the first year shown and one for the last. It opens on every year, the whole rail
+// selected; pulling a handle inward narrows the chart to those years. The handles stand on the edges between the years (0 … n), so
+// they never meet: from 0 to n is every year, from i to i + 1 a single one. A click on a year's bar keeps that year alone.
+function drawYears(body, perYear, again, total, studiesIn) {
   if (perYear.length < 2) return;
+  const n = perYear.length, ys = perYear.map((d) => d[0]), max = d3.max(perYear, (d) => d[1]) || 1;
+  const a0 = matrixYears ? ys.indexOf(matrixYears[0]) : 0, b0 = matrixYears ? ys.indexOf(matrixYears[1]) + 1 : n;
   const box = document.createElement("div"); box.className = "years";
-  const stops = [null, ...perYear.map((d) => d[0])], at = stops.indexOf(matrixYear), cols = stops.length;
-  const max = d3.max(perYear, (d) => d[1]) || 1;
   box.innerHTML = `<p class="ctllab">Studies by year of publication</p>`
-    + `<div class="years-row"><button type="button" class="years-stop${matrixYear == null ? " on" : ""}" data-i="0"><span class="years-n">${total}</span><span class="years-bar" style="height:6px"></span><span class="years-y">all years</span></button>`
-    + perYear.map(([y, n], i) => `<button type="button" class="years-stop${matrixYear === y ? " on" : ""}" data-i="${i + 1}"><span class="years-n">${n}</span><span class="years-bar" style="height:${Math.max(3, Math.round(44 * n / max))}px"></span><span class="years-y">${y}</span></button>`).join("")
-    + `</div><input type="range" class="years-range" style="width:calc(${100 - 100 / cols}% + 16px);margin-left:calc(${50 / cols}% - 8px)" min="0" max="${stops.length - 1}" step="1" value="${Math.max(0, at)}" aria-label="year of publication: move the marker to keep the chart to one year">`
-    + `<p class="muted small years-say">${matrixYear == null ? "Move the marker, or click a year, to keep the chart to the studies published that year." : `Showing the ${perYear.find((d) => d[0] === matrixYear)[1]} studies published in ${matrixYear}. Move the marker to the left end for every year.`}</p>`;
-  const set = (i) => { matrixYear = stops[+i]; again(); };
-  box.querySelectorAll(".years-stop").forEach((b) => b.addEventListener("click", () => set(b.dataset.i)));
-  const range = box.querySelector(".years-range");
-  range.addEventListener("input", () => box.querySelectorAll(".years-stop").forEach((b) => b.classList.toggle("on", b.dataset.i === range.value)));
-  range.addEventListener("change", () => set(range.value));
+    + `<div class="years-row">` + perYear.map(([y, k], i) => `<button type="button" class="years-stop" data-i="${i}" title="keep ${y} alone"><span class="years-n">${k}</span><span class="years-bar" style="height:${Math.max(3, Math.round(44 * k / max))}px"></span><span class="years-y">${y}</span></button>`).join("") + `</div>`
+    + `<div class="years-track"><span class="years-rail"></span><span class="years-fill"></span>`
+    + `<input type="range" class="years-end from" min="0" max="${n}" step="1" value="${a0}" aria-label="first year shown">`
+    + `<input type="range" class="years-end to" min="0" max="${n}" step="1" value="${b0}" aria-label="last year shown"></div>`
+    + `<p class="muted small years-say"></p>`;
+  const from = box.querySelector(".from"), to = box.querySelector(".to"), fill = box.querySelector(".years-fill"), say = box.querySelector(".years-say");
+  const paint = () => {
+    const a = +from.value, b = +to.value, all = a === 0 && b === n;
+    fill.style.left = `${(100 * a) / n}%`; fill.style.width = `${(100 * (b - a)) / n}%`;
+    box.querySelectorAll(".years-stop").forEach((el) => el.classList.toggle("on", +el.dataset.i >= a && +el.dataset.i < b));
+    from.setAttribute("aria-valuetext", String(ys[a])); to.setAttribute("aria-valuetext", String(ys[b - 1]));
+    say.innerHTML = all ? `All <b>${total}</b> studies, ${ys[0]} to ${ys[n - 1]}. Pull either end of the bar inward to narrow the years, or click a year.`
+      : `<b>${studiesIn(ys[a], ys[b - 1])}</b> ${studiesIn(ys[a], ys[b - 1]) === 1 ? "study" : "studies"} published ${b - a === 1 ? `in ${ys[a]}` : `from ${ys[a]} to ${ys[b - 1]}`}. <button type="button" class="more-btn years-all">show every year</button>`;
+    const reset = say.querySelector(".years-all"); if (reset) reset.addEventListener("click", () => commit(0, n));
+  };
+  const commit = (a, b, focus) => { matrixYears = a === 0 && b === n ? null : [ys[a], ys[b - 1]]; yearsFocus = focus || null; again(); };
+  from.addEventListener("input", () => { if (+from.value > +to.value - 1) from.value = +to.value - 1; paint(); });
+  to.addEventListener("input", () => { if (+to.value < +from.value + 1) to.value = +from.value + 1; paint(); });
+  from.addEventListener("change", () => commit(+from.value, +to.value, "from"));
+  to.addEventListener("change", () => commit(+from.value, +to.value, "to"));
+  box.querySelectorAll(".years-stop").forEach((el) => el.addEventListener("click", () => { const i = +el.dataset.i; if (a0 === i && b0 === i + 1) commit(0, n); else commit(i, i + 1); }));
+  paint();
   body.appendChild(box);
+  if (yearsFocus) { const el = box.querySelector(`.years-end.${yearsFocus}`); yearsFocus = null; if (el) el.focus({ preventScroll: true }); }
 }
 
 // one bar per option: how many studies have a contrast row with that value, under the other filters;

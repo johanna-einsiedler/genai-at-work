@@ -67,7 +67,9 @@ GATE_KEY = "gate:ack:937b7aab297a"                       # the password curtain'
 
 # The first version of this prompt (24 Nov to 2 Dec 2026) asked for a paragraph of four to eight sentences; its outputs are the
 # records under labeling/synthesis/<section>/ that carry another prompt_hash. Since 3 Dec 2026 (the user) a section opens with three
-# points instead.
+# points instead (prompt b21d98b360). Later that day (the user): a section that opens with a figure of counts by direction says
+# those counts first, since the points stand right above that figure; the sections written under b21d98b360 keep their text
+# until the next release.
 PROMPT = """# Three points on one section of a living review's evidence page
 
 You write the three points that open one section of the analysis page of a living systematic review of experiments on
@@ -89,8 +91,10 @@ Rules
   nothing is not written. A statement of a figure's number cites that figure; one about a study cites the study.
 - `numbers`: the numbers the statement states, as written in it.
 - Nothing from outside the inputs: no literature, mechanisms, policy or judgement of the papers' quality.
-- Where the section has a pooled or median effect, the first statement gives it. Do not list studies; name a study only
-  where its result stands alone.
+- Where the section's first figure counts studies or comparisons by the direction of the effect (significantly better,
+  significantly worse, no clear effect), the first statement gives those counts for the outcome the figure opens on
+  (marked in the inputs), with the number of studies that report a test. Where the section has a pooled or median effect, the next statement gives it (the first, when the section has
+  no such counts). Do not list studies; name a study only where its result stands alone.
 - With a previous version given, fill `changes`: for every new statement, the number of the previous sentence it replaces
   (0 when none) and a label — unchanged (same claim, same numbers), strengthened (same direction; a larger effect, more
   studies or a narrower interval), weakened (same direction; a smaller effect, fewer studies or a wider interval),
@@ -156,6 +160,8 @@ def dump(rel):
                 have = pg.evaluate("Object.keys(window.__sections || {})")
                 raise SystemExit(f"the page did not register every figure within the time: {e}\n  registered: {have}\n  status: {pg.inner_text('#status')[:200]}"
                                  + ("\n  errors:\n  " + "\n  ".join(errors[:10]) if errors else "")) from None
+            # the outcome the direction chart opens on: what a reader sees under the section's three points
+            opens = pg.evaluate("(document.querySelector('#fx-radial button[data-kind].on') || {dataset: {}}).dataset.kind || null")
             # every outcome of the direction chart (each click redraws the page; the registry keeps every key)
             n = pg.locator("#fx-radial button[data-kind]").count()
             for i in range(n):
@@ -176,7 +182,8 @@ def dump(rel):
     if errors:
         raise SystemExit("the page reported errors:\n  " + "\n  ".join(errors[:10]))
     out = {**release_info(rel), "dumped_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "status_line": " ".join(status.split()),
-           "counts_line": " ".join(counts.split()), "sections": dict(sorted(sections.items()))}
+           "counts_line": " ".join(counts.split()), "opens_on": f"effects.direction.{opens}" if opens else None,
+           "sections": dict(sorted(sections.items()))}
     path = SYN / "_sections" / f"{rel}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -195,7 +202,9 @@ def load_dump(rel):
 
 def keys_of(section, dumped):
     belongs = SECTION_KEYS.get(section, lambda k: k.split(".")[0] == section)
-    return [k for k in dumped["sections"] if belongs(k)]
+    keys = [k for k in dumped["sections"] if belongs(k)]
+    first = dumped.get("opens_on")                                      # the outcome the direction figure opens on leads the list
+    return ([first] if first in keys else []) + [k for k in keys if k != first]
 
 
 def ids_in(data):
@@ -298,7 +307,7 @@ def section_input(section, dumped, prev_rec=None):
            f"The page's default view: {dumped.get('counts_line', '')}", "",
            "## 1. The figures' paragraphs (the figure's key in brackets)"]
     for k in keys:
-        out.append(f"[{k}] {dumped['sections'][k]['text']}")
+        out.append(f"[{k}]{' (the outcome this figure opens on)' if k == dumped.get('opens_on') else ''} {dumped['sections'][k]['text']}")
     out += ["", "## 2. The figures' numbers (JSON; the key in brackets; pct = percent change against the reference arm, positive = the AI arm did better; lo, hi = 95% interval)"]
     for k in keys:
         out.append(f"### [{k}]")

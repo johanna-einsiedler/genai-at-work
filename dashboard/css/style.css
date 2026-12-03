@@ -92,13 +92,27 @@ section > .wrap > h2 { margin-bottom: 8px; }
 .pick { font-family: var(--sans); font-size: 14px; color: var(--text-secondary); margin: 6px 0 12px; }
 .pick b { color: var(--ink); font-weight: 600; }
 .years { margin-top: 18px; border-top: 1px solid var(--hair, #e4e4e4); padding-top: 12px; }
-.years-row { display: flex; align-items: flex-end; gap: 4px; margin: 6px 0 2px; }
+.years-row { display: flex; align-items: flex-end; gap: 4px; margin: 6px 11px 2px; }
 .years-stop { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; background: none; border: 0; padding: 2px 0; cursor: pointer; font: 12px/1.2 var(--sans); color: var(--text-secondary); }
 .years-bar { display: block; width: 70%; max-width: 46px; background: var(--c4d, var(--c4)); border: 1px solid var(--ink); border-radius: 3px 3px 0 0; opacity: .35; }
 .years-stop.on .years-bar { opacity: 1; }
 .years-stop.on { color: var(--ink); font-weight: 600; }
 .years-n { font-variant-numeric: tabular-nums; }
-.years-range { width: 100%; margin: 4px 0 0; accent-color: var(--ink); }
+/* the rail under the year bars, with a handle at each end (the user, 3 Dec 2026): two range inputs on one rail; only their handles
+   take the pointer. The inputs reach half a handle beyond the rail so a handle's centre stands on the edge between two years */
+.years-track { position: relative; height: 26px; margin: 2px 11px 0; }
+.years-rail, .years-fill { position: absolute; top: 11px; height: 4px; border-radius: 2px; }
+.years-rail { left: 0; right: 0; background: var(--grey); }
+.years-fill { background: var(--ink); }
+.years-end { position: absolute; top: 0; left: -11px; width: calc(100% + 22px); height: 26px; margin: 0; padding: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.years-end:focus { outline: none; }
+.years-end::-webkit-slider-runnable-track { background: none; height: 26px; }
+.years-end::-moz-range-track { background: none; height: 26px; }
+.years-end::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; pointer-events: auto; box-sizing: border-box; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); cursor: ew-resize; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.years-end::-moz-range-thumb { pointer-events: auto; box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); cursor: ew-resize; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.years-end:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.years-end:focus-visible::-moz-range-thumb { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.years-say .more-btn { margin: 0 0 0 4px; }
 .years-say { margin: 4px 0 0; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 10px 0 8px; }
 .tile { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; background: var(--paper); }
@@ -793,3 +807,29 @@ p.note .seg.try { margin: 4px 4px 0 0; }
 
 .synth ul.points { margin: 4px 0 8px; padding-left: 22px; }
 .synth ul.points li { margin: 0 0 6px; }
+
+/* the main numbers of a point, on a shade (the user, 3 Dec 2026) */
+.synth .keynum { background: color-mix(in srgb, var(--blue) 75%, var(--paper)); border-radius: 4px; padding: 0 .26em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+/* the comparison of two groups as pairs of small drawings (a trial, the user, 3 Dec 2026): the two groups side by side, each under its
+   drawing; chosen, the first group's tile takes the dark shade of the figure and the second the light one */
+.cmp-opts { align-items: stretch; }
+.cmp-opt.pair { align-items: flex-start; gap: 4px; padding: 8px 8px 6px; border-radius: 10px; }
+.cmp-opt.none { align-items: center; }
+.cmp-side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; }
+.cmp-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.cmp-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); }
+.cmp-name { font-size: 11.5px; line-height: 1.2; text-align: center; color: var(--text-secondary); text-wrap: balance; }
+.cmp-opt.pair .vs { margin-top: 11px; font-size: 11.5px; }
+.cmp-opt.pair.on .cmp-ico { border-color: var(--stroke); }
+.cmp-opt.pair.on .cmp-side.a .cmp-ico { background: var(--c1d); }
+.cmp-opt.pair.on .cmp-side.b .cmp-ico { background: var(--blue); }
+.cmp-opt.pair.on .cmp-name { color: var(--ink); }
+@media (max-width: 640px) { .cmp-side { width: 64px; } .cmp-opt.pair { padding: 7px 5px 5px; } }
+
+/* the studies of a pinned cell of the tasks chart, each a link to its page; the passages fold under them */
+.ml-studies ul { margin: 4px 0 6px; padding-left: 18px; }
+.ml-studies li { margin: 1px 0; }
+.ml-studies .ml-task { opacity: .75; }
+.ml-panel details.ml-more { margin-top: 8px; }
+.ml-panel details.ml-more summary { cursor: pointer; opacity: .85; }

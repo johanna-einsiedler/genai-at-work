@@ -36,8 +36,6 @@ time" shows all papers per publication year, then one small panel per category w
    its row's tooltip, a figure scrolls to it), a status line, and a fold with the changes since the previous release
    sentence by sentence (unchanged / strengthened / weakened / reversed / new, with the two numbers), what changed in
    the inputs, and the previous text. `scripts/analysis/section_summary.py` writes it: `--dump` opens the page headless
-   Since 3 Dec 2026 every numbered section opens with **three points** instead of a paragraph (prompt b21d98b360: exactly three
-   statements, each checked like a sentence of the paragraph was), for all six sections; they are written again for each release.
    and reads `window.__sections` (every `findings()` call registers its paragraph and the numbers it drew, so the model's
    input is the figures' own text and data in the default view), `--write` makes one call per section over those plus
    the study summaries (`labeling/split/<rid>/summary.json`) and the previous version, checks every number and citation
@@ -45,6 +43,17 @@ time" shows all papers per publication year, then one small panel per category w
    `--bundle` copies the current records with the previous text into the release folder. `analysis.html?release=<folder>`
    shows another release folder under `data/`; the five earlier pilot releases were removed on 30 Nov 2026 (the overviews'
    earlier versions stay in `labeling/synthesis/`, which is what the change fold reads).
+   Since 3 Dec 2026 every numbered section opens with **three points** instead of a paragraph (exactly three statements,
+   each checked like a sentence of the paragraph was), for all six sections; they are written again for each release.
+   A section whose first figure counts studies by the direction of the effect says those counts first, for the outcome
+   the figure opens on (the dump records it as `opens_on`; prompt b368cb4ee7, under which "Effects on performance" was
+   rewritten; the other five sections stand as written under b21d98b360 until the next release). The page puts the main
+   numbers of each point on a shade (`mainNumbers()` in js/synthesis.js reads the sentence: a percent, a signed value,
+   "12 of 23" or a count is shaded; a count of studies given as support, a year or a p-value is not).
+   In "The corpus", the chart of tasks by AI role shows a cell's studies on hover and, pinned, lists them as links to
+   their pages with the passages folded below; its timeline has a handle at each end (first and last year shown) and
+   opens on every year. The comparison of two groups in "Effects on performance" is a row of pairs, each group under
+   a small drawing (`ICON` in js/main.js), a trial of 3 Dec 2026.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then

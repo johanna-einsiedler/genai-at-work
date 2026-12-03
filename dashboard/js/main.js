@@ -51,21 +51,40 @@ async function main() {
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
   // shade and the second in a light one, the percent strip gets one panel per group; arms in neither group leave the split view
   const SPLITS = {
-    sample_expertise: { label: "expertise", a: ["experts", (v) => v === "expert"], b: ["non-experts", (v) => ["novice", "intermediate", "mixed"].includes(v)] },
-    is_agentic: { label: "agentic AI", a: ["agentic AI", (v) => v === "agentic"], b: ["non-agentic AI", (v) => v === "not agentic"] },
-    research_design: { label: "research design", a: ["randomised", (v) => /_rct$/.test(v)], b: ["not randomised", (v) => !!v && !/_rct$/.test(v)] },
-    peer_reviewed: { label: "peer review", a: ["peer reviewed", (v) => v === "yes"], b: ["not peer reviewed", (v) => v === "no"] },
-    sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
-    ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
+    sample_expertise: { label: "expertise", a: ["experts", (v) => v === "expert", "expert"], b: ["non-experts", (v) => ["novice", "intermediate", "mixed"].includes(v), "person"] },
+    is_agentic: { label: "agentic AI", a: ["agentic AI", (v) => v === "agentic", "loop"], b: ["non-agentic AI", (v) => v === "not agentic", "step"] },
+    research_design: { label: "research design", a: ["randomised", (v) => /_rct$/.test(v), "die"], b: ["not randomised", (v) => !!v && !/_rct$/.test(v), "eye"] },
+    peer_reviewed: { label: "peer review", a: ["peer reviewed", (v) => v === "yes", "reviewed"], b: ["not peer reviewed", (v) => v === "no", "draft"] },
+    sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v), "briefcase"], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v), "group"] },
+    ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance", "chat"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v), "tool"] },
   };
+  // one small line drawing per group (a trial, the user, 3 Dec 2026): the two groups of a comparison stand side by side, each under
+  // its drawing, and the pair is the choice. 24 by 24, drawn in the ink; once chosen, the first group's tile takes the dark shade
+  // the figure draws it in and the second the light one
+  const ICON = {
+    expert: `<circle cx="9.5" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.6-6 6-6 1 0 1.9.2 2.7.6"/><path d="M17.3 12.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.3 1.3.4-2.6-1.9-1.8 2.6-.4z"/>`,
+    person: `<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>`,
+    loop: `<path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19.2 3.8v3.9h-3.9"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>`,
+    step: `<path d="M4 12h14"/><path d="M13.5 7l5 5-5 5"/>`,
+    die: `<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><g fill="currentColor" stroke="none"><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="9" cy="15" r="1.2"/><circle cx="15" cy="15" r="1.2"/></g>`,
+    eye: `<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>`,
+    reviewed: `<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5v4h4"/><path d="M9 14.2l2.2 2.2 3.9-4.2"/>`,
+    draft: `<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4.5a1 1 0 0 1 1-1z" stroke-dasharray="2.4 2.2"/><path d="M9.5 12.5h5M9.5 15.5h3.5"/>`,
+    briefcase: `<rect x="3.5" y="7.5" width="17" height="11.5" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3.5 12.5h17"/>`,
+    group: `<circle cx="12" cy="8.2" r="2.6"/><path d="M7.2 19c0-2.9 2.1-4.8 4.8-4.8s4.8 1.9 4.8 4.8"/><circle cx="5.3" cy="10" r="1.9"/><path d="M2 17.8c0-2 1.2-3.5 3.1-3.8"/><circle cx="18.7" cy="10" r="1.9"/><path d="M22 17.8c0-2-1.2-3.5-3.1-3.8"/>`,
+    chat: `<path d="M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-7l-4 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/>`,
+    tool: `<path d="M14.6 6.4a4 4 0 0 0-5.2 5.2L4 17l3 3 5.4-5.4a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.4-.6-.6-2.4z"/>`,
+  };
+  const icon = (k) => `<span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[k] || ""}</svg></span>`;
   // the comparison as one labelled row of choices right under the figure's paragraph (the user, 26 Nov 2026, in place of the grey box with
   // a menu): each choice carries a two-shade dot, and the row says which group is the dark shade once a comparison is on
   const splitBox = document.createElement("div"); splitBox.className = "cmp";
   const paintSplit = () => {
     const sp = state.split && SPLITS[state.split];
     splitBox.innerHTML = `<span class="ctllab">Compare two groups</span><div class="cmp-opts" role="radiogroup" aria-label="compare two groups">`
-      + `<button type="button" class="cmp-opt${sp ? "" : " on"}" data-split="" role="radio" aria-checked="${!sp}">no comparison</button>`
-      + Object.entries(SPLITS).map(([f, x]) => `<button type="button" class="cmp-opt${state.split === f ? " on" : ""}" data-split="${esc(f)}" role="radio" aria-checked="${state.split === f}"><i class="tt" aria-hidden="true"></i>${esc(x.a[0])} <span class="vs">vs</span> ${esc(x.b[0])}</button>`).join("")
+      + `<button type="button" class="cmp-opt none${sp ? "" : " on"}" data-split="" role="radio" aria-checked="${!sp}">no comparison</button>`
+      + Object.entries(SPLITS).map(([f, x]) => `<button type="button" class="cmp-opt pair${state.split === f ? " on" : ""}" data-split="${esc(f)}" role="radio" aria-checked="${state.split === f}" aria-label="${esc(x.a[0])} against ${esc(x.b[0])}">`
+        + `<span class="cmp-side a">${icon(x.a[2])}<span class="cmp-name">${esc(x.a[0])}</span></span><span class="vs" aria-hidden="true">vs</span><span class="cmp-side b">${icon(x.b[2])}<span class="cmp-name">${esc(x.b[0])}</span></span></button>`).join("")
       + `</div>`
       + (sp ? `<p class="cmp-key"><i class="sw dark"></i>${esc(sp.a[0])} in the dark shade, <i class="sw light"></i>${esc(sp.b[0])} in the light one; arms in neither group leave the figure.</p>`
         : `<p class="cmp-key muted">Split the figure by who did the work, what the AI did or how the study was run: each count is then drawn for both groups.</p>`);
@@ -112,7 +131,7 @@ async function main() {
     // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
     // since 3 Dec 2026 (the user) the three bar charts stand above it and filter it: a click on a bar keeps only those studies in the chart
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
-    try { drawMatrix($("#matrix") || document.createElement("div"), v, { tips: tipsOv, tables, labelOf, filtered: on > 0 }); } catch (e) { console.error("#matrix:", e); }
+    try { drawMatrix($("#matrix") || document.createElement("div"), v, { tips: tipsOv, panel: "#ov-panel", tables, labelOf, filtered: on > 0 }); } catch (e) { console.error("#matrix:", e); }
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
     // and only outcomes with a better direction: "messages read" going down is not the AI doing worse (30 Nov 2026)

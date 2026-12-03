@@ -18,6 +18,29 @@ const FIG_LABEL = {
 const figLabel = (k) => FIG_LABEL[k] || (k.startsWith("effects.direction.") ? `direction: ${k.slice(18).replace(/_/g, " ").replace("productivity ", "")}` : k);
 const CHANGE_WORD = { unchanged: "unchanged", strengthened: "strengthened", weakened: "weakened", reversed: "reversed", new: "new" };
 
+// The main numbers of a point, as places in its text [[start, end]]: what the statement says (a percent, a signed value, "12 of
+// 23", a count), not what it rests on. Left plain: a count of studies or units given as support ("(29 studies)", "from 17
+// studies", "in 26 units of 25 studies"), a year, a p-value, a digit inside a name. The texts are written anew with every
+// release, so this reads the sentence; a number it misjudges is only shaded or not.
+const SUPPORT_NEXT = /^\s+(?:studies|study|units?|comparisons?|papers?)\b/i, SUPPORT_PREV = /\b(?:of|from|in|across|with|among|over)\s+(?:the\s+|all\s+)?$/i;
+export function mainNumbers(text) {
+  const out = [], re = /(\d+(?:,\d{3})*\s+of\s+(?:the\s+)?\d+(?:,\d{3})*)|([+\-−]?\d+(?:,\d{3})*(?:\.\d+)?\s?%|[+−]\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    let s = m.index; const e = s + m[0].length, before = text.slice(0, s), next = text.slice(e);
+    if (/^-/.test(m[0]) && /[A-Za-z0-9]$/.test(before)) { s += 1; if (!/%$/.test(m[0])) continue; }      // a hyphen, not a minus
+    if (/[A-Za-z0-9.\-‑]$/.test(text.slice(0, s)) && !/^[+−]/.test(m[0])) continue;                    // inside a name or a longer token
+    if (m[3]) {
+      if (/^(?:19|20)\d\d$/.test(m[3]) || /p\s*[<>=≤≥]\s*$/i.test(before) || /^\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(next)) continue;
+      const open = before.lastIndexOf("("), shut = before.lastIndexOf(")");
+      if (open > shut) { const end = text.indexOf(")", e), inside = text.slice(open + 1, end < 0 ? text.length : end).trim(); if (inside !== m[3]) continue; }   // "(29 studies)"; "(37)" stays
+      else if (SUPPORT_NEXT.test(next) && SUPPORT_PREV.test(before)) continue;
+    }
+    out.push([s, e]);
+  }
+  return out;
+}
+
 export async function drawSynthesis(ctx, { tips }) {
   const DATA = new URL("../data/", import.meta.url);
   let syn = null, pages = [];
@@ -62,15 +85,25 @@ export async function drawSynthesis(ctx, { tips }) {
       const cls = cur === old || (a != null && a === b) ? "same" : a != null && b != null ? (a > b ? "up" : "down") : "chg";
       return `<span class="was ${cls}" title="in the previous release">${esc(old)}</span>`;
     };
+    // a sentence as HTML: its main numbers on a shade (the user, 3 Dec 2026), and after each number the previous release's value
     const annotate = (text, c) => {
-      if (!c || !c.current_numbers || !c.previous_numbers || !c.previous_numbers.length) return esc(text) + (c && c.label === "new" ? ` <span class="was new">new</span>` : "");
+      const after = new Map();                                            // place in the text -> what follows it
+      if (c && c.current_numbers && c.previous_numbers && c.previous_numbers.length) {
+        let at = 0;
+        c.current_numbers.forEach((cur, i) => {
+          const j = text.indexOf(cur, at);
+          if (j < 0 || i >= c.previous_numbers.length) return;
+          at = j + cur.length; after.set(at, (after.get(at) || "") + was(cur, c.previous_numbers[i]));
+        });
+      }
       let out = "", at = 0;
-      c.current_numbers.forEach((cur, i) => {
-        const j = text.indexOf(cur, at);
-        if (j < 0 || i >= c.previous_numbers.length) return;
-        out += esc(text.slice(at, j + cur.length)) + was(cur, c.previous_numbers[i]); at = j + cur.length;
-      });
-      return out + esc(text.slice(at));
+      const upTo = (to) => {
+        for (const p of [...after.keys()].filter((p) => p > at && p <= to).sort((x, y) => x - y)) { out += esc(text.slice(at, p)) + after.get(p); at = p; }
+        out += esc(text.slice(at, to)); at = to;
+      };
+      for (const [s, e] of mainNumbers(text)) { upTo(s); out += `<span class="keynum">`; upTo(e); out += `</span>`; }
+      upTo(text.length);
+      return out + (c && c.label === "new" && !after.size ? ` <span class="was new">new</span>` : "");
     };
     // the citation chips are not drawn under the text (the user, 25 Nov 2026): the sentences stand alone
     // three points a section, as a list (the user, 3 Dec 2026); an overview written as a paragraph before that still reads as one
